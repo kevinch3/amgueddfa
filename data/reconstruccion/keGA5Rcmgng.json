@@ -785,7 +785,7 @@
   ],
   [
    1106.84,
-   "eto, hŷn."
+   "eto hŷn."
   ],
   [
    1110.54,
@@ -800,6 +800,10 @@
    "i 'r llawr na 'r awyr yma."
   ],
   [
+   1144.3,
+   "[aplausos]"
+  ],
+  [
    1146.5,
    "¡Gracias!"
   ],
@@ -812,8 +816,8 @@
    "ei hun."
   ],
   [
-   1167.2,
-   "Herencia"
+   1166.9,
+   "Herencia."
   ],
   [
    1169.26,
@@ -841,7 +845,7 @@
   ],
   [
    1204.74,
-   "Pero las armas largas no pudieron con la fuerza de una ronda de panduelos blancos. y mujeres entre las maduras."
+   "Pero las armas largas no pudieron con la fuerza de una ronda de panduelos blancos y mujeres entre las maduras."
   ],
   [
    1216.12,
@@ -850,6 +854,10 @@
   [
    1218.0,
    "cobardes, los de uniforme, eran hombres de uniforme, hombres alta."
+  ],
+  [
+   1224.0,
+   "hombres al"
   ],
   [
    1230.16,
@@ -873,11 +881,7 @@
   ],
   [
    1248.0,
-   "Medio siglo después, las semillas han florecido y por las calles se escucha nunca más."
-  ],
-  [
-   1256.2,
-   "Nunca más en la escuela de un pueblo negro."
+   "Medio siglo después, las semillas han florecido y por las calles se escucha nunca más en la escuela de un pueblo negro."
   ],
   [
    1262.98,
@@ -1089,7 +1093,7 @@
   ],
   [
    1556.98,
-   "y las zozobran como parte del paisaje que representan a través de imágenes pintadas por... medio de la palabra, en versos como los bordes polígicos,"
+   "y las zozobran como parte del paisaje que representan a través de imágenes pintadas por medio de la palabra, en versos como los bordes polígicos,"
   ],
   [
    1568.64,
@@ -1101,7 +1105,7 @@
   ],
   [
    1573.6,
-   "Se trata de poesía patagonica y de pertenencia."
+   "Se trata de poesía patagónica y de pertenencia."
   ],
   [
    1578.96,
@@ -1141,7 +1145,7 @@
   ],
   [
    1614.7,
-   "Este jurado tiene además la intención de felicitar enormemente a... todos los lectores, ha sido un placer leer."
+   "Este jurado tiene además la intención de felicitar enormemente a todos los lectores, ha sido un placer leer."
   ],
   [
    1622.48,
@@ -1150,6 +1154,10 @@
   [
    1627.24,
    "la de Víctor, la profesora Andrea Tomás."
+  ],
+  [
+   1631.0,
+   "Invitamos"
   ],
   [
    1640.0,
@@ -2224,6 +2232,9 @@
    "cy"
   ],
   [
+   "yt_es"
+  ],
+  [
    "whisper_es"
   ],
   [
@@ -2233,6 +2244,7 @@
    "cy"
   ],
   [
+   "whisper_es",
    "yt_es"
   ],
   [
@@ -2263,10 +2275,7 @@
    "whisper_es"
   ],
   [
-   "whisper_es"
-  ],
-  [
-   "cy"
+   "yt_es"
   ],
   [
    "whisper_es"
@@ -2275,10 +2284,13 @@
    "cy"
   ],
   [
+   "whisper_es"
+  ],
+  [
    "cy"
   ],
   [
-   "whisper_es"
+   "cy"
   ],
   [
    "whisper_es"
@@ -2486,6 +2498,9 @@
   ],
   [
    "whisper_es"
+  ],
+  [
+   "yt_es"
   ],
   [
    "cy"
@@ -2848,8 +2863,8 @@
  "mezcla": true,
  "ventanas": {
   "total": 47,
-  "modelo": 38,
-  "reglas": 9,
+  "modelo": 39,
+  "reglas": 8,
   "vacias": 0
  }
 }

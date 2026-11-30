@@ -53,6 +53,7 @@ import { url } from '../lib/paths';
 import { asTranscript, fmtTime, type Transcript } from '../lib/video-transcript';
 import type { Cambio } from '../lib/video-corrections';
 import type { DiffPart } from '../lib/word-diff';
+import { listMensajes, marcarMensaje, paginaSegura, type Mensaje } from '../lib/mensajes';
 import { getClient } from '../lib/supabase';
 import { videoThumb, videoUrl } from '../lib/videos';
 import { el, gate, loginHref } from './ui';
@@ -795,6 +796,58 @@ async function renderRestricted(): Promise<void> {
   }
 }
 
+/** "Mensajes": what people without an account wrote (/contacto/ and the box on edition pages), new ones first. */
+async function renderMensajes(): Promise<void> {
+  const list = $('a-mensajes');
+  const msg = $('a-mensajes-msg');
+  show(msg, t('admin.cargando'));
+  const r = await listMensajes();
+  list.replaceChildren();
+  if (r.offline) return show(msg, t('estado.sin_conexion'));
+  show(msg, r.data.length ? '' : t('admin.mensajes.vacio'));
+  for (const m of r.data) list.append(mensajeCard(m));
+}
+
+function mensajeCard(m: Mensaje): HTMLElement {
+  const li = el('li', { class: 'admin-card' });
+  const h = el('h2', {}, m.nombre);
+  const badge = el('span', { class: 'badge' });
+  h.append(badge);
+  li.append(h);
+  const edition = m.coleccion && m.year ? ` · ${t('admin.edicion', { festival: t(`festivales.${m.coleccion}`), year: m.year })}` : '';
+  li.append(el('p', { class: 'muted small' }, `${t('admin.enviado', { fecha: fmtDate(m.created_at) })}${edition}`));
+  // Written by a stranger in any language: plain text only, marked as not the page's language.
+  li.append(el('blockquote', { class: 'mensaje-texto', lang: m.lang === 'es' ? 'es' : m.lang }, m.texto));
+  li.append(el('p', {}, m.contacto ? t('admin.mensajes.contacto', { contacto: m.contacto }) : t('admin.mensajes.sin_contacto')));
+  const page = paginaSegura(m.pagina);
+  if (page) {
+    const p = el('p', { class: 'muted small' }, `${t('admin.mensajes.desde')} `);
+    p.append(el('a', { href: page }, page));
+    li.append(p);
+  }
+  const note = el('p', { class: 'contrib-msg', role: 'alert' });
+  note.hidden = true;
+  const btn = el('button', { type: 'button', class: 'btn btn-quiet' });
+  const paint = () => {
+    const done = m.estado === 'hecho';
+    badge.textContent = t(done ? 'admin.mensajes.listo' : 'admin.mensajes.nuevo');
+    btn.textContent = t(done ? 'admin.mensajes.reabrir' : 'admin.mensajes.hecho');
+    li.classList.toggle('mensaje-hecho', done);
+  };
+  paint();
+  btn.addEventListener('click', async () => {
+    const hecho = m.estado !== 'hecho';
+    if (await run([btn], note, () => marcarMensaje(m.id, hecho))) {
+      m.estado = hecho ? 'hecho' : 'nuevo';
+      paint();
+    }
+  });
+  const row = el('div', { class: 'acciones' });
+  row.append(btn);
+  li.append(row, note);
+  return li;
+}
+
 async function renderUsers(q: string): Promise<void> {
   const list = $('a-users');
   const msg = $('a-users-msg');
@@ -871,6 +924,10 @@ function selectTab(k: string): void {
   if (k === 'videos' && !loaded.has(k)) {
     loaded.add(k);
     void renderVideos();
+  }
+  if (k === 'mensajes' && !loaded.has(k)) {
+    loaded.add(k);
+    void renderMensajes();
   }
   if (k === 'restringidos' && !loaded.has(k)) {
     loaded.add(k);

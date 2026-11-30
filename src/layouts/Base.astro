@@ -152,7 +152,7 @@ const webmcpToken = (import.meta.env.PUBLIC_WEBMCP_OT_TOKEN ?? '').trim();
         <p><a href={rootUrl()}>{t('hub.pie')}</a></p>
         <nav class="pie-legal" aria-label={t('pie.legal')}>
           <ul>
-            {(['objetivos', 'accesibilidad', 'derechos', 'privacidad', 'cookies', 'creditos'] as const).map((k) => (
+            {(['contacto', 'objetivos', 'accesibilidad', 'derechos', 'privacidad', 'cookies', 'creditos'] as const).map((k) => (
               <li><a href={url(k)}>{t(`pie.enlaces.${k}`)}</a></li>
             ))}
           </ul>

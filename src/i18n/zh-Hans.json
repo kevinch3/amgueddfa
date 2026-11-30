@@ -231,6 +231,7 @@
     "normas": "无障碍：目标 WCAG 2.2 AA",
     "ultimo_cambio": "最近更新：{cuando}",
     "enlaces": {
+      "contacto": "联系我们",
       "objetivos": "宗旨",
       "accesibilidad": "无障碍",
       "derechos": "权利",
@@ -464,7 +465,8 @@
       "cargar": "录入资料",
       "restringidos": "受限文献",
       "usuarios": "用户",
-      "estadisticas": "统计"
+      "estadisticas": "统计",
+      "mensajes": "留言"
     },
     "filtro_tipo": "贡献类型",
     "todos": "全部",
@@ -604,6 +606,17 @@
       "reanclada": "修改已重新定位。",
       "sin_archivo": "无法读取这个视频已发布的文字稿。",
       "sin_filas": "此视频已没有已批准的更正。"
+    },
+    "mensajes": {
+      "ayuda": "没有账号的人从“联系我们”页面或某一届的页面发来的留言。请在“录入资料”中把他们讲述的内容录入，署上留言者的名字，然后把留言标记为已处理。",
+      "vacio": "没有留言。",
+      "contacto": "联系方式：{contacto}",
+      "sin_contacto": "没有留下联系方式。",
+      "desde": "发送页面：",
+      "hecho": "标记为已处理",
+      "reabrir": "改回未处理",
+      "nuevo": "新",
+      "listo": "已处理"
     }
   },
   "admin_item": {
@@ -931,6 +944,7 @@
       "datos_pais": "您的国家或地区（如果您选择显示）。这是公开信息，会显示在您的主页和排行榜上。",
       "datos_zona": "您的时区（如果您选择设置）。这是私密信息，仅用于向您显示日期。",
       "datos_aportes": "您的贡献（图片、转录、资料和回忆），以及由此获得的积分。",
+      "datos_mensajes": "如果您从“联系我们”页面或某一届的页面给我们留言：您的名字、您选择留下的联系方式，以及留言内容。只有档案馆的管理人员能看到。留言本身不会公开；您讲述的内容会作为资料录入档案，并以您的名字作为来源。您可以要求我们删除。",
       "publico_titulo": "哪些内容会公开",
       "publico_1": "您的公开名称、您选择显示的国家或地区、通过审核的贡献和您的积分。您的邮箱和时区从不公开。",
       "conteo_titulo": "匿名统计",
@@ -980,7 +994,8 @@
         "cloudflare": "文献图像和不使用 Cookie 的访问统计。",
         "ytdlp": "视频及其字幕的私人备份。",
         "ffmpeg": "为语音识别提取音频。"
-      }
+      },
+      "gracias_aportes": "感谢为档案馆贡献资料和文献的各位："
     }
   },
   "accesibilidad": {
@@ -1209,5 +1224,36 @@
     "entrar": "进入 Eisteddfod 收藏",
     "pronto": "更多收藏即将推出：关于 Y Wladfa 的威尔士报刊、Gorsedd、人物和地点。",
     "pie": "Amgueddfa：全部收藏"
+  },
+  "mensaje": {
+    "titulo": "联系我们",
+    "descripcion": "无需注册账号即可给档案馆留言：告诉我们一个名字、一个年份，或一段关于巴塔哥尼亚艺术节的回忆。",
+    "intro": "您知道谁赢得过诗人椅、某届艺术节在哪里举办，或者照片里的人是谁吗？请把您知道的告诉我们。无需注册账号。",
+    "intro_2": "每一条留言我们都会阅读。您告诉我们的内容，由我们录入档案，并署上您的名字。",
+    "caja_titulo": "在这里告诉我们，无需注册账号",
+    "caja_ayuda": "请写下您对这一届（{festival}，{year}）所知道的：一个名字、一个日期、一段回忆。由我们录入档案，并署上您的名字。",
+    "con_cuenta_titulo": "使用您的账号",
+    "nombre_label": "您的名字",
+    "texto_label": "您的留言",
+    "contacto_label": "我们如何回复您（选填）",
+    "contacto_ayuda": "邮箱或电话，以便我们有问题时向您请教。不会公开。",
+    "web_label": "请将此栏留空",
+    "enviar": "发送留言",
+    "enviando": "正在发送…",
+    "gracias": "谢谢！我们已收到您的留言。",
+    "otro": "再发一条留言",
+    "privacidad": "您的留言只有档案馆的管理人员能看到。详情见",
+    "privacidad_enlace": "隐私",
+    "otras_titulo": "其他联系方式",
+    "correo": "您也可以写信到这个邮箱：",
+    "con_cuenta": "如果您更愿意自己录入资料或上传节目册，可以",
+    "con_cuenta_enlace": "使用账号贡献",
+    "sin_js": "在这里发送留言需要启用 JavaScript。您也可以写信到页面底部显示的邮箱。",
+    "error": {
+      "nombre": "请填写您的名字（2 到 80 个字符）。",
+      "texto": "请填写留言内容（10 到 5000 个字符）。",
+      "contacto": "联系方式太长（最多 200 个字符）。",
+      "limite": "今天收到的留言很多，暂时无法再接收。请明天再试，或写信到页面底部显示的邮箱。"
+    }
   }
 }

@@ -3,6 +3,7 @@ import { isPublic } from '../../../lib/visibilidad';
 import Bloque from '../../../components/Bloque.astro';
 import Base from '../../../layouts/Base.astro';
 import EmptySlot from '../../../components/EmptySlot.astro';
+import MensajeForm from '../../../components/MensajeForm.astro';
 import ItemCard from '../../../components/ItemCard.astro';
 import Mount from '../../../components/Mount.astro';
 import VideoList from '../../../components/VideoList.astro';
@@ -216,6 +217,10 @@ const missingList = formatList(missing.map((m) => m.toLocaleLowerCase(intlLocale
 
   <section class="section" id="aportar" aria-labelledby="aportes-t" data-pagefind-ignore="all">
     <h2 id="aportes-t">{t('edicion.aportes_titulo')}</h2>
+    <h3>{t('mensaje.caja_titulo')}</h3>
+    <p class="measure">{t('mensaje.caja_ayuda', { festival: t(`festivales.${slug}`), year })}</p>
+    <MensajeForm coleccion={slug} year={year} />
+    <h3>{t('mensaje.con_cuenta_titulo')}</h3>
     <p class="measure">{t('edicion.aportes_ayuda')}</p>
     <p class="aportes-acciones">
       <a class="btn" href={contribUrl('subir')}>{t('edicion.subir')}</a>

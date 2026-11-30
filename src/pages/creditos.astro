@@ -1,12 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import TranslationNote from '../components/TranslationNote.astro';
-import { t } from '../lib/i18n';
+import { formatNumber, t } from '../lib/i18n';
 import { url } from '../lib/paths';
-import { COMO_SE_RECONSTRUYE, DOCUMENTOS, SITIO, VIDEOS, type Credito } from '../lib/creditos';
+import approved from '../../data/approved/contributions.json';
+import { aportantes, COMO_SE_RECONSTRUYE, DOCUMENTOS, SITIO, VIDEOS, type Credito } from '../lib/creditos';
 
 // Issue #82: which tools and resources produce the archive's texts, with their licences.
 const c = (k: string) => t(`legal.creditos.${k}`);
+// The people behind the approved contributions, most first (it grows as people help).
+const personas = aportantes(approved as { display_name?: string | null }[]);
 const grupos: [string, string, Credito[]][] = [
   ['videos', c('videos_titulo'), VIDEOS],
   ['documentos', c('documentos_titulo'), DOCUMENTOS],
@@ -45,5 +48,15 @@ const grupos: [string, string, Credito[]][] = [
 
     <h2 id="gracias">{c('gracias_titulo')}</h2>
     <p>{c('gracias_1')}</p>
+    {personas.length > 0 && (
+      <>
+        <p>{c('gracias_aportes')}</p>
+        <ul class="creditos">
+          {personas.map((p) => (
+            <li>{p.nombre} <span class="muted">({p.n === 1 ? t('fuentes.un_aporte') : t('fuentes.n_aportes', { n: formatNumber(p.n) })})</span></li>
+          ))}
+        </ul>
+      </>
+    )}
   </article>
 </Base>

@@ -75,4 +75,16 @@ for (const root of roots) {
     }
   }
 }
+// Addresses people type by guess (seen in the visit counts, 2026-11-30): /contact → /contacto/, in every language.
+const ALIASES = { contact: 'contacto' };
+for (const [from, to] of Object.entries(ALIASES)) {
+  for (const l of ['', ...LOCALES]) {
+    if (!existsSync(join(DIST, l, to, 'index.html'))) continue;
+    const dest = join(DIST, l, from, 'index.html');
+    if (existsSync(dest)) continue;
+    mkdirSync(dirname(dest), { recursive: true });
+    writeFileSync(dest, stub(`${l ? `/${l}` : ''}/${to}/`, l === 'zh' ? 'zh-Hans' : l || 'es'));
+    stubs++;
+  }
+}
 console.log(`redirect_stubs: ${stubs} forwarding pages, ${copies} files copied to their old address`);

@@ -231,6 +231,7 @@
     "normas": "Accesibilidad: objetivo WCAG 2.2 AA",
     "ultimo_cambio": "Último cambio: {cuando}",
     "enlaces": {
+      "contacto": "Contacto",
       "objetivos": "Objetivos",
       "accesibilidad": "Accesibilidad",
       "derechos": "Derechos",
@@ -464,7 +465,8 @@
       "cargar": "Cargar datos",
       "restringidos": "Restringidos",
       "usuarios": "Usuarios",
-      "estadisticas": "Estadísticas"
+      "estadisticas": "Estadísticas",
+      "mensajes": "Mensajes"
     },
     "filtro_tipo": "Tipo de aporte",
     "todos": "Todos",
@@ -604,6 +606,17 @@
       "reanclada": "Cambio re-anclado.",
       "sin_archivo": "No pudimos leer la transcripción publicada de este video.",
       "sin_filas": "No queda ninguna corrección aprobada de este video."
+    },
+    "mensajes": {
+      "ayuda": "Mensajes de personas sin cuenta, desde la página de Contacto o desde una edición. Cargá lo que cuentan en «Cargar datos», a nombre de quien escribió, y marcá el mensaje como hecho.",
+      "vacio": "No hay mensajes.",
+      "contacto": "Contacto: {contacto}",
+      "sin_contacto": "No dejó contacto.",
+      "desde": "Enviado desde",
+      "hecho": "Marcar como hecho",
+      "reabrir": "Volver a nuevo",
+      "nuevo": "Nuevo",
+      "listo": "Hecho"
     }
   },
   "admin_item": {
@@ -931,6 +944,7 @@
       "datos_pais": "Su país, si elige mostrarlo. Es público y aparece en su perfil y en el ranking.",
       "datos_zona": "Su zona horaria, si la elige. Es privada y solo se usa para mostrarle las fechas.",
       "datos_aportes": "Sus aportes (imágenes, transcripciones, datos y recuerdos) y los puntos que obtiene con ellos.",
+      "datos_mensajes": "Si nos escribe desde la página de Contacto o desde la página de una edición: su nombre, el dato de contacto que elija dejar y su mensaje. Solo los lee quien administra el archivo. El mensaje no se publica; lo que nos cuente se carga en el archivo como dato, con su nombre como fuente. Puede pedirnos que lo borremos.",
       "publico_titulo": "Qué se publica",
       "publico_1": "Su nombre público, su país si eligió mostrarlo, sus aportes aprobados y sus puntos. Su correo y su zona horaria nunca se publican.",
       "conteo_titulo": "Conteos anónimos",
@@ -980,7 +994,8 @@
         "cloudflare": "Imágenes de los documentos y estadísticas de visitas sin cookies.",
         "ytdlp": "Copia privada de respaldo de los videos y sus subtítulos.",
         "ffmpeg": "Extracción del audio para el reconocimiento de voz."
-      }
+      },
+      "gracias_aportes": "Gracias a las personas que aportaron datos y documentos al archivo:"
     }
   },
   "accesibilidad": {
@@ -1209,5 +1224,36 @@
     "entrar": "Entrar a la colección del Eisteddfod",
     "pronto": "Vendrán más colecciones: la prensa galesa sobre Y Wladfa, la Gorsedd, personas y lugares.",
     "pie": "Amgueddfa: todas las colecciones"
+  },
+  "mensaje": {
+    "titulo": "Contacto",
+    "descripcion": "Escribile al archivo sin crear una cuenta: contanos un nombre, un año o un recuerdo de los Eisteddfodau de la Patagonia.",
+    "intro": "¿Sabés quién ganó una silla, dónde se hizo un Eisteddfod o quién aparece en una foto? Contanos lo que sepas. No hace falta crear una cuenta.",
+    "intro_2": "Leemos todos los mensajes. Lo que nos cuentes lo cargamos nosotros en el archivo, con tu nombre.",
+    "caja_titulo": "Contanos por acá, sin crear una cuenta",
+    "caja_ayuda": "Escribí lo que sepas de esta edición ({festival}, {year}): un nombre, una fecha, un recuerdo. Lo cargamos nosotros en el archivo, con tu nombre.",
+    "con_cuenta_titulo": "Con tu cuenta",
+    "nombre_label": "Tu nombre",
+    "texto_label": "Tu mensaje",
+    "contacto_label": "Cómo te contestamos (opcional)",
+    "contacto_ayuda": "Un correo o un teléfono, por si necesitamos preguntarte algo. No se publica.",
+    "web_label": "Dejá este campo vacío",
+    "enviar": "Enviar mensaje",
+    "enviando": "Enviando…",
+    "gracias": "¡Gracias! Recibimos tu mensaje.",
+    "otro": "Mandar otro mensaje",
+    "privacidad": "Tu mensaje lo lee solo quien administra el archivo. Más detalles en",
+    "privacidad_enlace": "Privacidad",
+    "otras_titulo": "Otras formas de escribirnos",
+    "correo": "También podés escribirnos a este correo:",
+    "con_cuenta": "Si preferís cargar vos los datos o subir un programa, podés",
+    "con_cuenta_enlace": "aportar con tu cuenta",
+    "sin_js": "Para mandar el mensaje desde acá hace falta JavaScript. También podés escribirnos al correo que figura al pie de la página.",
+    "error": {
+      "nombre": "Escribí tu nombre (entre 2 y 80 caracteres).",
+      "texto": "Escribí tu mensaje (entre 10 y 5000 caracteres).",
+      "contacto": "El dato de contacto es muy largo (hasta 200 caracteres).",
+      "limite": "Hoy recibimos muchos mensajes y no podemos tomar más. Probá mañana, o escribinos al correo que figura al pie de la página."
+    }
   }
 }

@@ -6,6 +6,7 @@ Input rows are the es-lines file of the mixed pass (scripts/colab/pase_mezcla.py
 """
 from __future__ import annotations
 
+import bisect
 import math
 
 from scripts.export_video_transcripts import LOOP, STOCK
@@ -15,6 +16,8 @@ CLEAR = 0.10  # a model whose mean word confidence is this much above the other'
 MIN_RUN = 3  # a run of fewer words takes its neighbours' language
 JOIN_GAP = 1.0  # s: lines of one source closer than this that repeat a word at the cut are joined
 CLIP_PAD = 0.2  # s: turbo heard each Bangor line's clip with this much more on each side (pase_mezcla.PAD)
+MAX_REPEAT = 6  # words: the longest run two clips' Spanish is checked for at a cut (#168)
+HEARD_NEAR = 3.0  # s on each side of a cut where turbo's long-form transcript is searched for that run
 
 
 def _text(ws: list) -> str:
@@ -116,27 +119,78 @@ def _fold(w: str) -> str:
     return "".join(c for c in w.lower() if c.isalnum())
 
 
-def _join(lines: list[Line]) -> list[Line]:
-    """Adjacent lines of one source under JOIN_GAP apart where the second starts with the word the first ends
-    with: one line, that word once (kept from the first)."""
+def _repeat(a: list[str], b: list[str], most: int) -> int:
+    """How many words (up to `most`) the line `a` ends with and `b` starts with, the longest such run; 0 for none."""
+    fa, fb = [_fold(w) for w in a[-most:]], [_fold(w) for w in b[:most]]
+    for k in range(min(len(fa), len(fb)), 0, -1):
+        if fa[-k:] == fb[:k] and all(fb[:k]):
+            return k
+    return 0
+
+
+def _times(gram: list[str], heard: list[tuple[float, str]], lo: float, hi: float) -> int | None:
+    """How often the folded words `gram` run in turbo's long-form words `heard` ((start, folded), sorted) between
+    lo and hi; None when it has no words there."""
+    i, j = bisect.bisect_left(heard, (lo,)), bisect.bisect_right(heard, (hi, chr(0x10FFFF)))
+    ws = [w for _, w in heard[i:j]]
+    if not ws:
+        return None
+    return sum(ws[n:n + len(gram)] == gram for n in range(len(ws) - len(gram) + 1))
+
+
+def _is_double(k: int, times: int | None) -> bool:
+    """Two Spanish lines meet at a cut and the first ends with the k words the second starts with. Is that one
+    stretch of speech heard in both clips (True: published once) or words the speaker said twice (False: both
+    lines stay as they are)?
+
+    Each clip holds CLIP_PAD more than its row on each side and Bangor's row times drift, so the words at a cut are
+    often in both clips (#168). `times` is how often turbo's long-form transcript, which heard the audio in one go,
+    has those k words within HEARD_NEAR s of the cut: 0, 1, 2 or more, or None when it has no words there at all.
+
+    One word is joined whatever the count, as before #168: a lone "de" or "el" is often there twice by chance.
+    Longer runs are joined only when heard once. Heard twice they were said twice, and with no evidence (0 or
+    None: the long-form heard something else, or nothing) both lines stay: a double left in is easier to see and
+    correct than a real repeat merged away.
+    """
+    return k == 1 or times == 1
+
+
+def _join(lines: list[Line], heard: list[tuple[float, str]] | None = None) -> list[Line]:
+    """Adjacent lines of one source under JOIN_GAP apart where the second starts with the words the first ends
+    with: one line, those words once (the second line's copy, which has what follows them; its first letter cased
+    as in the first line's). One word is always joined. With turbo's long-form words (`heard`), Spanish lines are
+    checked for up to MAX_REPEAT words, and _is_double decides."""
     out: list[Line] = []
     for ln in lines:
         if out:
             prev = out[-1]
             a, b = prev.text.split(), ln.text.split()
-            if (prev.src == ln.src and prev.e is not None and ln.t - prev.e < JOIN_GAP and a and b
-                    and _fold(a[-1]) and _fold(a[-1]) == _fold(b[0])):
-                confs = [c for c in (prev.conf, ln.conf) if c is not None]
-                conf = min(confs) if confs else None
-                out[-1] = prev._replace(text=" ".join(a + b[1:]), e=ln.e, conf=conf)
-                continue
+            if prev.src == ln.src and prev.e is not None and ln.t - prev.e < JOIN_GAP and a and b:
+                if heard is not None and ln.src == "whisper_es":
+                    k = _repeat(a, b, MAX_REPEAT)
+                    gram = [_fold(w) for w in b[:k]]
+                    if k and not _is_double(k, _times(gram, heard, prev.e - HEARD_NEAR, ln.t + HEARD_NEAR)):
+                        k = 0
+                else:
+                    k = _repeat(a, b, 1)
+                if k:
+                    first = b[0][:1].upper() + b[0][1:] if a[-k][:1].isupper() else b[0][:1].lower() + b[0][1:]
+                    confs = [c for c in (prev.conf, ln.conf) if c is not None]
+                    conf = min(confs) if confs else None
+                    out[-1] = prev._replace(text=" ".join(a[:-k] + [first] + b[1:]), e=ln.e, conf=conf)
+                    continue
         out.append(ln)
     return out
 
 
-def decide(rows: list[dict], conf: dict[float, float]) -> list[Line]:
+def heard_words(segments: list[dict]) -> list[tuple[float, str]]:
+    """Turbo's long-form segments (the es-words file of the mixed pass) as (start, folded word), sorted."""
+    return sorted((w[0], _fold(w[2])) for g in segments for w in g.get("words") or [] if _fold(w[2]))
+
+
+def decide(rows: list[dict], conf: dict[float, float], heard: list[tuple[float, str]] | None = None) -> list[Line]:
     """Each Bangor line of the es-lines rows as Welsh (src "cy", Bangor's words, conf from `conf` by the row's
     start) or Spanish (src "whisper_es", turbo's words), split word by word when neither model is clearly surer.
-    Sorted by start time, with repeats at a cut joined."""
+    Sorted by start time, with repeats at a cut joined (checked against `heard`, heard_words(), when given)."""
     lines = [ln for r in rows for ln in _decide_row(r, conf.get(r["s"]))]
-    return _join(sorted(lines, key=lambda ln: ln.t))
+    return _join(sorted(lines, key=lambda ln: ln.t), heard)

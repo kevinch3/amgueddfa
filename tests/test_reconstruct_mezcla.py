@@ -1,4 +1,4 @@
-from scripts.reconstruct.mezcla import CLEAR, JOIN_GAP, MIN_RUN, decide
+from scripts.reconstruct.mezcla import CLEAR, JOIN_GAP, MIN_RUN, _is_double, _times, decide, heard_words
 
 
 def words(text, start, p, step=0.5):
@@ -161,3 +161,66 @@ def test_a_gap_of_exactly_clear_is_clear():
     assert [ln.src for ln in decide([r], {})] == ["cy"]
     r["cy_p"], r["es_p"] = 0.812, 0.912
     assert [(ln.src, ln.text) for ln in decide([r], {})] == [("whisper_es", " ".join(f"palabra{i}" for i in range(6)))]
+
+
+# --- #168: the words at a cut, heard in both clips ---
+
+def heard(text, start, step=0.4):
+    return heard_words([{"words": words(text, start, 0.9, step)}])
+
+
+def cut(first, second, t=0.0):
+    """Two Spanish rows that meet: `second` starts 0.02 s after `first` ends."""
+    a = row(words("x " * len(first.split()), t, 0.3), words(first, t, 0.95))
+    t2 = a["e"] + 0.02
+    return [a, row(words("x " * len(second.split()), t2, 0.3), words(second, t2, 0.95))]
+
+
+def test_words_heard_once_at_a_cut_are_published_once():
+    rows = cut("me parece que merecen el...", "merecen el primer premio.")
+    out = decide(rows, {}, heard("me parece que merecen el primer premio", 0.0))
+    assert [ln.text for ln in out] == ["me parece que merecen el primer premio."]
+    assert (out[0].t, out[0].e) == (rows[0]["s"], rows[1]["es_words"][-1][1])
+
+
+def test_joined_words_keep_the_first_lines_case():
+    rows = cut("Conjunto o coro de...", "Coro de capilla, mínimo ocho.")
+    out = decide(rows, {}, heard("conjunto o coro de capilla mínimo ocho", 0.0))
+    assert [ln.text for ln in out] == ["Conjunto o coro de capilla, mínimo ocho."]
+
+
+def test_words_said_twice_at_a_cut_stay_twice():
+    rows = cut("Comedia musical.", "Comedia musical, a ver quién.")
+    out = decide(rows, {}, heard("comedia musical comedia musical a ver quién", 0.0))
+    assert [ln.text for ln in out] == ["Comedia musical.", "Comedia musical, a ver quién."]
+
+
+def test_without_the_long_form_only_one_word_is_joined():
+    assert len(decide(cut("me parece que merecen el...", "merecen el primer premio."), {})) == 2
+    assert [ln.text for ln in decide(cut("ahora el número", "número doce"), {})] == ["ahora el número doce"]
+
+
+def test_welsh_lines_are_not_checked_against_the_spanish_long_form():
+    a = row(words("mae hen wlad", 0.0, 0.95), [])
+    b = row(words("hen wlad fy nhadau", 1.3, 0.95), [])
+    assert len(decide([a, b], {}, heard("mae hen wlad fy nhadau", 0.0))) == 2
+
+
+def test_times_counts_the_run_near_the_cut_only():
+    h = heard("uno dos tres uno dos", 10.0, step=1.0)  # 10, 11, 12, 13, 14
+    assert _times(["uno", "dos"], h, 9.0, 15.0) == 2
+    assert _times(["uno", "dos"], h, 9.0, 12.5) == 1
+    assert _times(["dos", "uno"], h, 9.0, 15.0) == 0
+    assert _times(["uno"], h, 20.0, 30.0) is None
+
+
+def test_is_double_rule():
+    assert all(_is_double(1, n) for n in (None, 0, 1, 2))  # one word: always, as before
+    assert _is_double(3, 1)
+    assert not any(_is_double(3, n) for n in (None, 0, 2, 5))  # said twice, or no evidence: both lines stay
+
+
+def test_no_evidence_at_a_cut_keeps_both_lines():
+    rows = cut("vamos con la caja de...", "caja de herramientas")
+    assert len(decide(rows, {}, heard("otra cosa distinta", 0.0))) == 2  # heard differently
+    assert len(decide(rows, {}, heard("muy lejos de aquí", 500.0))) == 2  # no words near the cut

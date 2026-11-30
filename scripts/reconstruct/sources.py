@@ -141,7 +141,7 @@ def _decided(stem: Path) -> list[Line]:
     """The Bangor lines of a mixed-language video, each as Welsh or Spanish (design step 2), plus its segments
     without word times as plain Welsh lines. English rows are left out; a row below MIN_CY_CONF keeps only its
     Spanish lines."""
-    from scripts.reconstruct.mezcla import decide  # mezcla imports Line from here
+    from scripts.reconstruct.mezcla import decide, heard_words  # mezcla imports Line from here
     read = lambda x: json.loads(stem.with_name(f"{stem.name}{x}").read_text(encoding="utf-8"))
     segments = read(".cy-palabras.json")["segments"]
     seg_conf = [(float(g["s"]), float(g["e"]), math.exp(g["lp"]) if "lp" in g else None) for g in segments]
@@ -157,7 +157,8 @@ def _decided(stem: Path) -> list[Line]:
             conf[r["s"]] = round(c, 2)  # keyed on the row's own start: decide looks it up exactly
     # The language is decided before the floor (maintainer, 2026-11-24): a row Bangor was unsure of keeps the
     # Spanish turbo heard in it, never its Welsh. Decided apart, so its Welsh is never joined to a sure line's.
-    out = decide(rows, conf) + [ln for ln in decide(unsure, conf) if ln.src != "cy"]
+    heard = heard_words(read(".es-turbo.json").get("segments", []))  # the long-form pass: which repeats are real
+    out = decide(rows, conf, heard) + [ln for ln in decide(unsure, conf, heard) if ln.src != "cy"]
     for g, (s, e, c) in zip(segments, seg_conf):
         if not g.get("words") and g["text"] and _welsh_ok(c, g["text"]):
             out.append(Line(s, g["text"], "cy", "cy", round(c, 2) if c is not None else None, e))

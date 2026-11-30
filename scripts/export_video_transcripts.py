@@ -36,7 +36,8 @@ FESTIVALS = VIDEO_TEXT
 
 # Whisper over music without words: a whole 30 s window with a word or two, stock phrases
 # from its training subtitles, loops. Real speech comes in lines of a few seconds.
-STOCK = re.compile(r"gracias por ver|suscr[ií]b|subt[ií]tulo|amara\.org|diolch am wylio|thanks for watching|^cymru[.!]?$", re.I)
+STOCK = re.compile(r"gracias por ver|suscr[ií]b|subt[ií]tulo|amara\.org|diolch am wylio|thanks for watching|^cymru[.!]?$"
+                   r"|\bcc por\b|antarctica films", re.I)
 LOOP = re.compile(r"\b(\w+)\b(?:\W+\1\b){2,}", re.I | re.U)
 MIN_LINES, MIN_WORDS = 6, 40
 # Whisper's Welsh (mostly singing) is often phonetic nonsense that no score here tells apart from

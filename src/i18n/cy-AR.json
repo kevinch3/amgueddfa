@@ -231,6 +231,7 @@
     "normas": "Hygyrchedd: targed WCAG 2.2 AA",
     "ultimo_cambio": "Newid diwethaf: {cuando}",
     "enlaces": {
+      "contacto": "Cysylltu",
       "objetivos": "Amcanion",
       "accesibilidad": "Hygyrchedd",
       "derechos": "Hawliau",
@@ -464,7 +465,8 @@
       "cargar": "Llwytho ffeithiau",
       "restringidos": "Cyfyngedig",
       "usuarios": "Defnyddwyr",
-      "estadisticas": "Ystadegau"
+      "estadisticas": "Ystadegau",
+      "mensajes": "Negeseuon"
     },
     "filtro_tipo": "Math o gyfraniad",
     "todos": "Pob un",
@@ -604,6 +606,17 @@
       "reanclada": "Newid wedi'i ail-angori.",
       "sin_archivo": "Doedd dim modd darllen trawsgrifiad cyhoeddedig y fideo yma.",
       "sin_filas": "Does dim cywiriad wedi'i gymeradwyo ar ôl ar y fideo hwn."
+    },
+    "mensajes": {
+      "ayuda": "Negeseuon gan bobl heb gyfrif, o'r dudalen Cysylltu neu o dudalen Eisteddfod. Ychwanegwch be maen nhw'n ei ddeud yn «Llwytho ffeithiau», yn enw'r un sgwennodd, a marciwch y neges fel un wedi'i gwneud.",
+      "vacio": "Does dim negeseuon.",
+      "contacto": "Cyswllt: {contacto}",
+      "sin_contacto": "Adawodd o ddim manylion cyswllt.",
+      "desde": "Wedi'i gyrru o",
+      "hecho": "Marcio fel wedi'i gwneud",
+      "reabrir": "Yn ôl i newydd",
+      "nuevo": "Newydd",
+      "listo": "Wedi'i gwneud"
     }
   },
   "admin_item": {
@@ -931,6 +944,7 @@
       "datos_pais": "Eich gwlad, os dewiswch chi ei dangos. Mae'n gyhoeddus ac yn ymddangos ar eich proffil ac yn y tabl cyfranwyr.",
       "datos_zona": "Eich cylchfa amser, os dewiswch chi hi. Mae'n breifat a dim ond i ddangos dyddiadau i chi mae hi.",
       "datos_aportes": "Eich cyfraniadau (delweddau, trawsgrifiadau, ffeithiau ac atgofion) a'r pwyntiau a enillwch chi efo nhw.",
+      "datos_mensajes": "Os sgwennwch chi aton ni o'r dudalen Cysylltu neu o dudalen Eisteddfod: eich enw, y manylion cyswllt y dewiswch chi eu gadael, a'ch neges. Dim ond y rhai sy'n gofalu am yr archif sy'n eu darllen. Fydd y neges ddim yn cael ei chyhoeddi; mae'r hyn 'dach chi'n ei ddeud yn mynd i'r archif fel ffaith, efo'ch enw chi fel ffynhonnell. Gallwch chi ofyn i ni ei dileu.",
       "publico_titulo": "Beth sy'n cael ei gyhoeddi",
       "publico_1": "Eich enw cyhoeddus, eich gwlad os dewisoch chi hi, eich cyfraniadau wedi'u cymeradwyo a'ch pwyntiau. Dydy'ch cyfeiriad e-bost na'ch cylchfa amser byth yn cael eu cyhoeddi.",
       "conteo_titulo": "Cyfrif dienw",
@@ -980,7 +994,8 @@
         "cloudflare": "Delweddau'r dogfennau ac ystadegau ymweld heb gwcis.",
         "ytdlp": "Copi wrth gefn preifat o'r fideos a'u hisdeitlau.",
         "ffmpeg": "Tynnu'r sain allan ar gyfer adnabod lleferydd."
-      }
+      },
+      "gracias_aportes": "Diolch i'r bobl sydd wedi cyfrannu ffeithiau a dogfennau i'r archif:"
     }
   },
   "accesibilidad": {
@@ -1209,5 +1224,36 @@
     "entrar": "Mynd i gasgliad yr Eisteddfod",
     "pronto": "Bydd rhagor o gasgliadau'n dilyn: y wasg Gymraeg am y Wladfa, yr Orsedd, pobl a lleoedd.",
     "pie": "Amgueddfa: pob casgliad"
+  },
+  "mensaje": {
+    "titulo": "Cysylltu",
+    "descripcion": "Sgwennwch at yr archif heb greu cyfrif: deudwch wrthon ni am enw, blwyddyn neu atgof o Eisteddfodau Patagonia.",
+    "intro": "Ydych chi'n gwybod pwy enillodd Gadair, lle cafodd Eisteddfod ei chynnal neu pwy sydd mewn llun? Deudwch wrthon ni be 'dach chi'n ei wybod. Does dim angen creu cyfrif.",
+    "intro_2": "'Dan ni'n darllen pob neges. Ni fydd yn rhoi'r hyn 'dach chi'n ei ddeud yn yr archif, efo'ch enw chi.",
+    "caja_titulo": "Deudwch wrthon ni yma, heb greu cyfrif",
+    "caja_ayuda": "Sgwennwch be 'dach chi'n ei wybod am yr Eisteddfod yma ({festival}, {year}): enw, dyddiad, atgof. Ni fydd yn ei roi yn yr archif, efo'ch enw chi.",
+    "con_cuenta_titulo": "Efo'ch cyfrif",
+    "nombre_label": "Eich enw",
+    "texto_label": "Eich neges",
+    "contacto_label": "Sut gallwn ni'ch ateb (dewisol)",
+    "contacto_ayuda": "Cyfeiriad e-bost neu rif ffôn, rhag ofn bod isio gofyn rhywbeth i chi. Fydd o ddim yn cael ei gyhoeddi.",
+    "web_label": "Gadewch y blwch yma'n wag",
+    "enviar": "Gyrru'r neges",
+    "enviando": "Wrthi'n gyrru…",
+    "gracias": "Diolch! Mae'ch neges wedi cyrraedd.",
+    "otro": "Gyrru neges arall",
+    "privacidad": "Dim ond y rhai sy'n gofalu am yr archif sy'n darllen eich neges. Mwy o fanylion yn",
+    "privacidad_enlace": "Preifatrwydd",
+    "otras_titulo": "Ffyrdd eraill o sgwennu aton ni",
+    "correo": "Gallwch chi hefyd sgwennu aton ni i'r cyfeiriad e-bost yma:",
+    "con_cuenta": "Os ydy'n well gynnoch chi ychwanegu'r ffeithiau neu lwytho rhaglen eich hun, gallwch chi",
+    "con_cuenta_enlace": "gyfrannu efo'ch cyfrif",
+    "sin_js": "Mae angen JavaScript i yrru neges o'r fan yma. Gallwch chi hefyd sgwennu aton ni i'r cyfeiriad e-bost sydd ar waelod y dudalen.",
+    "error": {
+      "nombre": "Sgwennwch eich enw (rhwng 2 ac 80 nod).",
+      "texto": "Sgwennwch eich neges (rhwng 10 a 5000 nod).",
+      "contacto": "Mae'r manylion cyswllt yn rhy hir (hyd at 200 nod).",
+      "limite": "'Dan ni wedi cael llawer o negeseuon heddiw ac allwn ni ddim derbyn rhagor. Triwch eto fory, neu sgwennwch aton ni i'r cyfeiriad e-bost sydd ar waelod y dudalen."
+    }
   }
 }

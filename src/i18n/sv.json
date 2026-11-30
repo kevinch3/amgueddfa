@@ -231,6 +231,7 @@
     "normas": "Tillgänglighet: mål WCAG 2.2 AA",
     "ultimo_cambio": "Senast ändrad: {cuando}",
     "enlaces": {
+      "contacto": "Kontakt",
       "objetivos": "Syfte",
       "accesibilidad": "Tillgänglighet",
       "derechos": "Rättigheter",
@@ -464,7 +465,8 @@
       "cargar": "Lägg in uppgifter",
       "restringidos": "Begränsade",
       "usuarios": "Användare",
-      "estadisticas": "Statistik"
+      "estadisticas": "Statistik",
+      "mensajes": "Meddelanden"
     },
     "filtro_tipo": "Typ av bidrag",
     "todos": "Alla",
@@ -604,6 +606,17 @@
       "reanclada": "Ändringen har förankrats om.",
       "sin_archivo": "Vi kunde inte läsa den publicerade transkriptionen av den här videon.",
       "sin_filas": "Inga godkända rättelser finns kvar för den här videon."
+    },
+    "mensajes": {
+      "ayuda": "Meddelanden från personer utan konto, från kontaktsidan eller från en upplaga. Lägg in det de berättar under »Lägg in uppgifter«, i namnet på den som skrev, och markera meddelandet som klart.",
+      "vacio": "Det finns inga meddelanden.",
+      "contacto": "Kontakt: {contacto}",
+      "sin_contacto": "Lämnade ingen kontaktuppgift.",
+      "desde": "Skickat från",
+      "hecho": "Markera som klart",
+      "reabrir": "Tillbaka till nytt",
+      "nuevo": "Nytt",
+      "listo": "Klart"
     }
   },
   "admin_item": {
@@ -931,6 +944,7 @@
       "datos_pais": "Ditt land, om du väljer att visa det. Det är offentligt och visas på din profil och i topplistan.",
       "datos_zona": "Din tidszon, om du väljer en. Den är privat och används bara för att visa datum för dig.",
       "datos_aportes": "Dina bidrag (bilder, transkriptioner, uppgifter och minnen) och poängen du får för dem.",
+      "datos_mensajes": "Om du skriver till oss från kontaktsidan eller från sidan för en upplaga: ditt namn, den kontaktuppgift du väljer att lämna och ditt meddelande. Bara de som sköter arkivet läser dem. Meddelandet publiceras inte; det du berättar läggs in i arkivet som en uppgift, med ditt namn som källa. Du kan be oss att radera det.",
       "publico_titulo": "Vad som publiceras",
       "publico_1": "Ditt offentliga namn, ditt land om du har valt att visa det, dina godkända bidrag och dina poäng. Din e-postadress och din tidszon publiceras aldrig.",
       "conteo_titulo": "Anonym räkning",
@@ -980,7 +994,8 @@
         "cloudflare": "Dokumentbilder och besöksstatistik utan kakor.",
         "ytdlp": "Privat säkerhetskopia av videorna och deras undertexter.",
         "ffmpeg": "Ljuduttag för taligenkänning."
-      }
+      },
+      "gracias_aportes": "Tack till de personer som har bidragit med uppgifter och dokument till arkivet:"
     }
   },
   "accesibilidad": {
@@ -1209,5 +1224,36 @@
     "entrar": "Gå till Eisteddfod-samlingen",
     "pronto": "Fler samlingar kommer: den walesiska pressen om Y Wladfa, Gorsedd, personer och platser.",
     "pie": "Amgueddfa: alla samlingar"
+  },
+  "mensaje": {
+    "titulo": "Kontakt",
+    "descripcion": "Skriv till arkivet utan att skapa ett konto: berätta om ett namn, ett år eller ett minne från Patagoniens eisteddfodau.",
+    "intro": "Vet du vem som vann en Stol, var en eisteddfod hölls eller vem som syns på ett foto? Berätta det du vet. Du behöver inte skapa något konto.",
+    "intro_2": "Vi läser alla meddelanden. Vi lägger själva in det du berättar i arkivet, med ditt namn.",
+    "caja_titulo": "Berätta här, utan att skapa ett konto",
+    "caja_ayuda": "Skriv det du vet om den här upplagan ({festival}, {year}): ett namn, ett datum, ett minne. Vi lägger själva in det i arkivet, med ditt namn.",
+    "con_cuenta_titulo": "Med ditt konto",
+    "nombre_label": "Ditt namn",
+    "texto_label": "Ditt meddelande",
+    "contacto_label": "Hur vi kan svara dig (frivilligt)",
+    "contacto_ayuda": "En mejladress eller ett telefonnummer, om vi behöver fråga dig något. Det publiceras inte.",
+    "web_label": "Lämna det här fältet tomt",
+    "enviar": "Skicka meddelandet",
+    "enviando": "Skickar…",
+    "gracias": "Tack! Vi har fått ditt meddelande.",
+    "otro": "Skicka ett meddelande till",
+    "privacidad": "Bara de som sköter arkivet läser ditt meddelande. Mer information under",
+    "privacidad_enlace": "Integritet",
+    "otras_titulo": "Andra sätt att skriva till oss",
+    "correo": "Du kan också skriva till oss på den här mejladressen:",
+    "con_cuenta": "Om du hellre lägger in uppgifterna eller laddar upp ett program själv kan du",
+    "con_cuenta_enlace": "bidra med ditt konto",
+    "sin_js": "Det krävs JavaScript för att skicka ett meddelande härifrån. Du kan också skriva till oss på mejladressen längst ner på sidan.",
+    "error": {
+      "nombre": "Skriv ditt namn (mellan 2 och 80 tecken).",
+      "texto": "Skriv ditt meddelande (mellan 10 och 5000 tecken).",
+      "contacto": "Kontaktuppgiften är för lång (högst 200 tecken).",
+      "limite": "Vi har fått många meddelanden i dag och kan inte ta emot fler. Försök igen i morgon, eller skriv till oss på mejladressen längst ner på sidan."
+    }
   }
 }

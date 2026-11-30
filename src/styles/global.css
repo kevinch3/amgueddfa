@@ -444,6 +444,13 @@ fieldset.campo { border: 0; padding: 0; }
 .contrib-msg:empty, .contrib-msg[hidden] { display: none; }
 .contrib-ok { border-left: 4px solid var(--green); background: var(--paper-hi); padding: 0.6rem 0.9rem; font-family: var(--sans); }
 .contrib-ok[hidden] { display: none; }
+/* The message box (components/MensajeForm.astro). */
+.mensaje-form { max-width: 40rem; }
+.mensaje-form[hidden] { display: none; }
+.mensaje-form .campo input[type='text'] { width: 100%; }
+.mensaje-form .btn + p { margin-top: 0.6rem; }
+/* A field no person sees or reaches; robots fill it and are ignored. */
+.trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .contrib-gate { font-family: var(--sans); }
 .tarea-bloque { margin: 0 0 0.75rem; }
 .tarea-q { font-weight: 600; margin: 0 0 0.4rem; }

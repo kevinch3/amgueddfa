@@ -843,9 +843,33 @@ describe('static build', () => {
       'tesseract-ocr', 'astro.build', 'pagefind.app', 'supabase.com', 'pages.github.com', 'github.com/yt-dlp/yt-dlp', 'ffmpeg.org',
     ]) expect(html, s).toContain(s);
     expect(html).toContain('id="videos"');
+    // The thank-you list comes from the approved contributions, so it grows by itself.
+    const names = [...new Set((approved as Contribution[]).map((c) => (c as { display_name?: string }).display_name).filter(Boolean))] as string[];
+    expect(names.length).toBeGreaterThan(0);
+    for (const n of names) expect(html, n).toContain(`<li>${n} <span class="muted">(`);
     expect(read('cy/creditos/index.html')).toContain('Uned Technolegau Iaith');
     expect(read('llms.txt')).toContain('/creditos/');
     expect(read('llms.txt')).toContain('techiaith/whisper-large-ft-cy-en');
+  });
+
+  it('anyone can write without an account: /contacto/ in every language, the box on edition pages, a footer link, /contact forwards', () => {
+    for (const l of ['', 'cy', 'en', 'zh', 'it', 'fr', 'sv']) {
+      const page = readFileSync(join(DIST, l, 'contacto', 'index.html'), 'utf8');
+      expect(page, l).toContain('<form class="mensaje-form" data-mensaje');
+      expect(page, l).toContain(`data-idioma="${l || 'es'}"`);
+      // The hidden field is out of reach of a person: not focusable, not read out.
+      expect(page, l).toMatch(/<div class="trampa" aria-hidden="true">[\s\S]*?<input id="m-web" name="web" type="text" tabindex="-1" autocomplete="off">/);
+      expect(page, l).not.toContain('content="noindex"');
+      const to = `${l ? `/${l}` : ''}/contacto/`;
+      expect(readFileSync(join(DIST, l, 'contact', 'index.html'), 'utf8'), l).toContain(`location.replace("${to}" + location.search + location.hash)`);
+    }
+    const year = read('chubut/2024/index.html');
+    expect(year).toMatch(/<section class="section" id="aportar"[\s\S]*<form class="mensaje-form" data-mensaje data-coleccion="chubut" data-year="2024"/);
+    expect(year.match(/data-mensaje[ >]/g)).toHaveLength(1);
+    for (const f of ['index.html', 'chubut/2024/index.html', '404.html']) expect(read(f), f).toMatch(/href="\/contacto\/?"/);
+    expect(read('sitemap.xml')).toContain('https://amgueddfa.org/contacto/');
+    expect(read('sitemap.xml')).toContain('https://amgueddfa.org/cy/contacto/');
+    expect(read('privacidad/index.html')).toContain('página de Contacto');
   });
 
   it('legal pages exist, are linked from every page footer and the sitemap, and state the licences', () => {

@@ -1,0 +1,45 @@
+---
+/**
+ * The message box: write to the archive without an account (/contacto/ and each
+ * edition page, which passes its edition). One per page. Wired by scripts/mensaje.ts.
+ */
+import { TEXT_MAX } from '../lib/contrib';
+import { locale, t } from '../lib/i18n';
+import { CONTACTO_MAX, NOMBRE_MAX } from '../lib/mensajes';
+import { url } from '../lib/paths';
+
+interface Props { coleccion?: string; year?: number }
+const { coleccion, year } = Astro.props;
+---
+<form class="mensaje-form" data-mensaje data-coleccion={coleccion} data-year={year} data-idioma={locale()} novalidate>
+  <noscript><p class="contrib-msg">{t('mensaje.sin_js')}</p></noscript>
+  <div class="campo">
+    <label for="m-nombre">{t('mensaje.nombre_label')}</label>
+    <input id="m-nombre" name="nombre" type="text" autocomplete="name" maxlength={NOMBRE_MAX} required />
+  </div>
+  <div class="campo">
+    <label for="m-texto">{t('mensaje.texto_label')}</label>
+    <textarea id="m-texto" name="texto" rows="5" maxlength={TEXT_MAX} required></textarea>
+  </div>
+  <div class="campo">
+    <label for="m-contacto">{t('mensaje.contacto_label')}</label>
+    <input id="m-contacto" name="contacto" type="text" autocomplete="off" maxlength={CONTACTO_MAX} aria-describedby="m-contacto-ayuda" />
+    <p class="muted small" id="m-contacto-ayuda">{t('mensaje.contacto_ayuda')}</p>
+  </div>
+  {/* Never seen or reached by a person: a robot that fills it is ignored (enviar_mensaje). */}
+  <div class="trampa" aria-hidden="true">
+    <label for="m-web">{t('mensaje.web_label')}</label>
+    <input id="m-web" name="web" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+  <p class="contrib-msg" data-mensaje-msg role="alert" hidden></p>
+  <button class="btn" type="submit" data-idle={t('mensaje.enviar')} data-busy={t('mensaje.enviando')}>{t('mensaje.enviar')}</button>
+  <p class="muted small">{t('mensaje.privacidad')} <a href={url('privacidad')}>{t('mensaje.privacidad_enlace')}</a>{t('comun.punto')}</p>
+</form>
+<div class="contrib-ok" data-mensaje-ok role="status" tabindex="-1" hidden>
+  <p>{t('mensaje.gracias')}</p>
+  <p><button type="button" class="btn btn-quiet" data-mensaje-otro>{t('mensaje.otro')}</button></p>
+</div>
+
+<script>
+  import '../scripts/mensaje.ts';
+</script>

@@ -30,3 +30,16 @@ export const SITIO: Credito[] = [
   { key: 'ytdlp', nombre: 'yt-dlp', href: 'https://github.com/yt-dlp/yt-dlp', licencia: 'Unlicense' },
   { key: 'ffmpeg', nombre: 'FFmpeg', href: 'https://ffmpeg.org/', licencia: 'LGPL-2.1+' },
 ];
+
+/**
+ * Who contributed to the archive and how much, from the approved contributions: most
+ * first, then by name. The thank-you list on /creditos/ writes itself as people help.
+ */
+export function aportantes(approved: { display_name?: string | null }[]): { nombre: string; n: number }[] {
+  const by = new Map<string, number>();
+  for (const c of approved) {
+    const nombre = (c.display_name ?? '').trim();
+    if (nombre) by.set(nombre, (by.get(nombre) ?? 0) + 1);
+  }
+  return [...by].map(([nombre, n]) => ({ nombre, n })).sort((a, b) => b.n - a.n || a.nombre.localeCompare(b.nombre, 'es'));
+}

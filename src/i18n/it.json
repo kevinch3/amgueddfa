@@ -231,6 +231,7 @@
     "normas": "Accessibilità: obiettivo WCAG 2.2 AA",
     "ultimo_cambio": "Ultima modifica: {cuando}",
     "enlaces": {
+      "contacto": "Contatti",
       "objetivos": "Obiettivi",
       "accesibilidad": "Accessibilità",
       "derechos": "Diritti",
@@ -464,7 +465,8 @@
       "cargar": "Carica dati",
       "restringidos": "Riservati",
       "usuarios": "Utenti",
-      "estadisticas": "Statistiche"
+      "estadisticas": "Statistiche",
+      "mensajes": "Messaggi"
     },
     "filtro_tipo": "Tipo di contributo",
     "todos": "Tutti",
@@ -604,6 +606,17 @@
       "reanclada": "Modifica ri-ancorata.",
       "sin_archivo": "Non siamo riusciti a leggere la trascrizione pubblicata di questo video.",
       "sin_filas": "Non resta nessuna correzione approvata per questo video."
+    },
+    "mensajes": {
+      "ayuda": "Messaggi di persone senza account, dalla pagina Contatti o da un'edizione. Inserisci quello che raccontano in «Carica dati», a nome di chi ha scritto, e segna il messaggio come fatto.",
+      "vacio": "Non ci sono messaggi.",
+      "contacto": "Recapito: {contacto}",
+      "sin_contacto": "Non ha lasciato un recapito.",
+      "desde": "Inviato da",
+      "hecho": "Segna come fatto",
+      "reabrir": "Riporta a nuovo",
+      "nuevo": "Nuovo",
+      "listo": "Fatto"
     }
   },
   "admin_item": {
@@ -931,6 +944,7 @@
       "datos_pais": "Il tuo paese, se scegli di mostrarlo. È pubblico e compare sul tuo profilo e in classifica.",
       "datos_zona": "Il tuo fuso orario, se lo scegli. È privato e serve solo a mostrarti le date.",
       "datos_aportes": "I tuoi contributi (immagini, trascrizioni, dati e ricordi) e i punti che guadagni con essi.",
+      "datos_mensajes": "Se ci scrivi dalla pagina Contatti o dalla pagina di un'edizione: il tuo nome, il recapito che scegli di lasciare e il tuo messaggio. Li legge solo chi amministra l'archivio. Il messaggio non viene pubblicato; quello che ci racconti viene inserito nell'archivio come dato, con il tuo nome come fonte. Puoi chiederci di cancellarlo.",
       "publico_titulo": "Che cosa viene pubblicato",
       "publico_1": "Il tuo nome pubblico, il tuo paese se hai scelto di mostrarlo, i tuoi contributi approvati e i tuoi punti. La tua email e il tuo fuso orario non vengono mai pubblicati.",
       "conteo_titulo": "Conteggi anonimi",
@@ -980,7 +994,8 @@
         "cloudflare": "Immagini dei documenti e statistiche delle visite senza cookie.",
         "ytdlp": "Copia di sicurezza privata dei video e dei loro sottotitoli.",
         "ffmpeg": "Estrazione dell'audio per il riconoscimento vocale."
-      }
+      },
+      "gracias_aportes": "Grazie alle persone che hanno contribuito all'archivio con dati e documenti:"
     }
   },
   "accesibilidad": {
@@ -1209,5 +1224,36 @@
     "entrar": "Vai alla collezione dell'Eisteddfod",
     "pronto": "Seguiranno altre collezioni: la stampa gallese su Y Wladfa, la Gorsedd, persone e luoghi.",
     "pie": "Amgueddfa: tutte le collezioni"
+  },
+  "mensaje": {
+    "titulo": "Contatti",
+    "descripcion": "Scrivi all'archivio senza creare un account: raccontaci un nome, un anno o un ricordo degli Eisteddfod della Patagonia.",
+    "intro": "Sai chi ha vinto una Sedia, dove si è tenuto un Eisteddfod o chi compare in una foto? Raccontaci quello che sai. Non serve creare un account.",
+    "intro_2": "Leggiamo tutti i messaggi. Quello che ci racconti lo inseriamo noi nell'archivio, con il tuo nome.",
+    "caja_titulo": "Raccontacelo qui, senza creare un account",
+    "caja_ayuda": "Scrivi quello che sai di questa edizione ({festival}, {year}): un nome, una data, un ricordo. Lo inseriamo noi nell'archivio, con il tuo nome.",
+    "con_cuenta_titulo": "Con il tuo account",
+    "nombre_label": "Il tuo nome",
+    "texto_label": "Il tuo messaggio",
+    "contacto_label": "Come possiamo risponderti (facoltativo)",
+    "contacto_ayuda": "Un'email o un numero di telefono, nel caso dovessimo chiederti qualcosa. Non viene pubblicato.",
+    "web_label": "Lascia vuoto questo campo",
+    "enviar": "Invia il messaggio",
+    "enviando": "Invio in corso…",
+    "gracias": "Grazie! Abbiamo ricevuto il tuo messaggio.",
+    "otro": "Invia un altro messaggio",
+    "privacidad": "Il tuo messaggio lo legge solo chi amministra l'archivio. Maggiori dettagli in",
+    "privacidad_enlace": "Privacy",
+    "otras_titulo": "Altri modi per scriverci",
+    "correo": "Puoi anche scriverci a questo indirizzo email:",
+    "con_cuenta": "Se preferisci inserire tu i dati o caricare un programma, puoi",
+    "con_cuenta_enlace": "contribuire con il tuo account",
+    "sin_js": "Per inviare il messaggio da qui serve JavaScript. Puoi anche scriverci all'indirizzo email in fondo alla pagina.",
+    "error": {
+      "nombre": "Scrivi il tuo nome (tra 2 e 80 caratteri).",
+      "texto": "Scrivi il tuo messaggio (tra 10 e 5000 caratteri).",
+      "contacto": "Il recapito è troppo lungo (fino a 200 caratteri).",
+      "limite": "Oggi abbiamo ricevuto molti messaggi e non possiamo accettarne altri. Riprova domani, oppure scrivici all'indirizzo email in fondo alla pagina."
+    }
   }
 }

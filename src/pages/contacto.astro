@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import MensajeForm from '../components/MensajeForm.astro';
+import { t } from '../lib/i18n';
+import { url } from '../lib/paths';
+---
+<Base title={t('mensaje.titulo')} description={t('mensaje.descripcion')}>
+  <section class="contacto-pagina measure">
+    <h1>{t('mensaje.titulo')}</h1>
+    <p class="lead">{t('mensaje.intro')}</p>
+    <p>{t('mensaje.intro_2')}</p>
+    <MensajeForm />
+    <h2>{t('mensaje.otras_titulo')}</h2>
+    <p>{t('mensaje.correo')}</p>
+    <p><img src={url('contacto.png')} alt={t('pie.contacto_alt')} width="181" height="24" decoding="async" /></p>
+    <p>{t('mensaje.con_cuenta')} <a href={url('contribuir')}>{t('mensaje.con_cuenta_enlace')}</a>{t('comun.punto')}</p>
+  </section>
+</Base>

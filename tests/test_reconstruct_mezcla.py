@@ -216,11 +216,22 @@ def test_times_counts_the_run_near_the_cut_only():
 
 def test_is_double_rule():
     assert all(_is_double(1, n) for n in (None, 0, 1, 2))  # one word: always, as before
-    assert _is_double(3, 1)
-    assert not any(_is_double(3, n) for n in (None, 0, 2, 5))  # said twice, or no evidence: both lines stay
+    assert all(_is_double(3, n) for n in (None, 0))  # not heard twice in a row, or no long-form text: once
+    assert not _is_double(3, 1) and not _is_double(2, 2)  # heard twice in a row: said twice
 
 
-def test_no_evidence_at_a_cut_keeps_both_lines():
+def test_no_evidence_at_a_cut_joins():
     rows = cut("vamos con la caja de...", "caja de herramientas")
-    assert len(decide(rows, {}, heard("otra cosa distinta", 0.0))) == 2  # heard differently
-    assert len(decide(rows, {}, heard("muy lejos de aquí", 500.0))) == 2  # no words near the cut
+    assert [ln.text for ln in decide(rows, {}, heard("otra cosa distinta", 0.0))] == ["vamos con la caja de herramientas"]
+    assert len(decide(rows, {}, heard("muy lejos de aquí", 500.0))) == 1  # no words near the cut
+
+
+def test_words_twice_nearby_but_not_in_a_row_are_joined():
+    rows = cut("a los jurados, a los...", "a los traductores.")
+    out = decide(rows, {}, heard("a los jurados a los traductores", 0.0))
+    assert [ln.text for ln in out] == ["a los jurados, a los traductores."]
+
+
+def test_music_stamp_is_a_stock_phrase():
+    r = row(words("x x x x x", 3.0, 0.3), words("CC por Antarctica Films Argentina", 3.0, 0.95))
+    assert [ln.src for ln in decide([r], {})] == ["cy"]

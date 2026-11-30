@@ -138,21 +138,21 @@ def _times(gram: list[str], heard: list[tuple[float, str]], lo: float, hi: float
     return sum(ws[n:n + len(gram)] == gram for n in range(len(ws) - len(gram) + 1))
 
 
-def _is_double(k: int, times: int | None) -> bool:
+def _is_double(k: int, twice: int | None) -> bool:
     """Two Spanish lines meet at a cut and the first ends with the k words the second starts with. Is that one
     stretch of speech heard in both clips (True: published once) or words the speaker said twice (False: both
     lines stay as they are)?
 
     Each clip holds CLIP_PAD more than its row on each side and Bangor's row times drift, so the words at a cut are
-    often in both clips (#168). `times` is how often turbo's long-form transcript, which heard the audio in one go,
-    has those k words within HEARD_NEAR s of the cut: 0, 1, 2 or more, or None when it has no words there at all.
+    often in both clips (#168). `twice` is how often turbo's long-form transcript, which heard the audio in one go,
+    has those k words two times in a row within HEARD_NEAR s of the cut (None when it has no words there at all).
 
-    One word is joined whatever the count, as before #168: a lone "de" or "el" is often there twice by chance.
-    Longer runs are joined only when heard once. Heard twice they were said twice, and with no evidence (0 or
-    None: the long-form heard something else, or nothing) both lines stay: a double left in is easier to see and
-    correct than a real repeat merged away.
+    Only that says the speaker repeated them. The words turning up twice nearby does not ("a los jurados, a los
+    traductores"), and neither does the long-form's silence: of 20 such cuts the maintainer listened to, the one
+    real repeat was the one the long-form had twice in a row (2026-11-30). One word is joined whatever it says, as
+    before #168.
     """
-    return k == 1 or times == 1
+    return k == 1 or not twice
 
 
 def _join(lines: list[Line], heard: list[tuple[float, str]] | None = None) -> list[Line]:
@@ -169,7 +169,7 @@ def _join(lines: list[Line], heard: list[tuple[float, str]] | None = None) -> li
                 if heard is not None and ln.src == "whisper_es":
                     k = _repeat(a, b, MAX_REPEAT)
                     gram = [_fold(w) for w in b[:k]]
-                    if k and not _is_double(k, _times(gram, heard, prev.e - HEARD_NEAR, ln.t + HEARD_NEAR)):
+                    if k and not _is_double(k, _times(gram + gram, heard, prev.e - HEARD_NEAR, ln.t + HEARD_NEAR)):
                         k = 0
                 else:
                     k = _repeat(a, b, 1)

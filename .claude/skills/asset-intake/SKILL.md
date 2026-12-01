@@ -72,6 +72,7 @@ Read **sibling items** of the same edition too: a locutores script points to the
 
 **Programa, programa del día, resultados, bases, preliminares**
 1. File it. Build with `python3 -m scripts.build_catalog --only <id> --no-upload`, then a full `--no-upload` run.
+   Its page images reach media.amgueddfa.org only with the media upload in § 4 **Publish**, which nothing else does for you.
 2. Get the text.
    - `.doc`/`.docx`/web: `_html_text(src, keep_breaks=True)` from `scripts/catalog/derive.py`.
    - A PDF with a text layer: `pdftotext -layout`.
@@ -148,6 +149,13 @@ Read **sibling items** of the same edition too: a locutores script points to the
   3. Dry-run the edition's videos, ask if over 50 windows, then run.
 - **Glossary** (`data/glosario.md`): full heard phrases only ("Marley Piu → Marli Pugh", "Alwyn Green → Alwen Green"), never a bare first name.
 - **Publish:** run `npm run build`, `npm test` and `pytest`, then branch → PR → `gh pr merge --squash --subject "…"` after the OK. No AI attribution lines.
+  - **Upload the media of every new public item in the same OK, before the merge.** Neither the merge nor
+    the deploy uploads anything: without this step the page is live with broken images (2026-12-01, PR 218).
+    For each id: `python3 -m scripts.build_catalog --only <id>` (sends just that item's folder to R2;
+    a full run without `--no-upload` mirrors the whole tree and also deletes). Then check
+    `curl -so /dev/null -w '%{http_code}' https://media.amgueddfa.org/media/<id>/p01.webp` and `thumb.webp` give 200.
+  - Don't open or curl those URLs before the upload: Cloudflare caches the 404 for a few minutes, so a
+    request right after the upload can still return 404. Retry with `?x=<random>` to see the bucket itself.
 
 ## Common mistakes
 
@@ -158,6 +166,7 @@ Read **sibling items** of the same edition too: a locutores script points to the
 | Looking for the presenters in the transcription or the locutores script | Neither names them: read the programa del día **source file**, credits block `Locución:` (2007, 2011) |
 | A name the vision model "read" with no card in the frame | It invents names (EQhLqG1fO2o t=1400): only a Tesseract match or a second text counts |
 | `build_catalog --only <id>` as a "check" | It uploads to R2: always `--no-upload` until the OK |
+| Merging a new item without uploading its media | Page live, images 404: `build_catalog --only <id>` for each new public id, in the merge's OK, then curl `media.amgueddfa.org/media/<id>/p01.webp` |
 | `ocr.py` on a list of people | It's public; use private tesseract |
 | Vision-model text loaded alone | Needs Tesseract or a second source |
 | Loading facts after the reconstruction | Facts first, then one re-ask per edition (3–7% of its windows) |

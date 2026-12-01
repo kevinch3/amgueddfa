@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-27T09:32:56+00:00",
+ "generated": "2026-12-01T08:10:19+00:00",
  "items": [
   {
    "id": "84b01d326cbc",
@@ -980,11 +980,11 @@
    "id": "73afebadf114",
    "coleccion": "chubut",
    "fecha": {
-    "year": null,
-    "inferred": true,
-    "undated": true
+    "year": 2008,
+    "inferred": false,
+    "undated": false
    },
-   "tipo": "otros",
+   "tipo": "programa",
    "title": "Tapa programa foto 25",
    "formato": "image",
    "src_path": "Eisteddfod_del_Chubut/_sin_fecha/Tapa_programa_foto_25.jpg",
@@ -1121,7 +1121,7 @@
    "coleccion": "chubut",
    "fecha": {
     "year": 1907,
-    "inferred": true,
+    "inferred": false,
     "undated": false
    },
    "tipo": "otros",
@@ -1226,7 +1226,7 @@
    "coleccion": "chubut",
    "fecha": {
     "year": 1910,
-    "inferred": true,
+    "inferred": false,
     "undated": false
    },
    "tipo": "otros",
@@ -1296,7 +1296,7 @@
    "coleccion": "chubut",
    "fecha": {
     "year": 1912,
-    "inferred": true,
+    "inferred": false,
     "undated": false
    },
    "tipo": "otros",
@@ -2136,7 +2136,7 @@
    "coleccion": "chubut",
    "fecha": {
     "year": 1933,
-    "inferred": true,
+    "inferred": false,
     "undated": false
    },
    "tipo": "otros",
@@ -2521,7 +2521,7 @@
    "coleccion": "chubut",
    "fecha": {
     "year": 1939,
-    "inferred": true,
+    "inferred": false,
     "undated": false
    },
    "tipo": "otros",
@@ -2591,7 +2591,7 @@
    "coleccion": "chubut",
    "fecha": {
     "year": 1942,
-    "inferred": true,
+    "inferred": false,
     "undated": false
    },
    "tipo": "otros",
@@ -2871,7 +2871,7 @@
    "coleccion": "chubut",
    "fecha": {
     "year": 1954,
-    "inferred": true,
+    "inferred": false,
     "undated": false
    },
    "tipo": "otros",
@@ -2967,6 +2967,76 @@
    "page_size": [
     675,
     1200
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "33852639b1be",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 1954,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Semana de Trelew 1954 programa pags 1-4",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/1954/Otros/Semana_de_Trelew_1954_programa_pags_1-4.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Meirion Griffiths (programa impreso, 1954)",
+   "retrieved": "2026-12-01",
+   "note_public": "Programa de la «Semana de Trelew», 20 de noviembre de 1954 en adelante (Comisión Territorial de Cultura, Chubut), páginas 1 a 4: dedicatoria a la memoria de Lewis Jones, autoridades y comisión.",
+   "rights": "Comisión Territorial de Cultura del Chubut (1954) · foto de la página impresa",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "33852639b1be/thumb.webp",
+   "page_paths": [
+    "33852639b1be/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    973
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "ee998b4c514a",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 1954,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Semana de Trelew 1954 programa pags 5-8",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/1954/Otros/Semana_de_Trelew_1954_programa_pags_5-8.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Meirion Griffiths (programa impreso, 1954)",
+   "retrieved": "2026-12-01",
+   "note_public": "Programa de la «Semana de Trelew», 1954, páginas 5 a 8: actos del sábado 20 al lunes 22 de noviembre, con la Gymanfa Ganu en el Salón San David.",
+   "rights": "Comisión Territorial de Cultura del Chubut (1954) · foto de la página impresa",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "ee998b4c514a/thumb.webp",
+   "page_paths": [
+    "ee998b4c514a/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    895
    ],
    "text_excerpt": null,
    "table": null

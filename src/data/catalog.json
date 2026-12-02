@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01T08:47:34+00:00",
+ "generated": "2026-12-02T09:31:18+00:00",
  "items": [
   {
    "id": "84b01d326cbc",
@@ -7576,6 +7576,1406 @@
    "thumb": null,
    "page_paths": [],
    "page_size": null,
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "4d041c6e2a15",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Cantante con guitarra y batería",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Cantante_con_guitarra_y_batería.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "Una cantante con guitarra y batería en la competencia de música popular.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "4d041c6e2a15/thumb.webp",
+   "page_paths": [
+    "4d041c6e2a15/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "3e8d933432ca",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Ceremonia de la Corona: aplausos al poeta",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Ceremonia_de_la_Corona:_aplausos_al_poeta.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "La Gorsedd y las autoridades aplauden al poeta coronado.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "3e8d933432ca/thumb.webp",
+   "page_paths": [
+    "3e8d933432ca/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "b2c7afb7e568",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Ceremonia de la Corona: danza con pañuelos",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Ceremonia_de_la_Corona:_danza_con_pañuelos.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "Una pareja baila con pañuelos ante el poeta coronado y la Gorsedd.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "b2c7afb7e568/thumb.webp",
+   "page_paths": [
+    "b2c7afb7e568/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "c241e6dcb711",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Ceremonia de la Corona: el poeta coronado",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Ceremonia_de_la_Corona:_el_poeta_coronado.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "El poeta premiado, con la corona puesta, sonríe sentado en el sillón tallado; a su lado, una niña lo mira.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "c241e6dcb711/thumb.webp",
+   "page_paths": [
+    "c241e6dcb711/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "1d2e68652ebb",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Ceremonia de la Corona: la corona en el almohadón",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Ceremonia_de_la_Corona:_la_corona_en_el_almohadón.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "Una mujer con capa roja de nudos celtas lleva la corona en un almohadón durante la ceremonia de la Corona, premio a la poesía en castellano.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "1d2e68652ebb/thumb.webp",
+   "page_paths": [
+    "1d2e68652ebb/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "821087855e58",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Ceremonia de la Corona: la salida",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Ceremonia_de_la_Corona:_la_salida.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "El poeta coronado se retira del escenario junto a miembros de la Gorsedd.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "821087855e58/thumb.webp",
+   "page_paths": [
+    "821087855e58/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "89130a070431",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Ceremonia del Sillón: el poeta en el sillón",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Ceremonia_del_Sillón:_el_poeta_en_el_sillón.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "El poeta premiado sentado en el sillón tallado, aplaudido por la Gorsedd y las autoridades.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "89130a070431/thumb.webp",
+   "page_paths": [
+    "89130a070431/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "1aaa151d1784",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Ceremonia del Sillón: el poeta en el sillón tallado",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Ceremonia_del_Sillón:_el_poeta_en_el_sillón_tallado.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "El poeta premiado, pensativo, en el sillón tallado al final de la ceremonia.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "1aaa151d1784/thumb.webp",
+   "page_paths": [
+    "1aaa151d1784/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "2dc0cb9227f1",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Ceremonia del Sillón: el ramo de flores",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Ceremonia_del_Sillón:_el_ramo_de_flores.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "El poeta premiado recibe un ramo de flores, rodeado por la Gorsedd.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "2dc0cb9227f1/thumb.webp",
+   "page_paths": [
+    "2dc0cb9227f1/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "042b9455f8d2",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Ceremonia del Sillón: la danza de las flores",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Ceremonia_del_Sillón:_la_danza_de_las_flores.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "Niñas con coronas de flores y vestidos lila cruzan el escenario en la danza de las flores.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "042b9455f8d2/thumb.webp",
+   "page_paths": [
+    "042b9455f8d2/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "7d3c70bb2471",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Ceremonia del Sillón: la espada en alto",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Ceremonia_del_Sillón:_la_espada_en_alto.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "Se alza la espada de la Gorsedd sobre el sillón, en el momento central de la ceremonia.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "7d3c70bb2471/thumb.webp",
+   "page_paths": [
+    "7d3c70bb2471/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "1bf012dfe93b",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Ceremonia del Sillón: la Gorsedd en el escenario",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Ceremonia_del_Sillón:_la_Gorsedd_en_el_escenario.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "Los miembros de la Gorsedd, con sus túnicas, ocupan el escenario para la ceremonia del Sillón (Cadair), premio a la poesía en galés.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "1bf012dfe93b/thumb.webp",
+   "page_paths": [
+    "1bf012dfe93b/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "c6ea9cc2c3f0",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Ceremonia del Sillón: las niñas de la danza de las flores",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Ceremonia_del_Sillón:_las_niñas_de_la_danza_de_las_flores.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "Las niñas de la danza de las flores, arrodilladas en ronda frente a las autoridades y la Gorsedd.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "c6ea9cc2c3f0/thumb.webp",
+   "page_paths": [
+    "c6ea9cc2c3f0/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "c306d04e4ed0",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Ceremonia del Sillón: lectura ante el micrófono",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Ceremonia_del_Sillón:_lectura_ante_el_micrófono.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "Una integrante de la Gorsedd lee ante el micrófono durante la ceremonia del Sillón.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "c306d04e4ed0/thumb.webp",
+   "page_paths": [
+    "c306d04e4ed0/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "9f3986ddc9e1",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Ceremonia del Sillón: solista con túnica",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Ceremonia_del_Sillón:_solista_con_túnica.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "Un solista con túnica de la Gorsedd canta ante el poeta premiado.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "9f3986ddc9e1/thumb.webp",
+   "page_paths": [
+    "9f3986ddc9e1/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "648b2282014b",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Ceremonia del Sillón: túnica blanca y tocado dorado",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Ceremonia_del_Sillón:_túnica_blanca_y_tocado_dorado.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "Un miembro de la Gorsedd con túnica blanca y tocado dorado, junto al piano, durante la ceremonia del Sillón.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "648b2282014b/thumb.webp",
+   "page_paths": [
+    "648b2282014b/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "a874a34cc67e",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Ceremonia del Sillón: vista general del escenario",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Ceremonia_del_Sillón:_vista_general_del_escenario.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "Vista general de la ceremonia del Sillón, con luces proyectadas y el lema «Y Gwir yn erbyn y Byd / La verdad ante el mundo».",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "a874a34cc67e/thumb.webp",
+   "page_paths": [
+    "a874a34cc67e/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "122644bc337b",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Conjunto juvenil de cuerdas y guitarras",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Conjunto_juvenil_de_cuerdas_y_guitarras.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "Un conjunto juvenil de violines, guitarras, violonchelo y contrabajo al comienzo de la sesión de la noche.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "122644bc337b/thumb.webp",
+   "page_paths": [
+    "122644bc337b/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "6fc7d9279af6",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Conjunto vocal femenino",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Conjunto_vocal_femenino.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "Un conjunto vocal femenino acompañado al piano, junto a la bandera de Gales.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "6fc7d9279af6/thumb.webp",
+   "page_paths": [
+    "6fc7d9279af6/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "b830ef59d86a",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Coro con fajas tejidas",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Coro_con_fajas_tejidas.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "Un coro vestido de negro con fajas tejidas, con su director y el pianista.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "b830ef59d86a/thumb.webp",
+   "page_paths": [
+    "b830ef59d86a/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "12758a0ef393",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Coro con pañuelos rojos bajo el lema",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Coro_con_pañuelos_rojos_bajo_el_lema.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "Un coro con pañuelos rojos, piano y armonio, bajo el lema bilingüe y la bandera de Gales.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "12758a0ef393/thumb.webp",
+   "page_paths": [
+    "12758a0ef393/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "92217578997c",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Coro con pañuelos verde agua",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Coro_con_pañuelos_verde_agua.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "Un coro mixto con pañuelos verde agua, acompañado al piano por una pianista.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "92217578997c/thumb.webp",
+   "page_paths": [
+    "92217578997c/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "86659edc0301",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Coro con remeras celestes",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Coro_con_remeras_celestes.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "Un coro numeroso con remeras celestes, con su director y el pianista, durante la sesión de la tarde.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "86659edc0301/thumb.webp",
+   "page_paths": [
+    "86659edc0301/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "0ee07098c3f7",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Coro de niños",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Coro_de_niños.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "Un coro de niños con su directora, el piano y el arpa, poco antes de la ceremonia del Sillón.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "0ee07098c3f7/thumb.webp",
+   "page_paths": [
+    "0ee07098c3f7/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "053d1ab6668c",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Coro femenino con arpa",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Coro_femenino_con_arpa.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "Un coro de mujeres junto al piano, el arpa y la bandera de Gales.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "053d1ab6668c/thumb.webp",
+   "page_paths": [
+    "053d1ab6668c/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "27477cb6018a",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Coro juvenil con remeras grises",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Coro_juvenil_con_remeras_grises.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "Un coro juvenil con remeras grises y su director, en la madrugada del domingo.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "27477cb6018a/thumb.webp",
+   "page_paths": [
+    "27477cb6018a/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "6c6b0443039e",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Coro masculino",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Coro_masculino.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "Un coro masculino con su director y el pianista, sesión de la noche.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "6c6b0443039e/thumb.webp",
+   "page_paths": [
+    "6c6b0443039e/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "cf34bc63a758",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Coro mixto cerca de la medianoche",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Coro_mixto_cerca_de_la_medianoche.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "Un coro mixto numeroso con su director y el pianista, poco antes de la medianoche.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "cf34bc63a758/thumb.webp",
+   "page_paths": [
+    "cf34bc63a758/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "068feacb5501",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Coro mixto con niños, noche",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Coro_mixto_con_niños,_noche.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "Un coro mixto de adultos y niños con su directora, bajo el lema completo del Eisteddfod.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "068feacb5501/thumb.webp",
+   "page_paths": [
+    "068feacb5501/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "db29cf5e2139",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Coro mixto con pañuelos rojos",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Coro_mixto_con_pañuelos_rojos.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "Un coro mixto con pañuelos rojos en la madrugada del domingo.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "db29cf5e2139/thumb.webp",
+   "page_paths": [
+    "db29cf5e2139/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "96988cb8f9ba",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Coro mixto en competencia, tarde",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Coro_mixto_en_competencia,_tarde.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "Un coro mixto canta frente al piano, bajo el lema del Eisteddfod.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "96988cb8f9ba/thumb.webp",
+   "page_paths": [
+    "96988cb8f9ba/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "f8bc0a4bb0f5",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Danza folklórica en ronda",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Danza_folklórica_en_ronda.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "Un grupo de danza folklórica baila en ronda bajo luz verde.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "f8bc0a4bb0f5/thumb.webp",
+   "page_paths": [
+    "f8bc0a4bb0f5/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "b12ff3a282eb",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Danza folklórica galesa con trajes tradicionales",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Danza_folklórica_galesa_con_trajes_tradicionales.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "Bailarines con chales, cofias y delantales tradicionales galeses en la competencia de danza folklórica.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "b12ff3a282eb/thumb.webp",
+   "page_paths": [
+    "b12ff3a282eb/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "20bbbdb06e77",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Entrega de premios en el atril",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Entrega_de_premios_en_el_atril.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "Entrega de premios en el atril durante la sesión de la noche.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "20bbbdb06e77/thumb.webp",
+   "page_paths": [
+    "20bbbdb06e77/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "be130ffa7a3a",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Grupo de música popular",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Grupo_de_música_popular.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "Un grupo de música popular con voz, bajo, guitarra y piano.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "be130ffa7a3a/thumb.webp",
+   "page_paths": [
+    "be130ffa7a3a/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "357f023ee264",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Homenaje: entrega de una placa",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Homenaje:_entrega_de_una_placa.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "Entrega de una placa en uno de los homenajes que cerraron la jornada.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "357f023ee264/thumb.webp",
+   "page_paths": [
+    "357f023ee264/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "e0837dcf6dde",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Homenaje: un abrazo",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Homenaje:_un_abrazo.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "Un abrazo en el escenario durante un homenaje con entrega de placas, al cierre de la jornada.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "e0837dcf6dde/thumb.webp",
+   "page_paths": [
+    "e0837dcf6dde/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "7642f5355418",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "La mesa del jurado",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/La_mesa_del_jurado.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "El jurado sigue la competencia desde su mesa iluminada con lámparas; detrás, un camarógrafo filma la sesión.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "7642f5355418/thumb.webp",
+   "page_paths": [
+    "7642f5355418/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "7e3a1bfe16e0",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Público en la sesión de la tarde",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Público_en_la_sesión_de_la_tarde.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "El público llena las tribunas y las primeras filas durante la sesión de la tarde del sábado.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "7e3a1bfe16e0/thumb.webp",
+   "page_paths": [
+    "7e3a1bfe16e0/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "c1ed08b38d71",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Recitación en el escenario",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/Recitación_en_el_escenario.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "Una recitadora en el escenario, junto a la bandera de Gales.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "c1ed08b38d71/thumb.webp",
+   "page_paths": [
+    "c1ed08b38d71/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
    "text_excerpt": null,
    "table": null
   },

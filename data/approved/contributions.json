@@ -7245,6 +7245,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "be2bc0f4-5fb0-49d5-9050-071667f2af34",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1954,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa de la Semana de Trelew 1954 (archivo, aportado por Meirion Griffiths): https://amgueddfa.org/eisteddfod/item/ee998b4c514a/",
+      "lote": "a8255ccc-9da5-4bfb-8211-3636e37bf9b1",
+      "value": "Gymanfa Ganu (festival de canto) el domingo 21 de noviembre de 1954, 18:30, en el Salón San David, Trelew, dentro de la Semana de Trelew."
+    },
+    "created_at": "2026-12-01T08:28:20.960984+00:00",
+    "reviewed_at": "2026-12-01T08:28:20.960984+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "befa21f0-f5e4-413b-b53c-e11255b409ce",
     "type": "fact",
     "coleccion": "trevelin",

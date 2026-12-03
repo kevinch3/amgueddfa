@@ -24,7 +24,7 @@ def test_bangor_marks_english_and_keeps_the_spoken_number():
 def test_chat_line_from_patagonia():
     line = "wel mae o (y)n dweud bueno@s:spa xxx &=laugh no@s:cym&spa [/] dw i (.) New_York . \x15123_456\x15"
     assert tagged(line, "chat") == [
-        ("wel", "cy"), ("mae", "cy"), ("o", "cy"), ("n", "cy"), ("dweud", "cy"), ("bueno", "es"),
+        ("wel", "cy"), ("mae", "cy"), ("o'n", "cy"), ("dweud", "cy"), ("bueno", "es"),
         ("no", None), ("dw", "cy"), ("i", "cy"), ("new", "cy"), ("york", "cy")]
 
 
@@ -40,3 +40,8 @@ def test_chat_scoped_words_keep_their_words():
 def test_unknown_style():
     with pytest.raises(ValueError):
         tokens("x", "other")
+
+
+def test_a_clitic_written_apart_is_the_same_word_as_written_joined():
+    assert tokens("mae 'n dda i 'r plant") == tokens("mae’n dda i'r plant") == ["mae'n", "dda", "i'r", "plant"]
+    assert tokens("ma' 'na ddrws") == ["ma", "na", "ddrws"]

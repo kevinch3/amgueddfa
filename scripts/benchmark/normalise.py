@@ -17,6 +17,7 @@ STYLES = ("plain", "bangor", "chat")
 
 _APOS = str.maketrans({"’": "'", "‘": "'", "`": "'", "´": "'"})
 _WORD = re.compile(r"[^\W\d_]+(?:'[^\W\d_]+)*'?|\d+")
+_CLITIC = re.compile(r"(?<=[^\W\d_])\s+'(?=(?:r|n|i|w|m|u|th|ch)\b)")   # Bangor's model writes "mae 'n" for "mae'n"
 _SQUARE = re.compile(r"\[[^\]]*\]")
 _ANGLE_TAG = re.compile(r"<[^<>\s]*>")           # <chwerthin>, <anadlu>: one token, no spaces
 _BRACES = re.compile(r"\{([^{}|]*)\|[^{}]*\}")    # {dau|2} -> dau (what was said)
@@ -25,12 +26,13 @@ _STARS = re.compile(r"\*([^*]*)\*")
 _CHAT_BULLET = re.compile(r"\x15[^\x15]*\x15")
 _CHAT_PRECODE = re.compile(r"\[-\s*(\w+)\]")
 _CHAT_DROP = re.compile(r"(?<!\S)&\S+|(?<!\S)\+\S*|\b(?:xxx|yyy|www)\b|\(\.+\)|\(\d[\d.:]*\)")
+_CHAT_Y = re.compile(r"(?<=\w)\s+\(y\)(?=[nr]\b)")   # "o (y)n" is said, and written by the models, "o'n"
 _CHAT_OMITTED = re.compile(r"\([^()\s]*\)")       # (be)cause -> cause
 _CHAT_LANG = {"spa": "es", "cym": "cy", "eng": "en"}
 
 
 def _words(text: str) -> list[str]:
-    text = unicodedata.normalize("NFC", text).translate(_APOS).lower()
+    text = _CLITIC.sub("'", unicodedata.normalize("NFC", text).translate(_APOS).lower())
     return [w.strip("'") for w in _WORD.findall(text) if w.strip("'")]
 
 
@@ -60,7 +62,7 @@ def tagged(text: str, style: str = "plain", lang: str | None = None) -> list[tup
     # CHAT main tier
     text, base = _chat_default(_CHAT_BULLET.sub(" ", text), lang or "cy")
     text = _CHAT_DROP.sub(" ", _SQUARE.sub(" ", text))
-    text = _CHAT_OMITTED.sub("", text).replace("<", " ").replace(">", " ")
+    text = _CHAT_OMITTED.sub("", _CHAT_Y.sub("'", text)).replace("<", " ").replace(">", " ")
     out = []
     for raw in text.split():
         word, _, mark = raw.partition("@")

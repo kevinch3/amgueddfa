@@ -23,17 +23,38 @@ def rows(cy_segments: list[dict], es_words: list[list]) -> list[dict]:
     out = []
     for ln, lo, hi in zip(lines, [float("-inf")] + cuts, cuts + [float("inf")]):
         ws = [w for w in es_words if lo <= (w[0] + w[1]) / 2 < hi]
-        out.append({"s": ln[0][0], "e": ln[-1][1], "cy": " ".join(w[2] for w in ln), "cy_p": mean_p(ln),
+        # no "s"/"e": the row's share has no edge, so no turbo word between two lines is lost at a cut
+        out.append({"s": None, "e": None, "cy": " ".join(w[2] for w in ln), "cy_p": mean_p(ln),
                     "cy_words": ln, "es": " ".join(w[2] for w in ws), "es_p": mean_p(ws), "es_words": ws})
     return out
 
 
-def parallel(cy_segments: list[dict], es_words: list[list]) -> list[Line]:
+SCRAP = 3   # words
+
+
+def tidy(rs: list[dict]) -> list[dict]:
+    """The fixing layer, before the choice. Bangor writes a word or two over a pause or a breath in Spanish
+    speech ("acw", "ei chysgu") where turbo heard nothing. A row of fewer than SCRAP Bangor words with no
+    turbo word in its time, whose neighbours turbo hears more surely than Bangor, is dropped. A short Welsh
+    line that turbo also heard ("Bore da"), or one beside Welsh, stays."""
+    def spanish(r):
+        return bool(r["es_words"]) and r["es_p"] > r["cy_p"]
+
+    out = []
+    for k, r in enumerate(rs):
+        near = [rs[j] for j in (k - 1, k + 1) if 0 <= j < len(rs)]
+        if len(r["cy_words"]) < SCRAP and not r["es_words"] and near and all(spanish(n) for n in near):
+            continue
+        out.append(r)
+    return out
+
+
+def parallel(cy_segments: list[dict], es_words: list[list], fix: bool = True) -> list[Line]:
     """The chosen lines. Where Bangor heard nothing at all, turbo's words stand alone (when usable)."""
     rs = rows(cy_segments, es_words)
     if not rs:
         return [_es(es_words)] if es_words and _usable(es_words) else []
-    return decide(rs, {})
+    return decide(tidy(rs) if fix else rs, {})
 
 
 def timed(lines: list[Line]) -> list[Word]:

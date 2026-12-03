@@ -23,7 +23,7 @@ from pathlib import Path
 from scripts.benchmark.normalise import tagged, tokens
 from scripts.benchmark.score import Count, count, count_after_switch
 
-CANDIDATES = ("bangor", "turbo", "turbo-told", "funnel")
+CANDIDATES = ("bangor", "turbo", "turbo-told", "funnel", "parallel")
 SR = 16000
 
 
@@ -88,9 +88,14 @@ def _text(segs) -> str:
     return " ".join(s.text.strip() for s in segs if s.text.strip())
 
 
+GLOS = "+glos"   # a candidate named "funnel+glos" hears its video's glossary as a hint
+
+
 def run(manifest: Path, out: Path, only: list[str], compute_type: str = "int8",
-        extra: dict[str, str] | None = None) -> None:
-    """`extra` adds candidates of our own: name -> a CTranslate2 model folder, run with the language guessed."""
+        extra: dict[str, str] | None = None, glossary: Path | None = None) -> None:
+    """`extra` adds candidates of our own: name -> a CTranslate2 model folder, run with the language guessed.
+    `glossary` is the file scripts.benchmark.glossary writes (video id -> terms), for the "+glos" candidates."""
+    from scripts.benchmark.glossary import hint, video_of
     from faster_whisper import WhisperModel, decode_audio
     from scripts.colab import pase_mezcla as pm
     from scripts.reconstruct.mezcla import decide
@@ -105,41 +110,55 @@ def run(manifest: Path, out: Path, only: list[str], compute_type: str = "int8",
             models[name] = WhisperModel(name, device="cuda", compute_type=compute_type)
         return models[name]
 
-    def plain(name, audio, lang):
+    terms = json.loads(glossary.read_text(encoding="utf-8")) if glossary else {}
+
+    def plain(name, audio, lang, hot):
         segs, info = model(name).transcribe(audio, language=lang, beam_size=5, vad_filter=False,
-                                            condition_on_previous_text=False)
+                                            condition_on_previous_text=False, hotwords=hot)
         return {"text": _text(list(segs)), "detected": info.language}
 
-    def funnel(audio):
-        chosen = decide(pm.es_lines(model(pm.ES_MODEL), audio, pm.cy_words(model(pm.CY_MODEL), audio)), {})
+    def funnel(audio, hot):
+        cy = pm.cy_words(model(pm.CY_MODEL), audio, hot)
+        chosen = decide(pm.es_lines(model(pm.ES_MODEL), audio, cy, hot), {})
         return {"text": " ".join(ln.text for ln in chosen), "sides": [ln.lang for ln in chosen]}
 
-    for cand in only:
-        f = out / f"{cand}.jsonl"
+    def both(audio, hot):   # the funnel with the two models in parallel (scripts.benchmark.funnel)
+        from scripts.benchmark.funnel import parallel
+        cy = pm.cy_words(model(pm.CY_MODEL), audio, hot)
+        es = [w for s in pm.es_words(model(pm.ES_MODEL), audio, hot) for w in s["words"]]
+        chosen = parallel(cy, es)
+        return {"text": " ".join(ln.text for ln in chosen), "sides": [ln.lang for ln in chosen]}
+
+    for name in only:
+        cand = name.removesuffix(GLOS)
+        f = out / f"{name}.jsonl"
         done = {h["id"] for h in read_rows(f)} if f.exists() else set()
         todo = [r for r in rows if r["id"] not in done]
-        pm.log(f"{cand}: {len(todo)} clips to do")
+        pm.log(f"{name}: {len(todo)} clips to do")
         with f.open("a", encoding="utf-8") as fh:
             for n, r in enumerate(todo, 1):
                 audio = decode_audio(str(manifest.parent / r["audio"]), sampling_rate=SR)
+                hot = (hint(terms.get(video_of(r["id"]), [])) or None) if name.endswith(GLOS) else None
                 t0 = time.time()
                 if extra and cand in extra:
-                    h = plain(extra[cand], audio, None)
+                    h = plain(extra[cand], audio, None, hot)
                 elif cand == "bangor":
-                    h = plain(pm.CY_MODEL, audio, "cy")
+                    h = plain(pm.CY_MODEL, audio, "cy", hot)
                 elif cand == "turbo":
-                    h = plain(pm.ES_MODEL, audio, None)
+                    h = plain(pm.ES_MODEL, audio, None, hot)
                 elif cand == "turbo-told":
                     if r["lang"] == "mix":
                         continue
-                    h = plain(pm.ES_MODEL, audio, r["lang"])
+                    h = plain(pm.ES_MODEL, audio, r["lang"], hot)
+                elif cand == "parallel":
+                    h = both(audio, hot)
                 else:
-                    h = funnel(audio)
+                    h = funnel(audio, hot)
                 h.update(id=r["id"], work=round(time.time() - t0, 3), audio=round(len(audio) / SR, 2))
                 fh.write(json.dumps(h, ensure_ascii=False) + "\n")
                 fh.flush()
                 if n % 100 == 0:
-                    pm.log(f"{cand}: {n} of {len(todo)}")
+                    pm.log(f"{name}: {n} of {len(todo)}")
     pm.log("done")
 
 
@@ -151,9 +170,10 @@ def main() -> int:
     ap.add_argument("--only", nargs="+", default=list(CANDIDATES))
     ap.add_argument("--model", nargs="*", default=[], metavar="NAME=PATH", help="a model of our own to run")
     ap.add_argument("--csv", type=Path)
+    ap.add_argument("--glossary", type=Path, help='video id -> terms, for candidates named "<candidate>+glos"')
     a = ap.parse_args()
     if a.cmd == "run":
-        run(a.manifest, a.out, a.only, extra=dict(m.split("=", 1) for m in a.model))
+        run(a.manifest, a.out, a.only, extra=dict(m.split("=", 1) for m in a.model), glossary=a.glossary)
         return 0
     for t in report(a.manifest, a.out, a.csv):
         print("\t".join(str(t[k]) for k in t))

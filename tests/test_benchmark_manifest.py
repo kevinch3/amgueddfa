@@ -26,3 +26,11 @@ def test_chat_clips_join_neighbours_and_cut_at_silence_and_length():
 
 def test_pick_is_the_same_every_time():
     assert pick(1000, 5) == pick(1000, 5) and len(pick(3, 5)) == 3
+
+
+def test_looped_text_and_wordless_singing_are_unfit_for_the_test_set():
+    from scripts.benchmark.build_manifest import unfit
+    assert unfit("ac yn neall gwybod, " + "ac en ea llgwibod, " * 6) == "loop"
+    assert unfit("La la la la, la, la la la, reddwydion o fy mwla dros y llu") == "sung"
+    assert unfit("Ag am y tro olaf, os yw breuddwyd yn bresennol yn y neuadd") is None
+    assert unfit("sí, sí, sí, muchas gracias, muchas gracias a todos") is None

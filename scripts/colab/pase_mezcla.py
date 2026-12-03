@@ -57,9 +57,9 @@ def _words(seg, offset=0.0):
             for w in (seg.words or [])]
 
 
-def _run(model, audio, lang):
+def _run(model, audio, lang, hotwords=None):
     segs, _ = model.transcribe(audio, language=lang, beam_size=5, vad_filter=False,
-                               condition_on_previous_text=False, word_timestamps=True)
+                               condition_on_previous_text=False, word_timestamps=True, hotwords=hotwords)
     return list(segs)
 
 
@@ -73,26 +73,26 @@ def load_audio(path, until=None):
         return decode_audio(str(wav), sampling_rate=SR)
 
 
-def cy_words(model, audio):
+def cy_words(model, audio, hotwords=None):
     return [{"s": round(s.start, 2), "e": round(s.end, 2), "text": s.text.strip(), "lp": round(s.avg_logprob, 3),
              "ns": round(s.no_speech_prob, 3), "cr": round(s.compression_ratio, 2), "words": _words(s)}
-            for s in _run(model, audio, "cy") if s.text.strip()]
+            for s in _run(model, audio, "cy", hotwords) if s.text.strip()]
 
 
-def es_lines(model, audio, segments):
+def es_lines(model, audio, segments, hotwords=None):
     rows = []
     for seg in segments:
         for ln in split_lines(seg["words"]):
             a, b = max(0.0, ln[0][0] - PAD), ln[-1][1] + PAD
-            ws = [w for s in _run(model, audio[int(a * SR):int(b * SR)], "es") for w in _words(s, a)]
+            ws = [w for s in _run(model, audio[int(a * SR):int(b * SR)], "es", hotwords) for w in _words(s, a)]
             rows.append({"s": ln[0][0], "e": ln[-1][1], "cy": " ".join(w[2] for w in ln), "cy_p": mean_p(ln),
                          "cy_words": ln, "es": " ".join(w[2] for w in ws), "es_p": mean_p(ws), "es_words": ws})
     return rows
 
 
-def es_words(model, audio):
+def es_words(model, audio, hotwords=None):
     return [{"s": round(s.start, 2), "e": round(s.end, 2), "text": s.text.strip(), "lp": round(s.avg_logprob, 3),
-             "words": _words(s)} for s in _run(model, audio, "es") if s.text.strip()]
+             "words": _words(s)} for s in _run(model, audio, "es", hotwords) if s.text.strip()]
 
 
 def write(path, doc):

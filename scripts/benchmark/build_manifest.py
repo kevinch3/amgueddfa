@@ -123,13 +123,33 @@ def patagonia(corpus: Path, out: Path, clips: int) -> list[dict]:
     return rows
 
 
+REPEATS = 4   # times in a row
+
+
+def unfit(text: str) -> str | None:
+    """Why an accepted clip cannot be test material: its text is a recogniser's loop (the same three words
+    again and again) or wordless singing ("la la la la"). Such text was accepted by mistake: nobody says it."""
+    from collections import Counter
+    from scripts.benchmark.normalise import tokens
+    ws = tokens(text)
+    if any(len(set(ws[i:i + REPEATS])) == 1 for i in range(len(ws) - REPEATS + 1)):
+        return "sung"
+    if ws and max(Counter(zip(ws, ws[1:], ws[2:])).values(), default=0) >= REPEATS:
+        return "loop"
+    return None
+
+
 def ours(reviews: Path, audio_dir: Path, out: Path) -> list[dict]:
-    """The clips accepted on the review page (one JSON file per decision, as the page's store gives them)."""
+    """The clips accepted on the review page (one JSON file per decision, as the page's store gives them).
+    Accepted clips whose text is a loop or wordless singing are left out and named on the way."""
     rows = []
     for f in sorted(reviews.glob("*.json")):
         d = json.loads(f.read_text(encoding="utf-8"))
         d = d.get("data", d)
         if d.get("status") != "ok" or not d.get("text"):
+            continue
+        if unfit(d["text"]):
+            print(f"left out ({unfit(d['text'])}): {f.stem}")
             continue
         src = next(iter(audio_dir.glob(f"{d['video']}.*")), None)
         if src is None:

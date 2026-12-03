@@ -100,7 +100,8 @@ def main() -> None:
         labels = []
         for r in rows:
             tok.set_prefix_tokens(language=r["token"], task="transcribe", predict_timestamps=False)
-            labels.append(tok(r["text"]).input_ids[:MAX_LABELS])
+            # the model puts the start token in front itself, so it must not be in the labels too
+            labels.append(tok(r["text"]).input_ids[1:MAX_LABELS])
         width = max(map(len, labels))
         lab = torch.full((len(labels), width), -100, dtype=torch.long)
         for i, ids in enumerate(labels):

@@ -60,15 +60,19 @@ def score(rows: list[dict], hyps: dict[str, dict]) -> dict[str, dict]:
 def report(manifest: Path, out: Path, csv_path: Path | None) -> list[dict]:
     rows = read_rows(manifest)
     table = []
-    for cand in CANDIDATES:
-        f = out / f"{cand}.jsonl"
-        if not f.exists():
+    from scripts.benchmark.stream_eval import delay_stats
+    set_of = {r["id"]: r["set"] for r in rows}
+    for f in sorted(out.glob("*.jsonl")):          # every candidate that has run, live runs included
+        if f.resolve() == manifest.resolve():
             continue
-        for name, s in score(rows, {h["id"]: h for h in read_rows(f)}).items():
+        cand, hyps = f.stem, {h["id"]: h for h in read_rows(f)}
+        for name, s in score(rows, hyps).items():
             pct = lambda c: None if c.wer is None else round(100 * c.wer, 1)
+            delays = [d for h in hyps.values() if set_of.get(h["id"]) == name for d in h.get("delays", [])]
             table.append({"set": name, "candidate": cand, "clips": s["clips"], "words": s["all"].words,
                           "wer": pct(s["all"]), "switch_words": s["switch"].words, "switch_wer": pct(s["switch"]),
-                          "speed": round(s["work"] / s["audio"], 3) if s["audio"] else None})
+                          "speed": round(s["work"] / s["audio"], 3) if s["audio"] else None,
+                          **delay_stats(delays)})
     table.sort(key=lambda t: (t["set"], t["candidate"]))
     if csv_path and table:
         with csv_path.open("w", newline="", encoding="utf-8") as f:
@@ -84,7 +88,9 @@ def _text(segs) -> str:
     return " ".join(s.text.strip() for s in segs if s.text.strip())
 
 
-def run(manifest: Path, out: Path, only: list[str], compute_type: str = "int8") -> None:
+def run(manifest: Path, out: Path, only: list[str], compute_type: str = "int8",
+        extra: dict[str, str] | None = None) -> None:
+    """`extra` adds candidates of our own: name -> a CTranslate2 model folder, run with the language guessed."""
     from faster_whisper import WhisperModel, decode_audio
     from scripts.colab import pase_mezcla as pm
     from scripts.reconstruct.mezcla import decide
@@ -117,7 +123,9 @@ def run(manifest: Path, out: Path, only: list[str], compute_type: str = "int8") 
             for n, r in enumerate(todo, 1):
                 audio = decode_audio(str(manifest.parent / r["audio"]), sampling_rate=SR)
                 t0 = time.time()
-                if cand == "bangor":
+                if extra and cand in extra:
+                    h = plain(extra[cand], audio, None)
+                elif cand == "bangor":
                     h = plain(pm.CY_MODEL, audio, "cy")
                 elif cand == "turbo":
                     h = plain(pm.ES_MODEL, audio, None)
@@ -140,11 +148,12 @@ def main() -> int:
     ap.add_argument("cmd", choices=("run", "report"))
     ap.add_argument("manifest", type=Path)
     ap.add_argument("out", type=Path)
-    ap.add_argument("--only", nargs="+", default=list(CANDIDATES), choices=CANDIDATES)
+    ap.add_argument("--only", nargs="+", default=list(CANDIDATES))
+    ap.add_argument("--model", nargs="*", default=[], metavar="NAME=PATH", help="a model of our own to run")
     ap.add_argument("--csv", type=Path)
     a = ap.parse_args()
     if a.cmd == "run":
-        run(a.manifest, a.out, a.only)
+        run(a.manifest, a.out, a.only, extra=dict(m.split("=", 1) for m in a.model))
         return 0
     for t in report(a.manifest, a.out, a.csv):
         print("\t".join(str(t[k]) for k in t))

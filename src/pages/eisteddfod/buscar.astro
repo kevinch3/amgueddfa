@@ -110,7 +110,7 @@ const prefix = rootUrl();
 
 <style is:global>
   #buscador {
-    --pagefind-ui-primary: var(--red-deep);
+    --pagefind-ui-primary: var(--accent);
     --pagefind-ui-text: var(--ink);
     --pagefind-ui-background: var(--paper-hi);
     --pagefind-ui-border: var(--rule);
@@ -120,12 +120,12 @@ const prefix = rootUrl();
     margin-block: 1.5rem;
   }
   /* Same tabs as /contribuir/. */
-  [data-buscar-tabs] { display: flex; gap: 0.25rem; border-bottom: 2px solid var(--red); margin-bottom: 1rem; flex-wrap: wrap; }
+  [data-buscar-tabs] { display: flex; gap: 0.25rem; border-bottom: 2px solid var(--valance-deep); margin-bottom: 1rem; flex-wrap: wrap; }
   [data-buscar-tabs][hidden] { display: none; }
   [data-buscar-tabs] [role='tab'] {
     font: 600 1.05rem/1.2 var(--sans); padding: 0.65rem 1.1rem; min-height: 44px; border: 1px solid var(--rule); border-bottom: 0;
     border-radius: 4px 4px 0 0; background: var(--paper); color: var(--ink); cursor: pointer;
   }
-  [data-buscar-tabs] [role='tab'][aria-selected='true'] { background: var(--red); border-color: var(--red); color: var(--paper-hi); }
+  [data-buscar-tabs] [role='tab'][aria-selected='true'] { background: var(--accent); border-color: var(--accent); color: var(--paper-hi); }
   [data-buscar-tabs] [role='tab']:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 </style>

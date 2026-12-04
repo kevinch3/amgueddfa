@@ -243,7 +243,7 @@ import { t } from '../lib/i18n';
   .perfil-ajustes summary { cursor: pointer; font: 600 1rem/1.3 var(--sans); min-height: 44px; display: flex; align-items: center; }
   .perfil-ajustes form { margin-top: 0.75rem; }
   .perfil-ajustes .campo input, .lugar-campos select { width: 100%; box-sizing: border-box; }
-  .puntos-grande { font: 700 2.2rem/1.1 var(--sans); font-variant-numeric: tabular-nums; color: var(--red-deep); margin-bottom: 0.3rem; }
+  .puntos-grande { font: 700 2.2rem/1.1 var(--sans); font-variant-numeric: tabular-nums; color: var(--accent); margin-bottom: 0.3rem; }
   .puntos-pendientes { font: 600 1.05rem/1.3 var(--sans); color: var(--ink-soft); opacity: 0.7; margin-bottom: 0.2rem; }
   .insignias { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
   .insignia { display: grid; grid-template-columns: 2.4rem 1fr; column-gap: 0.7rem; align-items: start; padding: 0.7rem 0.8rem; background: var(--paper-hi); border: 1px solid var(--rule); }
@@ -253,11 +253,11 @@ import { t } from '../lib/i18n';
     background: radial-gradient(circle at 35% 30%, #f3dc9c, var(--gold) 55%, var(--gold-ink)); border: 2px solid var(--gold-ink);
   }
   .insignia.bloqueada { opacity: 0.6; }
-  .insignia.bloqueada .medalla { background: var(--none); border: 2px dashed #a39a85; }
+  .insignia.bloqueada .medalla { background: var(--none); border: 2px dashed var(--edge); }
   .perfil-aportes { list-style: none; padding: 0; margin: 0; font-family: var(--sans); font-size: 1rem; }
   .perfil-aportes li { padding: 0.55rem 0; border-bottom: 1px solid var(--rule); }
   .perfil-aportes .motivo { margin: 0.2rem 0 0; }
   .pill-approved { color: #f8f2e4; background: var(--green); border-color: var(--green); }
-  .pill-rejected { color: var(--red-deep); border-color: var(--red); background: var(--paper-hi); }
+  .pill-rejected { color: var(--error); border-color: var(--error); background: var(--paper-hi); }
   .puntos-ok { color: var(--green); font-weight: 600; }
 </style>

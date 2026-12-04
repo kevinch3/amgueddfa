@@ -101,7 +101,7 @@ const webmcpToken = (import.meta.env.PUBLIC_WEBMCP_OT_TOKEN ?? '').trim();
     {ogImage && <meta property="og:image" content={ogImage} />}
     <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
     {jsonLd && <script type="application/ld+json" set:html={jsonForScript(jsonLd)} />}
-    <meta name="theme-color" content="#9e1b22" />
+    <meta name="theme-color" content="#566b6a" />
     <meta name="amg-tags-at" content={TAGS_AT ?? ''} />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
@@ -141,7 +141,7 @@ const webmcpToken = (import.meta.env.PUBLIC_WEBMCP_OT_TOKEN ?? '').trim();
         </div>
       </div>
     </header>
-    <div class="scales" aria-hidden="true"></div>
+    <div class="alero" aria-hidden="true"></div>
     <main id="contenido" tabindex="-1" data-pagefind-body={searchable && here === DEFAULT_LOCALE ? '' : undefined}>
       <div class="wrap">
         <slot />

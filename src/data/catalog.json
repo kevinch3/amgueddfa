@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T13:30:03+00:00",
+ "generated": "2026-12-04T15:08:05+00:00",
  "items": [
   {
    "id": "84b01d326cbc",
@@ -42693,6 +42693,286 @@
    "page_size": [
     1200,
     728
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "0be52859a3b5",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1982,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrdd Cystadleuol 1982 01 tapa",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1982/Programa/Cwrdd_Cystadleuol_1982_01_tapa.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "Tapa del programa del «Cwrdd Cystadleuol – Mini Eisteddfod», sexto festival, Trevelin, 10 de abril de 1982.",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "0be52859a3b5/thumb.webp",
+   "page_paths": [
+    "0be52859a3b5/p01.webp"
+   ],
+   "page_size": [
+    821,
+    1200
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "e02e84521d57",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1982,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrdd Cystadleuol 1982 02 reglamento y comision",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1982/Programa/Cwrdd_Cystadleuol_1982_02_reglamento_y_comision.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "Reglamento y comisión organizadora del Mini Eisteddfod de Trevelin 1982.",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "e02e84521d57/thumb.webp",
+   "page_paths": [
+    "e02e84521d57/p01.webp"
+   ],
+   "page_size": [
+    774,
+    1200
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "fd730458c547",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1982,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrdd Cystadleuol 1982 03 distintivo y competencias 1-18",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1982/Programa/Cwrdd_Cystadleuol_1982_03_distintivo_y_competencias_1-18.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "«Nuestro distintivo» y lista de competencias 1 a 18 (en galés y en castellano) del Mini Eisteddfod de Trevelin 1982.",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "fd730458c547/thumb.webp",
+   "page_paths": [
+    "fd730458c547/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    767
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "4023234833d2",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1982,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrdd Cystadleuol 1982 04 competencias 19-57",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1982/Programa/Cwrdd_Cystadleuol_1982_04_competencias_19-57.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "Lista de competencias 19 a 57 del Mini Eisteddfod de Trevelin 1982.",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "4023234833d2/thumb.webp",
+   "page_paths": [
+    "4023234833d2/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    758
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "083849da3e5b",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1982,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrdd Cystadleuol 1982 05 textos 5-8 y 23",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1982/Programa/Cwrdd_Cystadleuol_1982_05_textos_5-8_y_23.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "083849da3e5b/thumb.webp",
+   "page_paths": [
+    "083849da3e5b/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    771
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "47b966f6b0d9",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1982,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrdd Cystadleuol 1982 06 textos 18 19 25",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1982/Programa/Cwrdd_Cystadleuol_1982_06_textos_18_19_25.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "47b966f6b0d9/thumb.webp",
+   "page_paths": [
+    "47b966f6b0d9/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    687
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "9a04da101cc0",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1982,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrdd Cystadleuol 1982 07 textos 26-28",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1982/Programa/Cwrdd_Cystadleuol_1982_07_textos_26-28.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "9a04da101cc0/thumb.webp",
+   "page_paths": [
+    "9a04da101cc0/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    745
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "295d68a7755a",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1982,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrdd Cystadleuol 1982 08 textos 28 y 24",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1982/Programa/Cwrdd_Cystadleuol_1982_08_textos_28_y_24.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "295d68a7755a/thumb.webp",
+   "page_paths": [
+    "295d68a7755a/p01.webp"
+   ],
+   "page_size": [
+    701,
+    1200
    ],
    "text_excerpt": null,
    "table": null

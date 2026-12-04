@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T15:08:05+00:00",
+ "generated": "2026-12-04T15:31:00+00:00",
  "items": [
   {
    "id": "84b01d326cbc",
@@ -41858,6 +41858,251 @@
    "table": null
   },
   {
+   "id": "624952e1e7a7",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1977,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrdd Cystadleuol 1977 01 tapa",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1977/Programa/Cwrdd_Cystadleuol_1977_01_tapa.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "Tapa del programa del primer «Cwrd Cystadleuol – Mini Eisteddfod», Trevelin, 27 de agosto de 1977.",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "624952e1e7a7/thumb.webp",
+   "page_paths": [
+    "624952e1e7a7/p01.webp"
+   ],
+   "page_size": [
+    815,
+    1200
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "903047357b03",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1977,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrdd Cystadleuol 1977 02 fe de erratas",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1977/Programa/Cwrdd_Cystadleuol_1977_02_fe_de_erratas.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "Fe de erratas del programa del Mini Eisteddfod de Trevelin 1977.",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "903047357b03/thumb.webp",
+   "page_paths": [
+    "903047357b03/p01.webp"
+   ],
+   "page_size": [
+    766,
+    1200
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "a6f97570a477",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1977,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrdd Cystadleuol 1977 03 reglamento",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1977/Programa/Cwrdd_Cystadleuol_1977_03_reglamento.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "Reglamento del Mini Eisteddfod de Trevelin 1977.",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "a6f97570a477/thumb.webp",
+   "page_paths": [
+    "a6f97570a477/p01.webp"
+   ],
+   "page_size": [
+    812,
+    1200
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "755501f0b9cc",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1977,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrdd Cystadleuol 1977 04 competencias gales 1-14",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1977/Programa/Cwrdd_Cystadleuol_1977_04_competencias_gales_1-14.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "Lista de competencias en galés (1 a 14) del Mini Eisteddfod de Trevelin 1977.",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "755501f0b9cc/thumb.webp",
+   "page_paths": [
+    "755501f0b9cc/p01.webp"
+   ],
+   "page_size": [
+    670,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "22997124daa5",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1977,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrdd Cystadleuol 1977 05 textos paid yr adnod",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1977/Programa/Cwrdd_Cystadleuol_1977_05_textos_paid_yr_adnod.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "22997124daa5/thumb.webp",
+   "page_paths": [
+    "22997124daa5/p01.webp"
+   ],
+   "page_size": [
+    935,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "fc32ad33397a",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1977,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrdd Cystadleuol 1977 06 textos valle del rio chubut picaras estrellas",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1977/Programa/Cwrdd_Cystadleuol_1977_06_textos_valle_del_rio_chubut_picaras_estrellas.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "fc32ad33397a/thumb.webp",
+   "page_paths": [
+    "fc32ad33397a/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    686
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "e43e1742ace5",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1977,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrdd Cystadleuol 1977 07 kum ba yah",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1977/Programa/Cwrdd_Cystadleuol_1977_07_kum_ba_yah.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "e43e1742ace5/thumb.webp",
+   "page_paths": [
+    "e43e1742ace5/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    710
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
    "id": "059a594b62b0",
    "coleccion": "trevelin",
    "fecha": {
@@ -43043,6 +43288,356 @@
    "page_size": [
     862,
     923
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "5fe6db9f7c6d",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1997,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa-del-dia",
+   "title": "Eisteddfod Trevelin 1997 01 tapa",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1997/Programa_del_dia/Eisteddfod_Trevelin_1997_01_tapa.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "Tapa del programa del Eisteddfod Trevelin '97, con las cascadas Nant y Fall.",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "5fe6db9f7c6d/thumb.webp",
+   "page_paths": [
+    "5fe6db9f7c6d/p01.webp"
+   ],
+   "page_size": [
+    871,
+    1200
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "a0cae6308c24",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1997,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa-del-dia",
+   "title": "Eisteddfod Trevelin 1997 02 bienvenida",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1997/Programa_del_dia/Eisteddfod_Trevelin_1997_02_bienvenida.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "Bienvenida del programa del Eisteddfod de Trevelin 1997.",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "a0cae6308c24/thumb.webp",
+   "page_paths": [
+    "a0cae6308c24/p01.webp"
+   ],
+   "page_size": [
+    794,
+    1200
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "df087703f468",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1997,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa-del-dia",
+   "title": "Eisteddfod Trevelin 1997 03 decalogo y jurados",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1997/Programa_del_dia/Eisteddfod_Trevelin_1997_03_decalogo_y_jurados.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "Decálogo del Eisteddfod y jurados, Eisteddfod de Trevelin 1997.",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "df087703f468/thumb.webp",
+   "page_paths": [
+    "df087703f468/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    709
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "77221bbe7878",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1997,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa-del-dia",
+   "title": "Eisteddfod Trevelin 1997 04 programa 1-38",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1997/Programa_del_dia/Eisteddfod_Trevelin_1997_04_programa_1-38.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "Programa del día del Eisteddfod de Trevelin 1997, orden 1 a 38.",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "77221bbe7878/thumb.webp",
+   "page_paths": [
+    "77221bbe7878/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    785
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "e67b8bb76a75",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1997,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa-del-dia",
+   "title": "Eisteddfod Trevelin 1997 05 programa 39-52",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1997/Programa_del_dia/Eisteddfod_Trevelin_1997_05_programa_39-52.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "Programa del día del Eisteddfod de Trevelin 1997, orden 39 a 52.",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "e67b8bb76a75/thumb.webp",
+   "page_paths": [
+    "e67b8bb76a75/p01.webp"
+   ],
+   "page_size": [
+    815,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "1d35915fc12c",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1997,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa-del-dia",
+   "title": "Eisteddfod Trevelin 1997 06 himno cwm rhondda",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1997/Programa_del_dia/Eisteddfod_Trevelin_1997_06_himno_cwm_rhondda.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "1d35915fc12c/thumb.webp",
+   "page_paths": [
+    "1d35915fc12c/p01.webp"
+   ],
+   "page_size": [
+    736,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "00520511383c",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1997,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa-del-dia",
+   "title": "Eisteddfod Trevelin 1997 07 himno por la excelsa majestad",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1997/Programa_del_dia/Eisteddfod_Trevelin_1997_07_himno_por_la_excelsa_majestad.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "00520511383c/thumb.webp",
+   "page_paths": [
+    "00520511383c/p01.webp"
+   ],
+   "page_size": [
+    815,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "71b4815c29a7",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1997,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa-del-dia",
+   "title": "Eisteddfod Trevelin 1997 08 programa 53-72",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1997/Programa_del_dia/Eisteddfod_Trevelin_1997_08_programa_53-72.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "Programa del día del Eisteddfod de Trevelin 1997, orden 53 a 72.",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "71b4815c29a7/thumb.webp",
+   "page_paths": [
+    "71b4815c29a7/p01.webp"
+   ],
+   "page_size": [
+    577,
+    847
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "9bf756af4138",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1997,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa-del-dia",
+   "title": "Eisteddfod Trevelin 1997 09 coronacion y programa 73-90",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1997/Programa_del_dia/Eisteddfod_Trevelin_1997_09_coronacion_y_programa_73-90.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "Ceremonia de Coronación de Poetas y orden 73 a 90, Eisteddfod de Trevelin 1997.",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "9bf756af4138/thumb.webp",
+   "page_paths": [
+    "9bf756af4138/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    756
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "1e78060ab606",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1997,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa-del-dia",
+   "title": "Eisteddfod Trevelin 1997 10 programa 91-101",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1997/Programa_del_dia/Eisteddfod_Trevelin_1997_10_programa_91-101.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "Programa del día del Eisteddfod de Trevelin 1997, orden 91 a 101.",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "1e78060ab606/thumb.webp",
+   "page_paths": [
+    "1e78060ab606/p01.webp"
+   ],
+   "page_size": [
+    864,
+    1200
    ],
    "text_excerpt": null,
    "table": null

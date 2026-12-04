@@ -43,6 +43,29 @@
       "abierta": "2026-11-13"
     },
     {
+      "id": "dolavon",
+      "grupo": "eisteddfod",
+      "forma": "ediciones",
+      "carpeta": "Eisteddfod_de_Dolavon",
+      "tipos": [
+        "programa",
+        "programa-del-dia",
+        "preliminares",
+        "bases",
+        "resultados",
+        "otros",
+        "video"
+      ],
+      "ganadores_publicos": false,
+      "texto_de_videos": false,
+      "derechos_por_defecto": {
+        "licencia": "titulares-originales",
+        "titular": "La asociación organizadora u otros"
+      },
+      "visibilidad_por_defecto": "publico",
+      "abierta": "2026-12-04"
+    },
+    {
       "id": "juventud",
       "grupo": "eisteddfod",
       "forma": "ediciones",

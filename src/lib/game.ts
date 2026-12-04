@@ -16,6 +16,7 @@ export type Status = 'pending' | 'approved' | 'rejected';
 export const BADGES = [
   'primer-aporte',
   'archivista-chubut',
+  'archivista-dolavon',
   'archivista-juventud',
   'archivista-mimosa',
   'archivista-trevelin',

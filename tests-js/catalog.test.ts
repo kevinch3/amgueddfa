@@ -101,7 +101,7 @@ describe('catalog', () => {
   });
 
   it('festivals are ordered', () => {
-    expect(festivals().map((f) => f.slug)).toEqual(['chubut', 'dolavon', 'juventud', 'mimosa', 'trevelin']);
+    expect(festivals().map((f) => f.slug)).toEqual(['chubut', 'dolavon', 'gaiman', 'juventud', 'mimosa', 'trevelin']);
   });
 
   it('never exposes media urls for restricted items', () => {

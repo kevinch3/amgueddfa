@@ -76,6 +76,7 @@
   "festivales": {
     "chubut": "Eisteddfod du Chubut",
     "dolavon": "Mini-eisteddfod de Dolavon",
+    "gaiman": "Mini-eisteddfod de Gaiman",
     "juventud": "Eisteddfod de la Jeunesse",
     "mimosa": "Eisteddfod Mimosa de Porth Madryn",
     "trevelin": "Eisteddfod de Trevelin",
@@ -84,6 +85,7 @@
   "festivales_cy": {
     "chubut": "Eisteddfod y Wladfa",
     "dolavon": "Minieisteddfod Dolavon",
+    "gaiman": "Minieisteddfod Gaiman",
     "juventud": "Eisteddfod yr Ieuenctid",
     "mimosa": "Eisteddfod Mimosa Porth Madryn",
     "trevelin": "Eisteddfod Trevelin",
@@ -676,6 +678,10 @@
     "archivista-dolavon": {
       "nombre": "Archiviste de Dolavon",
       "descripcion": "10 contributions approuvées pour l'Eisteddfod de Dolavon."
+    },
+    "archivista-gaiman": {
+      "nombre": "Archiviste de Gaiman",
+      "descripcion": "10 contributions approuvées pour le mini-eisteddfod de Gaiman."
     },
     "archivista-juventud": {
       "nombre": "Archiviste de la Jeunesse",

@@ -63,7 +63,7 @@ describe('collection list', () => {
 
   it('the coleccion lists of the site and the scripts all come from it', () => {
     expect(FESTIVALS).toEqual(FESTIVAL_IDS);
-    expect(FESTIVAL_IDS).toEqual(['chubut', 'dolavon', 'juventud', 'mimosa', 'trevelin']);
+    expect(FESTIVAL_IDS).toEqual(['chubut', 'dolavon', 'gaiman', 'juventud', 'mimosa', 'trevelin']);
     expect([...PUBLIC_WINNERS]).toEqual(['chubut', 'trevelin']);
     expect(WINNERS_EXPORT).toEqual([...PUBLIC_WINNERS]);
     expect([...EDITABLE_FESTIVALS]).toEqual([...VIDEO_TEXT_FESTIVALS]);

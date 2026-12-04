@@ -17,6 +17,7 @@ what the maintainer approves.** Details (yields per asset, roles vocabulary, cos
 | Facts, item corrections, uploads on someone's behalf, the DB helper | `app-data-update` |
 | Frames, OCR, vision model, clip → competition links, Kaggle/Colab | `video-visual` |
 | Lyrics of sung pieces | `video-lyrics` |
+| Phone photos of paper: clean, file, group pages, credit the lender | `paper-photos` |
 | Video text, glossary of mishearings | `video-reconstruction` |
 
 For a batch, the saved workflow `.claude/workflows/asset-intake.js` fans out the reading and returns

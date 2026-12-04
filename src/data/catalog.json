@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T09:19:14+00:00",
+ "generated": "2026-12-04T10:07:43+00:00",
  "items": [
   {
    "id": "84b01d326cbc",
@@ -42588,6 +42588,41 @@
    "page_size": [
     1200,
     728
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "7d5cd0750a83",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1983,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Diario Esquel 1983-04-06 p1 El Mini Eisteddvod alegro la ciudad",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1983/Prensa/Diario_Esquel_1983-04-06_p1_El_Mini_Eisteddvod_alegro_la_ciudad.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "retrieved": "2026-12-04",
+   "note_public": "Diario Esquel, 6 de abril de 1983, tapa: «El Mini-Eisteddvod alegró la ciudad».",
+   "rights": "© Diario Esquel, 1983; copia facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "7d5cd0750a83/thumb.webp",
+   "page_paths": [
+    "7d5cd0750a83/p01.webp"
+   ],
+   "page_size": [
+    900,
+    625
    ],
    "text_excerpt": null,
    "table": null

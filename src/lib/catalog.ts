@@ -4,7 +4,7 @@ import approvedRaw from '../../data/approved/contributions.json';
 import editionsRaw from '../../data/approved/editions.json';
 import { t } from './i18n';
 import { siteMedia } from './paths';
-import { FESTIVAL_IDS } from './colecciones';
+import { FESTIVAL_IDS, familiaDe } from './colecciones';
 import type { EditionState, FestivalSlug, Item } from './types';
 import { maxState, mediaUrl, uploadMedia, uploadState, type UploadLike } from './uploads';
 import { applyTags, catalogState, latestTagAt, type TagLike } from './tags';
@@ -34,6 +34,18 @@ export function items(): Item[] {
 /** Every item, hidden ones included: each keeps its page (with a notice). */
 export function allItems(): Item[] {
   return current.filter(isListed);
+}
+
+/** A collection page's route parameter: its id, or "<group>/<id>" for a member of a group page. */
+export function festivalPath(slug: string): string {
+  const fam = familiaDe(slug);
+  return fam ? `${fam}/${slug}` : slug;
+}
+
+/** The group page a festival belongs to («Otros eisteddfodau»), for breadcrumbs; null for the large festivals. */
+export function grupoDe(slug: string): { name: string; path: string } | null {
+  const fam = familiaDe(slug);
+  return fam ? { name: t(`festivales.${fam}`), path: `${fam}/` } : null;
 }
 
 export function festivals(): { slug: FestivalSlug; name: string; nameCy: string }[] {

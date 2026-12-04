@@ -15,6 +15,8 @@ export interface Coleccion {
   /** Address segment its pages live under (/eisteddfod/…). */
   grupo: string;
   forma: Forma;
+  /** A small festival shown inside a group page (/eisteddfod/<familia>/<id>/), e.g. «Otros eisteddfodau». */
+  familia?: string;
   /** Folder of the private archive its files are scanned from. */
   carpeta: string;
   /** Record types it uses: a subset of TIPOS. */
@@ -60,3 +62,19 @@ export const FESTIVAL_IDS: readonly string[] = idsDe('eisteddfod');
 export const PUBLIC_WINNERS: readonly string[] = COLECCIONES.filter((c) => c.ganadores_publicos).map((c) => c.id);
 /** Festivals whose video transcripts are published and can be corrected. */
 export const VIDEO_TEXT_FESTIVALS: readonly string[] = COLECCIONES.filter((c) => c.texto_de_videos).map((c) => c.id);
+
+/** Group pages that gather small festivals (each member keeps its own years, facts and database id). */
+export const FAMILIAS: readonly string[] = [...new Set(COLECCIONES.flatMap((c) => (c.familia ? [c.familia] : [])))];
+
+/** The group page a collection is shown in, or null for a festival with its own page. */
+export function familiaDe(id: string): string | null {
+  return BY_ID.get(id)?.familia ?? null;
+}
+
+/** Members of a group page, in list order. */
+export function miembros(familia: string): string[] {
+  return COLECCIONES.filter((c) => c.familia === familia).map((c) => c.id);
+}
+
+/** The Eisteddfod festivals that have a page of their own, in list order (the home grid, the menu). */
+export const PRINCIPALES: readonly string[] = FESTIVAL_IDS.filter((id) => !familiaDe(id));

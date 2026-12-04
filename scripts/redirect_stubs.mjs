@@ -6,7 +6,7 @@
 // be dropped after the deprecation period (2027-06). Never overwrites a real page.
 //
 //   node scripts/redirect_stubs.mjs [dist] [site]
-import { copyFileSync, existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
 
 const DIST = process.argv[2] ?? 'dist';
@@ -72,6 +72,24 @@ for (const root of roots) {
     } else {
       copyFileSync(file, dest);
       copies++;
+    }
+  }
+}
+// A small festival moved under its group page (2026-12-04): /eisteddfod/dolavon/… → /eisteddfod/otros/dolavon/….
+const COLECCIONES = JSON.parse(readFileSync(new URL('../src/data/colecciones.json', import.meta.url), 'utf8')).colecciones;
+for (const c of COLECCIONES.filter((x) => x.familia)) {
+  for (const lang of ['', ...LOCALES]) {
+    const from = join(DIST, lang, COLLECTION, c.familia, c.id);
+    if (!existsSync(from)) continue;
+    for (const file of walk(from)) {
+      if (!file.endsWith('.html')) continue;
+      const rel = relative(join(DIST, lang, COLLECTION, c.familia), file);
+      const dest = join(DIST, lang, COLLECTION, rel);
+      if (existsSync(dest)) continue;
+      mkdirSync(dirname(dest), { recursive: true });
+      const to = `/${relative(DIST, file).split(sep).join('/').replace(/index\.html$/, '')}`;
+      writeFileSync(dest, stub(to, lang === 'zh' ? 'zh-Hans' : lang || 'es'));
+      stubs++;
     }
   }
 }

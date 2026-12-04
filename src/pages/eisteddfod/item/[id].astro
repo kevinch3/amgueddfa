@@ -11,7 +11,7 @@ import { itemSourceKey, sourceSlug } from '../../../lib/fuentes';
 import { contributionSourceSlugs, sourceSlugs } from '../../../lib/fuentes-site';
 import { transcriptionDoc } from '../../../lib/transcripciones';
 import { ocrFor } from '../../../lib/ocr';
-import { allItems, pageUrls, thumbUrl } from '../../../lib/catalog';
+import { allItems, grupoDe, pageUrls, thumbUrl } from '../../../lib/catalog';
 import { documentPages } from '../../../lib/documento';
 import { absUrl, breadcrumbJsonLd, editionFacts, isEventEdition, itemJsonLd, ldGraph } from '../../../lib/seo';
 import editionsStatic from '../../../../data/approved/editions.json';
@@ -31,6 +31,7 @@ const known = sourceSlugs();
 const sourceKey = sourceSlug(itemSourceKey(item));
 const sourcePage = !item.hidden && known.has(sourceKey) ? url(`fuente/${sourceKey}/`) : null;
 const fest = festivalName(item.coleccion);
+const grupo = grupoDe(item.coleccion);
 const hasPages = pageUrls(item).length > 0;
 // Pages of the whole document, when it was filed as several images (lib/documento.ts).
 const docPages = documentPages(item).length;
@@ -58,6 +59,7 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
   // The same crumbs as the visible <nav class="crumbs"> below.
   breadcrumbJsonLd([
     { name: t('nav.inicio'), url: absUrl(url('/')) },
+    ...(grupo ? [{ name: grupo.name, url: absUrl(url(grupo.path)) }] : []),
     { name: fest, url: absUrl(url(`${item.coleccion}/`)) },
     { name: String(yearLabel), url: absUrl(yearHref) },
     { name: t(`categorias.${item.tipo}`) },
@@ -91,6 +93,7 @@ const retrieved = item.retrieved
   <nav class="crumbs" aria-label={t('comun.miga')} data-pagefind-ignore="all">
     <ol>
       <li><a href={url('/')}>{t('nav.inicio')}</a></li>
+      {grupo && <li><a href={url(grupo.path)}>{grupo.name}</a></li>}
       <li><a href={url(`${item.coleccion}/`)} data-live="coleccion">{fest}</a></li>
       <li><a href={yearHref} data-live="year">{yearLabel}</a></li>
       <li data-live="tipo">{t(`categorias.${item.tipo}`)}</li>

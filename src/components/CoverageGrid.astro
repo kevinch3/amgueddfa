@@ -1,10 +1,21 @@
 ---
 import { editionItems, editionState, festivals, yearRange } from '../lib/catalog';
+import { FAMILIAS, familiaDe } from '../lib/colecciones';
 import { t } from '../lib/i18n';
 import { url } from '../lib/paths';
 import GridCell from './GridCell.astro';
 
-const list = festivals();
+// The large festivals get a full row of years; the small ones are listed under their group page.
+const list = festivals().filter((f) => !familiaDe(f.slug));
+const grupos = FAMILIAS.map((fam) => ({
+  fam,
+  name: t(`festivales.${fam}`),
+  members: festivals().filter((f) => familiaDe(f.slug) === fam).map((f) => {
+    const [first, last] = yearRange(f.slug);
+    const years = Array.from({ length: last - first + 1 }, (_, k) => first + k).filter((y) => editionItems(f.slug, y).length > 0);
+    return { ...f, years };
+  }),
+}));
 const blocks = list.map((f) => {
   const [first, last] = yearRange(f.slug);
   // Every year shows, empty ones too, so gaps read at their real length (#188).
@@ -26,5 +37,15 @@ const blocks = list.map((f) => {
       {f.cells.map((c) => <GridCell slug={f.slug} name={f.name} {...c} />)}
     </ul>
     <p class="antes small">{t('festival.antes', { year: f.first })} <a href={url(`contribuir?f=${f.slug}`)} aria-label={t('festival.antes_link_aria', { festival: f.name })}>{t('festival.antes_link')}</a></p>
+  </section>
+))}
+{grupos.map((g) => (
+  <section class="fest-block" aria-labelledby={`fest-${g.fam}`}>
+    <h3 id={`fest-${g.fam}`}><a href={url(`${g.fam}/`)}>{g.name}</a></h3>
+    <ul class="otros-mini">
+      {g.members.map((m) => (
+        <li><a href={url(`${m.slug}/`)}>{m.name}</a>{m.years.length > 0 && <> · {m.years.map((y, i) => <>{i > 0 && ', '}<a href={url(`${m.slug}/${y}/`)}>{y}</a></>)}</>}</li>
+      ))}
+    </ul>
   </section>
 ))}

@@ -10,6 +10,12 @@ Design and reasons: `docs/superpowers/specs/2026-11-27-reglas-de-datos-design.md
    builder (`scripts/colecciones.py`) and the video exports read it. Never write a
    list of collection ids in code.
    Test: `tests-js/colecciones.test.ts`, `tests/test_colecciones.py`.
+   A small festival (a town, a school, a chapel) is still its own collection, with
+   `"familia": "otros"`: it keeps its own years, facts and database id, and its pages
+   live under the group page `/eisteddfod/otros/<id>/` («Otros eisteddfodau»). Adding
+   one more is the same data change: the entry, its names in the 7 languages
+   (`festivales`, `festivales_cy`, `insignias.archivista-<id>`) and a migration with its
+   `colecciones` row and badge. Test: `tests-js/otros.test.ts`.
 
 2. **A record has the core fields**: collection, date, type, format, source,
    visibility, and a rights statement it can resolve (its own, its source's or its

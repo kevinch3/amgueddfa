@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import TimelineRow from '../../../components/TimelineRow.astro';
-import { editionCover, editionItems, editionState, festivals, firstMaterialYear, items, thumbUrl, undocumented, yearRange } from '../../../lib/catalog';
+import { editionCover, editionItems, editionState, festivalPath, festivals, grupoDe, firstMaterialYear, items, thumbUrl, undocumented, yearRange } from '../../../lib/catalog';
 import { t } from '../../../lib/i18n';
 import { url } from '../../../lib/paths';
 import { CATEGORY_ORDER, docCount } from '../../../lib/site';
@@ -9,11 +9,12 @@ import { decades } from '../../../lib/timeline';
 import type { FestivalSlug } from '../../../lib/types';
 
 export function getStaticPaths() {
-  return festivals().map((f) => ({ params: { coleccion: f.slug } }));
+  return festivals().map((f) => ({ params: { coleccion: festivalPath(f.slug) } }));
 }
 
-const slug = Astro.params.coleccion as FestivalSlug;
+const slug = String(Astro.params.coleccion).split('/').pop() as FestivalSlug;
 const fest = festivals().find((f) => f.slug === slug)!;
+const grupo = grupoDe(slug);
 const [first, last] = yearRange(slug);
 function row(y: number) {
   const list = editionItems(slug, y);
@@ -38,6 +39,15 @@ const since = firstMaterialYear(slug);
 const general = items().filter((i) => i.coleccion === slug && i.fecha.year === null).length;
 ---
 <Base title={fest.name} coleccion={slug} description={since !== null ? `${fest.name}. ${t('festival.desde', { year: since })} ${t('inicio.lema')}` : t('inicio.lema')}>
+  {grupo && (
+    <nav class="crumbs" aria-label={t('comun.miga')} data-pagefind-ignore="all">
+      <ol>
+        <li><a href={url('/')}>{t('nav.inicio')}</a></li>
+        <li><a href={url(grupo.path)}>{grupo.name}</a></li>
+        <li aria-current="page">{fest.name}</li>
+      </ol>
+    </nav>
+  )}
   <header class="cover">
     <h1 class="cartel">{fest.name}</h1>
     {fest.nameCy !== fest.name && <p class="cy" lang="cy"><em>{fest.nameCy}</em></p>}

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T13:43:08+00:00",
+ "generated": "2026-12-04T08:04:34+00:00",
  "items": [
   {
    "id": "84b01d326cbc",
@@ -41573,6 +41573,426 @@
    "page_size": [
     1164,
     583
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "f7444b5c399a",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1981,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrdd Cystadleuol 1981 01 tapa",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1981/Programa/Cwrdd_Cystadleuol_1981_01_tapa.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "retrieved": "2026-12-04",
+   "note_public": "Tapa: «Cwrdd Cystadleuol – Minieisteddfod. Quinto festival a realizarse en Trevelin, 18 de abril de 1981».",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "f7444b5c399a/thumb.webp",
+   "page_paths": [
+    "f7444b5c399a/p01.webp"
+   ],
+   "page_size": [
+    675,
+    1200
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "efba1ac383a8",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1981,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrdd Cystadleuol 1981 02 reglamento y comision",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1981/Programa/Cwrdd_Cystadleuol_1981_02_reglamento_y_comision.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "retrieved": "2026-12-04",
+   "note_public": "Reglamento y nómina de la comisión organizadora.",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "efba1ac383a8/thumb.webp",
+   "page_paths": [
+    "efba1ac383a8/p01.webp"
+   ],
+   "page_size": [
+    675,
+    1200
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "c3befcc3d976",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1981,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrdd Cystadleuol 1981 03 competencias 1-31",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1981/Programa/Cwrdd_Cystadleuol_1981_03_competencias_1-31.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "retrieved": "2026-12-04",
+   "note_public": "Competencias 1 a 31.",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "c3befcc3d976/thumb.webp",
+   "page_paths": [
+    "c3befcc3d976/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    675
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "f418aac45a55",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1981,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrdd Cystadleuol 1981 04 competencias 32-49",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1981/Programa/Cwrdd_Cystadleuol_1981_04_competencias_32-49.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "retrieved": "2026-12-04",
+   "note_public": "Competencias 32 a 49.",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "f418aac45a55/thumb.webp",
+   "page_paths": [
+    "f418aac45a55/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    675
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "2068bf462923",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1981,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrdd Cystadleuol 1981 05 textos y gath adroddwr vuelta al hogar",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1981/Programa/Cwrdd_Cystadleuol_1981_05_textos_y_gath_adroddwr_vuelta_al_hogar.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "retrieved": "2026-12-04",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "2068bf462923/thumb.webp",
+   "page_paths": [
+    "2068bf462923/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    675
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "a90f5068c20a",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1981,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrdd Cystadleuol 1981 06 texto collir tren",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1981/Programa/Cwrdd_Cystadleuol_1981_06_texto_collir_tren.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "retrieved": "2026-12-04",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "a90f5068c20a/thumb.webp",
+   "page_paths": [
+    "a90f5068c20a/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    675
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "2698ccbabce2",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1981,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrdd Cystadleuol 1981 07 texto aberdaron",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1981/Programa/Cwrdd_Cystadleuol_1981_07_texto_aberdaron.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "retrieved": "2026-12-04",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "2698ccbabce2/thumb.webp",
+   "page_paths": [
+    "2698ccbabce2/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    675
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "291c6b21d2cd",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1981,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrdd Cystadleuol 1981 08 texto traduccion castellano gales",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1981/Programa/Cwrdd_Cystadleuol_1981_08_texto_traduccion_castellano_gales.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "retrieved": "2026-12-04",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "291c6b21d2cd/thumb.webp",
+   "page_paths": [
+    "291c6b21d2cd/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    675
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "ec945c4f6fd5",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1981,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrdd Cystadleuol 1981 09 texto traduccion castellano ingles",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1981/Programa/Cwrdd_Cystadleuol_1981_09_texto_traduccion_castellano_ingles.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "retrieved": "2026-12-04",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "ec945c4f6fd5/thumb.webp",
+   "page_paths": [
+    "ec945c4f6fd5/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    675
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "3a8695dfe847",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1981,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrdd Cystadleuol 1981 10 textos vuelta al hogar alma venturosa",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1981/Programa/Cwrdd_Cystadleuol_1981_10_textos_vuelta_al_hogar_alma_venturosa.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "retrieved": "2026-12-04",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "3a8695dfe847/thumb.webp",
+   "page_paths": [
+    "3a8695dfe847/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    675
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "1b7a304fe741",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1981,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrdd Cystadleuol 1981 11 textos cancion ingenua los amigos",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1981/Programa/Cwrdd_Cystadleuol_1981_11_textos_cancion_ingenua_los_amigos.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "retrieved": "2026-12-04",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "1b7a304fe741/thumb.webp",
+   "page_paths": [
+    "1b7a304fe741/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    675
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "b385952f5773",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1981,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrdd Cystadleuol 1981 12 textos cinco burritos lecciones",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1981/Programa/Cwrdd_Cystadleuol_1981_12_textos_cinco_burritos_lecciones.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "retrieved": "2026-12-04",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "b385952f5773/thumb.webp",
+   "page_paths": [
+    "b385952f5773/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    675
    ],
    "text_excerpt": null,
    "table": null

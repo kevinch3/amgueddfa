@@ -313,6 +313,12 @@
   },
   {
     "coleccion": "chubut",
+    "year": 1994,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "chubut",
     "year": 1997,
     "status": "held",
     "note": null

@@ -265,6 +265,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "057999ed-2342-45f4-8a7a-ee7c4765257a",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1974,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa 1974, copia facilitada por Meirion Griffiths, Archivo Personal (archivo): https://amgueddfa.org/item/afa669f37e57/",
+      "lote": "4bede5db-2f0d-4c6b-a91f-df58629b635a",
+      "value": "Se llamó «Eisteddfod Bobl Ifanc – Eistedvod de la Juventud», en Gaiman; su programa se imprimió en un mismo cuadernillo con el del Eistedvod del Chubut de 1974."
+    },
+    "created_at": "2026-12-04T15:57:17.477888+00:00",
+    "reviewed_at": "2026-12-04T15:57:17.477888+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "05a9f007-ccc6-43f6-bb4f-333fd15e631b",
     "type": "tag",
     "coleccion": "chubut",
@@ -479,6 +495,22 @@
     },
     "created_at": "2026-11-16T18:39:27.894079+00:00",
     "reviewed_at": "2026-11-16T18:39:27.894079+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "0aa612c3-2988-49a7-82d6-75d322b4c17b",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1974,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa 1974, reglamento, copia facilitada por Meirion Griffiths, Archivo Personal (archivo): https://amgueddfa.org/item/b50bbc6cc32f/",
+      "lote": "ed92f8a8-3982-4ae2-9a3e-f133a432f6d9",
+      "value": "La Corona del Eistedvod se disputó en 1974 con carácter nacional (el reglamento la alterna entre nacional y patagónica)."
+    },
+    "created_at": "2026-12-04T15:57:15.900639+00:00",
+    "reviewed_at": "2026-12-04T15:57:15.900639+00:00",
     "display_name": "Meirion Griffiths"
   },
   {
@@ -905,6 +937,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "18475224-9a02-4eb0-b02b-c4c7a5cbba15",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1977,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa 1977, reglamento, copia facilitada por Meirion Griffiths, Archivo Personal (archivo): https://amgueddfa.org/item/a6f97570a477/",
+      "lote": "5458f29e-3b44-47e0-b508-4a159ab85640",
+      "value": "El reglamento remite las consultas a María Esther Evans Brown y a Camwy Painter Jones, de Trevelin."
+    },
+    "created_at": "2026-12-04T15:57:12.564041+00:00",
+    "reviewed_at": "2026-12-04T15:57:12.564041+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "18960fdc-5f27-446e-ae6f-6427dcab4780",
     "type": "fact",
     "coleccion": "chubut",
@@ -1099,6 +1147,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "1cae619a-321f-4638-9052-32afbb17bda3",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1982,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa 1982, «Nuestro distintivo», copia facilitada por Meirion Griffiths, Archivo Personal (archivo): https://amgueddfa.org/item/fd730458c547/",
+      "lote": "0798ba71-8f28-41f4-ad08-12e23141846d",
+      "value": "El programa presenta el distintivo del festival, logrado con la participación de Irving Day Evans: unas manos que entrelazan un diapasón y una pluma, y el dragón tomado del emblema de Gales."
+    },
+    "created_at": "2026-12-04T15:18:32.511992+00:00",
+    "reviewed_at": "2026-12-04T15:18:32.511992+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "1cea96d4-d55f-4d82-a11f-f12253049b1b",
     "type": "fact",
     "coleccion": "chubut",
@@ -1199,6 +1263,21 @@
     "created_at": "2026-11-26T13:29:05.773718+00:00",
     "reviewed_at": "2026-11-26T13:29:05.773718+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "1eea79be-17c5-4556-b3dd-139bb725d370",
+    "type": "upload",
+    "coleccion": "juventud",
+    "year": 1974,
+    "item_id": "afa669f37e57",
+    "payload": {
+      "archivo": true,
+      "description": "Programa del Eistedvod de la Juventud, Gaiman, 10 de agosto de 1974 (copia en papel; ya publicada en el archivo).",
+      "tipo": "programa"
+    },
+    "created_at": "2026-12-04T15:57:19.084149+00:00",
+    "reviewed_at": "2026-12-04T15:57:19.084149+00:00",
+    "display_name": "Meirion Griffiths"
   },
   {
     "id": "1f6c92ee-6fa7-40d7-b1d4-516651dd5bcb",
@@ -1545,6 +1624,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "27827099-c261-43dd-8a57-02a029c81071",
+    "type": "fact",
+    "coleccion": "gaiman",
+    "year": 1982,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "El Regional, p. 32 (1982), copia facilitada por Meirion Griffiths, Archivo Personal (archivo): https://amgueddfa.org/item/1b5e9dc9ca38/",
+      "lote": "6610ce40-5a5b-40c3-b739-8d4162a1a558",
+      "value": "1982-06-12"
+    },
+    "created_at": "2026-12-04T15:57:14.289303+00:00",
+    "reviewed_at": "2026-12-04T15:57:14.289303+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "27943f89-666a-4e19-b1d1-91bcb0f699a9",
     "type": "fact",
     "coleccion": "chubut",
@@ -1558,6 +1653,22 @@
     },
     "created_at": "2026-11-17T20:15:16.839149+00:00",
     "reviewed_at": "2026-11-17T20:15:16.839149+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "27a391b3-0366-41b9-ab70-6b827bd29b4e",
+    "type": "fact",
+    "coleccion": "gaiman",
+    "year": 1982,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Regional, p. 32 (1982), copia facilitada por Meirion Griffiths, Archivo Personal (archivo): https://amgueddfa.org/item/1b5e9dc9ca38/",
+      "lote": "6610ce40-5a5b-40c3-b739-8d4162a1a558",
+      "value": "Se llamó «Cwrdd Cystadleuol»; El Regional publicó el programa con el título «Programa del Minieistedvod de Gaiman 1982»."
+    },
+    "created_at": "2026-12-04T15:57:14.289303+00:00",
+    "reviewed_at": "2026-12-04T15:57:14.289303+00:00",
     "display_name": "Meirion Griffiths"
   },
   {
@@ -2721,6 +2832,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "4a46000c-8f87-4ec3-8c71-720541433156",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1974,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Programa 1974, copia facilitada por Meirion Griffiths, Archivo Personal (archivo): https://amgueddfa.org/item/df52497d196a/",
+      "lote": "ed92f8a8-3982-4ae2-9a3e-f133a432f6d9",
+      "value": "1974-10-26"
+    },
+    "created_at": "2026-12-04T15:57:15.900639+00:00",
+    "reviewed_at": "2026-12-04T15:57:15.900639+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "4aade99f-40c2-4ca4-b2af-9c6ab66255ce",
     "type": "fact",
     "coleccion": "chubut",
@@ -3008,6 +3135,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "527f1b52-cd35-4a3a-a65b-809bb1b970ba",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1974,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_silla",
+      "fuente": "Meirion Griffiths, al mantenedor (2026-12-04)",
+      "lote": "ed92f8a8-3982-4ae2-9a3e-f133a432f6d9",
+      "value": "Henry Hughes (Gales)"
+    },
+    "created_at": "2026-12-04T15:57:15.900639+00:00",
+    "reviewed_at": "2026-12-04T15:57:15.900639+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "52d65ffb-1d65-464b-b075-68e55d7da051",
     "type": "fact",
     "coleccion": "trevelin",
@@ -3070,6 +3213,22 @@
     "created_at": "2026-11-14T14:08:59.601738+00:00",
     "reviewed_at": "2026-11-14T14:08:59.601738+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "5493bd2b-5b43-450b-a5e0-e709e89f135c",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1982,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Programa 1982, copia facilitada por Meirion Griffiths, Archivo Personal (archivo): https://amgueddfa.org/item/0be52859a3b5/",
+      "lote": "0798ba71-8f28-41f4-ad08-12e23141846d",
+      "value": "1982-04-10"
+    },
+    "created_at": "2026-12-04T15:18:32.511992+00:00",
+    "reviewed_at": "2026-12-04T15:18:32.511992+00:00",
+    "display_name": "Meirion Griffiths"
   },
   {
     "id": "54abdfae-cb61-4fec-99c5-4aa6ffec72b0",
@@ -3203,6 +3362,22 @@
     "created_at": "2026-11-27T07:08:32.382605+00:00",
     "reviewed_at": "2026-11-27T07:08:32.382605+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "58803032-4861-4316-91c0-19570a54edeb",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1977,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Programa 1977, copia facilitada por Meirion Griffiths, Archivo Personal (archivo): https://amgueddfa.org/item/624952e1e7a7/",
+      "lote": "5458f29e-3b44-47e0-b508-4a159ab85640",
+      "value": "1977-08-27"
+    },
+    "created_at": "2026-12-04T15:57:12.564041+00:00",
+    "reviewed_at": "2026-12-04T15:57:12.564041+00:00",
+    "display_name": "Meirion Griffiths"
   },
   {
     "id": "5884bff8-e148-4847-8639-c64cbb26ef72",
@@ -3590,6 +3765,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "620f2790-9193-4db9-8804-424dab67b007",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1974,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "Programa 1974, copia facilitada por Meirion Griffiths, Archivo Personal (archivo): https://amgueddfa.org/item/df52497d196a/",
+      "lote": "ed92f8a8-3982-4ae2-9a3e-f133a432f6d9",
+      "value": "Salón San David, Trelew"
+    },
+    "created_at": "2026-12-04T15:57:15.900639+00:00",
+    "reviewed_at": "2026-12-04T15:57:15.900639+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "621d683f-cffc-430a-b463-13e27f5fe12f",
     "type": "fact",
     "coleccion": "chubut",
@@ -3632,6 +3823,22 @@
     "created_at": "2026-11-16T18:31:17.630618+00:00",
     "reviewed_at": "2026-11-16T18:31:17.630618+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "64000dbb-6c25-4a5c-991b-185101e8c8a7",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1994,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Karen Owen, Facebook, 27/09/2024: https://www.facebook.com/story.php?story_fbid=10160633021091819&id=550006818",
+      "lote": "621bdb28-d387-41e1-abc8-4db816c2d012",
+      "value": "si"
+    },
+    "created_at": "2026-12-04T18:47:12.717122+00:00",
+    "reviewed_at": "2026-12-04T18:47:12.717122+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "642f5b3b-6737-4f20-a79f-a8c05517597a",
@@ -3703,6 +3910,21 @@
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "65c82188-14bf-4086-8684-f2cb2a3bd7a9",
+    "type": "upload",
+    "coleccion": "chubut",
+    "year": 1974,
+    "item_id": "8349af79af40",
+    "payload": {
+      "archivo": true,
+      "description": "Programa del Eistedvod del Chubut, Trelew, 26 de octubre de 1974 (copia en papel; ya publicada en el archivo).",
+      "tipo": "programa"
+    },
+    "created_at": "2026-12-04T15:57:19.084149+00:00",
+    "reviewed_at": "2026-12-04T15:57:19.084149+00:00",
+    "display_name": "Meirion Griffiths"
   },
   {
     "id": "6609d0bb-3962-410c-815f-1e5280c4b760",
@@ -3829,6 +4051,22 @@
     "created_at": "2026-11-27T06:53:02.990338+00:00",
     "reviewed_at": "2026-11-27T06:53:02.990338+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "67b7b1f6-0d1e-4a37-81a4-04a82f9e4b2b",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1982,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa 1982, copia facilitada por Meirion Griffiths, Archivo Personal (archivo): https://amgueddfa.org/item/0be52859a3b5/",
+      "lote": "0798ba71-8f28-41f4-ad08-12e23141846d",
+      "value": "Se llamó «Cwrdd Cystadleuol – Mini Eisteddfod»; el programa lo anuncia como el sexto festival, a realizarse en Trevelin."
+    },
+    "created_at": "2026-12-04T15:18:32.511992+00:00",
+    "reviewed_at": "2026-12-04T15:18:32.511992+00:00",
+    "display_name": "Meirion Griffiths"
   },
   {
     "id": "67e65c7a-5c37-4a82-86bc-836eb858be44",
@@ -4781,6 +5019,21 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "7bc81fc5-5bd9-4edb-b3ea-1ed00b2e9c0e",
+    "type": "upload",
+    "coleccion": "trevelin",
+    "year": 1977,
+    "item_id": "624952e1e7a7",
+    "payload": {
+      "archivo": true,
+      "description": "Programa del primer «Cwrd Cystadleuol – Mini Eisteddfod», Trevelin, 27 de agosto de 1977 (copia en papel; ya publicada en el archivo).",
+      "tipo": "programa"
+    },
+    "created_at": "2026-12-04T15:57:19.084149+00:00",
+    "reviewed_at": "2026-12-04T15:57:19.084149+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "7c11bb15-6334-4be6-abf2-848453572d84",
     "type": "tag",
     "coleccion": "chubut",
@@ -5024,6 +5277,21 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "82c3509c-f2be-4734-9f7f-ace6493f3034",
+    "type": "upload",
+    "coleccion": "chubut",
+    "year": 1974,
+    "item_id": "c59657d509d1",
+    "payload": {
+      "archivo": true,
+      "description": "«Penillion Gŵyl y Glaniad», de Caeron, Dolavon (copia en papel; ya en el archivo, solo para administración).",
+      "tipo": "otros"
+    },
+    "created_at": "2026-12-04T13:35:59.836561+00:00",
+    "reviewed_at": "2026-12-04T13:35:59.836561+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "82fce5c7-767a-42f2-95d3-281836814526",
     "type": "tag",
     "coleccion": "chubut",
@@ -5180,6 +5448,21 @@
     },
     "created_at": "2026-11-14T10:40:11.081166+00:00",
     "reviewed_at": "2026-11-14T10:41:30.524374+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "86da62a4-4a08-4ba6-ac48-397c5f6f2bd9",
+    "type": "upload",
+    "coleccion": "trevelin",
+    "year": 1982,
+    "item_id": "0be52859a3b5",
+    "payload": {
+      "archivo": true,
+      "description": "Programa del «Cwrdd Cystadleuol – Mini Eisteddfod», sexto festival, Trevelin, 10 de abril de 1982 (copia en papel; ya publicada en el archivo).",
+      "tipo": "programa"
+    },
+    "created_at": "2026-12-04T15:18:34.135925+00:00",
+    "reviewed_at": "2026-12-04T15:18:34.135925+00:00",
     "display_name": "Meirion Griffiths"
   },
   {
@@ -5413,6 +5696,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "8e0b2bb4-846f-455f-9a94-691b402be002",
+    "type": "fact",
+    "coleccion": "dolavon",
+    "year": 1982,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa 1982, copia de Meirion Griffiths (archivo): https://amgueddfa.org/item/d7168ca39798/",
+      "lote": "c61e90c2-d399-49de-b3da-1581327cd451",
+      "value": "El programa lo llama «Minieistedvod de Dolavon»; trae 42 competencias, en galés y en castellano."
+    },
+    "created_at": "2026-12-04T12:11:49.795999+00:00",
+    "reviewed_at": "2026-12-04T12:11:49.795999+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "8e1d45b0-c3b1-4e86-bddc-74ed8a6eaea7",
     "type": "tag",
     "coleccion": "trevelin",
@@ -5519,6 +5818,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "8ff18c5f-5e86-4b05-b514-df5d2d931ce9",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1994,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_silla",
+      "fuente": "Karen Owen, Facebook, 27/09/2024: https://www.facebook.com/story.php?story_fbid=10160633021091819&id=550006818",
+      "lote": "621bdb28-d387-41e1-abc8-4db816c2d012",
+      "value": "Karen Owen (Gales)"
+    },
+    "created_at": "2026-12-04T18:47:12.717122+00:00",
+    "reviewed_at": "2026-12-04T18:47:12.717122+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -5806,6 +6121,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "95b1c182-0f24-4ece-bee6-d46009f7c6cd",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1982,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa 1982, reglamento, copia facilitada por Meirion Griffiths, Archivo Personal (archivo): https://amgueddfa.org/item/e02e84521d57/",
+      "lote": "0798ba71-8f28-41f4-ad08-12e23141846d",
+      "value": "Comisión organizadora: Irma O. de Jones, Delia M. W. de Medina, Alwen Green, María E. E. de Jones, Camwy Jones, William T. Evans, Alafon Rowlands, Luis Jorge Thomas, Atuel Williams y Alberto Williams (nombres como figuran en el reglamento)."
+    },
+    "created_at": "2026-12-04T15:18:32.511992+00:00",
+    "reviewed_at": "2026-12-04T15:18:32.511992+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "9618e2c9-0c29-447c-baec-8c0b398fdb35",
     "type": "tag",
     "coleccion": "chubut",
@@ -5863,6 +6194,21 @@
     "created_at": "2026-11-14T16:38:12.716308+00:00",
     "reviewed_at": "2026-11-14T16:38:12.716308+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "96e5feb7-6544-4629-b071-ebeedac58efc",
+    "type": "upload",
+    "coleccion": "chubut",
+    "year": 1974,
+    "item_id": "bd2e59a8dbd0",
+    "payload": {
+      "archivo": true,
+      "description": "«Y Wladfa», letra de D. Ial Jones, 26/7/74 (copia en papel; ya en el archivo, solo para administración).",
+      "tipo": "otros"
+    },
+    "created_at": "2026-12-04T13:35:59.836561+00:00",
+    "reviewed_at": "2026-12-04T13:35:59.836561+00:00",
+    "display_name": "Meirion Griffiths"
   },
   {
     "id": "98011ac5-18f0-4276-a35d-012aa8d4cdc2",
@@ -6042,6 +6388,21 @@
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "9c7cb325-a662-4ad0-bd95-ce0c3cd561db",
+    "type": "upload",
+    "coleccion": "trevelin",
+    "year": 1997,
+    "item_id": "5fe6db9f7c6d",
+    "payload": {
+      "archivo": true,
+      "description": "Programa del día del Eisteddfod de Trevelin 1997 (copia en papel; ya publicada en el archivo).",
+      "tipo": "programa-del-dia"
+    },
+    "created_at": "2026-12-04T15:57:19.084149+00:00",
+    "reviewed_at": "2026-12-04T15:57:19.084149+00:00",
+    "display_name": "Meirion Griffiths"
   },
   {
     "id": "9c7d673a-a5b4-44dd-9e65-c0c3e7e682ff",
@@ -6266,6 +6627,21 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "9fda6c5f-231d-46f5-aa02-7ecb0c6d8c72",
+    "type": "upload",
+    "coleccion": "dolavon",
+    "year": 1982,
+    "item_id": "d7168ca39798",
+    "payload": {
+      "archivo": true,
+      "description": "Programa del Minieistedvod de Dolavon, 14 de agosto de 1982 (copia en papel; ya publicada en el archivo).",
+      "tipo": "programa"
+    },
+    "created_at": "2026-12-04T12:11:51.439606+00:00",
+    "reviewed_at": "2026-12-04T12:11:51.439606+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "a068cd30-d7bb-4a93-8386-e521f912380d",
     "type": "tag",
     "coleccion": "chubut",
@@ -6292,6 +6668,22 @@
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "a096e58b-40e2-449e-ba79-64e257a9c67b",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1974,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Meirion Griffiths, al mantenedor (2026-12-04)",
+      "lote": "ed92f8a8-3982-4ae2-9a3e-f133a432f6d9",
+      "value": "Henry Hughes, de Gales, no pudo viajar; recibió el Sillón en su nombre su amigo Aeron Hughes, de Gaiman."
+    },
+    "created_at": "2026-12-04T15:57:15.900639+00:00",
+    "reviewed_at": "2026-12-04T15:57:15.900639+00:00",
+    "display_name": "Meirion Griffiths"
   },
   {
     "id": "a116ad37-bece-43c5-b697-71c2d43c9518",
@@ -6946,6 +7338,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "b0e185ad-cafa-4af0-9510-9d6b09fc11a9",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1997,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa del día 1997, jurados, copia facilitada por Meirion Griffiths, Archivo Personal (archivo): https://amgueddfa.org/item/df087703f468/",
+      "lote": "5458f29e-3b44-47e0-b508-4a159ab85640",
+      "value": "Presidió la primera parte: Olwen O. de Rowlands; presidió la segunda parte: Meinir E. de Lewis."
+    },
+    "created_at": "2026-12-04T15:57:12.564041+00:00",
+    "reviewed_at": "2026-12-04T15:57:12.564041+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "b1d313fc-b309-4c6f-b1c4-f8242aa67371",
     "type": "fact",
     "coleccion": "chubut",
@@ -7590,6 +7998,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "bff433d0-5807-4219-85f8-a1b27a71fa4d",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1997,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa del día 1997, bienvenida, copia facilitada por Meirion Griffiths, Archivo Personal (archivo): https://amgueddfa.org/item/a0cae6308c24/",
+      "lote": "5458f29e-3b44-47e0-b508-4a159ab85640",
+      "value": "Palabras de apertura a cargo de Lidia Barroso."
+    },
+    "created_at": "2026-12-04T15:57:12.564041+00:00",
+    "reviewed_at": "2026-12-04T15:57:12.564041+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "c028b0dc-7dc5-4998-ad8d-3ed89b80c019",
     "type": "tag",
     "coleccion": "chubut",
@@ -7764,6 +8188,22 @@
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "c3395cce-5b7f-4315-9818-3b3c29c3eb5d",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1997,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa del día 1997, bienvenida, copia facilitada por Meirion Griffiths, Archivo Personal (archivo): https://amgueddfa.org/item/a0cae6308c24/",
+      "lote": "5458f29e-3b44-47e0-b508-4a159ab85640",
+      "value": "Conducción de la ceremonia principal: Randal Rowlands; solistas: Elda G. de Gómez y Jorge Junyent."
+    },
+    "created_at": "2026-12-04T15:57:12.564041+00:00",
+    "reviewed_at": "2026-12-04T15:57:12.564041+00:00",
+    "display_name": "Meirion Griffiths"
   },
   {
     "id": "c340dd40-a823-4d33-b558-ddef3c868709",
@@ -8648,6 +9088,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "d962b460-08e9-4af8-b423-d417769d58f2",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1994,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Karen Owen, Facebook, 27/09/2024: https://www.facebook.com/story.php?story_fbid=10160633021091819&id=550006818",
+      "lote": "621bdb28-d387-41e1-abc8-4db816c2d012",
+      "value": "Karen Owen no viajó: recibió el Sillón en su nombre Shân Emlyn (Trelew, septiembre de 1994)."
+    },
+    "created_at": "2026-12-04T18:47:12.717122+00:00",
+    "reviewed_at": "2026-12-04T18:47:12.717122+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "d9797828-2a76-4e03-adb5-e5298c5b2129",
     "type": "tag",
     "coleccion": "chubut",
@@ -8998,6 +9454,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "df8d9fc1-7eea-4d20-b5b6-023396d59c5f",
+    "type": "fact",
+    "coleccion": "dolavon",
+    "year": 1982,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Programa 1982, copia de Meirion Griffiths (archivo): https://amgueddfa.org/item/d7168ca39798/",
+      "lote": "c61e90c2-d399-49de-b3da-1581327cd451",
+      "value": "1982-08-14"
+    },
+    "created_at": "2026-12-04T12:11:49.795999+00:00",
+    "reviewed_at": "2026-12-04T12:11:49.795999+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "df98f3f0-38a8-4898-8d7e-b1c376493943",
     "type": "fact",
     "coleccion": "trevelin",
@@ -9147,6 +9619,22 @@
     "created_at": "2026-11-24T10:37:53.654929+00:00",
     "reviewed_at": "2026-11-24T10:37:53.654929+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "e3948ad1-a780-470f-b369-c6597abea19d",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1977,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa 1977, copia facilitada por Meirion Griffiths, Archivo Personal (archivo): https://amgueddfa.org/item/624952e1e7a7/",
+      "lote": "5458f29e-3b44-47e0-b508-4a159ab85640",
+      "value": "Se llamó «Cwrd Cystadleuol – Mini Eisteddfod»; el programa, con el escudo de la Municipalidad de Trevelin, lo anuncia como el primer festival, a realizarse en Trevelin."
+    },
+    "created_at": "2026-12-04T15:57:12.564041+00:00",
+    "reviewed_at": "2026-12-04T15:57:12.564041+00:00",
+    "display_name": "Meirion Griffiths"
   },
   {
     "id": "e3bc7b97-b30a-40c5-84f0-6cabefe2206a",
@@ -9399,6 +9887,21 @@
     "created_at": "2026-11-14T13:20:32.366529+00:00",
     "reviewed_at": "2026-11-14T13:20:56.271096+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "eae754cb-5054-429c-b464-267580b08562",
+    "type": "upload",
+    "coleccion": "gaiman",
+    "year": 1982,
+    "item_id": "1b5e9dc9ca38",
+    "payload": {
+      "archivo": true,
+      "description": "Programa del Minieistedvod de Gaiman 1982, en El Regional, p. 32 (copia en papel; ya publicada en el archivo).",
+      "tipo": "programa"
+    },
+    "created_at": "2026-12-04T15:57:19.084149+00:00",
+    "reviewed_at": "2026-12-04T15:57:19.084149+00:00",
+    "display_name": "Meirion Griffiths"
   },
   {
     "id": "eafc1c44-c010-4964-8872-e769b89c31c0",
@@ -10077,6 +10580,22 @@
     "created_at": "2026-11-20T07:03:41.992072+00:00",
     "reviewed_at": "2026-11-20T07:03:41.992072+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "fcc75d68-382b-436c-9004-0be02e3013dc",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1974,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Programa 1974, copia facilitada por Meirion Griffiths, Archivo Personal (archivo): https://amgueddfa.org/item/afa669f37e57/",
+      "lote": "4bede5db-2f0d-4c6b-a91f-df58629b635a",
+      "value": "1974-08-10"
+    },
+    "created_at": "2026-12-04T15:57:17.477888+00:00",
+    "reviewed_at": "2026-12-04T15:57:17.477888+00:00",
+    "display_name": "Meirion Griffiths"
   },
   {
     "id": "fcf2302b-c357-41ce-8fd7-219e0fca8586",

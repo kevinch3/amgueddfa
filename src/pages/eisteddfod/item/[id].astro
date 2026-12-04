@@ -12,6 +12,7 @@ import { contributionSourceSlugs, sourceSlugs } from '../../../lib/fuentes-site'
 import { transcriptionDoc } from '../../../lib/transcripciones';
 import { ocrFor } from '../../../lib/ocr';
 import { allItems, pageUrls, thumbUrl } from '../../../lib/catalog';
+import { documentPages } from '../../../lib/documento';
 import { absUrl, breadcrumbJsonLd, editionFacts, isEventEdition, itemJsonLd, ldGraph } from '../../../lib/seo';
 import editionsStatic from '../../../../data/approved/editions.json';
 import { contentLang, intlLocales, t } from '../../../lib/i18n';
@@ -31,6 +32,8 @@ const sourceKey = sourceSlug(itemSourceKey(item));
 const sourcePage = !item.hidden && known.has(sourceKey) ? url(`fuente/${sourceKey}/`) : null;
 const fest = festivalName(item.coleccion);
 const hasPages = pageUrls(item).length > 0;
+// Pages of the whole document, when it was filed as several images (lib/documento.ts).
+const docPages = documentPages(item).length;
 const TABLE_COLS = ['numero', 'categoria', 'idioma', 'descripcion'];
 const yearLabel = item.fecha.year ?? (item.fecha.undated ? t('item.sin_fecha') : t('item.general'));
 const yearHref = item.fecha.year ? url(`${item.coleccion}/${item.fecha.year}/`) : url(`general/${item.coleccion}/`);
@@ -99,7 +102,7 @@ const retrieved = item.retrieved
     <p class="badges">
       <span class="badge" data-live="tipo">{t(`categorias.${item.tipo}`)}</span>
       <span class="badge">{t(`item.tipos.${item.formato}`)}</span>
-      {item.pages > 1 && isPublic(item) && <span class="badge">{t('item.paginas', { n: item.pages })}</span>}
+      {docPages > 1 && <span class="badge">{t('item.paginas', { n: docPages })}</span>}
       {item.fecha.inferred && <span class="badge" data-live="inferred" title={t('comun.ano_estimado_ayuda')}>{t('comun.ano_estimado')}</span>}
     </p>
   </header>

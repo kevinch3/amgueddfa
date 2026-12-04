@@ -155,7 +155,7 @@ describe('static build', () => {
   });
 
   it('page images open in the shared lightbox, falling back to the image link', () => {
-    const item = catalog.find((i) => !i.restricted && (i.pages ?? 0) > 1);
+    const item = catalog.find((i) => !i.restricted && (i.pages ?? 0) > 1 && i.formato === 'pdf');
     expect(item).toBeDefined();
     const html = read(`item/${item!.id}/index.html`);
     expect(html).toContain('data-lb-hash');
@@ -166,6 +166,18 @@ describe('static build', () => {
       expect(a).toMatch(/href="https?:\/\/[^"]+\.webp"/);
     }
     expect(html).not.toContain('<dialog'); // built on first use by lightbox.ts
+  });
+
+  it('a document filed as several images is read as one run of pages from any of them', () => {
+    const ids = ['65a7ca076a8a', '7338abc7d1fd', 'f50b80faa5fb']; // Dolavon 1985: cover and two spreads
+    for (const id of ids) {
+      const html = read(`item/${id}/index.html`);
+      const links = html.match(/<a[^>]*class="page-btn"[^>]*>/g) ?? [];
+      expect(links.map((a) => /media\/([0-9a-f]{12})\//.exec(a)?.[1]), id).toEqual(ids);
+      expect(html).toContain('3/3');
+    }
+    expect(read(`item/${ids[1]}/index.html`)).toContain('data-here');
+    expect(read(`item/${ids[0]}/index.html`)).not.toContain('data-here');
   });
 
   it('trevelin 2011 edition exists', () => {

@@ -31,11 +31,11 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, 
 function body(m, kind) {
   return [
     `    <p>${esc(kind === 'confirmation' ? m.intro_alta : m.intro_ingreso)}</p>`,
-    `    <p><a href="{{ .ConfirmationURL }}" style="display: inline-block; background: #9e1b22; color: #ffffff; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: bold;">${esc(m.boton)}</a></p>`,
+    `    <p><a href="{{ .ConfirmationURL }}" style="display: inline-block; background: #a14f33; color: #ffffff; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: bold;">${esc(m.boton)}</a></p>`,
     `    <p style="font-size: 14px;">${esc(m.otro_dispositivo)}</p>`,
     '    <p style="font-size: 32px; font-weight: bold; letter-spacing: 6px; font-family: monospace;">{{ .Token }}</p>',
     `    <p>${esc(m.vence)}</p>`,
-    `    <p style="color: #4a4a52; font-size: 14px;">${esc(m.ignorar)}</p>`,
+    `    <p style="color: #4d5557; font-size: 14px;">${esc(m.ignorar)}</p>`,
   ].join('\n');
 }
 
@@ -49,8 +49,8 @@ export function render(kind) {
   return [
     '{{ $l := "es" }}{{ with .Data.lang }}{{ $l = printf "%v" . }}{{ end }}<!doctype html>',
     `<html lang="${pick((c) => tagOf[c])}">`,
-    '  <body style="font-family: Georgia, serif; color: #1f2230; background: #f8f2e4; padding: 24px;">',
-    '    <h2 style="color: #9e1b22;">Amgueddfa Eisteddfod y Wladfa</h2>',
+    '  <body style="font-family: Georgia, serif; color: #22282b; background: #fdfcf8; padding: 24px;">',
+    '    <h2 style="color: #22282b;">Amgueddfa Eisteddfod y Wladfa</h2>',
     pick((c) => `\n${body(msgs[c], kind)}\n`),
     '  </body>',
     '</html>',

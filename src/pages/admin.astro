@@ -117,20 +117,20 @@ const data = {
 </script>
 
 <style is:global>
-  .admin .tabs { display: flex; gap: 0.25rem; border-bottom: 2px solid var(--red); margin-bottom: 1rem; flex-wrap: wrap; }
+  .admin .tabs { display: flex; gap: 0.25rem; border-bottom: 2px solid var(--valance-deep); margin-bottom: 1rem; flex-wrap: wrap; }
   .admin .tabs [role='tab'] {
     font: 600 1.05rem/1.2 var(--sans); padding: 0.65rem 1.1rem; min-height: 44px; border: 1px solid var(--rule); border-bottom: 0;
     border-radius: 4px 4px 0 0; background: var(--paper); color: var(--ink); cursor: pointer;
   }
-  .admin .tabs [role='tab'][aria-selected='true'] { background: var(--red); border-color: var(--red); color: var(--paper-hi); }
+  .admin .tabs [role='tab'][aria-selected='true'] { background: var(--accent); border-color: var(--accent); color: var(--paper-hi); }
   .admin .tabs [role='tab']:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
   .admin [role='tabpanel'][hidden], #admin-body[hidden] { display: none; }
   .admin .stats-bars { display: flex; align-items: flex-end; gap: 1px; height: 6rem; border-bottom: 1px solid var(--ink-soft); margin: 0.5rem 0 1rem; }
-  .admin .stats-bar { flex: 1 1 0; min-width: 1px; height: max(var(--h), 1px); background: var(--red); }
+  .admin .stats-bar { flex: 1 1 0; min-width: 1px; height: max(var(--h), 1px); background: var(--accent); }
   .admin .stats-grid-wrap { overflow-x: auto; max-width: 100%; }
   .admin .stats-grid { border-collapse: collapse; font-size: 0.75rem; font-variant-numeric: tabular-nums; }
   .admin .stats-grid th, .admin .stats-grid td { padding: 0.15rem 0.25rem; text-align: center; min-width: 1.4rem; }
-  .admin .stats-grid td { background: color-mix(in srgb, var(--red) var(--a), transparent); border: 1px solid color-mix(in srgb, var(--red) 15%, transparent); }
+  .admin .stats-grid td { background: color-mix(in srgb, var(--accent) var(--a), transparent); border: 1px solid color-mix(in srgb, var(--accent) 15%, transparent); }
   .admin-list { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: 1rem; }
   .admin-card { background: var(--paper-hi); border: 1px solid var(--rule); padding: 1rem 1.1rem; }
   .admin-card h2 { font-size: 1.1rem; margin: 0 0 0.4rem; display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
@@ -166,5 +166,5 @@ const data = {
   .admin-reanclar-vista:empty { display: none; }
   .admin-reanclar-vista { border-left: 4px solid var(--gold); padding-left: 0.8rem; margin: 0 0 0.75rem; }
   .admin-reanclar-vista p { margin: 0.15rem 0; overflow-wrap: anywhere; }
-  .admin-aviso { font-weight: 600; color: var(--red-deep); }
+  .admin-aviso { font-weight: 600; color: var(--error); }
 </style>

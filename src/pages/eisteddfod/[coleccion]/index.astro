@@ -39,14 +39,14 @@ const general = items().filter((i) => i.coleccion === slug && i.fecha.year === n
 ---
 <Base title={fest.name} coleccion={slug} description={since !== null ? `${fest.name}. ${t('festival.desde', { year: since })} ${t('inicio.lema')}` : t('inicio.lema')}>
   <header class="cover">
-    <h1>{fest.name}</h1>
+    <h1 class="cartel">{fest.name}</h1>
     {fest.nameCy !== fest.name && <p class="cy" lang="cy"><em>{fest.nameCy}</em></p>}
     {since !== null && <p class="muted">{t('festival.desde', { year: since })}</p>}
     <p class="antes small">{t('festival.antes', { year: first })} <a href={url(`contribuir?f=${slug}`)} aria-label={t('festival.antes_link_aria', { festival: fest.name })}>{t('festival.antes_link')}</a></p>
     {general > 0 && <p><a href={url(`general/${slug}/`)}>{t('festival.ver_general')}</a> ({docCount(general)})</p>}
   </header>
 
-  <h2>{t('festival.linea_tiempo')}</h2>
+  <h2 class="marca">{t('festival.linea_tiempo')}</h2>
   <ul class="legend" aria-label={t('inicio.mapa_leyenda')}>
     <li><span class="swatch st-full"></span>{t('estados.full')}</li>
     <li><span class="swatch st-some"></span>{t('estados.some')}</li>

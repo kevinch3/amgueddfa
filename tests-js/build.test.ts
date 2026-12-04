@@ -983,7 +983,7 @@ describe('static build', () => {
       }
       // Welsh pages use the Welsh festival names, without repeating them underneath.
       const cy = read('cy/chubut/index.html');
-      expect(cy).toContain('<h1>Eisteddfod y Wladfa</h1>');
+      expect(cy).toContain('<h1 class="cartel">Eisteddfod y Wladfa</h1>');
       expect(cy).not.toContain('<p class="cy" lang="cy">');
     });
 

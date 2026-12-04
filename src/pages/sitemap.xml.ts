@@ -1,3 +1,4 @@
+import { FAMILIAS } from '../lib/colecciones';
 import { isPublic } from '../lib/visibilidad';
 import approvedRaw from '../../data/approved/contributions.json';
 import { editionItems, festivals, items, yearRange } from '../lib/catalog';
@@ -25,6 +26,7 @@ export function GET(): Response {
     const [first, last] = yearRange(f.slug);
     for (let y = first; y <= last; y++) if (hasSomething(f.slug, y)) pages.push(`${f.slug}/${y}/`);
   }
+  for (const fam of FAMILIAS) pages.push(`${fam}/`);
   for (const i of items()) if (isPublic(i)) pages.push(`item/${i.id}/`);
   for (const slug of siteSources().keys()) pages.push(`fuente/${slug}/`);
   // The museum's front door (/) and every page of the Eisteddfod collection (/eisteddfod/…, #189).

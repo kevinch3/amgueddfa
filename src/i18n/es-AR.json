@@ -75,17 +75,19 @@
   },
   "festivales": {
     "chubut": "Eisteddfod del Chubut",
-    "dolavon": "Eisteddfod de Dolavon",
+    "dolavon": "Minieisteddfod de Dolavon",
     "juventud": "Eisteddfod de la Juventud",
     "mimosa": "Eisteddfod Mimosa Porth Madryn",
-    "trevelin": "Eisteddfod de Trevelin"
+    "trevelin": "Eisteddfod de Trevelin",
+    "otros": "Otros eisteddfodau"
   },
   "festivales_cy": {
     "chubut": "Eisteddfod y Wladfa",
-    "dolavon": "Eisteddfod Dolavon",
+    "dolavon": "Minieisteddfod Dolavon",
     "juventud": "Eisteddfod yr Ieuenctid",
     "mimosa": "Eisteddfod Mimosa Porth Madryn",
-    "trevelin": "Eisteddfod Trevelin"
+    "trevelin": "Eisteddfod Trevelin",
+    "otros": "Eisteddfodau eraill"
   },
   "comun": {
     "n_documentos": "{n} documentos",
@@ -1261,5 +1263,8 @@
       "contacto": "El dato de contacto es muy largo (hasta 200 caracteres).",
       "limite": "Hoy recibimos muchos mensajes y no podemos tomar más. Probá mañana, o escribinos al correo que figura al pie de la página."
     }
+  },
+  "otros": {
+    "intro": "Festivales más pequeños de pueblos, escuelas y capillas, reunidos en una sola página. Cada uno tiene sus propios años y documentos."
   }
 }

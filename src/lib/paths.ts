@@ -1,5 +1,5 @@
 import { DEFAULT_LOCALE, LOCALES, isLocale, locale, type Locale } from './i18n';
-import { idsDe } from './colecciones';
+import { FAMILIAS, familiaDe, idsDe } from './colecciones';
 import { isDeep, withLang } from './pagina-unica';
 
 function siteBase(): string {
@@ -22,7 +22,14 @@ function isFile(path: string): boolean {
 export const EISTEDDFOD = 'eisteddfod';
 /** The archive's own pages besides its festivals. */
 const EISTEDDFOD_PAGES = ['', 'item', 'general', 'buscar', 'tareas', 'ranking', 'contribuir', 'datos'];
-export const EISTEDDFOD_SEGMENTS: ReadonlySet<string> = new Set([...EISTEDDFOD_PAGES, ...idsDe(EISTEDDFOD)]);
+export const EISTEDDFOD_SEGMENTS: ReadonlySet<string> = new Set([...EISTEDDFOD_PAGES, ...idsDe(EISTEDDFOD), ...FAMILIAS]);
+
+/** A member of a group page lives under it: "dolavon/1982/" → "otros/dolavon/1982/". */
+function placed(p: string): string {
+  const [first, ...rest] = p.split('/');
+  const fam = /^[a-z0-9-]+$/.test(first) ? familiaDe(first) : null;
+  return fam ? [fam, first, ...rest].join('/') : p;
+}
 
 /** The collection prefix a path needs ("chubut/1937/" → "eisteddfod/"), or '' for a site-wide path. */
 export function collectionPrefix(path: string): string {
@@ -43,7 +50,7 @@ export function isOldEisteddfodPath(path: string): boolean {
  * for every language) and, for an Eisteddfod archive path, its collection.
  */
 export function url(path: string, loc: Locale = locale()): string {
-  const p = path.replace(/^\/+/, '');
+  const p = placed(path.replace(/^\/+/, ''));
   const full = `${collectionPrefix(p)}${p}`;
   // A deep page (one document, one source) is built once: its Spanish address, carrying the language (rule 4).
   if (!isFile(p) && isDeep(full)) return withLang(`${siteBase()}/${full}`, loc, DEFAULT_LOCALE);

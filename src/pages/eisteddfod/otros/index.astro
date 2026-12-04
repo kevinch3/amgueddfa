@@ -1,0 +1,60 @@
+---
+// «Otros eisteddfodau»: one page that gathers the small festivals (towns, schools, chapels).
+// Each member keeps its own collection id, years and facts; this page only lists them.
+import Base from '../../../layouts/Base.astro';
+import { editionItems, festivals, firstMaterialYear, items, thumbUrl, yearRange } from '../../../lib/catalog';
+import { miembros } from '../../../lib/colecciones';
+import { t } from '../../../lib/i18n';
+import { url } from '../../../lib/paths';
+import { docCount } from '../../../lib/site';
+
+const FAMILIA = 'otros';
+const ids = new Set(miembros(FAMILIA));
+const rows = festivals()
+  .filter((f) => ids.has(f.slug))
+  .map((f) => {
+    const [first, last] = yearRange(f.slug);
+    const years = Array.from({ length: last - first + 1 }, (_, k) => first + k).filter((y) => editionItems(f.slug, y).length > 0);
+    const docs = items().filter((i) => i.coleccion === f.slug);
+    const thumb = docs.map((i) => thumbUrl(i)).find(Boolean) ?? null;
+    return { ...f, since: firstMaterialYear(f.slug), years, n: docs.length, thumb };
+  })
+  .sort((a, b) => a.name.localeCompare(b.name));
+const name = t(`festivales.${FAMILIA}`);
+---
+<Base title={name} description={t('otros.intro')}>
+  <nav class="crumbs" aria-label={t('comun.miga')} data-pagefind-ignore="all">
+    <ol>
+      <li><a href={url('/')}>{t('nav.inicio')}</a></li>
+      <li aria-current="page">{name}</li>
+    </ol>
+  </nav>
+  <header class="cover">
+    <h1 class="cartel">{name}</h1>
+    <p class="cy" lang="cy"><em>{t(`festivales_cy.${FAMILIA}`)}</em></p>
+    <p>{t('otros.intro')}</p>
+  </header>
+  <ul class="otros-lista">
+    {rows.map((r) => (
+      <li class="otros-fila">
+        {r.thumb && <img src={r.thumb} alt="" loading="lazy" decoding="async" width="72" />}
+        <div>
+          <h2><a href={url(`${r.slug}/`)}>{r.name}</a></h2>
+          {r.nameCy !== r.name && <p class="cy small" lang="cy">{r.nameCy}</p>}
+          <p class="small">
+            {docCount(r.n)}
+            {r.years.length > 0 && <> · {r.years.map((y, i) => <>{i > 0 && ', '}<a href={url(`${r.slug}/${y}/`)}>{y}</a></>)}</>}
+          </p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</Base>
+
+<style>
+  .otros-lista { list-style: none; margin: 1.5rem 0; padding: 0; display: grid; gap: 1rem; }
+  .otros-fila { display: flex; gap: 1rem; align-items: flex-start; border-top: 1px solid var(--rule); padding-top: 1rem; }
+  .otros-fila img { flex: none; border: 1px solid var(--rule); background: var(--paper-hi); }
+  .otros-fila h2 { margin: 0; font-size: 1.2rem; }
+  .otros-fila div { min-width: 0; }
+</style>

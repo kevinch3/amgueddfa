@@ -75,17 +75,19 @@
   },
   "festivales": {
     "chubut": "Chubut Eisteddfod",
-    "dolavon": "Dolavon Eisteddfod",
+    "dolavon": "Dolavon Mini Eisteddfod",
     "juventud": "Youth Eisteddfod",
     "mimosa": "Eisteddfod Mimosa Porth Madryn",
-    "trevelin": "Trevelin Eisteddfod"
+    "trevelin": "Trevelin Eisteddfod",
+    "otros": "Other eisteddfodau"
   },
   "festivales_cy": {
     "chubut": "Eisteddfod y Wladfa",
-    "dolavon": "Eisteddfod Dolavon",
+    "dolavon": "Minieisteddfod Dolavon",
     "juventud": "Eisteddfod yr Ieuenctid",
     "mimosa": "Eisteddfod Mimosa Porth Madryn",
-    "trevelin": "Eisteddfod Trevelin"
+    "trevelin": "Eisteddfod Trevelin",
+    "otros": "Eisteddfodau eraill"
   },
   "comun": {
     "n_documentos": "{n} documents",
@@ -1261,5 +1263,8 @@
       "contacto": "The contact detail is too long (up to 200 characters).",
       "limite": "We have received a lot of messages today and cannot take any more. Try again tomorrow, or write to us at the email address at the bottom of the page."
     }
+  },
+  "otros": {
+    "intro": "Smaller festivals of towns, schools and chapels, gathered on one page. Each has its own years and documents."
   }
 }

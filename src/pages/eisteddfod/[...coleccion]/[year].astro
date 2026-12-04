@@ -14,7 +14,7 @@ import Transcripcion from '../../../components/Transcripcion.astro';
 import { transcriptionDoc } from '../../../lib/transcripciones';
 import { PUBLIC_WINNERS, winnersDoc } from '../../../lib/ganadores';
 import type { DocText } from '../../../lib/docmd';
-import { editionCatalogState, editionCover, editionItems, editionState, festivals, yearRange } from '../../../lib/catalog';
+import { editionCatalogState, editionCover, editionItems, editionState, festivalPath, festivals, grupoDe, yearRange } from '../../../lib/catalog';
 import { contentLang, formatList, intlLocales, t, tAround } from '../../../lib/i18n';
 import { url } from '../../../lib/paths';
 import { byTitle, CATEGORY_ORDER, docCount, stateLabel } from '../../../lib/site';
@@ -31,13 +31,14 @@ import { editionVideos } from '../../../lib/videos-data';
 export function getStaticPaths() {
   return festivals().flatMap((f) => {
     const [a, b] = yearRange(f.slug);
-    return Array.from({ length: b - a + 1 }, (_, k) => ({ params: { coleccion: f.slug, year: String(a + k) } }));
+    return Array.from({ length: b - a + 1 }, (_, k) => ({ params: { coleccion: festivalPath(f.slug), year: String(a + k) } }));
   });
 }
 
-const slug = Astro.params.coleccion as FestivalSlug;
+const slug = String(Astro.params.coleccion).split('/').pop() as FestivalSlug;
 const year = Number(Astro.params.year);
 const fest = festivals().find((f) => f.slug === slug)!;
+const grupo = grupoDe(slug);
 const [first, last] = yearRange(slug);
 const list = editionItems(slug, year);
 const state = editionState(slug, year);
@@ -97,7 +98,7 @@ const seoDescription = editionDescription(fest.name, year, state, known, list.fi
 const seoLd = ldGraph(
   editionJsonLd({ name: fest.name, year, url: absUrl(url(`${slug}/${year}/`)), image: cover ? absUrl(cover.page) : null, facts: known, description: seoDescription }),
   // The same crumbs as the visible <nav class="crumbs"> below.
-  breadcrumbJsonLd([{ name: t('nav.inicio'), url: absUrl(url('/')) }, { name: fest.name, url: absUrl(url(`${slug}/`)) }, { name: String(year) }]),
+  breadcrumbJsonLd([{ name: t('nav.inicio'), url: absUrl(url('/')) }, ...(grupo ? [{ name: grupo.name, url: absUrl(url(grupo.path)) }] : []), { name: fest.name, url: absUrl(url(`${slug}/`)) }, { name: String(year) }]),
 );
 // Standardized transcriptions, folded under their own section (programa, programa del día),
 // and approved contributor transcriptions under Programa (edicion.ts merges live rows).
@@ -125,6 +126,7 @@ const missingList = formatList(missing.map((m) => m.toLocaleLowerCase(intlLocale
   <nav class="crumbs" aria-label={t('comun.miga')} data-pagefind-ignore="all">
     <ol>
       <li><a href={url('/')}>{t('nav.inicio')}</a></li>
+      {grupo && <li><a href={url(grupo.path)}>{grupo.name}</a></li>}
       <li><a href={url(`${slug}/`)}>{fest.name}</a></li>
       <li aria-current="page">{year}</li>
     </ol>

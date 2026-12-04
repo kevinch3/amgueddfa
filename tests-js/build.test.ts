@@ -18,7 +18,7 @@ import type { FestivalSlug, Item } from '../src/lib/types';
 import { MEDIA_BASE, collectionPrefix } from '../src/lib/paths';
 import { isDeep } from '../src/lib/pagina-unica';
 import { deepPages, readDict, translateHtml } from '../scripts/paginas_unicas.mjs';
-import { FESTIVAL_IDS } from '../src/lib/colecciones';
+import { FESTIVAL_IDS, familiaDe } from '../src/lib/colecciones';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_INFO, setLocale, t } from '../src/lib/i18n';
 import { CLAIM, EVALUATED, WCAG } from '../src/lib/accesibilidad';
 import { AJUSTES, OPCIONES } from '../src/lib/lectura';
@@ -41,7 +41,9 @@ const at = (p: string): string => {
   const lead = LOCALES.includes(parts[0] as never) && parts[0] !== DEFAULT_LOCALE ? [parts.shift()!] : [];
   const first = parts[0] ?? '';
   const moved = first === 'index.html' ? parts.length === 1 : first !== '' && collectionPrefix(first) !== '';
-  return [...lead, ...(moved ? ['eisteddfod'] : []), ...parts].join('/');
+  // A small festival lives under its group page («Otros eisteddfodau»): dolavon/1985/ → otros/dolavon/1985/.
+  const fam = familiaDe(first);
+  return [...lead, ...(moved ? ['eisteddfod'] : []), ...(fam ? [fam] : []), ...parts].join('/');
 };
 
 const distPath = (...parts: string[]) => join(DIST, at(join(...parts)));
@@ -121,6 +123,7 @@ describe('static build', () => {
       for (const file of walk(root)) {
         const rel = file.slice(root.length + 1);
         if (rel === 'index.html') continue; // the old home is the hub now
+        if (rel.endsWith('.html') && readFileSync(file, 'utf8').includes('location.replace(')) continue; // itself a forwarding page (a festival that moved under «Otros»)
         const old = join(DIST, ...(l === DEFAULT_LOCALE ? [] : [l]), rel);
         expect(existsSync(old), old).toBe(true);
         checked++;
@@ -180,6 +183,19 @@ describe('static build', () => {
     expect(read(`item/${ids[0]}/index.html`)).not.toContain('data-here');
   });
 
+  it('«Otros eisteddfodau» gathers the small festivals; Dolavon lives under it and its old address forwards', () => {
+    const hub = read('otros/index.html');
+    expect(hub).toContain('href="/eisteddfod/otros/dolavon/"');
+    expect(hub).toContain('href="/eisteddfod/otros/dolavon/1985/"');
+    expect(existsSync(distPath('otros/dolavon/1985/index.html'))).toBe(true);
+    const ed = read('otros/dolavon/1985/index.html');
+    expect(ed).toMatch(/<nav class="crumbs"[\s\S]*href="\/eisteddfod\/otros\/"[\s\S]*href="\/eisteddfod\/otros\/dolavon\/"/);
+    expect(readFileSync(join(DIST, 'eisteddfod/dolavon/1985/index.html'), 'utf8')).toContain('location.replace("/eisteddfod/otros/dolavon/1985/"');
+    const home = read('index.html');
+    expect(home).toContain('href="/eisteddfod/otros/"');
+    expect(home).not.toContain('id="fest-dolavon"');
+  });
+
   it('trevelin 2011 edition exists', () => {
     expect(existsSync(distPath('trevelin/2011/index.html'))).toBe(true);
   });
@@ -203,7 +219,7 @@ describe('static build', () => {
 
   it('home grid has one cell per coleccion-year in range', () => {
     const html = read('index.html');
-    for (const f of FESTIVALS) {
+    for (const f of FESTIVALS.filter((x) => !familiaDe(x))) { // small festivals are listed in the «Otros» block
       const [a, b] = range(f);
       const cells = html.match(new RegExp(`data-cell[^>]*data-coleccion="${f}"`, 'g')) ?? [];
       expect(cells.length, f).toBe(b - a + 1);

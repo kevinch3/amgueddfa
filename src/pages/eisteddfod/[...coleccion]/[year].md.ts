@@ -1,7 +1,7 @@
 import { isPublic } from '../../../lib/visibilidad';
 import type { APIRoute } from 'astro';
 import approvedRaw from '../../../../data/approved/contributions.json';
-import { editionItems, editionState, editionStatus, festivals, yearRange } from '../../../lib/catalog';
+import { editionItems, editionState, editionStatus, festivalPath, festivals, yearRange } from '../../../lib/catalog';
 import { factDisplay, forEdition, sortFacts, type Contribution } from '../../../lib/contrib';
 import { t } from '../../../lib/i18n';
 import { editionMarkdown } from '../../../lib/markdown';
@@ -15,12 +15,12 @@ import type { FestivalSlug } from '../../../lib/types';
 export function getStaticPaths() {
   return festivals().flatMap((f) => {
     const [a, b] = yearRange(f.slug);
-    return Array.from({ length: b - a + 1 }, (_, k) => ({ params: { coleccion: f.slug, year: String(a + k) } }));
+    return Array.from({ length: b - a + 1 }, (_, k) => ({ params: { coleccion: festivalPath(f.slug), year: String(a + k) } }));
   });
 }
 
 export const GET: APIRoute = ({ params }) => {
-  const slug = params.coleccion as FestivalSlug;
+  const slug = String(params.coleccion).split('/').pop() as FestivalSlug;
   const year = Number(params.year);
   const fest = festivals().find((f) => f.slug === slug)!;
   const approved = approvedRaw as Contribution[];

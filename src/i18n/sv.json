@@ -75,17 +75,19 @@
   },
   "festivales": {
     "chubut": "Eisteddfoden i Chubut",
-    "dolavon": "Eisteddfoden i Dolavon",
+    "dolavon": "Minieisteddfoden i Dolavon",
     "juventud": "Ungdomens eisteddfod",
     "mimosa": "Eisteddfod Mimosa i Porth Madryn",
-    "trevelin": "Eisteddfoden i Trevelin"
+    "trevelin": "Eisteddfoden i Trevelin",
+    "otros": "Andra eisteddfodau"
   },
   "festivales_cy": {
     "chubut": "Eisteddfod y Wladfa",
-    "dolavon": "Eisteddfod Dolavon",
+    "dolavon": "Minieisteddfod Dolavon",
     "juventud": "Eisteddfod yr Ieuenctid",
     "mimosa": "Eisteddfod Mimosa Porth Madryn",
-    "trevelin": "Eisteddfod Trevelin"
+    "trevelin": "Eisteddfod Trevelin",
+    "otros": "Eisteddfodau eraill"
   },
   "comun": {
     "n_documentos": "{n} dokument",
@@ -1261,5 +1263,8 @@
       "contacto": "Kontaktuppgiften är för lång (högst 200 tecken).",
       "limite": "Vi har fått många meddelanden i dag och kan inte ta emot fler. Försök igen i morgon, eller skriv till oss på mejladressen längst ner på sidan."
     }
+  },
+  "otros": {
+    "intro": "Mindre festivaler i städer, skolor och kapell, samlade på en sida. Var och en har sina egna år och dokument."
   }
 }

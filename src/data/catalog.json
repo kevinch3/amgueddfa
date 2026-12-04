@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T08:04:34+00:00",
+ "generated": "2026-12-04T08:48:24+00:00",
  "items": [
   {
    "id": "84b01d326cbc",
@@ -41578,7 +41578,427 @@
    "table": null
   },
   {
-   "id": "f7444b5c399a",
+   "id": "059a594b62b0",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1978,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa-del-dia",
+   "title": "Cwrdd Cystadleuol 1978 programa del dia",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1978/Programa_del_dia/Cwrdd_Cystadleuol_1978_programa_del_dia.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "retrieved": "2026-12-04",
+   "note_public": "Programa del día del 5 de agosto de 1978 (puntos 1 a 19).",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "059a594b62b0/thumb.webp",
+   "page_paths": [
+    "059a594b62b0/p01.webp"
+   ],
+   "page_size": [
+    738,
+    1200
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "624a1eafd367",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1979,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Carta invitacion jurado 1979-03-08",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1979/Otros/Carta_invitacion_jurado_1979-03-08.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "retrieved": "2026-12-04",
+   "note_public": "Carta del 8 de marzo de 1979: la comisión invita a Osian Hughes, de Gaiman, como jurado.",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "624a1eafd367/thumb.webp",
+   "page_paths": [
+    "624a1eafd367/p01.webp"
+   ],
+   "page_size": [
+    880,
+    725
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "96700557b5d4",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1980,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrd Cystadleuol 1980 01 tapa",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1980/Programa/Cwrd_Cystadleuol_1980_01_tapa.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "retrieved": "2026-12-04",
+   "note_public": "Tapa: «Cwrd Cystadleuol – Mini Eisteddfod. Cuarto festival a realizarse en Trevelin el 7 de junio de 1980».",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "96700557b5d4/thumb.webp",
+   "page_paths": [
+    "96700557b5d4/p01.webp"
+   ],
+   "page_size": [
+    850,
+    1160
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "7ca5a4e7c456",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1980,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrd Cystadleuol 1980 02 reglamento",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1980/Programa/Cwrd_Cystadleuol_1980_02_reglamento.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "retrieved": "2026-12-04",
+   "note_public": "Reglamento y comienzo de la nómina de la comisión organizadora.",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "7ca5a4e7c456/thumb.webp",
+   "page_paths": [
+    "7ca5a4e7c456/p01.webp"
+   ],
+   "page_size": [
+    890,
+    1145
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "c5829476fe8e",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1980,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrd Cystadleuol 1980 03 comision",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1980/Programa/Cwrd_Cystadleuol_1980_03_comision.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "retrieved": "2026-12-04",
+   "note_public": "Fin de la nómina de la comisión organizadora.",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "c5829476fe8e/thumb.webp",
+   "page_paths": [
+    "c5829476fe8e/p01.webp"
+   ],
+   "page_size": [
+    900,
+    295
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "dd6b05914afd",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1980,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrd Cystadleuol 1980 04 competencias 01-09",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1980/Programa/Cwrd_Cystadleuol_1980_04_competencias_01-09.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "retrieved": "2026-12-04",
+   "note_public": "Competencias 01 a 09.",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "dd6b05914afd/thumb.webp",
+   "page_paths": [
+    "dd6b05914afd/p01.webp"
+   ],
+   "page_size": [
+    885,
+    1185
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "a35bc5b84189",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1980,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrd Cystadleuol 1980 05 textos",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1980/Programa/Cwrd_Cystadleuol_1980_05_textos.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "retrieved": "2026-12-04",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "a35bc5b84189/thumb.webp",
+   "page_paths": [
+    "a35bc5b84189/p01.webp"
+   ],
+   "page_size": [
+    638,
+    1200
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "e4394a6805a4",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1980,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrd Cystadleuol 1980 06 textos",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1980/Programa/Cwrd_Cystadleuol_1980_06_textos.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "retrieved": "2026-12-04",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "e4394a6805a4/thumb.webp",
+   "page_paths": [
+    "e4394a6805a4/p01.webp"
+   ],
+   "page_size": [
+    579,
+    1200
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "d9316f273d2f",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1980,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrd Cystadleuol 1980 07 textos",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1980/Programa/Cwrd_Cystadleuol_1980_07_textos.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "retrieved": "2026-12-04",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "d9316f273d2f/thumb.webp",
+   "page_paths": [
+    "d9316f273d2f/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    675
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "26e8a4fff07a",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1980,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrd Cystadleuol 1980 08 textos",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1980/Programa/Cwrd_Cystadleuol_1980_08_textos.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "retrieved": "2026-12-04",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "26e8a4fff07a/thumb.webp",
+   "page_paths": [
+    "26e8a4fff07a/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    584
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "c1acd3995865",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1980,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrd Cystadleuol 1980 09 textos",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1980/Programa/Cwrd_Cystadleuol_1980_09_textos.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "retrieved": "2026-12-04",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "c1acd3995865/thumb.webp",
+   "page_paths": [
+    "c1acd3995865/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    681
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "9c66ee173488",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1980,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrd Cystadleuol 1980 10 traduccion",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1980/Programa/Cwrd_Cystadleuol_1980_10_traduccion.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "retrieved": "2026-12-04",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "9c66ee173488/thumb.webp",
+   "page_paths": [
+    "9c66ee173488/p01.webp"
+   ],
+   "page_size": [
+    890,
+    1105
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "70b831ac879e",
    "coleccion": "trevelin",
    "fecha": {
     "year": 1981,
@@ -41601,19 +42021,19 @@
    "hidden": false,
    "no_text": false,
    "pages": 1,
-   "thumb": "f7444b5c399a/thumb.webp",
+   "thumb": "70b831ac879e/thumb.webp",
    "page_paths": [
-    "f7444b5c399a/p01.webp"
+    "70b831ac879e/p01.webp"
    ],
    "page_size": [
-    675,
-    1200
+    900,
+    1130
    ],
    "text_excerpt": null,
    "table": null
   },
   {
-   "id": "efba1ac383a8",
+   "id": "47b660418049",
    "coleccion": "trevelin",
    "fecha": {
     "year": 1981,
@@ -41636,19 +42056,19 @@
    "hidden": false,
    "no_text": false,
    "pages": 1,
-   "thumb": "efba1ac383a8/thumb.webp",
+   "thumb": "47b660418049/thumb.webp",
    "page_paths": [
-    "efba1ac383a8/p01.webp"
+    "47b660418049/p01.webp"
    ],
    "page_size": [
-    675,
+    874,
     1200
    ],
    "text_excerpt": null,
    "table": null
   },
   {
-   "id": "c3befcc3d976",
+   "id": "cc7f43a0ffc3",
    "coleccion": "trevelin",
    "fecha": {
     "year": 1981,
@@ -41671,19 +42091,19 @@
    "hidden": false,
    "no_text": false,
    "pages": 1,
-   "thumb": "c3befcc3d976/thumb.webp",
+   "thumb": "cc7f43a0ffc3/thumb.webp",
    "page_paths": [
-    "c3befcc3d976/p01.webp"
+    "cc7f43a0ffc3/p01.webp"
    ],
    "page_size": [
     1200,
-    675
+    854
    ],
    "text_excerpt": null,
    "table": null
   },
   {
-   "id": "f418aac45a55",
+   "id": "ec129b4ca2ca",
    "coleccion": "trevelin",
    "fecha": {
     "year": 1981,
@@ -41706,19 +42126,19 @@
    "hidden": false,
    "no_text": false,
    "pages": 1,
-   "thumb": "f418aac45a55/thumb.webp",
+   "thumb": "ec129b4ca2ca/thumb.webp",
    "page_paths": [
-    "f418aac45a55/p01.webp"
+    "ec129b4ca2ca/p01.webp"
    ],
    "page_size": [
     1200,
-    675
+    828
    ],
    "text_excerpt": null,
    "table": null
   },
   {
-   "id": "2068bf462923",
+   "id": "a4f7e66ba13d",
    "coleccion": "trevelin",
    "fecha": {
     "year": 1981,
@@ -41741,19 +42161,19 @@
    "hidden": false,
    "no_text": false,
    "pages": 1,
-   "thumb": "2068bf462923/thumb.webp",
+   "thumb": "a4f7e66ba13d/thumb.webp",
    "page_paths": [
-    "2068bf462923/p01.webp"
+    "a4f7e66ba13d/p01.webp"
    ],
    "page_size": [
     1200,
-    675
+    760
    ],
    "text_excerpt": null,
    "table": null
   },
   {
-   "id": "a90f5068c20a",
+   "id": "99363e8bfd98",
    "coleccion": "trevelin",
    "fecha": {
     "year": 1981,
@@ -41776,19 +42196,19 @@
    "hidden": false,
    "no_text": false,
    "pages": 1,
-   "thumb": "a90f5068c20a/thumb.webp",
+   "thumb": "99363e8bfd98/thumb.webp",
    "page_paths": [
-    "a90f5068c20a/p01.webp"
+    "99363e8bfd98/p01.webp"
    ],
    "page_size": [
     1200,
-    675
+    784
    ],
    "text_excerpt": null,
    "table": null
   },
   {
-   "id": "2698ccbabce2",
+   "id": "cd88d922bc5b",
    "coleccion": "trevelin",
    "fecha": {
     "year": 1981,
@@ -41811,19 +42231,19 @@
    "hidden": false,
    "no_text": false,
    "pages": 1,
-   "thumb": "2698ccbabce2/thumb.webp",
+   "thumb": "cd88d922bc5b/thumb.webp",
    "page_paths": [
-    "2698ccbabce2/p01.webp"
+    "cd88d922bc5b/p01.webp"
    ],
    "page_size": [
     1200,
-    675
+    818
    ],
    "text_excerpt": null,
    "table": null
   },
   {
-   "id": "291c6b21d2cd",
+   "id": "448c8fcf5033",
    "coleccion": "trevelin",
    "fecha": {
     "year": 1981,
@@ -41846,19 +42266,19 @@
    "hidden": false,
    "no_text": false,
    "pages": 1,
-   "thumb": "291c6b21d2cd/thumb.webp",
+   "thumb": "448c8fcf5033/thumb.webp",
    "page_paths": [
-    "291c6b21d2cd/p01.webp"
+    "448c8fcf5033/p01.webp"
    ],
    "page_size": [
     1200,
-    675
+    732
    ],
    "text_excerpt": null,
    "table": null
   },
   {
-   "id": "ec945c4f6fd5",
+   "id": "6d2577919b4d",
    "coleccion": "trevelin",
    "fecha": {
     "year": 1981,
@@ -41881,19 +42301,19 @@
    "hidden": false,
    "no_text": false,
    "pages": 1,
-   "thumb": "ec945c4f6fd5/thumb.webp",
+   "thumb": "6d2577919b4d/thumb.webp",
    "page_paths": [
-    "ec945c4f6fd5/p01.webp"
+    "6d2577919b4d/p01.webp"
    ],
    "page_size": [
     1200,
-    675
+    709
    ],
    "text_excerpt": null,
    "table": null
   },
   {
-   "id": "3a8695dfe847",
+   "id": "c9b268ea0684",
    "coleccion": "trevelin",
    "fecha": {
     "year": 1981,
@@ -41916,19 +42336,19 @@
    "hidden": false,
    "no_text": false,
    "pages": 1,
-   "thumb": "3a8695dfe847/thumb.webp",
+   "thumb": "c9b268ea0684/thumb.webp",
    "page_paths": [
-    "3a8695dfe847/p01.webp"
+    "c9b268ea0684/p01.webp"
    ],
    "page_size": [
     1200,
-    675
+    771
    ],
    "text_excerpt": null,
    "table": null
   },
   {
-   "id": "1b7a304fe741",
+   "id": "8ef859d4febb",
    "coleccion": "trevelin",
    "fecha": {
     "year": 1981,
@@ -41951,19 +42371,19 @@
    "hidden": false,
    "no_text": false,
    "pages": 1,
-   "thumb": "1b7a304fe741/thumb.webp",
+   "thumb": "8ef859d4febb/thumb.webp",
    "page_paths": [
-    "1b7a304fe741/p01.webp"
+    "8ef859d4febb/p01.webp"
    ],
    "page_size": [
     1200,
-    675
+    736
    ],
    "text_excerpt": null,
    "table": null
   },
   {
-   "id": "b385952f5773",
+   "id": "0cdd938af9e0",
    "coleccion": "trevelin",
    "fecha": {
     "year": 1981,
@@ -41986,13 +42406,48 @@
    "hidden": false,
    "no_text": false,
    "pages": 1,
-   "thumb": "b385952f5773/thumb.webp",
+   "thumb": "0cdd938af9e0/thumb.webp",
    "page_paths": [
-    "b385952f5773/p01.webp"
+    "0cdd938af9e0/p01.webp"
    ],
    "page_size": [
     1200,
-    675
+    728
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "9173fbc822bd",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1983,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Diario Esquel 1983-04-06 VII Mini Eisteddvod",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1983/Prensa/Diario_Esquel_1983-04-06_VII_Mini_Eisteddvod.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "retrieved": "2026-12-04",
+   "note_public": "Diario Esquel, 6 de abril de 1983, p. 3: «VII Mini-Eisteddvod. El éxito estuvo presente».",
+   "rights": "© Diario Esquel, 1983; copia facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "9173fbc822bd/thumb.webp",
+   "page_paths": [
+    "9173fbc822bd/p01.webp"
+   ],
+   "page_size": [
+    862,
+    923
    ],
    "text_excerpt": null,
    "table": null

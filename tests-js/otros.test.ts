@@ -27,4 +27,10 @@ describe('«Otros eisteddfodau»: small festivals grouped under one collection p
     expect(festivalPath('dolavon')).toBe('otros/dolavon');
     expect(festivalPath('chubut')).toBe('chubut');
   });
+
+  it('Gaiman joins as a second member (2026-12-04)', () => {
+    expect(familiaDe('gaiman')).toBe('otros');
+    expect(miembros('otros')).toEqual(expect.arrayContaining(['dolavon', 'gaiman']));
+    expect(url('gaiman/1982/', 'es')).toBe('/eisteddfod/otros/gaiman/1982/');
+  });
 });

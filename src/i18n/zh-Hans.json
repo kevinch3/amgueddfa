@@ -76,6 +76,7 @@
   "festivales": {
     "chubut": "丘布特艺术节",
     "dolavon": "多拉翁迷你艺术节",
+    "gaiman": "盖曼迷你艺术节",
     "juventud": "青年艺术节",
     "mimosa": "马德林港 Mimosa 艺术节",
     "trevelin": "特雷韦林艺术节",
@@ -84,6 +85,7 @@
   "festivales_cy": {
     "chubut": "Eisteddfod y Wladfa",
     "dolavon": "Minieisteddfod Dolavon",
+    "gaiman": "Minieisteddfod Gaiman",
     "juventud": "Eisteddfod yr Ieuenctid",
     "mimosa": "Eisteddfod Mimosa Porth Madryn",
     "trevelin": "Eisteddfod Trevelin",
@@ -676,6 +678,10 @@
     "archivista-dolavon": {
       "nombre": "多拉翁档案员",
       "descripcion": "为多拉翁艺术节所作的贡献已有 10 项通过审核。"
+    },
+    "archivista-gaiman": {
+      "nombre": "盖曼档案员",
+      "descripcion": "盖曼迷你艺术节的 10 项已批准贡献。"
     },
     "archivista-juventud": {
       "nombre": "青年艺术节档案员",

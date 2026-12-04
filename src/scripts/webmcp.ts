@@ -30,7 +30,7 @@ function go(path: string): { url: string } {
 }
 
 const year = { type: 'integer', minimum: 1865, maximum: 2100 };
-const coleccion = { type: 'string', enum: [...FESTIVALS], description: 'chubut = Eisteddfod del Chubut (Eisteddfod y Wladfa), dolavon = Eisteddfod de Dolavon, juventud = Eisteddfod de la Juventud, mimosa = Eisteddfod Mimosa (Porth Madryn), trevelin = Eisteddfod de Trevelin.' };
+const coleccion = { type: 'string', enum: [...FESTIVALS], description: 'chubut = Eisteddfod del Chubut (Eisteddfod y Wladfa), dolavon = Eisteddfod de Dolavon, gaiman = Minieisteddfod de Gaiman, juventud = Eisteddfod de la Juventud, mimosa = Eisteddfod Mimosa (Porth Madryn), trevelin = Eisteddfod de Trevelin.' };
 
 const TOOLS: Tool[] = [
   {

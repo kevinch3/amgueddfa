@@ -50,6 +50,7 @@ FORMAT = 'bv*[height<=360][vcodec^=avc1]+ba[ext=m4a]/b[height<=360]/bv*[height<=
 FOLDERS = {
     'chubut': 'Eisteddfod_del_Chubut',
     'dolavon': 'Eisteddfod_de_Dolavon',
+    'gaiman': 'Eisteddfod_de_Gaiman',
     'juventud': 'Eisteddfod_de_la_Juventud',
     'mimosa': 'Eisteddfod_Mimosa',
     'trevelin': 'Eisteddfod_de_Trevelin',

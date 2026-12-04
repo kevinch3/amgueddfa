@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T15:31:00+00:00",
+ "generated": "2026-12-04T15:37:43+00:00",
  "items": [
   {
    "id": "84b01d326cbc",
@@ -29242,6 +29242,41 @@
    "page_size": [
     1200,
     785
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "1b5e9dc9ca38",
+   "coleccion": "gaiman",
+   "fecha": {
+    "year": 1982,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "El Regional 1982-06 p32 programa minieistedvod gaiman",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Gaiman/1982/Programa/El_Regional_1982-06_p32_programa_minieistedvod_gaiman.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "Programa del Minieistedvod de Gaiman 1982 (Cwrdd Cystadleuol del 12 de junio), en El Regional, p. 32.",
+   "rights": "© El Regional, 1982; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "1b5e9dc9ca38/thumb.webp",
+   "page_paths": [
+    "1b5e9dc9ca38/p01.webp"
+   ],
+   "page_size": [
+    874,
+    1200
    ],
    "text_excerpt": null,
    "table": null

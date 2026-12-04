@@ -17,6 +17,7 @@ export const BADGES = [
   'primer-aporte',
   'archivista-chubut',
   'archivista-dolavon',
+  'archivista-gaiman',
   'archivista-juventud',
   'archivista-mimosa',
   'archivista-trevelin',

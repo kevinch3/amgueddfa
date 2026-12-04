@@ -26,6 +26,7 @@ NOMBRES = {
     "juventud": ("Eisteddfod de la Juventud", "Eisteddfod yr Ifanc"),
     "mimosa": ("Eisteddfod Mimosa", "Eisteddfod Mimosa"),
     "dolavon": ("Eisteddfod de Dolavon", "Eisteddfod Dolavon"),
+    "gaiman": ("Minieisteddfod de Gaiman", "Minieisteddfod Gaiman"),
 }
 CIERRE_ES = "Me podés contestar por acá; con un audio alcanza."
 CIERRE_CY = "Gallwch chi ateb yma; mae neges lais yn ddigon."

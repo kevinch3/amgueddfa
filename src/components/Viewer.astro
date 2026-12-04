@@ -1,23 +1,25 @@
 ---
-import { pageUrls } from '../lib/catalog';
+import { documentPages } from '../lib/documento';
 import { t } from '../lib/i18n';
 import type { Item } from '../lib/types';
 
 interface Props { item: Item }
 const { item } = Astro.props;
-const pages = pageUrls(item);
+// Every page of the document, also those filed as other images of it: the lightbox passes from one to the next.
+const pages = documentPages(item);
 const total = pages.length;
+const mine = pages.findIndex((p) => p.item.id === item.id);
 ---
 {total > 0 && (
   <div class="viewer" data-lb-hash>
     <ol class="pages" aria-label={t('item.visor')}>
-      {pages.map((src, i) => (
-        <li>
-          <a class="page-btn" href={src} data-lb="item" aria-label={t('item.ampliar', { n: i + 1 })}>
+      {pages.map((p, i) => (
+        <li data-page-of={p.item.id} data-here={i === mine && mine > 0 ? '' : undefined}>
+          <a class="page-btn" href={p.src} data-lb="item" aria-label={t('item.ampliar', { n: i + 1 })}>
             <img
-              src={src}
-              alt={t('item.imagen_alt', { titulo: item.title, n: i + 1 })}
-              loading={i < 2 ? 'eager' : 'lazy'}
+              src={p.src}
+              alt={t('item.imagen_alt', { titulo: p.item.title, n: p.n })}
+              loading={i < 2 || Math.abs(i - mine) < 2 ? 'eager' : 'lazy'}
               decoding="async"
             />
             {total > 1 && <span class="pn" aria-hidden="true">{i + 1}/{total}</span>}
@@ -26,4 +28,10 @@ const total = pages.length;
       ))}
     </ol>
   </div>
+)}
+{mine > 0 && (
+  <script is:inline>
+    // Opened on a later image of the document: start at that page, unless the address names one.
+    if (!location.hash) document.querySelector('[data-here]')?.scrollIntoView({ block: 'start' });
+  </script>
 )}

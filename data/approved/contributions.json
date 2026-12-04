@@ -294,6 +294,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "060cba31-3512-45ff-9c00-1d5e47ba7ea7",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1978,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Programa del día 1978 (archivo): https://amgueddfa.org/item/059a594b62b0/",
+      "lote": "647dd9fe-dc9b-4492-a275-1d11390e162d",
+      "value": "1978-08-05"
+    },
+    "created_at": "2026-12-04T09:12:48.025754+00:00",
+    "reviewed_at": "2026-12-04T09:12:48.025754+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "06a2805b-8460-4d72-80ea-bbce921dffde",
     "type": "fact",
     "coleccion": "chubut",
@@ -814,6 +830,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "163b5d31-af42-4694-9c4d-5732ae33136f",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1981,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Programa 1981 (archivo): https://amgueddfa.org/item/70b831ac879e/",
+      "lote": "5d90c386-d402-4228-ad3e-886853c7a3cb",
+      "value": "1981-04-18"
+    },
+    "created_at": "2026-12-04T08:13:39.841185+00:00",
+    "reviewed_at": "2026-12-04T08:13:39.841185+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "16eaf3d2-2780-4627-927c-d543dcc8db68",
     "type": "fact",
     "coleccion": "chubut",
@@ -1226,6 +1258,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "2096522e-05f7-40be-b9b1-eaf2e6913599",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1979,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Carta de la comisión, 8/3/1979 (archivo): https://amgueddfa.org/item/624a1eafd367/",
+      "lote": "647dd9fe-dc9b-4492-a275-1d11390e162d",
+      "value": "Por carta del 8 de marzo de 1979, la comisión del Minieisteddfod (firman Atuel Williams y María Esther Evans) invitó a Osian Hughes, de Gaiman, como jurado de los concursos 31 y 32, junto con la profesora Norma de Cachile, de Esquel."
+    },
+    "created_at": "2026-12-04T09:12:48.025754+00:00",
+    "reviewed_at": "2026-12-04T09:12:48.025754+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "20a96cf6-3cdc-4416-9989-8abd1fd0476c",
     "type": "fact",
     "coleccion": "trevelin",
@@ -1394,6 +1442,22 @@
     "created_at": "2026-11-14T14:09:14.140694+00:00",
     "reviewed_at": "2026-11-14T14:09:14.140694+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "2447e3ee-53f7-4109-aeb5-7e6bf3c706ac",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1980,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Programa 1980 (archivo): https://amgueddfa.org/item/96700557b5d4/",
+      "lote": "647dd9fe-dc9b-4492-a275-1d11390e162d",
+      "value": "1980-06-07"
+    },
+    "created_at": "2026-12-04T09:12:48.025754+00:00",
+    "reviewed_at": "2026-12-04T09:12:48.025754+00:00",
+    "display_name": "Meirion Griffiths"
   },
   {
     "id": "2498156a-ff36-4378-a3e9-b179be8e486d",
@@ -2581,6 +2645,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "483e5d57-487e-461c-8bed-c580f901e4d5",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1980,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa 1980 (archivo): https://amgueddfa.org/item/96700557b5d4/",
+      "lote": "647dd9fe-dc9b-4492-a275-1d11390e162d",
+      "value": "Se llamó «Cwrd Cystadleuol – Mini Eisteddfod»; el programa lo anuncia como el cuarto festival, a realizarse en Trevelin."
+    },
+    "created_at": "2026-12-04T09:12:48.025754+00:00",
+    "reviewed_at": "2026-12-04T09:12:48.025754+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "485ef019-537b-4de4-a3e1-08972a7f48e0",
     "type": "tag",
     "coleccion": "chubut",
@@ -2760,6 +2840,21 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "4e7f02f5-92c5-4be7-af30-38366b9dffb9",
+    "type": "upload",
+    "coleccion": "trevelin",
+    "year": 1981,
+    "item_id": "70b831ac879e",
+    "payload": {
+      "archivo": true,
+      "description": "Programa del quinto festival, 18 de abril de 1981 (copia en papel; ya publicada en el archivo).",
+      "tipo": "programa"
+    },
+    "created_at": "2026-12-04T10:23:32.881181+00:00",
+    "reviewed_at": "2026-12-04T10:23:32.881181+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "4ea09c3f-b57d-497e-ac5b-e7b5aee11cc2",
     "type": "tag",
     "coleccion": "chubut",
@@ -2770,6 +2865,19 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "4eb3ac50-285c-478f-9e4e-d987db5f36a0",
+    "type": "tag",
+    "coleccion": "dolavon",
+    "year": 1985,
+    "item_id": "65a7ca076a8a",
+    "payload": {
+      "year": 1985
+    },
+    "created_at": "2026-12-04T10:05:24.058334+00:00",
+    "reviewed_at": "2026-12-04T10:05:24.058334+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -3177,6 +3285,22 @@
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "5aaeef95-87e7-45a8-8d1d-6b6d9fe6421c",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1983,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_corona",
+      "fuente": "Diario Esquel, 06/04/1983 (archivo): https://amgueddfa.org/item/9173fbc822bd/",
+      "lote": "647dd9fe-dc9b-4492-a275-1d11390e162d",
+      "value": "Juan Carlos Corallini"
+    },
+    "created_at": "2026-12-04T09:12:48.025754+00:00",
+    "reviewed_at": "2026-12-04T09:12:48.025754+00:00",
+    "display_name": "Meirion Griffiths"
   },
   {
     "id": "5b1b98d5-8cd8-498b-a82f-51bc2c620ca2",
@@ -3720,6 +3844,22 @@
     "created_at": "2026-11-14T14:09:49.092483+00:00",
     "reviewed_at": "2026-11-14T14:09:49.092483+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "682197f7-c706-4706-8dda-8c0f86193576",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1983,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Diario Esquel, 06/04/1983 (archivo): https://amgueddfa.org/item/9173fbc822bd/",
+      "lote": "647dd9fe-dc9b-4492-a275-1d11390e162d",
+      "value": "si"
+    },
+    "created_at": "2026-12-04T09:12:48.025754+00:00",
+    "reviewed_at": "2026-12-04T09:12:48.025754+00:00",
+    "display_name": "Meirion Griffiths"
   },
   {
     "id": "6828ef5e-95fb-45c1-b65b-e69ae6df641a",
@@ -4351,6 +4491,21 @@
     },
     "created_at": "2026-11-16T18:31:17.630618+00:00",
     "reviewed_at": "2026-11-16T18:31:17.630618+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "7552c94b-d6df-4a49-9e9b-ba40c6f39af8",
+    "type": "upload",
+    "coleccion": "dolavon",
+    "year": 1985,
+    "item_id": "65a7ca076a8a",
+    "payload": {
+      "archivo": true,
+      "description": "Programa del Minieistedvod Dolavon, 24 de agosto de 1985 (copia en papel; ya publicada en el archivo).",
+      "tipo": "programa"
+    },
+    "created_at": "2026-12-04T10:23:32.881181+00:00",
+    "reviewed_at": "2026-12-04T10:23:32.881181+00:00",
     "display_name": "Meirion Griffiths"
   },
   {
@@ -6006,6 +6161,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "9dcb5c8b-cee3-4b8d-a3c4-a80cf653e454",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1983,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Diario Esquel, 06/04/1983 (archivo): https://amgueddfa.org/item/9173fbc822bd/",
+      "lote": "647dd9fe-dc9b-4492-a275-1d11390e162d",
+      "value": "Séptimo Mini Eisteddfod de Trevelin, con unas 600 personas según el Diario Esquel. La Corona fue para el poema «Te besaré», de Juan Carlos Corallini, de Esquel."
+    },
+    "created_at": "2026-12-04T09:12:48.025754+00:00",
+    "reviewed_at": "2026-12-04T09:12:48.025754+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "9e27044b-ea15-4a5e-99e1-714e308f319f",
     "type": "fact",
     "coleccion": "chubut",
@@ -6367,6 +6538,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "a55006ee-ae83-4931-a458-e8211dbfea08",
+    "type": "fact",
+    "coleccion": "dolavon",
+    "year": 1985,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa 1985 (archivo): https://amgueddfa.org/item/65a7ca076a8a/",
+      "lote": "6e19d0d2-ea4d-4aab-bd47-f094aed98f59",
+      "value": "El programa lo llama «Minieistedvod Dolavon 1985»; trae 60 competencias, en galés y en castellano."
+    },
+    "created_at": "2026-12-04T09:22:51.289528+00:00",
+    "reviewed_at": "2026-12-04T09:22:51.289528+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "a5e1cbad-44c4-4c9b-888d-239dad83f9ea",
     "type": "tag",
     "coleccion": "chubut",
@@ -6469,6 +6656,22 @@
     "created_at": "2026-11-27T09:28:59.042749+00:00",
     "reviewed_at": "2026-11-27T09:28:59.042749+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "a7b82b49-f0ab-4a3c-8e47-9661868e51e1",
+    "type": "fact",
+    "coleccion": "dolavon",
+    "year": 1985,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Programa 1985 (archivo): https://amgueddfa.org/item/65a7ca076a8a/",
+      "lote": "6e19d0d2-ea4d-4aab-bd47-f094aed98f59",
+      "value": "1985-08-24"
+    },
+    "created_at": "2026-12-04T09:22:51.289528+00:00",
+    "reviewed_at": "2026-12-04T09:22:51.289528+00:00",
+    "display_name": "Meirion Griffiths"
   },
   {
     "id": "a857cccc-b85a-410a-a815-e036fcad5fce",
@@ -6758,6 +6961,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "b1ebd865-223d-4977-930f-6bad9a0a3232",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1981,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa 1981, reglamento (archivo): https://amgueddfa.org/item/47b660418049/",
+      "lote": "5d90c386-d402-4228-ad3e-886853c7a3cb",
+      "value": "Comisión organizadora: Irma Owen de Jones, Delia Williams de Medina, Alwen Green, María Esther Evans de Jones, Williams Tegid Evans, Camwy Painter Jones, Alafon Rowlands, Luis Jorge Thomas, Alberto Williams y Atuel Williams."
+    },
+    "created_at": "2026-12-04T08:13:39.841185+00:00",
+    "reviewed_at": "2026-12-04T08:13:39.841185+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "b22e49e2-ee96-4a0a-a209-6ad0b5f567d1",
     "type": "tag",
     "coleccion": "chubut",
@@ -6785,6 +7004,21 @@
     "created_at": "2026-11-20T07:03:13.676968+00:00",
     "reviewed_at": "2026-11-20T07:03:13.676968+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "b3fa18a3-6a2e-4dc4-a561-8ca473562919",
+    "type": "upload",
+    "coleccion": "trevelin",
+    "year": 1978,
+    "item_id": "059a594b62b0",
+    "payload": {
+      "archivo": true,
+      "description": "Programa del día del 5 de agosto de 1978 (copia en papel; ya publicada en el archivo).",
+      "tipo": "programa-del-dia"
+    },
+    "created_at": "2026-12-04T10:23:32.881181+00:00",
+    "reviewed_at": "2026-12-04T10:23:32.881181+00:00",
+    "display_name": "Meirion Griffiths"
   },
   {
     "id": "b49c6b8b-7fa5-4408-ac71-1abe9e128eb4",
@@ -6849,6 +7083,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "b710aae3-7fc7-41db-a782-a7208361180b",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1978,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa del día 1978 (archivo): https://amgueddfa.org/item/059a594b62b0/",
+      "lote": "647dd9fe-dc9b-4492-a275-1d11390e162d",
+      "value": "Se llamó «Cwrdd Cystadleuol – Mini Eisteddfod»."
+    },
+    "created_at": "2026-12-04T09:12:48.025754+00:00",
+    "reviewed_at": "2026-12-04T09:12:48.025754+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "b8180fb2-c8f0-4418-aba7-b494e66a2f60",
     "type": "fact",
     "coleccion": "chubut",
@@ -6909,6 +7159,22 @@
     "created_at": "2026-11-20T07:03:50.158692+00:00",
     "reviewed_at": "2026-11-20T07:03:50.158692+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "b8968b2b-8856-4631-a1f0-41a7e6c86887",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1980,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa 1980, reglamento (archivo): https://amgueddfa.org/item/7ca5a4e7c456/",
+      "lote": "647dd9fe-dc9b-4492-a275-1d11390e162d",
+      "value": "Comisión organizadora: Irma Owen de Jones, Delia María Williams de Medina, María Esther Evans, William Tegid Evans, Camwy Painter Jones, Luis Jorge Thomas y Atuel Williams."
+    },
+    "created_at": "2026-12-04T09:12:48.025754+00:00",
+    "reviewed_at": "2026-12-04T09:12:48.025754+00:00",
+    "display_name": "Meirion Griffiths"
   },
   {
     "id": "b8a66142-aa69-4254-b25c-30985eff960e",
@@ -8821,6 +9087,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "e29cedae-4f3a-45ff-a6f2-f3f6b2d5a4c2",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1983,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Diario Esquel, 06/04/1983 (archivo): https://amgueddfa.org/item/9173fbc822bd/",
+      "lote": "647dd9fe-dc9b-4492-a275-1d11390e162d",
+      "value": "Jurados: María Julia A. de Brandt (traducción inglés-castellano); María Mabel Laua y Graciela de Davies (recitación en castellano); Jeuan Jones (recitación en galés); Mynir E. de Lewis y Mercedes L. de De Miguel (costura y bordado); Edith Mac Donald y Sra. de Jones (canto galés y castellano); Virgilio Zampini y Meri Green (literatura); María A. de Hughes (caligrafía)."
+    },
+    "created_at": "2026-12-04T09:12:48.025754+00:00",
+    "reviewed_at": "2026-12-04T09:12:48.025754+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "e3559114-bfe0-4571-87cb-6485cd1e2b6d",
     "type": "fact",
     "coleccion": "chubut",
@@ -9119,6 +9401,37 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "eafc1c44-c010-4964-8872-e769b89c31c0",
+    "type": "upload",
+    "coleccion": "trevelin",
+    "year": 1980,
+    "item_id": "96700557b5d4",
+    "payload": {
+      "archivo": true,
+      "description": "Programa del cuarto festival, 7 de junio de 1980 (copia en papel; ya publicada en el archivo).",
+      "tipo": "programa"
+    },
+    "created_at": "2026-12-04T10:23:32.881181+00:00",
+    "reviewed_at": "2026-12-04T10:23:32.881181+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "ebbb91b0-8720-483f-90e9-c8b14977f067",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1981,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa 1981 (archivo): https://amgueddfa.org/item/70b831ac879e/",
+      "lote": "5d90c386-d402-4228-ad3e-886853c7a3cb",
+      "value": "Se llamó «Cwrdd Cystadleuol – Mini Eisteddfod»; el programa lo anuncia como el quinto festival, a realizarse en Trevelin."
+    },
+    "created_at": "2026-12-04T08:13:39.841185+00:00",
+    "reviewed_at": "2026-12-04T08:13:39.841185+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "ebfbf25e-9f16-4f3c-9565-069d61b45f28",
     "type": "fact",
     "coleccion": "chubut",
@@ -9147,6 +9460,21 @@
     },
     "created_at": "2026-11-17T20:15:16.839149+00:00",
     "reviewed_at": "2026-11-17T20:15:16.839149+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "edd9aee4-f695-4f29-92f0-cabb39f3ecec",
+    "type": "upload",
+    "coleccion": "trevelin",
+    "year": 1983,
+    "item_id": "7d5cd0750a83",
+    "payload": {
+      "archivo": true,
+      "description": "Diario Esquel del 6 de abril de 1983, tapa y p. 3 (copia en papel; ya publicada en el archivo).",
+      "tipo": "otros"
+    },
+    "created_at": "2026-12-04T10:23:32.881181+00:00",
+    "reviewed_at": "2026-12-04T10:23:32.881181+00:00",
     "display_name": "Meirion Griffiths"
   },
   {
@@ -9475,6 +9803,21 @@
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "f6063e0a-63fc-4ef7-96f6-461006d73f32",
+    "type": "upload",
+    "coleccion": "trevelin",
+    "year": 1979,
+    "item_id": "624a1eafd367",
+    "payload": {
+      "archivo": true,
+      "description": "Carta de la comisión a Osian Hughes, 8 de marzo de 1979 (copia en papel; ya publicada en el archivo).",
+      "tipo": "otros"
+    },
+    "created_at": "2026-12-04T10:23:32.881181+00:00",
+    "reviewed_at": "2026-12-04T10:23:32.881181+00:00",
+    "display_name": "Meirion Griffiths"
   },
   {
     "id": "f66d8d63-ad31-489e-a0b6-3593bf1942e6",

@@ -10,8 +10,8 @@
   },
   "sitio": {
     "nombre": "Amgueddfa",
-    "descripcion": "Digital museum of the history of the Welsh outside Wales, starting with the eisteddfodau of Patagonia.",
-    "subtitulo": "Welsh history abroad"
+    "descripcion": "Digital museum of the history of the Welsh settlement, starting with the eisteddfodau of Patagonia.",
+    "subtitulo": "History of the Welsh settlement"
   },
   "nav": {
     "inicio": "Home",
@@ -1226,7 +1226,7 @@
   },
   "hub": {
     "titulo": "Amgueddfa",
-    "lema": "A digital museum of the history of the Welsh outside Wales, starting with Patagonia.",
+    "lema": "A digital museum of the history of the Welsh settlement, starting with its eisteddfodau.",
     "colecciones": "Collections",
     "eisteddfod_titulo": "Eisteddfod",
     "entrar": "Go to the Eisteddfod collection",

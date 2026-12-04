@@ -10,8 +10,8 @@
   },
   "sitio": {
     "nombre": "Amgueddfa",
-    "descripcion": "Digitalt museum över walesarnas historia utanför Wales, med början i Patagoniens eisteddfodau.",
-    "subtitulo": "Walesisk historia utanför Wales"
+    "descripcion": "Digitalt museum över den walesiska kolonins historia, med början i Patagoniens eisteddfodau.",
+    "subtitulo": "Den walesiska kolonins historia"
   },
   "nav": {
     "inicio": "Start",
@@ -1226,7 +1226,7 @@
   },
   "hub": {
     "titulo": "Amgueddfa",
-    "lema": "Ett digitalt museum över walesarnas historia utanför Wales, med början i Patagonien.",
+    "lema": "Ett digitalt museum över den walesiska kolonins historia, med början i dess eisteddfodau.",
     "colecciones": "Samlingar",
     "eisteddfod_titulo": "Eisteddfod",
     "entrar": "Gå till Eisteddfod-samlingen",

@@ -73,6 +73,14 @@ every fuente. If they have no account, stop and ask. Facts once loaded under the
 moved with an `update contributions set user_id = …` plus the points on both `profiles` and
 `award_badges` (2026-12-04, Meirion Griffiths).
 
+The documents count too. Uploaded through `/contribuir` they become the lender's uploads; filed directly
+in the archive (this skill's path), record one approved upload per document in the lender's name so the
+points and badges follow, without a second copy of the file: insert a `pending` row (`type 'upload'`,
+`item_id` = the document's first item, `payload {tipo, description, archivo: true}`, no `storage_path`,
+so `sync_uploads` skips it) and approve it with `approve_contribution(id, <fills a gap?>)` (50 points
+and, for a programa, the program-hunter badge when the edition had nothing; 20 otherwise). The row shows
+on the edition page as the lender's contribution, with the description and no image.
+
 ## 6. Publish (production writes: the maintainer's OK first)
 
 1. Worktree; `build_catalog --only <id> --no-upload` per image, then a full `--no-upload` run.

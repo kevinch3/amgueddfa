@@ -10,7 +10,7 @@
   },
   "sitio": {
     "nombre": "Amgueddfa",
-    "descripcion": "关于威尔士以外的威尔士人历史的数字博物馆，从巴塔哥尼亚的艺术节（Eisteddfod）开始。",
+    "descripcion": "关于威尔士移民定居地历史的数字博物馆，从巴塔哥尼亚的艺术节（Eisteddfod）开始。",
     "subtitulo": "威尔士移民定居地的历史"
   },
   "nav": {
@@ -1224,7 +1224,7 @@
   },
   "hub": {
     "titulo": "Amgueddfa",
-    "lema": "一座关于威尔士以外的威尔士人历史的数字博物馆，从巴塔哥尼亚开始。",
+    "lema": "一座关于威尔士移民定居地历史的数字博物馆，从其艺术节（Eisteddfod）开始。",
     "colecciones": "收藏",
     "eisteddfod_titulo": "Eisteddfod",
     "entrar": "进入 Eisteddfod 收藏",

@@ -10,7 +10,7 @@
   },
   "sitio": {
     "nombre": "Amgueddfa",
-    "descripcion": "Museo digital de la historia de los galeses fuera de Gales, empezando por los Eisteddfodau de la Patagonia.",
+    "descripcion": "Museo digital de la historia de la colonia galesa, empezando por los Eisteddfodau de la Patagonia.",
     "subtitulo": "Historia de la colonia galesa"
   },
   "nav": {
@@ -1224,7 +1224,7 @@
   },
   "hub": {
     "titulo": "Amgueddfa",
-    "lema": "Un museo digital de la historia de los galeses fuera de Gales, empezando por la Patagonia.",
+    "lema": "Un museo digital de la historia de la colonia galesa, empezando por sus Eisteddfodau.",
     "colecciones": "Colecciones",
     "eisteddfod_titulo": "Eisteddfod",
     "entrar": "Entrar a la colección del Eisteddfod",

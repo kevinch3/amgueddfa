@@ -10,7 +10,7 @@
   },
   "sitio": {
     "nombre": "Amgueddfa",
-    "descripcion": "Amgueddfa ddigidol o hanes y Cymry y tu allan i Gymru, gan ddechrau gydag eisteddfodau'r Wladfa.",
+    "descripcion": "Amgueddfa ddigidol o hanes y Wladfa Gymreig, gan ddechrau gyda'i heisteddfodau.",
     "subtitulo": "Hanes y Wladfa Gymreig"
   },
   "nav": {
@@ -1224,7 +1224,7 @@
   },
   "hub": {
     "titulo": "Amgueddfa",
-    "lema": "Amgueddfa ddigidol o hanes y Cymry y tu allan i Gymru, gan ddechrau ym Mhatagonia.",
+    "lema": "Amgueddfa ddigidol o hanes y Wladfa Gymreig, gan ddechrau gyda'i heisteddfodau.",
     "colecciones": "Casgliadau",
     "eisteddfod_titulo": "Eisteddfod",
     "entrar": "Mynd i gasgliad yr Eisteddfod",

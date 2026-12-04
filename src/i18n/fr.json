@@ -10,7 +10,7 @@
   },
   "sitio": {
     "nombre": "Amgueddfa",
-    "descripcion": "Musée numérique de l'histoire des Gallois hors du pays de Galles, à commencer par les Eisteddfodau de Patagonie.",
+    "descripcion": "Musée numérique de l'histoire de la colonie galloise, à commencer par les Eisteddfodau de Patagonie.",
     "subtitulo": "Histoire de la colonie galloise"
   },
   "nav": {
@@ -1224,7 +1224,7 @@
   },
   "hub": {
     "titulo": "Amgueddfa",
-    "lema": "Un musée numérique de l'histoire des Gallois hors du pays de Galles, à commencer par la Patagonie.",
+    "lema": "Un musée numérique de l'histoire de la colonie galloise, à commencer par ses Eisteddfodau.",
     "colecciones": "Collections",
     "eisteddfod_titulo": "Eisteddfod",
     "entrar": "Entrer dans la collection de l'Eisteddfod",

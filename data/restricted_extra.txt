@@ -125,3 +125,9 @@ c59657d509d1
 47b966f6b0d9
 9a04da101cc0
 295d68a7755a
+# Trevelin 1977 programa and 1997 programa del día (2026-12-04, Meirion Griffiths): set texts, song sheet and hymns
+22997124daa5
+fc32ad33397a
+e43e1742ace5
+1d35915fc12c
+00520511383c

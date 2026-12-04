@@ -64,7 +64,8 @@ describe('collections table and the rename', () => {
 describe('rollback (docs/renombre-rollback.sql)', () => {
   it('puts back the old names, checks and payload keys', async () => {
     const { readFileSync } = await import('node:fs');
-    const t = await makeDb();
+    // The rollback restores the four-collection checks, so it is tried on the database as the switch-over left it.
+    const t = await makeDb({ before: '20261204000001_dolavon.sql' });
     const u = await t.createUser();
     await t.q('postgres', `insert into public.contributions (user_id, type, coleccion, year, item_id, payload, status)
                            values ($1, 'tag', 'chubut', 1990, 'aaaaaaaaaaaa', '{"tipo":"bases","coleccion":"mimosa"}', 'approved')`, [u]);

@@ -114,3 +114,6 @@ d9316f273d2f
 26e8a4fff07a
 c1acd3995865
 9c66ee173488
+# Dolavon 1985 programa (2026-12-04): pages with the full recitation texts
+754ddafad9e3
+7422abadd75f

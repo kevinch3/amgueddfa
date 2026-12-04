@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T08:48:24+00:00",
+ "generated": "2026-12-04T09:19:14+00:00",
  "items": [
   {
    "id": "84b01d326cbc",
@@ -28962,6 +28962,181 @@
    "page_size": [
     849,
     1200
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "65a7ca076a8a",
+   "coleccion": "dolavon",
+   "fecha": {
+    "year": 1985,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Minieistedvod Dolavon 1985 01 tapa",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Dolavon/1985/Programa/Minieistedvod_Dolavon_1985_01_tapa.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "retrieved": "2026-12-04",
+   "note_public": "Tapa: «Minieistedvod \"Dolavon\" 1985», 24 de agosto, con el escudo de Dolavon.",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "65a7ca076a8a/thumb.webp",
+   "page_paths": [
+    "65a7ca076a8a/p01.webp"
+   ],
+   "page_size": [
+    715,
+    1200
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "7338abc7d1fd",
+   "coleccion": "dolavon",
+   "fecha": {
+    "year": 1985,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Minieistedvod Dolavon 1985 02 competencias 1-46",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Dolavon/1985/Programa/Minieistedvod_Dolavon_1985_02_competencias_1-46.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "retrieved": "2026-12-04",
+   "note_public": "Competencias 1 a 46.",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "7338abc7d1fd/thumb.webp",
+   "page_paths": [
+    "7338abc7d1fd/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    755
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "f50b80faa5fb",
+   "coleccion": "dolavon",
+   "fecha": {
+    "year": 1985,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Minieistedvod Dolavon 1985 03 competencias 47-60",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Dolavon/1985/Programa/Minieistedvod_Dolavon_1985_03_competencias_47-60.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "retrieved": "2026-12-04",
+   "note_public": "Competencias 47 a 60.",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "f50b80faa5fb/thumb.webp",
+   "page_paths": [
+    "f50b80faa5fb/p01.webp"
+   ],
+   "page_size": [
+    840,
+    855
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "754ddafad9e3",
+   "coleccion": "dolavon",
+   "fecha": {
+    "year": 1985,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Minieistedvod Dolavon 1985 04 texto recitacion",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Dolavon/1985/Programa/Minieistedvod_Dolavon_1985_04_texto_recitacion.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "retrieved": "2026-12-04",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "754ddafad9e3/thumb.webp",
+   "page_paths": [
+    "754ddafad9e3/p01.webp"
+   ],
+   "page_size": [
+    625,
+    855
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "7422abadd75f",
+   "coleccion": "dolavon",
+   "fecha": {
+    "year": 1985,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Minieistedvod Dolavon 1985 05 textos recitacion",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Dolavon/1985/Programa/Minieistedvod_Dolavon_1985_05_textos_recitacion.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "retrieved": "2026-12-04",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Galés de la Municipalidad de Trelew",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "7422abadd75f/thumb.webp",
+   "page_paths": [
+    "7422abadd75f/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    785
    ],
    "text_excerpt": null,
    "table": null

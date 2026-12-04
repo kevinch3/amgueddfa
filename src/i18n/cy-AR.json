@@ -75,12 +75,14 @@
   },
   "festivales": {
     "chubut": "Eisteddfod y Wladfa",
+    "dolavon": "Eisteddfod Dolavon",
     "juventud": "Eisteddfod yr Ieuenctid",
     "mimosa": "Eisteddfod Mimosa Porth Madryn",
     "trevelin": "Eisteddfod Trevelin"
   },
   "festivales_cy": {
     "chubut": "Eisteddfod y Wladfa",
+    "dolavon": "Eisteddfod Dolavon",
     "juventud": "Eisteddfod yr Ieuenctid",
     "mimosa": "Eisteddfod Mimosa Porth Madryn",
     "trevelin": "Eisteddfod Trevelin"
@@ -668,6 +670,10 @@
     "archivista-chubut": {
       "nombre": "Archifydd y Wladfa",
       "descripcion": "10 cyfraniad at Eisteddfod y Wladfa wedi'u cymeradwyo."
+    },
+    "archivista-dolavon": {
+      "nombre": "Archifydd Dolavon",
+      "descripcion": "10 cyfraniad at Eisteddfod Dolavon wedi'u cymeradwyo."
     },
     "archivista-juventud": {
       "nombre": "Archifydd yr Ieuenctid",

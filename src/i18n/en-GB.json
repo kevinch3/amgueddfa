@@ -75,12 +75,14 @@
   },
   "festivales": {
     "chubut": "Chubut Eisteddfod",
+    "dolavon": "Dolavon Eisteddfod",
     "juventud": "Youth Eisteddfod",
     "mimosa": "Eisteddfod Mimosa Porth Madryn",
     "trevelin": "Trevelin Eisteddfod"
   },
   "festivales_cy": {
     "chubut": "Eisteddfod y Wladfa",
+    "dolavon": "Eisteddfod Dolavon",
     "juventud": "Eisteddfod yr Ieuenctid",
     "mimosa": "Eisteddfod Mimosa Porth Madryn",
     "trevelin": "Eisteddfod Trevelin"
@@ -668,6 +670,10 @@
     "archivista-chubut": {
       "nombre": "Chubut Archivist",
       "descripcion": "10 approved contributions to the Chubut Eisteddfod."
+    },
+    "archivista-dolavon": {
+      "nombre": "Dolavon Archivist",
+      "descripcion": "10 approved contributions to the Dolavon Eisteddfod."
     },
     "archivista-juventud": {
       "nombre": "Youth Eisteddfod Archivist",

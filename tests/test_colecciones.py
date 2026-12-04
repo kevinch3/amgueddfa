@@ -12,4 +12,4 @@ def test_scripts_share_the_collection_list():
     assert scan.FESTIVALS == folders
     assert export_videos.SLUGS == folders
     assert export_video_transcripts.FESTIVALS == {c["id"] for c in data["colecciones"] if c["texto_de_videos"]}
-    assert set(folders.values()) == {"chubut", "juventud", "mimosa", "trevelin"}
+    assert set(folders.values()) == {"chubut", "dolavon", "juventud", "mimosa", "trevelin"}

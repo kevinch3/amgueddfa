@@ -117,3 +117,6 @@ c1acd3995865
 # Dolavon 1985 programa (2026-12-04): pages with the full recitation texts
 754ddafad9e3
 7422abadd75f
+# Chubut 1974 (2026-12-04): full song texts «Y Wladfa» (D. Ial Jones) and «Penillion Gŵyl y Glaniad» (Caeron)
+bd2e59a8dbd0
+c59657d509d1

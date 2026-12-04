@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T15:37:43+00:00",
+ "generated": "2026-12-04T15:43:11+00:00",
  "items": [
   {
    "id": "84b01d326cbc",
@@ -3282,6 +3282,356 @@
    "page_size": [
     1200,
     654
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "8349af79af40",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 1974,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Eisteddfod 1974 chubut 01 tapa",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/1974/Programa/Eisteddfod_1974_chubut_01_tapa.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "Tapa del cuadernillo «Eisteddfod 1974 – Gaiman: agosto 10 – Trelew: octubre 26».",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "8349af79af40/thumb.webp",
+   "page_paths": [
+    "8349af79af40/p01.webp"
+   ],
+   "page_size": [
+    794,
+    1200
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "df52497d196a",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 1974,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Eisteddfod 1974 chubut 02 portada",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/1974/Programa/Eisteddfod_1974_chubut_02_portada.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "Portada del Eisteddfod Gadeiriol y Wladfa – Eistedvod del Chubut, Trelew, 26 de octubre de 1974, Salón San David.",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "df52497d196a/thumb.webp",
+   "page_paths": [
+    "df52497d196a/p01.webp"
+   ],
+   "page_size": [
+    880,
+    1200
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "2ba7a770bc69",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 1974,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Eisteddfod 1974 chubut 03 temas",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/1974/Programa/Eisteddfod_1974_chubut_03_temas.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "Temas de los certámenes del Eistedvod del Chubut 1974.",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "2ba7a770bc69/thumb.webp",
+   "page_paths": [
+    "2ba7a770bc69/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    781
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "680b82efd640",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 1974,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Eisteddfod 1974 chubut 04 musica y arte",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/1974/Programa/Eisteddfod_1974_chubut_04_musica_y_arte.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "Música, arte y artesanía del Eistedvod del Chubut 1974.",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "680b82efd640/thumb.webp",
+   "page_paths": [
+    "680b82efd640/p01.webp"
+   ],
+   "page_size": [
+    800,
+    615
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "391ccc45e738",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 1974,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Eisteddfod 1974 chubut 05 textos gales",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/1974/Programa/Eisteddfod_1974_chubut_05_textos_gales.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "391ccc45e738/thumb.webp",
+   "page_paths": [
+    "391ccc45e738/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    800
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "44330f5b4b7a",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 1974,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Eisteddfod 1974 chubut 06 textos gales",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/1974/Programa/Eisteddfod_1974_chubut_06_textos_gales.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "44330f5b4b7a/thumb.webp",
+   "page_paths": [
+    "44330f5b4b7a/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    802
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "f71df1405fbc",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 1974,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Eisteddfod 1974 chubut 07 textos castellano",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/1974/Programa/Eisteddfod_1974_chubut_07_textos_castellano.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "f71df1405fbc/thumb.webp",
+   "page_paths": [
+    "f71df1405fbc/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    761
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "5c6ee6676897",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 1974,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Eisteddfod 1974 chubut 08 traducciones",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/1974/Programa/Eisteddfod_1974_chubut_08_traducciones.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "5c6ee6676897/thumb.webp",
+   "page_paths": [
+    "5c6ee6676897/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    717
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "2237141ae6f8",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 1974,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Eisteddfod 1974 chubut 09 traduccion ingles",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/1974/Programa/Eisteddfod_1974_chubut_09_traduccion_ingles.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "2237141ae6f8/thumb.webp",
+   "page_paths": [
+    "2237141ae6f8/p01.webp"
+   ],
+   "page_size": [
+    815,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "b50bbc6cc32f",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 1974,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Eisteddfod 1974 chubut 10 reglamento",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/1974/Programa/Eisteddfod_1974_chubut_10_reglamento.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "Reglamento del Eistedvod de la Juventud y del Eistedvod del Chubut 1974.",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "b50bbc6cc32f/thumb.webp",
+   "page_paths": [
+    "b50bbc6cc32f/p01.webp"
+   ],
+   "page_size": [
+    663,
+    900
    ],
    "text_excerpt": null,
    "table": null
@@ -29347,6 +29697,251 @@
    "page_size": [
     1200,
     1057
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "afa669f37e57",
+   "coleccion": "juventud",
+   "fecha": {
+    "year": 1974,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Eisteddfod 1974 juventud 01 portada",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_la_Juventud/1974/Programa/Eisteddfod_1974_juventud_01_portada.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "Portada del Eistedvod de la Juventud, Gaiman, 10 de agosto de 1974.",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "afa669f37e57/thumb.webp",
+   "page_paths": [
+    "afa669f37e57/p01.webp"
+   ],
+   "page_size": [
+    839,
+    1200
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "03b31cff1ee6",
+   "coleccion": "juventud",
+   "fecha": {
+    "year": 1974,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Eisteddfod 1974 juventud 02 temas",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_la_Juventud/1974/Programa/Eisteddfod_1974_juventud_02_temas.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "Temas de los certámenes del Eistedvod de la Juventud 1974 (literatura, recitación, traducciones y música).",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "03b31cff1ee6/thumb.webp",
+   "page_paths": [
+    "03b31cff1ee6/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    767
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "5ca6bed7b351",
+   "coleccion": "juventud",
+   "fecha": {
+    "year": 1974,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Eisteddfod 1974 juventud 03 arte y artesania",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_la_Juventud/1974/Programa/Eisteddfod_1974_juventud_03_arte_y_artesania.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "Sección arte y artesanía del Eistedvod de la Juventud 1974.",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "5ca6bed7b351/thumb.webp",
+   "page_paths": [
+    "5ca6bed7b351/p01.webp"
+   ],
+   "page_size": [
+    709,
+    570
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "ffbbdd02bdbd",
+   "coleccion": "juventud",
+   "fecha": {
+    "year": 1974,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Eisteddfod 1974 juventud 04 textos gales",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_la_Juventud/1974/Programa/Eisteddfod_1974_juventud_04_textos_gales.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "ffbbdd02bdbd/thumb.webp",
+   "page_paths": [
+    "ffbbdd02bdbd/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    721
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "8377ba11f40d",
+   "coleccion": "juventud",
+   "fecha": {
+    "year": 1974,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Eisteddfod 1974 juventud 05 textos gales y castellano",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_la_Juventud/1974/Programa/Eisteddfod_1974_juventud_05_textos_gales_y_castellano.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "8377ba11f40d/thumb.webp",
+   "page_paths": [
+    "8377ba11f40d/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    708
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "f377173db8e9",
+   "coleccion": "juventud",
+   "fecha": {
+    "year": 1974,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Eisteddfod 1974 juventud 06 textos castellano y traduccion",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_la_Juventud/1974/Programa/Eisteddfod_1974_juventud_06_textos_castellano_y_traduccion.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "f377173db8e9/thumb.webp",
+   "page_paths": [
+    "f377173db8e9/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    700
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "a2d7dea245e7",
+   "coleccion": "juventud",
+   "fecha": {
+    "year": 1974,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Eisteddfod 1974 juventud 07 traduccion ynys y blodau",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_la_Juventud/1974/Programa/Eisteddfod_1974_juventud_07_traduccion_ynys_y_blodau.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "a2d7dea245e7/thumb.webp",
+   "page_paths": [
+    "a2d7dea245e7/p01.webp"
+   ],
+   "page_size": [
+    800,
+    1200
    ],
    "text_excerpt": null,
    "table": null

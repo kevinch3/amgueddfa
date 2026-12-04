@@ -131,3 +131,13 @@ fc32ad33397a
 e43e1742ace5
 1d35915fc12c
 00520511383c
+# 1974 programa, Juventud and Chubut (2026-12-04, Meirion Griffiths): set texts
+ffbbdd02bdbd
+8377ba11f40d
+f377173db8e9
+a2d7dea245e7
+391ccc45e738
+44330f5b4b7a
+f71df1405fbc
+5c6ee6676897
+2237141ae6f8

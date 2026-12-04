@@ -120,3 +120,8 @@ c1acd3995865
 # Chubut 1974 (2026-12-04): full song texts «Y Wladfa» (D. Ial Jones) and «Penillion Gŵyl y Glaniad» (Caeron)
 bd2e59a8dbd0
 c59657d509d1
+# Trevelin 1982 programa (2026-12-04, Meirion Griffiths): pages with the full recitation and translation texts
+083849da3e5b
+47b966f6b0d9
+9a04da101cc0
+295d68a7755a

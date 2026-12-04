@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T11:04:13+00:00",
+ "generated": "2026-12-04T11:43:04+00:00",
  "items": [
   {
    "id": "84b01d326cbc",
@@ -28962,6 +28962,41 @@
    "page_size": [
     849,
     1200
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "d7168ca39798",
+   "coleccion": "dolavon",
+   "fecha": {
+    "year": 1982,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Minieistedvod Dolavon 1982 programa",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Dolavon/1982/Programa/Minieistedvod_Dolavon_1982_programa.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "Programa del Minieistedvod de Dolavon, 14 de agosto de 1982.",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "d7168ca39798/thumb.webp",
+   "page_paths": [
+    "d7168ca39798/p01.webp"
+   ],
+   "page_size": [
+    885,
+    1083
    ],
    "text_excerpt": null,
    "table": null

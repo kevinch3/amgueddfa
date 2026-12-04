@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T12:08:57+00:00",
+ "generated": "2026-12-04T13:30:03+00:00",
  "items": [
   {
    "id": "84b01d326cbc",
@@ -3212,6 +3212,76 @@
    "page_size": [
     1200,
     805
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "c59657d509d1",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 1974,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Penillion Gwyl y Glaniad Caeron 1974",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/1974/Otros/Penillion_Gwyl_y_Glaniad_Caeron_1974.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "c59657d509d1/thumb.webp",
+   "page_paths": [
+    "c59657d509d1/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    656
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "bd2e59a8dbd0",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 1974,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Y Wladfa D Ial Jones 1974",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/1974/Otros/Y_Wladfa_D_Ial_Jones_1974.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "bd2e59a8dbd0/thumb.webp",
+   "page_paths": [
+    "bd2e59a8dbd0/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    654
    ],
    "text_excerpt": null,
    "table": null

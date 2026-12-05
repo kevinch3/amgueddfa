@@ -553,6 +553,12 @@
   },
   {
     "coleccion": "trevelin",
+    "year": 1922,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "trevelin",
     "year": 1927,
     "status": "held",
     "note": null

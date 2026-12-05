@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T13:06:40+00:00",
+ "generated": "2026-12-05T13:25:55+00:00",
  "items": [
   {
    "id": "84b01d326cbc",
@@ -51793,6 +51793,41 @@
    "table": null
   },
   {
+   "id": "a9f3ecb5a8cc",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1927,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "El molino harinero de Trevelin en 1927",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1927/Fotos/fb_10227113168553331/El_molino_harinero_de_Trevelin_en_1927.jpg",
+   "alt_paths": [],
+   "source_url": "https://www.facebook.com/photo/?fbid=10227113168553331",
+   "source_label": "Facebook",
+   "retrieved": "2026-12-05",
+   "note_public": "",
+   "rights": "Publicada por Celso Rey García en el grupo «FOTOS ANTIGUAS DEL CHUBUT»; autor de la foto desconocido; uso restringido hasta obtener permiso",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "a9f3ecb5a8cc/thumb.webp",
+   "page_paths": [
+    "a9f3ecb5a8cc/p01.webp"
+   ],
+   "page_size": [
+    720,
+    439
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
    "id": "624952e1e7a7",
    "coleccion": "trevelin",
    "fecha": {
@@ -53936,6 +53971,41 @@
    "table": null
   },
   {
+   "id": "4afaab43d475",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 2019,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "El salón con las banderas",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/2019/Fotos/fb_1184184828409704/El_salón_con_las_banderas.jpg",
+   "alt_paths": [],
+   "source_url": "https://www.facebook.com/photo/?fbid=1184184828409704",
+   "source_label": "Facebook",
+   "retrieved": "2026-12-05",
+   "note_public": "El salón preparado con las banderas de Gales y de Argentina.",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "4afaab43d475/thumb.webp",
+   "page_paths": [
+    "4afaab43d475/p01.webp"
+   ],
+   "page_size": [
+    960,
+    720
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
    "id": "9b7d3b5aa3bb",
    "coleccion": "trevelin",
    "fecha": {
@@ -54111,6 +54181,41 @@
    "table": null
   },
   {
+   "id": "6ba77896a98f",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 2019,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "La ceremonia junto al sillón",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/2019/Fotos/fb_1186012868226900/La_ceremonia_junto_al_sillón.jpg",
+   "alt_paths": [],
+   "source_url": "https://www.facebook.com/photo/?fbid=1186012868226900",
+   "source_label": "Facebook",
+   "retrieved": "2026-12-05",
+   "note_public": "Las niñas y los niños de la ceremonia junto al sillón, entre los miembros de la Gorsedd.",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "6ba77896a98f/thumb.webp",
+   "page_paths": [
+    "6ba77896a98f/p01.webp"
+   ],
+   "page_size": [
+    960,
+    720
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
    "id": "0e21d07ad938",
    "coleccion": "trevelin",
    "fecha": {
@@ -54141,6 +54246,111 @@
    "page_size": [
     640,
     686
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "383f5d65137b",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 2019,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "La danza de las flores",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/2019/Fotos/fb_1186013201560200/La_danza_de_las_flores.jpg",
+   "alt_paths": [],
+   "source_url": "https://www.facebook.com/photo/?fbid=1186013201560200",
+   "source_label": "Facebook",
+   "retrieved": "2026-12-05",
+   "note_public": "La danza de las flores en el escenario.",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "383f5d65137b/thumb.webp",
+   "page_paths": [
+    "383f5d65137b/p01.webp"
+   ],
+   "page_size": [
+    960,
+    720
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "620b5e65791e",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 2019,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Presentación desde el atril",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/2019/Fotos/fb_1186007591560761/Presentación_desde_el_atril.jpg",
+   "alt_paths": [],
+   "source_url": "https://www.facebook.com/photo/?fbid=1186007591560761",
+   "source_label": "Facebook",
+   "retrieved": "2026-12-05",
+   "note_public": "Presentación desde el atril del Eisteddfod Trevelin 2019.",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "620b5e65791e/thumb.webp",
+   "page_paths": [
+    "620b5e65791e/p01.webp"
+   ],
+   "page_size": [
+    960,
+    720
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "3344526006f9",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 2019,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Un conjunto de danzas galesas",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/2019/Fotos/fb_1186009244893929/Un_conjunto_de_danzas_galesas.jpg",
+   "alt_paths": [],
+   "source_url": "https://www.facebook.com/photo/?fbid=1186009244893929",
+   "source_label": "Facebook",
+   "retrieved": "2026-12-05",
+   "note_public": "Un conjunto de danzas galesas en el escenario.",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "3344526006f9/thumb.webp",
+   "page_paths": [
+    "3344526006f9/p01.webp"
+   ],
+   "page_size": [
+    960,
+    720
    ],
    "text_excerpt": null,
    "table": null
@@ -54445,6 +54655,496 @@
    "thumb": null,
    "page_paths": [],
    "page_size": null,
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "49d05c658449",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 2023,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "El escenario con los dos sillones",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/2023/Fotos/fb_2323388101156032/El_escenario_con_los_dos_sillones.jpg",
+   "alt_paths": [],
+   "source_url": "https://www.facebook.com/photo/?fbid=2323388101156032",
+   "source_label": "Facebook",
+   "retrieved": "2026-12-05",
+   "note_public": "El escenario del Eisteddfod Trevelin 2023, con los dos sillones y el cartel «Eisteddfod 2023».",
+   "rights": "© Iriel Jones (foto publicada por Eisteddfod Trevelin)",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "49d05c658449/thumb.webp",
+   "page_paths": [
+    "49d05c658449/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    800
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "0815bf2fc4b2",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 2023,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "El salón durante una sesión",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/2023/Fotos/fb_2323388204489355/El_salón_durante_una_sesión.jpg",
+   "alt_paths": [],
+   "source_url": "https://www.facebook.com/photo/?fbid=2323388204489355",
+   "source_label": "Facebook",
+   "retrieved": "2026-12-05",
+   "note_public": "El salón y el escenario durante una sesión del Eisteddfod Trevelin 2023.",
+   "rights": "© Iriel Jones (foto publicada por Eisteddfod Trevelin)",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "0815bf2fc4b2/thumb.webp",
+   "page_paths": [
+    "0815bf2fc4b2/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    737
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "5cb134d523a0",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 2023,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Entrega de flores en el sillón",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/2023/Fotos/fb_2323394844488691/Entrega_de_flores_en_el_sillón.jpg",
+   "alt_paths": [],
+   "source_url": "https://www.facebook.com/photo/?fbid=2323394844488691",
+   "source_label": "Facebook",
+   "retrieved": "2026-12-05",
+   "note_public": "Ceremonia de la Corona: entrega de flores a quien recibió la corona, en el sillón.",
+   "rights": "© Iriel Jones (foto publicada por Eisteddfod Trevelin)",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "5cb134d523a0/thumb.webp",
+   "page_paths": [
+    "5cb134d523a0/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    1141
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "0e78c8ce6461",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 2023,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "La danza de las flores",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/2023/Fotos/fb_2323394924488683/La_danza_de_las_flores.jpg",
+   "alt_paths": [],
+   "source_url": "https://www.facebook.com/photo/?fbid=2323394924488683",
+   "source_label": "Facebook",
+   "retrieved": "2026-12-05",
+   "note_public": "La danza de las flores durante la ceremonia de la Corona.",
+   "rights": "© Iriel Jones (foto publicada por Eisteddfod Trevelin)",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "0e78c8ce6461/thumb.webp",
+   "page_paths": [
+    "0e78c8ce6461/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    800
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "e6f0838f7911",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 2023,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "La Gorsedd con quien recibió la corona",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/2023/Fotos/fb_2323395047822004/La_Gorsedd_con_quien_recibió_la_corona.jpg",
+   "alt_paths": [],
+   "source_url": "https://www.facebook.com/photo/?fbid=2323395047822004",
+   "source_label": "Facebook",
+   "retrieved": "2026-12-05",
+   "note_public": "Ceremonia de la Corona: dos miembros de la Gorsedd junto a quien recibió la corona.",
+   "rights": "© Iriel Jones (foto publicada por Eisteddfod Trevelin)",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "e6f0838f7911/thumb.webp",
+   "page_paths": [
+    "e6f0838f7911/p01.webp"
+   ],
+   "page_size": [
+    800,
+    1200
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "d776f8ac9ba1",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 2023,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "La Gorsedd en el escenario",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/2023/Fotos/fb_2323394704488705/La_Gorsedd_en_el_escenario.jpg",
+   "alt_paths": [],
+   "source_url": "https://www.facebook.com/photo/?fbid=2323394704488705",
+   "source_label": "Facebook",
+   "retrieved": "2026-12-05",
+   "note_public": "La Gorsedd en el escenario durante la ceremonia.",
+   "rights": "© Iriel Jones (foto publicada por Eisteddfod Trevelin)",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "d776f8ac9ba1/thumb.webp",
+   "page_paths": [
+    "d776f8ac9ba1/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    800
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "d3d9ecf3b7c8",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 2023,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "La Gorsedd entra al salón",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/2023/Fotos/fb_2323394441155398/La_Gorsedd_entra_al_salón.jpg",
+   "alt_paths": [],
+   "source_url": "https://www.facebook.com/photo/?fbid=2323394441155398",
+   "source_label": "Facebook",
+   "retrieved": "2026-12-05",
+   "note_public": "La Gorsedd entra al salón por la alfombra roja al comienzo de la ceremonia.",
+   "rights": "© Iriel Jones (foto publicada por Eisteddfod Trevelin)",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "d3d9ecf3b7c8/thumb.webp",
+   "page_paths": [
+    "d3d9ecf3b7c8/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    683
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "3e00251152b1",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 2023,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "La mesa del jurado",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/2023/Fotos/fb_2323393937822115/La_mesa_del_jurado.jpg",
+   "alt_paths": [],
+   "source_url": "https://www.facebook.com/photo/?fbid=2323393937822115",
+   "source_label": "Facebook",
+   "retrieved": "2026-12-05",
+   "note_public": "La mesa del jurado durante una sesión.",
+   "rights": "© Iriel Jones (foto publicada por Eisteddfod Trevelin)",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "3e00251152b1/thumb.webp",
+   "page_paths": [
+    "3e00251152b1/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    800
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "4345d6d905d7",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 2023,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Mates grabados Eisteddfod Trevelin",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/2023/Fotos/fb_2323394251155417/Mates_grabados_Eisteddfod_Trevelin.jpg",
+   "alt_paths": [],
+   "source_url": "https://www.facebook.com/photo/?fbid=2323394251155417",
+   "source_label": "Facebook",
+   "retrieved": "2026-12-05",
+   "note_public": "Mates grabados «Eisteddfod Trevelin», recuerdo del festival.",
+   "rights": "© Iriel Jones (foto publicada por Eisteddfod Trevelin)",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "4345d6d905d7/thumb.webp",
+   "page_paths": [
+    "4345d6d905d7/p01.webp"
+   ],
+   "page_size": [
+    800,
+    1200
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "104625adf436",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 2023,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Miembros de la Gorsedd junto al sillón",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/2023/Fotos/fb_2323394774488698/Miembros_de_la_Gorsedd_junto_al_sillón.jpg",
+   "alt_paths": [],
+   "source_url": "https://www.facebook.com/photo/?fbid=2323394774488698",
+   "source_label": "Facebook",
+   "retrieved": "2026-12-05",
+   "note_public": "Miembros de la Gorsedd en el escenario, junto al sillón.",
+   "rights": "© Iriel Jones (foto publicada por Eisteddfod Trevelin)",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "104625adf436/thumb.webp",
+   "page_paths": [
+    "104625adf436/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    800
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "40c7a79d04ae",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 2023,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Parejas de danzas galesas",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/2023/Fotos/fb_2323394291155413/Parejas_de_danzas_galesas.jpg",
+   "alt_paths": [],
+   "source_url": "https://www.facebook.com/photo/?fbid=2323394291155413",
+   "source_label": "Facebook",
+   "retrieved": "2026-12-05",
+   "note_public": "Parejas de un conjunto de danzas galesas en el escenario.",
+   "rights": "© Iriel Jones (foto publicada por Eisteddfod Trevelin)",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "40c7a79d04ae/thumb.webp",
+   "page_paths": [
+    "40c7a79d04ae/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    800
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "bfdfaae95b12",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 2023,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Un conjunto de danzas galesas",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/2023/Fotos/fb_2323394101155432/Un_conjunto_de_danzas_galesas.jpg",
+   "alt_paths": [],
+   "source_url": "https://www.facebook.com/photo/?fbid=2323394101155432",
+   "source_label": "Facebook",
+   "retrieved": "2026-12-05",
+   "note_public": "Un conjunto de danzas galesas en el escenario.",
+   "rights": "© Iriel Jones (foto publicada por Eisteddfod Trevelin)",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "bfdfaae95b12/thumb.webp",
+   "page_paths": [
+    "bfdfaae95b12/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    800
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "de6f46e2d0ed",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 2023,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Un coro de adultos",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/2023/Fotos/fb_2323394127822096/Un_coro_de_adultos.jpg",
+   "alt_paths": [],
+   "source_url": "https://www.facebook.com/photo/?fbid=2323394127822096",
+   "source_label": "Facebook",
+   "retrieved": "2026-12-05",
+   "note_public": "Un coro de adultos en el escenario.",
+   "rights": "© Iriel Jones (foto publicada por Eisteddfod Trevelin)",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "de6f46e2d0ed/thumb.webp",
+   "page_paths": [
+    "de6f46e2d0ed/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    800
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "99096e425763",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 2023,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Un coro mixto",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/2023/Fotos/fb_2323395271155315/Un_coro_mixto.jpg",
+   "alt_paths": [],
+   "source_url": "https://www.facebook.com/photo/?fbid=2323395271155315",
+   "source_label": "Facebook",
+   "retrieved": "2026-12-05",
+   "note_public": "Un coro mixto en el escenario.",
+   "rights": "© Iriel Jones (foto publicada por Eisteddfod Trevelin)",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "99096e425763/thumb.webp",
+   "page_paths": [
+    "99096e425763/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    896
+   ],
    "text_excerpt": null,
    "table": null
   },

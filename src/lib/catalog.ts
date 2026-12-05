@@ -88,18 +88,29 @@ function isMaterial(c: DatedLike): boolean {
   return !(c.type === 'fact' && c.payload?.field === 'edicion_realizada' && c.payload?.value === 'no');
 }
 
-/** Earliest year with a dated catalog item or an approved contribution; null when none. */
-export function firstMaterialYear(f: FestivalSlug, approved: DatedLike[] = APPROVED_DATED): number | null {
-  const years = [...items().map((i) => ({ coleccion: i.coleccion, year: i.fecha.year })), ...approved.filter(isMaterial)]
+/** Years with a dated catalog item or an approved contribution. */
+function materialYears(f: FestivalSlug, approved: DatedLike[]): number[] {
+  return [...items().map((i) => ({ coleccion: i.coleccion, year: i.fecha.year })), ...approved.filter(isMaterial)]
     .filter((i) => i.coleccion === f && i.year !== null)
     .map((i) => i.year as number);
+}
+
+/** Earliest year with a dated catalog item or an approved contribution; null when none. */
+export function firstMaterialYear(f: FestivalSlug, approved: DatedLike[] = APPROVED_DATED): number | null {
+  const years = materialYears(f, approved);
   return years.length ? Math.min(...years) : null;
 }
 
-/** [earliest documented year, current year]; a festival with nothing yet is just this year. */
+/**
+ * [earliest documented year, current year]; a festival with nothing yet is just this year.
+ * An upcoming edition whose programa is already out (Trevelin 2027, filed in 2026) extends
+ * the range to its year, so it gets a page.
+ */
 export function yearRange(f: FestivalSlug, approved: DatedLike[] = APPROVED_DATED): [number, number] {
-  const end = new Date().getFullYear();
-  return [firstMaterialYear(f, approved) ?? end, end];
+  const now = new Date().getFullYear();
+  const years = materialYears(f, approved);
+  const end = Math.max(now, ...years);
+  return [years.length ? Math.min(...years) : now, end];
 }
 
 /**

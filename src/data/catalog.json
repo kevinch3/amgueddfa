@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T10:39:36+00:00",
+ "generated": "2026-12-05T12:07:10+00:00",
  "items": [
   {
    "id": "84b01d326cbc",
@@ -3072,6 +3072,146 @@
    "page_size": [
     1200,
     718
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "c5d639366751",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 1965,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Programa Eisteddfod del Centenario 1965 01 tapa",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/1965/Programa/Programa_Eisteddfod_del_Centenario_1965_01_tapa.jpg",
+   "alt_paths": [],
+   "source_url": "https://www.facebook.com/photo/?fbid=10200750811806784",
+   "source_label": "Facebook",
+   "retrieved": "2026-12-05",
+   "note_public": "",
+   "rights": "© Sociedad San David (programa impreso, 1965); copia publicada por Oscar Ernesto Hidalgo en el grupo de Facebook «Recuerdos del valle inferior del Río Chubut»; uso restringido hasta obtener permiso",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "c5d639366751/thumb.webp",
+   "page_paths": [
+    "c5d639366751/p01.webp"
+   ],
+   "page_size": [
+    943,
+    1200
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "44865401d44f",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 1965,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Programa Eisteddfod del Centenario 1965 02 portada",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/1965/Programa/Programa_Eisteddfod_del_Centenario_1965_02_portada.jpg",
+   "alt_paths": [],
+   "source_url": "https://www.facebook.com/photo/?fbid=10200750812446800",
+   "source_label": "Facebook",
+   "retrieved": "2026-12-05",
+   "note_public": "",
+   "rights": "© Sociedad San David (programa impreso, 1965); copia publicada por Oscar Ernesto Hidalgo en el grupo de Facebook «Recuerdos del valle inferior del Río Chubut»; uso restringido hasta obtener permiso",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "44865401d44f/thumb.webp",
+   "page_paths": [
+    "44865401d44f/p01.webp"
+   ],
+   "page_size": [
+    922,
+    1200
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "ffc667978264",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 1965,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Programa Eisteddfod del Centenario 1965 03 jurados",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/1965/Programa/Programa_Eisteddfod_del_Centenario_1965_03_jurados.jpg",
+   "alt_paths": [],
+   "source_url": "https://www.facebook.com/photo/?fbid=10200750814046840",
+   "source_label": "Facebook",
+   "retrieved": "2026-12-05",
+   "note_public": "",
+   "rights": "© Sociedad San David (programa impreso, 1965); copia publicada por Oscar Ernesto Hidalgo en el grupo de Facebook «Recuerdos del valle inferior del Río Chubut»; uso restringido hasta obtener permiso",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "ffc667978264/thumb.webp",
+   "page_paths": [
+    "ffc667978264/p01.webp"
+   ],
+   "page_size": [
+    1003,
+    1200
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "aa9d9e5038f5",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 1965,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Programa Eisteddfod del Centenario 1965 04 premios",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/1965/Programa/Programa_Eisteddfod_del_Centenario_1965_04_premios.jpg",
+   "alt_paths": [],
+   "source_url": "https://www.facebook.com/photo/?fbid=10200750815806884",
+   "source_label": "Facebook",
+   "retrieved": "2026-12-05",
+   "note_public": "",
+   "rights": "© Sociedad San David (programa impreso, 1965); copia publicada por Oscar Ernesto Hidalgo en el grupo de Facebook «Recuerdos del valle inferior del Río Chubut»; uso restringido hasta obtener permiso",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "aa9d9e5038f5/thumb.webp",
+   "page_paths": [
+    "aa9d9e5038f5/p01.webp"
+   ],
+   "page_size": [
+    904,
+    1200
    ],
    "text_excerpt": null,
    "table": null
@@ -53796,6 +53936,76 @@
    "table": null
   },
   {
+   "id": "9b7d3b5aa3bb",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 2019,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "El sillón",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/2019/Fotos/fb_2395712283814230/El_sillón.jpg",
+   "alt_paths": [],
+   "source_url": "https://www.facebook.com/photo/?fbid=2395712283814230",
+   "source_label": "Facebook",
+   "retrieved": "2026-12-05",
+   "note_public": "El sillón del Eisteddfod Trevelin 2019, en la presentación de los atributos de los poetas.",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "9b7d3b5aa3bb/thumb.webp",
+   "page_paths": [
+    "9b7d3b5aa3bb/p01.webp"
+   ],
+   "page_size": [
+    640,
+    682
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "35b3d1ab20f6",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 2019,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "El sillón y la corona",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/2019/Fotos/fb_2395693293816129/El_sillón_y_la_corona.jpg",
+   "alt_paths": [],
+   "source_url": "https://www.facebook.com/photo/?fbid=2395693293816129",
+   "source_label": "Facebook",
+   "retrieved": "2026-12-05",
+   "note_public": "El sillón y la corona del Eisteddfod Trevelin 2019, en la presentación de los atributos de los poetas.",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "35b3d1ab20f6/thumb.webp",
+   "page_paths": [
+    "35b3d1ab20f6/p01.webp"
+   ],
+   "page_size": [
+    648,
+    810
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
    "id": "04dce74d11e9",
    "coleccion": "trevelin",
    "fecha": {
@@ -53896,6 +54106,41 @@
    "page_size": [
     1200,
     904
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "0e21d07ad938",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 2019,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "La corona",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/2019/Fotos/fb_2395712257147566/La_corona.jpg",
+   "alt_paths": [],
+   "source_url": "https://www.facebook.com/photo/?fbid=2395712257147566",
+   "source_label": "Facebook",
+   "retrieved": "2026-12-05",
+   "note_public": "La corona del Eisteddfod Trevelin 2019, en la presentación de los atributos de los poetas.",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "0e21d07ad938/thumb.webp",
+   "page_paths": [
+    "0e21d07ad938/p01.webp"
+   ],
+   "page_size": [
+    640,
+    686
    ],
    "text_excerpt": null,
    "table": null
@@ -54525,6 +54770,134 @@
    ],
    "page_size": [
     848,
+    1200
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "7f15567f7169",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 2026,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa-del-dia",
+   "title": "Programa del dia 2026-05-01",
+   "formato": "pdf",
+   "src_path": "Eisteddfod_de_Trevelin/2026/Programa_del_dia/Programa_del_dia_2026-05-01.pdf",
+   "alt_paths": [],
+   "source_url": "https://acrobat.adobe.com/id/urn:aaid:sc:US:232d1300-e501-4c40-9292-dfd6d3fe48d1",
+   "source_label": "acrobat.adobe.com",
+   "retrieved": "2026-12-05",
+   "note_public": "",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 5,
+   "thumb": "7f15567f7169/thumb.webp",
+   "page_paths": [
+    "7f15567f7169/p01.webp",
+    "7f15567f7169/p02.webp",
+    "7f15567f7169/p03.webp",
+    "7f15567f7169/p04.webp",
+    "7f15567f7169/p05.webp"
+   ],
+   "page_size": [
+    1200,
+    848
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "01fbd11ce6ce",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 2027,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Programa Rhaglen 2027",
+   "formato": "pdf",
+   "src_path": "Eisteddfod_de_Trevelin/2027/Programa/Programa_Rhaglen_2027.pdf",
+   "alt_paths": [],
+   "source_url": "https://acrobat.adobe.com/id/urn:aaid:sc:US:2c980e23-7179-49e3-8584-392bb76c3dd3",
+   "source_label": "acrobat.adobe.com",
+   "retrieved": "2026-12-05",
+   "note_public": "",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 55,
+   "thumb": "01fbd11ce6ce/thumb.webp",
+   "page_paths": [
+    "01fbd11ce6ce/p01.webp",
+    "01fbd11ce6ce/p02.webp",
+    "01fbd11ce6ce/p03.webp",
+    "01fbd11ce6ce/p04.webp",
+    "01fbd11ce6ce/p05.webp",
+    "01fbd11ce6ce/p06.webp",
+    "01fbd11ce6ce/p07.webp",
+    "01fbd11ce6ce/p08.webp",
+    "01fbd11ce6ce/p09.webp",
+    "01fbd11ce6ce/p10.webp",
+    "01fbd11ce6ce/p11.webp",
+    "01fbd11ce6ce/p12.webp",
+    "01fbd11ce6ce/p13.webp",
+    "01fbd11ce6ce/p14.webp",
+    "01fbd11ce6ce/p15.webp",
+    "01fbd11ce6ce/p16.webp",
+    "01fbd11ce6ce/p17.webp",
+    "01fbd11ce6ce/p18.webp",
+    "01fbd11ce6ce/p19.webp",
+    "01fbd11ce6ce/p20.webp",
+    "01fbd11ce6ce/p21.webp",
+    "01fbd11ce6ce/p22.webp",
+    "01fbd11ce6ce/p23.webp",
+    "01fbd11ce6ce/p24.webp",
+    "01fbd11ce6ce/p25.webp",
+    "01fbd11ce6ce/p26.webp",
+    "01fbd11ce6ce/p27.webp",
+    "01fbd11ce6ce/p28.webp",
+    "01fbd11ce6ce/p29.webp",
+    "01fbd11ce6ce/p30.webp",
+    "01fbd11ce6ce/p31.webp",
+    "01fbd11ce6ce/p32.webp",
+    "01fbd11ce6ce/p33.webp",
+    "01fbd11ce6ce/p34.webp",
+    "01fbd11ce6ce/p35.webp",
+    "01fbd11ce6ce/p36.webp",
+    "01fbd11ce6ce/p37.webp",
+    "01fbd11ce6ce/p38.webp",
+    "01fbd11ce6ce/p39.webp",
+    "01fbd11ce6ce/p40.webp",
+    "01fbd11ce6ce/p41.webp",
+    "01fbd11ce6ce/p42.webp",
+    "01fbd11ce6ce/p43.webp",
+    "01fbd11ce6ce/p44.webp",
+    "01fbd11ce6ce/p45.webp",
+    "01fbd11ce6ce/p46.webp",
+    "01fbd11ce6ce/p47.webp",
+    "01fbd11ce6ce/p48.webp",
+    "01fbd11ce6ce/p49.webp",
+    "01fbd11ce6ce/p50.webp",
+    "01fbd11ce6ce/p51.webp",
+    "01fbd11ce6ce/p52.webp",
+    "01fbd11ce6ce/p53.webp",
+    "01fbd11ce6ce/p54.webp",
+    "01fbd11ce6ce/p55.webp"
+   ],
+   "page_size": [
+    849,
     1200
    ],
    "text_excerpt": null,

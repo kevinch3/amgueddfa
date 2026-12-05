@@ -98,6 +98,10 @@ f283a3946e10
 60d6bf3f568d
 0013dbb6c313
 cbb6d76715a6
+c5d639366751
+44865401d44f
+ffc667978264
+aa9d9e5038f5
 # Trevelin 1981 programa (2026-12-04): pages with the full recitation and translation texts, several authors in copyright
 a4f7e66ba13d
 99363e8bfd98

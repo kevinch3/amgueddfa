@@ -553,7 +553,7 @@
     "item_id": null,
     "payload": {
       "field": "other",
-      "fuente": "Programa 1965, detalle de los jurados (archivo): https://amgueddfa.org/item/ffc667978264/",
+      "fuente": "Programa 1965, detalle de los jurados (archivo, solo administradores)",
       "lote": "b1b80b1a-e5a2-486a-97c3-cdc4ab52ac83",
       "value": "Los jurados de música se formaron con la delegación que viajó desde Gales; los de dibujo, pintura y literatura en castellano, con el Fondo Nacional de las Artes."
     },
@@ -1440,7 +1440,7 @@
     "item_id": null,
     "payload": {
       "field": "other",
-      "fuente": "Programa 1965, portada (archivo): https://amgueddfa.org/item/44865401d44f/",
+      "fuente": "Programa 1965, portada (archivo, solo administradores)",
       "lote": "b1b80b1a-e5a2-486a-97c3-cdc4ab52ac83",
       "value": "Eisteddfod del Centenario del Chubut (Eisteddfod Gadeiriol Canmlwyddiant y Wladfa), en el centenario de la llegada de los colonos galeses; lo organizó la Sociedad San David (Cymdeithas Dewi Sant)."
     },
@@ -3549,7 +3549,7 @@
     "item_id": null,
     "payload": {
       "field": "start_date",
-      "fuente": "Programa 1965, portada (archivo): https://amgueddfa.org/item/44865401d44f/",
+      "fuente": "Programa 1965, portada (archivo, solo administradores)",
       "lote": "b1b80b1a-e5a2-486a-97c3-cdc4ab52ac83",
       "value": "1965-10-30"
     },
@@ -4921,7 +4921,7 @@
     "item_id": null,
     "payload": {
       "field": "other",
-      "fuente": "Programa 1965, detalle de los jurados (archivo): https://amgueddfa.org/item/ffc667978264/",
+      "fuente": "Programa 1965, detalle de los jurados (archivo, solo administradores)",
       "lote": "b1b80b1a-e5a2-486a-97c3-cdc4ab52ac83",
       "value": "Jurados según el programa (comps. 54 a 71): Roselló, Lobeck y Oñate (54–55); Iris M. de Williams y Olwen Lloyd (56–57, 59–60, 66, 70–71); Olwen G. de Hughes, Márquez y Delma Williams (58, 61–65); Llewelyn Griffiths y Darwel Evans (67–68); William Eduard Davies (69)."
     },
@@ -7503,7 +7503,7 @@
     "item_id": null,
     "payload": {
       "field": "other",
-      "fuente": "Programa 1965, detalle de los jurados (archivo): https://amgueddfa.org/item/ffc667978264/",
+      "fuente": "Programa 1965, detalle de los jurados (archivo, solo administradores)",
       "lote": "b1b80b1a-e5a2-486a-97c3-cdc4ab52ac83",
       "value": "Jurados según el programa (comps. 1 a 27): R. Bryn Williams (poesía, 1–11; prif draethawd, 13; 22–27); Annie G. Roberts Edmunds (12); Llewelyn Griffiths (14); Brychan Evans (15); Mair Ap Iwan Roberts (15 bis); F. Evelyn Roberts (16–18, con Gweneira D. Quevedo; 21); D. J. Peregrine (19); Daniel Lewis (20)."
     },
@@ -9270,7 +9270,7 @@
     "item_id": null,
     "payload": {
       "field": "other",
-      "fuente": "Programa 1965, detalle de los premios (archivo): https://amgueddfa.org/item/aa9d9e5038f5/",
+      "fuente": "Programa 1965, detalle de los premios (archivo, solo administradores)",
       "lote": "b1b80b1a-e5a2-486a-97c3-cdc4ab52ac83",
       "value": "84 competencias con premios en dinero; el mayor, $ 60.000 (comp. 1). Los financió la Comisión Central de los Festejos del Centenario."
     },

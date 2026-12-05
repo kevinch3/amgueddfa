@@ -6825,6 +6825,19 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "a2616c1c-e9cf-4243-ba0c-7fa4ed806f81",
+    "type": "tag",
+    "coleccion": "trevelin",
+    "year": 1979,
+    "item_id": "624a1eafd367",
+    "payload": {
+      "year": 1979
+    },
+    "created_at": "2026-12-05T09:26:12.949888+00:00",
+    "reviewed_at": "2026-12-05T09:26:12.949888+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "a2c2def9-08db-4f7c-b99b-0e6344334015",
     "type": "tag",
     "coleccion": "chubut",

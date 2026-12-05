@@ -9,27 +9,6 @@ a69c6b3c433f
 0a21353a5271
 1eff09fd1d6b
 8deb0a82d175
-63c4d801e6d0
-dac85458493c
-c97098ff0ecd
-9e3b659112aa
-502230bdc8ec
-e9a16441ed44
-11cf9687dda5
-2e3ad62a6cfc
-7d58da1a8114
-556da85d6af8
-c88942b15733
-f5159994203b
-6956d0aa6d45
-ecc22294041d
-e4b2dcaf470f
-1f1461d946a8
-3167f0f97afc
-b7c26a6ee655
-a93818a7a5ba
-addb2560b885
-5766b5e5f8b0
 ed28c2376112
 223bdb507530
 851a81665b0e
@@ -61,21 +40,6 @@ c6fc4af1a5bf
 a2778d47d00d
 ce1bc7794ecb
 3d7d8f0d4fd2
-d0b6fde75e82
-ef5834c71e11
-7808a6bab14b
-f7b08955ab5c
-1192f2b2fd4f
-8b11a951f6a8
-5ee3708ef4c1
-51b0508afaeb
-0a96e390efd4
-0b364cdcb83c
-f50b186b62b4
-c34f1a6f69db
-50f0523e3f52
-339b248f81d0
-32857be9d37a
 7ae36abc0de5
 502c34e360ee
 6af402013a04
@@ -97,7 +61,6 @@ c819f51f086e
 f283a3946e10
 60d6bf3f568d
 0013dbb6c313
-cbb6d76715a6
 c5d639366751
 44865401d44f
 ffc667978264
@@ -223,3 +186,19 @@ cf290c3c4aa3
 
 # Facebook group «FOTOS ANTIGUAS DEL CHUBUT» (2026-12-05): historic photos posted by a member, restricted until permission
 a9f3ecb5a8cc
+
+# Raúl Horacio Comes Cutillo gave permission (2026-12-05). Kept back: a girls' choir (children rule),
+# a photo he posted twice as 1997 and as 1998 (year to confirm), and duplicates or weaker copies (best-of).
+50f0523e3f52
+b7c26a6ee655
+5766b5e5f8b0
+1192f2b2fd4f
+f7b08955ab5c
+8b11a951f6a8
+c34f1a6f69db
+ef5834c71e11
+c97098ff0ecd
+e9a16441ed44
+1f1461d946a8
+3167f0f97afc
+addb2560b885

@@ -60,6 +60,9 @@ describe('catalog', () => {
     expect(yearRange('chubut', [])).toEqual([1990, now]);
     expect(yearRange('chubut', [{ coleccion: 'chubut', year: 1930 }])).toEqual([1930, now]);
     expect(yearRange('trevelin', [])).toEqual([now, now]);
+    // An upcoming edition with material already filed gets its year in the range.
+    expect(yearRange('trevelin', [{ coleccion: 'trevelin', year: now + 1 }])).toEqual([now + 1, now + 1]);
+    expect(yearRange('chubut', [{ coleccion: 'chubut', year: now + 1 }])).toEqual([1990, now + 1]);
   });
 
   it('firstMaterialYear ignores undated or unassigned contributions', () => {

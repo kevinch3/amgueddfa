@@ -56,7 +56,9 @@ Design and reasons: `docs/superpowers/specs/2026-11-27-reglas-de-datos-design.md
    starts with `"visibilidad_por_defecto": "privado"`; one that defaults to public
    names the day it was opened (`abierta`). **A photo that shows a child or a teenager is
    always admin-only** (`solo_ficha`, its id in `data/restricted_extra.txt`; maintainer's rule,
-   2026-12-05). Children's names and results follow #29.
+   2026-12-05). Exception: the flower dance and the flower girls and children of the Sillón,
+   Corona and Gorsedd ceremonies may be public, as the core ritual of the festival. Publish
+   only the best photos of a set. Children's names and results follow #29.
    Test: `tests-js/visibilidad.test.ts`, `tests/test_visibilidad.py`.
 
 6. **The built site stays under the budget** in `scripts/presupuesto.mjs`

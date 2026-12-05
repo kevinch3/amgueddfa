@@ -36,6 +36,8 @@ candidate rows, cross-checks, closed questions and a draft batch file. It never 
   - Trevelin `Infantil`/`Juvenil` stay off the site.
   - **A photo showing a child or a teenager is always admin-only** (rule of 2026-12-05): its id goes in
     `data/restricted_extra.txt`. When unsure of an age, restrict; an admin can release it later.
+    Exception: the flower dance and the ceremony's flower girls (core ritual) may be public.
+  - **Only the best photos of a set go online**: sharp, a distinct moment each, no near-duplicates.
   - Results or names of minors are a #29 question for the maintainer, never your call.
 - **Names come from text, never from faces.** A heard name is a candidate; its spelling comes from a card, a printed source or the maintainer.
 - **No lyrics, prayers, anthems, recited or scripted text in public text.** That covers code, tests, commits, issues and transcriptions of locutores' scripts. Extract the names and roles only.

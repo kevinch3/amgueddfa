@@ -52,7 +52,7 @@ Find the boxes by looking at the photo; then look at every output before filing 
   translation texts in full by authors who may be in copyright. Cover, rules, committee, competition
   lists and press stay public.
 - Photos of children or teenagers: always admin-only (id in `data/restricted_extra.txt`, rule of
-  2026-12-05); no question needed.
+  2026-12-05); no question needed. Exception: the flower dance and the ceremony's flower girls.
 - Children's names: a closed question (#29). The maintainer chose to publish the 1983 press
   winners in full; decide each time.
 

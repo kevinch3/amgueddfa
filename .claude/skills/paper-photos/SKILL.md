@@ -51,7 +51,9 @@ Find the boxes by looking at the photo; then look at every output before filing 
 - **Restricted** (`data/restricted_extra.txt`, before any build): pages printing recitation, song or
   translation texts in full by authors who may be in copyright. Cover, rules, committee, competition
   lists and press stay public.
-- Children's names or photos: a closed question (#29). The maintainer chose to publish the 1983 press
+- Photos of children or teenagers: always admin-only (id in `data/restricted_extra.txt`, rule of
+  2026-12-05); no question needed.
+- Children's names: a closed question (#29). The maintainer chose to publish the 1983 press
   winners in full; decide each time.
 
 ## 4. One document, one run of pages

@@ -34,7 +34,9 @@ candidate rows, cross-checks, closed questions and a draft batch file. It never 
 - **Scope:** Chubut and Trevelin get everything.
   - Juventud and Mimosa videos get harvest, backup and a site listing only: no transcript, reconstruction, lyrics or OCR/VLM.
   - Trevelin `Infantil`/`Juvenil` stay off the site.
-  - Any results, names or photos of minors are a #29 question for the maintainer, never your call.
+  - **A photo showing a child or a teenager is always admin-only** (rule of 2026-12-05): its id goes in
+    `data/restricted_extra.txt`. When unsure of an age, restrict; an admin can release it later.
+  - Results or names of minors are a #29 question for the maintainer, never your call.
 - **Names come from text, never from faces.** A heard name is a candidate; its spelling comes from a card, a printed source or the maintainer.
 - **No lyrics, prayers, anthems, recited or scripted text in public text.** That covers code, tests, commits, issues and transcriptions of locutores' scripts. Extract the names and roles only.
 - **Raw outputs stay private:** `../.visual/` (frames, `ocr.json`, `vlm*.jsonl`, candidate lists), the scratchpad, `.restricted/`.
@@ -51,7 +53,7 @@ candidate rows, cross-checks, closed questions and a draft batch file. It never 
    - A contributor's: they upload on `/contribuir`, or you upload on their behalf (`app-data-update` § upload; approve in `/admin`, never SQL).
    - Already uploaded by the admin through `/contribuir`: it was auto-approved with no page images. Run `python3 -m scripts.sync_uploads --dry-run` to see where it lands.
 2. **Which festival and edition?** The edition year is not the publication date of a clipping or a video's upload. A 1980s–2007 "Corona" may be the Juventud's. If you are unsure, ask.
-3. **Minors?** A sheet listing competitors, or a photo of children: ask whether to restrict it. Put the id in `data/restricted_extra.txt` **before** any `build_catalog` run.
+3. **Minors?** A photo of children: restrict it, no question. A sheet listing competitors: ask whether to restrict it. Put the id in `data/restricted_extra.txt` **before** any `build_catalog` run.
 4. **What does the edition already hold?**
    - `src/data/transcripciones/`, `src/data/ganadores/`, `data/approved/contributions.json`.
    - The snapshot lags the DB by hours (#171), so ask to run the `app-data-update` approved-facts query before trusting either.

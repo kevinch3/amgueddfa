@@ -8515,6 +8515,19 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "c4056df9-57ce-42f5-bb91-fd3c5b308079",
+    "type": "tag",
+    "coleccion": "juventud",
+    "year": 1985,
+    "item_id": "121a08444512",
+    "payload": {
+      "year": 1985
+    },
+    "created_at": "2026-12-06T17:20:43.860083+00:00",
+    "reviewed_at": "2026-12-06T17:20:43.860083+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "c41a432b-4430-4ed8-a579-4bd100614c97",
     "type": "fact",
     "coleccion": "juventud",

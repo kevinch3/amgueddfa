@@ -733,8 +733,8 @@ describe('static build', () => {
       // One list per document, under one of its images' titles.
       const titles = winnersDoc(id)!.items.map((m) => catalog.find((i) => i.id === m)!.title);
       expect(titles.some((t) => page.includes(`Ganadores: ${t}`)), id).toBe(true);
-      // The document itself stays restricted.
-      expect(read(`item/${id}/index.html`), id).not.toContain(`media/${id}`);
+      // The document itself stays restricted, unless it was released (data/visibilidad.json).
+      if (item!.restricted) expect(read(`item/${id}/index.html`), id).not.toContain(`media/${id}`);
     }
   });
 

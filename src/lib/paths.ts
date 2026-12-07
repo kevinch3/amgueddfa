@@ -21,7 +21,7 @@ function isFile(path: string): boolean {
  */
 export const EISTEDDFOD = 'eisteddfod';
 /** The archive's own pages besides its festivals. */
-const EISTEDDFOD_PAGES = ['', 'item', 'general', 'buscar', 'tareas', 'ranking', 'contribuir', 'datos'];
+const EISTEDDFOD_PAGES = ['', 'item', 'general', 'buscar', 'tareas', 'ranking', 'contribuir', 'datos', 'articulos'];
 export const EISTEDDFOD_SEGMENTS: ReadonlySet<string> = new Set([...EISTEDDFOD_PAGES, ...idsDe(EISTEDDFOD), ...FAMILIAS]);
 
 /** A member of a group page lives under it: "dolavon/1982/" → "otros/dolavon/1982/". */

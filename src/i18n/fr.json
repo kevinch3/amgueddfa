@@ -24,7 +24,8 @@
     "ingresar": "Se connecter",
     "ranking": "Classement",
     "tareas": "Tâches rapides",
-    "buscar": "Rechercher"
+    "buscar": "Rechercher",
+    "articulos": "Articles"
   },
   "idiomas": {
     "titulo": "Langue",
@@ -1283,5 +1284,30 @@
   },
   "otros": {
     "intro": "Des festivals plus petits de villes, d'écoles et de chapelles, réunis sur une seule page : les « Cwrdd Cystadleuol », rencontres de concours. Chacun a ses propres années et documents."
+  },
+  "articulos": {
+    "titulo": "Articles",
+    "intro": "Textes écrits aujourd’hui sur l’histoire des eisteddfodau et de celles et ceux qui les ont vécus.",
+    "vacio": "Aucun article n’a encore été publié.",
+    "kicker": "Article",
+    "periodo": "Période {desde}–{hasta}",
+    "por": "par {autor}",
+    "minutos": "{n} min de lecture",
+    "card_documento": "Document de l’archive",
+    "card_video": "Vidéo de l’archive",
+    "card_fuente": "Source externe · absente de l’archive",
+    "ver_fuente": "Voir la source",
+    "desde": "à partir de {tiempo}",
+    "ediciones_periodo": "Éditions de cette période dans l’archive",
+    "tambien_en": "Aussi en :",
+    "derechos": "© {autor}, publié avec autorisation.",
+    "como_texto": "Voir cet article en texte (.md)",
+    "leer": "Lire l’article →",
+    "en_anio": "Articles sur cette période",
+    "traducido_de": {
+      "es": "Traduit de l’espagnol.",
+      "cy": "Traduit du gallois.",
+      "en": "Traduit de l’anglais."
+    }
   }
 }

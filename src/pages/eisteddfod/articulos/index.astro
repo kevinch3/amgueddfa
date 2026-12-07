@@ -1,0 +1,34 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { readingMinutes, version } from '../../../lib/articulos';
+import { articulos } from '../../../lib/articulos-data';
+import { formatDate, locale, t } from '../../../lib/i18n';
+import { url } from '../../../lib/paths';
+
+// Always built: with nothing published it says so (the nav item stays hidden until then).
+const groups = (await articulos()).map((g) => ({ g, ...version(g, locale()) }));
+---
+<Base title={t('articulos.titulo')} description={t('articulos.intro')} current="articulos">
+  <nav class="crumbs" aria-label={t('comun.miga')}>
+    <ol>
+      <li><a href={url('/')}>{t('nav.inicio')}</a></li>
+      <li aria-current="page">{t('articulos.titulo')}</li>
+    </ol>
+  </nav>
+  <section class="measure">
+    <h1 class="cartel">{t('articulos.titulo')}</h1>
+    <p class="lead">{t('articulos.intro')}</p>
+    {groups.length === 0 && <p class="muted">{t('articulos.vacio')}</p>}
+    {groups.map(({ g, a }) => (
+      <article class="art-card">
+        {a.data.portada && <img src={a.data.portada.src} alt="" loading="lazy" decoding="async" />}
+        <div>
+          <p class="k">{t('articulos.kicker')}{a.data.periodo && <> · {t('articulos.periodo', { desde: a.data.periodo.desde, hasta: a.data.periodo.hasta })}</>}</p>
+          <h2 lang={a.lang}><a href={url(`articulos/${g.slug}/`)}>{a.data.title}</a></h2>
+          <p class="by">{t('articulos.por', { autor: a.data.autor })} · {formatDate(a.data.fecha, 'long', 'UTC')} · {t('articulos.minutos', { n: readingMinutes(a.body) })}</p>
+          <p lang={a.lang}>{a.data.resumen}</p>
+        </div>
+      </article>
+    ))}
+  </section>
+</Base>

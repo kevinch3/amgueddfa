@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { editionMarkdown, frontMatter, itemMarkdown, nestHeadings } from '../src/lib/markdown';
+import { articuloMarkdown, editionMarkdown, frontMatter, itemMarkdown, nestHeadings } from '../src/lib/markdown';
 
 describe('markdown twins', () => {
   it('frontMatter quotes strings as JSON (valid YAML) and keeps null', () => {
@@ -50,5 +50,14 @@ describe('markdown twins', () => {
     // A human transcription always wins over machine text.
     const both = itemMarkdown({ ...base, transcription: '## Lunes', ocr: [{ n: 1, text: 'OCR' }] });
     expect(both).not.toContain('Texto automático');
+  });
+
+  it('articuloMarkdown: front matter, title, summary, body and rights', () => {
+    const md = articuloMarkdown({ title: 'T', autor: 'M', fecha: '2026-12-07', lang: 'es', url: 'https://amgueddfa.org/eisteddfod/articulos/t/', resumen: 'Resumen.', periodo: '1935–1965', body: 'Cuerpo.', derechos: '© M, publicado con permiso.' });
+    expect(md).toContain('autor: "M"');
+    expect(md).toContain('# T');
+    expect(md).toContain('Resumen.');
+    expect(md).toContain('Cuerpo.');
+    expect(md).toContain('© M, publicado con permiso.');
   });
 });

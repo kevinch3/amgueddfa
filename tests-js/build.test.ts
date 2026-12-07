@@ -196,6 +196,14 @@ describe('static build', () => {
     expect(home).not.toContain('id="fest-dolavon"');
   });
 
+  it('articles: index built; drafts not published, so no nav item and no year block', () => {
+    expect(existsSync(distPath('articulos/index.html'))).toBe(true);
+    expect(existsSync(distPath('articulos/los-anos-sin-eisteddfod/index.html'))).toBe(false);
+    const y1954 = readFileSync(distPath('chubut/1954/index.html'), 'utf8');
+    expect(y1954).not.toContain('Artículos sobre este período');
+    expect(y1954).not.toContain('href="/eisteddfod/articulos/"');
+  });
+
   it('trevelin 2011 edition exists', () => {
     expect(existsSync(distPath('trevelin/2011/index.html'))).toBe(true);
   });

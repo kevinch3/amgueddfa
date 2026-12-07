@@ -1,0 +1,81 @@
+---
+import Base from '../../../layouts/Base.astro';
+import VideoPlayer from '../../../components/VideoPlayer.astro';
+import { readingMinutes, version, type Grupo, type Lang } from '../../../lib/articulos';
+import { articulos, cuerpoHtml, nombreColeccion } from '../../../lib/articulos-data';
+import { editionItems, festivals, yearRange } from '../../../lib/catalog';
+import { formatDate, LOCALE_INFO, locale, t, tAround } from '../../../lib/i18n';
+import { url } from '../../../lib/paths';
+import { breadcrumbJsonLd, absUrl } from '../../../lib/seo';
+
+export async function getStaticPaths() {
+  return (await articulos()).map((g) => ({ params: { slug: g.slug }, props: { g } }));
+}
+
+const { g } = Astro.props as { g: Grupo };
+const { a, traducida } = version(g, locale());
+const d = a.data;
+const html = cuerpoHtml(a);
+const [porAntes, porDespues] = tAround('articulos.por', 'autor');
+const periodo = d.periodo ? t('articulos.periodo', { desde: d.periodo.desde, hasta: d.periodo.hasta }) : null;
+
+// Editions in the archive the article touches: every year of its periodo with documents, plus its ediciones.
+const chips = new Map<string, { href: string; label: string; year: number }>();
+if (d.periodo) {
+  for (const f of festivals()) {
+    const [lo, hi] = yearRange(f.slug);
+    for (let y = Math.max(lo, d.periodo.desde); y <= Math.min(hi, d.periodo.hasta); y++) {
+      if (editionItems(f.slug, y).length > 0) chips.set(`${f.slug}/${y}`, { href: url(`${f.slug}/${y}/`), label: `${f.name} ${y}`, year: y });
+    }
+  }
+}
+for (const e of d.ediciones ?? []) chips.set(`${e.coleccion}/${e.year}`, { href: url(`${e.coleccion}/${e.year}/`), label: `${nombreColeccion(e.coleccion)} ${e.year}`, year: e.year });
+const ediciones = [...chips.values()].sort((x, y) => x.year - y.year || x.label.localeCompare(y.label));
+
+// The other versions: the original and each translation, at the address of the language they are written in.
+const otras = [g.original, ...Object.values(g.translations)]
+  .filter((v) => v && v !== a)
+  .map((v) => ({ lang: v!.lang as Lang, href: url(`articulos/${g.slug}/`, v!.lang) }));
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Article', headline: d.title, author: { '@type': 'Person', name: d.autor }, datePublished: d.fecha.toISOString().slice(0, 10), inLanguage: a.lang, description: d.resumen, url: absUrl(url(`articulos/${g.slug}/`)) },
+    breadcrumbJsonLd([{ name: t('nav.inicio'), url: absUrl(url('/')) }, { name: t('articulos.titulo'), url: absUrl(url('articulos/')) }, { name: d.title }]),
+  ],
+};
+---
+<Base title={d.title} description={d.resumen} current="articulos" image={d.portada?.src ?? null} jsonLd={ld} markdown={`articulos/${g.slug}.md`} searchable>
+  <nav class="crumbs" aria-label={t('comun.miga')}>
+    <ol>
+      <li><a href={url('/')}>{t('nav.inicio')}</a></li>
+      <li><a href={url('articulos/')}>{t('articulos.titulo')}</a></li>
+      <li aria-current="page" lang={a.lang}>{d.title}</li>
+    </ol>
+  </nav>
+  <article class="measure articulo">
+    <header class="art-head">
+      <h1 class="cartel" lang={a.lang}>{d.title}</h1>
+      <p class="art-kicker">{t('articulos.kicker')}{periodo && <> · {periodo}</>}</p>
+      <p class="art-meta">{porAntes}<strong>{d.autor}</strong>{porDespues} · {formatDate(d.fecha, 'long', 'UTC')} · {t('articulos.minutos', { n: readingMinutes(a.body) })}</p>
+      {d.autorBio && <p class="art-meta small" lang={a.lang}>{d.autorBio}</p>}
+      {traducida && d.traducidoDe && <p class="art-meta small">{t(`articulos.traducido_de.${d.traducidoDe}`)}</p>}
+    </header>
+    {d.portada && <img class="art-portada" src={d.portada.src} alt={d.portada.alt} decoding="async" />}
+    <p class="art-lead" lang={a.lang}>{d.resumen}</p>
+    <div class="art-body" lang={a.lang} set:html={html} />
+    <aside class="art-side">
+      {ediciones.length > 0 && (
+        <>
+          <h2>{t('articulos.ediciones_periodo')}</h2>
+          <ul class="chips">{ediciones.map((e) => <li><a href={e.href}>{e.label}</a></li>)}</ul>
+        </>
+      )}
+      {otras.length > 0 && (
+        <p class="small">{t('articulos.tambien_en')} {otras.map((o, i) => <>{i > 0 && ' · '}<a href={o.href} hreflang={LOCALE_INFO[o.lang].tag} lang={LOCALE_INFO[o.lang].tag}>{LOCALE_INFO[o.lang].name}</a></>)}</p>
+      )}
+      <p class="derechos">{t('articulos.derechos', { autor: d.autor })} <a href={url(`articulos/${g.slug}.md`)}>{t('articulos.como_texto')}</a></p>
+    </aside>
+  </article>
+  <VideoPlayer />
+</Base>

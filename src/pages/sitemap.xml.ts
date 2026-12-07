@@ -7,6 +7,7 @@ import { siteSources } from '../lib/fuentes-site';
 import { LOCALES } from '../lib/i18n';
 import { isDeepPage, rootUrl, url } from '../lib/paths';
 import { absUrl, sitemapXml } from '../lib/seo';
+import { articulos } from '../lib/articulos-data';
 
 /**
  * Every public page, in every language (deep pages once, at their single address): home, game pages, legal pages, festivals,
@@ -15,7 +16,7 @@ import { absUrl, sitemapXml } from '../lib/seo';
  * source pages.
  * (Each page names its other languages itself, with hreflang.)
  */
-export function GET(): Response {
+export async function GET(): Promise<Response> {
   const approved = approvedRaw as Contribution[];
   const hasSomething = (f: string, y: number) =>
     editionItems(f, y).some((i) => isPublic(i)) || forEdition(approved, f, y, 'upload').length > 0 || forEdition(approved, f, y, 'fact').length > 0;
@@ -27,6 +28,9 @@ export function GET(): Response {
     for (let y = first; y <= last; y++) if (hasSomething(f.slug, y)) pages.push(`${f.slug}/${y}/`);
   }
   for (const fam of FAMILIAS) pages.push(`${fam}/`);
+  // Articles, once some is published (the empty index stays out of search results).
+  const arts = await articulos();
+  if (arts.length) pages.push('articulos/', ...arts.map((g) => `articulos/${g.slug}/`));
   for (const i of items()) if (isPublic(i)) pages.push(`item/${i.id}/`);
   for (const slug of siteSources().keys()) pages.push(`fuente/${slug}/`);
   // The museum's front door (/) and every page of the Eisteddfod collection (/eisteddfod/…, #189).

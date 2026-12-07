@@ -2,10 +2,11 @@ import { festivals, firstMaterialYear } from '../lib/catalog';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_INFO } from '../lib/i18n';
 import { rootUrl, url } from '../lib/paths';
 import { absUrl } from '../lib/seo';
+import { articulos } from '../lib/articulos-data';
 import { DOCUMENTOS, MODELO_RECONSTRUCCION, SITIO, VIDEOS } from '../lib/creditos';
 
 /** A plain-text guide to the site for language models and other bots (llms.txt). */
-export function GET(): Response {
+export async function GET(): Promise<Response> {
   const fests = festivals().map((f) => {
     const since = firstMaterialYear(f.slug);
     return `- [${f.name}](${absUrl(url(`${f.slug}/`, 'es'))})${since ? `: material desde ${since}` : ''}`;
@@ -13,12 +14,16 @@ export function GET(): Response {
   const versions = LOCALES.filter((l) => l !== DEFAULT_LOCALE)
     .map((l) => `${LOCALE_INFO[l].name} (${LOCALE_INFO[l].tag}): ${absUrl(rootUrl(l))}`)
     .join('; ');
+  // Only once some article is published.
+  const arts = (await articulos()).length
+    ? `\n- [Artículos](${absUrl(url('articulos/', 'es'))}): textos escritos hoy sobre la historia, cada uno con su versión .md.\n`
+    : '';
   const text = `# Amgueddfa
 
 > Museo digital de la historia de la colonia galesa. Su primera colección, Amgueddfa Eisteddfod y Wladfa (${absUrl(url('/', 'es'))}), reúne los Eisteddfodau de la Patagonia (Argentina): programas, bases, resultados, fotos y datos de cada edición, aportados y revisados por la comunidad. Todo el contenido es abierto y se puede leer y reutilizar.
 
 El sitio está en castellano (con títulos en galés), y cada página también está traducida en ${versions}. Los documentos, las transcripciones y los aportes se muestran siempre en su idioma original. Cada edición tiene una página por año, por ejemplo ${absUrl(url('chubut/1937/', 'es'))}, con sus documentos, los datos aprobados (fecha, lugar, ganadores de la silla y la corona, competencias) con su fuente, y recuerdos.
-
+${arts}
 ## Eisteddfodau
 
 ${fests.join('\n')}

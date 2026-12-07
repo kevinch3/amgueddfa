@@ -375,7 +375,9 @@ if (dialog) {
     if (!a || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
     if (!a.closest('[data-videos]')) return;
     ev.preventDefault();
-    open(a.parentElement as HTMLLIElement);
+    // An article's video card (src/lib/articulos.ts) opens at the moment it cites.
+    const li = a.parentElement as HTMLLIElement;
+    open(li, Number(li.dataset.start) || 0);
   });
 
   // "▶ 1:24:14" links on programa lines (automatic markers) open the video at that moment.

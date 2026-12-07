@@ -24,7 +24,8 @@
     "ingresar": "Ingresar",
     "ranking": "Ranking",
     "tareas": "Tareas rápidas",
-    "buscar": "Buscar"
+    "buscar": "Buscar",
+    "articulos": "Artículos"
   },
   "idiomas": {
     "titulo": "Idioma",
@@ -1283,5 +1284,30 @@
   },
   "otros": {
     "intro": "Festivales más pequeños de pueblos, escuelas y capillas, reunidos en una sola página: los «Cwrdd Cystadleuol», encuentros de competencias. Cada uno tiene sus propios años y documentos."
+  },
+  "articulos": {
+    "titulo": "Artículos",
+    "intro": "Textos escritos hoy sobre la historia de los eisteddfodau y quienes los vivieron.",
+    "vacio": "Todavía no hay artículos publicados.",
+    "kicker": "Artículo",
+    "periodo": "Período {desde}–{hasta}",
+    "por": "por {autor}",
+    "minutos": "{n} min de lectura",
+    "card_documento": "Documento del archivo",
+    "card_video": "Video del archivo",
+    "card_fuente": "Fuente externa · no está en el archivo",
+    "ver_fuente": "Ver la fuente",
+    "desde": "desde {tiempo}",
+    "ediciones_periodo": "Ediciones de este período en el archivo",
+    "tambien_en": "También en:",
+    "derechos": "© {autor}, publicado con permiso.",
+    "como_texto": "Ver este artículo como texto (.md)",
+    "leer": "Leer artículo →",
+    "en_anio": "Artículos sobre este período",
+    "traducido_de": {
+      "es": "Traducido del español.",
+      "cy": "Traducido del galés.",
+      "en": "Traducido del inglés."
+    }
   }
 }

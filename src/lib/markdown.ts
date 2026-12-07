@@ -118,3 +118,30 @@ export function itemMarkdown(o: {
   }
   return out.join('\n');
 }
+
+/** Markdown twin of an article (/eisteddfod/articulos/<slug>.md); `body` already has shortcodes as plain links. */
+export function articuloMarkdown(o: {
+  title: string;
+  autor: string;
+  fecha: string;
+  lang: string;
+  url: string;
+  resumen: string;
+  periodo: string | null;
+  body: string;
+  derechos: string;
+}): string {
+  return [
+    frontMatter({ tipo: 'articulo', titulo: o.title, autor: o.autor, fecha: o.fecha, idioma: o.lang, periodo: o.periodo, url: o.url }),
+    `# ${o.title}`,
+    '',
+    o.resumen,
+    '',
+    o.body.trim(),
+    '',
+    '---',
+    '',
+    o.derechos,
+    '',
+  ].join('\n');
+}

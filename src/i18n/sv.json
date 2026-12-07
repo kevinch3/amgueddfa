@@ -24,7 +24,8 @@
     "ingresar": "Logga in",
     "ranking": "Topplista",
     "tareas": "Snabbuppgifter",
-    "buscar": "Sök"
+    "buscar": "Sök",
+    "articulos": "Artiklar"
   },
   "idiomas": {
     "titulo": "Språk",
@@ -1283,5 +1284,30 @@
   },
   "otros": {
     "intro": "Mindre festivaler i städer, skolor och kapell, samlade på en sida: «Cwrdd Cystadleuol», tävlingsmöten. Var och en har sina egna år och dokument."
+  },
+  "articulos": {
+    "titulo": "Artiklar",
+    "intro": "Texter skrivna i dag om eisteddfodaus historia och om dem som var med.",
+    "vacio": "Inga artiklar har publicerats ännu.",
+    "kicker": "Artikel",
+    "periodo": "Period {desde}–{hasta}",
+    "por": "av {autor}",
+    "minutos": "{n} min läsning",
+    "card_documento": "Dokument ur arkivet",
+    "card_video": "Video ur arkivet",
+    "card_fuente": "Extern källa · finns inte i arkivet",
+    "ver_fuente": "Visa källan",
+    "desde": "från {tiempo}",
+    "ediciones_periodo": "Upplagor från perioden i arkivet",
+    "tambien_en": "Finns även på:",
+    "derechos": "© {autor}, publicerad med tillstånd.",
+    "como_texto": "Visa artikeln som text (.md)",
+    "leer": "Läs artikeln →",
+    "en_anio": "Artiklar om perioden",
+    "traducido_de": {
+      "es": "Översatt från spanska.",
+      "cy": "Översatt från walesiska.",
+      "en": "Översatt från engelska."
+    }
   }
 }

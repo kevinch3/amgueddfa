@@ -24,7 +24,8 @@
     "ingresar": "Mewngofnodi",
     "ranking": "Tabl cyfranwyr",
     "tareas": "Tasgau sydyn",
-    "buscar": "Chwilio"
+    "buscar": "Chwilio",
+    "articulos": "Erthyglau"
   },
   "idiomas": {
     "titulo": "Iaith",
@@ -1283,5 +1284,30 @@
   },
   "otros": {
     "intro": "Gwyliau llai trefi, ysgolion a chapeli, wedi'u casglu ar un dudalen: y cyrddau cystadleuol. Mae gan bob un ei flynyddoedd a'i ddogfennau ei hun."
+  },
+  "articulos": {
+    "titulo": "Erthyglau",
+    "intro": "Testunau a ysgrifennwyd heddiw am hanes yr eisteddfodau a’r bobl a’u profodd.",
+    "vacio": "Does dim erthyglau wedi’u cyhoeddi eto.",
+    "kicker": "Erthygl",
+    "periodo": "Cyfnod {desde}–{hasta}",
+    "por": "gan {autor}",
+    "minutos": "{n} munud o ddarllen",
+    "card_documento": "Dogfen o’r archif",
+    "card_video": "Fideo o’r archif",
+    "card_fuente": "Ffynhonnell allanol · nid yw yn yr archif",
+    "ver_fuente": "Gweld y ffynhonnell",
+    "desde": "o {tiempo}",
+    "ediciones_periodo": "Eisteddfodau’r cyfnod hwn yn yr archif",
+    "tambien_en": "Hefyd yn:",
+    "derechos": "© {autor}, cyhoeddwyd gyda chaniatâd.",
+    "como_texto": "Gweld yr erthygl hon fel testun (.md)",
+    "leer": "Darllen yr erthygl →",
+    "en_anio": "Erthyglau am y cyfnod hwn",
+    "traducido_de": {
+      "es": "Cyfieithwyd o’r Sbaeneg.",
+      "cy": "Cyfieithwyd o’r Gymraeg.",
+      "en": "Cyfieithwyd o’r Saesneg."
+    }
   }
 }

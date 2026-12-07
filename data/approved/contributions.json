@@ -7236,6 +7236,19 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "a74b6752-363b-4191-aa2a-d9489b483fe0",
+    "type": "tag",
+    "coleccion": "gaiman",
+    "year": 1982,
+    "item_id": "1b5e9dc9ca38",
+    "payload": {
+      "year": 1982
+    },
+    "created_at": "2026-12-07T07:17:57.808913+00:00",
+    "reviewed_at": "2026-12-07T07:17:57.808913+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "a74cbf69-c3b3-4aa6-baec-03708fa17bcf",
     "type": "fact",
     "coleccion": "chubut",
@@ -10065,6 +10078,19 @@
     "created_at": "2026-11-17T20:15:16.839149+00:00",
     "reviewed_at": "2026-11-17T20:15:16.839149+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "e70f4bb4-7b0d-49b4-9355-ba6fee1d76c4",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": 1974,
+    "item_id": "b50bbc6cc32f",
+    "payload": {
+      "year": 1974
+    },
+    "created_at": "2026-12-07T15:52:11.117642+00:00",
+    "reviewed_at": "2026-12-07T15:52:11.117642+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "e7b2a145-edce-4894-83cd-6f0ad848344c",

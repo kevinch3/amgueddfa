@@ -6756,6 +6756,19 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "9ec937a9-c16e-448d-bc78-8bebc8ad7f77",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": 1974,
+    "item_id": "391ccc45e738",
+    "payload": {
+      "year": 1974
+    },
+    "created_at": "2026-12-07T16:54:13.362282+00:00",
+    "reviewed_at": "2026-12-07T16:54:13.362282+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "9ee06714-a316-4917-8328-6dce46a08cd8",
     "type": "tag",
     "coleccion": "chubut",

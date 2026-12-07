@@ -37,6 +37,11 @@ const base = import.meta.env.BASE_URL ?? '/';
     <p class="auth-msg" id="auth-msg" role="alert" hidden></p>
 
     <form id="paso-email" class="auth-step" novalidate>
+      <button class="btn auth-google" type="button" id="auth-google" data-idle={t('auth.google')} data-busy={t('auth.google_yendo')}>
+        <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+        <span>{t('auth.google')}</span>
+      </button>
+      <p class="auth-o"><span>{t('auth.o_correo')}</span></p>
       <p class="lead">{t('auth.intro')}</p>
       <label for="auth-email">{t('auth.email_label')}</label>
       <input id="auth-email" name="email" type="email" inputmode="email" autocomplete="email" required />
@@ -82,7 +87,7 @@ const base = import.meta.env.BASE_URL ?? '/';
 </Base>
 
 <script>
-  import { canResend, currentProfile, handleLinkCallback, returnPath, sendCode, setDisplayName, setProfilePlace, signOut, verifyCode, type Result } from '../lib/auth';
+  import { canResend, currentProfile, handleLinkCallback, returnPath, sendCode, setDisplayName, setProfilePlace, signInWithGoogle, signOut, suggestedName, verifyCode, type Result } from '../lib/auth';
   import { setUserTimeZone } from '../lib/dates';
   import { placeFields } from '../scripts/profile-form';
   import { rootUrl, url } from '../lib/paths';
@@ -147,6 +152,12 @@ const base = import.meta.env.BASE_URL ?? '/';
       // Country and timezone: optional, prefilled from this browser.
       place ??= placeFields('auth', p, true);
       $('auth-lugar').replaceChildren(place.root);
+      // A Google account: offer its first name (the person can change it).
+      const nombre = $<HTMLInputElement>('auth-nombre');
+      if (!nombre.value) {
+        const { data } = (await getClient()?.auth.getSession()) ?? { data: null };
+        nombre.value = suggestedName(data?.session?.user?.user_metadata);
+      }
       show('paso-nombre');
     }
     else if (!already) { say('estado.sin_conexion'); show('paso-codigo'); }
@@ -203,6 +214,28 @@ const base = import.meta.env.BASE_URL ?? '/';
     msg.textContent = t('auth.reenviado');
   });
 
+  $('auth-google').addEventListener('click', async () => {
+    const b = $<HTMLButtonElement>('auth-google');
+    if (b.disabled) return;
+    say(null);
+    b.disabled = true;
+    b.querySelector('span')!.textContent = b.dataset.busy ?? '';
+    const r = await signInWithGoogle();
+    // On success the browser is already on its way to Google; only a failure lands here.
+    if (!r.ok) {
+      b.disabled = false;
+      b.querySelector('span')!.textContent = b.dataset.idle ?? '';
+      say(r.key);
+    }
+  });
+  // Back from Google with the browser's back button: the page may come from the bfcache, still "busy".
+  addEventListener('pageshow', (ev) => {
+    if (!ev.persisted) return;
+    const b = $<HTMLButtonElement>('auth-google');
+    b.disabled = false;
+    b.querySelector('span')!.textContent = b.dataset.idle ?? '';
+  });
+
   $('auth-cambiar').addEventListener('click', () => {
     say(null);
     show('paso-email');
@@ -240,7 +273,7 @@ const base = import.meta.env.BASE_URL ?? '/';
     }
     if (/[?&#](code|error|error_code|error_description)=/.test(location.search + location.hash)) {
       msg.hidden = false;
-      msg.textContent = t('auth.enlace_entrando');
+      msg.textContent = t(/[?&]via=google/.test(location.search) ? 'auth.google_entrando' : 'auth.enlace_entrando');
     }
     const r = await handleLinkCallback(location.href, history);
     if (!r.handled) return afterSignIn(true);
@@ -271,5 +304,10 @@ const base = import.meta.env.BASE_URL ?? '/';
   .auth .btn { justify-self: start; }
   .auth .btn:disabled { opacity: 0.55; cursor: not-allowed; }
   .auth-extra { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0 0; }
+  .auth-google { display: inline-flex; align-items: center; gap: 0.6rem; background: var(--paper-hi); color: var(--ink); border: 2px solid var(--edge); }
+  .auth-google:hover { background: var(--paper); }
+  .auth-google svg { flex: none; }
+  .auth-o { display: flex; align-items: center; gap: 0.75rem; margin: 0.6rem 0 0; color: var(--ink-soft, inherit); font: 0.95rem/1.3 var(--sans); }
+  .auth-o::before, .auth-o::after { content: ''; flex: 1; border-top: 1px solid var(--edge); }
   .auth-msg { border-left: 4px solid var(--error); background: var(--paper-hi); padding: 0.6rem 0.9rem; font-family: var(--sans); }
 </style>

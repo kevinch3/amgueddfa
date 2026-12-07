@@ -134,6 +134,46 @@ export async function verifyCode(email: string, code: string, client: SupabaseCl
   }
 }
 
+/**
+ * Leave for Google's sign-in page; Google sends the browser back to /ingresar/
+ * (the same Redirect URL the email link uses) with a PKCE `?code=`, which
+ * handleLinkCallback finishes. `via=google` lets that page word its errors for
+ * Google instead of for an email. On success the browser is already navigating
+ * away, so `{ ok: true }` is rarely seen. An existing email account with the same
+ * verified address becomes the same account (Supabase links identities by email).
+ */
+export async function signInWithGoogle(
+  client: SupabaseClient | null = getClient(),
+  loc: Loc | undefined = (globalThis as { location?: Loc }).location,
+): Promise<Result> {
+  if (!client || !loc?.origin) return OFFLINE;
+  const back = new URL(linkRedirect(loc));
+  back.searchParams.set('via', 'google');
+  try {
+    const { error } = await client.auth.signInWithOAuth({
+      provider: 'google',
+      // select_account: on a shared computer, don't silently reuse whoever is signed in to Google.
+      options: { redirectTo: back.toString(), queryParams: { prompt: 'select_account' } },
+    });
+    if (!error) return { ok: true };
+    return isNetwork(error as ErrLike) ? OFFLINE : { ok: false, key: 'auth.error.google' };
+  } catch {
+    return OFFLINE;
+  }
+}
+
+/**
+ * A public name to offer a new Google account: its first name only (the full
+ * name may be more than someone wants shown next to their contributions), and
+ * only when it already fits the 3-30 character rule. The person still confirms it.
+ */
+export function suggestedName(meta: { full_name?: unknown; name?: unknown } | null | undefined): string {
+  const raw = typeof meta?.full_name === 'string' ? meta.full_name : typeof meta?.name === 'string' ? meta.name : '';
+  const first = raw.trim().split(/\s+/)[0] ?? '';
+  const len = [...first].length;
+  return len >= 3 && len <= 30 ? first : '';
+}
+
 /** Set the public display name (3-30 characters, unique ignoring case). */
 export async function setDisplayName(name: string, client: SupabaseClient | null = getClient()): Promise<Result> {
   const clean = (name ?? '').trim();
@@ -230,10 +270,12 @@ export function returnPath(raw: string | null | undefined, base: string): string
   return v;
 }
 
-const CALLBACK_PARAMS = ['code', 'sb_flow_id', 'error', 'error_code', 'error_description'];
+const CALLBACK_PARAMS = ['code', 'sb_flow_id', 'error', 'error_code', 'error_description', 'via'];
 
-function linkErrorKey(error: string, code: string, description: string): string {
+function linkErrorKey(error: string, code: string, description: string, google: boolean): string {
   if (/^over_.*_limit$/.test(code) || /^over_.*_limit$/.test(error) || /rate limit/i.test(description)) return 'auth.error.demasiados';
+  // Google: access_denied is the person pressing Cancel on Google's page.
+  if (google) return error === 'access_denied' ? 'auth.error.google_cancelado' : 'auth.error.google';
   // otp_expired, access_denied, "Email link is invalid or has expired" and anything else: ask for a new one.
   return 'auth.error.codigo_vencido';
 }
@@ -244,7 +286,7 @@ function linkErrorKey(error: string, code: string, description: string): string 
  * `clean` is the same page without those parameters, or null when nothing
  * needs stripping.
  */
-export function linkCallback(href: string): { code: string | null; key: string | null; clean: string | null } {
+export function linkCallback(href: string): { code: string | null; key: string | null; clean: string | null; google?: boolean } {
   const u = new URL(href);
   const hash = new URLSearchParams(u.hash.replace(/^#/, ''));
   const get = (k: string) => u.searchParams.get(k) ?? hash.get(k) ?? '';
@@ -252,13 +294,14 @@ export function linkCallback(href: string): { code: string | null; key: string |
   const errorCode = get('error_code');
   const description = get('error_description');
   const code = u.searchParams.get('code');
+  const google = u.searchParams.get('via') === 'google';
   const hasError = Boolean(error || errorCode || description);
   if (!hasError && !code) return { code: null, key: null, clean: null };
   for (const k of CALLBACK_PARAMS) u.searchParams.delete(k);
   if (['error', 'error_code', 'error_description', 'access_token'].some((k) => hash.has(k))) u.hash = '';
   const clean = `${u.pathname}${u.search}${u.hash}`;
-  if (hasError) return { code: null, key: linkErrorKey(error, errorCode, description), clean };
-  return { code, key: null, clean };
+  if (hasError) return { code: null, key: linkErrorKey(error, errorCode, description, google), clean };
+  return google ? { code, key: null, clean, google } : { code, key: null, clean };
 }
 
 type Hist = { state: unknown; replaceState: (state: unknown, unused: string, url: string) => void };
@@ -288,31 +331,33 @@ export async function handleLinkCallback(
     return { handled: true, result: cb.key ? { ok: false, key: cb.key } : OFFLINE };
   }
   // Strip only after the exchange: auth-js reads sb_flow_id from the live URL.
-  const result = await exchangeLinkCode(cb.code as string, client);
+  const result = await exchangeLinkCode(cb.code as string, client, cb.google === true);
   strip();
   return { handled: true, result };
 }
 
-function exchangeErrorKey(e: ErrLike): Result {
+function exchangeErrorKey(e: ErrLike, google: boolean): Result {
+  if (isRateLimit(e)) return { ok: false, key: 'auth.error.demasiados' };
+  if (isNetwork(e) || (e?.status ?? 0) >= 500) return OFFLINE;
+  // After Google there is no email to fall back on: just "try Google again".
+  if (google) return { ok: false, key: 'auth.error.google' };
   if (e?.name === 'AuthPKCECodeVerifierMissingError' || e?.code === 'pkce_code_verifier_not_found') {
     return { ok: false, key: 'auth.error.otro_navegador' };
   }
-  if (isRateLimit(e)) return { ok: false, key: 'auth.error.demasiados' };
-  if (isNetwork(e) || (e?.status ?? 0) >= 500) return OFFLINE;
   return { ok: false, key: 'auth.error.codigo_vencido' };
 }
 
-async function exchangeLinkCode(code: string, client: SupabaseClient): Promise<Result> {
+async function exchangeLinkCode(code: string, client: SupabaseClient, google = false): Promise<Result> {
   try {
     // The client's own start-up exchange (it removes the verifier even when it
     // fails, so a second try would wrongly look like "another browser").
     const init = await client.auth.initialize();
-    if (init?.error) return exchangeErrorKey(init.error as ErrLike);
+    if (init?.error) return exchangeErrorKey(init.error as ErrLike, google);
     const { data } = await client.auth.getSession();
     if (data?.session) return { ok: true };
     // The client skipped the code: no verifier here (another browser) or no detection.
     const { error } = await client.auth.exchangeCodeForSession(code);
-    return error ? exchangeErrorKey(error as ErrLike) : { ok: true };
+    return error ? exchangeErrorKey(error as ErrLike, google) : { ok: true };
   } catch {
     return OFFLINE;
   }

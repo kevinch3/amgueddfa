@@ -293,6 +293,21 @@ tocar `VIDEOS.tsv` ni el archivo. Un documento oculto conserva su página, con u
   `src/i18n/*.json`: si los cambiás, corré `node scripts/email_templates.mjs` y volvé a
   pegar las plantillas (un test avisa si quedaron viejas). Conviene mandarse un correo de
   prueba en cada idioma después de pegarlas.
+- **Ingreso con Google:** el botón «Continuar con Google» de `/ingresar/` usa el
+  proveedor Google de Supabase y vuelve a la misma `/ingresar/` (con `via=google`), así
+  que no hace falta otra Redirect URL. Para activarlo:
+  1. En Google Cloud Console → APIs & Services → OAuth consent screen: tipo «External»,
+     nombre «Amgueddfa Eisteddfod y Wladfa», dominio autorizado `amgueddfa.org`,
+     enlace a `https://amgueddfa.org/privacidad/`, ámbitos `email`, `profile` y
+     `openid`. Publicalo («In production»; con esos ámbitos no hace falta verificación).
+  2. Credentials → Create credentials → OAuth client ID → «Web application». Authorized
+     JavaScript origins: `https://amgueddfa.org` (y `http://localhost:4321`). Authorized
+     redirect URIs: `https://<ref>.supabase.co/auth/v1/callback` (la URL del proyecto).
+  3. En Supabase → Authentication → Sign In / Providers → Google: activalo y pegá el
+     Client ID y el Client Secret.
+  Si alguien ya tenía cuenta por correo con la misma dirección, Supabase la une a la de
+  Google (es la misma cuenta). La pantalla de Google muestra `<ref>.supabase.co`, no
+  `amgueddfa.org`, salvo que se pague el dominio propio de Supabase.
 - **Contacto del pie:** la dirección se muestra como imagen (`public/contacto.png`) y,
   a quien inició sesión, como enlace. No la escribas como texto en las páginas ni en
   `es-AR.json`; el test de build lo chequea.

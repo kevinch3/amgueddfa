@@ -50,20 +50,16 @@ f61e7f9e7749
 e169c0c24e02
 6df058fd5985
 c314c5922f9a
-0cc65b36673c
-a28354185d08
 3459bd7417d0
-acf5358bbe3f
 ded5d9a682d3
 b93078f53778
 cbdd9d7a1f18
 c819f51f086e
-f283a3946e10
 60d6bf3f568d
 0013dbb6c313
 
 # Fotos con niñas, niños o adolescentes: solo administradores (regla del mantenedor, 2026-12-05).
-# Excepción: la danza de las flores y las niñas de las flores de las ceremonias (rito central del festival) son públicas.
+# Excepción: la danza de las flores y las niñas, niños y acompañantes de las ceremonias (Sillón, Corona, Medalla de Plata, Gorsedd, sillón de la Juventud; rito central del festival) son públicas.
 # Juventud 2008, Mimosa 2010 y escenas con menores de las series 2007–2012 del Chubut.
 # Mimosa 2010
 0131724907f4
@@ -107,8 +103,6 @@ e2a809a2ef0f
 741c8a9783af
 786c0218ee7a
 0990e70c6cad
-abd94d23cae4
-3e9718e1b2fd
 fdfac3f8920f
 0ee07098c3f7
 20bbbdb06e77
@@ -128,9 +122,6 @@ abb6bd037908
 # Chubut 2012
 a8f8eabf6289
 f5933885ba5c
-712cd5dcf457
-ce2e556b1389
-2489ecda4fc4
 e95859f50e17
 410da0fd34e5
 5db378932ee5
@@ -146,9 +137,7 @@ a9f3ecb5a8cc
 1192f2b2fd4f
 f7b08955ab5c
 8b11a951f6a8
-c34f1a6f69db
 ef5834c71e11
-c97098ff0ecd
 e9a16441ed44
 1f1461d946a8
 3167f0f97afc

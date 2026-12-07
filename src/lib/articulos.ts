@@ -167,3 +167,67 @@ export function readingMinutes(body: string): number {
   const words = body.split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.ceil(words / 200));
 }
+
+export interface ArticuloData {
+  title: string;
+  autor: string;
+  autorBio?: string;
+  fecha: Date;
+  lang: Lang;
+  resumen: string;
+  portada?: { src: string; alt: string };
+  periodo?: { desde: number; hasta: number };
+  ediciones?: { coleccion: string; year: number }[];
+  tags?: string[];
+  borrador: boolean;
+  traducidoDe?: Lang;
+}
+
+/** One file. `slug` is its base name without a .es/.cy/.en suffix. */
+export interface Articulo {
+  slug: string;
+  lang: Lang;
+  file: string;
+  body: string;
+  data: ArticuloData;
+}
+
+/** An article: its original and any translations. Only groups are ever listed. */
+export interface Grupo {
+  slug: string;
+  original: Articulo;
+  translations: Partial<Record<Lang, Articulo>>;
+}
+
+/** Groups files by slug (the original is the one without traducidoDe), drops drafts unless asked, newest first. */
+export function agrupar(list: Articulo[], includeDrafts: boolean): Grupo[] {
+  const bySlug = new Map<string, Articulo[]>();
+  for (const a of list) bySlug.set(a.slug, [...(bySlug.get(a.slug) ?? []), a]);
+  const out: Grupo[] = [];
+  for (const [slug, files] of bySlug) {
+    const originals = files.filter((a) => !a.data.traducidoDe);
+    if (originals.length !== 1) {
+      throw new ArticuloError([`${slug}: ${originals.length === 0 ? 'traducción sin original' : 'más de un original (falta traducidoDe)'} (${files.map((a) => a.file).join(', ')})`]);
+    }
+    const [original] = originals;
+    if (original.data.borrador && !includeDrafts) continue;
+    const translations: Partial<Record<Lang, Articulo>> = {};
+    for (const a of files) if (a !== original) translations[a.lang] = a;
+    out.push({ slug, original, translations });
+  }
+  return out.sort((x, y) => y.original.data.fecha.getTime() - x.original.data.fecha.getTime());
+}
+
+/** The version a page in `locale` shows: its translation if there is one, else the original. */
+export function version(g: Grupo, locale: string): { a: Articulo; traducida: boolean } {
+  const tr = g.translations[locale as Lang];
+  return tr ? { a: tr, traducida: true } : { a: g.original, traducida: false };
+}
+
+/** Articles about one year of one colección: its periodo covers the year, or its ediciones name it. */
+export function deAnio(groups: Grupo[], coleccion: string, year: number): Grupo[] {
+  return groups.filter(({ original: { data } }) =>
+    (data.periodo && data.periodo.desde <= year && year <= data.periodo.hasta) ||
+    (data.ediciones ?? []).some((e) => e.coleccion === coleccion && e.year === year),
+  );
+}

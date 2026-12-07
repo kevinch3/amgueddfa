@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseShortcode, parseTime, readingMinutes, renderArticulo, type ArchivoCtx } from '../src/lib/articulos';
+import { agrupar, deAnio, parseShortcode, parseTime, readingMinutes, renderArticulo, version, type ArchivoCtx, type Articulo, type ArticuloData, type Lang } from '../src/lib/articulos';
 
 const ctx: ArchivoCtx = {
   item: (id) => (id === 'aaaaaaaaaaaa' ? { title: 'Programa <1954>', href: '/eisteddfod/item/aaaaaaaaaaaa/', thumb: '/t.jpg', meta: 'Chubut · 1954' } : null),
@@ -71,5 +71,41 @@ describe('articulos: shortcodes and rendering', () => {
   it('readingMinutes', () => {
     expect(readingMinutes('palabra '.repeat(401))).toBe(3);
     expect(readingMinutes('')).toBe(1);
+  });
+});
+
+const A = (slug: string, d: Partial<ArticuloData>, lang: Lang = 'es'): Articulo => ({ slug, lang, file: `${slug}.md`, body: '', data: { title: slug, autor: 'M', fecha: new Date('2026-01-01'), lang, resumen: 'r', borrador: false, ...d } });
+
+describe('articulos: groups, versions, years', () => {
+  it('agrupar: translations attach, drafts hidden, newest first', () => {
+    const g = agrupar([A('a', { fecha: new Date('2026-01-01'), periodo: { desde: 1935, hasta: 1965 } }), A('a', { traducidoDe: 'es' }, 'en'), A('b', { fecha: new Date('2026-06-01'), ediciones: [{ coleccion: 'chubut', year: 1954 }] }), A('c', { borrador: true, periodo: { desde: 1, hasta: 2 } })], false);
+    expect(g.map((x) => x.slug)).toEqual(['b', 'a']);
+    expect(g[1].translations.en?.lang).toBe('en');
+  });
+
+  it('agrupar: drafts kept when asked', () => {
+    expect(agrupar([A('c', { borrador: true, periodo: { desde: 1, hasta: 2 } })], true).map((x) => x.slug)).toEqual(['c']);
+  });
+
+  it('agrupar: a translation without original throws', () => {
+    expect(() => agrupar([A('z', { traducidoDe: 'es' }, 'en')], true)).toThrow(/z/);
+  });
+
+  it('agrupar: two originals throw', () => {
+    expect(() => agrupar([A('z', {}), A('z', {}, 'en')], true)).toThrow(/z/);
+  });
+
+  it('version: falls back to original, never marks it translated', () => {
+    const [g] = agrupar([A('a', { periodo: { desde: 1, hasta: 2 } }), A('a', { traducidoDe: 'es' }, 'en')], true);
+    expect(version(g, 'en')).toEqual({ a: g.translations.en, traducida: true });
+    expect(version(g, 'zh')).toEqual({ a: g.original, traducida: false });
+    expect(version(g, 'es')).toEqual({ a: g.original, traducida: false });
+  });
+
+  it('deAnio: period covers empty years; ediciones match exactly', () => {
+    const g = agrupar([A('p', { periodo: { desde: 1935, hasta: 1965 } }), A('e', { ediciones: [{ coleccion: 'chubut', year: 1954 }] })], true);
+    expect(deAnio(g, 'trevelin', 1950).map((x) => x.slug)).toEqual(['p']);
+    expect(deAnio(g, 'chubut', 1954).map((x) => x.slug).sort()).toEqual(['e', 'p']);
+    expect(deAnio(g, 'chubut', 1966)).toEqual([]);
   });
 });

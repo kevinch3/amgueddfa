@@ -257,3 +257,17 @@ export function shortcodesComoEnlaces(body: string, ctx: ArchivoCtx): string {
         }),
   );
 }
+
+/**
+ * Lines of the file before its body starts, so errors name the file's own line. Found by locating
+ * the body after the header (the loader may trim blank lines after the closing ---); 0 if not found.
+ */
+export function lineasAntesDelCuerpo(raw: string, body: string): number {
+  const header = /^---\r?\n[\s\S]*?\r?\n---[ \t]*(\r?\n|$)/.exec(raw);
+  const from = header ? header[0].length : 0;
+  const at = body.trim() ? raw.indexOf(body.trimStart(), from) : -1;
+  // Blank lines the body itself starts with are its own lines 1…n.
+  const lead = body.length - body.trimStart().length;
+  const leadLines = body.slice(0, lead).split('\n').length - 1;
+  return at < 0 ? 0 : raw.slice(0, at).split('\n').length - 1 - leadLines;
+}

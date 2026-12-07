@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { agrupar, shortcodesComoEnlaces, deAnio, parseShortcode, parseTime, readingMinutes, renderArticulo, version, type ArchivoCtx, type Articulo, type ArticuloData, type Lang } from '../src/lib/articulos';
+import { agrupar, lineasAntesDelCuerpo, shortcodesComoEnlaces, deAnio, parseShortcode, parseTime, readingMinutes, renderArticulo, version, type ArchivoCtx, type Articulo, type ArticuloData, type Lang } from '../src/lib/articulos';
 
 const ctx: ArchivoCtx = {
   item: (id) => (id === 'aaaaaaaaaaaa' ? { title: 'Programa <1954>', href: '/eisteddfod/item/aaaaaaaaaaaa/', thumb: '/t.jpg', meta: 'Chubut · 1954' } : null),
@@ -119,5 +119,14 @@ describe('articulos: markdown twin links', () => {
   });
   it('leaves fenced code alone', () => {
     expect(shortcodesComoEnlaces('```\n[[item:aaaaaaaaaaaa]]\n```', ctx)).toBe('```\n[[item:aaaaaaaaaaaa]]\n```');
+  });
+});
+
+describe('articulos: error lines match the file', () => {
+  it('lineasAntesDelCuerpo counts the header and any blank lines the loader trimmed', () => {
+    const raw = '---\ntitle: x\n---\n\nUno\n[[item:b]]\n';
+    expect(lineasAntesDelCuerpo(raw, 'Uno\n[[item:b]]\n')).toBe(4);
+    expect(lineasAntesDelCuerpo(raw, '\nUno\n[[item:b]]\n')).toBe(3);
+    expect(lineasAntesDelCuerpo('sin encabezado', 'otro')).toBe(0);
   });
 });

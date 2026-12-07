@@ -2,7 +2,7 @@
 // Pages call articulos() and cuerpoHtml(); the pure logic lives in ./articulos.ts.
 import { readFileSync } from 'node:fs';
 import { getCollection } from 'astro:content';
-import { agrupar, ArticuloError, renderArticulo, type ArchivoCtx, type Articulo, type ArticuloData, type Grupo, type Lang } from './articulos';
+import { agrupar, ArticuloError, lineasAntesDelCuerpo, renderArticulo, type ArchivoCtx, type Articulo, type ArticuloData, type Grupo, type Lang } from './articulos';
 import { festivals, items, thumbUrl, yearRange } from './catalog';
 import { contentLang, t } from './i18n';
 import { url } from './paths';
@@ -66,21 +66,15 @@ export function archivoCtx(): ArchivoCtx {
   };
 }
 
-/** Lines of the file up to and including the header's closing ---, so errors name the file's own line. */
-function headerLines(file: string): number {
-  try {
-    const lines = readFileSync(file, 'utf8').split('\n');
-    if (lines[0].trim() !== '---') return 0;
-    const end = lines.findIndex((l, i) => i > 0 && l.trim() === '---');
-    return end < 0 ? 0 : end + 1;
-  } catch {
-    return 0;
-  }
-}
-
 /** An article's body as HTML for the current page. Pages call this, never renderArticulo directly. */
 export function cuerpoHtml(a: Articulo): string {
-  return renderArticulo(a.body, a.file, archivoCtx(), headerLines(a.file));
+  let raw = '';
+  try {
+    raw = readFileSync(a.file, 'utf8');
+  } catch {
+    // Unreadable source: lines are counted from the body.
+  }
+  return renderArticulo(a.body, a.file, archivoCtx(), lineasAntesDelCuerpo(raw, a.body));
 }
 
 /** A colección's display name, for chips. */

@@ -15,7 +15,7 @@ import { transcriptionDoc } from '../../../lib/transcripciones';
 import { PUBLIC_WINNERS, winnersDoc } from '../../../lib/ganadores';
 import type { DocText } from '../../../lib/docmd';
 import { editionCatalogState, editionCover, editionItems, editionState, festivalPath, festivals, grupoDe, yearRange } from '../../../lib/catalog';
-import { contentLang, formatList, intlLocales, t, tAround } from '../../../lib/i18n';
+import { contentLang, formatList, intlLocales, locale, t, tAround } from '../../../lib/i18n';
 import { url } from '../../../lib/paths';
 import { byTitle, CATEGORY_ORDER, docCount, stateLabel } from '../../../lib/site';
 import type { FestivalSlug } from '../../../lib/types';
@@ -27,6 +27,8 @@ import { contributionSourceSlugs, sourceSlugs } from '../../../lib/fuentes-site'
 import { mediaUrl, uploadMedia } from '../../../lib/uploads';
 import { absUrl, breadcrumbJsonLd, editionDescription, editionFacts, editionJsonLd, ldGraph } from '../../../lib/seo';
 import { editionVideos } from '../../../lib/videos-data';
+import { deAnio, readingMinutes, version } from '../../../lib/articulos';
+import { articulos } from '../../../lib/articulos-data';
 
 export function getStaticPaths() {
   return festivals().flatMap((f) => {
@@ -38,6 +40,8 @@ export function getStaticPaths() {
 const slug = String(Astro.params.coleccion).split('/').pop() as FestivalSlug;
 const year = Number(Astro.params.year);
 const fest = festivals().find((f) => f.slug === slug)!;
+// Articles whose periodo covers this year (empty years too) or whose ediciones name this one.
+const arts = deAnio(await articulos(), slug, year).map((g) => ({ g, ...version(g, locale()) }));
 const grupo = grupoDe(slug);
 const [first, last] = yearRange(slug);
 const list = editionItems(slug, year);
@@ -147,6 +151,24 @@ const missingList = formatList(missing.map((m) => m.toLocaleLowerCase(intlLocale
       <a class="btn" href="#aportar" data-contribuir data-coleccion={slug} data-year={year}>{t('edicion.contribuir')}</a>
     </div>
   </header>
+
+  {arts.length > 0 && (
+    <section class="section" aria-labelledby="articulos-t">
+      <h2 id="articulos-t">{t('articulos.en_anio')}</h2>
+      {arts.map(({ g, a }) => (
+        <article class="art-card" lang={a.lang}>
+          {a.data.portada && <img src={a.data.portada.src} alt="" loading="lazy" decoding="async" />}
+          <div>
+            <p class="k">{t('articulos.kicker')}{a.data.periodo && <> · {a.data.periodo.desde}–{a.data.periodo.hasta}</>}</p>
+            <h3><a href={url(`articulos/${g.slug}/`)}>{a.data.title}</a></h3>
+            <p class="by">{t('articulos.por', { autor: a.data.autor })} · {t('articulos.minutos', { n: readingMinutes(a.body) })}</p>
+            <p>{a.data.resumen}</p>
+            <a class="go" href={url(`articulos/${g.slug}/`)}>{t('articulos.leer')}</a>
+          </div>
+        </article>
+      ))}
+    </section>
+  )}
 
   <section class="section island-section" aria-labelledby="hechos-t">
     <h2 id="hechos-t">{t('edicion.hechos_titulo')}</h2>

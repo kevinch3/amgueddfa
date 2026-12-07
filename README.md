@@ -293,21 +293,25 @@ tocar `VIDEOS.tsv` ni el archivo. Un documento oculto conserva su página, con u
   `src/i18n/*.json`: si los cambiás, corré `node scripts/email_templates.mjs` y volvé a
   pegar las plantillas (un test avisa si quedaron viejas). Conviene mandarse un correo de
   prueba en cada idioma después de pegarlas.
-- **Ingreso con Google:** el botón «Continuar con Google» de `/ingresar/` usa el
-  proveedor Google de Supabase y vuelve a la misma `/ingresar/` (con `via=google`), así
-  que no hace falta otra Redirect URL. Para activarlo:
-  1. En Google Cloud Console → APIs & Services → OAuth consent screen: tipo «External»,
-     nombre «Amgueddfa Eisteddfod y Wladfa», dominio autorizado `amgueddfa.org`,
-     enlace a `https://amgueddfa.org/privacidad/`, ámbitos `email`, `profile` y
-     `openid`. Publicalo («In production»; con esos ámbitos no hace falta verificación).
-  2. Credentials → Create credentials → OAuth client ID → «Web application». Authorized
-     JavaScript origins: `https://amgueddfa.org` (y `http://localhost:4321`). Authorized
-     redirect URIs: `https://<ref>.supabase.co/auth/v1/callback` (la URL del proyecto).
-  3. En Supabase → Authentication → Sign In / Providers → Google: activalo y pegá el
-     Client ID y el Client Secret.
+- **Ingreso con Google:** «Continuar con Google» en `/ingresar/` no carga nada de Google
+  hasta que alguien lo toca (así lo promete la página de cookies); entonces carga el botón
+  de Google (Google Identity Services) y el token vuelve a la página, que entra con
+  `signInWithIdToken`. Como no hay redirección, Google nombra al sitio
+  («Iniciar sesión en amgueddfa.org»), no a `<ref>.supabase.co`. Si el script de Google
+  está bloqueado o falta el Client ID, usa la redirección de Supabase (vuelve a
+  `/ingresar/?via=google`). Para activarlo:
+  1. Google Cloud, proyecto `amgueddfa` → Google Auth Platform: pantalla de consentimiento
+     «External», publicada, con `amgueddfa.org/` y `/privacidad/`, dominios autorizados
+     `amgueddfa.org` y `<ref>.supabase.co`, sin logo (con logo pide verificación).
+  2. Clients → «Amgueddfa web (Supabase)», tipo Web. Authorized JavaScript origins:
+     `https://amgueddfa.org`, `http://localhost:4321` y `http://localhost` (el botón de
+     Google lo exige). Authorized redirect URIs: `https://<ref>.supabase.co/auth/v1/callback`.
+     Los cambios tardan de 5 minutos a unas horas en aplicarse.
+  3. Supabase → Authentication → Sign In / Providers → Google: activado, con el Client ID
+     y el Client Secret (el secreto Google lo muestra una sola vez).
+  4. Variable del repo y `.env`: `PUBLIC_GOOGLE_CLIENT_ID` con el mismo Client ID (es público).
   Si alguien ya tenía cuenta por correo con la misma dirección, Supabase la une a la de
-  Google (es la misma cuenta). La pantalla de Google muestra `<ref>.supabase.co`, no
-  `amgueddfa.org`, salvo que se pague el dominio propio de Supabase.
+  Google (es la misma cuenta).
 - **Contacto del pie:** la dirección se muestra como imagen (`public/contacto.png`) y,
   a quien inició sesión, como enlace. No la escribas como texto en las páginas ni en
   `es-AR.json`; el test de build lo chequea.

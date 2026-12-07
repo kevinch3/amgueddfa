@@ -162,6 +162,47 @@ export async function signInWithGoogle(
   }
 }
 
+/** Google's language code for its button and popup, from the site's locale. */
+export function googleLocale(loc: string): string {
+  return ({ 'es-AR': 'es-419', 'cy-AR': 'cy', 'zh-Hans': 'zh-CN' } as Record<string, string>)[loc] ?? loc;
+}
+
+/**
+ * A one-time nonce for Google's button: Google gets its SHA-256 (hex) and puts
+ * it in the ID token; Supabase gets the raw value and checks the two match, so a
+ * token captured elsewhere can't be replayed here.
+ */
+export async function makeNonce(): Promise<{ raw: string; hashed: string }> {
+  const bytes = crypto.getRandomValues(new Uint8Array(32));
+  const raw = btoa(String.fromCharCode(...bytes)).replace(/[+/=]/g, '');
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw)));
+  return { raw, hashed: [...digest].map((b) => b.toString(16).padStart(2, '0')).join('') };
+}
+
+/**
+ * Sign in with the ID token Google's button hands to our page (no redirect, so
+ * Google's popup names this site instead of the Supabase project). The same
+ * account-linking by email as signInWithGoogle applies.
+ */
+export async function signInWithGoogleToken(
+  credential: string,
+  rawNonce: string,
+  client: SupabaseClient | null = getClient(),
+): Promise<Result> {
+  if (!client) return OFFLINE;
+  if (!credential) return { ok: false, key: 'auth.error.google' };
+  try {
+    const { error } = await client.auth.signInWithIdToken({ provider: 'google', token: credential, nonce: rawNonce });
+    if (!error) return { ok: true };
+    const e = error as ErrLike;
+    if (isRateLimit(e)) return { ok: false, key: 'auth.error.demasiados' };
+    if (isNetwork(e) || (e?.status ?? 0) >= 500) return OFFLINE;
+    return { ok: false, key: 'auth.error.google' };
+  } catch {
+    return OFFLINE;
+  }
+}
+
 /**
  * A public name to offer a new Google account: its first name only (the full
  * name may be more than someone wants shown next to their contributions), and

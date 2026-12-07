@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { canResend, currentProfile, handleLinkCallback, linkCallback, rememberLanguage, sendCode, setDisplayName, setProfilePlace, signInWithGoogle, signOut, suggestedName, verifyCode, _resetInflight } from '../src/lib/auth';
+import { canResend, currentProfile, googleLocale, handleLinkCallback, linkCallback, makeNonce, rememberLanguage, sendCode, setDisplayName, setProfilePlace, signInWithGoogle, signInWithGoogleToken, signOut, suggestedName, verifyCode, _resetInflight } from '../src/lib/auth';
 
 function apiErr(code: string | undefined, status: number, name = 'AuthApiError') {
   return Object.assign(new Error(code ?? 'err'), { __isAuthError: true, name, code, status });
@@ -396,5 +396,44 @@ describe('suggestedName (public name prefilled from a Google account)', () => {
     expect(suggestedName(null)).toBe('');
     expect(suggestedName({ full_name: 'Li Wei' })).toBe(''); // under 3 characters
     expect(suggestedName({ full_name: 'x'.repeat(31) })).toBe('');
+  });
+});
+
+describe('Google button on our page (signInWithIdToken)', () => {
+  it('maps the site language to Google\'s', () => {
+    expect(googleLocale('es-AR')).toBe('es-419');
+    expect(googleLocale('cy-AR')).toBe('cy');
+    expect(googleLocale('en-GB')).toBe('en-GB');
+    expect(googleLocale('zh-Hans')).toBe('zh-CN');
+    expect(googleLocale('fr')).toBe('fr');
+  });
+
+  it('makes a fresh nonce and its SHA-256 (hex) for Google', async () => {
+    const a = await makeNonce();
+    const b = await makeNonce();
+    expect(a.raw).not.toBe(b.raw);
+    expect(a.raw.length).toBeGreaterThanOrEqual(32);
+    const bytes = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(a.raw)));
+    expect(a.hashed).toBe([...bytes].map((x) => x.toString(16).padStart(2, '0')).join(''));
+  });
+
+  it('hands Google\'s token and the raw nonce to Supabase', async () => {
+    const seen: any[] = [];
+    const { client } = fakeClient();
+    client.auth.signInWithIdToken = async (a: any) => { seen.push(a); return { data: {}, error: null }; };
+    expect(await signInWithGoogleToken('jwt.abc', 'raw-nonce', client)).toEqual({ ok: true });
+    expect(seen).toEqual([{ provider: 'google', token: 'jwt.abc', nonce: 'raw-nonce' }]);
+  });
+
+  it('maps failures', async () => {
+    const { client } = fakeClient();
+    expect(await signInWithGoogleToken('', 'n', client)).toEqual({ ok: false, key: 'auth.error.google' });
+    expect(await signInWithGoogleToken('t', 'n', null)).toEqual({ ok: false, key: 'estado.sin_conexion' });
+    client.auth.signInWithIdToken = async () => ({ data: {}, error: apiErr('bad_jwt', 400) });
+    expect(await signInWithGoogleToken('t', 'n', client)).toEqual({ ok: false, key: 'auth.error.google' });
+    client.auth.signInWithIdToken = async () => ({ data: {}, error: apiErr('over_request_rate_limit', 429) });
+    expect(await signInWithGoogleToken('t', 'n', client)).toEqual({ ok: false, key: 'auth.error.demasiados' });
+    client.auth.signInWithIdToken = async () => { throw new TypeError('fetch failed'); };
+    expect(await signInWithGoogleToken('t', 'n', client)).toEqual({ ok: false, key: 'estado.sin_conexion' });
   });
 });

@@ -61,53 +61,6 @@ c819f51f086e
 f283a3946e10
 60d6bf3f568d
 0013dbb6c313
-c5d639366751
-44865401d44f
-ffc667978264
-aa9d9e5038f5
-# Trevelin 1981 programa (2026-12-04): pages with the full recitation and translation texts, several authors in copyright
-a4f7e66ba13d
-99363e8bfd98
-cd88d922bc5b
-448c8fcf5033
-6d2577919b4d
-c9b268ea0684
-8ef859d4febb
-0cdd938af9e0
-# Trevelin 1980 programa (2026-12-04): pages with the full recitation and translation texts
-a35bc5b84189
-e4394a6805a4
-d9316f273d2f
-26e8a4fff07a
-c1acd3995865
-9c66ee173488
-# Dolavon 1985 programa (2026-12-04): pages with the full recitation texts
-754ddafad9e3
-7422abadd75f
-# Chubut 1974 (2026-12-04): full song texts «Y Wladfa» (D. Ial Jones) and «Penillion Gŵyl y Glaniad» (Caeron)
-bd2e59a8dbd0
-c59657d509d1
-# Trevelin 1982 programa (2026-12-04, Meirion Griffiths): pages with the full recitation and translation texts
-083849da3e5b
-47b966f6b0d9
-9a04da101cc0
-295d68a7755a
-# Trevelin 1977 programa and 1997 programa del día (2026-12-04, Meirion Griffiths): set texts, song sheet and hymns
-22997124daa5
-fc32ad33397a
-e43e1742ace5
-1d35915fc12c
-00520511383c
-# 1974 programa, Juventud and Chubut (2026-12-04, Meirion Griffiths): set texts
-ffbbdd02bdbd
-8377ba11f40d
-f377173db8e9
-a2d7dea245e7
-391ccc45e738
-44330f5b4b7a
-f71df1405fbc
-5c6ee6676897
-2237141ae6f8
 
 # Fotos con niñas, niños o adolescentes: solo administradores (regla del mantenedor, 2026-12-05).
 # Excepción: la danza de las flores y las niñas de las flores de las ceremonias (rito central del festival) son públicas.
@@ -188,10 +141,8 @@ cf290c3c4aa3
 a9f3ecb5a8cc
 
 # Raúl Horacio Comes Cutillo gave permission (2026-12-05). Kept back: a girls' choir (children rule),
-# a photo he posted twice as 1997 and as 1998 (year to confirm), and duplicates or weaker copies (best-of).
+# and duplicates or weaker copies (best-of). (The 1997/1998 pair was released 2026-12-07 with both years in the caption.)
 50f0523e3f52
-b7c26a6ee655
-5766b5e5f8b0
 1192f2b2fd4f
 f7b08955ab5c
 8b11a951f6a8

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { agrupar, deAnio, parseShortcode, parseTime, readingMinutes, renderArticulo, version, type ArchivoCtx, type Articulo, type ArticuloData, type Lang } from '../src/lib/articulos';
+import { agrupar, shortcodesComoEnlaces, deAnio, parseShortcode, parseTime, readingMinutes, renderArticulo, version, type ArchivoCtx, type Articulo, type ArticuloData, type Lang } from '../src/lib/articulos';
 
 const ctx: ArchivoCtx = {
   item: (id) => (id === 'aaaaaaaaaaaa' ? { title: 'Programa <1954>', href: '/eisteddfod/item/aaaaaaaaaaaa/', thumb: '/t.jpg', meta: 'Chubut · 1954' } : null),
@@ -107,5 +107,17 @@ describe('articulos: groups, versions, years', () => {
     expect(deAnio(g, 'trevelin', 1950).map((x) => x.slug)).toEqual(['p']);
     expect(deAnio(g, 'chubut', 1954).map((x) => x.slug).sort()).toEqual(['e', 'p']);
     expect(deAnio(g, 'chubut', 1966)).toEqual([]);
+  });
+});
+
+describe('articulos: markdown twin links', () => {
+  it('shortcodesComoEnlaces turns shortcodes into plain links', () => {
+    expect(shortcodesComoEnlaces('[[item:aaaaaaaaaaaa]]', ctx)).toBe('[Programa <1954>](/eisteddfod/item/aaaaaaaaaaaa/)');
+    expect(shortcodesComoEnlaces('[[fuente:https://bbc.co.uk/x | Doc]]', ctx)).toBe('Doc (https://bbc.co.uk/x)');
+    expect(shortcodesComoEnlaces('Ver [[edicion:chubut/1954]].', ctx)).toBe('Ver [Eisteddfod del Chubut 1954](/eisteddfod/chubut/1954/).');
+    expect(shortcodesComoEnlaces('[[video:dQw4w9WgXcQ@12:30]]', ctx)).toBe('[Video](https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=750s)');
+  });
+  it('leaves fenced code alone', () => {
+    expect(shortcodesComoEnlaces('```\n[[item:aaaaaaaaaaaa]]\n```', ctx)).toBe('```\n[[item:aaaaaaaaaaaa]]\n```');
   });
 });

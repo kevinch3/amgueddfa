@@ -24,7 +24,8 @@
     "ingresar": "登录",
     "ranking": "排行榜",
     "tareas": "快速任务",
-    "buscar": "搜索"
+    "buscar": "搜索",
+    "articulos": "文章"
   },
   "idiomas": {
     "titulo": "语言",
@@ -1283,5 +1284,30 @@
   },
   "otros": {
     "intro": "城镇、学校和小教堂的小型艺术节汇集于此页，即“Cwrdd Cystadleuol”（比赛聚会）。每个都有自己的年份和文献。"
+  },
+  "articulos": {
+    "titulo": "文章",
+    "intro": "今天撰写的关于艺术节（eisteddfodau）历史及亲历者的文章。",
+    "vacio": "尚未发布任何文章。",
+    "kicker": "文章",
+    "periodo": "时期 {desde}–{hasta}",
+    "por": "作者：{autor}",
+    "minutos": "阅读约 {n} 分钟",
+    "card_documento": "档案中的文件",
+    "card_video": "档案中的视频",
+    "card_fuente": "外部来源 · 不在档案中",
+    "ver_fuente": "查看来源",
+    "desde": "从 {tiempo} 开始",
+    "ediciones_periodo": "档案中这一时期的各届",
+    "tambien_en": "其他语言：",
+    "derechos": "© {autor}，经许可发布。",
+    "como_texto": "以文本形式查看本文 (.md)",
+    "leer": "阅读文章 →",
+    "en_anio": "关于这一时期的文章",
+    "traducido_de": {
+      "es": "译自西班牙语。",
+      "cy": "译自威尔士语。",
+      "en": "译自英语。"
+    }
   }
 }

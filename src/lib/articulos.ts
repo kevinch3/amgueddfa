@@ -231,3 +231,29 @@ export function deAnio(groups: Grupo[], coleccion: string, year: number): Grupo[
     (data.ediciones ?? []).some((e) => e.coleccion === coleccion && e.year === year),
   );
 }
+
+/**
+ * For the Markdown twin: shortcodes as plain Markdown links (item, video, edicion) or "desc (url)" (fuente).
+ * The body was validated when its page rendered; an unresolvable shortcode is left as written.
+ */
+export function shortcodesComoEnlaces(body: string, ctx: ArchivoCtx): string {
+  return eachLine(body, (line, _i, fenced) =>
+    fenced
+      ? line
+      : line.replace(SHORTCODE, (raw, inner: string) => {
+          const sc = parseShortcode(inner);
+          if (!sc) return raw;
+          if (sc.kind === 'item') {
+            const it = ctx.item(sc.id);
+            return it ? `[${it.title}](${it.href})` : raw;
+          }
+          if (sc.kind === 'video') {
+            const v = ctx.video(sc.id);
+            return v && !Number.isNaN(sc.start) ? `[${v.title}](${sc.start > 0 ? `${v.href}&t=${sc.start}s` : v.href})` : raw;
+          }
+          if (sc.kind === 'fuente') return `${sc.desc} (${sc.url})`;
+          const e = ctx.edicion(sc.coleccion, sc.year);
+          return e ? `[${e.label}](${e.href})` : raw;
+        }),
+  );
+}

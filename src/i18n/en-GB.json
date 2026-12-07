@@ -24,7 +24,8 @@
     "ingresar": "Sign in",
     "ranking": "Leaderboard",
     "tareas": "Quick tasks",
-    "buscar": "Search"
+    "buscar": "Search",
+    "articulos": "Articles"
   },
   "idiomas": {
     "titulo": "Language",
@@ -1283,5 +1284,30 @@
   },
   "otros": {
     "intro": "Smaller festivals of towns, schools and chapels, gathered on one page: the «Cwrdd Cystadleuol», competitive meetings. Each has its own years and documents."
+  },
+  "articulos": {
+    "titulo": "Articles",
+    "intro": "Texts written today about the history of the eisteddfodau and the people who lived them.",
+    "vacio": "No articles have been published yet.",
+    "kicker": "Article",
+    "periodo": "Period {desde}–{hasta}",
+    "por": "by {autor}",
+    "minutos": "{n} min read",
+    "card_documento": "Document from the archive",
+    "card_video": "Video from the archive",
+    "card_fuente": "External source · not in the archive",
+    "ver_fuente": "View the source",
+    "desde": "from {tiempo}",
+    "ediciones_periodo": "Editions from this period in the archive",
+    "tambien_en": "Also in:",
+    "derechos": "© {autor}, published with permission.",
+    "como_texto": "View this article as text (.md)",
+    "leer": "Read the article →",
+    "en_anio": "Articles about this period",
+    "traducido_de": {
+      "es": "Translated from Spanish.",
+      "cy": "Translated from Welsh.",
+      "en": "Translated from English."
+    }
   }
 }

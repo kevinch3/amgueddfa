@@ -20,13 +20,13 @@ const groups = (await articulos()).map((g) => ({ g, ...version(g, locale()) }));
     <p class="lead">{t('articulos.intro')}</p>
     {groups.length === 0 && <p class="muted">{t('articulos.vacio')}</p>}
     {groups.map(({ g, a }) => (
-      <article class="art-card" lang={a.lang}>
+      <article class="art-card">
         {a.data.portada && <img src={a.data.portada.src} alt="" loading="lazy" decoding="async" />}
         <div>
           <p class="k">{t('articulos.kicker')}{a.data.periodo && <> · {t('articulos.periodo', { desde: a.data.periodo.desde, hasta: a.data.periodo.hasta })}</>}</p>
-          <h2><a href={url(`articulos/${g.slug}/`)}>{a.data.title}</a></h2>
+          <h2 lang={a.lang}><a href={url(`articulos/${g.slug}/`)}>{a.data.title}</a></h2>
           <p class="by">{t('articulos.por', { autor: a.data.autor })} · {formatDate(a.data.fecha, 'long', 'UTC')} · {t('articulos.minutos', { n: readingMinutes(a.body) })}</p>
-          <p>{a.data.resumen}</p>
+          <p lang={a.lang}>{a.data.resumen}</p>
         </div>
       </article>
     ))}

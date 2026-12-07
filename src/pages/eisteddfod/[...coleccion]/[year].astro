@@ -156,13 +156,13 @@ const missingList = formatList(missing.map((m) => m.toLocaleLowerCase(intlLocale
     <section class="section" aria-labelledby="articulos-t">
       <h2 id="articulos-t">{t('articulos.en_anio')}</h2>
       {arts.map(({ g, a }) => (
-        <article class="art-card" lang={a.lang}>
+        <article class="art-card">
           {a.data.portada && <img src={a.data.portada.src} alt="" loading="lazy" decoding="async" />}
           <div>
             <p class="k">{t('articulos.kicker')}{a.data.periodo && <> · {a.data.periodo.desde}–{a.data.periodo.hasta}</>}</p>
-            <h3><a href={url(`articulos/${g.slug}/`)}>{a.data.title}</a></h3>
+            <h3 lang={a.lang}><a href={url(`articulos/${g.slug}/`)}>{a.data.title}</a></h3>
             <p class="by">{t('articulos.por', { autor: a.data.autor })} · {t('articulos.minutos', { n: readingMinutes(a.body) })}</p>
-            <p>{a.data.resumen}</p>
+            <p lang={a.lang}>{a.data.resumen}</p>
             <a class="go" href={url(`articulos/${g.slug}/`)}>{t('articulos.leer')}</a>
           </div>
         </article>

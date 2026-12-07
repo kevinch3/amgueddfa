@@ -53,17 +53,17 @@ const ld = {
       <li aria-current="page" lang={a.lang}>{d.title}</li>
     </ol>
   </nav>
-  <article class="measure articulo" lang={a.lang}>
+  <article class="measure articulo">
     <header class="art-head">
-      <h1 class="cartel">{d.title}</h1>
+      <h1 class="cartel" lang={a.lang}>{d.title}</h1>
       <p class="art-kicker">{t('articulos.kicker')}{periodo && <> · {periodo}</>}</p>
       <p class="art-meta">{porAntes}<strong>{d.autor}</strong>{porDespues} · {formatDate(d.fecha, 'long', 'UTC')} · {t('articulos.minutos', { n: readingMinutes(a.body) })}</p>
-      {d.autorBio && <p class="art-meta small">{d.autorBio}</p>}
+      {d.autorBio && <p class="art-meta small" lang={a.lang}>{d.autorBio}</p>}
       {traducida && d.traducidoDe && <p class="art-meta small">{t(`articulos.traducido_de.${d.traducidoDe}`)}</p>}
     </header>
     {d.portada && <img class="art-portada" src={d.portada.src} alt={d.portada.alt} decoding="async" />}
-    <p class="art-lead">{d.resumen}</p>
-    <div class="art-body" set:html={html} />
+    <p class="art-lead" lang={a.lang}>{d.resumen}</p>
+    <div class="art-body" lang={a.lang} set:html={html} />
     <aside class="art-side">
       {ediciones.length > 0 && (
         <>

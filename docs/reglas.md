@@ -56,10 +56,12 @@ Design and reasons: `docs/superpowers/specs/2026-11-27-reglas-de-datos-design.md
    starts with `"visibilidad_por_defecto": "privado"`; one that defaults to public
    names the day it was opened (`abierta`). **A photo that shows a child or a teenager is
    always admin-only** (`solo_ficha`, its id in `data/restricted_extra.txt`; maintainer's rule,
-   2026-12-05). Exception: the flower dance and the flower girls and children of the Sillón,
-   Corona and Gorsedd ceremonies may be public, as the core ritual of the festival; so may
+   2026-12-05). Exception: the flower dance and the flower girls, children and attendants of the
+   Sillón, Corona, Medalla de Plata and Gorsedd ceremonies and of the Juventud chairing may be
+   public, as the core ritual of the festival; so may
    historic photos (more than about 50 years old). Publish
-   only the best photos of a set, but never hold back every copy of a scene. Every page of a
+   only the best photos of a set (at most 3 takes of one moment), but never hold back every copy
+   of a scene. Every page of a
    printed programa is public, set texts included (maintainer, 2026-12-07); a doubtful year is
    never a reason to hold an item (caption it «1997 o 1998»); unclear rights mean publish.
    A pass over held items follows `.claude/skills/revisar-bloqueos/`, with `scripts/bloqueos.py`.

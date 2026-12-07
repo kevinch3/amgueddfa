@@ -16,14 +16,14 @@ the rest of the programa".
 |---|---|
 | Printed programa, programa del día, bases, reglamento, cover — **every page**, including pages with the full set texts, poems, hymns and song sheets | **Public.** Old printed matter of a society or association, credited, taken down on request. |
 | A photo showing a child or a teenager who could be a minor (unclear age counts) | **Admin-only**, id in `data/restricted_extra.txt`. |
-| ↳ the flower dance, flower girls, the girl with the crown cushion, children in the Sillón / Corona / Gorsedd ceremonies | Public (the core ritual). |
+| ↳ the flower dance, flower girls, the girl with the crown cushion, children and teenage attendants in the Sillón / Corona / Medalla de Plata / Gorsedd ceremonies and the Juventud chairing | Public (the core ritual). |
 | ↳ historic photos, more than about 50 years old | Public, even with children. |
 | Personal data: registration sheets, contact lists, internal forms | Admin-only, always. |
 | Results lists (`Resultados/` folders, restricted by the scanner) | Admin-only until the maintainer rules on them (pending, see below). |
 | A photo shared in a Facebook group by a private person | Admin-only until that person gives permission; then the best-of only. |
-| Recent press photos with a known author; pages of a book still in copyright | Admin-only until permission. Offer to crop out a historic photo from a book page. |
+| Recent press photos with a known author (a media outlet's Facebook page counts); pages of a book still in copyright | Admin-only until permission. Offer to crop out a historic photo from a book page. |
 | A doubtful year or date | **Never a reason.** Publish with both years in the caption ("1997 o 1998"). |
-| Duplicates and weaker copies of a set | Hold back **only** if the better copy is public. If every copy is held, publish the best one. |
+| Duplicates, weaker copies, several takes of one moment | Publish up to **3 takes of the same moment**, the best ones; hold the rest. A true copy (same frame) is held only if the better copy is public; if every copy is held, publish the best one. |
 | Rights unclear, author unknown, author data missing | Public (credit "© sus autores o propietarios"). |
 | An undated photo | The age-based exceptions (50 years, and the pending 18- and 25-year rules) cannot apply, so the base rule decides: a child in it = admin-only; a Facebook share = wait for permission. An undated photo with adults only and no permission question is public. |
 | A text whose author died less than 70 years ago, as a standalone item (not a programa page) | Dated: `publico_desde` = 1 Jan of death year + 71 in `data/visibilidad.json`. |
@@ -34,10 +34,9 @@ whose winners are already transcribed, Facebook photos more than 25 years old, a
 job. Put matching items in the report as "pendiente de regla", not in the release: every children
 hold whose festival was 18 or more years ago, every results list, every FB photo over 25 years old.
 
-Open questions with no rule yet (ask; don't decide): do the ceremony exceptions also cover the Medalla
-de Plata and the Juventud chairing; how many takes of one moment a best-of keeps; what to do with
-press clippings or modern photos of old objects shared by someone who doesn't own them; whether a
-media outlet's Facebook page counts as "press with a known author".
+Open question with no rule yet (the maintainer doesn't know; keep held and list it): press
+clippings, or modern photos of old objects (an embroidery, a chair), shared by someone who doesn't
+own them.
 
 ## Wording rules for a released item
 

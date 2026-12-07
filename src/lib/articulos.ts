@@ -1,0 +1,169 @@
+/**
+ * Artículos: long-form historical texts written today (spec: docs/superpowers/specs/2026-12-07-articulos-design.md).
+ * This module is pure: lookups (catalog, videos, editions, url(), t()) come in through ArchivoCtx,
+ * so it is unit-tested without Astro. src/lib/articulos-data.ts wires the real lookups.
+ *
+ * The body is Markdown with archive shortcodes. Shortcodes are taken out before Markdown parsing
+ * (GFM autolinking would mangle a `fuente` URL) as <!--art:N--> placeholders, and put back as HTML.
+ */
+import { marked } from 'marked';
+
+export type Lang = 'es' | 'cy' | 'en';
+
+export type Shortcode =
+  | { kind: 'item'; id: string }
+  | { kind: 'video'; id: string; start: number }
+  | { kind: 'fuente'; url: string; desc: string }
+  | { kind: 'edicion'; coleccion: string; year: number };
+
+export interface ArchivoCtx {
+  item(id: string): { title: string; href: string; thumb: string | null; meta: string } | null;
+  video(id: string): { title: string; meta: string; thumb: string; href: string } | null;
+  edicion(coleccion: string, year: number): { href: string; label: string } | null;
+  t(key: string, vars?: Record<string, string | number>): string;
+  /** The archive's content language, for lang= on catalog/video titles (WCAG 3.1.2). */
+  contentLang?: string;
+}
+
+export class ArticuloError extends Error {
+  constructor(public problems: string[]) {
+    super(`Artículo inválido:\n${problems.join('\n')}`);
+    this.name = 'ArticuloError';
+  }
+}
+
+export function escapeHtml(s: string): string {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+/** "12:30" → 750, "1:02:03" → 3723; NaN when malformed. */
+export function parseTime(s: string): number {
+  const parts = s.split(':');
+  if (parts.length < 1 || parts.length > 3 || parts.some((p) => !/^\d+$/.test(p))) return NaN;
+  const n = parts.map(Number);
+  if (n.slice(1).some((x) => x >= 60)) return NaN;
+  return n.reduce((acc, x) => acc * 60 + x, 0);
+}
+
+/** "750" → "12:30", "3723" → "1:02:03". */
+export function formatTime(sec: number): string {
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = String(sec % 60).padStart(2, '0');
+  return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`;
+}
+
+/** `inner` is the text between [[ and ]]. Null for an unknown kind or a bad shape. */
+export function parseShortcode(inner: string): Shortcode | null {
+  const m = /^([a-z]+):(.*)$/s.exec(inner.trim());
+  if (!m) return null;
+  const [, kind, rest] = m;
+  if (kind === 'item') return /^[0-9a-f]{12}$/.test(rest) ? { kind, id: rest } : null;
+  if (kind === 'video') {
+    const v = /^([A-Za-z0-9_-]{11})(?:@(.+))?$/.exec(rest);
+    if (!v) return null;
+    return { kind, id: v[1], start: v[2] === undefined ? 0 : parseTime(v[2]) };
+  }
+  if (kind === 'fuente') {
+    const i = rest.indexOf('|');
+    if (i < 0) return null;
+    const url = rest.slice(0, i).trim();
+    const desc = rest.slice(i + 1).trim();
+    return /^https?:\/\/\S+$/.test(url) && desc ? { kind, url, desc } : null;
+  }
+  if (kind === 'edicion') {
+    const e = /^([a-z0-9-]+)\/(\d{4})$/.exec(rest);
+    return e ? { kind, coleccion: e[1], year: Number(e[2]) } : null;
+  }
+  return null;
+}
+
+const SHORTCODE = /\[\[([^\]]*)\]\]/g;
+const FENCE = /^\s{0,3}(`{3,}|~{3,})/;
+
+/** Calls fn(line, index, insideFence) for every line, tracking ``` / ~~~ fences. */
+function eachLine(body: string, fn: (line: string, i: number, fenced: boolean) => string): string {
+  let fence: string | null = null;
+  return body
+    .split('\n')
+    .map((line, i) => {
+      const f = FENCE.exec(line);
+      if (fence) {
+        if (f && f[1][0] === fence[0] && f[1].length >= fence.length) fence = null;
+        return fn(line, i, true);
+      }
+      if (f) {
+        fence = f[1];
+        return fn(line, i, true);
+      }
+      return fn(line, i, false);
+    })
+    .join('\n');
+}
+
+function cardHtml(sc: Shortcode, ctx: ArchivoCtx): string | string[] {
+  const lang = ctx.contentLang ? ` lang="${escapeHtml(ctx.contentLang)}"` : '';
+  if (sc.kind === 'item') {
+    const it = ctx.item(sc.id);
+    if (!it) return [`documento inexistente o no público: ${sc.id}`];
+    const img = it.thumb ? `<img src="${escapeHtml(it.thumb)}" alt="" loading="lazy" decoding="async">` : '';
+    return `<a class="art-embed" href="${escapeHtml(it.href)}">${img}<span class="t"><span class="k">${escapeHtml(ctx.t('articulos.card_documento'))}</span><span class="ti"${lang}>${escapeHtml(it.title)}</span><span class="m">${escapeHtml(it.meta)}</span></span></a>`;
+  }
+  if (sc.kind === 'video') {
+    if (Number.isNaN(sc.start)) return ['tiempo inválido'];
+    const v = ctx.video(sc.id);
+    if (!v) return [`video inexistente: ${sc.id}`];
+    const href = sc.start > 0 ? `${v.href}&t=${sc.start}s` : v.href;
+    const badge = sc.start > 0 ? `<span class="badge">${escapeHtml(ctx.t('articulos.desde', { tiempo: formatTime(sc.start) }))}</span>` : '';
+    return `<div class="art-videos" data-videos><ul class="videos"><li class="video art-video" data-video="${escapeHtml(sc.id)}" data-title="${escapeHtml(v.title)}" data-start="${sc.start}"><a href="${escapeHtml(href)}" rel="noopener" target="_blank"><span class="vframe"><img src="${escapeHtml(v.thumb)}" alt="" loading="lazy" decoding="async" width="320" height="180"></span><span class="t"><span class="k">${escapeHtml(ctx.t('articulos.card_video'))}</span><span class="ti"${lang}>${escapeHtml(v.title)}</span><span class="m"><span${lang}>${escapeHtml(v.meta)}</span></span>${badge}</span></a></li></ul></div>`;
+  }
+  if (sc.kind === 'fuente') {
+    return `<div class="art-fuente"><p class="k">${escapeHtml(ctx.t('articulos.card_fuente'))}</p><p>${escapeHtml(sc.desc)} <a href="${escapeHtml(sc.url)}" rel="noopener" target="_blank">${escapeHtml(ctx.t('articulos.ver_fuente'))}</a></p></div>`;
+  }
+  const e = ctx.edicion(sc.coleccion, sc.year);
+  if (!e) return [`edición inexistente: ${sc.coleccion}/${sc.year}`];
+  return `<a href="${escapeHtml(e.href)}">${escapeHtml(e.label)}</a>`;
+}
+
+/**
+ * Renders an article body to HTML. Throws ArticuloError listing every problem as `<file>:<line>: <reason>`;
+ * `lineOffset` is the header's line count, so lines match the file.
+ */
+export function renderArticulo(body: string, file: string, ctx: ArchivoCtx, lineOffset = 0): string {
+  const problems: string[] = [];
+  const cards: string[] = [];
+  const src = eachLine(body, (line, i, fenced) => {
+    if (fenced) return line;
+    const at = `${file}:${i + 1 + lineOffset}`;
+    const whole = /^\s*\[\[([^\]]*)\]\]\s*$/.exec(line);
+    return line.replace(SHORTCODE, (raw, inner: string) => {
+      const sc = parseShortcode(inner);
+      if (!sc) {
+        problems.push(`${at}: shortcode desconocido: ${raw}`);
+        return raw;
+      }
+      if (sc.kind !== 'edicion' && !whole) {
+        problems.push(`${at}: ${raw} debe ir solo en su línea`);
+        return raw;
+      }
+      const html = cardHtml(sc, ctx);
+      if (Array.isArray(html)) {
+        problems.push(...html.map((r) => `${at}: ${r}`));
+        return raw;
+      }
+      cards.push(html);
+      return `<!--art:${cards.length - 1}-->`;
+    });
+  });
+  if (problems.length) throw new ArticuloError(problems);
+  const html = marked.parse(src, { async: false, gfm: true }) as string;
+  return html
+    .replace(/<p>\s*<!--art:(\d+)-->\s*<\/p>/g, (_, n) => cards[Number(n)])
+    .replace(/<!--art:(\d+)-->/g, (_, n) => cards[Number(n)]);
+}
+
+/** Words ÷ 200, rounded up, at least 1. */
+export function readingMinutes(body: string): number {
+  const words = body.split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.ceil(words / 200));
+}

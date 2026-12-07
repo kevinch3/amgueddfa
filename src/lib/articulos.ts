@@ -4,7 +4,8 @@
  * so it is unit-tested without Astro. src/lib/articulos-data.ts wires the real lookups.
  *
  * The body is Markdown with archive shortcodes. Shortcodes are taken out before Markdown parsing
- * (GFM autolinking would mangle a `fuente` URL) as <!--art:N--> placeholders, and put back as HTML.
+ * (GFM autolinking would mangle a `fuente` URL) as private-use-character placeholders, which Markdown
+ * keeps inline (an HTML comment at a line start would open a raw HTML block), and put back as HTML.
  */
 import { marked } from 'marked';
 
@@ -79,6 +80,9 @@ export function parseShortcode(inner: string): Shortcode | null {
 }
 
 const SHORTCODE = /\[\[([^\]]*)\]\]/g;
+/** Placeholder delimiters: private-use characters no author types. */
+const PH_OPEN = '\uE000';
+const PH_CLOSE = '\uE001';
 const FENCE = /^\s{0,3}(`{3,}|~{3,})/;
 
 /** Calls fn(line, index, insideFence) for every line, tracking ``` / ~~~ fences. */
@@ -136,7 +140,8 @@ export function renderArticulo(body: string, file: string, ctx: ArchivoCtx, line
     if (fenced) return line;
     const at = `${file}:${i + 1 + lineOffset}`;
     const whole = /^\s*\[\[([^\]]*)\]\]\s*$/.exec(line);
-    return line.replace(SHORTCODE, (raw, inner: string) => {
+    const before = problems.length;
+    const replaced = line.replace(SHORTCODE, (raw, inner: string) => {
       const sc = parseShortcode(inner);
       if (!sc) {
         problems.push(`${at}: shortcode desconocido: ${raw}`);
@@ -152,14 +157,17 @@ export function renderArticulo(body: string, file: string, ctx: ArchivoCtx, line
         return raw;
       }
       cards.push(html);
-      return `<!--art:${cards.length - 1}-->`;
+      return `${PH_OPEN}${cards.length - 1}${PH_CLOSE}`;
     });
+    // Whatever still opens or closes a shortcode was not one: unclosed, or broken by a ] inside.
+    if (problems.length === before && /\[\[|\]\]/.test(replaced)) problems.push(`${at}: shortcode sin cerrar o con corchetes adentro`);
+    return replaced;
   });
   if (problems.length) throw new ArticuloError(problems);
   const html = marked.parse(src, { async: false, gfm: true }) as string;
   return html
-    .replace(/<p>\s*<!--art:(\d+)-->\s*<\/p>/g, (_, n) => cards[Number(n)])
-    .replace(/<!--art:(\d+)-->/g, (_, n) => cards[Number(n)]);
+    .replace(new RegExp(`<p>\\s*${PH_OPEN}(\\d+)${PH_CLOSE}\\s*</p>`, 'g'), (_, n) => cards[Number(n)])
+    .replace(new RegExp(`${PH_OPEN}(\\d+)${PH_CLOSE}`, 'g'), (_, n) => cards[Number(n)]);
 }
 
 /** Words ÷ 200, rounded up, at least 1. */
@@ -212,7 +220,7 @@ export function agrupar(list: Articulo[], includeDrafts: boolean): Grupo[] {
     const [original] = originals;
     if (original.data.borrador && !includeDrafts) continue;
     const translations: Partial<Record<Lang, Articulo>> = {};
-    for (const a of files) if (a !== original) translations[a.lang] = a;
+    for (const a of files) if (a !== original && (includeDrafts || !a.data.borrador)) translations[a.lang] = a;
     out.push({ slug, original, translations });
   }
   return out.sort((x, y) => y.original.data.fecha.getTime() - x.original.data.fecha.getTime());

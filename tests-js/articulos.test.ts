@@ -130,3 +130,22 @@ describe('articulos: error lines match the file', () => {
     expect(lineasAntesDelCuerpo('sin encabezado', 'otro')).toBe(0);
   });
 });
+
+describe('articulos: final review fixes', () => {
+  it('an edicion at the start of a line stays in its paragraph, markdown processed', () => {
+    const html = renderArticulo('[[edicion:chubut/1954]] fue *muy* importante\ny siguió.', 'x.md', ctx);
+    expect(html).toContain('<p><a href="/eisteddfod/chubut/1954/">Eisteddfod del Chubut 1954</a> fue <em>muy</em> importante');
+    expect(html).not.toContain('<!--');
+  });
+
+  it('an unclosed or bracket-broken shortcode is an error, not literal text', () => {
+    expect(() => renderArticulo('[[item:aaaaaaaaaaaa]', 'x.md', ctx)).toThrow(/x\.md:1: .*sin cerrar/);
+    expect(() => renderArticulo('[[fuente:https://x.org | Recorte [sic] del diario]]', 'x.md', ctx)).toThrow(/x\.md:1:/);
+  });
+
+  it('a draft translation is left out unless drafts are included', () => {
+    const list = [A('a', { periodo: { desde: 1, hasta: 2 } }), A('a', { traducidoDe: 'es', borrador: true }, 'cy')];
+    expect(agrupar(list, false)[0].translations.cy).toBeUndefined();
+    expect(agrupar(list, true)[0].translations.cy?.lang).toBe('cy');
+  });
+});

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { canResend, currentProfile, handleLinkCallback, linkCallback, rememberLanguage, sendCode, setDisplayName, setProfilePlace, signOut, verifyCode, _resetInflight } from '../src/lib/auth';
+import { canResend, currentProfile, googleLocale, handleLinkCallback, linkCallback, makeNonce, rememberLanguage, sendCode, setDisplayName, setProfilePlace, signInWithGoogle, signInWithGoogleToken, signOut, suggestedName, verifyCode, _resetInflight } from '../src/lib/auth';
 
 function apiErr(code: string | undefined, status: number, name = 'AuthApiError') {
   return Object.assign(new Error(code ?? 'err'), { __isAuthError: true, name, code, status });
@@ -8,6 +8,7 @@ function apiErr(code: string | undefined, status: number, name = 'AuthApiError')
 function fakeClient(overrides: Record<string, any> = {}) {
   const calls: Record<string, any[]> = { signInWithOtp: [], verifyOtp: [], rpc: [], signOut: [] };
   const auth = {
+    signInWithOAuth: async (a: any) => { (calls.oauth ??= []).push(a); return overrides.signInWithOAuth?.(a) ?? { data: { url: 'https://x.supabase.co/auth/v1/authorize' }, error: null }; },
     signInWithOtp: async (a: any) => { calls.signInWithOtp.push(a); return overrides.signInWithOtp?.(a) ?? { data: {}, error: null }; },
     verifyOtp: async (a: any) => { calls.verifyOtp.push(a); return overrides.verifyOtp?.(a) ?? { data: {}, error: null }; },
     initialize: async () => overrides.initialize?.() ?? { error: null },
@@ -330,5 +331,109 @@ describe('the account remembers its language for sign-in emails', () => {
     s = session(null);
     expect(await rememberLanguage(s.client, 'fr')).toBe(false);
     expect(await rememberLanguage(null, 'fr')).toBe(false);
+  });
+});
+
+describe('signInWithGoogle', () => {
+  const loc = { origin: 'https://amgueddfa.org', search: '?volver=%2Feisteddfod%2F1965%2F' };
+
+  it('asks Supabase for Google, coming back to /ingresar/ with volver and via=google', async () => {
+    const { client, calls } = fakeClient();
+    expect(await signInWithGoogle(client, loc)).toEqual({ ok: true });
+    expect(calls.oauth).toHaveLength(1);
+    const o = calls.oauth[0];
+    expect(o.provider).toBe('google');
+    const back = new URL(o.options.redirectTo);
+    expect(back.origin + back.pathname).toBe('https://amgueddfa.org/ingresar/');
+    expect(back.searchParams.get('volver')).toBe('/eisteddfod/1965/');
+    expect(back.searchParams.get('via')).toBe('google');
+    expect(o.options.queryParams).toEqual({ prompt: 'select_account' });
+  });
+
+  it('reports offline without a client, and maps a refusal', async () => {
+    expect(await signInWithGoogle(null, loc)).toEqual({ ok: false, key: 'estado.sin_conexion' });
+    const { client } = fakeClient({ signInWithOAuth: () => ({ data: {}, error: apiErr('validation_failed', 400) }) });
+    expect(await signInWithGoogle(client, loc)).toEqual({ ok: false, key: 'auth.error.google' });
+  });
+});
+
+describe('linkCallback after Google (via=google)', () => {
+  const O = 'https://amgueddfa.org/ingresar/';
+
+  it('a cancelled Google consent says so, not "the link expired"', () => {
+    const r = linkCallback(`${O}?volver=%2Fx%2F&via=google&error=access_denied&error_description=The+user+denied`);
+    expect(r).toEqual({ code: null, key: 'auth.error.google_cancelado', clean: '/ingresar/?volver=%2Fx%2F' });
+  });
+
+  it('any other Google error is a Google error', () => {
+    expect(linkCallback(`${O}?via=google&error=server_error&error_description=Unable+to+exchange`).key).toBe('auth.error.google');
+  });
+
+  it('strips via with the code', () => {
+    expect(linkCallback(`${O}?via=google&code=abc`)).toEqual({ code: 'abc', key: null, clean: '/ingresar/', google: true });
+  });
+
+  it('via alone (no code, no error) is a plain load', () => {
+    expect(linkCallback(`${O}?via=google`)).toEqual({ code: null, key: null, clean: null });
+  });
+
+  it('a missing verifier after Google is a Google error, not "another browser"', async () => {
+    const hist = { state: null, replaceState: () => {} };
+    const { client } = fakeClient({
+      exchangeCodeForSession: () => ({ data: {}, error: Object.assign(new Error('x'), { name: 'AuthPKCECodeVerifierMissingError', code: 'pkce_code_verifier_not_found', status: 400 }) }),
+    });
+    expect(await handleLinkCallback(`${O}?via=google&code=abc`, hist, client)).toEqual({ handled: true, result: { ok: false, key: 'auth.error.google' } });
+  });
+});
+
+describe('suggestedName (public name prefilled from a Google account)', () => {
+  it('takes the first name only', () => {
+    expect(suggestedName({ full_name: 'Gwenllian Jones Roberts' })).toBe('Gwenllian');
+    expect(suggestedName({ name: '  Eluned   Morgan ' })).toBe('Eluned');
+  });
+  it('leaves it empty when there is nothing usable', () => {
+    expect(suggestedName({})).toBe('');
+    expect(suggestedName(null)).toBe('');
+    expect(suggestedName({ full_name: 'Li Wei' })).toBe(''); // under 3 characters
+    expect(suggestedName({ full_name: 'x'.repeat(31) })).toBe('');
+  });
+});
+
+describe('Google button on our page (signInWithIdToken)', () => {
+  it('maps the site language to Google\'s', () => {
+    expect(googleLocale('es-AR')).toBe('es-419');
+    expect(googleLocale('cy-AR')).toBe('cy');
+    expect(googleLocale('en-GB')).toBe('en-GB');
+    expect(googleLocale('zh-Hans')).toBe('zh-CN');
+    expect(googleLocale('fr')).toBe('fr');
+  });
+
+  it('makes a fresh nonce and its SHA-256 (hex) for Google', async () => {
+    const a = await makeNonce();
+    const b = await makeNonce();
+    expect(a.raw).not.toBe(b.raw);
+    expect(a.raw.length).toBeGreaterThanOrEqual(32);
+    const bytes = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(a.raw)));
+    expect(a.hashed).toBe([...bytes].map((x) => x.toString(16).padStart(2, '0')).join(''));
+  });
+
+  it('hands Google\'s token and the raw nonce to Supabase', async () => {
+    const seen: any[] = [];
+    const { client } = fakeClient();
+    client.auth.signInWithIdToken = async (a: any) => { seen.push(a); return { data: {}, error: null }; };
+    expect(await signInWithGoogleToken('jwt.abc', 'raw-nonce', client)).toEqual({ ok: true });
+    expect(seen).toEqual([{ provider: 'google', token: 'jwt.abc', nonce: 'raw-nonce' }]);
+  });
+
+  it('maps failures', async () => {
+    const { client } = fakeClient();
+    expect(await signInWithGoogleToken('', 'n', client)).toEqual({ ok: false, key: 'auth.error.google' });
+    expect(await signInWithGoogleToken('t', 'n', null)).toEqual({ ok: false, key: 'estado.sin_conexion' });
+    client.auth.signInWithIdToken = async () => ({ data: {}, error: apiErr('bad_jwt', 400) });
+    expect(await signInWithGoogleToken('t', 'n', client)).toEqual({ ok: false, key: 'auth.error.google' });
+    client.auth.signInWithIdToken = async () => ({ data: {}, error: apiErr('over_request_rate_limit', 429) });
+    expect(await signInWithGoogleToken('t', 'n', client)).toEqual({ ok: false, key: 'auth.error.demasiados' });
+    client.auth.signInWithIdToken = async () => { throw new TypeError('fetch failed'); };
+    expect(await signInWithGoogleToken('t', 'n', client)).toEqual({ ok: false, key: 'estado.sin_conexion' });
   });
 });

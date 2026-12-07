@@ -32,6 +32,8 @@ describe('the pages of a document photographed in several images', () => {
   it('an item that is alone keeps its own pages, and a restricted one shows none', () => {
     const alone = allItems().find((i) => isPublic(i) && i.pages > 1 && (transcriptionDoc(i.id)?.items.length ?? 1) === 1)!;
     expect(documentPages(alone).map((p) => p.n)).toEqual(alone.page_paths.map((_, k) => k + 1));
-    expect(documentPages(byId.get('754ddafad9e3')!)).toEqual([]);
+    const restricted = allItems().find((i) => !isPublic(i) && i.pages > 0)!;
+    expect(restricted).toBeTruthy();
+    expect(documentPages(restricted)).toEqual([]);
   });
 });

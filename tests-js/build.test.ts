@@ -172,12 +172,12 @@ describe('static build', () => {
   });
 
   it('a document filed as several images is read as one run of pages from any of them', () => {
-    const ids = ['65a7ca076a8a', '7338abc7d1fd', 'f50b80faa5fb']; // Dolavon 1985: cover and two spreads
+    const ids = ['65a7ca076a8a', '7338abc7d1fd', 'f50b80faa5fb', '754ddafad9e3', '7422abadd75f']; // Dolavon 1985: cover, two spreads, two text pages
     for (const id of ids) {
       const html = read(`item/${id}/index.html`);
       const links = html.match(/<a[^>]*class="page-btn"[^>]*>/g) ?? [];
       expect(links.map((a) => /media\/([0-9a-f]{12})\//.exec(a)?.[1]), id).toEqual(ids);
-      expect(html).toContain('3/3');
+      expect(html).toContain('5/5');
     }
     expect(read(`item/${ids[1]}/index.html`)).toContain('data-here');
     expect(read(`item/${ids[0]}/index.html`)).not.toContain('data-here');

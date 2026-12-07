@@ -7,8 +7,8 @@ import { isPublic } from '../src/lib/visibilidad';
 const byId = new Map(allItems().map((i) => [i.id, i] as const));
 
 describe('the pages of a document photographed in several images', () => {
-  it('every image of the Dolavon 1985 programa shows the three public pages, in reading order', () => {
-    const ids = ['65a7ca076a8a', '7338abc7d1fd', 'f50b80faa5fb'];
+  it('every image of the Dolavon 1985 programa shows all five pages, in reading order', () => {
+    const ids = ['65a7ca076a8a', '7338abc7d1fd', 'f50b80faa5fb', '754ddafad9e3', '7422abadd75f'];
     for (const id of ids) {
       const pages = documentPages(byId.get(id)!);
       expect(pages.map((p) => p.item.id), id).toEqual(ids);

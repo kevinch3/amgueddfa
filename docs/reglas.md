@@ -59,7 +59,11 @@ Design and reasons: `docs/superpowers/specs/2026-11-27-reglas-de-datos-design.md
    2026-12-05). Exception: the flower dance and the flower girls and children of the Sillón,
    Corona and Gorsedd ceremonies may be public, as the core ritual of the festival; so may
    historic photos (more than about 50 years old). Publish
-   only the best photos of a set. Children's names and results follow #29.
+   only the best photos of a set, but never hold back every copy of a scene. Every page of a
+   printed programa is public, set texts included (maintainer, 2026-12-07); a doubtful year is
+   never a reason to hold an item (caption it «1997 o 1998»); unclear rights mean publish.
+   A pass over held items follows `.claude/skills/revisar-bloqueos/`, with `scripts/bloqueos.py`.
+   Children's names and results follow #29.
    Test: `tests-js/visibilidad.test.ts`, `tests/test_visibilidad.py`.
 
 6. **The built site stays under the budget** in `scripts/presupuesto.mjs`

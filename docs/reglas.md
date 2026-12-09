@@ -88,7 +88,8 @@ Design and reasons: `docs/superpowers/specs/2026-11-27-reglas-de-datos-design.md
 
 A newspaper or magazine is a collection with `"grupo": "prensa"` and `"forma": "numeros"`:
 one record per dated issue (`tipo: prensa`, `fecha` with month and day, `numero` = its
-address, the date, with `-2` for a second issue of the same day). Each issue is a folder
+address, the date, with `-2` for a second issue of the same day; its id comes from its
+collection and address, so a page also filed as a document under an edition keeps its own). Each issue is a folder
 under the collection's `carpeta` with its page images and a `numero.json`
 (`scripts/prensa/numero.py`); the catalog builder reads those, not `SOURCES.tsv`, and
 makes one readable image per page (2000 px). The text of an issue is one file,

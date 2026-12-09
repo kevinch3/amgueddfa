@@ -35,6 +35,7 @@ def test_an_issue_is_one_record_with_its_day_and_pages(tmp_path):
     assert [(i.numero, i.title, len(i.src_pages)) for i in items] == [
         ("1913-11-28", "Y Drafod 1913-11-28", 3), ("1913-11-28-2", "Y Drafod 1913-11-28 (2)", 2)]
     it = items[0]
+    assert it.id == numero.issue_id("y-drafod", "1913-11-28") and len({i.id for i in items}) == 2
     assert (it.coleccion, it.tipo, it.year, it.month, it.day) == ("y-drafod", "prensa", 1913, 11, 28)
     assert it.source_label == "Papurau Newydd Cymru" and it.src_path == it.src_pages[0]
     rec = as_record(it)
@@ -105,3 +106,17 @@ def test_second_issue_of_a_day_gets_its_own_address(tmp_path):
         (d / "articles.json").write_text("{}")
     assert [(f.name, n) for f, _, n in importar.issues(store)] == [
         ("1913-11-28_100", "1913-11-28"), ("1913-11-28_200", "1913-11-28-2"), ("1913-12-05_300", "1913-12-05")]
+
+
+def test_a_private_issue_gets_no_derivatives(tmp_path):
+    from datetime import date
+    from scripts.catalog.visibilidad import apply_visibility, sin_derivados
+    issue(tmp_path, "1913-11-28", "a", 2)
+    it = scan.scan_numeros(tmp_path)[0]
+    doc = scan.Item(id="x", coleccion="chubut", year=1990, undated=False, tipo="resultados", title="t", formato="image", src_path="a.jpg", restricted=True)
+    apply_visibility([it, doc], {}, date(2026, 12, 9))
+    it.visibilidad = "privado"  # as the collection is until it opens
+    assert sin_derivados(it)
+    assert not sin_derivados(doc)  # a held document keeps its admin-only copy
+    it.visibilidad = "publico"
+    assert not sin_derivados(it)

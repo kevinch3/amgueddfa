@@ -26,6 +26,7 @@ image) or `revisado` (checked by a person).
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from dataclasses import dataclass, field
@@ -48,6 +49,13 @@ class Articulo:
     lang: str = "cy"
     fuente: str = ""
     ediciones: list[str] = field(default_factory=list)  # "chubut/1913"
+
+
+def issue_id(coleccion: str, numero: str) -> str:
+    """An issue's catalog id: from its collection and address, not from a file. A page of it may
+    also be filed as a document of its own (an Eisteddfod article under its edition), and a
+    document's id is its file's hash; the two must not meet."""
+    return hashlib.sha256(f"prensa:{coleccion}:{numero}".encode()).hexdigest()[:12]
 
 
 def parse_numero(numero: str) -> tuple[date, int]:

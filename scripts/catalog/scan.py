@@ -257,7 +257,7 @@ def scan_numeros(archive: Path) -> list[Item]:
             pages = [(folder / p["archivo"]).relative_to(archive).as_posix() for p in d["paginas"]]
             url, label = _source(d.get("fuente_url") or (f"Aporte de {d['prestador']}" if d.get("prestador") else ""))
             out.append(Item(
-                id=hashlib.sha256((archive / pages[0]).read_bytes()).hexdigest()[:12],
+                id=prensa.issue_id(col["id"], d["numero"]),
                 coleccion=col["id"], year=day.year, undated=False, tipo="prensa",
                 title=f"{d['titulo']} {d['fecha']}" + (f" ({nth})" if nth > 1 else ""), formato="image",
                 src_path=pages[0], src_pages=pages, source_url=url, source_label=label,
@@ -311,7 +311,7 @@ def scan(archive: Path, restricted_extra: set[str]) -> list[Item]:
         )
     for it in scan_numeros(archive):
         if it.id in by_id:
-            raise ValueError(f"issue page already filed as a document: {it.src_path} = {by_id[it.id].src_path}")
+            raise ValueError(f"issue id collides with a document: {it.src_path} = {by_id[it.id].src_path}")
         by_id[it.id] = it
     items = list(by_id.values())
     for it in items:

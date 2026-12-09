@@ -229,7 +229,8 @@
         "licencia": "desconocido",
         "titular": "Llyfrgell Genedlaethol Cymru, Papurau Newydd Cymru"
       },
-      "visibilidad_por_defecto": "privado"
+      "visibilidad_por_defecto": "publico",
+      "abierta": "2026-12-09"
     }
   ]
 }

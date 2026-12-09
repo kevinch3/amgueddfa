@@ -84,6 +84,19 @@ Design and reasons: `docs/superpowers/specs/2026-11-27-reglas-de-datos-design.md
 2. Add its name to `festivales` and `festivales_cy` in all 7 files of `src/i18n/`.
 3. Run `npm test` and `python3 -m pytest tests`.
 
+### A press collection
+
+A newspaper or magazine is a collection with `"grupo": "prensa"` and `"forma": "numeros"`:
+one record per dated issue (`tipo: prensa`, `fecha` with month and day, `numero` = its
+address, the date, with `-2` for a second issue of the same day). Each issue is a folder
+under the collection's `carpeta` with its page images and a `numero.json`
+(`scripts/prensa/numero.py`); the catalog builder reads those, not `SOURCES.tsv`, and
+makes one readable image per page (2000 px). The text of an issue is one file,
+`src/data/prensa/<coleccion>/<YYYY>/<numero>.md`: a section per article, each with its
+page, kind, language and state (`ocr`, `transcrito`, `revisado`). A paper copy lent by
+someone names them in `prestador`. `scripts/prensa/importar.py` builds both from a run
+preserved from the National Library of Wales. Test: `tests/test_prensa.py`.
+
 ### A festival from another country
 
 Eisteddfodau outside Patagonia are gathered by country on «Eisteddfodau en el mundo»

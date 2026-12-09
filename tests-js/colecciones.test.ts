@@ -75,6 +75,15 @@ describe('collection list', () => {
     expect(url('chubut/1937/', 'es')).toBe('/eisteddfod/chubut/1937/');
   });
 
+  it('a press collection lives under /prensa/, and is not one of the festivals', () => {
+    expect(coleccion('y-drafod')).toMatchObject({ grupo: 'prensa', forma: 'numeros', tipos: ['prensa'] });
+    expect(FESTIVAL_IDS).not.toContain('y-drafod');
+    expect(EISTEDDFOD_SEGMENTS.has('y-drafod')).toBe(false);
+    expect(url('y-drafod/', 'es')).toBe('/prensa/y-drafod/');
+    expect(url('y-drafod/1913/', 'cy')).toBe('/cy/prensa/y-drafod/1913/');
+    expect(url('prensa/', 'es')).toBe('/prensa/');
+  });
+
   it('year bounds: never a fixed last year, a floor per collection (#257)', () => {
     expect(yearMax(new Date('2027-01-01T12:00:00Z'))).toBe(2028);
     expect(YEAR_MAX).toBe(new Date().getFullYear() + 1);

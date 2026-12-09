@@ -82,7 +82,8 @@
     "mimosa": "马德林港 Mimosa 艺术节",
     "trevelin": "特雷韦林艺术节",
     "otros": "其他艺术节",
-    "mundo": "世界各地的艾斯特福德"
+    "mundo": "世界各地的艾斯特福德",
+    "y-drafod": "Y Drafod"
   },
   "festivales_cy": {
     "chubut": "Eisteddfod y Wladfa",
@@ -92,7 +93,8 @@
     "mimosa": "Eisteddfod Mimosa Porth Madryn",
     "trevelin": "Eisteddfod Trevelin",
     "otros": "Eisteddfodau eraill",
-    "mundo": "Eisteddfodau'r byd"
+    "mundo": "Eisteddfodau'r byd",
+    "y-drafod": "Y Drafod"
   },
   "comun": {
     "n_documentos": "{n} 份文献",

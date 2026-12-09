@@ -82,7 +82,8 @@
     "mimosa": "Eisteddfod Mimosa di Porth Madryn",
     "trevelin": "Eisteddfod di Trevelin",
     "otros": "Altri eisteddfodau",
-    "mundo": "Eisteddfodau nel mondo"
+    "mundo": "Eisteddfodau nel mondo",
+    "y-drafod": "Y Drafod"
   },
   "festivales_cy": {
     "chubut": "Eisteddfod y Wladfa",
@@ -92,7 +93,8 @@
     "mimosa": "Eisteddfod Mimosa Porth Madryn",
     "trevelin": "Eisteddfod Trevelin",
     "otros": "Eisteddfodau eraill",
-    "mundo": "Eisteddfodau'r byd"
+    "mundo": "Eisteddfodau'r byd",
+    "y-drafod": "Y Drafod"
   },
   "comun": {
     "n_documentos": "{n} documenti",

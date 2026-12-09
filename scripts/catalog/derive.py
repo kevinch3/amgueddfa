@@ -14,6 +14,8 @@ from PIL import Image, ImageOps
 from .model import Item
 
 PAGE_LONG, PAGE_Q = 1200, 70
+# A newspaper page is dense small type: unreadable at 1200 px (the press, docs/reglas.md).
+PRESS_LONG = 2000
 THUMB_LONG, THUMB_Q = 320, 60
 PDF_DPI = 110
 EXCERPT_LEN = 600
@@ -220,7 +222,26 @@ def derive(item: Item, archive: Path, out_root: Path) -> Item:
     if item.restricted:  # captions of restricted items may name participants
         item.note_public = ""
 
-    if item.formato == "image":
+    if item.src_pages:  # a dated issue: one image per page, in order
+        thumb = out / "thumb.webp"
+        srcs = [archive / s for s in item.src_pages]
+        pages = [out / f"p{n:02d}.webp" for n in range(1, len(srcs) + 1)]
+        stale = _pages_on_disk(out) != pages or not all(_fresh([pg], s) for pg, s in zip(pages, srcs)) or not _fresh([thumb], srcs[0])
+        if stale:
+            tmp = out_root / f".tmp-{item.id}"
+            shutil.rmtree(tmp, ignore_errors=True)
+            tmp.mkdir(parents=True)
+            try:
+                for n, s in enumerate(srcs, 1):
+                    with Image.open(s) as im:
+                        _save(im, tmp / f"p{n:02d}.webp", PRESS_LONG, PAGE_Q)
+                        if n == 1:
+                            _save(im, tmp / "thumb.webp", THUMB_LONG, THUMB_Q)
+                shutil.rmtree(out, ignore_errors=True)
+                tmp.rename(out)
+            finally:
+                shutil.rmtree(tmp, ignore_errors=True)
+    elif item.formato == "image":
         thumb, page = out / "thumb.webp", out / "p01.webp"
         if not _fresh([thumb, page], src):
             tmp = out_root / f".tmp-{item.id}"

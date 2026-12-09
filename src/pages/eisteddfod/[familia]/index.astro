@@ -1,15 +1,31 @@
 ---
-// «Otros eisteddfodau»: one page that gathers the small festivals (towns, schools, chapels).
+// A group page: «Otros eisteddfodau» gathers the small festivals (towns, schools, chapels),
+// a country page gathers the festivals of one country outside Patagonia.
 // Each member keeps its own collection id, years and facts; this page only lists them.
 import Base from '../../../layouts/Base.astro';
 import { editionItems, festivals, firstMaterialYear, items, thumbUrl, yearRange } from '../../../lib/catalog';
-import { miembros } from '../../../lib/colecciones';
+import { FAMILIA_LIST, miembros, paises, type Familia } from '../../../lib/colecciones';
 import { t } from '../../../lib/i18n';
 import { url } from '../../../lib/paths';
 import { docCount } from '../../../lib/site';
 
-const FAMILIA = 'otros';
-const ids = new Set(miembros(FAMILIA));
+export function getStaticPaths() {
+  // A group with no member yet has no page.
+  const pages = FAMILIA_LIST.filter((f) => miembros(f.id).length > 0).map((f) => ({ params: { familia: f.id }, props: { fam: f as Familia | null } }));
+  // «Eisteddfodau en el mundo» lists the country pages; it exists once a country has a festival.
+  return paises().length > 0 ? [...pages, { params: { familia: 'mundo' }, props: { fam: null } }] : pages;
+}
+
+const { fam } = Astro.props as { fam: Familia | null };
+const FAMILIA = fam?.id ?? 'mundo';
+const esPais = fam?.clase === 'pais';
+const ids = new Set(fam ? miembros(FAMILIA) : []);
+const countries = fam ? [] : paises().map((p) => ({
+  id: p.id,
+  name: t(`festivales.${p.id}`),
+  nameCy: t(`festivales_cy.${p.id}`),
+  members: festivals().filter((f) => miembros(p.id).includes(f.slug)),
+}));
 const rows = festivals()
   .filter((f) => ids.has(f.slug))
   .map((f) => {
@@ -20,20 +36,37 @@ const rows = festivals()
     return { ...f, since: firstMaterialYear(f.slug), years, n: docs.length, thumb };
   })
   .sort((a, b) => a.name.localeCompare(b.name));
-const name = t(`festivales.${FAMILIA}`);
+const name = fam ? t(`festivales.${FAMILIA}`) : t('festivales.mundo');
+const nameCy = fam ? t(`festivales_cy.${FAMILIA}`) : t('festivales_cy.mundo');
+const intro = !fam ? t('mundo.intro') : esPais ? t('mundo.intro_pais', { pais: name }) : t(`${FAMILIA}.intro`);
+const mundo = esPais;
 ---
-<Base title={name} description={t('otros.intro')}>
+<Base title={name} description={intro}>
   <nav class="crumbs" aria-label={t('comun.miga')} data-pagefind-ignore="all">
     <ol>
       <li><a href={url('/')}>{t('nav.inicio')}</a></li>
+      {mundo && <li><a href={url('mundo/')}>{t('festivales.mundo')}</a></li>}
       <li aria-current="page">{name}</li>
     </ol>
   </nav>
   <header class="cover">
     <h1 class="cartel">{name}</h1>
-    <p class="cy" lang="cy"><em>{t(`festivales_cy.${FAMILIA}`)}</em></p>
-    <p>{t('otros.intro')}</p>
+    <p class="cy" lang="cy"><em>{nameCy}</em></p>
+    <p>{intro}</p>
   </header>
+  {countries.length > 0 && (
+    <ul class="otros-lista">
+      {countries.map((c) => (
+        <li class="otros-fila">
+          <div>
+            <h2><a href={url(`${c.id}/`)}>{c.name}</a></h2>
+            {c.nameCy !== c.name && <p class="cy small" lang="cy">{c.nameCy}</p>}
+            <p class="small">{c.members.map((m, i) => <>{i > 0 && ' · '}<a href={url(`${m.slug}/`)}>{m.name}</a></>)}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  )}
   <ul class="otros-lista">
     {rows.map((r) => (
       <li class="otros-fila">

@@ -81,7 +81,8 @@
     "juventud": "Eisteddfod yr Ieuenctid",
     "mimosa": "Eisteddfod Mimosa Porth Madryn",
     "trevelin": "Eisteddfod Trevelin",
-    "otros": "Eisteddfodau eraill"
+    "otros": "Eisteddfodau eraill",
+    "mundo": "Eisteddfodau'r byd"
   },
   "festivales_cy": {
     "chubut": "Eisteddfod y Wladfa",
@@ -90,7 +91,8 @@
     "juventud": "Eisteddfod yr Ieuenctid",
     "mimosa": "Eisteddfod Mimosa Porth Madryn",
     "trevelin": "Eisteddfod Trevelin",
-    "otros": "Eisteddfodau eraill"
+    "otros": "Eisteddfodau eraill",
+    "mundo": "Eisteddfodau'r byd"
   },
   "comun": {
     "n_documentos": "{n} o ddogfennau",
@@ -1284,6 +1286,10 @@
   },
   "otros": {
     "intro": "Gwyliau llai trefi, ysgolion a chapeli, wedi'u casglu ar un dudalen: y cyrddau cystadleuol. Mae gan bob un ei flynyddoedd a'i ddogfennau ei hun."
+  },
+  "mundo": {
+    "intro": "Eisteddfodau'r cymunedau Cymreig y tu allan i Batagonia, fesul gwlad. Mae gan bob gŵyl ei blynyddoedd a'i dogfennau ei hun.",
+    "intro_pais": "Eisteddfodau {pais}. Mae gan bob gŵyl ei blynyddoedd a'i dogfennau ei hun."
   },
   "articulos": {
     "titulo": "Erthyglau",

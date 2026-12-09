@@ -84,5 +84,16 @@ Design and reasons: `docs/superpowers/specs/2026-11-27-reglas-de-datos-design.md
 2. Add its name to `festivales` and `festivales_cy` in all 7 files of `src/i18n/`.
 3. Run `npm test` and `python3 -m pytest tests`.
 
+### A festival from another country
+
+Eisteddfodau outside Patagonia are gathered by country on «Eisteddfodau en el mundo»
+(`/eisteddfod/mundo/`, one block on the archive home; both appear once a country has a
+festival). A country is a group page: an entry in `familias` of `colecciones.json`
+(`{ "id": "australia", "clase": "pais", "pais": "AU" }`) with its name in the 7 languages
+(`festivales.<id>`, `festivales_cy.<id>`). Each festival is its own collection with
+`"familia": "<country id>"`, its own `pais`, `region`, `idiomas` and `desde`, default
+`privado`, and a migration with its `colecciones` row and badge. Its pages live at
+`/eisteddfod/<country>/<id>/<year>/`. Test: `tests-js/otros.test.ts`.
+
 A new browsing form (other than `ediciones` and `numeros`) or a new group is the only
 part that needs new pages.

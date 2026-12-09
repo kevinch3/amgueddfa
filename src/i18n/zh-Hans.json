@@ -81,7 +81,8 @@
     "juventud": "青年艺术节",
     "mimosa": "马德林港 Mimosa 艺术节",
     "trevelin": "特雷韦林艺术节",
-    "otros": "其他艺术节"
+    "otros": "其他艺术节",
+    "mundo": "世界各地的艾斯特福德"
   },
   "festivales_cy": {
     "chubut": "Eisteddfod y Wladfa",
@@ -90,7 +91,8 @@
     "juventud": "Eisteddfod yr Ieuenctid",
     "mimosa": "Eisteddfod Mimosa Porth Madryn",
     "trevelin": "Eisteddfod Trevelin",
-    "otros": "Eisteddfodau eraill"
+    "otros": "Eisteddfodau eraill",
+    "mundo": "Eisteddfodau'r byd"
   },
   "comun": {
     "n_documentos": "{n} 份文献",
@@ -1284,6 +1286,10 @@
   },
   "otros": {
     "intro": "城镇、学校和小教堂的小型艺术节汇集于此页，即“Cwrdd Cystadleuol”（比赛聚会）。每个都有自己的年份和文献。"
+  },
+  "mundo": {
+    "intro": "巴塔哥尼亚以外威尔士社群的艾斯特福德，按国家汇集。每个节庆都有自己的年份和文献。",
+    "intro_pais": "{pais}的艾斯特福德。每个节庆都有自己的年份和文献。"
   },
   "articulos": {
     "titulo": "文章",

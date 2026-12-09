@@ -74,9 +74,6 @@ export function editionCatalogState(f: FestivalSlug, year: number): EditionState
   return catalogState(editionItems(f, year));
 }
 
-/** Earliest year anyone may document: bounds the contribution form, not the timelines. */
-export const YEAR_FLOOR = 1865;
-
 /** Anything with an edition, as far as the start of a timeline needs it. */
 export type DatedLike = { coleccion: string | null; year: number | null; type?: string; payload?: Record<string, any> | null };
 

@@ -2,7 +2,7 @@ import type { Fecha } from '../src/lib/types';
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
   editionState, mostWanted, pageUrls, setItems, thumbUrl, yearRange, editionItems, festivals,
-  firstMaterialYear, editionYears, YEAR_FLOOR, undocumented, editionCover, coverBox, items, allItems,
+  firstMaterialYear, editionYears, undocumented, editionCover, coverBox, items, allItems,
 } from '../src/lib/catalog';
 import type { Item } from '../src/lib/types';
 import { MEDIA_BASE, siteMedia } from '../src/lib/paths';
@@ -70,7 +70,6 @@ describe('catalog', () => {
     expect(firstMaterialYear('chubut', noise)).toBe(1990);
     expect(firstMaterialYear('mimosa', noise)).toBe(1950);
     expect(firstMaterialYear('trevelin', [])).toBeNull();
-    expect(YEAR_FLOOR).toBe(1865);
   });
 
   it('undocumented: no catalog item and no approved contribution of any type', () => {

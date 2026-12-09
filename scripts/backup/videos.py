@@ -48,12 +48,8 @@ FORMAT = 'bv*[height<=360][vcodec^=avc1]+ba[ext=m4a]/b[height<=360]/bv*[height<=
 
 # Site slugs → the archive's folder names (VIDEOS.tsv already uses the folder names).
 FOLDERS = {
-    'chubut': 'Eisteddfod_del_Chubut',
-    'dolavon': 'Eisteddfod_de_Dolavon',
-    'gaiman': 'Eisteddfod_de_Gaiman',
-    'juventud': 'Eisteddfod_de_la_Juventud',
-    'mimosa': 'Eisteddfod_Mimosa',
-    'trevelin': 'Eisteddfod_de_Trevelin',
+    c['id']: c['carpeta']
+    for c in json.loads((Path(__file__).resolve().parents[2] / 'src' / 'data' / 'colecciones.json').read_text(encoding='utf-8'))['colecciones']
 }
 CODE = re.compile(r'\[([A-Z]{2}\d{7})\]')
 INDEX_COLS = ['id', 'festival', 'year', 'kind', 'code', 'title', 'channel', 'file', 'bytes', 'duration', 'captions',

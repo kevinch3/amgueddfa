@@ -65,6 +65,9 @@ describe('edition pages outside the built range', () => {
   it('editionFromPath reads /<coleccion>/<year>/ under the site base', () => {
     expect(editionFromPath('/chubut/1930/', '/')).toEqual({ coleccion: 'chubut', year: 1930 });
     expect(editionFromPath('/museo/mimosa/1950', '/museo/')).toEqual({ coleccion: 'mimosa', year: 1950 });
+    expect(editionFromPath('/eisteddfod/chubut/1930/', '/')).toEqual({ coleccion: 'chubut', year: 1930 });
+    // A festival inside a group page (#258).
+    expect(editionFromPath('/eisteddfod/otros/dolavon/1982/', '/')).toEqual({ coleccion: 'dolavon', year: 1982 });
     expect(editionFromPath('/nada/1930/', '/')).toBeNull();
     expect(editionFromPath('/chubut/', '/')).toBeNull();
     expect(editionFromPath('/item/abc/', '/')).toBeNull();

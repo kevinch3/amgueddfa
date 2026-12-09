@@ -90,10 +90,11 @@ describe('validate', () => {
     expect(validate('upload', { file: f, tipo: 'bases', alcance: 'tapa' })).toEqual({ ok: true, payload: { tipo: 'bases' } });
   });
 
-  it('tag: needs at least one of year (1865-2026), tipo or coleccion', () => {
+  it('tag: needs at least one of year (1850 to next year), tipo or coleccion', () => {
     expect(validate('tag', {})).toEqual({ ok: false, key: 'contrib.error.etiqueta' });
-    expect(validate('tag', { year: 1864 })).toEqual({ ok: false, key: 'contrib.error.ano' });
-    expect(validate('tag', { year: 2027 })).toEqual({ ok: false, key: 'contrib.error.ano' });
+    expect(validate('tag', { year: 1849 })).toEqual({ ok: false, key: 'contrib.error.ano' });
+    expect(validate('tag', { year: new Date().getFullYear() + 2 })).toEqual({ ok: false, key: 'contrib.error.ano' });
+    expect(validate('tag', { year: new Date().getFullYear() + 1 }).ok).toBe(true);
     expect(validate('tag', { year: '1975' })).toEqual({ ok: true, payload: { year: 1975 } });
     expect(validate('tag', { tipo: 'bases', coleccion: 'mimosa' })).toEqual({ ok: true, payload: { tipo: 'bases', coleccion: 'mimosa' } });
     expect(validate('tag', { coleccion: 'gorsedd' })).toEqual({ ok: false, key: 'contrib.error.etiqueta' });

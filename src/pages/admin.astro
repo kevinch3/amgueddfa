@@ -7,6 +7,7 @@ import { editionKeys } from '../lib/admin';
 import { allItems, items } from '../lib/catalog';
 import { FESTIVALS, jsonForScript } from '../lib/contrib';
 import { t } from '../lib/i18n';
+import { YEAR_MIN } from '../lib/colecciones';
 
 const TABS = ['cola', 'mensajes', 'videos', 'cargar', 'restringidos', 'usuarios', 'estadisticas'] as const;
 const KINDS = ['upload', 'fact', 'tag', 'transcription', 'memory', 'report', 'note', 'video_text'] as const;
@@ -74,7 +75,7 @@ const data = {
             </div>
             <div class="campo">
               <label for="a-year">{t('contrib.ano_label')}</label>
-              <input id="a-year" type="number" inputmode="numeric" min="1865" max={new Date().getFullYear()} step="1" />
+              <input id="a-year" type="number" inputmode="numeric" min={YEAR_MIN} max={new Date().getFullYear()} step="1" />
             </div>
             <div class="campo">
               <label for="a-acreditar">{t('admin.acreditar')}</label>

@@ -69,6 +69,12 @@ describe('mensajes', () => {
     expect((await all()).map((r) => [r.coleccion, r.year, r.lang])).toEqual([[null, null, 'es'], [null, null, 'es'], [null, null, 'es']]);
   });
 
+  it('keeps an edition from 1850 on, the same floor as contributions (#257)', async () => {
+    await send('anon', { coleccion: 'chubut', year: 1850 });
+    await send('anon', { coleccion: 'chubut', year: 1849 });
+    expect((await all()).map((r) => r.year).sort()).toEqual([1850, null]);
+  });
+
   it('stops at 200 messages in a day, and takes more once a day has passed', async () => {
     await t.q('postgres', `insert into public.mensajes (nombre, texto) select 'Nain Jones', 'un mensaje de prueba' from generate_series(1, 200)`);
     await expect(send('anon')).rejects.toThrow(/daily_limit/);

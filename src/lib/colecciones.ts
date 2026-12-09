@@ -19,6 +19,13 @@ export interface Coleccion {
   familia?: string;
   /** Folder of the private archive its files are scanned from. */
   carpeta: string;
+  /** Where it took place or was published: ISO 3166 country code and, when it has one, the region's name. */
+  pais: string;
+  region?: string;
+  /** Languages its documents are written in, the main one first (the `lang` of its text). */
+  idiomas: string[];
+  /** Earliest year it can have material from (the contribution forms); YEAR_MIN when absent. */
+  desde?: number;
   /** Record types it uses: a subset of TIPOS. */
   tipos: string[];
   /** Winners lists are published (#29: not the children's festivals). */
@@ -78,3 +85,19 @@ export function miembros(familia: string): string[] {
 
 /** The Eisteddfod festivals that have a page of their own, in list order (the home grid, the menu). */
 export const PRINCIPALES: readonly string[] = FESTIVAL_IDS.filter((id) => !familiaDe(id));
+
+/** The document types of the Eisteddfod archive (every festival uses them), in display order: what the forms offer. */
+export const DOC_TIPOS: readonly string[] = TIPOS.filter(
+  (tp) => tp !== 'video' && FESTIVAL_IDS.length > 0 && FESTIVAL_IDS.every((id) => BY_ID.get(id)!.tipos.includes(tp)),
+);
+
+/** Earliest year any record or contribution may carry (the database checks the same). */
+export const YEAR_MIN = 1850;
+/** Latest year a contribution may carry: next year's edition is announced before it happens. */
+export function yearMax(now: Date = new Date()): number {
+  return now.getFullYear() + 1;
+}
+/** Earliest year of one collection (the Patagonian festivals start with the colony, 1865). */
+export function desdeDe(id: string): number {
+  return BY_ID.get(id)?.desde ?? YEAR_MIN;
+}

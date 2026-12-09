@@ -112,7 +112,7 @@ export function isEventEdition(f: EditionFacts): boolean {
  * An Event (cancelled when not held) when the date and place are approved; otherwise a
  * CollectionPage: the archive's material for that year, nothing more.
  */
-export function editionJsonLd(o: { name: string; year: number; url: string; image: string | null; facts: EditionFacts; description?: string }): Ld {
+export function editionJsonLd(o: { name: string; year: number; url: string; image: string | null; facts: EditionFacts; description?: string; lugar?: { pais: string; region?: string }; idiomas?: string[] }): Ld {
   if (!isEventEdition(o.facts)) {
     const page: Ld = {
       '@context': 'https://schema.org',
@@ -126,6 +126,7 @@ export function editionJsonLd(o: { name: string; year: number; url: string; imag
     if (o.image) page.image = o.image;
     return page;
   }
+  const lugar = o.lugar ?? { pais: 'AR', region: 'Chubut' };
   const ld: Ld = {
     '@context': 'https://schema.org',
     '@type': 'Event',
@@ -133,10 +134,10 @@ export function editionJsonLd(o: { name: string; year: number; url: string; imag
     name: `${o.name} ${o.year}`,
     url: o.url,
     isAccessibleForFree: true,
-    inLanguage: ['cy', 'es'],
+    inLanguage: o.idiomas ?? ['cy', 'es'],
     startDate: o.facts.startDate,
-    // Every eisteddfod in the archive is in the province of Chubut, Argentina.
-    location: { '@type': 'Place', name: o.facts.venue, address: { '@type': 'PostalAddress', addressRegion: 'Chubut', addressCountry: 'AR' } },
+    // Where the collection takes place (colecciones.json); the Patagonian festivals are in Chubut, Argentina.
+    location: { '@type': 'Place', name: o.facts.venue, address: { '@type': 'PostalAddress', ...(lugar.region ? { addressRegion: lugar.region } : {}), addressCountry: lugar.pais } },
     eventStatus: o.facts.notHeld ? 'https://schema.org/EventCancelled' : 'https://schema.org/EventScheduled',
   };
   if (o.description) ld.description = o.description;

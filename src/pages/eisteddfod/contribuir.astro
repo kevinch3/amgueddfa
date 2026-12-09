@@ -4,6 +4,7 @@ import FactEditor from '../../components/FactEditor.astro';
 import { ALCANCES, CATEGORIES, FESTIVALS, MIME_EXT, TEXT_MAX } from '../../lib/contrib';
 import { festivals, yearRange } from '../../lib/catalog';
 import { t } from '../../lib/i18n';
+import { YEAR_MIN } from '../../lib/colecciones';
 import { url } from '../../lib/paths';
 
 const TABS = ['subir', 'datos', 'recuerdo'] as const;
@@ -75,7 +76,7 @@ const firsts = Object.fromEntries(festivals().map((f) => [f.slug, yearRange(f.sl
         </div>
         <div class="campo">
           <label for="c-year">{t('contrib.ano_label')}</label>
-          <input id="c-year" name="year" type="number" inputmode="numeric" min="1865" max={thisYear} step="1" required />
+          <input id="c-year" name="year" type="number" inputmode="numeric" min={YEAR_MIN} max={thisYear} step="1" required />
         </div>
         <p class="muted small"><a id="c-volver" href="#" hidden data-firsts={JSON.stringify(firsts)}>{t('contrib.volver_edicion')}</a></p>
       </fieldset>
@@ -152,6 +153,7 @@ const firsts = Object.fromEntries(festivals().map((f) => [f.slug, yearRange(f.sl
   import { t } from '../../lib/i18n';
   import { url } from '../../lib/paths';
   import { hasEditionPage } from '../../lib/timeline';
+  import { desdeDe } from '../../lib/colecciones';
   import { mountFactEditor } from '../../scripts/fact-editor';
   import type { FestivalSlug } from '../../lib/types';
   import { gate, gateMessage } from '../../scripts/ui';
@@ -247,7 +249,7 @@ const firsts = Object.fromEntries(festivals().map((f) => [f.slug, yearRange(f.sl
       if (btn.disabled) return;
       say(null);
       const y = Number(year.value);
-      if (!fest.value || !Number.isInteger(y) || y < 1865 || y > new Date().getFullYear()) {
+      if (!fest.value || !Number.isInteger(y) || y < desdeDe(fest.value) || y > new Date().getFullYear()) {
         say('contrib.error.edicion');
         (fest.value ? year : fest).focus();
         return;

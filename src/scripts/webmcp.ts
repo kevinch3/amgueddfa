@@ -3,7 +3,8 @@
 // writes to the archive: contributing goes through the forms (<form toolname>), which
 // the agent may fill but only the person can send.
 import { CATEGORIES, FESTIVALS } from '../lib/contrib';
-import { LOCALES, LOCALE_INFO, locale, localeTag, type Locale } from '../lib/i18n';
+import { LOCALES, LOCALE_INFO, locale, localeTag, t, type Locale } from '../lib/i18n';
+import { YEAR_MIN } from '../lib/colecciones';
 import { OPCIONES } from '../lib/lectura';
 import { alternates, url } from '../lib/paths';
 import { PAGES, getEdition, inLanguage, listEditions, pagePath, searchDocuments, type Documento, type Edicion } from '../lib/agent-tools';
@@ -29,8 +30,8 @@ function go(path: string): { url: string } {
   return { url: to };
 }
 
-const year = { type: 'integer', minimum: 1865, maximum: 2100 };
-const coleccion = { type: 'string', enum: [...FESTIVALS], description: 'chubut = Eisteddfod del Chubut (Eisteddfod y Wladfa), dolavon = Eisteddfod de Dolavon, gaiman = Minieisteddfod de Gaiman, juventud = Eisteddfod de la Juventud, mimosa = Eisteddfod Mimosa (Porth Madryn), trevelin = Eisteddfod de Trevelin.' };
+const year = { type: 'integer', minimum: YEAR_MIN, maximum: 2100 };
+const coleccion = { type: 'string', enum: [...FESTIVALS], description: `${FESTIVALS.map((f) => `${f} = ${t(`festivales.${f}`)} (${t(`festivales_cy.${f}`)})`).join(', ')}.` };
 
 const TOOLS: Tool[] = [
   {

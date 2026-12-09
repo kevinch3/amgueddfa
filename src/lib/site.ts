@@ -1,9 +1,8 @@
 import type { CategorySlug, EditionState, FestivalSlug, Item } from './types';
 import { t } from './i18n';
+import { DOC_TIPOS } from './colecciones';
 
-export const CATEGORY_ORDER: CategorySlug[] = [
-  'programa', 'programa-del-dia', 'preliminares', 'bases', 'resultados', 'otros',
-];
+export const CATEGORY_ORDER: CategorySlug[] = [...DOC_TIPOS];
 
 export function festivalName(f: FestivalSlug): string {
   return t(`festivales.${f}`);

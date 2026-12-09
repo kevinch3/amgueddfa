@@ -24,6 +24,13 @@
       "grupo": "eisteddfod",
       "forma": "ediciones",
       "carpeta": "Eisteddfod_del_Chubut",
+      "pais": "AR",
+      "region": "Chubut",
+      "idiomas": [
+        "es",
+        "cy"
+      ],
+      "desde": 1865,
       "tipos": [
         "programa",
         "programa-del-dia",
@@ -48,6 +55,13 @@
       "forma": "ediciones",
       "familia": "otros",
       "carpeta": "Eisteddfod_de_Dolavon",
+      "pais": "AR",
+      "region": "Chubut",
+      "idiomas": [
+        "es",
+        "cy"
+      ],
+      "desde": 1865,
       "tipos": [
         "programa",
         "programa-del-dia",
@@ -72,6 +86,13 @@
       "forma": "ediciones",
       "familia": "otros",
       "carpeta": "Eisteddfod_de_Gaiman",
+      "pais": "AR",
+      "region": "Chubut",
+      "idiomas": [
+        "es",
+        "cy"
+      ],
+      "desde": 1865,
       "tipos": [
         "programa",
         "programa-del-dia",
@@ -95,6 +116,13 @@
       "grupo": "eisteddfod",
       "forma": "ediciones",
       "carpeta": "Eisteddfod_de_la_Juventud",
+      "pais": "AR",
+      "region": "Chubut",
+      "idiomas": [
+        "es",
+        "cy"
+      ],
+      "desde": 1865,
       "tipos": [
         "programa",
         "programa-del-dia",
@@ -118,6 +146,13 @@
       "grupo": "eisteddfod",
       "forma": "ediciones",
       "carpeta": "Eisteddfod_Mimosa",
+      "pais": "AR",
+      "region": "Chubut",
+      "idiomas": [
+        "es",
+        "cy"
+      ],
+      "desde": 1865,
       "tipos": [
         "programa",
         "programa-del-dia",
@@ -141,6 +176,13 @@
       "grupo": "eisteddfod",
       "forma": "ediciones",
       "carpeta": "Eisteddfod_de_Trevelin",
+      "pais": "AR",
+      "region": "Chubut",
+      "idiomas": [
+        "es",
+        "cy"
+      ],
+      "desde": 1865,
       "tipos": [
         "programa",
         "programa-del-dia",

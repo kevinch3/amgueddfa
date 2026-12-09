@@ -38,7 +38,7 @@ export function hasEditionPage(coleccion: string, year: number, firsts: Record<s
 export function editionFromPath(path: string, base: string): { coleccion: FestivalSlug; year: number } | null {
   const b = base.replace(/\/+$/, '');
   if (!path.startsWith(`${b}/`)) return null;
-  const m = /^(?:eisteddfod\/)?([a-z]+)\/(\d{4})\/?$/.exec(path.slice(b.length + 1));
+  const m = /^(?:[a-z]+\/)?(?:[a-z][a-z0-9-]*\/)?([a-z][a-z0-9-]*)\/(\d{4})\/?$/.exec(path.slice(b.length + 1));
   if (!m || !(FESTIVALS as readonly string[]).includes(m[1])) return null;
   return { coleccion: m[1] as FestivalSlug, year: Number(m[2]) };
 }

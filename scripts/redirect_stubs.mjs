@@ -52,6 +52,16 @@ export function oldPath(rel) {
   return [...parts.slice(0, i), ...rest].join(sep);
 }
 
+// A collection opened after the archive's addresses settled (the last move was 2026-12-04, into «Otros»)
+// never had a root-level address: no forwarding pages for it, nor for a group page whose members are all new (#260).
+const SETTLED = '2026-12-04';
+const LIST = JSON.parse(readFileSync(new URL('../src/data/colecciones.json', import.meta.url), 'utf8')).colecciones;
+const isNew = (c) => !c.abierta || c.abierta > SETTLED;
+export const NEW_SEGMENTS = new Set([
+  ...LIST.filter(isNew).map((c) => c.id),
+  ...[...new Set(LIST.flatMap((c) => (c.familia ? [c.familia] : [])))].filter((f) => LIST.filter((c) => c.familia === f).every(isNew)),
+]);
+
 let stubs = 0;
 let copies = 0;
 const roots = [join(DIST, COLLECTION), ...LOCALES.map((l) => join(DIST, l, COLLECTION))].filter(existsSync);
@@ -59,7 +69,7 @@ for (const root of roots) {
   for (const file of walk(root)) {
     const rel = relative(DIST, file);
     const old = oldPath(rel);
-    if (!old) continue;
+    if (!old || NEW_SEGMENTS.has(old.split(sep).filter((x) => !LOCALES.includes(x))[0])) continue;
     const dest = join(DIST, old);
     if (existsSync(dest)) continue;
     mkdirSync(dirname(dest), { recursive: true });
@@ -76,8 +86,7 @@ for (const root of roots) {
   }
 }
 // A small festival moved under its group page (2026-12-04): /eisteddfod/dolavon/… → /eisteddfod/otros/dolavon/….
-const COLECCIONES = JSON.parse(readFileSync(new URL('../src/data/colecciones.json', import.meta.url), 'utf8')).colecciones;
-for (const c of COLECCIONES.filter((x) => x.familia)) {
+for (const c of LIST.filter((x) => x.familia && !isNew(x))) {
   for (const lang of ['', ...LOCALES]) {
     const from = join(DIST, lang, COLLECTION, c.familia, c.id);
     if (!existsSync(from)) continue;

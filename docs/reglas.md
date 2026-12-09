@@ -98,6 +98,21 @@ page, kind, language and state (`ocr`, `transcrito`, `revisado`). A paper copy l
 someone names them in `prestador`. `scripts/prensa/importar.py` builds both from a run
 preserved from the National Library of Wales. Test: `tests/test_prensa.py`.
 
+Its pages live under `/prensa/` and exist only while some issue is listed (a title still
+`privado` builds nothing: no page, no menu item, no search tab):
+`/prensa/` (the titles), `/prensa/<coleccion>/` (years × months), `/prensa/<coleccion>/<year>/`
+(a section per month, a card per issue) and `/prensa/<coleccion>/<numero>/`, the issue: its
+page images beside the text of every article (`#a<n>`), each labelled with its state. The
+issue is a deep page (rule 4), recognised by its shape (`DEEP_PATTERNS` in
+`src/lib/pagina-unica.ts`), and has a `.md` twin. An issue is not a document: `items()`
+and `allItems()` leave it out (no `/item/` page, no row in `documentos.json`, no OCR, no
+Pagefind entry) and `numeros()` lists it. Its text is searched from the «Prensa» tab of
+`/buscar/` and the box on the title's page, with the videos' matching rule, over one file
+per year (`/prensa/datos/texto/<coleccion>-<year>.json`). An article and a document filed
+from it under an edition are linked both ways by their address at the source. Code:
+`src/lib/prensa.ts`, `src/pages/prensa/`. Tests: `tests-js/prensa.test.ts` and the press
+case of `tests-js/build.test.ts`, which holds in both states.
+
 ### A festival from another country
 
 Eisteddfodau outside Patagonia are gathered by country on «Eisteddfodau en el mundo»

@@ -1,0 +1,21 @@
+---
+import { t } from '../lib/i18n';
+
+// Search in the text of the press (scripts/buscar-prensa.ts): one title's issues on its page
+// (`coleccion`), or every title's on /buscar/. Hidden until the script runs: it needs JavaScript.
+// Results link to the article inside its issue (/prensa/<coleccion>/<numero>/#a<n>).
+interface Props { coleccion?: string }
+const { coleccion } = Astro.props;
+---
+<div class="vbuscar" data-pbuscar data-coleccion={coleccion} hidden data-pagefind-ignore="all">
+  <form class="vb-caja" role="search" data-vb-form>
+    <label for="pb-q" class="sr-only">{t('prensa.buscar.etiqueta')}</label>
+    <span class="campo-buscar">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.6-3.6" /></svg>
+      <input id="pb-q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder={t('prensa.buscar.placeholder')} data-vb-q />
+    </span>
+  </form>
+  <p class="vb-estado small"><span data-vb-estado role="status"></span></p>
+  <div class="vb-resultados" data-vb-resultados></div>
+  <p class="vb-nota muted small" data-vb-nota hidden>{t('prensa.buscar.nota')}</p>
+</div>

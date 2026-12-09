@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { enviarMensaje, marcarMensaje, paginaSegura, validateMensaje } from '../src/lib/mensajes';
+import { enviarMensaje, marcarMensaje, paginaDelMensaje, paginaSegura, validateMensaje } from '../src/lib/mensajes';
 
 const ok = { nombre: 'Nain Jones', texto: 'La silla de 1962 la ganó mi tío.', contacto: 'por WhatsApp' };
 
@@ -75,6 +75,10 @@ describe('messages without an account', () => {
   it('only a path on this site becomes a link', () => {
     expect(paginaSegura('/eisteddfod/chubut/1990/#aportar')).toBe('/eisteddfod/chubut/1990/#aportar');
     expect(paginaSegura('//evil.example/x')).toBeNull();
+    // «Avisar de un error» on an article of a press issue lands on /contacto/ naming the article.
+    expect(paginaDelMensaje('/contacto/', '?pagina=%2Fprensa%2Fy-drafod%2F1913-11-28%2F%23a7')).toBe('/prensa/y-drafod/1913-11-28/#a7');
+    expect(paginaDelMensaje('/contacto/', '?pagina=%2F%2Fevil.example')).toBe('/contacto/');
+    expect(paginaDelMensaje('/eisteddfod/chubut/1990/', '')).toBe('/eisteddfod/chubut/1990/');
     expect(paginaSegura('https://evil.example/')).toBeNull();
     expect(paginaSegura('javascript:alert(1)')).toBeNull();
     expect(paginaSegura('/a"onclick="x')).toBeNull();

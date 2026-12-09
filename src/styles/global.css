@@ -363,6 +363,10 @@ html[data-contraste='alto'] .st-some, html[data-contraste='alto'] .swatch.st-som
 .vb-w { overflow-wrap: anywhere; }
 .vb-w mark { background: #f6e7b4; color: inherit; padding: 0 0.1em; border-radius: 2px; font-weight: 600; }
 .vb-nota { margin: 0.5rem 0.15rem 0; }
+/* The press search (PrensaSearch.astro) wears the same box: an issue per row, a passage per line. */
+.pb-numero { padding: 0.75rem 0.15rem; border-bottom: 1px solid var(--rule); }
+.vb-momentos .pb-p { white-space: nowrap; font-size: 0.85rem; }
+.vb-momentos .pb-p::before { content: none; }
 @media (max-width: 30rem) {
   .vb-video { grid-template-columns: 5rem minmax(0, 1fr); gap: 0.5rem; }
   .vb-estado a { margin-left: 0; }

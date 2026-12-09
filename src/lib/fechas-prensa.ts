@@ -1,0 +1,27 @@
+// The dates of press issues, read in the page's language. Pure: the browser uses them too
+// (scripts/buscar-prensa.ts), so nothing here may import the catalog.
+
+/** An issue's day ("1913-11-28-2" → 1913, 11, 28, second of the day). */
+export function diaDe(numero: string): { year: number; month: number; day: number; nth: number } {
+  const m = /^(\d{4})-(\d{2})-(\d{2})(?:-(\d))?$/.exec(numero);
+  if (!m) throw new Error(`not an issue address: ${numero}`);
+  return { year: Number(m[1]), month: Number(m[2]), day: Number(m[3]), nth: Number(m[4] ?? 1) };
+}
+
+/** "viernes, 28 de noviembre de 1913" in the page's language. */
+export function fechaLarga(numero: string, locales: string[]): string {
+  const d = diaDe(numero);
+  return new Date(Date.UTC(d.year, d.month - 1, d.day)).toLocaleDateString(locales, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+}
+
+/** "viernes 28 de noviembre": a card on its year's page. */
+export function fechaCorta(numero: string, locales: string[]): string {
+  const d = diaDe(numero);
+  return new Date(Date.UTC(d.year, d.month - 1, d.day)).toLocaleDateString(locales, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+}
+
+/** A month's name in the page's language, capitalised as a heading ("Noviembre"); `short` for a menu ("nov"). */
+export function mesNombre(month: number, locales: string[], short = false): string {
+  const s = new Date(Date.UTC(2001, month - 1, 1)).toLocaleDateString(locales, { month: short ? 'short' : 'long', timeZone: 'UTC' }).replace(/\.$/, '');
+  return short ? s : s.charAt(0).toLocaleUpperCase(locales) + s.slice(1);
+}

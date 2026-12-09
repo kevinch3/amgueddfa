@@ -25,7 +25,8 @@
     "ranking": "Ranking",
     "tareas": "Tareas rápidas",
     "buscar": "Buscar",
-    "articulos": "Artículos"
+    "articulos": "Artículos",
+    "prensa": "Prensa"
   },
   "idiomas": {
     "titulo": "Idioma",
@@ -1180,7 +1181,8 @@
     "pestanas": {
       "etiqueta": "Dónde buscar",
       "documentos": "Documentos",
-      "videos": "Videos"
+      "videos": "Videos",
+      "prensa": "Prensa"
     }
   },
   "multimedia": {
@@ -1288,6 +1290,63 @@
   },
   "otros": {
     "intro": "Festivales más pequeños de pueblos, escuelas y capillas, reunidos en una sola página: los «Cwrdd Cystadleuol», encuentros de competencias. Cada uno tiene sus propios años y documentos."
+  },
+  "prensa": {
+    "titulo": "Prensa",
+    "lema": "Los periódicos de la colonia galesa, número por número: las páginas y el texto de cada artículo.",
+    "descripcion": {
+      "y-drafod": "Periódico de la colonia galesa del Chubut, fundado en 1891. Estos son los números de 1913 a 1919 que conserva en línea la Biblioteca Nacional de Gales."
+    },
+    "un_numero": "1 número",
+    "n_numeros": "{n} números",
+    "resumen": "{paginas} páginas · {articulos} artículos",
+    "ano_intro": "{n} números de este año, con sus páginas y el texto de cada artículo.",
+    "anos": "Años",
+    "meses": "Meses",
+    "otro_del_dia": "número {n} del día",
+    "con_eisteddfod": "Habla del Eisteddfod",
+    "en_este_numero": "En este número",
+    "pagina": "página {n}",
+    "pagina_de": "Página {n} de {total}",
+    "anterior": "Anterior",
+    "siguiente": "Siguiente",
+    "pagina_alt": "{titulo}, página {n}",
+    "abrir_imagen": "Abrir la imagen de la página",
+    "ir_pagina": "Ver la página {n}",
+    "fuente": "Fuente",
+    "fuente_ver": "Ver en la fuente",
+    "numero_anterior": "Número anterior",
+    "numero_siguiente": "Número siguiente",
+    "estado": {
+      "ocr": "Texto automático, sin revisar",
+      "transcrito": "Transcrito de la página",
+      "revisado": "Revisado por una persona"
+    },
+    "estado_nota": "El texto automático viene de la lectura por máquina de la Biblioteca y tiene errores. Lo vamos reemplazando por una transcripción hecha a partir de la imagen de la página.",
+    "tipo": {
+      "noticia": "Noticia",
+      "aviso": "Aviso",
+      "lista": "Lista o resultados",
+      "familia": "Nacimientos, casamientos y fallecimientos"
+    },
+    "sin_titulo": "Sin título",
+    "sin_texto": "Este número todavía no tiene texto.",
+    "error": "Avisar de un error",
+    "tabla": "Números por año y mes",
+    "buscar": {
+      "etiqueta": "Buscar en el texto de la prensa",
+      "placeholder": "Buscar una palabra en los periódicos",
+      "cargando": "Cargando el texto…",
+      "error": "Algunos años no se pudieron cargar.",
+      "resultados": "Pasajes: {n} · Números: {numeros}",
+      "pasajes": "Pasajes: {n}",
+      "sin_resultados": "Ningún número dice «{q}».",
+      "progreso": "Buscando en los años: {n} de {total}…",
+      "nota": "Gran parte del texto es automático y tiene errores: una palabra puede estar mal leída y no aparecer.",
+      "ayuda_todas": "Buscá una palabra en el texto de los periódicos. Cada resultado abre el artículo dentro de su número."
+    },
+    "recorte": "También en {edicion}",
+    "numero_completo": "Leer el número completo de {titulo}"
   },
   "mundo": {
     "intro": "Los eisteddfodau de las comunidades galesas fuera de la Patagonia, reunidos por país. Cada festival tiene sus propios años y documentos.",

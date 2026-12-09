@@ -1,0 +1,154 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import { allItems, items, numeros, setItems } from '../src/lib/catalog';
+import { isDeep } from '../src/lib/pagina-unica';
+import { url } from '../src/lib/paths';
+import { anosDe, conEisteddfod, diaDe, fechaCorta, fechaLarga, mesNombre, parseNumero, porMes, prensaAbierta, sinTitulo, titular, titulares, vecinos } from '../src/lib/prensa';
+import type { Item } from '../src/lib/types';
+
+function issue(numero: string, over: Partial<Item> = {}): Item {
+  const [y, m, d] = numero.split('-').map(Number);
+  return {
+    id: `id${numero}`, coleccion: 'y-drafod', tipo: 'prensa', title: `Y Drafod ${numero}`, formato: 'image', src_path: 'x', alt_paths: [],
+    source_url: 'https://newspapers.library.wales/view/1', source_label: 'Papurau Newydd Cymru', retrieved: '2026-11-19', note_public: '',
+    restricted: false, visibilidad: 'publico', pages: 2, thumb: 't.webp', page_paths: ['p01.webp', 'p02.webp'], text_excerpt: null, table: null,
+    fecha: { year: y, inferred: false, undated: false, month: m, day: d }, numero, ...over,
+  };
+}
+const doc: Item = { ...issue('1990-01-01'), id: 'doc', coleccion: 'chubut', tipo: 'programa', numero: undefined };
+
+const TEXT = `---
+coleccion: y-drafod
+fecha: 1913-11-28
+numero: 1913-11-28
+titulo: Y Drafod
+paginas: 2
+fuente: https://newspapers.library.wales/view/4021959
+---
+
+## EISTEDDFOD Plynyddol Cymry y Camwy. {#a1}
+@ p=1 tipo=lista estado=transcrito lang=cy fuente=https://x/1/ ediciones=chubut/1913
+
+Prif Ddydd yr Wyl.
+
+\\# nid pennawd
+
+## -I ADOLYGIAD. I {#a4}
+@ p=2 tipo=noticia estado=ocr lang=cy
+
+Hr. Gol.
+
+## [No title] {#a8}
+@ p=2 tipo=noticia estado=ocr lang=es
+
+Un aviso largo que no tiene título pero tiene mucho texto, más que los otros artículos del número.
+
+## Hysbyseb {#a9}
+@ p=2 tipo=aviso estado=ocr lang=cy
+
+Ar werth.
+`;
+
+// docs/reglas.md, «A press collection».
+describe('the press', () => {
+  beforeEach(() => setItems([doc, issue('1913-11-28-2'), issue('1913-11-28'), issue('1913-12-05'), issue('1914-03-13'), issue('1914-05-01', { hidden: true })]));
+
+  it('an issue is not a document: it has its own lists and pages', () => {
+    expect(items().map((i) => i.id)).toEqual(['doc']);
+    expect(allItems().map((i) => i.id)).toEqual(['doc']);
+    expect(numeros('y-drafod').map((i) => i.numero)).toEqual(['1913-11-28', '1913-11-28-2', '1913-12-05', '1914-03-13']);
+    expect(numeros('chubut')).toEqual([]);
+    expect(prensaAbierta().map((c) => c.id)).toEqual(['y-drafod']);
+    setItems([doc]);
+    expect(prensaAbierta()).toEqual([]); // no issue listed: no press pages, no menu item
+  });
+
+  it('browses by year, then month, and knows an issue’s neighbours', () => {
+    expect(anosDe('y-drafod')).toEqual([{ year: 1913, n: 3 }, { year: 1914, n: 1 }]);
+    expect(porMes('y-drafod', 1913).map((m) => [m.month, m.numeros.map((i) => i.numero)])).toEqual([[11, ['1913-11-28', '1913-11-28-2']], [12, ['1913-12-05']]]);
+    expect(vecinos('y-drafod', '1913-11-28-2')).toMatchObject({ antes: { numero: '1913-11-28' }, despues: { numero: '1913-12-05' } });
+    expect(vecinos('y-drafod', '1913-11-28').antes).toBeNull();
+    expect(vecinos('y-drafod', '1914-03-13').despues).toBeNull();
+    expect(diaDe('1913-11-28-2')).toEqual({ year: 1913, month: 11, day: 28, nth: 2 });
+    expect(() => diaDe('1913')).toThrow();
+  });
+
+  it('addresses: years are ordinary pages, an issue is built once', () => {
+    expect(url('prensa/', 'cy')).toBe('/cy/prensa/');
+    expect(url('y-drafod/1913/', 'cy')).toBe('/cy/prensa/y-drafod/1913/');
+    expect(url('y-drafod/1913-11-28/', 'cy')).toBe('/prensa/y-drafod/1913-11-28/?l=cy');
+    expect(url('y-drafod/1913-11-28-2/#a7', 'es')).toBe('/prensa/y-drafod/1913-11-28-2/#a7');
+    expect(url('y-drafod/1913-11-28.md', 'cy')).toBe('/prensa/y-drafod/1913-11-28.md');
+    expect(isDeep('prensa/y-drafod/1913-11-28/')).toBe(true);
+    expect(isDeep('prensa/y-drafod/1913-11-28')).toBe(true);
+    expect(isDeep('prensa/y-drafod/1913/')).toBe(false);
+    expect(isDeep('prensa/y-drafod/')).toBe(false);
+    expect(isDeep('prensa/')).toBe(false);
+  });
+
+  it('reads an issue’s text file: articles with page, kind, state, language and editions', () => {
+    const n = parseNumero(TEXT);
+    expect(n).toMatchObject({ coleccion: 'y-drafod', numero: '1913-11-28', fecha: '1913-11-28', titulo: 'Y Drafod' });
+    expect(n.articulos.map((a) => [a.n, a.p, a.tipo, a.estado, a.lang])).toEqual([[1, 1, 'lista', 'transcrito', 'cy'], [4, 2, 'noticia', 'ocr', 'cy'], [8, 2, 'noticia', 'ocr', 'es'], [9, 2, 'aviso', 'ocr', 'cy']]);
+    expect(n.articulos[0]).toMatchObject({ fuente: 'https://x/1/', ediciones: [{ coleccion: 'chubut', year: 1913 }], texto: ['Prif Ddydd yr Wyl.', '# nid pennawd'] });
+    expect(n.articulos[1].fuente).toBeNull();
+    expect(() => parseNumero(TEXT.replace('estado=ocr', 'estado=listo'))).toThrow(/unknown estado/);
+    expect(() => parseNumero('## x')).toThrow(/front matter/);
+  });
+
+  it('a card shows the headlines that say what the issue holds, tidied', () => {
+    const n = parseNumero(TEXT);
+    expect(titular('-I ADOLYGIAD. I')).toBe('I ADOLYGIAD. I');
+    expect(titular('  \\Gohebiaethau. ')).toBe('Gohebiaethau.');
+    expect(titulares(n).map((a) => a.n)).toEqual([1, 4]); // no untitled article, no advert
+    expect(titulares(n, 1).map((a) => a.n)).toEqual([1]);
+    expect(titulares(null)).toEqual([]);
+    // A headline the machine could not read is not shown on a card; an unnamed article is called by its kind.
+    expect(titulares(parseNumero(TEXT.replace('-I ADOLYGIAD. I', "r_,:”,/-’:::-…-”:’:::-”’/”’é”……- ELF"))).map((a) => a.n)).toEqual([1]);
+    expect([sinTitulo('[No title]'), sinTitulo('Family Notices'), sinTitulo('—.—'), sinTitulo('Gohebiaethau.')]).toEqual([true, true, true, false]);
+    expect(conEisteddfod(n)).toBe(true);
+    expect(conEisteddfod(parseNumero(TEXT.replace('EISTEDDFOD Plynyddol', 'Cwrdd').replace(' ediciones=chubut/1913', '')))).toBe(false);
+  });
+
+  it('dates read in the page’s language', () => {
+    expect(fechaLarga('1913-11-28', ['es-AR'])).toBe('viernes, 28 de noviembre de 1913');
+    expect(fechaLarga('1913-11-28-2', ['en-GB'])).toBe('Friday, 28 November 1913');
+    expect(fechaCorta('1913-11-28', ['es-AR'])).toBe('viernes, 28 de noviembre');
+    expect(mesNombre(11, ['es-AR'])).toBe('Noviembre');
+    expect(mesNombre(11, ['es-AR'], true)).toBe('nov');
+  });
+});
+
+import { numeroHits, passage, searchYear, yearKey, type SearchYear } from '../src/lib/prensa-search';
+
+// The «Prensa» tab of /buscar/: the videos' matching rule on headlines and paragraphs.
+describe('search in the press', () => {
+  const long = `${'gair '.repeat(60)}enillodd y Gadair eleni ${'arall '.repeat(60)}`.trim();
+  const data: SearchYear = {
+    coleccion: 'y-drafod', year: 1913,
+    numeros: [
+      { numero: '1913-11-28', arts: [[1, 1, 'Eisteddfod y Wladfa', 'cy', ['Prif Ddydd yr Wyl.', long]], [2, 3, 'Avisos', 'es', ['Se vende una chacra.']]] },
+      { numero: '1913-12-05', arts: [[1, 2, 'Newyddion', 'cy', ['Dim byd.']]] },
+    ],
+  };
+
+  it('finds a word in its own form or a Welsh mutation, in headlines and paragraphs', () => {
+    const found = searchYear(data, 'cadair');
+    expect(found.map((r) => [r.numero, r.total])).toEqual([['1913-11-28', 1]]);
+    expect(found[0].hits[0]).toMatchObject({ n: 1, p: 1, titulo: 'Eisteddfod y Wladfa', lang: 'cy' });
+    expect(searchYear(data, 'eisteddfod')[0].hits[0].text).toBe('Eisteddfod y Wladfa');
+    expect(searchYear(data, 'chacra vende')[0].hits[0]).toMatchObject({ n: 2, p: 3, lang: 'es' });
+    expect(searchYear(data, 'chacra gadair')).toEqual([]); // every word in the same passage
+    expect(searchYear(data, ' ')).toEqual([]);
+    expect(numeroHits(data.numeros[0], ['e'], 1)).toMatchObject({ total: 3, hits: [{}] });
+    expect(yearKey('y-drafod', 1913)).toBe('y-drafod-1913');
+  });
+
+  it('shows a long paragraph around the found word, marks in place', () => {
+    const p = passage(long, ['cadair']);
+    expect(p.text.length).toBeLessThan(260);
+    expect(p.text.startsWith('… ')).toBe(true);
+    expect(p.text.endsWith(' …')).toBe(true);
+    expect(p.marks.map(([a, b]) => p.text.slice(a, b))).toEqual(['Gadair']);
+    expect(passage('Y Gadair.', ['cadair'])).toEqual({ text: 'Y Gadair.', marks: [[2, 8]] });
+  });
+});

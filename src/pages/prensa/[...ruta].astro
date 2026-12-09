@@ -1,0 +1,194 @@
+---
+// The press, browsed like the editions of a festival: /prensa/ lists the titles held,
+// /prensa/<coleccion>/ shows its years and months, /prensa/<coleccion>/<year>/ a section
+// per month with a card per issue. None of these exists until a press collection is open.
+import Base from '../../layouts/Base.astro';
+import PrensaSearch from '../../components/PrensaSearch.astro';
+import { numeros, thumbUrl } from '../../lib/catalog';
+import type { Coleccion } from '../../lib/colecciones';
+import { contentLang, intlLocales, t } from '../../lib/i18n';
+import { rootUrl, url } from '../../lib/paths';
+import { anosDe, conEisteddfod, diaDe, fechaCorta, mesNombre, porMes, prensaAbierta, textoDe, titular, titulares } from '../../lib/prensa';
+import { absUrl, breadcrumbJsonLd, ldGraph } from '../../lib/seo';
+
+export function getStaticPaths() {
+  const cols = prensaAbierta();
+  if (cols.length === 0) return [];
+  return [
+    { params: { ruta: undefined }, props: { col: null, year: null } },
+    ...cols.flatMap((col) => [
+      { params: { ruta: col.id }, props: { col, year: null } },
+      ...anosDe(col.id).map(({ year }) => ({ params: { ruta: `${col.id}/${year}` }, props: { col, year } })),
+    ]),
+  ];
+}
+
+const { col, year } = Astro.props as { col: Coleccion | null; year: number | null };
+const locales = intlLocales();
+const nombre = col ? t(`festivales.${col.id}`) : '';
+const cy = col ? contentLang(col.idiomas[0]) : undefined;
+const anos = col ? anosDe(col.id) : [];
+const total = col ? numeros(col.id).length : 0;
+const cuenta = (n: number) => (n === 1 ? t('prensa.un_numero') : t('prensa.n_numeros', { n }));
+const MESES = Array.from({ length: 12 }, (_, k) => k + 1);
+
+// The hub: every title held.
+const titulos = col ? [] : prensaAbierta().map((c) => {
+  const ys = anosDe(c.id);
+  return { c, n: numeros(c.id).length, desde: ys[0].year, hasta: ys[ys.length - 1].year, thumb: thumbUrl(numeros(c.id)[0]) };
+});
+// A title: how many issues each month of each year has.
+const tabla = col && year === null ? anos.map(({ year: y, n }) => ({ y, n, meses: new Map(porMes(col.id, y).map((m) => [m.month, m.numeros.length])) })) : [];
+// A year: its months, each issue with what it holds.
+const meses = col && year !== null ? porMes(col.id, year).map((m) => ({
+  ...m,
+  cards: m.numeros.map((item) => {
+    const texto = textoDe(col.id, item.numero!);
+    return { item, dia: diaDe(item.numero!), fecha: fechaCorta(item.numero!, locales), n: texto?.articulos.length ?? 0, heads: titulares(texto), eisteddfod: conEisteddfod(texto), thumb: thumbUrl(item) };
+  }),
+})) : [];
+const conMes = new Set(meses.map((m) => m.month));
+
+const title = !col ? t('prensa.titulo') : year === null ? nombre : `${nombre} ${year}`;
+const description = !col ? t('prensa.lema') : year === null ? t(`prensa.descripcion.${col.id}`) : `${nombre} ${year}. ${t('prensa.ano_intro', { n: meses.reduce((s, m) => s + m.cards.length, 0) })}`;
+const crumbs = [
+  { name: t('prensa.titulo'), url: absUrl(url('prensa/')) },
+  ...(col ? [{ name: nombre, url: absUrl(url(`${col.id}/`)) }] : []),
+  ...(col && year !== null ? [{ name: String(year) }] : []),
+];
+const jsonLd = ldGraph(
+  col && year === null
+    ? { '@context': 'https://schema.org', '@type': 'Periodical', name: nombre, url: absUrl(url(`${col.id}/`)), inLanguage: col.idiomas, description }
+    : { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url: absUrl(url(!col ? 'prensa/' : `${col.id}/${year}/`)), description, isAccessibleForFree: true },
+  breadcrumbJsonLd(crumbs),
+);
+---
+<Base title={title} description={description} jsonLd={jsonLd} current="prensa" image={col ? thumbUrl(numeros(col.id).find((i) => year === null || i.fecha.year === year)!) : null}>
+  <nav class="crumbs" aria-label={t('comun.miga')}>
+    <ol>
+      <li><a href={rootUrl()}>{t('sitio.nombre')}</a></li>
+      {col ? <li><a href={url('prensa/')}>{t('prensa.titulo')}</a></li> : <li aria-current="page">{t('prensa.titulo')}</li>}
+      {col && (year === null ? <li aria-current="page" lang={cy}>{nombre}</li> : <li><a href={url(`${col.id}/`)} lang={cy}>{nombre}</a></li>)}
+      {col && year !== null && <li aria-current="page">{year}</li>}
+    </ol>
+  </nav>
+
+  {!col && (
+    <>
+      <header class="cover">
+        <h1 class="cartel">{t('prensa.titulo')}</h1>
+        <p class="lead measure">{t('prensa.lema')}</p>
+      </header>
+      <ul class="colecciones">
+        {titulos.map(({ c, n, desde, hasta, thumb }) => (
+          <li class="coleccion pr-titulo">
+            {thumb && <img src={thumb} alt="" width="72" loading="lazy" decoding="async" />}
+            <div>
+              <h2><a href={url(`${c.id}/`)} lang={contentLang(c.idiomas[0])}>{t(`festivales.${c.id}`)}</a></h2>
+              <p>{t(`prensa.descripcion.${c.id}`)}</p>
+              <p class="muted">{cuenta(n)} · {desde === hasta ? desde : `${desde}–${hasta}`}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+
+  {col && year === null && (
+    <>
+      <header class="cover">
+        <h1 class="cartel" lang={cy}>{nombre}</h1>
+        <p class="lead measure">{t(`prensa.descripcion.${col.id}`)}</p>
+        <p class="muted">{cuenta(total)}</p>
+      </header>
+      <PrensaSearch coleccion={col.id} />
+      <ul class="pr-anos" aria-label={t('prensa.anos')}>
+        {anos.map(({ year: y, n }) => <li><a class="pr-ano" href={url(`${col.id}/${y}/`)}>{y} <span class="small">{n}</span></a></li>)}
+      </ul>
+      <div class="pr-tabla-caja">
+        <table class="pr-tabla">
+          <caption>{t('prensa.tabla')}</caption>
+          <thead>
+            <tr><th scope="col">{t('prensa.anos')}</th>{MESES.map((m) => <th scope="col"><abbr title={mesNombre(m, locales)}>{mesNombre(m, locales, true)}</abbr></th>)}</tr>
+          </thead>
+          <tbody>
+            {tabla.map((r) => (
+              <tr>
+                <th scope="row"><a href={url(`${col.id}/${r.y}/`)}>{r.y}</a></th>
+                {MESES.map((m) => <td>{r.meses.has(m) ? <a href={`${url(`${col.id}/${r.y}/`)}#mes-${m}`}>{r.meses.get(m)}</a> : <span class="muted" aria-hidden="true">·</span>}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )}
+
+  {col && year !== null && (
+    <>
+      <header class="cover">
+        <h1><span lang={cy}>{nombre}</span> <span class="pr-year">{year}</span></h1>
+        <p class="muted measure">{t('prensa.ano_intro', { n: meses.reduce((s, m) => s + m.cards.length, 0) })}</p>
+      </header>
+      <ul class="pr-anos" aria-label={t('prensa.anos')}>
+        {anos.map(({ year: y, n }) => <li><a class="pr-ano" href={url(`${col.id}/${y}/`)} aria-current={y === year ? 'page' : undefined}>{y} <span class="small">{n}</span></a></li>)}
+      </ul>
+      <ul class="pr-meses" aria-label={t('prensa.meses')}>
+        {MESES.map((m) => <li>{conMes.has(m) ? <a href={`#mes-${m}`}>{mesNombre(m, locales, true)}</a> : <span class="muted">{mesNombre(m, locales, true)}</span>}</li>)}
+      </ul>
+      {meses.map((m) => (
+        <section class="pr-mes" aria-labelledby={`mes-${m.month}`}>
+          <h2 id={`mes-${m.month}`}>{mesNombre(m.month, locales)}</h2>
+          <p class="muted small">{cuenta(m.cards.length)}</p>
+          <ul class="pr-cards">
+            {m.cards.map((c) => (
+              <li class="pr-card">
+                {c.thumb ? <img src={c.thumb} alt="" width="92" height="140" loading="lazy" decoding="async" /> : <span class="pr-sin" aria-hidden="true"></span>}
+                <div>
+                  <h3><a href={url(`${col.id}/${c.item.numero}/`)}>{c.fecha}</a></h3>
+                  {c.dia.nth > 1 && <p class="muted small">{t('prensa.otro_del_dia', { n: c.dia.nth })}</p>}
+                  <p class="muted small">{t('prensa.resumen', { paginas: c.item.pages, articulos: c.n })}</p>
+                  {c.heads.length > 0 && <ul class="pr-heads">{c.heads.map((a) => <li lang={contentLang(a.lang)}><a href={`${url(`${col.id}/${c.item.numero}/`)}#a${a.n}`}>{titular(a.titulo)}</a></li>)}</ul>}
+                  {c.eisteddfod && <p><span class="badge pr-eis">{t('prensa.con_eisteddfod')}</span></p>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </>
+  )}
+</Base>
+
+<script>
+  import '../../scripts/buscar-prensa.ts';
+</script>
+
+<style>
+  .pr-titulo { display: flex; gap: 1rem; align-items: flex-start; }
+  .pr-titulo img { flex: none; border: 1px solid var(--rule); }
+  .pr-titulo h2 { font-size: 1.3rem; margin-bottom: 0.3rem; }
+  .pr-year { color: var(--highlight); }
+  .pr-anos, .pr-meses, .pr-cards, .pr-heads { list-style: none; margin: 0; padding: 0; }
+  .pr-anos { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.75rem; }
+  .pr-ano { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; padding: 0 0.9rem; border: 1px solid var(--edge); background: var(--paper-hi); text-decoration: none; font-family: var(--sans); }
+  .pr-ano[aria-current='page'] { background: var(--highlight); border-color: var(--highlight); color: var(--highlight-ink); }
+  .pr-meses { display: flex; flex-wrap: wrap; gap: 0 1rem; margin: 0 0 1.75rem; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font-family: var(--sans); font-size: 0.95rem; }
+  .pr-meses a, .pr-meses span { display: inline-block; padding: 0.6rem 0.2rem; }
+  .pr-mes { margin: 0 0 2.25rem; }
+  .pr-mes h2 { display: inline-block; border-bottom: 3px solid var(--highlight); padding-bottom: 0.1rem; margin-bottom: 0.3rem; scroll-margin-top: 1rem; }
+  .pr-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20.5rem), 1fr)); gap: 1rem; }
+  .pr-card { display: flex; gap: 1rem; background: var(--paper-hi); border: 1px solid var(--rule); padding: 0.85rem; }
+  .pr-card img, .pr-sin { flex: none; width: 92px; height: 140px; object-fit: cover; object-position: top; border: 1px solid var(--rule); background: var(--paper); }
+  .pr-card div { min-width: 0; }
+  .pr-card h3 { font-size: 1.15rem; margin: 0 0 0.15rem; }
+  .pr-card p { margin: 0 0 0.35rem; }
+  .pr-heads { font-size: 0.95rem; line-height: 1.4; margin: 0 0 0.4rem; }
+  .pr-heads li { font-style: italic; margin: 0 0 0.2rem; }
+  .pr-eis { border-color: var(--green); color: var(--green); }
+  .pr-tabla-caja { overflow-x: auto; margin: 1.5rem 0; }
+  .pr-tabla { border-collapse: collapse; font-family: var(--sans); font-size: 0.95rem; }
+  .pr-tabla caption { text-align: left; font-family: var(--serif); font-size: 1.25rem; font-weight: 600; padding-bottom: 0.5rem; }
+  .pr-tabla th, .pr-tabla td { border: 1px solid var(--rule); padding: 0.45rem 0.6rem; text-align: center; min-width: 2.75rem; }
+  .pr-tabla td a, .pr-tabla th a { display: block; }
+</style>

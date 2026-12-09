@@ -3,13 +3,18 @@
 // eisteddfodau to the history of the Welsh settlement. Each collection gets a
 // card here; the Eisteddfod archive (everything under /eisteddfod/) is the first.
 import Base from '../layouts/Base.astro';
-import { festivals, firstMaterialYear, items } from '../lib/catalog';
+import { festivals, firstMaterialYear, items, numeros } from '../lib/catalog';
+import { anosDe, prensaAbierta } from '../lib/prensa';
 import { t } from '../lib/i18n';
 import { url } from '../lib/paths';
 import { siteJsonLd } from '../lib/seo';
 
 const fests = festivals();
 const since = Math.min(...fests.map((f) => firstMaterialYear(f.slug) ?? Infinity));
+// The press, once a collection is open: one card for the group.
+const prensa = prensaAbierta();
+const prensaN = prensa.reduce((n, c) => n + numeros(c.id).length, 0);
+const prensaAnos = prensa.flatMap((c) => anosDe(c.id).map((a) => a.year));
 ---
 <Base title={t('hub.titulo')} description={t('hub.lema')} jsonLd={siteJsonLd()}>
   <section class="intro measure">
@@ -26,6 +31,14 @@ const since = Math.min(...fests.map((f) => firstMaterialYear(f.slug) ?? Infinity
         <p class="muted">{t('inicio.contador', { docs: items().length, festivales: fests.length, desde: since })}</p>
         <p><a class="btn" href={url('/')}>{t('hub.entrar')}</a></p>
       </li>
+      {prensa.length > 0 && (
+        <li class="coleccion">
+          <h3><a href={url('prensa/')}>{t('prensa.titulo')}</a></h3>
+          <p>{t('prensa.lema')}</p>
+          <p class="muted">{prensa.map((c) => t(`festivales.${c.id}`)).join(', ')} · {t('prensa.n_numeros', { n: prensaN })} · {Math.min(...prensaAnos)}–{Math.max(...prensaAnos)}</p>
+          <p><a class="btn" href={url('prensa/')}>{t('hub.entrar')}</a></p>
+        </li>
+      )}
     </ul>
     <p class="muted measure">{t('hub.pronto')}</p>
   </section>

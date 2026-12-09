@@ -1,6 +1,6 @@
 // The message box (components/MensajeForm.astro): send without an account.
 import { t } from '../lib/i18n';
-import { enviarMensaje } from '../lib/mensajes';
+import { enviarMensaje, paginaDelMensaje } from '../lib/mensajes';
 
 function wire(form: HTMLFormElement): void {
   const ok = form.nextElementSibling as HTMLElement | null;
@@ -25,7 +25,7 @@ function wire(form: HTMLFormElement): void {
       web: field('web').value,
       coleccion: form.dataset.coleccion,
       year: form.dataset.year,
-      pagina: location.pathname,
+      pagina: paginaDelMensaje(location.pathname, location.search),
       lang: form.dataset.idioma,
     });
     btn.disabled = false;

@@ -25,7 +25,8 @@
     "ranking": "排行榜",
     "tareas": "快速任务",
     "buscar": "搜索",
-    "articulos": "文章"
+    "articulos": "文章",
+    "prensa": "报刊"
   },
   "idiomas": {
     "titulo": "语言",
@@ -1180,7 +1181,8 @@
     "pestanas": {
       "etiqueta": "搜索范围",
       "documentos": "文档",
-      "videos": "视频"
+      "videos": "视频",
+      "prensa": "报刊"
     }
   },
   "multimedia": {
@@ -1288,6 +1290,63 @@
   },
   "otros": {
     "intro": "城镇、学校和小教堂的小型艺术节汇集于此页，即“Cwrdd Cystadleuol”（比赛聚会）。每个都有自己的年份和文献。"
+  },
+  "prensa": {
+    "titulo": "报刊",
+    "lema": "威尔士殖民地的报纸，逐期呈现：每一版的图像和每篇文章的文字。",
+    "descripcion": {
+      "y-drafod": "丘布特威尔士殖民地的报纸，创刊于1891年。这里是威尔士国家图书馆在线保存的1913年至1919年各期。"
+    },
+    "un_numero": "1期",
+    "n_numeros": "{n}期",
+    "resumen": "{paginas}版 · {articulos}篇文章",
+    "ano_intro": "本年共{n}期，附各版图像和每篇文章的文字。",
+    "anos": "年份",
+    "meses": "月份",
+    "otro_del_dia": "当日第{n}期",
+    "con_eisteddfod": "谈到艾斯特福德",
+    "en_este_numero": "本期内容",
+    "pagina": "第{n}版",
+    "pagina_de": "第{n}版，共{total}版",
+    "anterior": "上一版",
+    "siguiente": "下一版",
+    "pagina_alt": "{titulo}，第{n}版",
+    "abrir_imagen": "打开本版图像",
+    "ir_pagina": "查看第{n}版",
+    "fuente": "来源",
+    "fuente_ver": "在来源处查看",
+    "numero_anterior": "上一期",
+    "numero_siguiente": "下一期",
+    "estado": {
+      "ocr": "机器识别文字，未经校对",
+      "transcrito": "据版面转录",
+      "revisado": "已由人工校对"
+    },
+    "estado_nota": "机器识别文字来自图书馆的自动识别，含有错误。我们正逐步用根据版面图像所做的转录来替换它。",
+    "tipo": {
+      "noticia": "新闻",
+      "aviso": "广告",
+      "lista": "名单或结果",
+      "familia": "出生、结婚和去世"
+    },
+    "sin_titulo": "无标题",
+    "sin_texto": "本期尚无文字。",
+    "error": "报告错误",
+    "tabla": "按年份和月份查看各期",
+    "buscar": {
+      "etiqueta": "在报刊文字中搜索",
+      "placeholder": "在报纸中搜索一个词",
+      "cargando": "正在加载文字…",
+      "error": "部分年份未能加载。",
+      "resultados": "段落：{n} · 期数：{numeros}",
+      "pasajes": "段落：{n}",
+      "sin_resultados": "没有哪一期提到“{q}”。",
+      "progreso": "正在搜索各年份：{n}/{total}…",
+      "nota": "大部分文字为机器识别，含有错误：某个词可能被误读而搜不到。",
+      "ayuda_todas": "在报纸文字中搜索一个词。每条结果都会打开该期中的那篇文章。"
+    },
+    "recorte": "另见{edicion}",
+    "numero_completo": "阅读{titulo}的整期"
   },
   "mundo": {
     "intro": "巴塔哥尼亚以外威尔士社群的艾斯特福德，按国家汇集。每个节庆都有自己的年份和文献。",

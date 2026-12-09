@@ -8,6 +8,8 @@ import { LOCALES } from '../lib/i18n';
 import { isDeepPage, rootUrl, url } from '../lib/paths';
 import { absUrl, sitemapXml } from '../lib/seo';
 import { articulos } from '../lib/articulos-data';
+import { numeros } from '../lib/catalog';
+import { anosDe, prensaAbierta } from '../lib/prensa';
 
 /**
  * Every public page, in every language (deep pages once, at their single address): home, game pages, legal pages, festivals,
@@ -32,6 +34,13 @@ export async function GET(): Promise<Response> {
   const arts = await articulos();
   if (arts.length) pages.push('articulos/', ...arts.map((g) => `articulos/${g.slug}/`));
   for (const i of items()) if (isPublic(i)) pages.push(`item/${i.id}/`);
+  // The press, once a collection is open: its hub, each title, its years and every public issue.
+  const prensa = prensaAbierta();
+  if (prensa.length) pages.push('prensa/');
+  for (const c of prensa) {
+    pages.push(`${c.id}/`, ...anosDe(c.id).map((a) => `${c.id}/${a.year}/`));
+    for (const i of numeros(c.id)) if (isPublic(i)) pages.push(`${c.id}/${i.numero}/`);
+  }
   for (const slug of siteSources().keys()) pages.push(`fuente/${slug}/`);
   // The museum's front door (/) and every page of the Eisteddfod collection (/eisteddfod/…, #189).
   // A deep page (one document, one source) has one address for every language (docs/reglas.md, rule 4).

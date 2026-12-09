@@ -1,0 +1,41 @@
+import type { APIRoute } from 'astro';
+import { numeros, pageUrls } from '../../../lib/catalog';
+import { derechosDe } from '../../../lib/derechos';
+import { t } from '../../../lib/i18n';
+import { url } from '../../../lib/paths';
+import { prensaAbierta, textoDe, titular } from '../../../lib/prensa';
+import { absUrl, rightsText, TRANSCRIPTION_LICENSE } from '../../../lib/seo';
+import { isPublic } from '../../../lib/visibilidad';
+import type { Item } from '../../../lib/types';
+
+/** Markdown twin of every public issue (/prensa/<coleccion>/<numero>.md): its pages and the text of each article, with its state. */
+export function getStaticPaths() {
+  return prensaAbierta().flatMap((c) => numeros(c.id).filter((i) => isPublic(i)).map((item) => ({ params: { coleccion: c.id, numero: item.numero! }, props: { item } })));
+}
+
+export const GET: APIRoute = ({ props }) => {
+  const { item } = props as { item: Item };
+  const texto = textoDe(item.coleccion, item.numero!);
+  const lines = [
+    `# ${t(`festivales.${item.coleccion}`)}, ${item.numero!.slice(0, 10)}`,
+    '',
+    `- url: ${absUrl(url(`${item.coleccion}/${item.numero}/`, 'es'))}`,
+    `- coleccion: ${item.coleccion}`,
+    `- fecha: ${item.numero!.slice(0, 10)}`,
+    `- paginas: ${item.pages}`,
+    `- fuente: ${item.source_label}${item.source_url ? ` (${item.source_url})` : ''}`,
+    `- derechos: ${rightsText(item.rights)}`,
+    `- licencia: ${derechosDe(item)?.licencia ?? 'sin-declarar'}`,
+    `- licencia_transcripcion: ${TRANSCRIPTION_LICENSE}`,
+    '',
+    '## Páginas',
+    '',
+    ...pageUrls(item).map((p, k) => `- [página ${k + 1}](${absUrl(p)})`),
+  ];
+  for (const a of texto?.articulos ?? []) {
+    lines.push('', `## ${titular(a.titulo) || a.titulo}`, '', `- página: ${a.p}`, `- tipo: ${a.tipo}`, `- estado_del_texto: ${a.estado}`, `- idioma: ${a.lang}`);
+    if (a.fuente) lines.push(`- fuente: ${a.fuente}`);
+    lines.push('', ...a.texto.flatMap((p) => [p, '']));
+  }
+  return new Response(`${lines.join('\n').trimEnd()}\n`, { headers: { 'Content-Type': 'text/markdown; charset=utf-8' } });
+};

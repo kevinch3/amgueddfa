@@ -25,7 +25,8 @@
     "ranking": "Classifica",
     "tareas": "Attività veloci",
     "buscar": "Cerca",
-    "articulos": "Articoli"
+    "articulos": "Articoli",
+    "prensa": "Stampa"
   },
   "idiomas": {
     "titulo": "Lingua",
@@ -1180,7 +1181,8 @@
     "pestanas": {
       "etiqueta": "Dove cercare",
       "documentos": "Documenti",
-      "videos": "Video"
+      "videos": "Video",
+      "prensa": "Stampa"
     }
   },
   "multimedia": {
@@ -1288,6 +1290,63 @@
   },
   "otros": {
     "intro": "Festival più piccoli di paesi, scuole e cappelle, riuniti in una sola pagina: i «Cwrdd Cystadleuol», incontri di gare. Ognuno ha i propri anni e documenti."
+  },
+  "prensa": {
+    "titulo": "Stampa",
+    "lema": "I giornali della colonia gallese, numero per numero: le pagine e il testo di ogni articolo.",
+    "descripcion": {
+      "y-drafod": "Giornale della colonia gallese del Chubut, fondato nel 1891. Questi sono i numeri dal 1913 al 1919 che la Biblioteca nazionale del Galles conserva in linea."
+    },
+    "un_numero": "1 numero",
+    "n_numeros": "{n} numeri",
+    "resumen": "{paginas} pagine · {articulos} articoli",
+    "ano_intro": "{n} numeri di quest'anno, con le loro pagine e il testo di ogni articolo.",
+    "anos": "Anni",
+    "meses": "Mesi",
+    "otro_del_dia": "numero {n} del giorno",
+    "con_eisteddfod": "Parla dell'Eisteddfod",
+    "en_este_numero": "In questo numero",
+    "pagina": "pagina {n}",
+    "pagina_de": "Pagina {n} di {total}",
+    "anterior": "Precedente",
+    "siguiente": "Successiva",
+    "pagina_alt": "{titulo}, pagina {n}",
+    "abrir_imagen": "Apri l'immagine della pagina",
+    "ir_pagina": "Vedi la pagina {n}",
+    "fuente": "Fonte",
+    "fuente_ver": "Vedi alla fonte",
+    "numero_anterior": "Numero precedente",
+    "numero_siguiente": "Numero successivo",
+    "estado": {
+      "ocr": "Testo automatico, non rivisto",
+      "transcrito": "Trascritto dalla pagina",
+      "revisado": "Rivisto da una persona"
+    },
+    "estado_nota": "Il testo automatico viene dalla lettura automatica della Biblioteca e contiene errori. Lo stiamo sostituendo con una trascrizione fatta dall'immagine della pagina.",
+    "tipo": {
+      "noticia": "Notizia",
+      "aviso": "Annuncio",
+      "lista": "Elenco o risultati",
+      "familia": "Nascite, matrimoni e decessi"
+    },
+    "sin_titulo": "Senza titolo",
+    "sin_texto": "Questo numero non ha ancora un testo.",
+    "error": "Segnala un errore",
+    "tabla": "Numeri per anno e mese",
+    "buscar": {
+      "etiqueta": "Cerca nel testo della stampa",
+      "placeholder": "Cerca una parola nei giornali",
+      "cargando": "Caricamento del testo…",
+      "error": "Non è stato possibile caricare alcuni anni.",
+      "resultados": "Passi: {n} · Numeri: {numeros}",
+      "pasajes": "Passi: {n}",
+      "sin_resultados": "Nessun numero dice «{q}».",
+      "progreso": "Ricerca negli anni: {n} di {total}…",
+      "nota": "Gran parte del testo è automatica e contiene errori: una parola può essere stata letta male e non comparire.",
+      "ayuda_todas": "Cerca una parola nel testo dei giornali. Ogni risultato apre l'articolo dentro il suo numero."
+    },
+    "recorte": "Anche in {edicion}",
+    "numero_completo": "Leggi il numero completo di {titulo}"
   },
   "mundo": {
     "intro": "Gli eisteddfodau delle comunità gallesi fuori dalla Patagonia, riuniti per paese. Ogni festival ha i propri anni e documenti.",

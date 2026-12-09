@@ -17,6 +17,7 @@ import { TAGS_AT } from '../lib/catalog';
 import { BUILD_CHANGED_AT } from '../lib/actividad';
 import { HOME_EXTRAS } from '../lib/features';
 import { articulos } from '../lib/articulos-data';
+import { prensaAbierta } from '../lib/prensa';
 
 interface Props {
   title?: string;
@@ -24,7 +25,7 @@ interface Props {
   coleccion?: string;
   year?: number | null;
   item?: string;
-  current?: 'inicio' | 'faltantes' | 'tareas' | 'ranking' | 'buscar' | 'articulos';
+  current?: 'inicio' | 'faltantes' | 'tareas' | 'ranking' | 'buscar' | 'articulos' | 'prensa';
   /** Absolute or site path of the page's preview image (cover, thumbnail). */
   image?: string | null;
   /** Keep the page out of search results (private or utility pages). */
@@ -54,6 +55,8 @@ const ogImage = image ? absUrl(image) : null;
 // WebMCP is in a Chrome origin trial: its token (per site) turns the API on for visitors.
 // The Artículos item shows once some article is published (drafts only with PUBLIC_BORRADORES=1).
 const hayArticulos = (await articulos()).length > 0;
+// The press item shows once a press collection is open.
+const hayPrensa = prensaAbierta().length > 0;
 const webmcpToken = (import.meta.env.PUBLIC_WEBMCP_OT_TOKEN ?? '').trim();
 ---
 <!doctype html>
@@ -131,6 +134,7 @@ const webmcpToken = (import.meta.env.PUBLIC_WEBMCP_OT_TOKEN ?? '').trim();
             {HOME_EXTRAS && <li><a href={url('/#buscados')}>{t('nav.faltantes')}</a></li>}
             <li><a href={url('buscar')} aria-current={current === 'buscar' ? 'page' : undefined}>{t('nav.buscar')}</a></li>
             {hayArticulos && <li><a href={url('articulos/')} aria-current={current === 'articulos' ? 'page' : undefined}>{t('nav.articulos')}</a></li>}
+            {hayPrensa && <li><a href={url('prensa/')} aria-current={current === 'prensa' ? 'page' : undefined}>{t('nav.prensa')}</a></li>}
             <li><a href={url('tareas')} aria-current={current === 'tareas' ? 'page' : undefined}>{t('nav.tareas')}</a></li>
             <li><a href={url('ranking')} aria-current={current === 'ranking' ? 'page' : undefined}>{t('nav.ranking')}</a></li>
           </ul>

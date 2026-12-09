@@ -26,14 +26,24 @@ export function setItems(list: Item[]): void {
   current = list;
 }
 
-/** Items listed on the site: everything but documents an approved report hid. */
+/** Documents listed on the site: everything but those an approved report hid. A press issue is not one (see numeros). */
 export function items(): Item[] {
-  return current.filter((i) => !i.hidden && isListed(i));
+  return current.filter((i) => !i.hidden && !i.numero && isListed(i));
 }
 
-/** Every item, hidden ones included: each keeps its page (with a notice). */
+/** Every document, hidden ones included: each keeps its page (with a notice). */
 export function allItems(): Item[] {
-  return current.filter(isListed);
+  return current.filter((i) => !i.numero && isListed(i));
+}
+
+/**
+ * The dated issues of a press collection, oldest first (docs/reglas.md, «A press collection»).
+ * They have their own pages (/prensa/<coleccion>/<numero>/), not a document page.
+ */
+export function numeros(coleccion?: string): Item[] {
+  return current
+    .filter((i) => Boolean(i.numero) && !i.hidden && isListed(i) && (coleccion === undefined || i.coleccion === coleccion))
+    .sort((a, b) => a.numero!.localeCompare(b.numero!));
 }
 
 /** A collection page's route parameter: its id, or "<group>/<id>" for a member of a group page. */

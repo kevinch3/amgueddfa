@@ -52,13 +52,19 @@ function issueRow(coleccion: string, r: NumeroHits): HTMLLIElement {
   const li = el('li', 'pb-numero');
   const head = el('p', 'vb-titulo');
   const title = el('a', undefined, fechaLarga(r.numero, intlLocales()));
-  title.href = at(r.hits[0].n);
+  title.href = r.hits[0].auto ? `${page}#p${r.hits[0].p}` : at(r.hits[0].n);
   head.append(title, ' ', el('span', 'vb-n muted small', t('prensa.buscar.pasajes', { n: r.total })));
   const list = el('ol', 'vb-momentos');
   const line = (h: Passage) => {
     const item = el('li');
     const a = el('a');
-    a.href = at(h.n);
+    a.href = h.auto ? `${page}#p${h.p}` : at(h.n);
+    if (h.auto) {
+      // Automatic text is searched but not shown: the hit opens the page image.
+      a.append(el('span', 'rep-t pb-p', t('prensa.pagina', { n: h.p })), el('span', 'vb-w muted', t('prensa.buscar.en_imagen')));
+      item.append(a);
+      return item;
+    }
     const w = el('span', 'vb-w');
     const lang = contentLang(h.lang);
     if (lang) w.lang = lang;

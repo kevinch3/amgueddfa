@@ -131,6 +131,13 @@ def guardada(pg: Pagina, work: Path, *, pista: bool = True, pase: int = 1, model
     return json.loads(kept.read_text(encoding="utf-8")) if kept.exists() else None
 
 
+def completos(todo: list[Pagina], work: Path, *, pista: bool = True, model: str = MODEL) -> list[Pagina]:
+    """The pages of the issues whose every page in `todo` already has its reply kept: a batch goes out
+    as whole issues (the site shows only new text, so a half-read issue would lose pages of text)."""
+    falta = {pg.numero for pg in todo if guardada(pg, work, pista=pista, model=model) is None}
+    return [pg for pg in todo if pg.numero not in falta]
+
+
 def ask(pg: Pagina, work: Path, *, pista: bool = True, pase: int = 1, model: str = MODEL,
         run: Callable[[list[str], str], subprocess.CompletedProcess] = _run_claude) -> dict:
     """The model's reading of one page, from the cache when the same question was asked before."""
@@ -208,6 +215,7 @@ def main(argv=None) -> int:
     ap.add_argument("--model", default=MODEL)
     ap.add_argument("--dry-run", action="store_true", help="ask and check, do not write the text files")
     ap.add_argument("--guardadas", action="store_true", help="only pages whose reply is already kept: write a batch while a run fills the store, asking nothing")
+    ap.add_argument("--completos", action="store_true", help="with --guardadas: only issues whose every page waiting is kept, so an issue is never half new text")
     ap.add_argument("--rehacer", action="store_true", help="also replace articles already `transcrito` (never `revisado`)")
     a = ap.parse_args(argv)
     store = Path(a.store)
@@ -223,6 +231,8 @@ def main(argv=None) -> int:
             if a.pendientes and not any(x.estado == "ocr" for x in pg.articulos):
                 continue
             todo.append(pg)
+    if a.completos:
+        todo = completos(todo, work, pista=not a.sin_pista, model=a.model)
     asked = errors = 0
     sin_texto: dict[str, list[dict]] = {}
     for pg in todo:

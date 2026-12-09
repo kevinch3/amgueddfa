@@ -3,7 +3,7 @@ import { numeros, pageUrls } from '../../../lib/catalog';
 import { derechosDe } from '../../../lib/derechos';
 import { t } from '../../../lib/i18n';
 import { url } from '../../../lib/paths';
-import { prensaAbierta, textoDe, titular } from '../../../lib/prensa';
+import { legibles, paginasPendientes, prensaAbierta, sinTitulo, textoDe, titular } from '../../../lib/prensa';
 import { absUrl, rightsText, TRANSCRIPTION_LICENSE } from '../../../lib/seo';
 import { isPublic } from '../../../lib/visibilidad';
 import type { Item } from '../../../lib/types';
@@ -32,8 +32,11 @@ export const GET: APIRoute = ({ props }) => {
     '',
     ...pageUrls(item).map((p, k) => `- [página ${k + 1}](${absUrl(p)})`),
   ];
-  for (const a of texto?.articulos ?? []) {
-    lines.push('', `## ${titular(a.titulo) || a.titulo}`, '', `- página: ${a.p}`, `- tipo: ${a.tipo}`, `- estado_del_texto: ${a.estado}`, `- idioma: ${a.lang}`);
+  // Only the reading from the page image; the Library's automatic text is not given out as the text.
+  const pendientes = paginasPendientes(texto);
+  if (pendientes.length) lines.push('', `- transcripcion_pendiente: páginas ${pendientes.join(', ')} (se leen en sus imágenes)`);
+  for (const a of legibles(texto)) {
+    lines.push('', `## ${sinTitulo(a.titulo) ? `(${t(`prensa.tipo.${a.tipo}`)})` : titular(a.titulo)}`, '', `- página: ${a.p}`, `- tipo: ${a.tipo}`, `- estado_del_texto: ${a.estado}`, `- idioma: ${a.lang}`);
     if (a.fuente) lines.push(`- fuente: ${a.fuente}`);
     lines.push('', ...a.texto.flatMap((p) => [p, '']));
   }

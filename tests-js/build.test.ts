@@ -17,6 +17,7 @@ import { applyTags } from '../src/lib/tags';
 import type { FestivalSlug, Item } from '../src/lib/types';
 import { MEDIA_BASE, collectionPrefix } from '../src/lib/paths';
 import { isDeep } from '../src/lib/pagina-unica';
+import { legibles, paginasPendientes, textoDe } from '../src/lib/prensa';
 import { deepPages, readDict, translateHtml } from '../scripts/paginas_unicas.mjs';
 import { FESTIVAL_IDS, familiaDe } from '../src/lib/colecciones';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_INFO, setLocale, t } from '../src/lib/i18n';
@@ -939,18 +940,32 @@ describe('static build', () => {
     expect(yearPage).toContain(`href="/prensa/${col}/${first.numero}/"`);
     expect(yearPage).toMatch(/<h2 id="mes-\d+"/);
     expect(raw(`cy/prensa/${col}/${year}/index.html`)).toContain(`href="/prensa/${col}/${first.numero}/?l=cy"`);
-    // an issue: its pages, each article with its anchor and state, the source, its twin
+    // an issue: its pages; of its text only the reading from the image, each article with its anchor
+    // and state; a page still waiting is named and read in its image, never as machine text
     const issue = raw(`prensa/${col}/${first.numero}/index.html`);
     expect(issue.match(/<figure id="p\d+"/g)).toHaveLength(first.pages);
-    expect(issue).toMatch(/<article id="a\d+" class="np-articulo/);
-    expect(issue).toContain('np-estado-');
+    const texto = textoDe(col, first.numero!)!;
+    if (legibles(texto).length) {
+      expect(issue).toMatch(/<article id="a\d+" class="np-articulo/);
+      expect(issue).toContain('np-estado-');
+    } else expect(issue).not.toContain('class="np-articulo');
+    for (const a of texto.articulos.filter((x) => x.estado === 'ocr')) {
+      const words = a.texto.join(' ').match(/[A-Za-z]{4,}(?: [A-Za-z]{4,}){3}/)?.[0];
+      if (words) expect(issue, words).not.toContain(words);
+    }
+    if (legibles(texto).length && paginasPendientes(texto).length) expect(issue).toContain(`href="#p${paginasPendientes(texto)[0]}"`);
+    if (!legibles(texto).length) expect(issue).toContain(t('prensa.en_curso'));
+    // an issue of the first batch reads as text, italics as italics
+    const leido = issues.find((i) => legibles(textoDe(col, i.numero!)).length > 0);
+    if (leido) expect(raw(`prensa/${col}/${leido.numero}/index.html`)).toMatch(/<article id="a\d+" class="np-articulo[\s\S]*np-estado-transcrito/);
     expect(issue).toContain(first.source_url!);
     expect(issue).toContain('"@type":"PublicationIssue"');
     // an unknown rights status is not printed on the page
     if (first.rights?.includes('anhysbys')) expect(issue).not.toContain('anhysbys');
     expect(issue).toContain(`${MEDIA_BASE}/media/${first.id}/p01.webp`);
     const twin = raw(`prensa/${col}/${first.numero}.md`);
-    expect(twin).toContain('estado_del_texto: ');
+    if (legibles(texto).length) expect(twin).toContain('estado_del_texto: ');
+    else expect(twin).toContain('transcripcion_pendiente: ');
     expect(twin).toContain('licencia_transcripcion: CC BY-SA 4.0');
     // no document page, no open-data row and no Pagefind entry for an issue: it has its own pages
     expect(existsSync(join(DIST, 'eisteddfod', 'item', first.id))).toBe(false);
@@ -959,7 +974,8 @@ describe('static build', () => {
     const index = JSON.parse(raw('prensa/datos/texto/indice.json')) as { coleccion: string; year: number; n: number }[];
     expect(index.reduce((n, e) => n + e.n, 0)).toBe(issues.filter((i) => i.visibilidad === 'publico').length);
     const file = JSON.parse(raw(`prensa/datos/texto/${col}-${year}.json`));
-    expect(file.numeros[0].arts[0]).toHaveLength(5);
+    // machine text is searched but carries no headline, and a mark
+    for (const a of file.numeros[0].arts) expect(a.length === 5 || (a.length === 6 && a[2] === '' && a[5] === 1)).toBe(true);
     expect(raw('eisteddfod/buscar/index.html')).toContain('btab-prensa');
     const sitemap = raw('sitemap.xml');
     for (const p of ['prensa/', `prensa/${col}/`, `prensa/${col}/${year}/`, `prensa/${col}/${first.numero}/`]) expect(sitemap, p).toContain(`https://amgueddfa.org/${p}<`);

@@ -130,31 +130,64 @@ export function titular(titulo: string): string {
   return titulo.replace(/^[\s\-—_.,;:'"|!?\\/[\]()*=~]+/, '').replace(/[\s\-—_,;:'"|\\/[\]()*=~]+$/, '').replace(/\s+/g, ' ').trim();
 }
 
-const SIN_TITULO = /^\[?(no title|sin título|family notices)\]?$/i;
+const SIN_TITULO = /^\[?(no title|sin título|family notices|advertising)\]?$/i;
 
-/** Whether the source gave an article no headline of its own ("[No title]", "Family Notices"): the page names it by its kind. */
+/** Whether the source gave an article no headline of its own ("[No title]", "Family Notices", "Advertising"): the page names it by its kind. */
 export function sinTitulo(titulo: string): boolean {
   return SIN_TITULO.test(titular(titulo)) || !/\p{L}{3}/u.test(titulo);
 }
 
 /** A headline the machine read well enough to show on a card: mostly letters, not a row of marks. */
-function legible(titulo: string): boolean {
+function titularLegible(titulo: string): boolean {
   const s = titular(titulo).replace(/\s/g, '');
   return (s.match(/[\p{L}\p{N}]/gu)?.length ?? 0) >= s.length * 0.8;
 }
+
+/** Whether an article's text is shown: only a reading from the page image (transcribed or
+ *  reviewed). The Library's automatic text stays in the file, for search and for the checker, but
+ *  is never printed: until an issue is read again it is read in its page images. */
+export const legible = (a: Articulo): boolean => a.estado !== 'ocr';
+
+/** The articles of an issue that are shown, in order. */
+export function legibles(texto: NumeroTexto | null): Articulo[] {
+  return texto?.articulos.filter(legible) ?? [];
+}
+
+/** The pages of an issue whose articles are still waiting for their reading, in order. */
+export function paginasPendientes(texto: NumeroTexto | null): number[] {
+  return [...new Set(texto?.articulos.filter((a) => !legible(a)).map((a) => a.p) ?? [])].sort((a, b) => a - b);
+}
+
+const ENFASIS = /\*([^*\n]+)\*/g;
+
+/** A paragraph in runs: the reading marks italic type as *words* (a foreign word, a ship's name). */
+export function tramos(p: string): { texto: string; em: boolean }[] {
+  const out: { texto: string; em: boolean }[] = [];
+  let pos = 0;
+  for (const m of p.matchAll(ENFASIS)) {
+    if (m.index! > pos) out.push({ texto: p.slice(pos, m.index), em: false });
+    out.push({ texto: m[1], em: true });
+    pos = m.index! + m[0].length;
+  }
+  if (pos < p.length) out.push({ texto: p.slice(pos), em: false });
+  return out;
+}
+
+/** A paragraph as plain words, its italics unmarked (search, descriptions). */
+export const sinMarcas = (p: string): string => p.replace(ENFASIS, '$1');
 
 /** The headlines that say what an issue holds: its longest news and lists, in page order. */
 export function titulares(texto: NumeroTexto | null, max = 3): Articulo[] {
   if (!texto) return [];
   const size = (a: Articulo) => a.texto.reduce((n, p) => n + p.length, 0);
-  const named = texto.articulos.filter((a) => (a.tipo === 'noticia' || a.tipo === 'lista') && !sinTitulo(a.titulo) && legible(a.titulo));
+  const named = legibles(texto).filter((a) => (a.tipo === 'noticia' || a.tipo === 'lista') && !sinTitulo(a.titulo) && titularLegible(a.titulo));
   const top = new Set([...named].sort((a, b) => size(b) - size(a)).slice(0, max));
   return named.filter((a) => top.has(a));
 }
 
 /** Whether an issue writes about an eisteddfod or the Gorsedd, by its headlines (a mark on its card). */
 export function conEisteddfod(texto: NumeroTexto | null): boolean {
-  return Boolean(texto?.articulos.some((a) => a.ediciones.length > 0 || /e[il]stedd?f[oa]d|gorsedd/i.test(a.titulo)));
+  return Boolean(texto?.articulos.some((a) => a.ediciones.length > 0 || (legible(a) && /e[il]stedd?f[oa]d|gorsedd/i.test(a.titulo))));
 }
 
 /** The issue before and after one, in its collection. */

@@ -21,7 +21,7 @@ export async function GET(): Promise<Response> {
     ? `\n- [Artículos](${absUrl(url('articulos/', 'es'))}): textos escritos hoy sobre la historia, cada uno con su versión .md.\n`
     : '';
   // Only once a press collection is open.
-  const prensa = prensaAbierta().map((c) => `- [${t(`festivales.${c.id}`)}](${absUrl(url(`${c.id}/`, 'es'))}): ${numeros(c.id).length} números; cada número tiene sus páginas, el texto de cada artículo (con su estado: \`ocr\` automático sin revisar, \`transcrito\`, \`revisado\`) y una versión .md, por ejemplo ${absUrl(url(`${c.id}/${numeros(c.id)[0].numero}.md`, 'es'))}`);
+  const prensa = prensaAbierta().map((c) => `- [${t(`festivales.${c.id}`)}](${absUrl(url(`${c.id}/`, 'es'))}): ${numeros(c.id).length} números; cada número tiene sus páginas, el texto de cada artículo transcripto desde la imagen (\`transcrito\` o \`revisado\`; mientras tanto el número se lee en sus páginas) y una versión .md, por ejemplo ${absUrl(url(`${c.id}/${numeros(c.id)[0].numero}.md`, 'es'))}`);
   const prensaText = prensa.length ? `\n## Prensa\n\nPeriódicos de la colonia galesa, número por número (${absUrl(url('prensa/', 'es'))}).\n\n${prensa.join('\n')}\n` : '';
   const text = `# Amgueddfa
 
@@ -48,7 +48,7 @@ Cada página registra herramientas WebMCP (\`document.modelContext\`) en los nav
 ## De dónde salen los textos
 
 - Videos de Chubut y Trevelin: texto reconstruido a partir de los subtítulos de YouTube, Whisper (castellano) y el modelo de galés de la Universidad de Bangor (${VIDEOS[0].href}), más la letra de lo que se canta cuando la tenemos. Cada línea sale de lo que se escuchó en alguna fuente; ${MODELO_RECONSTRUCCION} (Anthropic) elige y corrige, y reglas propias comprueban cada respuesta. Cada archivo de texto indica la fuente de cada línea (\`fuentes\`) y, donde la fuente no basta para saberlo (castellano que oyó el modelo de galés), el idioma de cada línea (\`idiomas\`).
-- Documentos: transcripciones hechas por personas; aparte, texto automático sin revisar (${DOCUMENTOS.map((x) => x.nombre).join(', ')}).
+- Documentos: transcripciones hechas por personas; aparte, texto automático sin revisar, solo para buscar (${DOCUMENTOS.map((x) => x.nombre).join(', ')}).
 - Herramientas, recursos y licencias: ${absUrl('creditos/')} (${[...VIDEOS, ...SITIO].map((x) => x.nombre).join(', ')}).
 
 ## Accesibilidad

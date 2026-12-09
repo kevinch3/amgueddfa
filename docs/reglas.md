@@ -125,6 +125,13 @@ skill `prensa-transcription`): the model reads the page, `scripts/prensa/checker
 decides what is written (`transcrito`); only a person marks an article `revisado`. Test:
 `tests/test_prensa_transcripcion.py`.
 
+Machine text is never printed (maintainer, 2026-12-09: it read as garbage). It stays in the file
+for search and for the checker, but the issue page, its `.md` twin and the year cards show only
+`transcrito`/`revisado` articles (`legibles()` in `src/lib/prensa.ts`); a page still waiting is
+listed as «Página N: transcripción pendiente» and read in its image, and a search hit in machine
+text opens the page image with no words shown. Batches go out as whole issues
+(`--guardadas --completos`), without asking.
+
 ### A festival from another country
 
 Eisteddfodau outside Patagonia are gathered by country on «Eisteddfodau en el mundo»

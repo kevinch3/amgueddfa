@@ -62,6 +62,23 @@ candidate rows, cross-checks, closed questions and a draft batch file. It never 
    - The snapshot lags the DB by hours (#171), so ask to run the `app-data-update` approved-facts query before trusting either.
    - Is the edition's numbered **programa** transcribed? Clip links, chapters and the reconstruction's word list all need it. If it's missing, use reference.md § Programa missing.
 
+### A lender's collection of papers (the Morgan family's, 2026-12)
+
+A box of mixed papers is sorted piece by piece before anything else. Each piece is one of three:
+
+| The piece is | It goes to | How |
+|---|---|---|
+| An issue (or loose pages) of a newspaper the site holds as a press collection (Y Drafod) | that collection, as an issue | clean the photos (skill `paper-photos`), then `python3 -m scripts.prensa.recibir --coleccion y-drafod --fecha <printed date> --prestador "<lender>" p1.jpg p2.jpg …`. A day the collection already has from the library becomes a second copy beside it, not a second issue; `--suplemento` only when it really is another issue of that day |
+| An issue of another newspaper or magazine | a new press collection | add the title to `src/data/colecciones.json` (`grupo: prensa`, `forma: numeros`, `visibilidad_por_defecto: privado`), its name in the 7 language files and a migration (row and badge), as `docs/reglas.md` says; then `recibir` as above |
+| Anything else that is not of an Eisteddfod (letters, chapel papers, photos, certificates) | `../.museo/<Group>/<year>/`, held private until issue 30 | add its row to `../.museo/README.md`: what it is, who lent it, what would be public |
+
+Rules for all three:
+- **The lender is credited** (`feedback: credit the lender`): `--prestador` is the name as they want it shown; facts and uploads go under THEIR profile, not the admin's. Ask the maintainer once, as a closed question, how the family is to be named and whether a profile exists.
+- **The printed date decides** the issue, not a note on the box. No date on the page (a torn front page): ask, do not guess from the news.
+- **Nothing is public by filing it.** A paper copy is the lender's: opening the title, or showing the second copy, is the maintainer's call, asked once per title.
+- **Text**: a paper copy has no machine text. `python3 -m scripts.prensa.transcribir --numero <numero> --sin-pista` reads each page and writes the issue's text file (skill `prensa-transcription`).
+- An Eisteddfod article inside an issue is still a lead for facts: section 2 («Newspaper clipping») applies to it, with the issue's article link as the source.
+
 ## 2. Extract, per asset type
 
 **What to look for first:**

@@ -1346,7 +1346,8 @@
       "ayuda_todas": "Cerca una parola nel testo dei giornali. Ogni risultato apre l'articolo dentro il suo numero."
     },
     "recorte": "Anche in {edicion}",
-    "numero_completo": "Leggi il numero completo di {titulo}"
+    "numero_completo": "Leggi il numero completo di {titulo}",
+    "sin_numeros": "nessun numero"
   },
   "mundo": {
     "intro": "Gli eisteddfodau delle comunità gallesi fuori dalla Patagonia, riuniti per paese. Ogni festival ha i propri anni e documenti.",

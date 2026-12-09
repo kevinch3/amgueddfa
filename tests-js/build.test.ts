@@ -930,6 +930,11 @@ describe('static build', () => {
     for (const p of ['prensa/index.html', `prensa/${col}/index.html`, `prensa/${col}/${year}/index.html`, `cy/prensa/${col}/${year}/index.html`]) expect(existsSync(join(DIST, p)), p).toBe(true);
     expect(isDeep(`prensa/${col}/${first.numero}/`)).toBe(true);
     expect(existsSync(join(DIST, 'cy', 'prensa', col, first.numero!, 'index.html'))).toBe(false);
+    // the title's page: one index of years and months (each month with issues a link to its section), no table
+    const titlePage = raw(`prensa/${col}/index.html`);
+    expect(titlePage).toMatch(new RegExp(`<h2 id="ano-${year}"[^>]*><a href="/prensa/${col}/${year}/"`));
+    expect(titlePage).toMatch(new RegExp(`href="/prensa/${col}/${year}/#mes-${first.fecha.month}"`));
+    expect(titlePage).not.toContain('<table');
     const yearPage = raw(`prensa/${col}/${year}/index.html`);
     expect(yearPage).toContain(`href="/prensa/${col}/${first.numero}/"`);
     expect(yearPage).toMatch(/<h2 id="mes-\d+"/);

@@ -1346,7 +1346,8 @@
       "ayuda_todas": "在报纸文字中搜索一个词。每条结果都会打开该期中的那篇文章。"
     },
     "recorte": "另见{edicion}",
-    "numero_completo": "阅读{titulo}的整期"
+    "numero_completo": "阅读{titulo}的整期",
+    "sin_numeros": "无"
   },
   "mundo": {
     "intro": "巴塔哥尼亚以外威尔士社群的艾斯特福德，按国家汇集。每个节庆都有自己的年份和文献。",

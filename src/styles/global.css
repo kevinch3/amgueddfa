@@ -126,6 +126,10 @@ p { margin: 0 0 1em; }
 .cartel::before { left: 18%; }
 .cartel::after { right: 18%; }
 .cartel + * { margin-top: 1rem; }
+/* Under a breadcrumb the board has no eave to hang from (its chains would cross the trail):
+   there the title stands on the page, like the titles of the pages below it. */
+.crumbs ~ .cartel, .crumbs ~ .cover .cartel, .crumbs ~ * .cover .cartel { margin-top: 0; padding: 0; background: none; box-shadow: none; }
+.crumbs ~ .cartel::before, .crumbs ~ .cartel::after, .crumbs ~ .cover .cartel::before, .crumbs ~ .cover .cartel::after, .crumbs ~ * .cover .cartel::before, .crumbs ~ * .cover .cartel::after { display: none; }
 /* On a collection page the title sits in .cover, which has its own 1rem of top padding. */
 @media (forced-colors: active) { .cartel { border: 1px solid CanvasText; } .cartel::before, .cartel::after { background: CanvasText; } }
 @media print { .cartel { margin-top: 0; border: 0; box-shadow: none; padding: 0; } .cartel::before, .cartel::after { display: none; } }
@@ -363,6 +367,8 @@ html[data-contraste='alto'] .st-some, html[data-contraste='alto'] .swatch.st-som
 .vb-w { overflow-wrap: anywhere; }
 .vb-w mark { background: #f6e7b4; color: inherit; padding: 0 0.1em; border-radius: 2px; font-weight: 600; }
 .vb-nota { margin: 0.5rem 0.15rem 0; }
+/* Until there is something to say, the press box is only its field (the status line stays in the page for screen readers). */
+[data-pbuscar] .vb-estado:has([data-vb-estado]:empty) { min-height: 0; margin: 0; }
 /* The press search (PrensaSearch.astro) wears the same box: an issue per row, a passage per line. */
 .pb-numero { padding: 0.75rem 0.15rem; border-bottom: 1px solid var(--rule); }
 .vb-momentos .pb-p { white-space: nowrap; font-size: 0.85rem; }

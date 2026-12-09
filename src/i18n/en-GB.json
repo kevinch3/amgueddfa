@@ -1346,7 +1346,8 @@
       "ayuda_todas": "Search for a word in the text of the newspapers. Each result opens the article inside its issue."
     },
     "recorte": "Also in {edicion}",
-    "numero_completo": "Read the whole issue of {titulo}"
+    "numero_completo": "Read the whole issue of {titulo}",
+    "sin_numeros": "no issues"
   },
   "mundo": {
     "intro": "The eisteddfodau of Welsh communities outside Patagonia, gathered by country. Each festival has its own years and documents.",

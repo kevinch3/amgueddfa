@@ -1,9 +1,9 @@
 ---
 titulo: Gweddi'r Orsedd
-autor: Texto tradicional de la Gorsedd
+autor: Texto tradicional de Gorsedd
 idioma: cy
 derechos: Texto tradicional (dominio público)
-fuente: Placa en pantalla de la transmisión de Chubut 2025 (BC61L8txOaQ, 2:49), aportado por el mantenedor del archivo; se canta en la ceremonia de la Gorsedd de cada edición
+fuente: Placa en pantalla de la transmisión de Chubut 2025 (BC61L8txOaQ, 2:49), aportado por el mantenedor del archivo; se canta en la ceremonia de Gorsedd de cada edición
 ---
 Dyro, Dduw, dy nawdd;
 Ac yn nawdd, nerth;

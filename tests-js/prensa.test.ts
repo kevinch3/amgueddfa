@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { allItems, items, numeros, setItems } from '../src/lib/catalog';
 import { isDeep } from '../src/lib/pagina-unica';
 import { url } from '../src/lib/paths';
-import { anosDe, conEisteddfod, diaDe, fechaCorta, fechaLarga, mesNombre, parseNumero, porMes, prensaAbierta, sinTitulo, titular, titulares, vecinos } from '../src/lib/prensa';
+import { anosDe, conEisteddfod, diaDe, fechaCorta, fechaLarga, legibles, mesNombre, paginasPendientes, parseNumero, sinMarcas, tramos, porMes, prensaAbierta, sinTitulo, titular, titulares, vecinos } from '../src/lib/prensa';
 import type { Item } from '../src/lib/types';
 
 function issue(numero: string, over: Partial<Item> = {}): Item {
@@ -99,14 +99,29 @@ describe('the press', () => {
     const n = parseNumero(TEXT);
     expect(titular('-I ADOLYGIAD. I')).toBe('I ADOLYGIAD. I');
     expect(titular('  \\Gohebiaethau. ')).toBe('Gohebiaethau.');
-    expect(titulares(n).map((a) => a.n)).toEqual([1, 4]); // no untitled article, no advert
-    expect(titulares(n, 1).map((a) => a.n)).toEqual([1]);
+    const leido = parseNumero(TEXT.replaceAll('estado=ocr', 'estado=transcrito'));
+    expect(titulares(leido).map((a) => a.n)).toEqual([1, 4]); // no untitled article, no advert
+    expect(titulares(leido, 1).map((a) => a.n)).toEqual([1]);
+    expect(titulares(n).map((a) => a.n)).toEqual([1]); // machine text gives no headline
     expect(titulares(null)).toEqual([]);
     // A headline the machine could not read is not shown on a card; an unnamed article is called by its kind.
-    expect(titulares(parseNumero(TEXT.replace('-I ADOLYGIAD. I', "r_,:”,/-’:::-…-”:’:::-”’/”’é”……- ELF"))).map((a) => a.n)).toEqual([1]);
-    expect([sinTitulo('[No title]'), sinTitulo('Family Notices'), sinTitulo('—.—'), sinTitulo('Gohebiaethau.')]).toEqual([true, true, true, false]);
+    expect(titulares(parseNumero(TEXT.replaceAll('estado=ocr', 'estado=transcrito').replace('-I ADOLYGIAD. I', "r_,:”,/-’:::-…-”:’:::-”’/”’é”……- ELF"))).map((a) => a.n)).toEqual([1]);
+    expect([sinTitulo('[No title]'), sinTitulo('Family Notices'), sinTitulo('Advertising'), sinTitulo('—.—'), sinTitulo('Gohebiaethau.')]).toEqual([true, true, true, true, false]);
     expect(conEisteddfod(n)).toBe(true);
     expect(conEisteddfod(parseNumero(TEXT.replace('EISTEDDFOD Plynyddol', 'Cwrdd').replace(' ediciones=chubut/1913', '')))).toBe(false);
+  });
+
+  it('only the reading from the page image is shown; pages still waiting are named', () => {
+    const n = parseNumero(TEXT);
+    expect(legibles(n).map((a) => a.n)).toEqual([1]);
+    expect(paginasPendientes(n)).toEqual([2]);
+    expect(legibles(null)).toEqual([]);
+    const leido = parseNumero(TEXT.replaceAll('estado=ocr', 'estado=revisado'));
+    expect(legibles(leido)).toHaveLength(4);
+    expect(paginasPendientes(leido)).toEqual([]);
+    expect(tramos('y *bombardio* sydd')).toEqual([{ texto: 'y ', em: false }, { texto: 'bombardio', em: true }, { texto: ' sydd', em: false }]);
+    expect(tramos('2 * 3')).toEqual([{ texto: '2 * 3', em: false }]);
+    expect(sinMarcas('y *Motors?* nesaf')).toBe('y Motors? nesaf');
   });
 
   it('dates read in the page’s language', () => {
@@ -141,6 +156,13 @@ describe('search in the press', () => {
     expect(searchYear(data, ' ')).toEqual([]);
     expect(numeroHits(data.numeros[0], ['e'], 1)).toMatchObject({ total: 3, hits: [{}] });
     expect(yearKey('y-drafod', 1913)).toBe('y-drafod-1913');
+  });
+
+  it('machine text is searched but answers as its page, once a page, with no words shown', () => {
+    const auto: SearchYear = { coleccion: 'y-drafod', year: 1913, numeros: [{ numero: '1913-11-28', arts: [[4, 2, '', 'cy', ['enillodd y Gadair']], [5, 2, '', 'cy', ['y gadair eto']], [6, 3, '', 'cy', ['dim']]].map((a) => [...a, 1] as SearchYear['numeros'][0]['arts'][0]) }] };
+    const found = searchYear(auto, 'cadair');
+    expect(found[0].total).toBe(1);
+    expect(found[0].hits).toEqual([{ n: 4, p: 2, titulo: '', lang: 'cy', text: '', marks: [], auto: true }]);
   });
 
   it('shows a long paragraph around the found word, marks in place', () => {

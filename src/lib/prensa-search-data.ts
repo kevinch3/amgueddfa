@@ -3,8 +3,8 @@
  * (/prensa/datos/texto/<coleccion>-<year>.json) and their index. Build time only.
  */
 import { numeros } from './catalog';
-import { anosDe, prensaAbierta, textoDe, titular } from './prensa';
-import { yearKey, type SearchYear, type SearchYearEntry } from './prensa-search';
+import { anosDe, legible, prensaAbierta, sinMarcas, sinTitulo, textoDe, titular } from './prensa';
+import { yearKey, type SearchArticle, type SearchYear, type SearchYearEntry } from './prensa-search';
 import { isPublic } from './visibilidad';
 
 let cache: Map<string, SearchYear> | null = null;
@@ -17,7 +17,7 @@ export function searchYears(): Map<string, SearchYear> {
     for (const { year } of anosDe(c.id)) {
       const list = numeros(c.id)
         .filter((i) => i.fecha.year === year && isPublic(i))
-        .map((i) => ({ numero: i.numero!, arts: (textoDe(c.id, i.numero!)?.articulos ?? []).map((a) => [a.n, a.p, titular(a.titulo) || a.titulo, a.lang, a.texto] as [number, number, string, string, string[]]) }))
+        .map((i) => ({ numero: i.numero!, arts: (textoDe(c.id, i.numero!)?.articulos ?? []).map((a): SearchArticle => (legible(a) ? [a.n, a.p, sinTitulo(a.titulo) ? '' : titular(a.titulo), a.lang, a.texto.map(sinMarcas)] : [a.n, a.p, '', a.lang, a.texto, 1])) }))
         .filter((n) => n.arts.length > 0);
       if (list.length) cache.set(yearKey(c.id, year), { coleccion: c.id, year, numeros: list });
     }

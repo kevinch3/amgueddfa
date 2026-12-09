@@ -5,15 +5,16 @@
 import { markRanges, matches, queryTerms } from './video-search';
 import { fold } from './video-transcript';
 
-/** An article as its year's search file carries it: number, page, headline, language, paragraphs. */
-export type SearchArticle = [n: number, p: number, titulo: string, lang: string, texto: string[]];
+/** An article as its year's search file carries it: number, page, headline, language, paragraphs,
+ *  and 1 when the text is still the Library's automatic one (searched, never shown: no headline). */
+export type SearchArticle = [n: number, p: number, titulo: string, lang: string, texto: string[], auto?: 1];
 export type SearchNumero = { numero: string; arts: SearchArticle[] };
 export type SearchYear = { coleccion: string; year: number; numeros: SearchNumero[] };
 /** One year in /prensa/datos/texto/indice.json. */
 export type SearchYearEntry = { coleccion: string; year: number; n: number };
 
 /** A passage that answers: its article, the words shown and the [from, to) ranges to highlight in them. */
-export type Passage = { n: number; p: number; titulo: string; lang: string; text: string; marks: [number, number][] };
+export type Passage = { n: number; p: number; titulo: string; lang: string; text: string; marks: [number, number][]; auto?: true };
 export type NumeroHits = { numero: string; total: number; hits: Passage[] };
 
 export const yearKey = (coleccion: string, year: number) => `${coleccion}-${year}`;
@@ -42,12 +43,21 @@ function folded(a: SearchArticle): string[] {
   return f;
 }
 
-/** The passages of one issue that answer the terms: a headline or a paragraph that holds every one. */
+/** The passages of one issue that answer the terms: a headline or a paragraph that holds every one.
+ *  Automatic text answers as its page (once a page, no words shown): it is read in the image. */
 export function numeroHits(numero: SearchNumero, terms: string[], max = 20): NumeroHits {
   const hits: Passage[] = [];
   let total = 0;
+  const paginas = new Set<number>();
   for (const a of numero.arts) {
     const f = folded(a);
+    if (a[5]) {
+      if (paginas.has(a[1]) || !f.some((x) => matches(x, terms))) continue;
+      paginas.add(a[1]);
+      total++;
+      if (hits.length < max) hits.push({ n: a[0], p: a[1], titulo: '', lang: a[3], text: '', marks: [], auto: true });
+      continue;
+    }
     for (let i = 0; i < f.length; i++) {
       if (!matches(f[i], terms)) continue;
       total++;

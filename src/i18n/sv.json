@@ -1322,7 +1322,6 @@
       "transcrito": "Transkriberad från sidan",
       "revisado": "Granskad av en person"
     },
-    "estado_nota": "Den maskinlästa texten kommer från bibliotekets automatiska läsning och innehåller fel. Vi ersätter den efter hand med en transkription gjord från bilden av sidan.",
     "tipo": {
       "noticia": "Nyhet",
       "aviso": "Annons",
@@ -1342,12 +1341,16 @@
       "pasajes": "Ställen: {n}",
       "sin_resultados": "Inget nummer säger ”{q}”.",
       "progreso": "Söker i åren: {n} av {total}…",
-      "nota": "Mycket av texten är maskinläst och innehåller fel: ett ord kan vara felläst och inte dyka upp.",
-      "ayuda_todas": "Sök efter ett ord i tidningarnas text. Varje träff öppnar artikeln i sitt nummer."
+      "nota": "Nummer som inte är transkriberade än söks i automatisk text: ett feltolkat ord kanske inte syns.",
+      "ayuda_todas": "Sök efter ett ord i tidningarnas text. Varje träff öppnar artikeln i sitt nummer.",
+      "en_imagen": "ordet finns i bilden av den här sidan (texten är inte transkriberad än)"
     },
     "recorte": "Även i {edicion}",
     "numero_completo": "Läs hela numret av {titulo}",
-    "sin_numeros": "inga nummer"
+    "sin_numeros": "inga nummer",
+    "en_curso": "Transkribering pågår: tills vidare läses detta nummer i bilderna av dess sidor.",
+    "pagina_pendiente": "Sida {n}: transkribering väntar",
+    "resumen_en_curso": "{paginas} sidor · transkribering pågår"
   },
   "mundo": {
     "intro": "Eisteddfodau i walesiska samhällen utanför Patagonien, samlade per land. Varje festival har sina egna år och dokument.",

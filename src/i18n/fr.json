@@ -1322,7 +1322,6 @@
       "transcrito": "Transcrit d'après la page",
       "revisado": "Relu par une personne"
     },
-    "estado_nota": "Le texte automatique vient de la lecture par machine de la Bibliothèque et contient des erreurs. Nous le remplaçons peu à peu par une transcription faite à partir de l'image de la page.",
     "tipo": {
       "noticia": "Article",
       "aviso": "Annonce",
@@ -1342,12 +1341,16 @@
       "pasajes": "Passages : {n}",
       "sin_resultados": "Aucun numéro ne dit « {q} ».",
       "progreso": "Recherche dans les années : {n} sur {total}…",
-      "nota": "Une grande partie du texte est automatique et contient des erreurs : un mot peut avoir été mal lu et ne pas apparaître.",
-      "ayuda_todas": "Cherchez un mot dans le texte des journaux. Chaque résultat ouvre l'article dans son numéro."
+      "nota": "Les numéros pas encore transcrits sont cherchés dans un texte automatique : un mot mal lu peut ne pas apparaître.",
+      "ayuda_todas": "Cherchez un mot dans le texte des journaux. Chaque résultat ouvre l'article dans son numéro.",
+      "en_imagen": "le mot est dans l’image de cette page (texte pas encore transcrit)"
     },
     "recorte": "Aussi dans {edicion}",
     "numero_completo": "Lire le numéro entier de {titulo}",
-    "sin_numeros": "aucun numéro"
+    "sin_numeros": "aucun numéro",
+    "en_curso": "Transcription en cours : pour l’instant, ce numéro se lit dans les images de ses pages.",
+    "pagina_pendiente": "Page {n} : transcription en attente",
+    "resumen_en_curso": "{paginas} pages · transcription en cours"
   },
   "mundo": {
     "intro": "Les eisteddfodau des communautés galloises hors de Patagonie, réunis par pays. Chaque festival a ses propres années et documents.",

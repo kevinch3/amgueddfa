@@ -1322,7 +1322,6 @@
       "transcrito": "Transcrito de la página",
       "revisado": "Revisado por una persona"
     },
-    "estado_nota": "El texto automático viene de la lectura por máquina de la Biblioteca y tiene errores. Lo vamos reemplazando por una transcripción hecha a partir de la imagen de la página.",
     "tipo": {
       "noticia": "Noticia",
       "aviso": "Aviso",
@@ -1342,12 +1341,16 @@
       "pasajes": "Pasajes: {n}",
       "sin_resultados": "Ningún número dice «{q}».",
       "progreso": "Buscando en los años: {n} de {total}…",
-      "nota": "Gran parte del texto es automático y tiene errores: una palabra puede estar mal leída y no aparecer.",
-      "ayuda_todas": "Buscá una palabra en el texto de los periódicos. Cada resultado abre el artículo dentro de su número."
+      "nota": "Los números que todavía no están transcriptos se buscan en un texto automático: una palabra mal leída puede no aparecer.",
+      "ayuda_todas": "Buscá una palabra en el texto de los periódicos. Cada resultado abre el artículo dentro de su número.",
+      "en_imagen": "la palabra está en la imagen de esta página (texto todavía sin transcribir)"
     },
     "recorte": "También en {edicion}",
     "numero_completo": "Leer el número completo de {titulo}",
-    "sin_numeros": "sin números"
+    "sin_numeros": "sin números",
+    "en_curso": "Transcripción en curso: por ahora, este número se lee en las imágenes de sus páginas.",
+    "pagina_pendiente": "Página {n}: transcripción pendiente",
+    "resumen_en_curso": "{paginas} páginas · transcripción en curso"
   },
   "mundo": {
     "intro": "Los eisteddfodau de las comunidades galesas fuera de la Patagonia, reunidos por país. Cada festival tiene sus propios años y documentos.",

@@ -170,3 +170,14 @@ def test_a_paper_copy_with_no_text_gets_its_file_from_the_pages_read(tmp_path):
     assert [(a.n, a.p, a.titulo, a.tipo, a.lang, a.estado) for a in arts] == [
         (1, 1, "NEWYDDION.", "noticia", "cy", "transcrito"), (2, 1, "[sin título]", "aviso", "es", "transcrito"), (3, 2, "Marw.", "familia", "cy", "transcrito")]
     assert arts[0].texto == "Un.\n\nDau." and meta["numero"] == "1913-11-28"
+
+
+def test_a_batch_takes_whole_issues_only(tmp_path):
+    # The site shows no machine text, so an issue goes out when every page waiting has been read.
+    folder, textos = issue(tmp_path)
+    p1, p2 = T.paginas(folder, textos)
+    work = tmp_path / "w"
+    T.ask(p1, work, run=runner(reply((1, "Cyfarfod", [GOOD])), []))
+    assert T.completos([p1, p2], work) == []
+    T.ask(p2, work, run=runner(reply((2, "Hysbysiad", [OCR + " eto"]), (3, "Byr", ["Ar werth."])), []))
+    assert T.completos([p1, p2], work) == [p1, p2]

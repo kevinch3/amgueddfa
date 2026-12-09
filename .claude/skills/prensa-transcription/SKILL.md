@@ -49,7 +49,7 @@ python3 -m scripts.prensa.transcribir --pendientes --max 50             # next p
 `nohup python3 -m scripts.prensa.transcribir --pendientes --dry-run > ../.prensa/_transcripcion/run-N.log &`
 (from a worktree whose text files equal main's). It stops by itself at the usage limit; start it
 again to resume. A batch is then written from the store, asking nothing, in a fresh worktree from main:
-`python3 -m scripts.prensa.transcribir --pendientes --guardadas`, checked as below, one PR.
+`python3 -m scripts.prensa.transcribir --pendientes --guardadas --completos` (whole issues only: the site shows no machine text, so a half-written issue would lose pages), checked as below, one PR. The maintainer agreed (2026-12-09) that batches merge without asking when tests and build pass.
 
 Run order (`checker.orden`): issues whose headlines name an Eisteddfod or the Gorsedd
 first, then by date. Each line of output is a page: how many articles passed, the seconds

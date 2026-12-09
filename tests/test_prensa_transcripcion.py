@@ -1,0 +1,171 @@
+"""The press transcription run: tiles, the question, the reply cache, the checker, writing back.
+No model is called: `run` is a stand-in."""
+import json
+import subprocess
+from pathlib import Path
+
+import pytest
+from PIL import Image
+
+from scripts.prensa import checker, tiles, transcribir as T
+from scripts.prensa.numero import Articulo, from_markdown, to_markdown
+
+OCR = ("Yr oedd y cyfarfod yn un da iawn a daeth llawer o bobl ynghyd i wrando ar y canu a'r adrodd "
+       "yn y capel newydd nos Wener diweddaf dan lywyddiaeth y brawd o'r Gaiman a chafwyd hwyl fawr")
+GOOD = OCR.replace("cyfarfod", "cyfarfod").replace("hwyl fawr", "hwyl fawr.")
+
+
+def issue(tmp_path: Path, estado="ocr") -> tuple[Path, Path]:
+    store = tmp_path / ".prensa" / "Y_Drafod"
+    folder = store / "1913" / "1913-11-28_1"
+    folder.mkdir(parents=True)
+    for k in (1, 2):
+        Image.new("RGB", (1969, 2992), "white").save(folder / f"p0{k}.jpg")
+    meta = {"coleccion": "y-drafod", "fecha": "1913-11-28", "numero": "1913-11-28", "titulo": "Y Drafod",
+            "fuente_url": "https://x/1", "paginas": [{"archivo": "p01.jpg", "id": "1"}, {"archivo": "p02.jpg", "id": "2"}]}
+    (folder / "numero.json").write_text(json.dumps(meta), encoding="utf-8")
+    textos = tmp_path / "textos"
+    tf = T.text_file("y-drafod", "1913-11-28", textos)
+    tf.parent.mkdir(parents=True)
+    tf.write_text(to_markdown(meta, [
+        Articulo(1, "Cyfarfod", OCR, p=1, estado=estado, fuente="https://x/1/1/"),
+        Articulo(2, "[No title]", OCR + " eto", p=2, tipo="aviso"),
+        Articulo(3, "Byr", "Ar werth.", p=2, tipo="aviso"),
+    ]), encoding="utf-8")
+    return folder, textos
+
+
+def reply(*arts, notas=""):
+    return {"articulos": [{"n": n, "titulo": t, "lang": "cy", "tipo": "noticia", "parrafos": ps} for n, t, ps in arts], "notas": notas}
+
+
+def runner(payload, calls):
+    def run(argv, cwd):
+        calls.append((argv, cwd))
+        return subprocess.CompletedProcess(argv, 0, json.dumps([{"type": "result", "is_error": False, "structured_output": payload, "duration_ms": 5, "total_cost_usd": 0.1}]), "")
+    return run
+
+
+def test_tiles_hold_every_column_whole_and_cover_the_page():
+    g = tiles.grid(1969, 2992)
+    assert [t.name for t in g] == ["f1c1", "f1c2", "f1c3", "f2c1", "f2c2", "f2c3"]
+    # no tile is shrunk when shown: long side near 1,570 px
+    assert all(max(x1 - x0, y1 - y0) <= 1700 for _, (x0, y0, x1, y1), _ in [(t.name, t.box, t.where) for t in g])
+    # a column of a 3- or 4-column page lies whole inside some strip
+    for cols in (3, 4):
+        w = 1969 / cols
+        for k in range(cols):
+            assert any(t.box[0] <= k * w + 1 and (k + 1) * w - 1 <= t.box[2] for t in g[:3]), (cols, k)
+    assert min(t.box[1] for t in g) == 0 and max(t.box[3] for t in g) == 2992 and g[0].box[3] > g[3].box[1]
+
+
+def test_the_question_names_the_tiles_and_gives_the_machine_text_only_as_a_hint(tmp_path):
+    folder, textos = issue(tmp_path)
+    pg = T.paginas(folder, textos)[1]
+    assert [a.n for a in pg.articulos] == [2, 3]
+    made = tiles.cut(pg.imagen, tmp_path / "t")
+    q = T.page_prompt(pg, made, pista=True)
+    assert "f1c1.jpg (top row, left strip)" in q and "### n=2 · [No title]" in q and "ARTICLES:" in q
+    assert "ARTICLES:" not in T.page_prompt(pg, made, pista=False)
+    argv = T.argv_for(q)
+    assert argv[argv.index("--tools") + 1] == "Read" and "--json-schema" in argv and argv[-1] == q
+
+
+def test_a_reply_is_kept_and_not_asked_twice_until_the_question_changes(tmp_path):
+    folder, textos = issue(tmp_path)
+    pg = T.paginas(folder, textos)[0]
+    calls: list = []
+    run = runner(reply((1, "Cyfarfod", [GOOD])), calls)
+    work = tmp_path / "w"
+    a = T.ask(pg, work, run=run)
+    assert a["articulos"][0]["n"] == 1 and a["_ms"] == 5 and len(calls) == 1
+    assert T.ask(pg, work, run=run) == a and len(calls) == 1
+    T.ask(pg, work, run=run, pase=2)  # an independent second reading is another question
+    T.ask(pg, work, run=run, pista=False)
+    assert len(calls) == 3
+    with pytest.raises(T.ModelError):
+        T.ask(T.paginas(folder, textos)[1], work, run=lambda argv, cwd: subprocess.CompletedProcess(argv, 1, "", "usage limit"))
+
+
+def test_checker_passes_the_same_article_better_spelled_and_holds_the_rest():
+    lex = set(checker.words(OCR))
+    arts = [Articulo(1, "a", OCR.replace("cyfarfod", "cyfarfcd").replace("canu", "cauu")), Articulo(2, "b", OCR), Articulo(3, "c", OCR), Articulo(4, "d", "Ar werth."), Articulo(5, "e", OCR)]
+    r = reply((1, "A", [GOOD]), (2, "B", ["Dim ond hyn."]), (3, "C", ["xqz " * 20]), (4, "D", ["Ar werth y ty."]), (9, "X", ["arall"]))
+    j = {x.n: x for x in checker.revisar(arts, r, lex)}
+    assert j[1].ok and j[1].despues < j[1].antes and j[1].parecido > 0.8
+    assert not j[2].ok and "length" in j[2].motivo
+    assert not j[3].ok
+    assert j[4].ok  # a short notice is judged only on having text
+    assert not j[5].ok and "missing" in j[5].motivo
+    assert not j[9].ok and "not an article" in j[9].motivo
+    # unreadable marks are not words, and too many of them hold the article
+    marks = checker.revisar([arts[1]], reply((2, "B", [" ".join(["[ilegible]"] * 10 + OCR.split()[:14])])), lex)[0]
+    assert not marks.ok
+
+
+def test_lexicon_knows_words_printed_in_several_issues(tmp_path):
+    for k in range(5):
+        f = tmp_path / "y-drafod" / "1913" / f"1913-01-0{k + 1}.md"
+        f.parent.mkdir(parents=True, exist_ok=True)
+        meta = {"coleccion": "y-drafod", "fecha": f"1913-01-0{k + 1}", "numero": f"1913-01-0{k + 1}", "titulo": "Y Drafod", "paginas": []}
+        f.write_text(to_markdown(meta, [Articulo(1, "t", "Eisteddfod y Wladfa" + (" gwallx" if k == 0 else ""))]), encoding="utf-8")
+    lex = checker.lexico(tmp_path, tmp_path / "lexico.json")
+    assert {"eisteddfod", "wladfa"} <= lex and "gwallx" not in lex
+    assert checker.lexico(tmp_path, tmp_path / "lexico.json") == lex  # from the cache
+    assert checker.desconocidas(["eisteddfod", "gwallx", "y"], lex) == 0.5
+
+
+def test_articles_that_pass_are_written_as_transcrito_and_the_rest_left_alone(tmp_path):
+    folder, textos = issue(tmp_path)
+    lex = set(checker.words(OCR + " paragraff un ail"))
+    pg1, pg2 = T.paginas(folder, textos)
+    j = T.apply(pg1, reply((1, "CYFARFOD.", ["Paragraff un " + GOOD, "# ail"])), lex, textos, dry_run=True)
+    assert j[0].ok and "estado=transcrito" not in T.text_file("y-drafod", "1913-11-28", textos).read_text(encoding="utf-8")
+    T.apply(pg1, reply((1, "CYFARFOD.", ["Paragraff un " + GOOD, "# ail"])), lex, textos)
+    T.apply(pg2, reply((2, "", ["Dim."]), (3, "Byr", ["Ar werth, ty."])), lex, textos)
+    text = T.text_file("y-drafod", "1913-11-28", textos).read_text(encoding="utf-8")
+    meta, arts = from_markdown(text)
+    assert meta["fuente"] == "https://x/1" and meta["paginas"] == 2  # front matter untouched
+    a1, a2, a3 = arts
+    assert (a1.estado, a1.titulo, a1.fuente) == ("transcrito", "CYFARFOD.", "https://x/1/1/") and a1.texto.split("\n\n")[1] == "# ail"
+    assert (a2.estado, a2.titulo) == ("ocr", "[No title]") and a2.texto.endswith("eto")  # too short a reply: held
+    assert (a3.estado, a3.texto) == ("transcrito", "Ar werth, ty.")
+
+
+def test_run_order_puts_eisteddfod_issues_first(tmp_path):
+    textos = tmp_path
+    for numero, titulo in (("1913-01-03", "Newyddion"), ("1913-02-07", "EISTEDDFOD y Wladfa"), ("1914-01-02", "Gorsedd")):
+        f = T.text_file("y-drafod", numero, textos)
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(to_markdown({"coleccion": "y-drafod", "fecha": numero, "numero": numero, "titulo": "Y Drafod", "paginas": []}, [Articulo(1, titulo, "x")]), encoding="utf-8")
+    assert checker.orden({"1913-01-03": Path("a"), "1913-02-07": Path("b"), "1914-01-02": Path("c")}, textos) == ["1913-02-07", "1914-01-02", "1913-01-03"]
+
+
+def test_only_machine_text_is_replaced_a_reviewed_article_never(tmp_path):
+    folder, textos = issue(tmp_path, estado="revisado")
+    lex = set(checker.words(OCR))
+    pg = T.paginas(folder, textos)[0]
+    assert T.apply(pg, reply((1, "X", [GOOD])), lex, textos, rehacer=True)[0].ok
+    assert from_markdown(T.text_file("y-drafod", "1913-11-28", textos).read_text(encoding="utf-8"))[1][0].titulo == "Cyfarfod"
+    folder, textos = issue(tmp_path / "b", estado="transcrito")
+    pg = T.paginas(folder, textos)[0]
+    T.apply(pg, reply((1, "X", [GOOD])), lex, textos)
+    assert from_markdown(T.text_file("y-drafod", "1913-11-28", textos).read_text(encoding="utf-8"))[1][0].titulo == "Cyfarfod"
+    T.apply(pg, reply((1, "X", [GOOD])), lex, textos, rehacer=True)
+    assert from_markdown(T.text_file("y-drafod", "1913-11-28", textos).read_text(encoding="utf-8"))[1][0].titulo == "X"
+
+
+def test_a_paper_copy_with_no_text_gets_its_file_from_the_pages_read(tmp_path):
+    folder, textos = issue(tmp_path)
+    tf = T.text_file("y-drafod", "1913-11-28", textos)
+    r1 = {"articulos": [{"n": 2, "titulo": "", "lang": "es", "tipo": "aviso", "parrafos": ["Se vende."]}, {"n": 1, "titulo": "NEWYDDION.", "lang": "cy", "tipo": "noticia", "parrafos": ["Un.", " ", "Dau."]}], "notas": ""}
+    r2 = {"articulos": [{"n": 1, "titulo": "Marw.", "lang": "cy", "tipo": "familia", "parrafos": ["Bu farw."]}, {"n": 2, "titulo": "gwag", "lang": "cy", "tipo": "aviso", "parrafos": []}], "notas": ""}
+    with pytest.raises(FileExistsError):
+        T.crear_texto(folder, [r1, r2], textos)
+    tf.unlink()
+    with pytest.raises(ValueError):
+        T.crear_texto(folder, [r1], textos)
+    meta, arts = from_markdown(T.crear_texto(folder, [r1, r2], textos).read_text(encoding="utf-8"))
+    assert [(a.n, a.p, a.titulo, a.tipo, a.lang, a.estado) for a in arts] == [
+        (1, 1, "NEWYDDION.", "noticia", "cy", "transcrito"), (2, 1, "[sin título]", "aviso", "es", "transcrito"), (3, 2, "Marw.", "familia", "cy", "transcrito")]
+    assert arts[0].texto == "Un.\n\nDau." and meta["numero"] == "1913-11-28"

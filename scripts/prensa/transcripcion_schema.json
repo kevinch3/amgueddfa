@@ -1,0 +1,23 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["articulos", "notas"],
+ "properties": {
+  "articulos": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["n", "titulo", "lang", "tipo", "parrafos"],
+    "properties": {
+     "n": {"type": "integer"},
+     "titulo": {"type": "string"},
+     "lang": {"enum": ["cy", "es", "en"]},
+     "tipo": {"enum": ["noticia", "aviso", "lista", "familia"]},
+     "parrafos": {"type": "array", "items": {"type": "string"}}
+    }
+   }
+  },
+  "notas": {"type": "string"}
+ }
+}

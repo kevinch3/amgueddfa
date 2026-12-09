@@ -57,6 +57,11 @@ Find the boxes by looking at the photo; then look at every output before filing 
 - Children's names: a closed question (#29). The maintainer chose to publish the 1983 press
   winners in full; decide each time.
 
+**A whole issue of a newspaper** (or loose pages of one the site holds as a press collection) is not
+filed as a document of an edition: after cleaning, it goes to its press collection with
+`python3 -m scripts.prensa.recibir` (skill `asset-intake`, «A lender's collection of papers»). A single
+clipping about an Eisteddfod stays here, under its edition's `Prensa/` folder.
+
 ## 4. One document, one run of pages
 
 All images of a document share ONE transcription file whose front matter lists them in reading order

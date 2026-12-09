@@ -98,6 +98,12 @@ page, kind, language and state (`ocr`, `transcrito`, `revisado`). A paper copy l
 someone names them in `prestador`. `scripts/prensa/importar.py` builds both from a run
 preserved from the National Library of Wales. Test: `tests/test_prensa.py`.
 
+A paper copy lent by someone is filed with `scripts/prensa/recibir.py`: a day the collection
+does not hold becomes an issue with its `prestador`; a day it already holds from another
+source becomes a second copy (`copias/<lender>/` inside the issue's folder, named in its
+`numero.json` under `copias`), which the catalog does not read: the site shows one copy of
+an issue. Test: `tests/test_prensa_recibir.py`.
+
 Its pages live under `/prensa/` and exist only while some issue is listed (a title still
 `privado` builds nothing: no page, no menu item, no search tab):
 `/prensa/` (the titles), `/prensa/<coleccion>/` (years × months), `/prensa/<coleccion>/<year>/`

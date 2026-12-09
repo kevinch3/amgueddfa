@@ -11,13 +11,13 @@ advertising, an Eisteddfod programme and its results.
 - **The checker passes 80 of 83 articles** on the first reading. The three it held are the intended
   outcome: two family notices whose text the model divided differently from the library (same words,
   other boundary) and one short notice with a name the corpus does not know.
-- **Two readings of the same page agree 0.99 or more on 18 of 20 pages.** On one page (1913-03-07 p1)
+- **Two readings of the same page agree 0.99 or more on 17 of 20 pages.** On one page (1913-03-07 p1)
   the second reading returned 2 of its 5 articles; the checker reports the other three as missing and
   writes nothing for them, so a short reply costs a second pass, not a wrong text.
-- **With no hint the text is the same** (0.97 or more on 16 of 20 pages). Where the figure is lower the
+- **With no hint the text is the same** (0.97 or more on 15 of 20 pages). Where the figure is lower the
   words are the same and the order or the division into articles differs: without the library's list the
   model splits advertising blocks into their notices. So paper copies can be transcribed the same way.
-- **Spelling improves on every page**: words the corpus does not know fall from 6.9 % to 3.6 % on
+- **Spelling improves on every page**: words the corpus does not know fall from 7.1 % to 3.6 % on
   average (what remains is mostly names and rare words, not errors).
 - **It does not invent to fill gaps**: 8 `[ilegible]` marks in 30,303 words.
 - **Read against the image by me**: two passages, one of 1913 (an essay, about 330 words) and one of 1918

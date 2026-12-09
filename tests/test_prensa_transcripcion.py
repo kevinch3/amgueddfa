@@ -80,6 +80,7 @@ def test_a_reply_is_kept_and_not_asked_twice_until_the_question_changes(tmp_path
     a = T.ask(pg, work, run=run)
     assert a["articulos"][0]["n"] == 1 and a["_ms"] == 5 and len(calls) == 1
     assert T.ask(pg, work, run=run) == a and len(calls) == 1
+    assert T.guardada(pg, work) == a and T.guardada(pg, work, pase=2) is None  # looked up without asking
     T.ask(pg, work, run=run, pase=2)  # an independent second reading is another question
     T.ask(pg, work, run=run, pista=False)
     assert len(calls) == 3

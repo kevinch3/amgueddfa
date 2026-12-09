@@ -22,6 +22,8 @@ export interface Item {
   id: string;
   coleccion: FestivalSlug;
   fecha: Fecha;
+  /** A dated issue of a press collection: its address under the collection ("1913-11-28", "-2" for a second issue of the day). */
+  numero?: string;
   tipo: CategorySlug;
   title: string;
   formato: ItemKind;

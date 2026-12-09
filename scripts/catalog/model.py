@@ -29,6 +29,12 @@ class Item:
     page_size: list[int] | None = None  # [width, height] of page 1, for the cover's width/height attributes
     text_excerpt: str | None = None
     table: list[dict] | None = None
+    # A dated issue of a press collection (scripts/prensa/numero.py): its day, its address
+    # under the collection and its page images in order (src_path is the first).
+    month: int | None = None
+    day: int | None = None
+    numero: str | None = None
+    src_pages: list[str] = field(default_factory=list)
 
 
 def as_record(it: "Item") -> dict:
@@ -40,8 +46,13 @@ def as_record(it: "Item") -> dict:
     for k, v in asdict(it).items():
         if k == "year":
             out["fecha"] = {"year": v, "inferred": it.year_inferred, "undated": it.undated}
-        elif k in ("year_inferred", "undated", "notes"):
+            if it.month is not None:
+                out["fecha"] |= {"month": it.month, "day": it.day}
+        elif k in ("year_inferred", "undated", "notes", "month", "day", "src_pages"):
             continue
+        elif k == "numero":
+            if v is not None:
+                out[k] = v
         else:
             out[k] = v
     return out

@@ -21,7 +21,7 @@ from scripts.catalog.derive import derive  # noqa: E402
 from scripts.catalog.model import as_record  # noqa: E402
 from scripts.catalog.overlay import apply_overlay  # noqa: E402
 from scripts.catalog.scan import caption_titles, number_repeats, scan  # noqa: E402
-from scripts.catalog.visibilidad import apply_visibility, load_overrides, published  # noqa: E402
+from scripts.catalog.visibilidad import apply_visibility, load_overrides, published, sin_derivados  # noqa: E402
 
 # rclone remote:path of the public derivatives ("r2" is set up in ~/.config/rclone/rclone.conf).
 MEDIA_REMOTE = os.environ.get("MEDIA_REMOTE", "r2:amgueddfa-media/media")
@@ -94,6 +94,9 @@ def main(argv=None) -> int:
     for n, it in enumerate(todo, 1):
         root, other = (restricted, public) if it.restricted else (public, restricted)
         shutil.rmtree(other / it.id, ignore_errors=True)  # never leave a stale copy
+        if sin_derivados(it):
+            shutil.rmtree(root / it.id, ignore_errors=True)
+            continue
         try:
             derive(it, archive, root)
         except Exception as e:  # noqa: BLE001 - collect, report, fail at the end

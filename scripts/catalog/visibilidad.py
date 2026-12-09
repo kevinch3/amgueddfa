@@ -53,6 +53,13 @@ def apply_visibility(items, overrides: dict[str, dict], today: date) -> None:
         it.restricted = v != "publico"
 
 
+def sin_derivados(it) -> bool:
+    """A private issue of a press collection gets no derivatives at all: nobody can see it, and
+    .restricted/ is mirrored to the Supabase bucket (scripts/push_restricted.py), which a whole
+    newspaper run (about 1 GB) would fill. Its pages are made when it opens."""
+    return it.visibilidad == "privado" and bool(it.src_pages)
+
+
 def published(items) -> list:
     """The records catalog.json lists: everything but `privado`."""
     return [it for it in items if it.visibilidad != "privado"]

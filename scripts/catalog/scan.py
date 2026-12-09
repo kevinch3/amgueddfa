@@ -4,7 +4,8 @@ import re
 from pathlib import Path
 from urllib.parse import urlparse
 
-from scripts.colecciones import BY_FOLDER
+from scripts.colecciones import BY_FOLDER, COLECCIONES
+from scripts.prensa import numero as prensa
 
 from .model import Item
 from .notes import clean_note
@@ -237,6 +238,35 @@ def _walk(archive: Path):
         yield p, rel
 
 
+def scan_numeros(archive: Path) -> list[Item]:
+    """Press collections (forma "numeros"): one record per dated issue, from its numero.json.
+    Their folders are read here only (a dot folder is skipped by the walk; a visible one must be in IGNORED)."""
+    out: list[Item] = []
+    for col in (c for c in COLECCIONES if c["forma"] == "numeros"):
+        root = archive / col["carpeta"]
+        seen: dict[str, Path] = {}
+        for meta_file in sorted(root.glob("[12][0-9][0-9][0-9]/*/numero.json")):
+            folder = meta_file.parent
+            d = prensa.load(folder)
+            if d["coleccion"] != col["id"]:
+                raise ValueError(f"{meta_file}: filed under {col['id']} but says {d['coleccion']}")
+            if d["numero"] in seen:
+                raise ValueError(f"{meta_file}: issue {d['numero']} is also {seen[d['numero']]}")
+            seen[d["numero"]] = meta_file
+            day, nth = prensa.parse_numero(d["numero"])
+            pages = [(folder / p["archivo"]).relative_to(archive).as_posix() for p in d["paginas"]]
+            url, label = _source(d.get("fuente_url") or (f"Aporte de {d['prestador']}" if d.get("prestador") else ""))
+            out.append(Item(
+                id=prensa.issue_id(col["id"], d["numero"]),
+                coleccion=col["id"], year=day.year, undated=False, tipo="prensa",
+                title=f"{d['titulo']} {d['fecha']}" + (f" ({nth})" if nth > 1 else ""), formato="image",
+                src_path=pages[0], src_pages=pages, source_url=url, source_label=label,
+                retrieved=d.get("obtenido") or "", rights=(d.get("derechos") or "").strip(),
+                month=day.month, day=day.day, numero=d["numero"],
+            ))
+    return out
+
+
 def scan(archive: Path, restricted_extra: set[str]) -> list[Item]:
     archive = Path(archive)
     sources = _read_sources(archive)
@@ -279,9 +309,13 @@ def scan(archive: Path, restricted_extra: set[str]) -> list[Item]:
                            or "inferred" in raw),
             restricted=(category == "resultados" or iid in restricted_extra),
         )
+    for it in scan_numeros(archive):
+        if it.id in by_id:
+            raise ValueError(f"issue id collides with a document: {it.src_path} = {by_id[it.id].src_path}")
+        by_id[it.id] = it
     items = list(by_id.values())
     for it in items:
         it.alt_paths.sort()
     items.sort(key=lambda i: (i.coleccion, i.year if i.year is not None else -1,
-                              i.tipo, title_key(i.title)))
+                              i.tipo, i.numero or "", title_key(i.title)))
     return items

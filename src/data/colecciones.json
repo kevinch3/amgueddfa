@@ -12,7 +12,8 @@
     "otros"
   ],
   "grupos": [
-    "eisteddfod"
+    "eisteddfod",
+    "prensa"
   ],
   "formas": [
     "ediciones",
@@ -206,6 +207,29 @@
       },
       "visibilidad_por_defecto": "publico",
       "abierta": "2026-11-13"
+    },
+    {
+      "id": "y-drafod",
+      "grupo": "prensa",
+      "forma": "numeros",
+      "carpeta": ".prensa/Y_Drafod",
+      "pais": "AR",
+      "region": "Chubut",
+      "idiomas": [
+        "cy",
+        "es"
+      ],
+      "desde": 1891,
+      "tipos": [
+        "prensa"
+      ],
+      "ganadores_publicos": false,
+      "texto_de_videos": false,
+      "derechos_por_defecto": {
+        "licencia": "desconocido",
+        "titular": "Llyfrgell Genedlaethol Cymru, Papurau Newydd Cymru"
+      },
+      "visibilidad_por_defecto": "privado"
     }
   ]
 }

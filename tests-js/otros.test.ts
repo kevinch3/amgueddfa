@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FAMILIAS, familiaDe, idsDe, miembros, PRINCIPALES } from '../src/lib/colecciones';
+import { COLECCIONES, FAMILIA_LIST, FAMILIAS, familia, familiaDe, idsDe, miembros, paises, PRINCIPALES, type Coleccion, type Familia } from '../src/lib/colecciones';
 import { festivalPath } from '../src/lib/catalog';
 import { url } from '../src/lib/paths';
 
@@ -32,5 +32,25 @@ describe('«Otros eisteddfodau»: small festivals grouped under one collection p
     expect(familiaDe('gaiman')).toBe('otros');
     expect(miembros('otros')).toEqual(expect.arrayContaining(['dolavon', 'gaiman']));
     expect(url('gaiman/1982/', 'es')).toBe('/eisteddfod/otros/gaiman/1982/');
+  });
+
+  it('every group page is listed, with its kind; a collection only joins a listed one', () => {
+    for (const f of FAMILIA_LIST) {
+      expect(['grupo', 'pais'], f.id).toContain(f.clase);
+      if (f.clase === 'pais') expect(f.pais, f.id).toMatch(/^[A-Z]{2}$/);
+      expect(COLECCIONES.map((c) => c.id), f.id).not.toContain(f.id);
+      expect(f.id).not.toBe('mundo');
+    }
+    for (const c of COLECCIONES) if (c.familia) expect(familia(c.familia), c.id).toBeDefined();
+    expect(familia('otros')?.clase).toBe('grupo');
+  });
+
+  it('«Eisteddfodau en el mundo»: a country shows once it has a festival, and lives under its country page', () => {
+    expect(paises()).toEqual([]); // none yet: no block on the home, no page
+    const fams: Familia[] = [{ id: 'otros', clase: 'grupo' }, { id: 'australia', clase: 'pais', pais: 'AU' }, { id: 'canada', clase: 'pais', pais: 'CA' }];
+    const cols = [{ id: 'ballarat', familia: 'australia' }, { id: 'dolavon', familia: 'otros' }] as Coleccion[];
+    expect(paises(fams, cols).map((p) => p.id)).toEqual(['australia']);
+    expect(url('mundo/', 'es')).toBe('/eisteddfod/mundo/');
+    expect(url('mundo/', 'cy')).toBe('/cy/eisteddfod/mundo/');
   });
 });

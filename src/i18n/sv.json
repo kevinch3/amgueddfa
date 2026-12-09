@@ -81,7 +81,8 @@
     "juventud": "Ungdomens eisteddfod",
     "mimosa": "Eisteddfod Mimosa i Porth Madryn",
     "trevelin": "Eisteddfoden i Trevelin",
-    "otros": "Andra eisteddfodau"
+    "otros": "Andra eisteddfodau",
+    "mundo": "Eisteddfodau i världen"
   },
   "festivales_cy": {
     "chubut": "Eisteddfod y Wladfa",
@@ -90,7 +91,8 @@
     "juventud": "Eisteddfod yr Ieuenctid",
     "mimosa": "Eisteddfod Mimosa Porth Madryn",
     "trevelin": "Eisteddfod Trevelin",
-    "otros": "Eisteddfodau eraill"
+    "otros": "Eisteddfodau eraill",
+    "mundo": "Eisteddfodau'r byd"
   },
   "comun": {
     "n_documentos": "{n} dokument",
@@ -1284,6 +1286,10 @@
   },
   "otros": {
     "intro": "Mindre festivaler i städer, skolor och kapell, samlade på en sida: «Cwrdd Cystadleuol», tävlingsmöten. Var och en har sina egna år och dokument."
+  },
+  "mundo": {
+    "intro": "Eisteddfodau i walesiska samhällen utanför Patagonien, samlade per land. Varje festival har sina egna år och dokument.",
+    "intro_pais": "Eisteddfodau i {pais}. Varje festival har sina egna år och dokument."
   },
   "articulos": {
     "titulo": "Artiklar",

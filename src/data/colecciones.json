@@ -18,6 +18,12 @@
     "ediciones",
     "numeros"
   ],
+  "familias": [
+    {
+      "id": "otros",
+      "clase": "grupo"
+    }
+  ],
   "colecciones": [
     {
       "id": "chubut",

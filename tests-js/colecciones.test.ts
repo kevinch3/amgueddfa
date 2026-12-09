@@ -37,7 +37,7 @@ describe('collection list', () => {
 
   it('a collection id never collides with a page of its group or a language', () => {
     for (const c of COLECCIONES) {
-      expect(['item', 'general', 'buscar', 'tareas', 'ranking', 'contribuir', 'datos', 'fuente'], c.id).not.toContain(c.id);
+      expect(['item', 'general', 'buscar', 'tareas', 'ranking', 'contribuir', 'datos', 'fuente', 'articulos', 'mundo', 'otros', 'prensa', 'eisteddfod'], c.id).not.toContain(c.id);
       expect(LOCALES as readonly string[], c.id).not.toContain(c.id);
     }
   });

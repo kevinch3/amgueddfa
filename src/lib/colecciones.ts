@@ -39,7 +39,19 @@ export interface Coleccion {
   abierta?: string;
 }
 
-const data = raw as { tipos: string[]; grupos: string[]; formas: Forma[]; colecciones: Coleccion[] };
+/**
+ * A group page that gathers collections under one address (/eisteddfod/<id>/<member>/):
+ * `grupo` for a kind of festival («Otros eisteddfodau»), `pais` for the festivals of one
+ * country outside Patagonia, listed together on «Eisteddfodau en el mundo».
+ */
+export interface Familia {
+  id: string;
+  clase: 'grupo' | 'pais';
+  /** ISO 3166 code, for a country. */
+  pais?: string;
+}
+
+const data = raw as { tipos: string[]; grupos: string[]; formas: Forma[]; familias: Familia[]; colecciones: Coleccion[] };
 
 /** Every record type the site knows, in display order (translations: categorias.<tipo>). */
 export const TIPOS: readonly string[] = data.tipos;
@@ -71,7 +83,17 @@ export const PUBLIC_WINNERS: readonly string[] = COLECCIONES.filter((c) => c.gan
 export const VIDEO_TEXT_FESTIVALS: readonly string[] = COLECCIONES.filter((c) => c.texto_de_videos).map((c) => c.id);
 
 /** Group pages that gather small festivals (each member keeps its own years, facts and database id). */
-export const FAMILIAS: readonly string[] = [...new Set(COLECCIONES.flatMap((c) => (c.familia ? [c.familia] : [])))];
+export const FAMILIA_LIST: readonly Familia[] = data.familias;
+export const FAMILIAS: readonly string[] = FAMILIA_LIST.map((f) => f.id);
+
+export function familia(id: string): Familia | undefined {
+  return FAMILIA_LIST.find((f) => f.id === id);
+}
+
+/** Country pages that have at least one festival, in list order («Eisteddfodau en el mundo»). */
+export function paises(familias: readonly Familia[] = FAMILIA_LIST, list: readonly Coleccion[] = COLECCIONES): Familia[] {
+  return familias.filter((f) => f.clase === 'pais' && list.some((c) => c.familia === f.id));
+}
 
 /** The group page a collection is shown in, or null for a festival with its own page. */
 export function familiaDe(id: string): string | null {

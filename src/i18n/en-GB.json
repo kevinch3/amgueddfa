@@ -81,7 +81,8 @@
     "juventud": "Youth Eisteddfod",
     "mimosa": "Eisteddfod Mimosa Porth Madryn",
     "trevelin": "Trevelin Eisteddfod",
-    "otros": "Other eisteddfodau"
+    "otros": "Other eisteddfodau",
+    "mundo": "Eisteddfodau around the world"
   },
   "festivales_cy": {
     "chubut": "Eisteddfod y Wladfa",
@@ -90,7 +91,8 @@
     "juventud": "Eisteddfod yr Ieuenctid",
     "mimosa": "Eisteddfod Mimosa Porth Madryn",
     "trevelin": "Eisteddfod Trevelin",
-    "otros": "Eisteddfodau eraill"
+    "otros": "Eisteddfodau eraill",
+    "mundo": "Eisteddfodau'r byd"
   },
   "comun": {
     "n_documentos": "{n} documents",
@@ -1284,6 +1286,10 @@
   },
   "otros": {
     "intro": "Smaller festivals of towns, schools and chapels, gathered on one page: the «Cwrdd Cystadleuol», competitive meetings. Each has its own years and documents."
+  },
+  "mundo": {
+    "intro": "The eisteddfodau of Welsh communities outside Patagonia, gathered by country. Each festival has its own years and documents.",
+    "intro_pais": "The eisteddfodau of {pais}. Each festival has its own years and documents."
   },
   "articulos": {
     "titulo": "Articles",

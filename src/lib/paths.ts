@@ -21,7 +21,7 @@ function isFile(path: string): boolean {
  */
 export const EISTEDDFOD = 'eisteddfod';
 /** The archive's own pages besides its festivals. */
-const EISTEDDFOD_PAGES = ['', 'item', 'general', 'buscar', 'tareas', 'ranking', 'contribuir', 'datos', 'articulos'];
+const EISTEDDFOD_PAGES = ['', 'item', 'general', 'buscar', 'tareas', 'ranking', 'contribuir', 'datos', 'articulos', 'mundo'];
 /** A group's own pages besides its collections. Another group (the press) has none: its hub is the group address itself. */
 const GROUP_PAGES: Record<string, readonly string[]> = { [EISTEDDFOD]: EISTEDDFOD_PAGES };
 

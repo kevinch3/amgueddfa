@@ -25,7 +25,8 @@
     "ranking": "Classement",
     "tareas": "Tâches rapides",
     "buscar": "Rechercher",
-    "articulos": "Articles"
+    "articulos": "Articles",
+    "prensa": "Presse"
   },
   "idiomas": {
     "titulo": "Langue",
@@ -1180,7 +1181,8 @@
     "pestanas": {
       "etiqueta": "Où chercher",
       "documentos": "Documents",
-      "videos": "Vidéos"
+      "videos": "Vidéos",
+      "prensa": "Presse"
     }
   },
   "multimedia": {
@@ -1288,6 +1290,63 @@
   },
   "otros": {
     "intro": "Des festivals plus petits de villes, d'écoles et de chapelles, réunis sur une seule page : les « Cwrdd Cystadleuol », rencontres de concours. Chacun a ses propres années et documents."
+  },
+  "prensa": {
+    "titulo": "Presse",
+    "lema": "Les journaux de la colonie galloise, numéro par numéro : les pages et le texte de chaque article.",
+    "descripcion": {
+      "y-drafod": "Journal de la colonie galloise du Chubut, fondé en 1891. Voici les numéros de 1913 à 1919 que la Bibliothèque nationale du pays de Galles conserve en ligne."
+    },
+    "un_numero": "1 numéro",
+    "n_numeros": "{n} numéros",
+    "resumen": "{paginas} pages · {articulos} articles",
+    "ano_intro": "{n} numéros de cette année, avec leurs pages et le texte de chaque article.",
+    "anos": "Années",
+    "meses": "Mois",
+    "otro_del_dia": "numéro {n} du jour",
+    "con_eisteddfod": "Parle de l'Eisteddfod",
+    "en_este_numero": "Dans ce numéro",
+    "pagina": "page {n}",
+    "pagina_de": "Page {n} sur {total}",
+    "anterior": "Précédente",
+    "siguiente": "Suivante",
+    "pagina_alt": "{titulo}, page {n}",
+    "abrir_imagen": "Ouvrir l'image de la page",
+    "ir_pagina": "Voir la page {n}",
+    "fuente": "Source",
+    "fuente_ver": "Voir à la source",
+    "numero_anterior": "Numéro précédent",
+    "numero_siguiente": "Numéro suivant",
+    "estado": {
+      "ocr": "Texte automatique, non relu",
+      "transcrito": "Transcrit d'après la page",
+      "revisado": "Relu par une personne"
+    },
+    "estado_nota": "Le texte automatique vient de la lecture par machine de la Bibliothèque et contient des erreurs. Nous le remplaçons peu à peu par une transcription faite à partir de l'image de la page.",
+    "tipo": {
+      "noticia": "Article",
+      "aviso": "Annonce",
+      "lista": "Liste ou résultats",
+      "familia": "Naissances, mariages et décès"
+    },
+    "sin_titulo": "Sans titre",
+    "sin_texto": "Ce numéro n'a pas encore de texte.",
+    "error": "Signaler une erreur",
+    "tabla": "Numéros par année et par mois",
+    "buscar": {
+      "etiqueta": "Chercher dans le texte de la presse",
+      "placeholder": "Chercher un mot dans les journaux",
+      "cargando": "Chargement du texte…",
+      "error": "Certaines années n'ont pas pu être chargées.",
+      "resultados": "Passages : {n} · Numéros : {numeros}",
+      "pasajes": "Passages : {n}",
+      "sin_resultados": "Aucun numéro ne dit « {q} ».",
+      "progreso": "Recherche dans les années : {n} sur {total}…",
+      "nota": "Une grande partie du texte est automatique et contient des erreurs : un mot peut avoir été mal lu et ne pas apparaître.",
+      "ayuda_todas": "Cherchez un mot dans le texte des journaux. Chaque résultat ouvre l'article dans son numéro."
+    },
+    "recorte": "Aussi dans {edicion}",
+    "numero_completo": "Lire le numéro entier de {titulo}"
   },
   "mundo": {
     "intro": "Les eisteddfodau des communautés galloises hors de Patagonie, réunis par pays. Chaque festival a ses propres années et documents.",

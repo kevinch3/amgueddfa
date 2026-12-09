@@ -129,6 +129,15 @@ export async function marcarMensaje(id: string, hecho: boolean, client: Supabase
   }
 }
 
+/**
+ * The page a message is about: the one it is written on, or, on /contacto/ reached from an
+ * "Avisar de un error" link (an article of a press issue), the page that link names (?pagina=/…#a7).
+ */
+export function paginaDelMensaje(pathname: string, search: string): string {
+  const from = new URLSearchParams(search).get('pagina') ?? '';
+  return (paginaSegura(from) ?? pathname).slice(0, PAGINA_MAX);
+}
+
 /** A page path is only ever shown as a link when it is a path on this site. */
 export function paginaSegura(pagina: string): string | null {
   return /^\/(?!\/)[^\s<>"'\\]*$/.test(pagina) ? pagina : null;

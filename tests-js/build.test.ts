@@ -25,7 +25,9 @@ import { AJUSTES, OPCIONES } from '../src/lib/lectura';
 import { loadEnv } from 'vite';
 
 const DIST = join(__dirname, '..', 'dist');
-const catalog = (raw as { items: Item[] }).items;
+const everything = (raw as { items: Item[] }).items;
+// Documents; the issues of press collections have their own pages (the press case below).
+const catalog = everything.filter((i) => !i.numero);
 // Where items sit once approved corrections (tags) apply, as the pages see them.
 const placed = applyTags(catalog, approved as any[]);
 const FESTIVALS: FestivalSlug[] = [...FESTIVAL_IDS];
@@ -908,6 +910,55 @@ describe('static build', () => {
     expect(read('privacidad/index.html')).toContain('página de Contacto');
   });
 
+  it('the press: nothing while its collections are private; once open, year pages, issues built once, twins, search files', () => {
+    const issues = everything.filter((i) => i.numero && !i.hidden);
+    const raw = (p: string) => readFileSync(join(DIST, p), 'utf8');
+    const home = raw('index.html');
+    if (issues.length === 0) {
+      expect(existsSync(join(DIST, 'prensa'))).toBe(false);
+      expect(home).not.toContain('href="/prensa/"');
+      expect(raw('sitemap.xml')).not.toContain('/prensa/');
+      expect(raw('llms.txt')).not.toContain('## Prensa');
+      expect(raw('eisteddfod/buscar/index.html')).not.toContain('btab-prensa');
+      return;
+    }
+    const first = issues.map((i) => i).sort((a, b) => a.numero!.localeCompare(b.numero!))[0];
+    const col = first.coleccion;
+    const year = first.fecha.year;
+    // the hub, the title, a year in every language; the issue only at its Spanish address
+    expect(home).toContain('href="/prensa/"');
+    for (const p of ['prensa/index.html', `prensa/${col}/index.html`, `prensa/${col}/${year}/index.html`, `cy/prensa/${col}/${year}/index.html`]) expect(existsSync(join(DIST, p)), p).toBe(true);
+    expect(isDeep(`prensa/${col}/${first.numero}/`)).toBe(true);
+    expect(existsSync(join(DIST, 'cy', 'prensa', col, first.numero!, 'index.html'))).toBe(false);
+    const yearPage = raw(`prensa/${col}/${year}/index.html`);
+    expect(yearPage).toContain(`href="/prensa/${col}/${first.numero}/"`);
+    expect(yearPage).toMatch(/<h2 id="mes-\d+"/);
+    expect(raw(`cy/prensa/${col}/${year}/index.html`)).toContain(`href="/prensa/${col}/${first.numero}/?l=cy"`);
+    // an issue: its pages, each article with its anchor and state, the source, its twin
+    const issue = raw(`prensa/${col}/${first.numero}/index.html`);
+    expect(issue.match(/<figure id="p\d+"/g)).toHaveLength(first.pages);
+    expect(issue).toMatch(/<article id="a\d+" class="np-articulo/);
+    expect(issue).toContain('np-estado-');
+    expect(issue).toContain(first.source_url!);
+    expect(issue).toContain('"@type":"PublicationIssue"');
+    expect(issue).toContain(`${MEDIA_BASE}/media/${first.id}/p01.webp`);
+    const twin = raw(`prensa/${col}/${first.numero}.md`);
+    expect(twin).toContain('estado_del_texto: ');
+    expect(twin).toContain('licencia_transcripcion: CC BY-SA 4.0');
+    // no document page, no open-data row and no Pagefind entry for an issue: it has its own pages
+    expect(existsSync(join(DIST, 'eisteddfod', 'item', first.id))).toBe(false);
+    expect(raw('eisteddfod/datos/documentos.json')).not.toContain(first.id);
+    // search: one file per year and their index; the tab on /buscar/
+    const index = JSON.parse(raw('prensa/datos/texto/indice.json')) as { coleccion: string; year: number; n: number }[];
+    expect(index.reduce((n, e) => n + e.n, 0)).toBe(issues.filter((i) => i.visibilidad === 'publico').length);
+    const file = JSON.parse(raw(`prensa/datos/texto/${col}-${year}.json`));
+    expect(file.numeros[0].arts[0]).toHaveLength(5);
+    expect(raw('eisteddfod/buscar/index.html')).toContain('btab-prensa');
+    const sitemap = raw('sitemap.xml');
+    for (const p of ['prensa/', `prensa/${col}/`, `prensa/${col}/${year}/`, `prensa/${col}/${first.numero}/`]) expect(sitemap, p).toContain(`https://amgueddfa.org/${p}<`);
+    expect(raw('llms.txt')).toContain('## Prensa');
+  });
+
   it('legal pages exist, are linked from every page footer and the sitemap, and state the licences', () => {
     const pages = ['objetivos', 'derechos', 'privacidad', 'cookies', 'creditos'];
     for (const p of pages) expect(existsSync(distPath(p, 'index.html')), p).toBe(true);
@@ -1146,12 +1197,16 @@ describe('static build', () => {
         // Spanish interface strings this language words differently, cut at their {placeholders}.
         const needles = [...new Set(es.filter(([k, v]) => own.get(k) !== v && !v.startsWith('http')).flatMap(([, v]) => v.split(/\{\w+\}/).map((x) => x.trim())).filter((x) => x.length >= 12))];
         const leaks: string[] = [];
-        for (const file of [...htmlFiles(distPath(l)), ...deepPages(DIST).map((p: string) => join(DIST, l, p, 'index.html'))]) {
+        // Issues of the press share one template and are long: one in twelve stands for them (the build itself checks every swap).
+        const deep = (deepPages(DIST) as string[]).filter((p, k) => !p.startsWith('prensa/') || k % 12 === 0);
+        for (const file of [...htmlFiles(distPath(l)), ...deep.map((p: string) => join(DIST, l, p, 'index.html'))]) {
           pages++;
           const swapped = deepIn(file.slice(DIST.length + 1));
           // A deep page has one address, described in Spanish for search engines: what a visitor reads is its title and body.
           const html = swapped === null ? readFileSync(file, 'utf8') : swapped.replace(/<head>[\s\S]*<\/head>/, (h) => h.match(/<title>[\s\S]*?<\/title>/)?.[0] ?? '');
-          let text = pageText(html, LOCALE_INFO[l].tag.split('-')[0]);
+          // The printed text of a press issue is archive content whatever its mark says: a page marked Welsh carries Spanish notices (#264).
+          const body = /[\\/]prensa[\\/]/.test(file) ? html.replace(/<p lang="[^"]*"[^>]*>[\s\S]*?<\/p>/g, '') : html;
+          let text = pageText(body, LOCALE_INFO[l].tag.split('-')[0]);
           for (const c of content) text = text.split(c).join(' ');
           const hit = needles.find((n) => text.includes(n));
           if (hit) leaks.push(`${file.slice(DIST.length + 1)}: ${hit}`);

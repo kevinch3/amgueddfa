@@ -82,7 +82,7 @@ def build(folder: Path, fecha: str, numero: str) -> tuple[dict, list[Articulo]]:
     arts: list[Articulo] = []
     used: set[int] = set()
     for p, pg in enumerate(data["pages"], 1):
-        for a in pg["arts"]:
+        for a in sorted(pg["arts"], key=lambda x: article_number(x["art"])):  # the source lists them out of order
             n = article_number(a["art"])
             if n in used:  # numbered per page in this issue: keep anchors unique
                 n = p * 100 + n

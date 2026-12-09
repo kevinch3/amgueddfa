@@ -14,7 +14,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DEEP_PREFIXES, DICT_DIR, LABEL_ATTRS, decodeEntities, localizeHref, translateText } from '../src/lib/pagina-unica.ts';
+import { DEEP_PREFIXES, DICT_DIR, LABEL_ATTRS, decodeEntities, isDeep, localizeHref, translateText } from '../src/lib/pagina-unica.ts';
 
 export const LANGS = ['cy', 'en', 'zh', 'it', 'fr', 'sv'];
 const TAGS = { es: 'es-AR', cy: 'cy-AR', en: 'en-GB', zh: 'zh-Hans', it: 'it', fr: 'fr', sv: 'sv' };
@@ -214,6 +214,16 @@ export function deepPages(dist) {
     const dir = join(dist, prefix);
     if (!existsSync(dir)) continue;
     for (const name of readdirSync(dir)) if (existsSync(join(dir, name, 'index.html'))) out.push(`${prefix}${name}/`);
+  }
+  // Deep pages named by their shape (DEEP_PATTERNS): the issues of each press collection.
+  const prensa = join(dist, 'prensa');
+  if (existsSync(prensa)) {
+    for (const col of readdirSync(prensa, { withFileTypes: true }).filter((d) => d.isDirectory())) {
+      for (const name of readdirSync(join(prensa, col.name))) {
+        const page = `prensa/${col.name}/${name}/`;
+        if (isDeep(page) && existsSync(join(dist, page, 'index.html'))) out.push(page);
+      }
+    }
   }
   return out;
 }

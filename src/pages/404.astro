@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { DEFAULT_LOCALE, LOCALES, locale, t } from '../lib/i18n';
 import { EISTEDDFOD_SEGMENTS, url } from '../lib/paths';
-import { DEEP_PREFIXES, LANG_PARAM } from '../lib/pagina-unica';
+import { DEEP_PATTERNS, DEEP_PREFIXES, LANG_PARAM } from '../lib/pagina-unica';
 
 // GitHub Pages answers every missing address with the Spanish /404.html, /cy/… ones
 // included. That page hops to the 404 in the address's language (/cy/404/), which
@@ -14,12 +14,13 @@ const others = LOCALES.filter((l) => l !== DEFAULT_LOCALE);
 const moved = [...EISTEDDFOD_SEGMENTS].filter(Boolean);
 // Deep pages are built once, in Spanish (docs/reglas.md, rule 4): /cy/eisteddfod/item/x/ → /eisteddfod/item/x/?l=cy.
 const deeps = [...DEEP_PREFIXES];
+const deepShapes = DEEP_PATTERNS.map((re) => re.source);
 const param = LANG_PARAM;
 ---
 <Base title={t('no_encontrada.titulo')} noindex>
   <Fragment slot="head">
     {isDefault ? (
-      <script is:inline define:vars={{ base, others, moved, deeps, param }}>
+      <script is:inline define:vars={{ base, others, moved, deeps, deepShapes, param }}>
         (function () {
           var b = base.replace(/\/+$/, '') + '/';
           var path = location.pathname;
@@ -29,7 +30,8 @@ const param = LANG_PARAM;
           var parts = rest.split('/');
           var lead = others.indexOf(parts[0]) >= 0 ? parts.shift() : '';
           var page = (moved.indexOf(parts[0]) >= 0 ? 'eisteddfod/' : '') + parts.join('/');
-          var deep = deeps.some(function (d) { return page.indexOf(d) === 0 && page.length > d.length; });
+          var deep = deeps.some(function (d) { return page.indexOf(d) === 0 && page.length > d.length; })
+            || deepShapes.some(function (s) { return new RegExp(s).test(page.replace(/\/*$/, '/')); });
           if (lead && deep) {
             var q = new URLSearchParams(location.search);
             q.set(param, lead);

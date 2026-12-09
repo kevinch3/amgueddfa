@@ -1,8 +1,10 @@
 import { festivals, firstMaterialYear } from '../lib/catalog';
-import { DEFAULT_LOCALE, LOCALES, LOCALE_INFO } from '../lib/i18n';
+import { DEFAULT_LOCALE, LOCALES, LOCALE_INFO, t } from '../lib/i18n';
 import { rootUrl, url } from '../lib/paths';
 import { absUrl } from '../lib/seo';
 import { articulos } from '../lib/articulos-data';
+import { numeros } from '../lib/catalog';
+import { prensaAbierta } from '../lib/prensa';
 import { DOCUMENTOS, MODELO_RECONSTRUCCION, SITIO, VIDEOS } from '../lib/creditos';
 
 /** A plain-text guide to the site for language models and other bots (llms.txt). */
@@ -18,6 +20,9 @@ export async function GET(): Promise<Response> {
   const arts = (await articulos()).length
     ? `\n- [Artículos](${absUrl(url('articulos/', 'es'))}): textos escritos hoy sobre la historia, cada uno con su versión .md.\n`
     : '';
+  // Only once a press collection is open.
+  const prensa = prensaAbierta().map((c) => `- [${t(`festivales.${c.id}`)}](${absUrl(url(`${c.id}/`, 'es'))}): ${numeros(c.id).length} números; cada número tiene sus páginas, el texto de cada artículo (con su estado: \`ocr\` automático sin revisar, \`transcrito\`, \`revisado\`) y una versión .md, por ejemplo ${absUrl(url(`${c.id}/${numeros(c.id)[0].numero}.md`, 'es'))}`);
+  const prensaText = prensa.length ? `\n## Prensa\n\nPeriódicos de la colonia galesa, número por número (${absUrl(url('prensa/', 'es'))}).\n\n${prensa.join('\n')}\n` : '';
   const text = `# Amgueddfa
 
 > Museo digital de la historia de la colonia galesa. Su primera colección, Amgueddfa Eisteddfod y Wladfa (${absUrl(url('/', 'es'))}), reúne los Eisteddfodau de la Patagonia (Argentina): programas, bases, resultados, fotos y datos de cada edición, aportados y revisados por la comunidad. Todo el contenido es abierto y se puede leer y reutilizar.
@@ -27,7 +32,7 @@ ${arts}
 ## Eisteddfodau
 
 ${fests.join('\n')}
-
+${prensaText}
 ## Datos abiertos
 
 - [Ediciones](${absUrl(url('datos/ediciones.json', 'es'))}): todas las ediciones con estado del archivo, tapa y datos aprobados (con fuente y quién los aportó). Dos campos distintos: \`realizada\` dice si la edición se hizo (\`true\`, \`false\`, o \`null\` cuando no se sabe: no es lo mismo que «no se hizo»); \`estado\` dice cuánto material se conserva en el archivo (\`full\` programa completo confirmado, \`some\` algo de material, \`none\` nada todavía). Que falte material no significa que la edición no se haya hecho. \`tiene_transcripcion\` indica si algún documento de la edición está transcrito.

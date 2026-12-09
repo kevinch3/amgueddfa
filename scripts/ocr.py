@@ -30,7 +30,8 @@ REPO = Path(__file__).resolve().parent.parent
 LANGS = "cym+spa+eng"
 KINDS = {"image", "pdf"}
 # "otros" is mostly photographs (choirs, ceremonies): OCR only finds noise there.
-SKIP_CATEGORIES = {"otros"}
+# A press issue ("prensa") carries its own text, article by article (src/data/prensa/).
+SKIP_CATEGORIES = {"otros", "prensa"}
 
 
 def transcribed_ids(repo: Path) -> set[str]:

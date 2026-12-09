@@ -15,6 +15,13 @@
 /** Site paths (no base, no language) of deep pages. */
 export const DEEP_PREFIXES = ['eisteddfod/item/', 'fuente/'] as const;
 
+/**
+ * Deep pages named by their shape, not by a folder: an issue of a press collection
+ * (/prensa/<coleccion>/<date>/, "-2" for a second issue of the day). Its collection
+ * and year pages (/prensa/<coleccion>/, /prensa/<coleccion>/1913/) are ordinary pages.
+ */
+export const DEEP_PATTERNS = [/^prensa\/[a-z][a-z0-9-]*\/\d{4}-\d{2}-\d{2}(?:-\d)?\/$/] as const;
+
 /** Query parameter carrying the visitor's language to a deep page (?l=cy). */
 export const LANG_PARAM = 'l';
 
@@ -31,7 +38,7 @@ export const LABEL_ATTRS = ['aria-label', 'title', 'alt', 'placeholder'] as cons
 export function isDeep(path: string): boolean {
   const p = path.replace(/^\/+/, '').split(/[?#]/)[0];
   if (/\.[a-z0-9]+$/i.test(p)) return false;
-  return DEEP_PREFIXES.some((d) => p.startsWith(d) && p.length > d.length);
+  return DEEP_PREFIXES.some((d) => p.startsWith(d) && p.length > d.length) || DEEP_PATTERNS.some((re) => re.test(p.endsWith('/') ? p : `${p}/`));
 }
 
 /** The deep page's address for a language: the Spanish path plus ?l=xx (Spanish needs none). */

@@ -25,7 +25,8 @@
     "ranking": "Tabl cyfranwyr",
     "tareas": "Tasgau sydyn",
     "buscar": "Chwilio",
-    "articulos": "Erthyglau"
+    "articulos": "Erthyglau",
+    "prensa": "Y wasg"
   },
   "idiomas": {
     "titulo": "Iaith",
@@ -1180,7 +1181,8 @@
     "pestanas": {
       "etiqueta": "Ble i chwilio",
       "documentos": "Dogfennau",
-      "videos": "Fideos"
+      "videos": "Fideos",
+      "prensa": "Y wasg"
     }
   },
   "multimedia": {
@@ -1288,6 +1290,63 @@
   },
   "otros": {
     "intro": "Gwyliau llai trefi, ysgolion a chapeli, wedi'u casglu ar un dudalen: y cyrddau cystadleuol. Mae gan bob un ei flynyddoedd a'i ddogfennau ei hun."
+  },
+  "prensa": {
+    "titulo": "Y wasg",
+    "lema": "Papurau newydd y Wladfa Gymreig, rhifyn wrth rifyn: y tudalennau a thestun pob erthygl.",
+    "descripcion": {
+      "y-drafod": "Papur newydd y Wladfa Gymreig yn Chubut, a sefydlwyd ym 1891. Dyma rifynnau 1913 i 1919 sydd ar-lein gan Lyfrgell Genedlaethol Cymru."
+    },
+    "un_numero": "1 rhifyn",
+    "n_numeros": "{n} rhifyn",
+    "resumen": "{paginas} tudalen · {articulos} erthygl",
+    "ano_intro": "{n} rhifyn o'r flwyddyn hon, gyda'u tudalennau a thestun pob erthygl.",
+    "anos": "Blynyddoedd",
+    "meses": "Misoedd",
+    "otro_del_dia": "rhifyn {n} y dydd",
+    "con_eisteddfod": "Yn sôn am yr Eisteddfod",
+    "en_este_numero": "Yn y rhifyn hwn",
+    "pagina": "tudalen {n}",
+    "pagina_de": "Tudalen {n} o {total}",
+    "anterior": "Blaenorol",
+    "siguiente": "Nesaf",
+    "pagina_alt": "{titulo}, tudalen {n}",
+    "abrir_imagen": "Agor delwedd y dudalen",
+    "ir_pagina": "Gweld tudalen {n}",
+    "fuente": "Ffynhonnell",
+    "fuente_ver": "Gweld yn y ffynhonnell",
+    "numero_anterior": "Rhifyn blaenorol",
+    "numero_siguiente": "Rhifyn nesaf",
+    "estado": {
+      "ocr": "Testun awtomatig, heb ei wirio",
+      "transcrito": "Wedi'i drawsgrifio o'r dudalen",
+      "revisado": "Wedi'i wirio gan berson"
+    },
+    "estado_nota": "Daw'r testun awtomatig o ddarlleniad peiriant y Llyfrgell ac mae gwallau ynddo. Rydym yn ei ddisodli fesul tipyn â thrawsgrifiad a wneir o ddelwedd y dudalen.",
+    "tipo": {
+      "noticia": "Newyddion",
+      "aviso": "Hysbyseb",
+      "lista": "Rhestr neu ganlyniadau",
+      "familia": "Genedigaethau, priodasau a marwolaethau"
+    },
+    "sin_titulo": "Heb deitl",
+    "sin_texto": "Nid oes testun i'r rhifyn hwn eto.",
+    "error": "Rhoi gwybod am wall",
+    "tabla": "Rhifynnau fesul blwyddyn a mis",
+    "buscar": {
+      "etiqueta": "Chwilio yn nhestun y wasg",
+      "placeholder": "Chwilio am air yn y papurau newydd",
+      "cargando": "Yn llwytho'r testun…",
+      "error": "Methwyd llwytho rhai blynyddoedd.",
+      "resultados": "Darnau: {n} · Rhifynnau: {numeros}",
+      "pasajes": "Darnau: {n}",
+      "sin_resultados": "Nid oes yr un rhifyn yn dweud «{q}».",
+      "progreso": "Yn chwilio'r blynyddoedd: {n} o {total}…",
+      "nota": "Mae llawer o'r testun yn awtomatig ac yn cynnwys gwallau: gall gair fod wedi'i gamddarllen a pheidio ag ymddangos.",
+      "ayuda_todas": "Chwiliwch am air yn nhestun y papurau newydd. Mae pob canlyniad yn agor yr erthygl o fewn ei rhifyn."
+    },
+    "recorte": "Hefyd yn {edicion}",
+    "numero_completo": "Darllen rhifyn cyfan {titulo}"
   },
   "mundo": {
     "intro": "Eisteddfodau'r cymunedau Cymreig y tu allan i Batagonia, fesul gwlad. Mae gan bob gŵyl ei blynyddoedd a'i dogfennau ei hun.",

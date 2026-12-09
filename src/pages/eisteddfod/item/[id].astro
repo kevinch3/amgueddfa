@@ -13,6 +13,7 @@ import { transcriptionDoc } from '../../../lib/transcripciones';
 import { ocrFor } from '../../../lib/ocr';
 import { allItems, grupoDe, pageUrls, thumbUrl } from '../../../lib/catalog';
 import { documentPages } from '../../../lib/documento';
+import { articuloDe } from '../../../lib/prensa';
 import { absUrl, breadcrumbJsonLd, editionFacts, isEventEdition, itemJsonLd, ldGraph } from '../../../lib/seo';
 import editionsStatic from '../../../../data/approved/editions.json';
 import { contentLang, intlLocales, t } from '../../../lib/i18n';
@@ -85,6 +86,8 @@ const overlayBase = {
 const retrieved = item.retrieved
   ? new Date(`${item.retrieved}T12:00:00`).toLocaleDateString(intlLocales(), { day: 'numeric', month: 'long', year: 'numeric' })
   : '';
+// A press clipping: the whole issue it was cut from, when that title is open.
+const numeroDe = articuloDe(item);
 ---
 <Base title={item.title} coleccion={item.coleccion} year={item.fecha.year} item={item.id} description={description} image={image} jsonLd={item.hidden ? null : jsonLd} markdown={item.hidden || !isPublic(item) ? null : `item/${item.id}.md`} searchable={!item.hidden && isPublic(item)} noindex={Boolean(item.hidden)}>
   <meta data-pagefind-filter="eisteddfod[content]" content={fest} />
@@ -191,6 +194,7 @@ const retrieved = item.retrieved
         <h2 id="fuente-t">{t('item.fuente')}</h2>
         <p lang={contentLang()}>{sourcePage ? <a href={sourcePage}>{item.source_label}</a> : item.source_label}</p>
         {item.source_url && <p class="small"><a href={item.source_url} rel="noopener noreferrer nofollow">{t('item.fuente_ver')}</a></p>}
+        {numeroDe && <p class="small"><a href={`${url(`${numeroDe.coleccion}/${numeroDe.numero}/`)}#a${numeroDe.n}`}>{t('prensa.numero_completo', { titulo: t(`festivales.${numeroDe.coleccion}`) })}</a></p>}
         {retrieved && <p class="muted small">{t('item.consultado', { fecha: retrieved })}</p>}
         <div data-live="rights" hidden={!item.rights}>
           <h3 class="small">{t('item.derechos')}</h3>

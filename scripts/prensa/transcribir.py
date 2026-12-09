@@ -10,6 +10,7 @@ passes becomes `estado=transcrito`, one that does not stays as it was and is rep
   python3 -m scripts.prensa.transcribir --numero 1913-11-28            # every page of an issue
   python3 -m scripts.prensa.transcribir --numero 1913-11-28 --pagina 1 --dry-run
   python3 -m scripts.prensa.transcribir --pendientes --max 20           # next pages in run order
+  python3 -m scripts.prensa.transcribir --pendientes --guardadas        # write what a run has already read
 
 One job at a time; it stops at three errors in a row (the usage limit shows as errors)
 and picks up where it left: replies already kept are not asked again.
@@ -124,6 +125,12 @@ def reply_key(pg: Pagina, pista: bool, pase: int, model: str) -> str:
     return h.hexdigest()[:16]
 
 
+def guardada(pg: Pagina, work: Path, *, pista: bool = True, pase: int = 1, model: str = MODEL) -> dict | None:
+    """The reply already kept for this page and question, if any (no model is asked)."""
+    kept = work / pg.coleccion / pg.numero / f"p{pg.p:02d}" / f"respuesta-{reply_key(pg, pista, pase, model)}.json"
+    return json.loads(kept.read_text(encoding="utf-8")) if kept.exists() else None
+
+
 def ask(pg: Pagina, work: Path, *, pista: bool = True, pase: int = 1, model: str = MODEL,
         run: Callable[[list[str], str], subprocess.CompletedProcess] = _run_claude) -> dict:
     """The model's reading of one page, from the cache when the same question was asked before."""
@@ -200,6 +207,7 @@ def main(argv=None) -> int:
     ap.add_argument("--sin-pista", action="store_true", help="do not give the machine text (a paper copy has none)")
     ap.add_argument("--model", default=MODEL)
     ap.add_argument("--dry-run", action="store_true", help="ask and check, do not write the text files")
+    ap.add_argument("--guardadas", action="store_true", help="only pages whose reply is already kept: write a batch while a run fills the store, asking nothing")
     ap.add_argument("--rehacer", action="store_true", help="also replace articles already `transcrito` (never `revisado`)")
     a = ap.parse_args(argv)
     store = Path(a.store)
@@ -221,6 +229,8 @@ def main(argv=None) -> int:
         if a.max and asked >= a.max:
             break
         t0 = time.time()
+        if a.guardadas and guardada(pg, work, pista=not a.sin_pista, model=a.model) is None:
+            continue
         try:
             reply = ask(pg, work, pista=not a.sin_pista, model=a.model)
         except ModelError as e:

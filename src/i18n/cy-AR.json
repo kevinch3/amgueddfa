@@ -1346,7 +1346,8 @@
       "ayuda_todas": "Chwiliwch am air yn nhestun y papurau newydd. Mae pob canlyniad yn agor yr erthygl o fewn ei rhifyn."
     },
     "recorte": "Hefyd yn {edicion}",
-    "numero_completo": "Darllen rhifyn cyfan {titulo}"
+    "numero_completo": "Darllen rhifyn cyfan {titulo}",
+    "sin_numeros": "dim rhifynnau"
   },
   "mundo": {
     "intro": "Eisteddfodau'r cymunedau Cymreig y tu allan i Batagonia, fesul gwlad. Mae gan bob gŵyl ei blynyddoedd a'i dogfennau ei hun.",

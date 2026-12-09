@@ -1346,7 +1346,8 @@
       "ayuda_todas": "Cherchez un mot dans le texte des journaux. Chaque résultat ouvre l'article dans son numéro."
     },
     "recorte": "Aussi dans {edicion}",
-    "numero_completo": "Lire le numéro entier de {titulo}"
+    "numero_completo": "Lire le numéro entier de {titulo}",
+    "sin_numeros": "aucun numéro"
   },
   "mundo": {
     "intro": "Les eisteddfodau des communautés galloises hors de Patagonie, réunis par pays. Chaque festival a ses propres années et documents.",

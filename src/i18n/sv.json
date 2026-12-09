@@ -1346,7 +1346,8 @@
       "ayuda_todas": "Sök efter ett ord i tidningarnas text. Varje träff öppnar artikeln i sitt nummer."
     },
     "recorte": "Även i {edicion}",
-    "numero_completo": "Läs hela numret av {titulo}"
+    "numero_completo": "Läs hela numret av {titulo}",
+    "sin_numeros": "inga nummer"
   },
   "mundo": {
     "intro": "Eisteddfodau i walesiska samhällen utanför Patagonien, samlade per land. Varje festival har sina egna år och dokument.",

@@ -102,25 +102,29 @@ const jsonLd = ldGraph(
         <p class="muted">{cuenta(total)}</p>
       </header>
       <PrensaSearch coleccion={col.id} />
-      <ul class="pr-anos" aria-label={t('prensa.anos')}>
-        {anos.map(({ year: y, n }) => <li><a class="pr-ano" href={url(`${col.id}/${y}/`)}>{y} <span class="small">{n}</span></a></li>)}
-      </ul>
-      <div class="pr-tabla-caja">
-        <table class="pr-tabla">
-          <caption>{t('prensa.tabla')}</caption>
-          <thead>
-            <tr><th scope="col">{t('prensa.anos')}</th>{MESES.map((m) => <th scope="col"><abbr title={mesNombre(m, locales)}>{mesNombre(m, locales, true)}</abbr></th>)}</tr>
-          </thead>
-          <tbody>
-            {tabla.map((r) => (
-              <tr>
-                <th scope="row"><a href={url(`${col.id}/${r.y}/`)}>{r.y}</a></th>
-                {MESES.map((m) => <td>{r.meses.has(m) ? <a href={`${url(`${col.id}/${r.y}/`)}#mes-${m}`}>{r.meses.get(m)}</a> : <span class="muted" aria-hidden="true">·</span>}</td>)}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      {/* One index, not two: each year is a heading that opens its page, with its twelve months beside it.
+          A month with issues is a link to its section; a month without is plain text, so the gaps read as gaps. */}
+      <nav class="pr-indice" aria-label={t('prensa.tabla')}>
+        {tabla.map((r) => (
+          <section class="pr-fila" aria-labelledby={`ano-${r.y}`}>
+            <h2 id={`ano-${r.y}`}><a href={url(`${col.id}/${r.y}/`)}>{r.y}</a> <span class="pr-cuenta">{cuenta(r.n)}</span></h2>
+            <ol>
+              {MESES.map((m) => (
+                <li>
+                  {r.meses.has(m) ? (
+                    <a href={`${url(`${col.id}/${r.y}/`)}#mes-${m}`}>
+                      <span aria-hidden="true">{mesNombre(m, locales, true)}</span><span class="sr-only">{mesNombre(m, locales)} {r.y},</span>
+                      <span class="pr-n"><span aria-hidden="true">{r.meses.get(m)}</span><span class="sr-only">{cuenta(r.meses.get(m)!)}</span></span>
+                    </a>
+                  ) : (
+                    <span class="pr-vacio"><span aria-hidden="true">{mesNombre(m, locales, true)}</span><span class="sr-only">{mesNombre(m, locales)} {r.y}, {t('prensa.sin_numeros')}</span></span>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))}
+      </nav>
     </>
   )}
 
@@ -186,9 +190,21 @@ const jsonLd = ldGraph(
   .pr-heads { font-size: 0.95rem; line-height: 1.4; margin: 0 0 0.4rem; }
   .pr-heads li { font-style: italic; margin: 0 0 0.2rem; }
   .pr-eis { border-color: var(--green); color: var(--green); }
-  .pr-tabla-caja { overflow-x: auto; margin: 1.5rem 0; }
-  .pr-tabla { border-collapse: collapse; font-family: var(--sans); font-size: 0.95rem; }
-  .pr-tabla caption { text-align: left; font-family: var(--serif); font-size: 1.25rem; font-weight: 600; padding-bottom: 0.5rem; }
-  .pr-tabla th, .pr-tabla td { border: 1px solid var(--rule); padding: 0.45rem 0.6rem; text-align: center; min-width: 2.75rem; }
-  .pr-tabla td a, .pr-tabla th a { display: block; }
+  .pr-indice { margin: 1.5rem 0 2rem; border-top: 1px solid var(--rule); font-family: var(--sans); }
+  .pr-fila { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0.5rem 1rem; align-items: center; padding: 0.6rem 0; border-bottom: 1px solid var(--rule); }
+  .pr-fila h2 { margin: 0; font-family: var(--serif); font-size: 1.5rem; line-height: 1.1; }
+  .pr-fila h2 a { display: inline-block; padding: 0.35rem 0; }
+  .pr-cuenta { display: block; font: 400 0.85rem/1.3 var(--sans); color: var(--ink-soft); }
+  .pr-fila ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0.3rem; }
+  .pr-fila li > * { display: flex; align-items: baseline; justify-content: center; gap: 0.3rem; min-height: 2.75rem; padding: 0.7rem 0.15rem 0; font-size: 0.95rem; white-space: nowrap; }
+  .pr-fila li > a { background: var(--paper-hi); border: 1px solid var(--edge); text-decoration: none; color: var(--ink); }
+  .pr-fila li > a:hover { border-color: var(--highlight); }
+  .pr-n { font-size: 0.8rem; color: var(--ink-soft); }
+  .pr-vacio { color: var(--ink-soft); }
+  @media (max-width: 61.99rem) {
+    .pr-fila { grid-template-columns: 1fr; }
+    .pr-fila h2 { display: flex; align-items: baseline; gap: 0.75rem; }
+    .pr-fila ol { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  }
+  @media (max-width: 26rem) { .pr-fila ol { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 </style>

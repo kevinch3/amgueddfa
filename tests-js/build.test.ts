@@ -941,6 +941,8 @@ describe('static build', () => {
     expect(issue).toContain('np-estado-');
     expect(issue).toContain(first.source_url!);
     expect(issue).toContain('"@type":"PublicationIssue"');
+    // an unknown rights status is not printed on the page
+    if (first.rights?.includes('anhysbys')) expect(issue).not.toContain('anhysbys');
     expect(issue).toContain(`${MEDIA_BASE}/media/${first.id}/p01.webp`);
     const twin = raw(`prensa/${col}/${first.numero}.md`);
     expect(twin).toContain('estado_del_texto: ');

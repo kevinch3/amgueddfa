@@ -113,6 +113,12 @@ from it under an edition are linked both ways by their address at the source. Co
 `src/lib/prensa.ts`, `src/pages/prensa/`. Tests: `tests-js/prensa.test.ts` and the press
 case of `tests-js/build.test.ts`, which holds in both states.
 
+The text starts as the library's machine reading (`estado=ocr`) and is replaced, article by
+article, by a transcription made from the page image (`scripts/prensa/transcribir.py`,
+skill `prensa-transcription`): the model reads the page, `scripts/prensa/checker.py`
+decides what is written (`transcrito`); only a person marks an article `revisado`. Test:
+`tests/test_prensa_transcripcion.py`.
+
 ### A festival from another country
 
 Eisteddfodau outside Patagonia are gathered by country on «Eisteddfodau en el mundo»

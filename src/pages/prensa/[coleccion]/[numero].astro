@@ -65,7 +65,8 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
     <p class="muted">{t('prensa.resumen', { paginas: item.pages, articulos: articulos.length })}</p>
     <p class="small muted">
       <strong>{t('prensa.fuente')}</strong> {item.source_url ? <a href={item.source_url} lang={lang('cy')}>{item.source_label}</a> : <span>{item.source_label}</span>}
-      {derechos && <> · <span lang={lang('cy')}>{rightsText(item.rights)}</span></>}
+      {/* An unknown rights status is not shown (maintainer, 2026-12-09); the .md twin and the open data still state it. */}
+      {derechos && derechos.licencia !== 'desconocido' && <> · <span lang={lang('cy')}>{rightsText(item.rights)}</span></>}
     </p>
     <p class="np-vecinos small">
       {antes && <a href={url(`${col.id}/${antes.numero}/`)} rel="prev">← {t('prensa.numero_anterior')}</a>}

@@ -1,5 +1,5 @@
 import { DEFAULT_LOCALE, LOCALES, isLocale, locale, type Locale } from './i18n';
-import { FAMILIAS, familiaDe, idsDe } from './colecciones';
+import { GRUPOS, familiaDe, idsDe } from './colecciones';
 import { isDeep, withLang } from './pagina-unica';
 
 function siteBase(): string {
@@ -22,7 +22,20 @@ function isFile(path: string): boolean {
 export const EISTEDDFOD = 'eisteddfod';
 /** The archive's own pages besides its festivals. */
 const EISTEDDFOD_PAGES = ['', 'item', 'general', 'buscar', 'tareas', 'ranking', 'contribuir', 'datos', 'articulos'];
-export const EISTEDDFOD_SEGMENTS: ReadonlySet<string> = new Set([...EISTEDDFOD_PAGES, ...idsDe(EISTEDDFOD), ...FAMILIAS]);
+/** A group's own pages besides its collections. Another group (the press) has none: its hub is the group address itself. */
+const GROUP_PAGES: Record<string, readonly string[]> = { [EISTEDDFOD]: EISTEDDFOD_PAGES };
+
+/** First path segment → the group whose address it lives under: a group's pages, its collections and their group pages. */
+const GROUP_OF: ReadonlyMap<string, string> = new Map(
+  GRUPOS.flatMap((g) => {
+    const ids = idsDe(g);
+    const fams = ids.flatMap((id) => familiaDe(id) ?? []);
+    return [...(GROUP_PAGES[g] ?? []), ...ids, ...fams].map((seg) => [seg, g] as const);
+  }),
+);
+
+/** First segments of the Eisteddfod archive's paths: the ones the move to /eisteddfod/ took from the root (#189). */
+export const EISTEDDFOD_SEGMENTS: ReadonlySet<string> = new Set([...GROUP_OF].filter(([, g]) => g === EISTEDDFOD).map(([seg]) => seg));
 
 /** A member of a group page lives under it: "dolavon/1982/" → "otros/dolavon/1982/". */
 function placed(p: string): string {
@@ -31,23 +44,24 @@ function placed(p: string): string {
   return fam ? [fam, first, ...rest].join('/') : p;
 }
 
-/** The collection prefix a path needs ("chubut/1937/" → "eisteddfod/"), or '' for a site-wide path. */
+/** The group prefix a path needs ("chubut/1937/" → "eisteddfod/"), or '' for a site-wide path. */
 export function collectionPrefix(path: string): string {
   const first = path.replace(/^\/+/, '').split(/[/?#]/)[0];
   if (first.includes('.') && first !== '') return ''; // a root file: llms.txt, sitemap.xml, favicon.svg
-  return EISTEDDFOD_SEGMENTS.has(first) ? `${EISTEDDFOD}/` : '';
+  const grupo = GROUP_OF.get(first);
+  return grupo ? `${grupo}/` : '';
 }
 
 /** Whether a path (no base, no language) is one the move to /eisteddfod/ took away (#189). */
 export function isOldEisteddfodPath(path: string): boolean {
   const p = path.replace(/^\/+/, '');
-  return p !== '' && collectionPrefix(p) !== '';
+  return p !== '' && collectionPrefix(p) === `${EISTEDDFOD}/`;
 }
 
 /**
  * Prefix an internal path with the site base (e.g. / on amgueddfa.org), the
  * language prefix for a page (/cy/, /en/…; none for Spanish; files keep one address
- * for every language) and, for an Eisteddfod archive path, its collection.
+ * for every language) and, for a collection's path, its group (/eisteddfod/, /prensa/…).
  */
 export function url(path: string, loc: Locale = locale()): string {
   const p = placed(path.replace(/^\/+/, ''));

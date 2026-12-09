@@ -4,7 +4,7 @@ import { liveQuery } from './live';
 import { getClient } from './supabase';
 import type { CategorySlug, FestivalSlug } from './types';
 import type { Cambio } from './video-corrections';
-import { FESTIVAL_IDS, VIDEO_TEXT_FESTIVALS } from './colecciones';
+import { DOC_TIPOS, FESTIVAL_IDS, VIDEO_TEXT_FESTIVALS, YEAR_MIN, yearMax } from './colecciones';
 
 export type Kind = 'upload' | 'fact' | 'tag' | 'transcription' | 'memory' | 'report' | 'note' | 'video_text';
 export type Result = { ok: true } | { ok: false; key: string };
@@ -34,13 +34,14 @@ export const FACT_FIELDS = [
   'start_date', 'end_date', 'venue', 'presentadores', 'ganador_silla', 'ganador_corona',
   'edicion_realizada', 'competencia', 'other',
 ] as const;
-export const CATEGORIES: CategorySlug[] = ['programa', 'programa-del-dia', 'preliminares', 'bases', 'resultados', 'otros'];
+export const CATEGORIES: CategorySlug[] = [...DOC_TIPOS];
 /** What part of a programa an upload is, as the contributor says (an admin confirms on approval). */
 export const ALCANCES = ['completo', 'tapa', 'parcial'] as const;
 export type Alcance = (typeof ALCANCES)[number];
 export const FESTIVALS: FestivalSlug[] = [...FESTIVAL_IDS];
-export const YEAR_MIN = 1865;
-export const YEAR_MAX = 2026;
+export { YEAR_MIN };
+/** Latest year accepted today (next year's edition included): never a fixed number (#257). */
+export const YEAR_MAX = yearMax();
 export const TEXT_MIN = 10;
 export const TEXT_MAX = 5000;
 /** Transcriptions copy whole documents, so they get a longer limit than memories. */

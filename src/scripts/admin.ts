@@ -46,6 +46,7 @@ import {
 } from '../lib/admin-videos';
 import { fecha, fechaHora, relativa } from '../lib/dates';
 import type { FestivalSlug } from '../lib/types';
+import { desdeDe } from '../lib/colecciones';
 import { renderStats } from './admin-stats';
 import { mountFactEditor } from './fact-editor';
 import { t } from '../lib/i18n';
@@ -897,7 +898,7 @@ async function setupCargar(): Promise<void> {
     const btn = $('a-publicar') as HTMLButtonElement;
     if (btn.disabled) return;
     const y = Number(year.value);
-    if (!fest.value || !Number.isInteger(y) || y < 1865 || y > new Date().getFullYear()) return say('contrib.error.edicion');
+    if (!fest.value || !Number.isInteger(y) || y < desdeDe(fest.value) || y > new Date().getFullYear()) return say('contrib.error.edicion');
     const c = editor.collect();
     if ('error' in c) return say(c.error);
     btn.disabled = true;

@@ -3,10 +3,10 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import raw from '../src/data/catalog.json';
 import videosData from '../src/data/videos.json';
-import { COLECCIONES, FESTIVAL_IDS, FORMAS, GRUPOS, PUBLIC_WINNERS, TIPOS, VIDEO_TEXT_FESTIVALS, VISIBILIDADES, coleccion } from '../src/lib/colecciones';
+import { COLECCIONES, FESTIVAL_IDS, FORMAS, GRUPOS, PUBLIC_WINNERS, TIPOS, VIDEO_TEXT_FESTIVALS, VISIBILIDADES, YEAR_MIN, coleccion, desdeDe, yearMax } from '../src/lib/colecciones';
 import { EISTEDDFOD_SEGMENTS, url } from '../src/lib/paths';
 import { LOCALES, LOCALE_INFO } from '../src/lib/i18n';
-import { CATEGORIES, FESTIVALS } from '../src/lib/contrib';
+import { CATEGORIES, FESTIVALS, YEAR_MAX } from '../src/lib/contrib';
 import { EDITABLE_FESTIVALS } from '../src/lib/transcript-draft';
 import { PUBLIC_WINNERS as WINNERS_EXPORT } from '../scripts/export_approved.mjs';
 import type { Item } from '../src/lib/types';
@@ -28,6 +28,10 @@ describe('collection list', () => {
       for (const tp of c.tipos) expect(TIPOS, `${c.id}: ${tp}`).toContain(tp);
       expect(typeof c.ganadores_publicos, c.id).toBe('boolean');
       expect(typeof c.texto_de_videos, c.id).toBe('boolean');
+      expect(c.pais, c.id).toMatch(/^[A-Z]{2}$/);
+      expect(c.idiomas.length, c.id).toBeGreaterThan(0);
+      for (const l of c.idiomas) expect(l, c.id).toMatch(/^[a-z]{2}$/);
+      if (c.desde !== undefined) expect(c.desde, c.id).toBeGreaterThanOrEqual(YEAR_MIN);
     }
   });
 
@@ -71,7 +75,16 @@ describe('collection list', () => {
     expect(url('chubut/1937/', 'es')).toBe('/eisteddfod/chubut/1937/');
   });
 
+  it('year bounds: never a fixed last year, a floor per collection (#257)', () => {
+    expect(yearMax(new Date('2027-01-01T12:00:00Z'))).toBe(2028);
+    expect(YEAR_MAX).toBe(new Date().getFullYear() + 1);
+    expect(desdeDe('chubut')).toBe(1865);
+    expect(desdeDe('no-such')).toBe(YEAR_MIN);
+    expect(YEAR_MIN).toBe(1850);
+  });
+
   it("the contribution form's categories are the document types every coleccion uses", () => {
-    for (const c of COLECCIONES) for (const cat of CATEGORIES) expect(c.tipos, `${c.id} ${cat}`).toContain(cat);
+    for (const c of COLECCIONES.filter((x) => x.grupo === 'eisteddfod')) for (const cat of CATEGORIES) expect(c.tipos, `${c.id} ${cat}`).toContain(cat);
+    expect(CATEGORIES).toEqual(['programa', 'programa-del-dia', 'preliminares', 'bases', 'resultados', 'otros']);
   });
 });

@@ -140,12 +140,13 @@ function lookup(tree: Tree | undefined, key: string): string | undefined {
 /**
  * `lang` for archive and community text (document titles and text, transcriptions,
  * facts, memories, notes): it is written in Spanish (with Welsh), whatever the page's
- * language. Undefined on Spanish pages, where it already matches (WCAG 3.1.2).
+ * language; a collection in another language (the press, in Welsh) passes its own (`idiomas[0]`).
+ * Undefined where it already matches the page (WCAG 3.1.2).
  */
-export function contentLang(): string | undefined {
+export function contentLang(of: string = DEFAULT_LOCALE): string | undefined {
   // A deep page is built once and read in any language: its Spanish page marks content too,
   // since the label swap (lib/pagina-unica.ts) leaves everything inside a [lang] element alone.
-  return current === DEFAULT_LOCALE && !deepPage ? undefined : 'es';
+  return current === of && !deepPage ? undefined : of;
 }
 
 let deepPage = false;

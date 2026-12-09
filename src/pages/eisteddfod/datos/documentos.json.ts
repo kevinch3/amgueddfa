@@ -1,13 +1,13 @@
 import { isPublic } from '../../../lib/visibilidad';
 import { derechosDe } from '../../../lib/derechos';
-import { festivals, items, pageUrls, thumbUrl } from '../../../lib/catalog';
+import { items, pageUrls, thumbUrl } from '../../../lib/catalog';
+import { festivalName } from '../../../lib/site';
 import { url } from '../../../lib/paths';
 import { absUrl, rightsText, TRANSCRIPTION_LICENSE } from '../../../lib/seo';
 import { transcriptionDoc } from '../../../lib/transcripciones';
 
 /** Open data: every public document of the archive (restricted ones are never listed). */
 export function GET(): Response {
-  const names = Object.fromEntries(festivals().map((f) => [f.slug, f.name]));
   const documentos = items().filter((i) => isPublic(i)).map((i) => {
     const thumb = thumbUrl(i);
     const transcrito = transcriptionDoc(i.id) !== null;
@@ -16,7 +16,7 @@ export function GET(): Response {
       id: i.id,
       titulo: i.title,
       eisteddfod: i.coleccion,
-      nombre_eisteddfod: names[i.coleccion],
+      nombre_eisteddfod: festivalName(i.coleccion),
       ano: i.fecha.year,
       categoria: i.tipo,
       tipo: i.formato,

@@ -15,6 +15,7 @@ import { transcriptionDoc } from '../../../lib/transcripciones';
 import { PUBLIC_WINNERS, winnersDoc } from '../../../lib/ganadores';
 import type { DocText } from '../../../lib/docmd';
 import { editionCatalogState, editionCover, editionItems, editionState, festivalPath, festivals, grupoDe, yearRange } from '../../../lib/catalog';
+import { coleccion } from '../../../lib/colecciones';
 import { contentLang, formatList, intlLocales, locale, t, tAround } from '../../../lib/i18n';
 import { url } from '../../../lib/paths';
 import { byTitle, CATEGORY_ORDER, docCount, stateLabel } from '../../../lib/site';
@@ -38,6 +39,7 @@ export function getStaticPaths() {
 }
 
 const slug = String(Astro.params.coleccion).split('/').pop() as FestivalSlug;
+const col = coleccion(slug);
 const year = Number(Astro.params.year);
 const fest = festivals().find((f) => f.slug === slug)!;
 // Articles whose periodo covers this year (empty years too) or whose ediciones name this one.
@@ -100,7 +102,7 @@ const known = editionFacts(approved as Contribution[], slug, year, editionStatus
 // Restricted documents are not counted, like /datos/ediciones.json (#19).
 const seoDescription = editionDescription(fest.name, year, state, known, list.filter((i) => isPublic(i)).length + uploads.length);
 const seoLd = ldGraph(
-  editionJsonLd({ name: fest.name, year, url: absUrl(url(`${slug}/${year}/`)), image: cover ? absUrl(cover.page) : null, facts: known, description: seoDescription }),
+  editionJsonLd({ name: fest.name, year, url: absUrl(url(`${slug}/${year}/`)), image: cover ? absUrl(cover.page) : null, facts: known, description: seoDescription, lugar: col ? { pais: col.pais, region: col.region } : undefined, idiomas: col ? [...col.idiomas].sort() : undefined }),
   // The same crumbs as the visible <nav class="crumbs"> below.
   breadcrumbJsonLd([{ name: t('nav.inicio'), url: absUrl(url('/')) }, ...(grupo ? [{ name: grupo.name, url: absUrl(url(grupo.path)) }] : []), { name: fest.name, url: absUrl(url(`${slug}/`)) }, { name: String(year) }]),
 );

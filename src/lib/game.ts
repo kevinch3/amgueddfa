@@ -1,5 +1,6 @@
 import { mergeApproved, type Contribution, type Kind } from './contrib';
 import type { FestivalSlug } from './types';
+import { FESTIVAL_IDS } from './colecciones';
 
 /** A row of the `leaderboard` view. */
 export interface LeaderRow {
@@ -15,16 +16,11 @@ export type Status = 'pending' | 'approved' | 'rejected';
 /** Badge slugs in display order (mirrors public.badges.sort). */
 export const BADGES = [
   'primer-aporte',
-  'archivista-chubut',
-  'archivista-dolavon',
-  'archivista-gaiman',
-  'archivista-juventud',
-  'archivista-mimosa',
-  'archivista-trevelin',
+  ...FESTIVAL_IDS.map((id) => `archivista-${id}`),
   'cazador-de-programas',
   'bardo',
   'ojo-de-lince',
-] as const;
+] as readonly string[];
 
 /**
  * Points an approved contribution earns. Uploads count the base 20 here: the

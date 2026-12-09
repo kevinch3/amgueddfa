@@ -1,7 +1,8 @@
 import { derechosDe } from '../../../lib/derechos';
 import { isPublic } from '../../../lib/visibilidad';
 import type { APIRoute } from 'astro';
-import { festivals, items, pageUrls } from '../../../lib/catalog';
+import { items, pageUrls } from '../../../lib/catalog';
+import { festivalName } from '../../../lib/site';
 import { t } from '../../../lib/i18n';
 import { itemMarkdown } from '../../../lib/markdown';
 import { url } from '../../../lib/paths';
@@ -17,9 +18,8 @@ export function getStaticPaths() {
 
 export const GET: APIRoute = ({ props }) => {
   const { item } = props as { item: Item };
-  const fest = festivals().find((f) => f.slug === item.coleccion)!;
   const body = itemMarkdown({
-    id: item.id, title: item.title, festivalName: fest.name, coleccion: item.coleccion, year: item.fecha.year,
+    id: item.id, title: item.title, festivalName: festivalName(item.coleccion), coleccion: item.coleccion, year: item.fecha.year,
     tipo: t(`categorias.${item.tipo}`), url: absUrl(url(`item/${item.id}/`)),
     editionUrl: item.fecha.year !== null ? absUrl(url(`${item.coleccion}/${item.fecha.year}/`)) : null,
     rights: rightsText(item.rights), license: derechosDe(item)?.licencia ?? 'sin-declarar', source: item.source_label || null, sourceUrl: item.source_url,

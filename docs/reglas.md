@@ -76,7 +76,11 @@ Design and reasons: `docs/superpowers/specs/2026-11-27-reglas-de-datos-design.md
 ## Adding a collection
 
 1. Add its entry to `src/data/colecciones.json` (id, group, form, archive folder,
-   types, flags, `privado`).
+   types, flags, `privado`), with where and in what languages it is: `pais` (ISO code),
+   `region` when it has one, `idiomas` (main language first: the `lang` of its text and
+   of its structured data) and `desde`, the earliest year it can have material from
+   (the forms use it; 1850 when absent). Its pages go under its group's address
+   (`url()` reads the group), and it gets no forwarding pages at old addresses.
 2. Add its name to `festivales` and `festivales_cy` in all 7 files of `src/i18n/`.
 3. Run `npm test` and `python3 -m pytest tests`.
 

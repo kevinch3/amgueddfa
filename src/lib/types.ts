@@ -2,13 +2,8 @@ import type { Visibilidad } from './colecciones';
 
 /** A collection id from src/data/colecciones.json (checked by tests-js/colecciones.test.ts). */
 export type FestivalSlug = string;
-export type CategorySlug =
-  | 'programa'
-  | 'programa-del-dia'
-  | 'preliminares'
-  | 'bases'
-  | 'resultados'
-  | 'otros';
+/** A record type from the site-wide list (`tipos` in src/data/colecciones.json). */
+export type CategorySlug = string;
 export type ItemKind = 'image' | 'pdf' | 'doc' | 'web' | 'table';
 export type EditionState = 'full' | 'some' | 'none';
 

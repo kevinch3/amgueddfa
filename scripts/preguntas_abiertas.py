@@ -75,8 +75,10 @@ def preguntas(items, aportes, cols, hasta: int) -> list[dict]:
     st = estado(items, aportes)
     publicos = {c["id"] for c in cols if c.get("ganadores_publicos")}
     out: list[dict] = []
-    for col in [c["id"] for c in cols if c["id"] in NOMBRES]:
-        es, cy = NOMBRES[col]
+    sitio = json.loads((ROOT / "src" / "i18n" / "es-AR.json").read_text(encoding="utf-8"))
+    for col in [c["id"] for c in cols if c.get("grupo", "eisteddfod") == "eisteddfod"]:
+        # A festival with no wording of its own here is named as the site names it.
+        es, cy = NOMBRES.get(col) or (sitio["festivales"][col], sitio["festivales_cy"][col])
         con_algo = sorted(y for (c, y) in st if c == col and y >= DESDE)
         if not con_algo:
             continue

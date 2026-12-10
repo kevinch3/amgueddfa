@@ -30,7 +30,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Callable
 
-from scripts.prensa import checker
+from scripts.prensa import checker, y_gastada
 from scripts.prensa.numero import Articulo, from_markdown, load, to_markdown
 from scripts.prensa.tiles import cut
 
@@ -315,6 +315,9 @@ def main(argv=None) -> int:
             print(f"{numero}: text file written, {crear_texto(folders[numero], replies)}")
         except ValueError as e:
             print(f"{numero}: not written ({e}); run it again to finish its pages", file=sys.stderr)
+    if not a.dry_run:
+        archivos, palabras = y_gastada.arreglar_archivos(TEXTOS)
+        print(f"worn y written as y: {palabras} words in {archivos} files")
     return 0
 
 

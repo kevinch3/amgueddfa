@@ -31,6 +31,11 @@ Design: `docs/superpowers/specs/2026-12-09-prensa-y-mundo-design.md`. Pilot and 
   the reset the error names (plus 5 min) and reads on; other errors stop it at three in a
   row. Started again, it resumes where it left: replies are kept in
   `../.prensa/_transcripcion/` by the hash of what was asked.
+- **A worn «y» is written «y»** (maintainer, 2026-12-10). The Y Drafod type wears so «y» prints
+  like «v» («vn», «hvd»); the reading copies it. After every batch write, `scripts/prensa/y_gastada.py`
+  turns a lowercase «v» word into its «y» spelling in Welsh transcribed articles when the readings
+  print that spelling 10× as often; names, foreign words and Bible «v. 13» stay. Never fix it in the
+  prompt: a prompt change re-asks every stored page.
 - **Usage needs the maintainer's OK above 50 pages.** Show the count first
   (`--pendientes --max N --dry-run` asks; plan the batch from the list instead).
 - **No `--bare`, no API key, no batch API**: bare mode refuses the subscription.

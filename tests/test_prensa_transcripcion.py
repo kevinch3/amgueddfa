@@ -181,3 +181,61 @@ def test_a_batch_takes_whole_issues_only(tmp_path):
     assert T.completos([p1, p2], work) == []
     T.ask(p2, work, run=runner(reply((2, "Hysbysiad", [OCR + " eto"]), (3, "Byr", ["Ar werth."])), []))
     assert T.completos([p1, p2], work) == [p1, p2]
+
+
+# The usage limit: the run sleeps until the reset the error names, then reads on.
+
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+STOCKHOLM = ZoneInfo("Europe/Stockholm")
+LIMITE = ('claude exited 1: ..."api_error":"usage_limit_reached","result":"You\'ve hit your 5-hour limit '
+          '· resets 4:40pm (Europe/Stockholm)","type":"result"}]')
+
+
+def test_the_usage_limit_is_told_apart_from_other_errors():
+    assert T.es_limite(LIMITE)
+    assert not T.es_limite("timeout after 600s")
+    assert not T.es_limite("claude exited 1: invalid JSON")
+
+
+def test_the_wait_runs_to_the_named_reset_plus_a_margin():
+    ahora = datetime(2026, 12, 10, 14, 0, tzinfo=STOCKHOLM)
+    assert T.espera(LIMITE, ahora) == (2 * 3600 + 40 * 60) + T.MARGEN
+
+
+def test_a_reset_already_past_today_means_tomorrow():
+    ahora = datetime(2026, 12, 10, 17, 0, tzinfo=STOCKHOLM)
+    assert T.espera(LIMITE, ahora) == (23 * 3600 + 40 * 60) + T.MARGEN
+
+
+def test_a_reset_on_the_hour_and_in_another_zone():
+    msg = "You've hit your limit · resets 9am (America/Argentina/Buenos_Aires)"
+    ahora = datetime(2026, 12, 10, 12, 0, tzinfo=STOCKHOLM)  # 08:00 in Buenos Aires
+    assert T.espera(msg, ahora) == 3600 + T.MARGEN
+
+
+def test_a_limit_with_no_readable_time_waits_half_an_hour():
+    assert T.espera("usage_limit_reached", datetime(2026, 12, 10, 12, 0, tzinfo=STOCKHOLM)) == 1800
+
+
+def test_at_the_limit_the_page_is_asked_again_after_the_sleep():
+    respuestas = [T.ModelError(LIMITE), T.ModelError(LIMITE), {"articulos": []}]
+    dormidas = []
+
+    def pedir():
+        r = respuestas.pop(0)
+        if isinstance(r, Exception):
+            raise r
+        return r
+
+    assert T.preguntar(pedir, "x", dormir=dormidas.append) == {"articulos": []}
+    assert len(dormidas) == 2
+
+
+def test_other_errors_are_not_slept_on():
+    def pedir():
+        raise T.ModelError("timeout after 600s")
+
+    with pytest.raises(T.ModelError):
+        T.preguntar(pedir, "x", dormir=lambda s: pytest.fail("slept"))

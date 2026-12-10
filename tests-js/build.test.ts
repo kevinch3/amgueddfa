@@ -1237,7 +1237,7 @@ describe('static build', () => {
         expect(leaks, l).toEqual([]);
       }
       expect(pages).toBeGreaterThan(5000);
-    });
+    }, 120_000); // scans every translated page; grows with each press batch
 
     it('a browser loads only its page language: each language is its own chunk', () => {
       const chunks = readdirSync(distPath('_astro')).filter((n) => n.endsWith('.js'));

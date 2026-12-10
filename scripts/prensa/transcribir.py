@@ -12,18 +12,21 @@ passes becomes `estado=transcrito`, one that does not stays as it was and is rep
   python3 -m scripts.prensa.transcribir --pendientes --max 20           # next pages in run order
   python3 -m scripts.prensa.transcribir --pendientes --guardadas        # write what a run has already read
 
-One job at a time; it stops at three errors in a row (the usage limit shows as errors)
-and picks up where it left: replies already kept are not asked again.
+One job at a time. At the usage limit it sleeps until the reset the error names, then reads
+on; other errors stop it at three in a row. It picks up where it left: replies already kept
+are not asked again.
 """
 from __future__ import annotations
 
 import argparse
+import re
 import hashlib
 import json
 import subprocess
 import sys
 import time
 from dataclasses import dataclass
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Callable
 
@@ -45,6 +48,50 @@ VERSION = 1
 
 class ModelError(Exception):
     pass
+
+
+MARGEN = 300  # seconds after the named reset, so the first question is not refused again
+_RESET = re.compile(r"resets\s+(\d{1,2})(?::(\d{2}))?\s*([ap]m)(?:\s*\(([^)]+)\))?", re.I)
+
+
+def es_limite(msg: str) -> bool:
+    """The account's usage limit, as `claude -p` reports it, not a fault of the page."""
+    return "usage_limit_reached" in msg or "hit your" in msg
+
+
+def espera(msg: str, ahora: datetime | None = None) -> int:
+    """Seconds to sleep for a usage-limit error: to the reset it names («resets 4:40pm
+    (Europe/Stockholm)») plus a margin, or half an hour when no time can be read."""
+    m = _RESET.search(msg)
+    if not m:
+        return 1800
+    h, mi, ampm, zona = int(m[1]) % 12, int(m[2] or 0), m[3].lower(), m[4]
+    h += 12 if ampm == "pm" else 0
+    try:
+        from zoneinfo import ZoneInfo
+        tz = ZoneInfo(zona) if zona else None
+    except Exception:
+        tz = None
+    ahora = ahora or datetime.now().astimezone()
+    local = ahora.astimezone(tz) if tz else ahora
+    reset = local.replace(hour=h, minute=mi, second=0, microsecond=0)
+    if reset <= local:
+        reset += timedelta(days=1)
+    return int((reset - local).total_seconds()) + MARGEN
+
+
+def preguntar(pedir: Callable[[], dict], quien: str, dormir: Callable[[float], None] = time.sleep) -> dict:
+    """Ask, and at the usage limit sleep to the reset and ask again, as often as it takes.
+    Any other error goes up to the caller."""
+    while True:
+        try:
+            return pedir()
+        except ModelError as e:
+            if not es_limite(str(e)):
+                raise
+            s = espera(str(e))
+            print(f"{quien}: usage limit; sleeping {s // 60} min to the reset", file=sys.stderr, flush=True)
+            dormir(s)
 
 
 @dataclass
@@ -242,7 +289,7 @@ def main(argv=None) -> int:
         if a.guardadas and guardada(pg, work, pista=not a.sin_pista, model=a.model) is None:
             continue
         try:
-            reply = ask(pg, work, pista=not a.sin_pista, model=a.model)
+            reply = preguntar(lambda: ask(pg, work, pista=not a.sin_pista, model=a.model), f"{pg.numero} p{pg.p}")
         except ModelError as e:
             errors += 1
             print(f"{pg.numero} p{pg.p}: ERROR {e}", file=sys.stderr)

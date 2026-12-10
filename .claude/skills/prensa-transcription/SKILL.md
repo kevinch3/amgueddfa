@@ -27,8 +27,9 @@ Design: `docs/superpowers/specs/2026-12-09-prensa-y-mundo-design.md`. Pilot and 
   outcome; it goes to another pass (`--model`, or after a prompt change) or to a person.
 - **`revisado` is a person's word.** The run only ever writes `transcrito`. An article a
   person marked `revisado` is not touched again.
-- **One job at a time**, like every model run here. The run stops at three errors in a row
-  (the usage limit shows as errors) and resumes where it left: replies are kept in
+- **One job at a time**, like every model run here. At the usage limit the run sleeps until
+  the reset the error names (plus 5 min) and reads on; other errors stop it at three in a
+  row. Started again, it resumes where it left: replies are kept in
   `../.prensa/_transcripcion/` by the hash of what was asked.
 - **Usage needs the maintainer's OK above 50 pages.** Show the count first
   (`--pendientes --max N --dry-run` asks; plan the batch from the list instead).
@@ -47,8 +48,8 @@ python3 -m scripts.prensa.transcribir --pendientes --max 50             # next p
 
 **The long run and its batches.** The full run reads without writing, in the background, one job:
 `nohup python3 -m scripts.prensa.transcribir --pendientes --dry-run > ../.prensa/_transcripcion/run-N.log &`
-(from a worktree whose text files equal main's). It stops by itself at the usage limit; start it
-again to resume. A batch is then written from the store, asking nothing, in a fresh worktree from main:
+(from a worktree whose text files equal main's). It sleeps through the usage limit by itself
+and reads on at the reset; start it again only if the process is gone (other errors, a reboot). A batch is then written from the store, asking nothing, in a fresh worktree from main:
 `python3 -m scripts.prensa.transcribir --pendientes --guardadas --completos` (whole issues only: the site shows no machine text, so a half-written issue would lose pages), checked as below, one PR. The maintainer agreed (2026-12-09) that batches merge without asking when tests and build pass.
 
 Run order (`checker.orden`): issues whose headlines name an Eisteddfod or the Gorsedd

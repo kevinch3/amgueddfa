@@ -178,6 +178,15 @@ def guardada(pg: Pagina, work: Path, *, pista: bool = True, pase: int = 1, model
     return json.loads(kept.read_text(encoding="utf-8")) if kept.exists() else None
 
 
+def ultima(pg: Pagina, work: Path) -> dict | None:
+    """The newest reading kept for this page, whatever question it answered. Writing a page's
+    other articles changes its question (the hint), not the image: a held article's reading
+    stands, and a second look need not ask again."""
+    folder = work / pg.coleccion / pg.numero / f"p{pg.p:02d}"
+    kept = sorted(folder.glob("respuesta-*.json"), key=lambda f: f.stat().st_mtime) if folder.exists() else []
+    return json.loads(kept[-1].read_text(encoding="utf-8")) if kept else None
+
+
 def completos(todo: list[Pagina], work: Path, *, pista: bool = True, model: str = MODEL) -> list[Pagina]:
     """The pages of the issues whose every page in `todo` already has its reply kept: a batch goes out
     as whole issues (the site shows only new text, so a half-read issue would lose pages of text)."""
@@ -263,6 +272,7 @@ def main(argv=None) -> int:
     ap.add_argument("--dry-run", action="store_true", help="ask and check, do not write the text files")
     ap.add_argument("--guardadas", action="store_true", help="only pages whose reply is already kept: write a batch while a run fills the store, asking nothing")
     ap.add_argument("--completos", action="store_true", help="with --guardadas: only issues whose every page waiting is kept, so an issue is never half new text")
+    ap.add_argument("--retenidos", action="store_true", help="held articles: check them again against the newest reading kept for their page, asking nothing")
     ap.add_argument("--rehacer", action="store_true", help="also replace articles already `transcrito` (never `revisado`)")
     a = ap.parse_args(argv)
     store = Path(a.store)
@@ -289,13 +299,15 @@ def main(argv=None) -> int:
         if a.guardadas and guardada(pg, work, pista=not a.sin_pista, model=a.model) is None:
             continue
         try:
-            reply = preguntar(lambda: ask(pg, work, pista=not a.sin_pista, model=a.model), f"{pg.numero} p{pg.p}")
+            reply = ultima(pg, work) if a.retenidos else preguntar(lambda: ask(pg, work, pista=not a.sin_pista, model=a.model), f"{pg.numero} p{pg.p}")
         except ModelError as e:
             errors += 1
             print(f"{pg.numero} p{pg.p}: ERROR {e}", file=sys.stderr)
             if errors >= 3:
                 print("three errors in a row: stopping (usage limit?)", file=sys.stderr)
                 return 2
+            continue
+        if reply is None:
             continue
         errors = 0
         asked += 1

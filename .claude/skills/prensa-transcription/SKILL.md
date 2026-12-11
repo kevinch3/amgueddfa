@@ -75,5 +75,15 @@ it took, and the reason for each one held.
 An article passes when the transcription is the same article better spelled: between 0.6
 and 1.5 times the machine text's length, at least 0.45 like it word for word in order, no
 more unknown words than before (the lexicon is every word printed in four or more issues
-of the corpus), and few `[ilegible]` marks. Articles under 25 words only need text. The
+of the corpus), and few `[ilegible]` marks. Articles under 25 words only need text.
+
+Noisy machine text (under 75% known words: advertising blocks read as symbols) is judged
+against its known words instead (maintainer, 2026-12-11): the reading's length between 0.6×
+its known words and 1.5× all its tokens, and at least 0.45 of its known words printed in the
+reading in order. Wrong pairings never covered more than 0.27; right ones mostly 0.5–0.9.
+
+**Held articles, second look:** `python3 -m scripts.prensa.transcribir --pendientes --retenidos`
+judges each held article again against the newest reading kept for its page (writing a page's
+other articles changes its question, not its image), asking nothing. What still fails needs a
+fresh reading (`--model`) or a person. The
 bounds are constants at the top of `checker.py`, set with the pilot.

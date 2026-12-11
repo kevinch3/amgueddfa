@@ -5,6 +5,10 @@ whole. A good transcription is the same article, better spelled: about as long, 
 the same words in the same order, with fewer words nobody has ever printed. One that is
 far shorter, far longer, unlike the machine text or worse spelled is not written to the
 text file: it stays `ocr` and is reported for another pass or a person.
+
+Some machine text is mostly noise (advertising blocks read as symbols and fragments). There
+length and likeness are measured against its real words only, the words the corpus knows;
+a reading must still match those (maintainer, 2026-12-11).
 """
 from __future__ import annotations
 
@@ -27,6 +31,7 @@ PEOR = 0.03  # how much the share of unknown words may rise
 MAX_ILEGIBLE = 0.15  # of the paragraphs' words
 CORTO = 25  # words: below this an article is judged only on having text
 LEXICO_MIN = 4  # issues a word must appear in to count as known
+RUIDO = 0.75  # below this share of known words the machine text is noise (7% of articles)
 
 
 def fold(s: str) -> str:
@@ -62,6 +67,14 @@ def desconocidas(ws: list[str], lex: set[str]) -> float:
     return sum(w not in lex for w in ws) / len(ws) if ws else 0.0
 
 
+def cubre(a: list[str], b: list[str]) -> float:
+    """Share of the words of `a` that `b` prints in the same order."""
+    if not a or not b:
+        return 0.0
+    m = SequenceMatcher(None, a, b, autojunk=False)
+    return sum(x.size for x in m.get_matching_blocks()) / len(a)
+
+
 def parecido(a: list[str], b: list[str]) -> float:
     return SequenceMatcher(None, a, b, autojunk=False).ratio() if a and b else 0.0
 
@@ -76,6 +89,7 @@ class Juicio:
     antes: float = 0.0  # unknown-word share of the machine text
     despues: float = 0.0  # … of the transcription
     ilegible: int = 0
+    ruido: bool = False  # judged against the machine text's known words only
 
 
 def revisar(articulos: list[Articulo], reply: dict, lex: set[str]) -> list[Juicio]:
@@ -89,10 +103,31 @@ def revisar(articulos: list[Articulo], reply: dict, lex: set[str]) -> list[Juici
             continue
         texto = "\n".join(r["parrafos"])
         old, new = words(a.texto), words(texto)
-        j = Juicio(a.n, True, largo=len(new) / len(old) if old else 0.0, parecido=parecido(old, new),
-                   antes=desconocidas(old, lex), despues=desconocidas(new, lex), ilegible=texto.count(ILEGIBLE))
+        ruido = len(old) >= CORTO and 1 - desconocidas(old, lex) < RUIDO
+        if ruido:
+            # The article's true length lies between the machine text's known words (garbled
+            # words lost) and all its tokens (noise counted): the bounds take one each. Likeness
+            # is the share of its known words the reading prints, in order.
+            reales = [w for w in old if w in lex]
+            j = Juicio(a.n, True, largo=len(new) / len(reales) if reales else 0.0, parecido=cubre(reales, new),
+                       antes=desconocidas(old, lex), despues=desconocidas(new, lex), ilegible=texto.count(ILEGIBLE),
+                       ruido=True)
+            if new and not (LARGO[0] * len(reales) <= len(new) <= LARGO[1] * len(old)):
+                j.ok, j.motivo = False, f"length {j.largo:.2f} of the machine text's known words (noisy)"
+            elif new and j.parecido < PARECIDO:
+                j.ok, j.motivo = False, f"only {j.parecido:.2f} of the machine text's known words (noisy)"
+        else:
+            j = Juicio(a.n, True, largo=len(new) / len(old) if old else 0.0, parecido=parecido(old, new),
+                       antes=desconocidas(old, lex), despues=desconocidas(new, lex), ilegible=texto.count(ILEGIBLE))
         if not new:
             j.ok, j.motivo = False, "no text"
+        elif not j.ok:
+            pass
+        elif len(old) >= CORTO and ruido:
+            if j.despues > j.antes + PEOR:
+                j.ok, j.motivo = False, f"unknown words rose {j.antes:.3f} → {j.despues:.3f}"
+            elif j.ilegible > MAX_ILEGIBLE * max(1, len(new)):
+                j.ok, j.motivo = False, f"{j.ilegible} unreadable marks"
         elif len(old) >= CORTO:
             if not LARGO[0] <= j.largo <= LARGO[1]:
                 j.ok, j.motivo = False, f"length {j.largo:.2f} of the machine text"

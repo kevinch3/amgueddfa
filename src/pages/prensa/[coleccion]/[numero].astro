@@ -68,6 +68,7 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
     {item.cabecera && <p class="muted small"><a href={url(`${col.id}/`)}>{nombre}</a></p>}
     {dia.nth > 1 && <p class="muted">{t('prensa.otro_del_dia', { n: dia.nth })}</p>}
     <p class="muted">{resumen}</p>
+    {item.note_public && <p class="small np-nota" lang={contentLang()}>{item.note_public}</p>}
     <p class="small muted">
       <strong>{t('prensa.fuente')}</strong> {item.source_url ? <a href={item.source_url} lang={lang('cy')}>{item.source_label}</a> : <span>{item.source_label}</span>}
       {/* An unknown rights status is not shown (maintainer, 2026-12-09); the .md twin and the open data still state it. */}

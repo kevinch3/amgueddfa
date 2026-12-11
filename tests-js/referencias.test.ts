@@ -44,6 +44,14 @@ describe('references: documents that moved to the press', () => {
     expect(ref.fecha).toEqual({ year: null, inferred: false, undated: false });
   });
 
+  it('a web note moved to the press has no page image: its card has none and opens the article', () => {
+    const web = issue({ coleccion: 'recortes', numero: '2006-00-00', title: 'Vistas del Valle 2006', formato: 'web', pages: 0, thumb: null, page_paths: [], cabecera: 'Vistas del Valle' });
+    const [ref] = build({ '444444444444': { prensa: 'recortes/2006-00-00', pagina: 1, articulo: 1, edicion: 'chubut/2006', tipo: 'otros' } }, [web]);
+    expect(ref).toMatchObject({ title: 'Vistas del Valle 2006', pages: 0, thumb: null, page_paths: [], coleccion: 'chubut', fecha: { year: 2006 } });
+    expect(destinoDe({ prensa: 'recortes/2006-00-00', pagina: 1, articulo: 1 })).toBe('recortes/2006-00-00/#a1');
+    expect(() => build({ x: { prensa: 'recortes/2006-00-00', pagina: 2 } }, [web])).toThrow(/no page 2/);
+  });
+
   it('a move naming a missing issue or page fails the build', () => {
     expect(() => build({ x: { prensa: 'y-drafod/1913-11-29', pagina: 1 } }, [issue()])).toThrow(/not a listed press issue/);
     expect(() => build({ x: { prensa: 'y-drafod/1913-11-28', pagina: 3 } }, [issue()])).toThrow(/no page 3/);
@@ -81,10 +89,16 @@ describe('the moved documents of the archive (src/data/movidos.json)', () => {
     expect(referencias().length).toBe(Object.values(all).filter((m) => m.edicion && m.tipo).length);
   });
 
-  it('their article is printed on the issue page and names the edition back', () => {
+  it('their article is printed on the issue page and names the edition back (a held entry keeps its text off the repository)', () => {
+    const issues = (raw as { items: Item[] }).items.filter((i) => i.numero);
     for (const [id, m] of Object.entries(all)) {
       if (!m.articulo) continue;
       const [col, numero] = m.prensa.split('/');
+      const held = issues.find((i) => i.coleccion === col && i.numero === numero)!.visibilidad !== 'publico';
+      if (held) {
+        expect(textoDe(col, numero), id).toBeNull(); // the repository is public
+        continue;
+      }
       const a = textoDe(col, numero)?.articulos.find((x) => x.n === m.articulo);
       expect(a, id).toBeDefined();
       expect(a!.p, id).toBe(m.pagina);
@@ -98,8 +112,10 @@ describe('the moved documents of the archive (src/data/movidos.json)', () => {
   it('their programa and winners lists still show, opening the press page', () => {
     setItems((raw as { items: Item[] }).items, all);
     for (const ref of referencias()) {
-      const doc = ref.tipo === 'resultados' ? winnersDoc(ref.id) : transcriptionDoc(ref.id);
-      expect(doc, ref.id).not.toBeNull();
+      if (ref.tipo === 'programa' || ref.tipo === 'resultados') {
+        const doc = ref.tipo === 'resultados' ? winnersDoc(ref.id) : transcriptionDoc(ref.id);
+        expect(doc, ref.id).not.toBeNull();
+      }
       expect(itemHref(ref), ref.id).toMatch(new RegExp(`^/prensa/${ref.prensa!.coleccion}/${ref.prensa!.numero}/#[ap]\\d+$`));
     }
   });

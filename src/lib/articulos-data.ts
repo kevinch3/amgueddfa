@@ -3,7 +3,8 @@
 import { readFileSync } from 'node:fs';
 import { getCollection } from 'astro:content';
 import { agrupar, ArticuloError, lineasAntesDelCuerpo, renderArticulo, type ArchivoCtx, type Articulo, type ArticuloData, type Grupo, type Lang } from './articulos';
-import { festivals, items, thumbUrl, yearRange } from './catalog';
+import { festivals, items, referencias, thumbUrl, yearRange } from './catalog';
+import { itemHref } from './enlace';
 import { contentLang, t } from './i18n';
 import { url } from './paths';
 import type { FestivalSlug } from './types';
@@ -49,10 +50,11 @@ export function archivoCtx(): ArchivoCtx {
   const names = new Map(festivals().map((f) => [f.slug as string, f.name]));
   return {
     item(id) {
-      const it = items().find((i) => i.id === id);
+      // A document that moved to the press (src/data/movidos.json) still resolves: its card opens the press page.
+      const it = items().find((i) => i.id === id) ?? referencias().find((i) => i.id === id);
       if (!it || !isPublic(it)) return null;
       const meta = [names.get(it.coleccion), it.fecha.year].filter(Boolean).join(' · ');
-      return { title: it.title, href: url(`item/${id}/`), thumb: thumbUrl(it), meta };
+      return { title: it.title, href: itemHref(it), thumb: thumbUrl(it), meta };
     },
     video(id) {
       const v = ALL_VIDEOS.find((x) => x.id === id);

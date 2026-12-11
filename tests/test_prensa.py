@@ -146,6 +146,10 @@ def test_a_clipping_names_its_paper_and_may_lack_a_day_or_month(tmp_path):
     j = items["1954-11-26"]
     assert (j.title, j.cabecera, j.year, j.month, j.day, len(j.src_pages)) == ("Jornada 1954-11-26", "Jornada", 1954, 11, 26, 2)
     assert j.source_label == "Aporte de Meirion Griffiths"
+    # filed with the label the rest of the lender's papers carry: the same /fuente/ page
+    f = recorte(tmp_path, "1983-04-06", "Diario Esquel", fuente="Copia en papel facilitada por Meirion Griffiths, Archivo Personal")
+    e = next(i for i in scan.scan_numeros(tmp_path) if i.numero == "1983-04-06")
+    assert (e.source_label, e.source_url) == ("Copia en papel facilitada por Meirion Griffiths, Archivo Personal", None)
     c = items["2016-08-00"]
     assert (c.title, c.month, c.day) == ("El Chubut 2016-08", 8, None)
     assert as_record(c)["fecha"] == {"year": 2016, "inferred": False, "undated": False, "month": 8, "day": None}

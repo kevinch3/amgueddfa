@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { allItems, items, numeros, setItems } from '../src/lib/catalog';
 import { isDeep } from '../src/lib/pagina-unica';
 import { url } from '../src/lib/paths';
-import { anosDe, conEisteddfod, diaDe, fechaCorta, fechaLarga, legibles, mesNombre, paginasPendientes, parseNumero, sinMarcas, tramos, porMes, prensaAbierta, sinTitulo, titular, titulares, vecinos } from '../src/lib/prensa';
+import { anosDe, conEisteddfod, diaDe, fechaCorta, fechaIso, fechaLarga, legibles, mesNombre, paginasPendientes, parseNumero, resumenClave, sinMarcas, tramos, porMes, prensaAbierta, sinTitulo, titular, titulares, vecinos } from '../src/lib/prensa';
 import type { Item } from '../src/lib/types';
 
 function issue(numero: string, over: Partial<Item> = {}): Item {
@@ -131,6 +131,26 @@ describe('the press', () => {
     expect(mesNombre(11, ['es-AR'])).toBe('Noviembre');
     expect(mesNombre(11, ['es-AR'], true)).toBe('nov');
   });
+
+  it('a clipping may lack its day or month (Recortes): read as far as known, grouped under «Sin mes»', () => {
+    const recorte = (numero: string, over: Partial<Item> = {}) => issue(numero, { coleccion: 'recortes', cabecera: 'Jornada', ...over });
+    setItems([recorte('2016-07-06'), recorte('2016-08-00', { cabecera: 'El Chubut' }), recorte('2016-00-00', { cabecera: 'Vistas del Valle', pages: 0, page_paths: [], thumb: null }), recorte('2011-00-00')]);
+    expect(porMes('recortes', 2016).map((m) => [m.month, m.numeros.map((i) => i.numero)])).toEqual([[7, ['2016-07-06']], [8, ['2016-08-00']], [0, ['2016-00-00']]]);
+    expect(anosDe('recortes')).toEqual([{ year: 2011, n: 1 }, { year: 2016, n: 3 }]);
+    expect(diaDe('2016-08-00')).toEqual({ year: 2016, month: 8, day: 0, nth: 1 });
+    expect(fechaLarga('2016-08-00', ['es-AR'])).toBe('agosto de 2016');
+    expect(fechaLarga('2016-08-00', ['en-GB'])).toBe('August 2016');
+    expect(fechaLarga('2011-00-00', ['es-AR'])).toBe('2011');
+    expect(fechaCorta('2016-08-00', ['es-AR'])).toBe('agosto');
+    expect(fechaCorta('2011-00-00', ['es-AR'])).toBe('2011');
+    expect([fechaIso('2016-08-00'), fechaIso('2011-00-00'), fechaIso('1913-11-28-2')]).toEqual(['2016-08', '2011', '1913-11-28']);
+  });
+
+  it('what an entry holds: pages and articles, or text alone for a web note', () => {
+    expect(resumenClave(2, 3)).toEqual({ key: 'prensa.resumen', vars: { paginas: 2, articulos: 3 } });
+    expect(resumenClave(2, 0)).toEqual({ key: 'prensa.resumen_en_curso', vars: { paginas: 2 } });
+    expect(resumenClave(0, 1)).toEqual({ key: 'prensa.resumen_sin_paginas', vars: { articulos: 1 } });
+  });
 });
 
 import { numeroHits, passage, searchYear, yearKey, type SearchYear } from '../src/lib/prensa-search';
@@ -155,6 +175,8 @@ describe('search in the press', () => {
     expect(searchYear(data, 'chacra gadair')).toEqual([]); // every word in the same passage
     expect(searchYear(data, ' ')).toEqual([]);
     expect(numeroHits(data.numeros[0], ['e'], 1)).toMatchObject({ total: 3, hits: [{}] });
+    expect(numeroHits({ ...data.numeros[0], cab: 'Jornada' }, ['chacra'])).toMatchObject({ cab: 'Jornada', total: 1 }); // a clipping names its paper
+    expect(numeroHits(data.numeros[0], ['chacra'])).not.toHaveProperty('cab');
     expect(yearKey('y-drafod', 1913)).toBe('y-drafod-1913');
   });
 

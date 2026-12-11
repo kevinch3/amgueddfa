@@ -11,7 +11,9 @@ Each issue is a folder `<carpeta>/<YYYY>/<anything>/` holding its page images an
 `numero` is the issue's address under its collection (/prensa/y-drafod/1913-11-28/):
 its date, with "-2" for a second issue of the same day (a supplement). `prestador`
 names who lent a paper copy (docs/reglas.md: the lender is credited), null for a
-library's scan.
+library's scan. The catalog credits it «Aporte de <prestador>», or `fuente` when given: the
+label the rest of that lender's papers carry in SOURCES.tsv, so all of them share one
+/fuente/ page.
 
 A collection of clippings from many papers («Recortes», `cabecera_por_numero` in
 colecciones.json) names the paper of each entry in `titulo`. Where its collection allows it
@@ -19,7 +21,8 @@ colecciones.json) names the paper of each entry in `titulo`. Where its collectio
 `fecha_estimada: true` marks a year guessed from elsewhere. An entry saved from a web page
 or a document has no page images: `"formato": "web"` or `"doc"`, its address in
 `fuente_url` and `"paginas": []`; the saved file may sit beside it, named in `original`
-(kept for the record, never served).
+(kept for the record, never served). `nota` is shown under the entry's heading: what the
+reader should know about the copy (a date read from the content, the pages kept).
 
 The text of an issue is one Markdown file, src/data/prensa/<coleccion>/<YYYY>/<numero>.md:
 front matter, then one section per article:

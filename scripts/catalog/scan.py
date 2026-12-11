@@ -257,14 +257,15 @@ def scan_numeros(archive: Path) -> list[Item]:
             pages = [(folder / p["archivo"]).relative_to(archive).as_posix() for p in d["paginas"]]
             # An entry with no page images (a web page, a document) is filed by its numero.json.
             first = pages[0] if pages else (folder / "numero.json").relative_to(archive).as_posix()
-            url, label = _source(d.get("fuente_url") or (f"Aporte de {d['prestador']}" if d.get("prestador") else ""))
+            # `fuente`: the lender's source as the rest of their papers are filed (one /fuente/ page for all of them).
+            url, label = _source(d.get("fuente_url") or d.get("fuente") or (f"Aporte de {d['prestador']}" if d.get("prestador") else ""))
             known = d["fecha"].replace("-00", "")  # "2011-00-00" → "2011", "2016-08-00" → "2016-08"
             out.append(Item(
                 id=prensa.issue_id(col["id"], d["numero"]),
                 coleccion=col["id"], year=year, undated=False, tipo="prensa",
                 title=f"{d['titulo']} {known}" + (f" ({nth})" if nth > 1 else ""), formato=d.get("formato") or "image",
                 src_path=first, src_pages=pages, source_url=url, source_label=label,
-                retrieved=d.get("obtenido") or "", rights=(d.get("derechos") or "").strip(),
+                retrieved=d.get("obtenido") or "", rights=(d.get("derechos") or "").strip(), note_public=(d.get("nota") or "").strip(),
                 year_inferred=bool(d.get("fecha_estimada")),
                 month=month or None, day=day or None, numero=d["numero"],
                 cabecera=d["titulo"] if col.get("cabecera_por_numero") else None,

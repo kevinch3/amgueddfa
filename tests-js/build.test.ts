@@ -440,6 +440,12 @@ describe('static build', () => {
     // Spanish pages are indexed; the translations (same documents) are not, so results are not repeated 7 times.
     expect(read('chubut/1937/index.html')).toContain('data-pagefind-body');
     expect(read('cy/chubut/1937/index.html')).not.toContain('data-pagefind-body');
+    // A year page's hits sit under its category sections ("Resultados (1)"), so the Categoría facet counts the
+    // page under each category it shows; otherwise the filter says "Resultados (0)" beside a Resultados hit.
+    const y1919 = read('chubut/1919/index.html');
+    expect(y1919).toContain('data-pagefind-filter="categoria[content]" content="Resultados"');
+    expect(y1919).toContain('data-pagefind-filter="categoria[content]" content="Programa"');
+    expect(y1919).not.toContain('data-pagefind-filter="categoria[content]" content="Preliminares"');
     const pub = catalog.find((i) => !i.restricted && !i.hidden)!;
     expect(read(`item/${pub.id}/index.html`)).toContain('data-pagefind-body');
     for (const i of catalog.filter((x) => x.restricted || x.hidden)) {

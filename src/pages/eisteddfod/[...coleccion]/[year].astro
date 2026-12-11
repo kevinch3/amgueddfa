@@ -130,6 +130,8 @@ const missingList = formatList(missing.map((m) => m.toLocaleLowerCase(intlLocale
 <Base title={`${fest.name} ${year}`} coleccion={slug} year={year} description={seoDescription} image={cover?.page ?? null} jsonLd={seoLd} markdown={`${slug}/${year}.md`} searchable>
   <meta data-pagefind-filter="eisteddfod[content]" content={fest.name} />
   <meta data-pagefind-filter="decada[content]" content={`${Math.floor(year / 10) * 10}`} />
+  {/* Hits on this page sit under its category sections, so the Categoría facet counts it under each one it shows. */}
+  {sections.filter((s) => s.items.length > 0).map(({ c }) => <meta data-pagefind-filter="categoria[content]" content={t(`categorias.${c}`)} />)}
   <nav class="crumbs" aria-label={t('comun.miga')} data-pagefind-ignore="all">
     <ol>
       <li><a href={url('/')}>{t('nav.inicio')}</a></li>

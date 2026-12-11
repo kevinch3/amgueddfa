@@ -8,7 +8,7 @@ import { coleccion as coleccionDe } from '../../../lib/colecciones';
 import { derechosDe } from '../../../lib/derechos';
 import { contentLang, intlLocales, t } from '../../../lib/i18n';
 import { rootUrl, url } from '../../../lib/paths';
-import { diaDe, fechaIso, fechaLarga, legibles, resumenClave, tramos, paginasPendientes, prensaAbierta, recortesDe, sinTitulo, textoDe, titular, vecinos, type Articulo } from '../../../lib/prensa';
+import { diaDe, fechaIso, fechaLarga, legibles, resumenClaves, tramos, paginasPendientes, prensaAbierta, recortesDe, sinTitulo, textoDe, titular, vecinos, type Articulo } from '../../../lib/prensa';
 import { absUrl, breadcrumbJsonLd, ldGraph, rightsText } from '../../../lib/seo';
 import { isPublic } from '../../../lib/visibilidad';
 import type { Item } from '../../../lib/types';
@@ -36,7 +36,7 @@ const lang = (l: string) => contentLang(l);
 const sin = (a: Articulo) => sinTitulo(a.titulo);
 const nombreDe = (a: Articulo) => (sin(a) ? (a.tipo === 'noticia' ? t('prensa.sin_titulo') : t(`prensa.tipo.${a.tipo}`)) : titular(a.titulo));
 const titulo = `${cabecera}, ${fecha}`;
-const resumen = t(resumenClave(item.pages, articulos.length).key, resumenClave(item.pages, articulos.length).vars);
+const resumen = resumenClaves(item.pages, articulos.length).map((r) => t(r.key, r.vars)).join(' · ');
 const here = url(`${col.id}/${numero}/`);
 const derechos = derechosDe(item);
 const jsonLd = !isPublic(item) ? null : ldGraph(
@@ -59,7 +59,7 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
     <ol>
       <li><a href={rootUrl()}>{t('sitio.nombre')}</a></li>
       <li><a href={url('prensa/')}>{t('prensa.titulo')}</a></li>
-      <li><a href={url(`${col.id}/`)} lang={lang(col.idiomas[0])}>{nombre}</a></li>
+      <li><a href={url(`${col.id}/`)} lang={col.cabecera_por_numero ? undefined : lang(col.idiomas[0])}>{nombre}</a></li>
       <li><a href={url(`${col.id}/${dia.year}/`)}>{dia.year}</a></li>
     </ol>
   </nav>
@@ -67,7 +67,7 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
     <h1><span lang={lang(col.idiomas[0])}>{cabecera}</span>, <span class="np-fecha">{fecha}</span></h1>
     {item.cabecera && <p class="muted small"><a href={url(`${col.id}/`)}>{nombre}</a></p>}
     {dia.nth > 1 && <p class="muted">{t('prensa.otro_del_dia', { n: dia.nth })}</p>}
-    <p class="muted">{resumen}</p>
+    {isPublic(item) && <p class="muted">{resumen}</p>}
     {item.note_public && <p class="small np-nota" lang={contentLang()}>{item.note_public}</p>}
     <p class="small muted">
       <strong>{t('prensa.fuente')}</strong> {item.source_url ? <a href={item.source_url} lang={lang('cy')}>{item.source_label}</a> : <span>{item.source_label}</span>}
@@ -86,7 +86,7 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
         <div class="np-paginas" id="np-paginas" tabindex="0" role="group" aria-label={t('prensa.pagina_de', { n: 1, total: pages.length })}>
           {pages.map((src, k) => (
             <figure id={`p${k + 1}`}>
-              <a href={src} aria-label={t('prensa.abrir_imagen')}><img src={src} alt={t('prensa.pagina_alt', { titulo: nombre, n: k + 1 })} loading={k === 0 ? 'eager' : 'lazy'} decoding="async" width={item.page_size?.[0]} height={item.page_size?.[1]} /></a>
+              <a href={src} aria-label={t('prensa.abrir_imagen')}><img src={src} alt={t('prensa.pagina_alt', { titulo: cabecera, n: k + 1 })} loading={k === 0 ? 'eager' : 'lazy'} decoding="async" width={item.page_size?.[0]} height={item.page_size?.[1]} /></a>
               <figcaption class="small muted">{t('prensa.pagina_de', { n: k + 1, total: pages.length })}</figcaption>
             </figure>
           ))}

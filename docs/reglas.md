@@ -130,6 +130,26 @@ them so) still shows. The article names the edition back with `ediciones=`. The 
 addresses forward to the press page (`scripts/redirect_stubs.mjs`). Tests:
 `tests-js/referencias.test.ts` and the moved-document case of `tests-js/build.test.ts`.
 
+Clippings from many papers make one collection, «Recortes» (`recortes`, maintainer
+2026-12-11): every newspaper article that was filed as a document of an edition now lives
+there, one entry per clipping, and stands in its edition as a reference. Its collection sets
+`"cabecera_por_numero": true`: each entry's `numero.json` names its paper in `titulo`, shown
+as the heading of its card, page, `.md` twin and search hit (`cabecera` in the catalog), and
+`recibir.py` asks for it (`--titulo`; another paper of the same day is another entry, `-2`).
+With `"fecha_parcial": true` a day or month the clipping does not print is `00`
+(`2016-08-00`, `2011-00-00`), read «agosto de 2016» or «2011», filed under «Sin mes» after the
+months; `fecha_estimada: true` marks a year read from the content («hacia 2010»). An entry
+saved from a web page or a document has no page images (`"formato": "web"` or `"doc"`,
+`"paginas": []`, its address in `fuente_url`, the saved file beside it as `original.*`, never
+served). `nota` is shown under the heading (a date read from the content, which pages were
+kept); `fuente` gives a lender's entry the source label the rest of their papers carry, so
+they share one `/fuente/` page. A paragraph of a clipping may keep its line breaks (a poem,
+a list): its text file is written by hand, since `numero.to_markdown` runs lines together.
+A held entry shows its card and a notice; its text never goes in the repository, which is
+public: the reading stays as `transcripcion.md` in its private folder. Tests:
+`tests/test_prensa.py`, `tests/test_prensa_recibir.py`, `tests-js/prensa.test.ts` and the
+«Recortes» case of `tests-js/build.test.ts`.
+
 The text starts as the library's machine reading (`estado=ocr`) and is replaced, article by
 article, by a transcription made from the page image (`scripts/prensa/transcribir.py`,
 skill `prensa-transcription`): the model reads the page, `scripts/prensa/checker.py`

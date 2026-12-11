@@ -125,10 +125,12 @@ export function porMes(coleccion: string, year: number): { month: number; numero
   return [...by].sort((a, b) => (a[0] || 13) - (b[0] || 13)).map(([month, list]) => ({ month, numeros: list }));
 }
 
-/** What an issue holds, for its card and its page: pages and articles read, or what is still pending. */
-export function resumenClave(pages: number, articulos: number): { key: string; vars: Record<string, number> } {
-  if (pages === 0) return { key: 'prensa.resumen_sin_paginas', vars: { articulos } };
-  return articulos ? { key: 'prensa.resumen', vars: { paginas: pages, articulos } } : { key: 'prensa.resumen_en_curso', vars: { paginas: pages } };
+/** What an issue holds, for its card and its page, as labels to join with « · »: its pages (one or
+ *  many) and its articles read, or that the reading is under way; a web note is text alone. */
+export function resumenClaves(pages: number, articulos: number): { key: string; vars?: Record<string, number> }[] {
+  const cuenta = (n: number, uno: string, varios: string) => (n === 1 ? { key: uno } : { key: varios, vars: { n } });
+  if (pages === 0) return [{ key: 'prensa.resumen_sin_paginas' }];
+  return [cuenta(pages, 'prensa.una_pagina', 'prensa.n_paginas'), articulos ? cuenta(articulos, 'prensa.un_articulo', 'prensa.n_articulos') : { key: 'prensa.transcripcion_en_curso' }];
 }
 
 /** The ISO date of an issue as far as it is known ("1954-11-26", "2016-08", "2011"): for JSON-LD and the .md twin. */

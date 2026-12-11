@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { allItems, items, numeros, setItems } from '../src/lib/catalog';
 import { isDeep } from '../src/lib/pagina-unica';
 import { url } from '../src/lib/paths';
-import { anosDe, conEisteddfod, diaDe, fechaCorta, fechaIso, fechaLarga, legibles, mesNombre, paginasPendientes, parseNumero, resumenClave, sinMarcas, tramos, porMes, prensaAbierta, sinTitulo, titular, titulares, vecinos } from '../src/lib/prensa';
+import { anosDe, conEisteddfod, diaDe, fechaCorta, fechaIso, fechaLarga, legibles, mesNombre, paginasPendientes, parseNumero, resumenClaves, sinMarcas, tramos, porMes, prensaAbierta, sinTitulo, titular, titulares, vecinos } from '../src/lib/prensa';
 import type { Item } from '../src/lib/types';
 
 function issue(numero: string, over: Partial<Item> = {}): Item {
@@ -147,9 +147,10 @@ describe('the press', () => {
   });
 
   it('what an entry holds: pages and articles, or text alone for a web note', () => {
-    expect(resumenClave(2, 3)).toEqual({ key: 'prensa.resumen', vars: { paginas: 2, articulos: 3 } });
-    expect(resumenClave(2, 0)).toEqual({ key: 'prensa.resumen_en_curso', vars: { paginas: 2 } });
-    expect(resumenClave(0, 1)).toEqual({ key: 'prensa.resumen_sin_paginas', vars: { articulos: 1 } });
+    expect(resumenClaves(2, 3)).toEqual([{ key: 'prensa.n_paginas', vars: { n: 2 } }, { key: 'prensa.n_articulos', vars: { n: 3 } }]);
+    expect(resumenClaves(1, 1)).toEqual([{ key: 'prensa.una_pagina' }, { key: 'prensa.un_articulo' }]);
+    expect(resumenClaves(2, 0)).toEqual([{ key: 'prensa.n_paginas', vars: { n: 2 } }, { key: 'prensa.transcripcion_en_curso' }]);
+    expect(resumenClaves(0, 1)).toEqual([{ key: 'prensa.resumen_sin_paginas' }]);
   });
 });
 

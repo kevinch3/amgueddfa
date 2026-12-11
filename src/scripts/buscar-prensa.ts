@@ -51,7 +51,8 @@ function issueRow(coleccion: string, r: NumeroHits): HTMLLIElement {
   const at = (n: number) => `${page}#a${n}`;
   const li = el('li', 'pb-numero');
   const head = el('p', 'vb-titulo');
-  const title = el('a', undefined, fechaLarga(r.numero, intlLocales()));
+  const fecha = fechaLarga(r.numero, intlLocales());
+  const title = el('a', undefined, r.cab ? `${r.cab}, ${fecha}` : fecha);
   title.href = r.hits[0].auto ? `${page}#p${r.hits[0].p}` : at(r.hits[0].n);
   head.append(title, ' ', el('span', 'vb-n muted small', t('prensa.buscar.pasajes', { n: r.total })));
   const list = el('ol', 'vb-momentos');

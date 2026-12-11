@@ -24,6 +24,8 @@ export interface Item {
   fecha: Fecha;
   /** A dated issue of a press collection: its address under the collection ("1913-11-28", "-2" for a second issue of the day). */
   numero?: string;
+  /** The paper an entry of a many-paper press collection («Recortes») is from, as printed. */
+  cabecera?: string;
   tipo: CategorySlug;
   title: string;
   formato: ItemKind;

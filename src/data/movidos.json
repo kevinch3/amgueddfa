@@ -96,5 +96,82 @@
     "articulo": 5,
     "edicion": "chubut/1919",
     "tipo": "resultados"
+  },
+  "36bbb549b129": {
+    "prensa": "recortes/1954-11-24",
+    "pagina": 1,
+    "articulo": 1,
+    "edicion": "chubut/1954",
+    "tipo": "otros"
+  },
+  "c47d844d5553": {
+    "prensa": "recortes/1954-11-26",
+    "pagina": 1,
+    "articulo": 1,
+    "edicion": "chubut/1954",
+    "tipo": "otros"
+  },
+  "4ed94ca1c034": {
+    "prensa": "recortes/1954-11-26",
+    "pagina": 2,
+    "articulo": 2,
+    "edicion": "chubut/1954",
+    "tipo": "otros"
+  },
+  "10cadfb0a1bd": {
+    "prensa": "recortes/1969-10-28",
+    "pagina": 1,
+    "articulo": 1,
+    "edicion": "chubut/1969",
+    "tipo": "otros"
+  },
+  "7d5cd0750a83": {
+    "prensa": "recortes/1983-04-06",
+    "pagina": 1,
+    "articulo": 1,
+    "edicion": "trevelin/1983",
+    "tipo": "otros"
+  },
+  "9173fbc822bd": {
+    "prensa": "recortes/1983-04-06",
+    "pagina": 2,
+    "articulo": 2,
+    "edicion": "trevelin/1983",
+    "tipo": "otros"
+  },
+  "28b7d2906038": {
+    "prensa": "recortes/2016-07-06",
+    "pagina": 1,
+    "articulo": 1,
+    "edicion": "juventud/2016",
+    "tipo": "otros"
+  },
+  "1be7b83a673d": {
+    "prensa": "recortes/2006-00-00",
+    "pagina": 1,
+    "articulo": 1,
+    "edicion": "chubut/2006",
+    "tipo": "otros"
+  },
+  "0ee762d2576c": {
+    "prensa": "recortes/2011-07-00",
+    "pagina": 1,
+    "articulo": 1,
+    "edicion": "mimosa/2011",
+    "tipo": "otros"
+  },
+  "5f3f43a489cb": {
+    "prensa": "recortes/2019-10-21",
+    "pagina": 1,
+    "articulo": 1,
+    "edicion": "chubut/2019",
+    "tipo": "otros"
+  },
+  "7787ba3d410d": {
+    "prensa": "recortes/2010-00-00",
+    "pagina": 1,
+    "articulo": 1,
+    "edicion": "trevelin/2010",
+    "tipo": "otros"
   }
 }

@@ -5,7 +5,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import raw from '../src/data/catalog.json';
 import approved from '../data/approved/contributions.json';
 import editionsData from '../data/approved/editions.json';
-import { editionCover, referencias, undocumented, yearRange } from '../src/lib/catalog';
+import { editionCover, numeros, referencias, undocumented, yearRange } from '../src/lib/catalog';
 import { splitFuente, type Contribution } from '../src/lib/contrib';
 import { decades } from '../src/lib/timeline';
 import { applyVideoReports, type Video } from '../src/lib/videos';
@@ -1020,6 +1020,37 @@ describe('static build', () => {
     // the article on the issue page names the edition back
     const issue = raw(`prensa/${p.coleccion}/${p.numero}/index.html`);
     expect(issue).toContain(`href="/eisteddfod/${ref.coleccion}/${ref.fecha.year}/"`);
+  });
+
+  it('«Recortes»: each clipping names its paper; partial dates, web notes and a held entry read right', () => {
+    const raw = (p: string) => readFileSync(join(DIST, p), 'utf8');
+    const ids = new Set(numeros('recortes').map((i) => i.numero));
+    if (!ids.has('2010-00-00')) return;
+    const title = raw('prensa/recortes/index.html');
+    expect(title).toContain('href="/prensa/recortes/2006/"');
+    // a year with a clipping of unknown month files it under «Sin mes», after the months
+    const y2006 = raw('prensa/recortes/2006/index.html');
+    expect(y2006).toContain('id="mes-0"');
+    expect(y2006).toContain('Vistas del Valle, 2006');
+    // a web note: its paper heads it, the year it is guessed is «hacia», no page images, the note above the text
+    const web = raw('prensa/recortes/2010-00-00/index.html');
+    expect(web).toMatch(/<h1[^>]*><span[^>]*>Municipalidad de Trevelin<\/span>, <span class="np-fecha"[^>]*>hacia 2010<\/span><\/h1>/);
+    expect(web).toContain('class="small np-nota"');
+    expect(web).not.toContain('class="np-paginas');
+    expect(web).toContain('href="/eisteddfod/trevelin/2010/"');
+    expect(raw('prensa/recortes/2010-00-00.md')).toContain('- diario: Municipalidad de Trevelin');
+    // a lender's two-page clipping keeps the lender's credit and both pages
+    const j = raw('prensa/recortes/1954-11-26/index.html');
+    expect(j).toContain('Meirion Griffiths');
+    expect(j).toContain('id="a2"');
+    // the held entry: its card and a notice, never its page or its text (that stays off the repository)
+    const held = raw('prensa/recortes/1969-10-28/index.html');
+    expect(held).toContain('class="restricted"');
+    expect(held).not.toContain('Polanco');
+    expect(existsSync(join(DIST, 'prensa/recortes/1969-10-28.md'))).toBe(false);
+    // the old addresses forward to the article; the edition keeps a card that opens it
+    expect(raw('eisteddfod/item/7787ba3d410d/index.html')).toContain('location.replace("/prensa/recortes/2010-00-00/"');
+    expect(read('trevelin/2010/index.html')).toContain('href="/prensa/recortes/2010-00-00/#a1"');
   });
 
   it('legal pages exist, are linked from every page footer and the sitemap, and state the licences', () => {

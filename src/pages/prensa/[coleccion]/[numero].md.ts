@@ -3,7 +3,7 @@ import { numeros, pageUrls } from '../../../lib/catalog';
 import { derechosDe } from '../../../lib/derechos';
 import { t } from '../../../lib/i18n';
 import { url } from '../../../lib/paths';
-import { legibles, paginasPendientes, prensaAbierta, sinTitulo, textoDe, titular } from '../../../lib/prensa';
+import { fechaIso, legibles, paginasPendientes, prensaAbierta, sinTitulo, textoDe, titular } from '../../../lib/prensa';
 import { absUrl, rightsText, TRANSCRIPTION_LICENSE } from '../../../lib/seo';
 import { isPublic } from '../../../lib/visibilidad';
 import type { Item } from '../../../lib/types';
@@ -17,12 +17,14 @@ export const GET: APIRoute = ({ props }) => {
   const { item } = props as { item: Item };
   const texto = textoDe(item.coleccion, item.numero!);
   const lines = [
-    `# ${t(`festivales.${item.coleccion}`)}, ${item.numero!.slice(0, 10)}`,
+    `# ${item.cabecera ?? t(`festivales.${item.coleccion}`)}, ${fechaIso(item.numero!)}`,
     '',
     `- url: ${absUrl(url(`${item.coleccion}/${item.numero}/`, 'es'))}`,
     `- coleccion: ${item.coleccion}`,
-    `- fecha: ${item.numero!.slice(0, 10)}`,
+    ...(item.cabecera ? [`- diario: ${item.cabecera}`] : []),
+    `- fecha: ${fechaIso(item.numero!)}${item.fecha.inferred ? ' (estimada)' : ''}`,
     `- paginas: ${item.pages}`,
+    ...(item.note_public ? [`- nota: ${item.note_public}`] : []),
     `- fuente: ${item.source_label}${item.source_url ? ` (${item.source_url})` : ''}`,
     `- derechos: ${rightsText(item.rights)}`,
     `- licencia: ${derechosDe(item)?.licencia ?? 'sin-declarar'}`,

@@ -8,7 +8,7 @@ import { numeros, thumbUrl } from '../../lib/catalog';
 import type { Coleccion } from '../../lib/colecciones';
 import { contentLang, intlLocales, t } from '../../lib/i18n';
 import { rootUrl, url } from '../../lib/paths';
-import { anosDe, conEisteddfod, diaDe, fechaCorta, legibles, mesNombre, porMes, prensaAbierta, textoDe, titular, titulares } from '../../lib/prensa';
+import { anosDe, conEisteddfod, diaDe, fechaCorta, legibles, mesNombre, porMes, prensaAbierta, resumenClaves, textoDe, titular, titulares } from '../../lib/prensa';
 import { absUrl, breadcrumbJsonLd, ldGraph } from '../../lib/seo';
 
 export function getStaticPaths() {
@@ -26,7 +26,8 @@ export function getStaticPaths() {
 const { col, year } = Astro.props as { col: Coleccion | null; year: number | null };
 const locales = intlLocales();
 const nombre = col ? t(`festivales.${col.id}`) : '';
-const cy = col ? contentLang(col.idiomas[0]) : undefined;
+// A title named for its paper is a name in that paper's language; «Recortes» is a label in the page's own.
+const cy = col && !col.cabecera_por_numero ? contentLang(col.idiomas[0]) : undefined;
 const anos = col ? anosDe(col.id) : [];
 const total = col ? numeros(col.id).length : 0;
 const cuenta = (n: number) => (n === 1 ? t('prensa.un_numero') : t('prensa.n_numeros', { n }));
@@ -50,7 +51,9 @@ const meses = col && year !== null ? porMes(col.id, year).map((m) => ({
 const conMes = new Set(meses.map((m) => m.month));
 
 const title = !col ? t('prensa.titulo') : year === null ? nombre : `${nombre} ${year}`;
-const description = !col ? t('prensa.lema') : year === null ? t(`prensa.descripcion.${col.id}`) : `${nombre} ${year}. ${t('prensa.ano_intro', { n: meses.reduce((s, m) => s + m.cards.length, 0) })}`;
+const enElAno = meses.reduce((s, m) => s + m.cards.length, 0);
+const anoIntro = enElAno === 1 ? t('prensa.ano_intro_uno') : t('prensa.ano_intro', { n: enElAno });
+const description = !col ? t('prensa.lema') : year === null ? t(`prensa.descripcion.${col.id}`) : `${nombre} ${year}. ${anoIntro}`;
 const crumbs = [
   { name: t('prensa.titulo'), url: absUrl(url('prensa/')) },
   ...(col ? [{ name: nombre, url: absUrl(url(`${col.id}/`)) }] : []),
@@ -84,7 +87,7 @@ const jsonLd = ldGraph(
           <li class="coleccion pr-titulo">
             {thumb && <img src={thumb} alt="" width="72" loading="lazy" decoding="async" />}
             <div>
-              <h2><a href={url(`${c.id}/`)} lang={contentLang(c.idiomas[0])}>{t(`festivales.${c.id}`)}</a></h2>
+              <h2><a href={url(`${c.id}/`)} lang={c.cabecera_por_numero ? undefined : contentLang(c.idiomas[0])}>{t(`festivales.${c.id}`)}</a></h2>
               <p>{t(`prensa.descripcion.${c.id}`)}</p>
               <p class="muted">{cuenta(n)} · {desde === hasta ? desde : `${desde}–${hasta}`}</p>
             </div>
@@ -132,26 +135,27 @@ const jsonLd = ldGraph(
     <>
       <header class="cover">
         <h1><span lang={cy}>{nombre}</span> <span class="pr-year">{year}</span></h1>
-        <p class="muted measure">{t('prensa.ano_intro', { n: meses.reduce((s, m) => s + m.cards.length, 0) })}</p>
+        <p class="muted measure">{anoIntro}</p>
       </header>
       <ul class="pr-anos" aria-label={t('prensa.anos')}>
         {anos.map(({ year: y, n }) => <li><a class="pr-ano" href={url(`${col.id}/${y}/`)} aria-current={y === year ? 'page' : undefined}>{y} <span class="small">{n}</span></a></li>)}
       </ul>
       <ul class="pr-meses" aria-label={t('prensa.meses')}>
         {MESES.map((m) => <li>{conMes.has(m) ? <a href={`#mes-${m}`}>{mesNombre(m, locales, true)}</a> : <span class="muted">{mesNombre(m, locales, true)}</span>}</li>)}
+        {conMes.has(0) && <li><a href="#mes-0">{t('prensa.sin_mes')}</a></li>}
       </ul>
       {meses.map((m) => (
         <section class="pr-mes" aria-labelledby={`mes-${m.month}`}>
-          <h2 id={`mes-${m.month}`}>{mesNombre(m.month, locales)}</h2>
+          <h2 id={`mes-${m.month}`}>{m.month ? mesNombre(m.month, locales) : t('prensa.sin_mes')}</h2>
           <p class="muted small">{cuenta(m.cards.length)}</p>
           <ul class="pr-cards">
             {m.cards.map((c) => (
               <li class="pr-card">
-                {c.thumb ? <img src={c.thumb} alt="" width="92" height="140" loading="lazy" decoding="async" /> : <span class="pr-sin" aria-hidden="true"></span>}
+                {c.thumb ? <img src={c.thumb} alt="" width="92" height="140" loading="lazy" decoding="async" /> : c.item.pages > 0 && <span class="pr-sin" aria-hidden="true"></span>}
                 <div>
-                  <h3><a href={url(`${col.id}/${c.item.numero}/`)}>{c.fecha}</a></h3>
+                  <h3><a href={url(`${col.id}/${c.item.numero}/`)}>{c.item.cabecera ? `${c.item.cabecera}, ${c.fecha}` : c.fecha}</a></h3>
                   {c.dia.nth > 1 && <p class="muted small">{t('prensa.otro_del_dia', { n: c.dia.nth })}</p>}
-                  <p class="muted small">{c.n > 0 ? t('prensa.resumen', { paginas: c.item.pages, articulos: c.n }) : t('prensa.resumen_en_curso', { paginas: c.item.pages })}</p>
+                  <p class="muted small">{resumenClaves(c.item.pages, c.n).map((r) => t(r.key, r.vars)).join(' · ')}</p>
                   {c.heads.length > 0 && <ul class="pr-heads">{c.heads.map((a) => <li lang={contentLang(a.lang)}><a href={`${url(`${col.id}/${c.item.numero}/`)}#a${a.n}`}>{titular(a.titulo)}</a></li>)}</ul>}
                   {c.eisteddfod && <p><span class="badge pr-eis">{t('prensa.con_eisteddfod')}</span></p>}
                 </div>

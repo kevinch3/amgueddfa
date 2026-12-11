@@ -84,7 +84,8 @@
     "trevelin": "Eisteddfod di Trevelin",
     "otros": "Altri eisteddfodau",
     "mundo": "Eisteddfodau nel mondo",
-    "y-drafod": "Y Drafod"
+    "y-drafod": "Y Drafod",
+    "recortes": "Ritagli di stampa"
   },
   "festivales_cy": {
     "chubut": "Eisteddfod y Wladfa",
@@ -95,7 +96,8 @@
     "trevelin": "Eisteddfod Trevelin",
     "otros": "Eisteddfodau eraill",
     "mundo": "Eisteddfodau'r byd",
-    "y-drafod": "Y Drafod"
+    "y-drafod": "Y Drafod",
+    "recortes": "Toriadau o'r wasg"
   },
   "comun": {
     "n_documentos": "{n} documenti",
@@ -1297,12 +1299,18 @@
     "titulo": "Stampa",
     "lema": "I giornali della colonia gallese, numero per numero: le pagine e il testo di ogni articolo.",
     "descripcion": {
-      "y-drafod": "Giornale della colonia gallese del Chubut, fondato nel 1891. Questi sono i numeri dal 1913 al 1919 che la Biblioteca nazionale del Galles conserva in linea."
+      "y-drafod": "Giornale della colonia gallese del Chubut, fondato nel 1891. Questi sono i numeri dal 1913 al 1919 che la Biblioteca nazionale del Galles conserva in linea.",
+      "recortes": "Articoli sugli eisteddfodau da vari giornali e siti di notizie: l’immagine o il testo di ogni ritaglio, con il suo giornale e la sua data."
     },
     "un_numero": "1 numero",
     "n_numeros": "{n} numeri",
-    "resumen": "{paginas} pagine · {articulos} articoli",
+    "una_pagina": "1 pagina",
+    "n_paginas": "{n} pagine",
+    "un_articulo": "1 articolo",
+    "n_articulos": "{n} articoli",
+    "transcripcion_en_curso": "trascrizione in corso",
     "ano_intro": "{n} numeri di quest'anno, con le loro pagine e il testo di ogni articolo.",
+    "ano_intro_uno": "Un numero di quest'anno, con le sue pagine e il testo di ogni articolo.",
     "anos": "Anni",
     "meses": "Mesi",
     "otro_del_dia": "numero {n} del giorno",
@@ -1352,7 +1360,10 @@
     "sin_numeros": "nessun numero",
     "en_curso": "Trascrizione in corso: per ora, questo numero si legge nelle immagini delle sue pagine.",
     "pagina_pendiente": "Pagina {n}: trascrizione in attesa",
-    "resumen_en_curso": "{paginas} pagine · trascrizione in corso"
+    "sin_mes": "Mese sconosciuto",
+    "hacia": "circa {fecha}",
+    "resumen_sin_paginas": "Articolo web: solo testo, senza immagine della pagina",
+    "restringido_ayuda": "Questo ritaglio può contenere dati personali o diritti non ancora verificati, perciò non ne mostriamo l’immagine né il testo."
   },
   "mundo": {
     "intro": "Gli eisteddfodau delle comunità gallesi fuori dalla Patagonia, riuniti per paese. Ogni festival ha i propri anni e documenti.",

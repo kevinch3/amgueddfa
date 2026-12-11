@@ -11,7 +11,18 @@ Each issue is a folder `<carpeta>/<YYYY>/<anything>/` holding its page images an
 `numero` is the issue's address under its collection (/prensa/y-drafod/1913-11-28/):
 its date, with "-2" for a second issue of the same day (a supplement). `prestador`
 names who lent a paper copy (docs/reglas.md: the lender is credited), null for a
-library's scan.
+library's scan. The catalog credits it «Aporte de <prestador>», or `fuente` when given: the
+label the rest of that lender's papers carry in SOURCES.tsv, so all of them share one
+/fuente/ page.
+
+A collection of clippings from many papers («Recortes», `cabecera_por_numero` in
+colecciones.json) names the paper of each entry in `titulo`. Where its collection allows it
+(`fecha_parcial`), an unknown month or day is written 00 ("2011-00-00", "2016-08-00") and
+`fecha_estimada: true` marks a year guessed from elsewhere. An entry saved from a web page
+or a document has no page images: `"formato": "web"` or `"doc"`, its address in
+`fuente_url` and `"paginas": []`; the saved file may sit beside it, named in `original`
+(kept for the record, never served). `nota` is shown under the entry's heading: what the
+reader should know about the copy (a date read from the content, the pages kept).
 
 The text of an issue is one Markdown file, src/data/prensa/<coleccion>/<YYYY>/<numero>.md:
 front matter, then one section per article:
@@ -36,6 +47,8 @@ from pathlib import Path
 ESTADOS = ("ocr", "transcrito", "revisado")
 TIPOS_ARTICULO = ("noticia", "aviso", "lista", "familia")
 NUMERO = re.compile(r"^(\d{4})-(\d{2})-(\d{2})(?:-([2-9]))?$")
+# An entry saved from a web page or a document: text and its address, no page images.
+SIN_PAGINAS = ("web", "doc")
 
 
 @dataclass
@@ -58,23 +71,45 @@ def issue_id(coleccion: str, numero: str) -> str:
     return hashlib.sha256(f"prensa:{coleccion}:{numero}".encode()).hexdigest()[:12]
 
 
-def parse_numero(numero: str) -> tuple[date, int]:
-    """("1913-11-28-2") → (date, 2): the day and which issue of that day it is."""
+def partes(numero: str, parcial: bool = False) -> tuple[int, int, int, int]:
+    """("1913-11-28-2") → (1913, 11, 28, 2). With `parcial` (a collection whose clippings may lack
+    a day or a month), an unknown month or day is 0: "2011-00-00" → (2011, 0, 0, 1). A known
+    month with an unknown day is fine; an unknown month with a known day is not."""
     m = NUMERO.match(numero)
     if not m:
         raise ValueError(f"not an issue address: {numero!r}")
-    return date(int(m[1]), int(m[2]), int(m[3])), int(m[4] or 1)
+    y, mo, d, nth = int(m[1]), int(m[2]), int(m[3]), int(m[4] or 1)
+    if parcial and (mo == 0 or d == 0):
+        if (mo == 0 and d != 0) or mo > 12:
+            raise ValueError(f"not an issue address: {numero!r}")
+        return y, mo, d, nth
+    date(y, mo, d)  # a real day
+    return y, mo, d, nth
+
+
+def _coleccion(cid: str) -> dict:
+    from scripts.colecciones import COLECCIONES
+    return next((c for c in COLECCIONES if c["id"] == cid), {})
 
 
 def load(folder: Path) -> dict:
     """An issue's numero.json, checked: a wrong one must fail the catalog build, not reach a page."""
     d = json.loads((folder / "numero.json").read_text(encoding="utf-8"))
-    for k in ("coleccion", "fecha", "numero", "titulo", "paginas"):
+    for k in ("coleccion", "fecha", "numero", "titulo"):
         if not d.get(k):
             raise ValueError(f"{folder}/numero.json: missing {k}")
-    day, _ = parse_numero(d["numero"])
-    if day.isoformat() != d["fecha"]:
+    formato = d.get("formato") or "image"
+    if formato not in ("image", *SIN_PAGINAS):
+        raise ValueError(f"{folder}/numero.json: unknown formato {formato!r}")
+    if not isinstance(d.get("paginas"), list) or (not d["paginas"] and formato == "image"):
+        raise ValueError(f"{folder}/numero.json: missing paginas")
+    if formato in SIN_PAGINAS and (d["paginas"] or not d.get("fuente_url")):
+        raise ValueError(f"{folder}/numero.json: a {formato} entry has no page images and needs its fuente_url")
+    partes(d["numero"], bool(_coleccion(d["coleccion"]).get("fecha_parcial")))
+    if d["numero"][:10] != d["fecha"]:
         raise ValueError(f"{folder}/numero.json: numero {d['numero']} is not of {d['fecha']}")
+    if d.get("original") and not (folder / d["original"]).is_file():
+        raise ValueError(f"{folder}/numero.json: original file missing: {d['original']}")
     for p in d["paginas"]:
         if not (folder / p["archivo"]).is_file():
             raise ValueError(f"{folder}/numero.json: page file missing: {p['archivo']}")

@@ -84,7 +84,8 @@
     "trevelin": "特雷韦林艺术节",
     "otros": "其他艺术节",
     "mundo": "世界各地的艾斯特福德",
-    "y-drafod": "Y Drafod"
+    "y-drafod": "Y Drafod",
+    "recortes": "剪报"
   },
   "festivales_cy": {
     "chubut": "Eisteddfod y Wladfa",
@@ -95,7 +96,8 @@
     "trevelin": "Eisteddfod Trevelin",
     "otros": "Eisteddfodau eraill",
     "mundo": "Eisteddfodau'r byd",
-    "y-drafod": "Y Drafod"
+    "y-drafod": "Y Drafod",
+    "recortes": "Toriadau o'r wasg"
   },
   "comun": {
     "n_documentos": "{n} 份文献",
@@ -1297,12 +1299,18 @@
     "titulo": "报刊",
     "lema": "威尔士殖民地的报纸，逐期呈现：每一版的图像和每篇文章的文字。",
     "descripcion": {
-      "y-drafod": "丘布特威尔士殖民地的报纸，创刊于1891年。这里是威尔士国家图书馆在线保存的1913年至1919年各期。"
+      "y-drafod": "丘布特威尔士殖民地的报纸，创刊于1891年。这里是威尔士国家图书馆在线保存的1913年至1919年各期。",
+      "recortes": "各报纸和新闻网站上关于艺术节（eisteddfod）的文章：每份剪报的图片或文字，附报纸名称和日期。"
     },
     "un_numero": "1期",
     "n_numeros": "{n}期",
-    "resumen": "{paginas}版 · {articulos}篇文章",
+    "una_pagina": "1版",
+    "n_paginas": "{n}版",
+    "un_articulo": "1篇文章",
+    "n_articulos": "{n}篇文章",
+    "transcripcion_en_curso": "转写进行中",
     "ano_intro": "本年共{n}期，附各版图像和每篇文章的文字。",
+    "ano_intro_uno": "本年共1期，附各版图像和每篇文章的文字。",
     "anos": "年份",
     "meses": "月份",
     "otro_del_dia": "当日第{n}期",
@@ -1352,7 +1360,10 @@
     "sin_numeros": "无",
     "en_curso": "转写进行中：目前请在各页图像中阅读本期。",
     "pagina_pendiente": "第 {n} 页：待转写",
-    "resumen_en_curso": "{paginas} 页 · 转写进行中"
+    "sin_mes": "月份不详",
+    "hacia": "约{fecha}",
+    "resumen_sin_paginas": "网络文章：仅有文字，没有版面图片",
+    "restringido_ayuda": "这份剪报可能含有我们尚未审核的个人信息或版权，因此暂不显示其图片和文字。"
   },
   "mundo": {
     "intro": "巴塔哥尼亚以外威尔士社群的艾斯特福德，按国家汇集。每个节庆都有自己的年份和文献。",

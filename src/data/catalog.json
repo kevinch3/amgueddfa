@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T15:42:17+00:00",
+ "generated": "2026-12-11T15:42:23+00:00",
  "items": [
   {
    "id": "84b01d326cbc",
@@ -2377,111 +2377,6 @@
    "table": null
   },
   {
-   "id": "36bbb549b129",
-   "coleccion": "chubut",
-   "fecha": {
-    "year": 1954,
-    "inferred": false,
-    "undated": false
-   },
-   "tipo": "otros",
-   "title": "Jornada 1954-11-24 Evocaran tradiciones galesas",
-   "formato": "image",
-   "src_path": "Eisteddfod_del_Chubut/1954/Prensa/Jornada_1954-11-24_Evocaran_tradiciones_galesas.jpg",
-   "alt_paths": [],
-   "source_url": null,
-   "source_label": "Meirion Griffiths (Diario Jornada, Trelew), [24 de noviembre de 1954]",
-   "retrieved": "2026-11-19",
-   "note_public": "Jornada, Trelew, [24 de noviembre de 1954]: «Evocarán tradiciones galesas los actos que tendrán lugar hoy».",
-   "rights": "Diario Jornada, Trelew (1954) · foto de la página impresa",
-   "restricted": false,
-   "visibilidad": "publico",
-   "publico_desde": null,
-   "hidden": false,
-   "no_text": false,
-   "pages": 1,
-   "thumb": "36bbb549b129/thumb.webp",
-   "page_paths": [
-    "36bbb549b129/p01.webp"
-   ],
-   "page_size": [
-    675,
-    1200
-   ],
-   "text_excerpt": null,
-   "table": null
-  },
-  {
-   "id": "4ed94ca1c034",
-   "coleccion": "chubut",
-   "fecha": {
-    "year": 1954,
-    "inferred": false,
-    "undated": false
-   },
-   "tipo": "otros",
-   "title": "Jornada 1954-11-26 La replica del Eisteddfod pag 6",
-   "formato": "image",
-   "src_path": "Eisteddfod_del_Chubut/1954/Prensa/Jornada_1954-11-26_La_replica_del_Eisteddfod_pag_6.jpg",
-   "alt_paths": [],
-   "source_url": null,
-   "source_label": "Meirion Griffiths (Diario Jornada, Trelew), 26 de noviembre de 1954",
-   "retrieved": "2026-11-19",
-   "note_public": "Jornada, Trelew, 26 de noviembre de 1954, p. 6: «La réplica del “Eisteddfod”» (continuación).",
-   "rights": "Diario Jornada, Trelew (1954) · foto de la página impresa",
-   "restricted": false,
-   "visibilidad": "publico",
-   "publico_desde": null,
-   "hidden": false,
-   "no_text": false,
-   "pages": 1,
-   "thumb": "4ed94ca1c034/thumb.webp",
-   "page_paths": [
-    "4ed94ca1c034/p01.webp"
-   ],
-   "page_size": [
-    1200,
-    675
-   ],
-   "text_excerpt": null,
-   "table": null
-  },
-  {
-   "id": "c47d844d5553",
-   "coleccion": "chubut",
-   "fecha": {
-    "year": 1954,
-    "inferred": false,
-    "undated": false
-   },
-   "tipo": "otros",
-   "title": "Jornada 1954-11-26 La replica del Eisteddfod pag central",
-   "formato": "image",
-   "src_path": "Eisteddfod_del_Chubut/1954/Prensa/Jornada_1954-11-26_La_replica_del_Eisteddfod_pag_central.jpg",
-   "alt_paths": [],
-   "source_url": null,
-   "source_label": "Meirion Griffiths (Diario Jornada, Trelew), 26 de noviembre de 1954",
-   "retrieved": "2026-11-19",
-   "note_public": "Jornada, Trelew, 26 de noviembre de 1954: «La réplica del “Eisteddfod” fue nota destacada de los festivales».",
-   "rights": "Diario Jornada, Trelew (1954) · foto de la página impresa",
-   "restricted": false,
-   "visibilidad": "publico",
-   "publico_desde": null,
-   "hidden": false,
-   "no_text": false,
-   "pages": 1,
-   "thumb": "c47d844d5553/thumb.webp",
-   "page_paths": [
-    "c47d844d5553/p01.webp"
-   ],
-   "page_size": [
-    675,
-    1200
-   ],
-   "text_excerpt": null,
-   "table": null
-  },
-  {
    "id": "33852639b1be",
    "coleccion": "chubut",
    "fecha": {
@@ -2757,41 +2652,6 @@
    "page_size": [
     720,
     560
-   ],
-   "text_excerpt": null,
-   "table": null
-  },
-  {
-   "id": "10cadfb0a1bd",
-   "coleccion": "chubut",
-   "fecha": {
-    "year": 1969,
-    "inferred": false,
-    "undated": false
-   },
-   "tipo": "otros",
-   "title": "Recorte Coro Municipal Eisteddfod 1969",
-   "formato": "image",
-   "src_path": "Eisteddfod_del_Chubut/1969/Prensa/Recorte_Coro_Municipal_Eisteddfod_1969.jpg",
-   "alt_paths": [],
-   "source_url": "https://www.facebook.com/photo/?fbid=1655228152371634",
-   "source_label": "Facebook",
-   "retrieved": "2026-11-27",
-   "note_public": "",
-   "rights": "© sus autores o propietarios; copia publicada por Minnie Figna Griffiths en el grupo de Facebook «Recuerdos del valle inferior del Río Chubut»; uso restringido hasta obtener permiso",
-   "restricted": true,
-   "visibilidad": "solo_ficha",
-   "publico_desde": null,
-   "hidden": false,
-   "no_text": false,
-   "pages": 1,
-   "thumb": "10cadfb0a1bd/thumb.webp",
-   "page_paths": [
-    "10cadfb0a1bd/p01.webp"
-   ],
-   "page_size": [
-    900,
-    1200
    ],
    "text_excerpt": null,
    "table": null
@@ -7340,36 +7200,6 @@
    "table": null
   },
   {
-   "id": "1be7b83a673d",
-   "coleccion": "chubut",
-   "fecha": {
-    "year": 2006,
-    "inferred": false,
-    "undated": false
-   },
-   "tipo": "otros",
-   "title": "Cronica web wayback 20070715010205",
-   "formato": "web",
-   "src_path": "Eisteddfod_del_Chubut/2006/Cronica_web_wayback_20070715010205.html",
-   "alt_paths": [],
-   "source_url": "https://web.archive.org/web/20070715010205/http://www.vistasdelvalle.com.ar/eisteddfod/eisteddfod-2006/eisteddfod-2006.htm",
-   "source_label": "Wayback Machine",
-   "retrieved": "2026-11-14",
-   "note_public": "",
-   "rights": "",
-   "restricted": false,
-   "visibilidad": "publico",
-   "publico_desde": null,
-   "hidden": false,
-   "no_text": false,
-   "pages": 0,
-   "thumb": null,
-   "page_paths": [],
-   "page_size": null,
-   "text_excerpt": "Historia Gorsedd y Wladfa Eisteddfod 2006 Fotos Coros Fotos Solistas Fotos Varias Ganadores El Eisteddfod en el Chubut - año 2006 La edición del Eisteddfod del Chubut de éste año se inició el viernes 17 de Octubre a las 14:00 hs. tal cual estaba previsto en el gimnasio del Club Racing de la ciudad de Trelew y culmino en las primeras horas de la madrugada del dia domingo. La Medalla de Plata, premio de la Asociacion San David, fué otorgada a Arié Lloyd de Lewis a la mejor poesía en estilo clasico en esta primera parte del Eisteddfod. El Jurado estaba compuesto de la siguiente manera: Poesía Viv",
-   "table": null
-  },
-  {
    "id": "6f874755712d",
    "coleccion": "chubut",
    "fecha": {
@@ -9785,41 +9615,6 @@
    "table": null
   },
   {
-   "id": "1d2e68652ebb",
-   "coleccion": "chubut",
-   "fecha": {
-    "year": 2008,
-    "inferred": false,
-    "undated": false
-   },
-   "tipo": "otros",
-   "title": "Ceremonia de la Corona: la corona",
-   "formato": "image",
-   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/DSC00662/Ceremonia_de_la_Corona:_la_corona.jpg",
-   "alt_paths": [],
-   "source_url": null,
-   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
-   "retrieved": "2026-12-01",
-   "note_public": "La corona llevada al escenario durante la ceremonia de la Corona, premio a la poesía en castellano.",
-   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
-   "restricted": false,
-   "visibilidad": "publico",
-   "publico_desde": null,
-   "hidden": false,
-   "no_text": false,
-   "pages": 1,
-   "thumb": "1d2e68652ebb/thumb.webp",
-   "page_paths": [
-    "1d2e68652ebb/p01.webp"
-   ],
-   "page_size": [
-    1200,
-    900
-   ],
-   "text_excerpt": null,
-   "table": null
-  },
-  {
    "id": "03b2e143138e",
    "coleccion": "chubut",
    "fecha": {
@@ -9885,6 +9680,41 @@
    "page_size": [
     1200,
     798
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "1d2e68652ebb",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Ceremonia de la Corona: la corona",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/DSC00662/Ceremonia_de_la_Corona:_la_corona.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "La corona llevada al escenario durante la ceremonia de la Corona, premio a la poesía en castellano.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "1d2e68652ebb/thumb.webp",
+   "page_paths": [
+    "1d2e68652ebb/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
    ],
    "text_excerpt": null,
    "table": null
@@ -10135,41 +9965,6 @@
    "table": null
   },
   {
-   "id": "7d3c70bb2471",
-   "coleccion": "chubut",
-   "fecha": {
-    "year": 2008,
-    "inferred": false,
-    "undated": false
-   },
-   "tipo": "otros",
-   "title": "Ceremonia del Sillón: la espada",
-   "formato": "image",
-   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/DSC00586/Ceremonia_del_Sillón:_la_espada.jpg",
-   "alt_paths": [],
-   "source_url": null,
-   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
-   "retrieved": "2026-12-01",
-   "note_public": "La espada en alto durante la ceremonia del Sillón.",
-   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
-   "restricted": false,
-   "visibilidad": "publico",
-   "publico_desde": null,
-   "hidden": false,
-   "no_text": false,
-   "pages": 1,
-   "thumb": "7d3c70bb2471/thumb.webp",
-   "page_paths": [
-    "7d3c70bb2471/p01.webp"
-   ],
-   "page_size": [
-    1200,
-    900
-   ],
-   "text_excerpt": null,
-   "table": null
-  },
-  {
    "id": "1bf012dfe93b",
    "coleccion": "chubut",
    "fecha": {
@@ -10196,6 +9991,41 @@
    "thumb": "1bf012dfe93b/thumb.webp",
    "page_paths": [
     "1bf012dfe93b/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "7d3c70bb2471",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Ceremonia del Sillón: la espada",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/DSC00586/Ceremonia_del_Sillón:_la_espada.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "La espada en alto durante la ceremonia del Sillón.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "7d3c70bb2471/thumb.webp",
+   "page_paths": [
+    "7d3c70bb2471/p01.webp"
    ],
    "page_size": [
     1200,
@@ -11360,111 +11190,6 @@
    "table": null
   },
   {
-   "id": "e0837dcf6dde",
-   "coleccion": "chubut",
-   "fecha": {
-    "year": 2008,
-    "inferred": false,
-    "undated": false
-   },
-   "tipo": "otros",
-   "title": "Homenaje (1 de 2)",
-   "formato": "image",
-   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/DSC00769/Homenaje.jpg",
-   "alt_paths": [],
-   "source_url": null,
-   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
-   "retrieved": "2026-12-01",
-   "note_public": "Un homenaje al cierre de la jornada.",
-   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
-   "restricted": false,
-   "visibilidad": "publico",
-   "publico_desde": null,
-   "hidden": false,
-   "no_text": false,
-   "pages": 1,
-   "thumb": "e0837dcf6dde/thumb.webp",
-   "page_paths": [
-    "e0837dcf6dde/p01.webp"
-   ],
-   "page_size": [
-    1200,
-    900
-   ],
-   "text_excerpt": null,
-   "table": null
-  },
-  {
-   "id": "357f023ee264",
-   "coleccion": "chubut",
-   "fecha": {
-    "year": 2008,
-    "inferred": false,
-    "undated": false
-   },
-   "tipo": "otros",
-   "title": "Homenaje (2 de 2)",
-   "formato": "image",
-   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/DSC00771/Homenaje.jpg",
-   "alt_paths": [],
-   "source_url": null,
-   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
-   "retrieved": "2026-12-01",
-   "note_public": "Un homenaje al cierre de la jornada.",
-   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
-   "restricted": false,
-   "visibilidad": "publico",
-   "publico_desde": null,
-   "hidden": false,
-   "no_text": false,
-   "pages": 1,
-   "thumb": "357f023ee264/thumb.webp",
-   "page_paths": [
-    "357f023ee264/p01.webp"
-   ],
-   "page_size": [
-    1200,
-    900
-   ],
-   "text_excerpt": null,
-   "table": null
-  },
-  {
-   "id": "7642f5355418",
-   "coleccion": "chubut",
-   "fecha": {
-    "year": 2008,
-    "inferred": false,
-    "undated": false
-   },
-   "tipo": "otros",
-   "title": "Jurado",
-   "formato": "image",
-   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/DSC00506/Jurado.jpg",
-   "alt_paths": [],
-   "source_url": null,
-   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
-   "retrieved": "2026-12-01",
-   "note_public": "El jurado en su mesa.",
-   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
-   "restricted": false,
-   "visibilidad": "publico",
-   "publico_desde": null,
-   "hidden": false,
-   "no_text": false,
-   "pages": 1,
-   "thumb": "7642f5355418/thumb.webp",
-   "page_paths": [
-    "7642f5355418/p01.webp"
-   ],
-   "page_size": [
-    1200,
-    900
-   ],
-   "text_excerpt": null,
-   "table": null
-  },
-  {
    "id": "472c064ff3d0",
    "coleccion": "chubut",
    "fecha": {
@@ -11565,6 +11290,111 @@
    "page_size": [
     600,
     800
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "e0837dcf6dde",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Homenaje (1 de 2)",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/DSC00769/Homenaje.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "Un homenaje al cierre de la jornada.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "e0837dcf6dde/thumb.webp",
+   "page_paths": [
+    "e0837dcf6dde/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "357f023ee264",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Homenaje (2 de 2)",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/DSC00771/Homenaje.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "Un homenaje al cierre de la jornada.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "357f023ee264/thumb.webp",
+   "page_paths": [
+    "357f023ee264/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "7642f5355418",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2008,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Jurado",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2008/Fotos/DSC00506/Jurado.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Archivo de Raúl Horacio Comes Cutillo (Vistas del Valle)",
+   "retrieved": "2026-12-01",
+   "note_public": "El jurado en su mesa.",
+   "rights": "© Raúl Horacio Comes Cutillo / Vistas del Valle",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "7642f5355418/thumb.webp",
+   "page_paths": [
+    "7642f5355418/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
    ],
    "text_excerpt": null,
    "table": null
@@ -24806,36 +24636,6 @@
     583
    ],
    "text_excerpt": null,
-   "table": null
-  },
-  {
-   "id": "5f3f43a489cb",
-   "coleccion": "chubut",
-   "fecha": {
-    "year": 2019,
-    "inferred": false,
-    "undated": false
-   },
-   "tipo": "otros",
-   "title": "Corona del poeta",
-   "formato": "web",
-   "src_path": "Eisteddfod_del_Chubut/2019/Prensa/web_chubutcultural_corona-del-poeta-2019.html",
-   "alt_paths": [],
-   "source_url": "https://chubutcultural.com.ar/2019/10/eisteddfod-chubut-edicion-2019/",
-   "source_label": "chubutcultural.com.ar",
-   "retrieved": "2026-11-19",
-   "note_public": "",
-   "rights": "",
-   "restricted": false,
-   "visibilidad": "publico",
-   "publico_desde": null,
-   "hidden": false,
-   "no_text": false,
-   "pages": 0,
-   "thumb": null,
-   "page_paths": [],
-   "page_size": null,
-   "text_excerpt": "Saltar al contenido Chubut Cultural cultura EISTEDDFOD CHUBUT EDICIÓN 2019 21/10/2019 Por Juan Jose De Focatiis el intendente Adrián Maderna fue el encargado, de realizar el sábado por la noche, la entrega de la «Corona del Poeta», premio de la Municipalidad de Trelew, en el marco de la realización de la edición 2019 del Eisteddfod del Chubut, desarrollada en las instalaciones del Salón San David. PH EL REGIONAL La competencia número 7 representa la premiación más importante del certamen literario del Eisteddfod. Y sin dudas, parte importante de la simbología de la palabra Eisteddfod, cuyo sig",
    "table": null
   },
   {
@@ -41625,41 +41425,6 @@
    "table": null
   },
   {
-   "id": "28b7d2906038",
-   "coleccion": "juventud",
-   "fecha": {
-    "year": 2016,
-    "inferred": true,
-    "undated": false
-   },
-   "tipo": "otros",
-   "title": "Nota del diario",
-   "formato": "image",
-   "src_path": "Eisteddfod_de_la_Juventud/2016/Prensa/fb_nota-diario_311243839214064.jpg",
-   "alt_paths": [],
-   "source_url": "https://www.facebook.com/photo/?fbid=311243839214064",
-   "source_label": "Facebook",
-   "retrieved": "2026-11-13",
-   "note_public": "Como muchos de ustedes sabrán, se creó una Comisión Interina que está organizando la Edición 2016 del Eisteddfod de la Juventud, que tendrá lugar en Gaiman entre los días 7 y 11 de septiembre. El objetivo es mantener el espíritu y la continuidad de este evento tan valioso para la comunidad y es…",
-   "rights": "",
-   "restricted": false,
-   "visibilidad": "publico",
-   "publico_desde": null,
-   "hidden": false,
-   "no_text": true,
-   "pages": 1,
-   "thumb": "28b7d2906038/thumb.webp",
-   "page_paths": [
-    "28b7d2906038/p01.webp"
-   ],
-   "page_size": [
-    1200,
-    1182
-   ],
-   "text_excerpt": null,
-   "table": null
-  },
-  {
    "id": "e042f1211307",
    "coleccion": "juventud",
    "fecha": {
@@ -47814,36 +47579,6 @@
    "table": null
   },
   {
-   "id": "0ee762d2576c",
-   "coleccion": "mimosa",
-   "fecha": {
-    "year": 2011,
-    "inferred": false,
-    "undated": false
-   },
-   "tipo": "otros",
-   "title": "Cronica web wayback 20120125082146",
-   "formato": "web",
-   "src_path": "Eisteddfod_Mimosa/2011/Cronica_web_wayback_20120125082146.html",
-   "alt_paths": [],
-   "source_url": "https://web.archive.org/web/20120125082146/http://www.vistasdelvalle.com.ar/madryn/eisteddfod-2011/eisteddfod-mimosa-2011.htm",
-   "source_label": "Wayback Machine",
-   "retrieved": "2026-11-14",
-   "note_public": "",
-   "rights": "",
-   "restricted": false,
-   "visibilidad": "publico",
-   "publico_desde": null,
-   "hidden": false,
-   "no_text": false,
-   "pages": 0,
-   "thumb": null,
-   "page_paths": [],
-   "page_size": null,
-   "text_excerpt": "El Eisteddfod Mimosa de Pto. Madryn 2011 Eisteddfod Mimosa 2011 www.vistasdelvalle.com.ar Durante este fin de semana se llevo a cabo en Puerto Madryn el Eisteddfod Mimosa, tradicional certamen de origen gales que se realiza anualmente en ésta ciudad donde las distintas competencias literarias, musical, coral, danzas, recitacion y otros géneros, convoca sobre el escenario a lo mas destacado en las distintas categorias de toda la provincia. El evento se realizó en las instalaciones del SUM de la Escuela Nº 736 donde se dió cita una gran concurrencia que siguió de cerca este gran despliegue cultu",
-   "table": null
-  },
-  {
    "id": "33913d15c2e6",
    "coleccion": "mimosa",
    "fecha": {
@@ -51203,6 +50938,335 @@
    "table": null
   },
   {
+   "id": "28a868ae56fe",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1954,
+    "inferred": false,
+    "undated": false,
+    "month": 11,
+    "day": 24
+   },
+   "tipo": "prensa",
+   "title": "Jornada 1954-11-24",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1954/1954-11-24_meirion-griffiths/p01.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Meirion Griffiths",
+   "retrieved": "2026-11-19",
+   "note_public": "La foto de la página no muestra la fecha: por el contenido es del miércoles 24 de noviembre de 1954 (anuncia para «hoy» la réplica del Eisteddfod de la que informa Jornada el 26 de noviembre). Primera página; sus otras noticias no se transcriben.",
+   "rights": "Diario Jornada, Trelew (1954) · foto de la página impresa",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "28a868ae56fe/thumb.webp",
+   "page_paths": [
+    "28a868ae56fe/p01.webp"
+   ],
+   "page_size": [
+    1126,
+    2000
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1954-11-24",
+   "cabecera": "Jornada"
+  },
+  {
+   "id": "5181c7ff1776",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1954,
+    "inferred": false,
+    "undated": false,
+    "month": 11,
+    "day": 26
+   },
+   "tipo": "prensa",
+   "title": "Jornada 1954-11-26",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1954/1954-11-26_meirion-griffiths/p01.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Meirion Griffiths",
+   "retrieved": "2026-11-19",
+   "note_public": "Página central y página 6, donde sigue la crónica. Las otras noticias de las dos páginas no se transcriben. La crónica no da el nombre del poeta coronado; los nombres van como están impresos.",
+   "rights": "Diario Jornada, Trelew (1954) · foto de la página impresa",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 2,
+   "thumb": "5181c7ff1776/thumb.webp",
+   "page_paths": [
+    "5181c7ff1776/p01.webp",
+    "5181c7ff1776/p02.webp"
+   ],
+   "page_size": [
+    1126,
+    2000
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1954-11-26",
+   "cabecera": "Jornada"
+  },
+  {
+   "id": "9bc1c11d3f18",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1969,
+    "inferred": false,
+    "undated": false,
+    "month": 10,
+    "day": 28
+   },
+   "tipo": "prensa",
+   "title": "Jornada 1969-10-28",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1969/1969-10-28_jornada/p01.jpg",
+   "alt_paths": [],
+   "source_url": "https://www.facebook.com/photo/?fbid=1655228152371634",
+   "source_label": "Facebook",
+   "retrieved": "2026-11-27",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia publicada por Minnie Figna Griffiths en el grupo de Facebook «Recuerdos del valle inferior del Río Chubut»; uso restringido hasta obtener permiso",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "9bc1c11d3f18/thumb.webp",
+   "page_paths": [
+    "9bc1c11d3f18/p01.webp"
+   ],
+   "page_size": [
+    960,
+    1280
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1969-10-28",
+   "cabecera": "Jornada"
+  },
+  {
+   "id": "d47afe3d3592",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1983,
+    "inferred": false,
+    "undated": false,
+    "month": 4,
+    "day": 6
+   },
+   "tipo": "prensa",
+   "title": "Diario Esquel 1983-04-06",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1983/1983-04-06_meirion-griffiths/p01.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-04",
+   "note_public": "Año LVIII, n.º 11.767: tapa y p. 3. Se muestran y transcriben solo las notas del Mini-Eisteddvod; las competencias van en el orden en que las da el diario y los nombres como los imprime.",
+   "rights": "© Diario Esquel, 1983; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 2,
+   "thumb": "d47afe3d3592/thumb.webp",
+   "page_paths": [
+    "d47afe3d3592/p01.webp",
+    "d47afe3d3592/p02.webp"
+   ],
+   "page_size": [
+    900,
+    625
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1983-04-06",
+   "cabecera": "Diario Esquel"
+  },
+  {
+   "id": "e8cbae380b15",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 2006,
+    "inferred": true,
+    "undated": false
+   },
+   "tipo": "prensa",
+   "title": "Vistas del Valle 2006",
+   "formato": "web",
+   "src_path": ".prensa/Recortes/2006/2006-00-00_vistas-del-valle/numero.json",
+   "alt_paths": [],
+   "source_url": "https://web.archive.org/web/20070715010205/http://www.vistasdelvalle.com.ar/eisteddfod/eisteddfod-2006/eisteddfod-2006.htm",
+   "source_label": "Wayback Machine",
+   "retrieved": "2026-11-14",
+   "note_public": "Crónica del sitio Vistas del Valle (Raúl Horacio Comes), sin fecha de publicación: por el texto («de éste año») es de 2006. Solo texto; las fotos del sitio no se guardaron.",
+   "rights": "© Raúl Horacio Comes, Vistas del Valle; copia de la Wayback Machine (15 de julio de 2007)",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 0,
+   "thumb": null,
+   "page_paths": [],
+   "page_size": null,
+   "text_excerpt": null,
+   "table": null,
+   "numero": "2006-00-00",
+   "cabecera": "Vistas del Valle"
+  },
+  {
+   "id": "c3aafbf3c10f",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 2010,
+    "inferred": true,
+    "undated": false
+   },
+   "tipo": "prensa",
+   "title": "Municipalidad de Trevelin 2010",
+   "formato": "doc",
+   "src_path": ".prensa/Recortes/2010/2010-00-00_municipalidad-de-trevelin/numero.json",
+   "alt_paths": [],
+   "source_url": "http://web.archive.org/web/20110903030317id_/http://www.trevelin.gob.ar/prensa/notas_cultura/Eisteddfod%20Trevelin.doc",
+   "source_label": "Wayback Machine",
+   "retrieved": "2026-11-13",
+   "note_public": "Nota de prensa de la Municipalidad de Trevelin (un documento de Word de su sitio), sin fecha: anuncia la edición 2010 del Eisteddfod de Trevelin, el 30 de abril y el 1.º de mayo, así que es de comienzos de 2010.",
+   "rights": "© Municipalidad de Trevelin, nota de prensa; copia de la Wayback Machine (3 de septiembre de 2011)",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 0,
+   "thumb": null,
+   "page_paths": [],
+   "page_size": null,
+   "text_excerpt": null,
+   "table": null,
+   "numero": "2010-00-00",
+   "cabecera": "Municipalidad de Trevelin"
+  },
+  {
+   "id": "fe7890ac50f3",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 2011,
+    "inferred": true,
+    "undated": false,
+    "month": 7,
+    "day": null
+   },
+   "tipo": "prensa",
+   "title": "Vistas del Valle 2011-07",
+   "formato": "web",
+   "src_path": ".prensa/Recortes/2011/2011-07-00_vistas-del-valle/numero.json",
+   "alt_paths": [],
+   "source_url": "https://web.archive.org/web/20120125082146/http://www.vistasdelvalle.com.ar/madryn/eisteddfod-2011/eisteddfod-mimosa-2011.htm",
+   "source_label": "Wayback Machine",
+   "retrieved": "2026-11-14",
+   "note_public": "Página del sitio Vistas del Valle, sin fecha de publicación: cuenta el Eisteddfod Mimosa «durante este fin de semana», que empezó el sábado 2 de julio de 2011. Solo texto; las fotos y los videos de Daniel Hughes que enlazaba no se guardaron.",
+   "rights": "© Raúl Horacio Comes, Vistas del Valle; el sitio declara licencia Creative Commons Atribución-No Comercial-Sin Obras Derivadas 2.5 Argentina; copia de la Wayback Machine (25 de enero de 2012)",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 0,
+   "thumb": null,
+   "page_paths": [],
+   "page_size": null,
+   "text_excerpt": null,
+   "table": null,
+   "numero": "2011-07-00",
+   "cabecera": "Vistas del Valle"
+  },
+  {
+   "id": "34b34fc54c6c",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 2016,
+    "inferred": false,
+    "undated": false,
+    "month": 7,
+    "day": 6
+   },
+   "tipo": "prensa",
+   "title": "El Chubut 2016-07-06",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/2016/2016-07-06_el-chubut/p01.jpg",
+   "alt_paths": [],
+   "source_url": "https://www.facebook.com/photo/?fbid=311243839214064",
+   "source_label": "Facebook",
+   "retrieved": "2026-11-13",
+   "note_public": "Diario El Chubut, sección «El Zonal del Valle», p. 8: comunicado de la Comisión Interina del Eisteddfod de la Juventud.",
+   "rights": "© Diario El Chubut, 2016; copia publicada en la página de Facebook del Eisteddfod de la Juventud",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "34b34fc54c6c/thumb.webp",
+   "page_paths": [
+    "34b34fc54c6c/p01.webp"
+   ],
+   "page_size": [
+    1393,
+    1372
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "2016-07-06",
+   "cabecera": "El Chubut"
+  },
+  {
+   "id": "a271ac6a651c",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 2019,
+    "inferred": false,
+    "undated": false,
+    "month": 10,
+    "day": 21
+   },
+   "tipo": "prensa",
+   "title": "Chubut Cultural 2019-10-21",
+   "formato": "web",
+   "src_path": ".prensa/Recortes/2019/2019-10-21_chubut-cultural/numero.json",
+   "alt_paths": [],
+   "source_url": "https://chubutcultural.com.ar/2019/10/eisteddfod-chubut-edicion-2019/",
+   "source_label": "chubutcultural.com.ar",
+   "retrieved": "2026-11-19",
+   "note_public": "Nota del sitio Chubut Cultural, que cita como fuente a Diario Jornada. Solo texto; las cuatro fotos de El Regional que la acompañan no se guardaron.",
+   "rights": "© Chubut Cultural; nota de Juan José De Focatiis que cita como fuente a Diario Jornada; fotos de El Regional",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 0,
+   "thumb": null,
+   "page_paths": [],
+   "page_size": null,
+   "text_excerpt": null,
+   "table": null,
+   "numero": "2019-10-21",
+   "cabecera": "Chubut Cultural"
+  },
+  {
    "id": "cbb6d76715a6",
    "coleccion": "trevelin",
    "fecha": {
@@ -51235,36 +51299,6 @@
     502
    ],
    "text_excerpt": null,
-   "table": null
-  },
-  {
-   "id": "7787ba3d410d",
-   "coleccion": "trevelin",
-   "fecha": {
-    "year": null,
-    "inferred": false,
-    "undated": false
-   },
-   "tipo": "otros",
-   "title": "Nota prensa municipal c2011",
-   "formato": "doc",
-   "src_path": "Eisteddfod_de_Trevelin/_general/Nota_prensa_municipal_c2011.doc",
-   "alt_paths": [],
-   "source_url": "http://web.archive.org/web/20110903030317id_/http://www.trevelin.gob.ar/prensa/notas_cultura/Eisteddfod%20Trevelin.doc",
-   "source_label": "Wayback Machine",
-   "retrieved": "2026-11-13",
-   "note_public": "",
-   "rights": "",
-   "restricted": false,
-   "visibilidad": "publico",
-   "publico_desde": null,
-   "hidden": false,
-   "no_text": false,
-   "pages": 0,
-   "thumb": null,
-   "page_paths": [],
-   "page_size": null,
-   "text_excerpt": "Eisteddfod Trevelin Una milenaria tradición Galesa permanece viva en la Patagonia. El Eisteddfod (pronúnciese Eistedvod) es un tradicional festival cultural galés cuyos primeros registros escritos datan del año 1.171 en Aberteifi, ciudad del centro-oeste de Gales que está hermanada con la localidad de Trevelin. El vocablo Eisteddfod significa “permanecer sentado” y hace referencia a una tradición de los antiguos celtas, los cuales se reunían y escuchaban con gran respeto a los druidas y poetas mientras éstos recitaban sus poesías. Esta milenaria tradición llegó a la provincia de Chubut con los",
    "table": null
   },
   {
@@ -52698,76 +52732,6 @@
    "page_size": [
     701,
     1200
-   ],
-   "text_excerpt": null,
-   "table": null
-  },
-  {
-   "id": "7d5cd0750a83",
-   "coleccion": "trevelin",
-   "fecha": {
-    "year": 1983,
-    "inferred": false,
-    "undated": false
-   },
-   "tipo": "otros",
-   "title": "Diario Esquel 1983-04-06 p1 El Mini Eisteddvod alegro la ciudad",
-   "formato": "image",
-   "src_path": "Eisteddfod_de_Trevelin/1983/Prensa/Diario_Esquel_1983-04-06_p1_El_Mini_Eisteddvod_alegro_la_ciudad.jpg",
-   "alt_paths": [],
-   "source_url": null,
-   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
-   "retrieved": "2026-12-04",
-   "note_public": "Diario Esquel, 6 de abril de 1983, tapa: «El Mini-Eisteddvod alegró la ciudad».",
-   "rights": "© Diario Esquel, 1983; copia facilitada por Meirion Griffiths, Archivo Personal",
-   "restricted": false,
-   "visibilidad": "publico",
-   "publico_desde": null,
-   "hidden": false,
-   "no_text": false,
-   "pages": 1,
-   "thumb": "7d5cd0750a83/thumb.webp",
-   "page_paths": [
-    "7d5cd0750a83/p01.webp"
-   ],
-   "page_size": [
-    900,
-    625
-   ],
-   "text_excerpt": null,
-   "table": null
-  },
-  {
-   "id": "9173fbc822bd",
-   "coleccion": "trevelin",
-   "fecha": {
-    "year": 1983,
-    "inferred": false,
-    "undated": false
-   },
-   "tipo": "otros",
-   "title": "Diario Esquel 1983-04-06 VII Mini Eisteddvod",
-   "formato": "image",
-   "src_path": "Eisteddfod_de_Trevelin/1983/Prensa/Diario_Esquel_1983-04-06_VII_Mini_Eisteddvod.jpg",
-   "alt_paths": [],
-   "source_url": null,
-   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
-   "retrieved": "2026-12-04",
-   "note_public": "Diario Esquel, 6 de abril de 1983, p. 3: «VII Mini-Eisteddvod. El éxito estuvo presente».",
-   "rights": "© Diario Esquel, 1983; copia facilitada por Meirion Griffiths, Archivo Personal",
-   "restricted": false,
-   "visibilidad": "publico",
-   "publico_desde": null,
-   "hidden": false,
-   "no_text": false,
-   "pages": 1,
-   "thumb": "9173fbc822bd/thumb.webp",
-   "page_paths": [
-    "9173fbc822bd/p01.webp"
-   ],
-   "page_size": [
-    862,
-    923
    ],
    "text_excerpt": null,
    "table": null
@@ -54274,41 +54238,6 @@
    "table": null
   },
   {
-   "id": "0e78c8ce6461",
-   "coleccion": "trevelin",
-   "fecha": {
-    "year": 2023,
-    "inferred": false,
-    "undated": false
-   },
-   "tipo": "otros",
-   "title": "La danza de las flores",
-   "formato": "image",
-   "src_path": "Eisteddfod_de_Trevelin/2023/Fotos/fb_2323394924488683/La_danza_de_las_flores.jpg",
-   "alt_paths": [],
-   "source_url": "https://www.facebook.com/photo/?fbid=2323394924488683",
-   "source_label": "Facebook",
-   "retrieved": "2026-12-05",
-   "note_public": "La danza de las flores durante la ceremonia de la Corona.",
-   "rights": "© Iriel Jones (foto publicada por Eisteddfod Trevelin)",
-   "restricted": false,
-   "visibilidad": "publico",
-   "publico_desde": null,
-   "hidden": false,
-   "no_text": false,
-   "pages": 1,
-   "thumb": "0e78c8ce6461/thumb.webp",
-   "page_paths": [
-    "0e78c8ce6461/p01.webp"
-   ],
-   "page_size": [
-    1200,
-    800
-   ],
-   "text_excerpt": null,
-   "table": null
-  },
-  {
    "id": "e6f0838f7911",
    "coleccion": "trevelin",
    "fecha": {
@@ -54409,6 +54338,41 @@
    "page_size": [
     1200,
     683
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "0e78c8ce6461",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 2023,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "La danza de las flores",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/2023/Fotos/fb_2323394924488683/La_danza_de_las_flores.jpg",
+   "alt_paths": [],
+   "source_url": "https://www.facebook.com/photo/?fbid=2323394924488683",
+   "source_label": "Facebook",
+   "retrieved": "2026-12-05",
+   "note_public": "La danza de las flores durante la ceremonia de la Corona.",
+   "rights": "© Iriel Jones (foto publicada por Eisteddfod Trevelin)",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "0e78c8ce6461/thumb.webp",
+   "page_paths": [
+    "0e78c8ce6461/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    800
    ],
    "text_excerpt": null,
    "table": null

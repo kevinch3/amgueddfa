@@ -8,7 +8,7 @@ import { coleccion as coleccionDe } from '../../../lib/colecciones';
 import { derechosDe } from '../../../lib/derechos';
 import { contentLang, intlLocales, t } from '../../../lib/i18n';
 import { rootUrl, url } from '../../../lib/paths';
-import { diaDe, fechaLarga, legibles, tramos, paginasPendientes, prensaAbierta, recortesDe, sinTitulo, textoDe, titular, vecinos, type Articulo } from '../../../lib/prensa';
+import { diaDe, fechaIso, fechaLarga, legibles, resumenClaves, tramos, paginasPendientes, prensaAbierta, recortesDe, sinTitulo, textoDe, titular, vecinos, type Articulo } from '../../../lib/prensa';
 import { absUrl, breadcrumbJsonLd, ldGraph, rightsText } from '../../../lib/seo';
 import { isPublic } from '../../../lib/visibilidad';
 import type { Item } from '../../../lib/types';
@@ -21,8 +21,10 @@ const { item } = Astro.props as { item: Item };
 const col = coleccionDe(item.coleccion)!;
 const numero = item.numero!;
 const nombre = t(`festivales.${col.id}`);
+// An entry of a many-paper collection («Recortes») is headed by its own paper.
+const cabecera = item.cabecera ?? nombre;
 const dia = diaDe(numero);
-const fecha = fechaLarga(numero, intlLocales());
+const fecha = item.fecha.inferred ? t('prensa.hacia', { fecha: fechaLarga(numero, intlLocales()) }) : fechaLarga(numero, intlLocales());
 const texto = isPublic(item) ? textoDe(col.id, numero) : null;
 // Only the reading from the page image is printed; pages still waiting for it are read in their images.
 const articulos = legibles(texto);
@@ -33,13 +35,14 @@ const lang = (l: string) => contentLang(l);
 // An article the source left unnamed is called by its kind, in the page's language.
 const sin = (a: Articulo) => sinTitulo(a.titulo);
 const nombreDe = (a: Articulo) => (sin(a) ? (a.tipo === 'noticia' ? t('prensa.sin_titulo') : t(`prensa.tipo.${a.tipo}`)) : titular(a.titulo));
-const titulo = `${nombre}, ${fecha}`;
+const titulo = `${cabecera}, ${fecha}`;
+const resumen = resumenClaves(item.pages, articulos.length).map((r) => t(r.key, r.vars)).join(' · ');
 const here = url(`${col.id}/${numero}/`);
 const derechos = derechosDe(item);
 const jsonLd = !isPublic(item) ? null : ldGraph(
   {
     '@context': 'https://schema.org', '@type': 'PublicationIssue', name: titulo, url: absUrl(here),
-    datePublished: `${numero.slice(0, 10)}`, inLanguage: col.idiomas, isAccessibleForFree: true,
+    datePublished: fechaIso(numero), inLanguage: col.idiomas, isAccessibleForFree: true,
     isPartOf: { '@type': 'Periodical', name: nombre, url: absUrl(url(`${col.id}/`)) },
     ...(thumbUrl(item) ? { image: absUrl(thumbUrl(item)!) } : {}),
   },
@@ -51,19 +54,21 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
   ]),
 );
 ---
-<Base title={titulo} description={`${titulo}. ${articulos.length ? t('prensa.resumen', { paginas: item.pages, articulos: articulos.length }) : t('prensa.resumen_en_curso', { paginas: item.pages })}.`} image={thumbUrl(item)} jsonLd={jsonLd} markdown={isPublic(item) ? `${col.id}/${numero}.md` : null} current="prensa">
+<Base title={titulo} description={`${titulo}. ${resumen}.`} image={thumbUrl(item)} jsonLd={jsonLd} markdown={isPublic(item) ? `${col.id}/${numero}.md` : null} current="prensa">
   <nav class="crumbs" aria-label={t('comun.miga')}>
     <ol>
       <li><a href={rootUrl()}>{t('sitio.nombre')}</a></li>
       <li><a href={url('prensa/')}>{t('prensa.titulo')}</a></li>
-      <li><a href={url(`${col.id}/`)} lang={lang(col.idiomas[0])}>{nombre}</a></li>
+      <li><a href={url(`${col.id}/`)} lang={col.cabecera_por_numero ? undefined : lang(col.idiomas[0])}>{nombre}</a></li>
       <li><a href={url(`${col.id}/${dia.year}/`)}>{dia.year}</a></li>
     </ol>
   </nav>
   <header class="cover">
-    <h1><span lang={lang(col.idiomas[0])}>{nombre}</span>, <span class="np-fecha">{fecha}</span></h1>
+    <h1><span lang={lang(col.idiomas[0])}>{cabecera}</span>, <span class="np-fecha">{fecha}</span></h1>
+    {item.cabecera && <p class="muted small"><a href={url(`${col.id}/`)}>{nombre}</a></p>}
     {dia.nth > 1 && <p class="muted">{t('prensa.otro_del_dia', { n: dia.nth })}</p>}
-    <p class="muted">{articulos.length ? t('prensa.resumen', { paginas: item.pages, articulos: articulos.length }) : t('prensa.resumen_en_curso', { paginas: item.pages })}</p>
+    {isPublic(item) && <p class="muted">{resumen}</p>}
+    {item.note_public && <p class="small np-nota" lang={contentLang()}>{item.note_public}</p>}
     <p class="small muted">
       <strong>{t('prensa.fuente')}</strong> {item.source_url ? <a href={item.source_url} lang={lang('cy')}>{item.source_label}</a> : <span>{item.source_label}</span>}
       {/* An unknown rights status is not shown (maintainer, 2026-12-09); the .md twin and the open data still state it. */}
@@ -81,7 +86,7 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
         <div class="np-paginas" id="np-paginas" tabindex="0" role="group" aria-label={t('prensa.pagina_de', { n: 1, total: pages.length })}>
           {pages.map((src, k) => (
             <figure id={`p${k + 1}`}>
-              <a href={src} aria-label={t('prensa.abrir_imagen')}><img src={src} alt={t('prensa.pagina_alt', { titulo: nombre, n: k + 1 })} loading={k === 0 ? 'eager' : 'lazy'} decoding="async" width={item.page_size?.[0]} height={item.page_size?.[1]} /></a>
+              <a href={src} aria-label={t('prensa.abrir_imagen')}><img src={src} alt={t('prensa.pagina_alt', { titulo: cabecera, n: k + 1 })} loading={k === 0 ? 'eager' : 'lazy'} decoding="async" width={item.page_size?.[0]} height={item.page_size?.[1]} /></a>
               <figcaption class="small muted">{t('prensa.pagina_de', { n: k + 1, total: pages.length })}</figcaption>
             </figure>
           ))}
@@ -95,12 +100,14 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
       </div>
     )}
     <div class="np-texto">
-      {articulos.length === 0 ? <p>{t(pendientes.length ? 'prensa.en_curso' : 'prensa.sin_texto')}</p> : (
+      {!isPublic(item) ? (
+        <div class="restricted"><h2>{t('item.restringido')}</h2><p>{t('prensa.restringido_ayuda')}</p></div>
+      ) : articulos.length === 0 ? <p>{t(pendientes.length ? 'prensa.en_curso' : 'prensa.sin_texto')}</p> : (
         <>
           <h2 id="indice">{t('prensa.en_este_numero')}</h2>
           <ol class="np-indice">
             {articulos.filter((a) => a.tipo !== 'aviso').map((a) => (
-              <li><a href={`#a${a.n}`} lang={sin(a) ? undefined : lang(a.lang)}>{nombreDe(a)}</a> <span class="small muted">{t('prensa.pagina', { n: a.p })}</span></li>
+              <li><a href={`#a${a.n}`} lang={sin(a) ? undefined : lang(a.lang)}>{nombreDe(a)}</a>{item.pages > 1 && <> <span class="small muted">{t('prensa.pagina', { n: a.p })}</span></>}</li>
             ))}
             {pendientes.map((p) => (
               <li>{pages.length > 0 ? <a href={`#p${p}`}>{t('prensa.pagina_pendiente', { n: p })}</a> : t('prensa.pagina_pendiente', { n: p })}</li>
@@ -111,7 +118,7 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
               <h3 lang={sin(a) ? undefined : lang(a.lang)}>{nombreDe(a)}</h3>
               <p class="np-meta small">
                 <span class="badge">{t(`prensa.tipo.${a.tipo}`)}</span>
-                {pages.length > 0 ? <a class="badge" href={`#p${a.p}`}>{t('prensa.pagina', { n: a.p })}</a> : <span class="badge">{t('prensa.pagina', { n: a.p })}</span>}
+                {pages.length > 0 ? <a class="badge" href={`#p${a.p}`}>{t('prensa.pagina', { n: a.p })}</a> : item.pages > 0 && <span class="badge">{t('prensa.pagina', { n: a.p })}</span>}
                 <span class={`badge np-estado-${a.estado}`}>{t(`prensa.estado.${a.estado}`)}</span>
                 {a.ediciones.map((e) => <a href={url(`${e.coleccion}/${e.year}/`)}>{t(`festivales.${e.coleccion}`)} {e.year}</a>)}
                 {recortesDe(a.fuente).map((d) => <a href={url(`item/${d.id}/`)}>{t('prensa.recorte', { edicion: `${t(`festivales.${d.coleccion}`)}${d.fecha.year ? ` ${d.fecha.year}` : ''}` })}</a>)}

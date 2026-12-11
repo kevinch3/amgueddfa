@@ -17,7 +17,7 @@ export function searchYears(): Map<string, SearchYear> {
     for (const { year } of anosDe(c.id)) {
       const list = numeros(c.id)
         .filter((i) => i.fecha.year === year && isPublic(i))
-        .map((i) => ({ numero: i.numero!, arts: (textoDe(c.id, i.numero!)?.articulos ?? []).map((a): SearchArticle => (legible(a) ? [a.n, a.p, sinTitulo(a.titulo) ? '' : titular(a.titulo), a.lang, a.texto.map(sinMarcas)] : [a.n, a.p, '', a.lang, a.texto, 1])) }))
+        .map((i) => ({ numero: i.numero!, ...(i.cabecera ? { cab: i.cabecera } : {}), arts: (textoDe(c.id, i.numero!)?.articulos ?? []).map((a): SearchArticle => (legible(a) ? [a.n, a.p, sinTitulo(a.titulo) ? '' : titular(a.titulo), a.lang, a.texto.map(sinMarcas)] : [a.n, a.p, '', a.lang, a.texto, 1])) }))
         .filter((n) => n.arts.length > 0);
       if (list.length) cache.set(yearKey(c.id, year), { coleccion: c.id, year, numeros: list });
     }

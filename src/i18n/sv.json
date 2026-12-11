@@ -170,7 +170,8 @@
     "ganadores_ver": "Vinnare: {titulo}",
     "ganadores_ayuda": "Transkription av vinnarlistan. Originaldokumentet är ännu inte offentligt.",
     "transcripcion_aporte": "Transkription av en bidragsgivare: {titulo}",
-    "transcripcion_documento": "Se dokumentet"
+    "transcripcion_documento": "Se dokumentet",
+    "transcripcion_en_prensa": "Se sidan i tidningen"
   },
   "item": {
     "restringido": "Tillgängligt efter granskning",
@@ -1201,6 +1202,7 @@
     },
     "con_transcripcion": "med transkription",
     "ficha": "Se posten",
+    "en_prensa": "Se sidan i tidningen",
     "leer_transcripcion": "Transkription"
   },
   "fuentes": {

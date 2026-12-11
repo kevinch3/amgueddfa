@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import ItemCard from '../../../components/ItemCard.astro';
-import { festivals, items } from '../../../lib/catalog';
+import { festivals, items, referencias } from '../../../lib/catalog';
 import { t } from '../../../lib/i18n';
 import { url } from '../../../lib/paths';
 import { byTitle } from '../../../lib/site';
@@ -13,7 +13,7 @@ export function getStaticPaths() {
 
 const slug = Astro.params.coleccion as FestivalSlug;
 const fest = festivals().find((f) => f.slug === slug)!;
-const mine = items().filter((i) => i.coleccion === slug && i.fecha.year === null);
+const mine = [...items(), ...referencias()].filter((i) => i.coleccion === slug && i.fecha.year === null);
 const groups = [
   { key: 'generales', list: mine.filter((i) => !i.fecha.undated).sort(byTitle) },
   { key: 'sin_fecha', list: mine.filter((i) => i.fecha.undated).sort(byTitle) },

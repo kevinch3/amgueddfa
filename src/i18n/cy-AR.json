@@ -170,7 +170,8 @@
     "ganadores_ver": "Enillwyr: {titulo}",
     "ganadores_ayuda": "Trawsgrifiad o restr yr enillwyr. Dydy'r ddogfen wreiddiol ddim yn gyhoeddus eto.",
     "transcripcion_aporte": "Trawsgrifiad gan gyfrannwr: {titulo}",
-    "transcripcion_documento": "Gweld y ddogfen"
+    "transcripcion_documento": "Gweld y ddogfen",
+    "transcripcion_en_prensa": "Gweld y dudalen yn y papur newydd"
   },
   "item": {
     "restringido": "Ar gael ar ôl adolygiad",
@@ -1201,6 +1202,7 @@
     },
     "con_transcripcion": "gyda thrawsgrifiad",
     "ficha": "Gweld y cofnod",
+    "en_prensa": "Gweld y dudalen yn y papur newydd",
     "leer_transcripcion": "Trawsgrifiad"
   },
   "fuentes": {

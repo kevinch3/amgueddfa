@@ -170,7 +170,8 @@
     "ganadores_ver": "Ganadores: {titulo}",
     "ganadores_ayuda": "Transcripción de la lista de ganadores. El documento original todavía no es público.",
     "transcripcion_aporte": "Transcripción de colaborador: {titulo}",
-    "transcripcion_documento": "Ver el documento"
+    "transcripcion_documento": "Ver el documento",
+    "transcripcion_en_prensa": "Ver la página en el periódico"
   },
   "item": {
     "restringido": "Disponible tras revisión",
@@ -1201,6 +1202,7 @@
     },
     "con_transcripcion": "con transcripción",
     "ficha": "Ver la ficha",
+    "en_prensa": "Ver la página en el periódico",
     "leer_transcripcion": "Transcripción"
   },
   "fuentes": {

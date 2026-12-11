@@ -1,0 +1,100 @@
+{
+  "eec04658df99": {
+    "prensa": "y-drafod/1913-11-28",
+    "pagina": 1,
+    "articulo": 1,
+    "edicion": "chubut/1913",
+    "tipo": "resultados"
+  },
+  "631a6c2919f2": {
+    "prensa": "y-drafod/1913-11-28",
+    "pagina": 2,
+    "articulo": 2,
+    "edicion": "chubut/1913",
+    "tipo": "resultados"
+  },
+  "fb4a161a9f3b": {
+    "prensa": "y-drafod/1914-10-16",
+    "pagina": 2,
+    "articulo": 6,
+    "edicion": "chubut/1914",
+    "tipo": "resultados"
+  },
+  "49a6d3c5a4e4": {
+    "prensa": "y-drafod/1915-08-06",
+    "pagina": 2,
+    "articulo": 7,
+    "edicion": "chubut/1915",
+    "tipo": "programa"
+  },
+  "772326d16a66": {
+    "prensa": "y-drafod/1917-02-23",
+    "pagina": 1,
+    "articulo": 2,
+    "edicion": "chubut/1917",
+    "tipo": "programa"
+  },
+  "e0bb42d8d45a": {
+    "prensa": "y-drafod/1917-11-30",
+    "pagina": 2,
+    "articulo": 8,
+    "edicion": "chubut/1917",
+    "tipo": "resultados"
+  },
+  "7dbb3c39a52e": {
+    "prensa": "y-drafod/1917-12-14",
+    "pagina": 2,
+    "articulo": 7,
+    "edicion": "chubut/1917",
+    "tipo": "resultados"
+  },
+  "993dc874a2a8": {
+    "prensa": "y-drafod/1917-12-21",
+    "pagina": 5,
+    "articulo": 11,
+    "edicion": "chubut/1917",
+    "tipo": "resultados"
+  },
+  "f3d7c7ce425d": {
+    "prensa": "y-drafod/1918-03-15",
+    "pagina": 6,
+    "articulo": 31,
+    "edicion": "chubut/1918",
+    "tipo": "programa"
+  },
+  "584588fbb48c": {
+    "prensa": "y-drafod/1918-11-01",
+    "pagina": 3,
+    "articulo": 8,
+    "edicion": "chubut/1918",
+    "tipo": "resultados"
+  },
+  "cf1eb353108f": {
+    "prensa": "y-drafod/1919-01-31",
+    "pagina": 5,
+    "articulo": 20,
+    "edicion": "chubut/1919",
+    "tipo": "programa"
+  },
+  "b18605528580": {
+    "prensa": "y-drafod/1919-02-28",
+    "pagina": 6,
+    "articulo": 24,
+    "edicion": "chubut/1918",
+    "tipo": "resultados"
+  },
+  "a16103764194": {
+    "prensa": "y-drafod/1919-03-28",
+    "pagina": 5,
+    "articulo": 15,
+    "edicion": "chubut/1918",
+    "tipo": "resultados"
+  },
+  "d417726a6560": {
+    "prensa": "y-drafod/1919-11-14",
+    "pagina": 2,
+    "articulo": 5,
+    "edicion": "chubut/1919",
+    "tipo": "resultados"
+  }
+}

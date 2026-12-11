@@ -26,6 +26,8 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g
 
 export function stub(to, lang) {
   const href = esc(to);
+  // A target with its own #anchor keeps the visitor's ?query before it; their own #hash, if any, wins.
+  const [path, hash = ''] = to.split('#');
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -33,7 +35,7 @@ export function stub(to, lang) {
 <meta name="robots" content="noindex">
 <title>Amgueddfa</title>
 <link rel="canonical" href="${esc(SITE + to)}">
-<script>location.replace(${JSON.stringify(to)} + location.search + location.hash)</script>
+<script>location.replace(${JSON.stringify(path)} + location.search + ${hash ? `(location.hash || ${JSON.stringify(`#${hash}`)})` : 'location.hash'})</script>
 <meta http-equiv="refresh" content="0;url=${href}">
 </head>
 <body><p><a href="${href}">${href}</a></p></body>
@@ -100,6 +102,20 @@ for (const c of LIST.filter((x) => x.familia && !isNew(x))) {
       writeFileSync(dest, stub(to, lang === 'zh' ? 'zh-Hans' : lang || 'es'));
       stubs++;
     }
+  }
+}
+// Documents that moved to the press (src/data/movidos.json, src/lib/referencias.ts): their item page, at the
+// archive's address and at the one before #189, forwards to the press page, once that page is built.
+export const MOVIDOS = JSON.parse(readFileSync(new URL('../src/data/movidos.json', import.meta.url), 'utf8'));
+/** Same as destinoDe in src/lib/referencias.ts: the article when the move names one, else the page. */
+export const destino = (m) => `/prensa/${m.prensa}/#${m.articulo ? `a${m.articulo}` : `p${m.pagina}`}`;
+for (const [id, m] of Object.entries(MOVIDOS)) {
+  if (!existsSync(join(DIST, 'prensa', ...m.prensa.split('/'), 'index.html'))) continue;
+  for (const dest of [join(DIST, COLLECTION, 'item', id, 'index.html'), join(DIST, 'item', id, 'index.html')]) {
+    if (existsSync(dest)) continue;
+    mkdirSync(dirname(dest), { recursive: true });
+    writeFileSync(dest, stub(destino(m), 'es'));
+    stubs++;
   }
 }
 // Addresses people type by guess (seen in the visit counts, 2026-11-30): /contact → /contacto/, in every language.

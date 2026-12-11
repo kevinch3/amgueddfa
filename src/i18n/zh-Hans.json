@@ -170,7 +170,8 @@
     "ganadores_ver": "获奖名单：{titulo}",
     "ganadores_ayuda": "获奖名单的转录。原始文献尚未公开。",
     "transcripcion_aporte": "贡献者转录：{titulo}",
-    "transcripcion_documento": "查看文献"
+    "transcripcion_documento": "查看文献",
+    "transcripcion_en_prensa": "查看报纸上的这一页"
   },
   "item": {
     "restringido": "审核后开放",
@@ -1201,6 +1202,7 @@
     },
     "con_transcripcion": "附文字稿",
     "ficha": "查看条目",
+    "en_prensa": "查看报纸上的这一页",
     "leer_transcripcion": "文字稿"
   },
   "fuentes": {

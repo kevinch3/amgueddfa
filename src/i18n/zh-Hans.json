@@ -170,7 +170,8 @@
     "ganadores_ver": "获奖名单：{titulo}",
     "ganadores_ayuda": "获奖名单的转录。原始文献尚未公开。",
     "transcripcion_aporte": "贡献者转录：{titulo}",
-    "transcripcion_documento": "查看文献"
+    "transcripcion_documento": "查看文献",
+    "transcripcion_en_prensa": "查看报纸上的这一页"
   },
   "item": {
     "restringido": "审核后开放",
@@ -1201,6 +1202,7 @@
     },
     "con_transcripcion": "附文字稿",
     "ficha": "查看条目",
+    "en_prensa": "查看报纸上的这一页",
     "leer_transcripcion": "文字稿"
   },
   "fuentes": {
@@ -1322,7 +1324,6 @@
       "transcrito": "据版面转录",
       "revisado": "已由人工校对"
     },
-    "estado_nota": "机器识别文字来自图书馆的自动识别，含有错误。我们正逐步用根据版面图像所做的转录来替换它。",
     "tipo": {
       "noticia": "新闻",
       "aviso": "广告",
@@ -1342,11 +1343,16 @@
       "pasajes": "段落：{n}",
       "sin_resultados": "没有哪一期提到“{q}”。",
       "progreso": "正在搜索各年份：{n}/{total}…",
-      "nota": "大部分文字为机器识别，含有错误：某个词可能被误读而搜不到。",
-      "ayuda_todas": "在报纸文字中搜索一个词。每条结果都会打开该期中的那篇文章。"
+      "nota": "尚未转写的各期在自动识别文本中检索：识别错误的词可能检索不到。",
+      "ayuda_todas": "在报纸文字中搜索一个词。每条结果都会打开该期中的那篇文章。",
+      "en_imagen": "该词在此页图像中（文字尚未转写）"
     },
     "recorte": "另见{edicion}",
-    "numero_completo": "阅读{titulo}的整期"
+    "numero_completo": "阅读{titulo}的整期",
+    "sin_numeros": "无",
+    "en_curso": "转写进行中：目前请在各页图像中阅读本期。",
+    "pagina_pendiente": "第 {n} 页：待转写",
+    "resumen_en_curso": "{paginas} 页 · 转写进行中"
   },
   "mundo": {
     "intro": "巴塔哥尼亚以外威尔士社群的艾斯特福德，按国家汇集。每个节庆都有自己的年份和文献。",

@@ -27,9 +27,15 @@ Design: `docs/superpowers/specs/2026-12-09-prensa-y-mundo-design.md`. Pilot and 
   outcome; it goes to another pass (`--model`, or after a prompt change) or to a person.
 - **`revisado` is a person's word.** The run only ever writes `transcrito`. An article a
   person marked `revisado` is not touched again.
-- **One job at a time**, like every model run here. The run stops at three errors in a row
-  (the usage limit shows as errors) and resumes where it left: replies are kept in
+- **One job at a time**, like every model run here. At the usage limit the run sleeps until
+  the reset the error names (plus 5 min) and reads on; other errors stop it at three in a
+  row. Started again, it resumes where it left: replies are kept in
   `../.prensa/_transcripcion/` by the hash of what was asked.
+- **A worn «y» is written «y»** (maintainer, 2026-12-10). The Y Drafod type wears so «y» prints
+  like «v» («vn», «hvd»); the reading copies it. After every batch write, `scripts/prensa/y_gastada.py`
+  turns a lowercase «v» word into its «y» spelling in Welsh transcribed articles when the readings
+  print that spelling 10× as often; names, foreign words and Bible «v. 13» stay. Never fix it in the
+  prompt: a prompt change re-asks every stored page.
 - **Usage needs the maintainer's OK above 50 pages.** Show the count first
   (`--pendientes --max N --dry-run` asks; plan the batch from the list instead).
 - **No `--bare`, no API key, no batch API**: bare mode refuses the subscription.
@@ -44,6 +50,12 @@ python3 -m scripts.prensa.transcribir --numero 1913-11-28 --dry-run     # ask an
 python3 -m scripts.prensa.transcribir --numero 1913-11-28               # write what passes
 python3 -m scripts.prensa.transcribir --pendientes --max 50             # next pages in run order
 ```
+
+**The long run and its batches.** The full run reads without writing, in the background, one job:
+`nohup python3 -m scripts.prensa.transcribir --pendientes --dry-run > ../.prensa/_transcripcion/run-N.log &`
+(from a worktree whose text files equal main's). It sleeps through the usage limit by itself
+and reads on at the reset; start it again only if the process is gone (other errors, a reboot). A batch is then written from the store, asking nothing, in a fresh worktree from main:
+`python3 -m scripts.prensa.transcribir --pendientes --guardadas --completos` (whole issues only: the site shows no machine text, so a half-written issue would lose pages), checked as below, one PR. The maintainer agreed (2026-12-09) that batches merge without asking when tests and build pass.
 
 Run order (`checker.orden`): issues whose headlines name an Eisteddfod or the Gorsedd
 first, then by date. Each line of output is a page: how many articles passed, the seconds
@@ -63,5 +75,15 @@ it took, and the reason for each one held.
 An article passes when the transcription is the same article better spelled: between 0.6
 and 1.5 times the machine text's length, at least 0.45 like it word for word in order, no
 more unknown words than before (the lexicon is every word printed in four or more issues
-of the corpus), and few `[ilegible]` marks. Articles under 25 words only need text. The
+of the corpus), and few `[ilegible]` marks. Articles under 25 words only need text.
+
+Noisy machine text (under 75% known words: advertising blocks read as symbols) is judged
+against its known words instead (maintainer, 2026-12-11): the reading's length between 0.6×
+its known words and 1.5× all its tokens, and at least 0.45 of its known words printed in the
+reading in order. Wrong pairings never covered more than 0.27; right ones mostly 0.5–0.9.
+
+**Held articles, second look:** `python3 -m scripts.prensa.transcribir --pendientes --retenidos`
+judges each held article again against the newest reading kept for its page (writing a page's
+other articles changes its question, not its image), asking nothing. What still fails needs a
+fresh reading (`--model`) or a person. The
 bounds are constants at the top of `checker.py`, set with the pilot.

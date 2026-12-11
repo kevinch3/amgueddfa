@@ -8,6 +8,8 @@ import { FESTIVAL_IDS, familiaDe } from './colecciones';
 import type { EditionState, FestivalSlug, Item } from './types';
 import { maxState, mediaUrl, uploadMedia, uploadState, type UploadLike } from './uploads';
 import { applyTags, catalogState, latestTagAt, type TagLike } from './tags';
+import movidosRaw from '../data/movidos.json';
+import { referencias as buildReferencias, type Movido } from './referencias';
 
 /** Approved uploads from the last export (data/approved/contributions.json). */
 const APPROVED_UPLOADS: UploadLike[] = (approvedRaw as UploadLike[]).filter((c) => c?.type === 'upload');
@@ -20,10 +22,28 @@ const APPROVED_TAGS: TagLike[] = (approvedRaw as TagLike[]).filter((c) => c?.typ
 export const TAGS_AT: string | null = latestTagAt(APPROVED_TAGS);
 
 let current: Item[] = applyTags((raw as { items: Item[] }).items, APPROVED_TAGS);
+let refs: Item[] | null = null;
+let movidos = movidosRaw as Record<string, Movido>;
 
-/** Test hook: replace the catalog contents. */
-export function setItems(list: Item[]): void {
+/** Test hook: replace the catalog contents, and the moved documents (none unless given). */
+export function setItems(list: Item[], moved: Record<string, Movido> = {}): void {
   current = list;
+  movidos = moved;
+  refs = null;
+}
+
+/**
+ * Documents that moved to the press and still stand in an edition (src/data/movidos.json,
+ * lib/referencias.ts): listed with the edition's documents, their cards open the press page.
+ */
+export function referencias(): Item[] {
+  refs ??= buildReferencias(movidos, current.filter((i) => i.numero && !i.hidden && isListed(i)));
+  return refs.filter((i) => isListed(i));
+}
+
+/** The old ids of documents that moved to the press: no /item/ page, their address forwards. */
+export function movidoIds(): string[] {
+  return Object.keys(movidos).sort();
 }
 
 /** Documents listed on the site: everything but those an approved report hid. A press issue is not one (see numeros). */
@@ -66,9 +86,9 @@ export function festivals(): { slug: FestivalSlug; name: string; nameCy: string 
   }));
 }
 
-/** Items of one edition. Undated items (year null) never belong to an edition. */
+/** Items of one edition, with the references to press pages that stand in it. Undated items (year null) never belong to an edition. */
 export function editionItems(f: FestivalSlug, year: number): Item[] {
-  return items().filter((i) => i.coleccion === f && i.fecha.year === year);
+  return [...items(), ...referencias()].filter((i) => i.coleccion === f && i.fecha.year === year);
 }
 
 /**
@@ -95,9 +115,10 @@ function isMaterial(c: DatedLike): boolean {
   return !(c.type === 'fact' && c.payload?.field === 'edicion_realizada' && c.payload?.value === 'no');
 }
 
-/** Years with a dated catalog item or an approved contribution. */
+/** Years with a dated catalog item (or reference) or an approved contribution. */
 function materialYears(f: FestivalSlug, approved: DatedLike[]): number[] {
-  return [...items().map((i) => ({ coleccion: i.coleccion, year: i.fecha.year })), ...approved.filter(isMaterial)]
+  const listed = [...items(), ...referencias()];
+  return [...listed.map((i) => ({ coleccion: i.coleccion, year: i.fecha.year })), ...approved.filter(isMaterial)]
     .filter((i) => i.coleccion === f && i.year !== null)
     .map((i) => i.year as number);
 }

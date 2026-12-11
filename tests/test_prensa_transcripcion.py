@@ -80,6 +80,7 @@ def test_a_reply_is_kept_and_not_asked_twice_until_the_question_changes(tmp_path
     a = T.ask(pg, work, run=run)
     assert a["articulos"][0]["n"] == 1 and a["_ms"] == 5 and len(calls) == 1
     assert T.ask(pg, work, run=run) == a and len(calls) == 1
+    assert T.guardada(pg, work) == a and T.guardada(pg, work, pase=2) is None  # looked up without asking
     T.ask(pg, work, run=run, pase=2)  # an independent second reading is another question
     T.ask(pg, work, run=run, pista=False)
     assert len(calls) == 3
@@ -169,3 +170,117 @@ def test_a_paper_copy_with_no_text_gets_its_file_from_the_pages_read(tmp_path):
     assert [(a.n, a.p, a.titulo, a.tipo, a.lang, a.estado) for a in arts] == [
         (1, 1, "NEWYDDION.", "noticia", "cy", "transcrito"), (2, 1, "[sin título]", "aviso", "es", "transcrito"), (3, 2, "Marw.", "familia", "cy", "transcrito")]
     assert arts[0].texto == "Un.\n\nDau." and meta["numero"] == "1913-11-28"
+
+
+def test_a_batch_takes_whole_issues_only(tmp_path):
+    # The site shows no machine text, so an issue goes out when every page waiting has been read.
+    folder, textos = issue(tmp_path)
+    p1, p2 = T.paginas(folder, textos)
+    work = tmp_path / "w"
+    T.ask(p1, work, run=runner(reply((1, "Cyfarfod", [GOOD])), []))
+    assert T.completos([p1, p2], work) == []
+    T.ask(p2, work, run=runner(reply((2, "Hysbysiad", [OCR + " eto"]), (3, "Byr", ["Ar werth."])), []))
+    assert T.completos([p1, p2], work) == [p1, p2]
+
+
+# The usage limit: the run sleeps until the reset the error names, then reads on.
+
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+STOCKHOLM = ZoneInfo("Europe/Stockholm")
+LIMITE = ('claude exited 1: ..."api_error":"usage_limit_reached","result":"You\'ve hit your 5-hour limit '
+          '· resets 4:40pm (Europe/Stockholm)","type":"result"}]')
+
+
+def test_the_usage_limit_is_told_apart_from_other_errors():
+    assert T.es_limite(LIMITE)
+    assert not T.es_limite("timeout after 600s")
+    assert not T.es_limite("claude exited 1: invalid JSON")
+
+
+def test_the_wait_runs_to_the_named_reset_plus_a_margin():
+    ahora = datetime(2026, 12, 10, 14, 0, tzinfo=STOCKHOLM)
+    assert T.espera(LIMITE, ahora) == (2 * 3600 + 40 * 60) + T.MARGEN
+
+
+def test_a_reset_already_past_today_means_tomorrow():
+    ahora = datetime(2026, 12, 10, 17, 0, tzinfo=STOCKHOLM)
+    assert T.espera(LIMITE, ahora) == (23 * 3600 + 40 * 60) + T.MARGEN
+
+
+def test_a_reset_on_the_hour_and_in_another_zone():
+    msg = "You've hit your limit · resets 9am (America/Argentina/Buenos_Aires)"
+    ahora = datetime(2026, 12, 10, 12, 0, tzinfo=STOCKHOLM)  # 08:00 in Buenos Aires
+    assert T.espera(msg, ahora) == 3600 + T.MARGEN
+
+
+def test_a_limit_with_no_readable_time_waits_half_an_hour():
+    assert T.espera("usage_limit_reached", datetime(2026, 12, 10, 12, 0, tzinfo=STOCKHOLM)) == 1800
+
+
+def test_at_the_limit_the_page_is_asked_again_after_the_sleep():
+    respuestas = [T.ModelError(LIMITE), T.ModelError(LIMITE), {"articulos": []}]
+    dormidas = []
+
+    def pedir():
+        r = respuestas.pop(0)
+        if isinstance(r, Exception):
+            raise r
+        return r
+
+    assert T.preguntar(pedir, "x", dormir=dormidas.append) == {"articulos": []}
+    assert len(dormidas) == 2
+
+
+def test_other_errors_are_not_slept_on():
+    def pedir():
+        raise T.ModelError("timeout after 600s")
+
+    with pytest.raises(T.ModelError):
+        T.preguntar(pedir, "x", dormir=lambda s: pytest.fail("slept"))
+
+
+# Machine text that is mostly noise: judged against its real words only (maintainer, 2026-12-11).
+
+RUIDO = " ".join(f"x{c}q j7f lf r" for c in "abcdefghijklmnop")  # 64 fragments nobody printed
+
+
+def test_a_reading_of_noisy_machine_text_is_judged_against_its_real_words():
+    lex = set(checker.words(OCR))
+    noisy = Articulo(1, "Ad", RUIDO + " " + OCR)  # about 40% real words
+    j = checker.revisar([noisy], reply((1, "Ad", [GOOD])), lex)[0]
+    assert j.ok and j.ruido and 0.9 < j.largo < 1.1 and j.parecido > 0.9
+    # garbled words are lost from the known ones: a reading longer than them still passes
+    longer = checker.revisar([noisy], reply((1, "Ad", [GOOD + " " + GOOD[:120]])), lex)[0]
+    assert longer.ok and longer.largo > 1.2
+
+
+def test_noisy_machine_text_still_holds_a_reading_that_is_not_the_article():
+    lex = set(checker.words(OCR))
+    noisy = Articulo(1, "Ad", RUIDO + " " + OCR)
+    short = checker.revisar([noisy], reply((1, "Ad", [" ".join(OCR.split()[:12])])), lex)[0]
+    other = checker.revisar([noisy], reply((1, "Ad", ["Gwerthir ceffylau a gwartheg rhad iawn yn y siop " * 3])), lex)[0]
+    assert not short.ok and "length" in short.motivo
+    assert not other.ok
+
+
+def test_clean_machine_text_is_judged_as_before():
+    lex = set(checker.words(OCR))
+    j = checker.revisar([Articulo(2, "b", OCR)], reply((2, "B", ["Dim ond hyn."])), lex)[0]
+    assert not j.ok and not j.ruido and "length" in j.motivo
+
+
+def test_a_held_article_is_judged_again_from_the_newest_reading_of_its_page(tmp_path):
+    folder, textos = issue(tmp_path)
+    pg2 = T.paginas(folder, textos)[1]
+    work = tmp_path / "work"
+    assert T.ultima(pg2, work) is None
+    d = work / "y-drafod" / "1913-11-28" / "p02"
+    d.mkdir(parents=True)
+    (d / "respuesta-viejo.json").write_text(json.dumps(reply((2, "", ["vieja"]))), encoding="utf-8")
+    nueva = d / "respuesta-nuevo.json"
+    nueva.write_text(json.dumps(reply((2, "", ["nueva"]))), encoding="utf-8")
+    import os
+    os.utime(nueva, (2_000_000_000, 2_000_000_000))
+    assert T.ultima(pg2, work)["articulos"][0]["parrafos"] == ["nueva"]

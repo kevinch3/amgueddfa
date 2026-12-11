@@ -170,7 +170,8 @@
     "ganadores_ver": "Vincitori: {titulo}",
     "ganadores_ayuda": "Trascrizione dell'elenco dei vincitori. Il documento originale non è ancora pubblico.",
     "transcripcion_aporte": "Trascrizione di un collaboratore: {titulo}",
-    "transcripcion_documento": "Vedi il documento"
+    "transcripcion_documento": "Vedi il documento",
+    "transcripcion_en_prensa": "Vedi la pagina nel giornale"
   },
   "item": {
     "restringido": "Disponibile dopo la revisione",
@@ -1201,6 +1202,7 @@
     },
     "con_transcripcion": "con trascrizione",
     "ficha": "Vedi la scheda",
+    "en_prensa": "Vedi la pagina nel giornale",
     "leer_transcripcion": "Trascrizione"
   },
   "fuentes": {
@@ -1322,7 +1324,6 @@
       "transcrito": "Trascritto dalla pagina",
       "revisado": "Rivisto da una persona"
     },
-    "estado_nota": "Il testo automatico viene dalla lettura automatica della Biblioteca e contiene errori. Lo stiamo sostituendo con una trascrizione fatta dall'immagine della pagina.",
     "tipo": {
       "noticia": "Notizia",
       "aviso": "Annuncio",
@@ -1342,11 +1343,16 @@
       "pasajes": "Passi: {n}",
       "sin_resultados": "Nessun numero dice «{q}».",
       "progreso": "Ricerca negli anni: {n} di {total}…",
-      "nota": "Gran parte del testo è automatica e contiene errori: una parola può essere stata letta male e non comparire.",
-      "ayuda_todas": "Cerca una parola nel testo dei giornali. Ogni risultato apre l'articolo dentro il suo numero."
+      "nota": "I numeri non ancora trascritti si cercano in un testo automatico: una parola letta male può non comparire.",
+      "ayuda_todas": "Cerca una parola nel testo dei giornali. Ogni risultato apre l'articolo dentro il suo numero.",
+      "en_imagen": "la parola è nell’immagine di questa pagina (testo non ancora trascritto)"
     },
     "recorte": "Anche in {edicion}",
-    "numero_completo": "Leggi il numero completo di {titulo}"
+    "numero_completo": "Leggi il numero completo di {titulo}",
+    "sin_numeros": "nessun numero",
+    "en_curso": "Trascrizione in corso: per ora, questo numero si legge nelle immagini delle sue pagine.",
+    "pagina_pendiente": "Pagina {n}: trascrizione in attesa",
+    "resumen_en_curso": "{paginas} pagine · trascrizione in corso"
   },
   "mundo": {
     "intro": "Gli eisteddfodau delle comunità gallesi fuori dalla Patagonia, riuniti per paese. Ogni festival ha i propri anni e documenti.",

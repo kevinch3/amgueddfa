@@ -5,7 +5,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import raw from '../src/data/catalog.json';
 import approved from '../data/approved/contributions.json';
 import editionsData from '../data/approved/editions.json';
-import { editionCover, undocumented, yearRange } from '../src/lib/catalog';
+import { editionCover, referencias, undocumented, yearRange } from '../src/lib/catalog';
 import { splitFuente, type Contribution } from '../src/lib/contrib';
 import { decades } from '../src/lib/timeline';
 import { applyVideoReports, type Video } from '../src/lib/videos';
@@ -17,6 +17,8 @@ import { applyTags } from '../src/lib/tags';
 import type { FestivalSlug, Item } from '../src/lib/types';
 import { MEDIA_BASE, collectionPrefix } from '../src/lib/paths';
 import { isDeep } from '../src/lib/pagina-unica';
+import { legibles, paginasPendientes, textoDe } from '../src/lib/prensa';
+import { itemHref } from '../src/lib/enlace';
 import { deepPages, readDict, translateHtml } from '../scripts/paginas_unicas.mjs';
 import { FESTIVAL_IDS, familiaDe } from '../src/lib/colecciones';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_INFO, setLocale, t } from '../src/lib/i18n';
@@ -438,6 +440,12 @@ describe('static build', () => {
     // Spanish pages are indexed; the translations (same documents) are not, so results are not repeated 7 times.
     expect(read('chubut/1937/index.html')).toContain('data-pagefind-body');
     expect(read('cy/chubut/1937/index.html')).not.toContain('data-pagefind-body');
+    // A year page's hits sit under its category sections ("Resultados (1)"), so the Categoría facet counts the
+    // page under each category it shows; otherwise the filter says "Resultados (0)" beside a Resultados hit.
+    const y1919 = read('chubut/1919/index.html');
+    expect(y1919).toContain('data-pagefind-filter="categoria[content]" content="Resultados"');
+    expect(y1919).toContain('data-pagefind-filter="categoria[content]" content="Programa"');
+    expect(y1919).not.toContain('data-pagefind-filter="categoria[content]" content="Preliminares"');
     const pub = catalog.find((i) => !i.restricted && !i.hidden)!;
     expect(read(`item/${pub.id}/index.html`)).toContain('data-pagefind-body');
     for (const i of catalog.filter((x) => x.restricted || x.hidden)) {
@@ -519,7 +527,7 @@ describe('static build', () => {
     // Documents count catalog items plus approved community uploads of that year.
     for (const e of eds.ediciones) {
       const ups = (approved as any[]).filter((c) => c.type === 'upload' && c.coleccion === e.eisteddfod && c.year === e.ano).length;
-      const cat = placed.filter((i) => !i.restricted && !i.hidden && i.coleccion === e.eisteddfod && i.fecha.year === e.ano).length;
+      const cat = [...placed, ...referencias()].filter((i) => !i.restricted && !i.hidden && i.coleccion === e.eisteddfod && i.fecha.year === e.ano).length;
       expect(e.documentos, `${e.eisteddfod} ${e.ano}`).toBe(cat + ups);
     }
     // "realizada" is only true/false when known; unknown editions say null.
@@ -630,7 +638,8 @@ describe('static build', () => {
 
   it('a held edition with nothing archived says so, instead of asking whether it was held', () => {
     const status = new Map((editionsData as { coleccion: string; year: number; status: string }[]).map((e) => [`${e.coleccion}:${e.year}`, e.status]));
-    const heldEmpty = [...status].filter(([k, s]) => s === 'held' && !catalog.some((i) => `${i.coleccion}:${i.fecha.year}` === k) && !(approved as any[]).some((c) => c.type === 'upload' && `${c.coleccion}:${c.year}` === k));
+    const listed = [...catalog, ...referencias()];
+    const heldEmpty = [...status].filter(([k, s]) => s === 'held' && !listed.some((i) => `${i.coleccion}:${i.fecha.year}` === k) && !(approved as any[]).some((c) => c.type === 'upload' && `${c.coleccion}:${c.year}` === k));
     expect(heldEmpty.length).toBeGreaterThan(0);
     for (const [k] of heldEmpty) {
       const [f, y] = k.split(':');
@@ -641,7 +650,7 @@ describe('static build', () => {
     const [f0, y0] = heldEmpty[0][0].split(':');
     expect(read(`en/${f0}/${y0}/index.html`)).toContain('>Held, no documents yet<');
     // Unknown years still ask.
-    const unknown = Array.from({ length: 60 }, (_, i) => 1870 + i).find((y) => !status.has(`chubut:${y}`) && !catalog.some((i) => i.coleccion === 'chubut' && i.fecha.year === y));
+    const unknown = Array.from({ length: 60 }, (_, i) => 1870 + i).find((y) => !status.has(`chubut:${y}`) && !listed.some((i) => i.coleccion === 'chubut' && i.fecha.year === y));
     expect(read(`chubut/${unknown}/index.html`)).toMatch(/class="badge-state st-none"[^>]*>¿Se realizó\?</);
   });
 
@@ -715,6 +724,14 @@ describe('static build', () => {
     const ids = transcribedIds();
     expect(ids.length).toBeGreaterThan(0);
     for (const id of ids) {
+      // A programa printed in a newspaper the press holds: its reference shows it on the edition page only.
+      const ref = referencias().find((i) => i.id === id);
+      if (ref) {
+        const html = read(`${ref.coleccion}/${ref.fecha.year}/index.html`);
+        expect(html, id).toContain(`href="${itemHref(ref)}"`);
+        expect(html, id).toContain('class="tr-detalle"');
+        continue;
+      }
       const item = catalog.find((i) => i.id === id);
       expect(item, id).toBeDefined();
       expect(item!.restricted, id).toBe(false);
@@ -733,15 +750,17 @@ describe('static build', () => {
   it('published winners are Chubut / Trevelin result documents, folded on their edition page', () => {
     const ids = winnerIds();
     expect(ids.length).toBeGreaterThan(0);
+    // A list printed in a newspaper the press holds hangs on a reference to its page (lib/referencias.ts).
+    const withRefs = [...catalog, ...referencias()];
     for (const id of ids) {
-      const item = catalog.find((i) => i.id === id);
+      const item = withRefs.find((i) => i.id === id);
       expect(item, id).toBeDefined();
       expect(item!.tipo, id).toBe('resultados');
       expect(PUBLIC_WINNERS, id).toContain(item!.coleccion);
       const page = read(`${item!.coleccion}/${item!.fecha.year}/index.html`);
       expect(page, id).toContain('class="transcripciones ganadores"');
       // One list per document, under one of its images' titles.
-      const titles = winnersDoc(id)!.items.map((m) => catalog.find((i) => i.id === m)!.title);
+      const titles = winnersDoc(id)!.items.map((m) => withRefs.find((i) => i.id === m)!.title);
       expect(titles.some((t) => page.includes(`Ganadores: ${t}`)), id).toBe(true);
       // The document itself stays restricted, unless it was released (data/visibilidad.json).
       if (item!.restricted) expect(read(`item/${id}/index.html`), id).not.toContain(`media/${id}`);
@@ -930,22 +949,41 @@ describe('static build', () => {
     for (const p of ['prensa/index.html', `prensa/${col}/index.html`, `prensa/${col}/${year}/index.html`, `cy/prensa/${col}/${year}/index.html`]) expect(existsSync(join(DIST, p)), p).toBe(true);
     expect(isDeep(`prensa/${col}/${first.numero}/`)).toBe(true);
     expect(existsSync(join(DIST, 'cy', 'prensa', col, first.numero!, 'index.html'))).toBe(false);
+    // the title's page: one index of years and months (each month with issues a link to its section), no table
+    const titlePage = raw(`prensa/${col}/index.html`);
+    expect(titlePage).toMatch(new RegExp(`<h2 id="ano-${year}"[^>]*><a href="/prensa/${col}/${year}/"`));
+    expect(titlePage).toMatch(new RegExp(`href="/prensa/${col}/${year}/#mes-${first.fecha.month}"`));
+    expect(titlePage).not.toContain('<table');
     const yearPage = raw(`prensa/${col}/${year}/index.html`);
     expect(yearPage).toContain(`href="/prensa/${col}/${first.numero}/"`);
     expect(yearPage).toMatch(/<h2 id="mes-\d+"/);
     expect(raw(`cy/prensa/${col}/${year}/index.html`)).toContain(`href="/prensa/${col}/${first.numero}/?l=cy"`);
-    // an issue: its pages, each article with its anchor and state, the source, its twin
+    // an issue: its pages; of its text only the reading from the image, each article with its anchor
+    // and state; a page still waiting is named and read in its image, never as machine text
     const issue = raw(`prensa/${col}/${first.numero}/index.html`);
     expect(issue.match(/<figure id="p\d+"/g)).toHaveLength(first.pages);
-    expect(issue).toMatch(/<article id="a\d+" class="np-articulo/);
-    expect(issue).toContain('np-estado-');
+    const texto = textoDe(col, first.numero!)!;
+    if (legibles(texto).length) {
+      expect(issue).toMatch(/<article id="a\d+" class="np-articulo/);
+      expect(issue).toContain('np-estado-');
+    } else expect(issue).not.toContain('class="np-articulo');
+    for (const a of texto.articulos.filter((x) => x.estado === 'ocr')) {
+      const words = a.texto.join(' ').match(/[A-Za-z]{4,}(?: [A-Za-z]{4,}){3}/)?.[0];
+      if (words) expect(issue, words).not.toContain(words);
+    }
+    if (legibles(texto).length && paginasPendientes(texto).length) expect(issue).toContain(`href="#p${paginasPendientes(texto)[0]}"`);
+    if (!legibles(texto).length) expect(issue).toContain(t('prensa.en_curso'));
+    // an issue of the first batch reads as text, italics as italics
+    const leido = issues.find((i) => legibles(textoDe(col, i.numero!)).length > 0);
+    if (leido) expect(raw(`prensa/${col}/${leido.numero}/index.html`)).toMatch(/<article id="a\d+" class="np-articulo[\s\S]*np-estado-transcrito/);
     expect(issue).toContain(first.source_url!);
     expect(issue).toContain('"@type":"PublicationIssue"');
     // an unknown rights status is not printed on the page
     if (first.rights?.includes('anhysbys')) expect(issue).not.toContain('anhysbys');
     expect(issue).toContain(`${MEDIA_BASE}/media/${first.id}/p01.webp`);
     const twin = raw(`prensa/${col}/${first.numero}.md`);
-    expect(twin).toContain('estado_del_texto: ');
+    if (legibles(texto).length) expect(twin).toContain('estado_del_texto: ');
+    else expect(twin).toContain('transcripcion_pendiente: ');
     expect(twin).toContain('licencia_transcripcion: CC BY-SA 4.0');
     // no document page, no open-data row and no Pagefind entry for an issue: it has its own pages
     expect(existsSync(join(DIST, 'eisteddfod', 'item', first.id))).toBe(false);
@@ -954,11 +992,34 @@ describe('static build', () => {
     const index = JSON.parse(raw('prensa/datos/texto/indice.json')) as { coleccion: string; year: number; n: number }[];
     expect(index.reduce((n, e) => n + e.n, 0)).toBe(issues.filter((i) => i.visibilidad === 'publico').length);
     const file = JSON.parse(raw(`prensa/datos/texto/${col}-${year}.json`));
-    expect(file.numeros[0].arts[0]).toHaveLength(5);
+    // machine text is searched but carries no headline, and a mark
+    for (const a of file.numeros[0].arts) expect(a.length === 5 || (a.length === 6 && a[2] === '' && a[5] === 1)).toBe(true);
     expect(raw('eisteddfod/buscar/index.html')).toContain('btab-prensa');
     const sitemap = raw('sitemap.xml');
     for (const p of ['prensa/', `prensa/${col}/`, `prensa/${col}/${year}/`, `prensa/${col}/${first.numero}/`]) expect(sitemap, p).toContain(`https://amgueddfa.org/${p}<`);
     expect(raw('llms.txt')).toContain('## Prensa');
+  });
+
+  it('a document that moved to the press stands in its edition as its page there; its old address forwards (src/data/movidos.json)', () => {
+    const raw = (p: string) => readFileSync(join(DIST, p), 'utf8');
+    const refs = referencias();
+    if (!refs.length) return;
+    const ref = refs.find((r) => r.tipo === 'resultados') ?? refs[0];
+    const p = ref.prensa!;
+    const edition = read(`${ref.coleccion}/${ref.fecha.year}/index.html`);
+    expect(edition).toContain(`data-item="${ref.id}"`);
+    expect(edition).toContain(`href="${itemHref(ref)}"`);
+    expect(itemHref(ref)).toMatch(new RegExp(`^/prensa/${p.coleccion}/${p.numero}/#[ap]\\d+$`));
+    // no document page and no open-data row of its own: the old address forwards, keeping the anchor
+    for (const old of [`eisteddfod/item/${ref.id}/index.html`, `item/${ref.id}/index.html`]) {
+      const stub = raw(old);
+      expect(stub, old).toContain(`location.replace("/prensa/${p.coleccion}/${p.numero}/"`);
+      expect(stub, old).toContain('noindex');
+    }
+    expect(raw('eisteddfod/datos/documentos.json')).not.toContain(`"${ref.id}"`);
+    // the article on the issue page names the edition back
+    const issue = raw(`prensa/${p.coleccion}/${p.numero}/index.html`);
+    expect(issue).toContain(`href="/eisteddfod/${ref.coleccion}/${ref.fecha.year}/"`);
   });
 
   it('legal pages exist, are linked from every page footer and the sitemap, and state the licences', () => {
@@ -1216,7 +1277,7 @@ describe('static build', () => {
         expect(leaks, l).toEqual([]);
       }
       expect(pages).toBeGreaterThan(5000);
-    });
+    }, 120_000); // scans every translated page; grows with each press batch
 
     it('a browser loads only its page language: each language is its own chunk', () => {
       const chunks = readdirSync(distPath('_astro')).filter((n) => n.endsWith('.js'));

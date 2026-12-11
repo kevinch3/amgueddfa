@@ -163,6 +163,19 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "0304233e-00e2-4860-ab40-91da0eb6bfcb",
+    "type": "tag",
+    "coleccion": "gaiman",
+    "year": 1982,
+    "item_id": "1b5e9dc9ca38",
+    "payload": {
+      "year": 1982
+    },
+    "created_at": "2026-12-09T16:07:26.625832+00:00",
+    "reviewed_at": "2026-12-09T16:07:26.625832+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "0313d7ae-7937-4abc-bd95-fb6fcaea1c50",
     "type": "tag",
     "coleccion": "juventud",

@@ -18,6 +18,7 @@ import { editionCatalogState, editionCover, editionItems, editionState, festival
 import { coleccion } from '../../../lib/colecciones';
 import { contentLang, formatList, intlLocales, locale, t, tAround } from '../../../lib/i18n';
 import { url } from '../../../lib/paths';
+import { itemHref } from '../../../lib/enlace';
 import { byTitle, CATEGORY_ORDER, docCount, stateLabel } from '../../../lib/site';
 import type { FestivalSlug } from '../../../lib/types';
 import approvedRaw from '../../../../data/approved/contributions.json';
@@ -129,6 +130,8 @@ const missingList = formatList(missing.map((m) => m.toLocaleLowerCase(intlLocale
 <Base title={`${fest.name} ${year}`} coleccion={slug} year={year} description={seoDescription} image={cover?.page ?? null} jsonLd={seoLd} markdown={`${slug}/${year}.md`} searchable>
   <meta data-pagefind-filter="eisteddfod[content]" content={fest.name} />
   <meta data-pagefind-filter="decada[content]" content={`${Math.floor(year / 10) * 10}`} />
+  {/* Hits on this page sit under its category sections, so the Categoría facet counts it under each one it shows. */}
+  {sections.filter((s) => s.items.length > 0).map(({ c }) => <meta data-pagefind-filter="categoria[content]" content={t(`categorias.${c}`)} />)}
   <nav class="crumbs" aria-label={t('comun.miga')} data-pagefind-ignore="all">
     <ol>
       <li><a href={url('/')}>{t('nav.inicio')}</a></li>
@@ -192,7 +195,7 @@ const missingList = formatList(missing.map((m) => m.toLocaleLowerCase(intlLocale
           {transcribedIn(c).map(({ item, text, doc }) => (
             <details class="tr-detalle">
               <summary>{trVer[0]}{lang ? <span lang={lang}>{item.title}</span> : item.title}{trVer[1]}</summary>
-              <p class="muted small">{t('item.transcripcion_ayuda')} <a href={url(`item/${item.id}/`)}>{t('edicion.transcripcion_documento')}</a></p>
+              <p class="muted small">{t('item.transcripcion_ayuda')} <a href={itemHref(item)}>{t(item.prensa ? 'edicion.transcripcion_en_prensa' : 'edicion.transcripcion_documento')}</a></p>
               <Transcripcion text={text} doc={doc} play={c === 'programa' || c === 'programa-del-dia' ? play : undefined} />
             </details>
           ))}
@@ -203,7 +206,7 @@ const missingList = formatList(missing.map((m) => m.toLocaleLowerCase(intlLocale
           {winners.map(({ item, text, doc }) => (
             <details class="tr-detalle">
               <summary>{ganVer[0]}{lang ? <span lang={lang}>{item.title}</span> : item.title}{ganVer[1]}</summary>
-              <p class="muted small">{t('edicion.ganadores_ayuda')}</p>
+              <p class="muted small">{t('edicion.ganadores_ayuda')}{item.prensa && <> <a href={itemHref(item)}>{t('edicion.transcripcion_en_prensa')}</a></>}</p>
               <Transcripcion text={text} doc={doc} />
             </details>
           ))}

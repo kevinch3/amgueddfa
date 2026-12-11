@@ -170,7 +170,8 @@
     "ganadores_ver": "Enillwyr: {titulo}",
     "ganadores_ayuda": "Trawsgrifiad o restr yr enillwyr. Dydy'r ddogfen wreiddiol ddim yn gyhoeddus eto.",
     "transcripcion_aporte": "Trawsgrifiad gan gyfrannwr: {titulo}",
-    "transcripcion_documento": "Gweld y ddogfen"
+    "transcripcion_documento": "Gweld y ddogfen",
+    "transcripcion_en_prensa": "Gweld y dudalen yn y papur newydd"
   },
   "item": {
     "restringido": "Ar gael ar ôl adolygiad",
@@ -1201,6 +1202,7 @@
     },
     "con_transcripcion": "gyda thrawsgrifiad",
     "ficha": "Gweld y cofnod",
+    "en_prensa": "Gweld y dudalen yn y papur newydd",
     "leer_transcripcion": "Trawsgrifiad"
   },
   "fuentes": {
@@ -1322,7 +1324,6 @@
       "transcrito": "Wedi'i drawsgrifio o'r dudalen",
       "revisado": "Wedi'i wirio gan berson"
     },
-    "estado_nota": "Daw'r testun awtomatig o ddarlleniad peiriant y Llyfrgell ac mae gwallau ynddo. Rydym yn ei ddisodli fesul tipyn â thrawsgrifiad a wneir o ddelwedd y dudalen.",
     "tipo": {
       "noticia": "Newyddion",
       "aviso": "Hysbyseb",
@@ -1342,11 +1343,16 @@
       "pasajes": "Darnau: {n}",
       "sin_resultados": "Nid oes yr un rhifyn yn dweud «{q}».",
       "progreso": "Yn chwilio'r blynyddoedd: {n} o {total}…",
-      "nota": "Mae llawer o'r testun yn awtomatig ac yn cynnwys gwallau: gall gair fod wedi'i gamddarllen a pheidio ag ymddangos.",
-      "ayuda_todas": "Chwiliwch am air yn nhestun y papurau newydd. Mae pob canlyniad yn agor yr erthygl o fewn ei rhifyn."
+      "nota": "Chwilir y rhifynnau sydd heb eu trawsgrifio mewn testun awtomatig: efallai na fydd gair a ddarllenwyd yn anghywir yn ymddangos.",
+      "ayuda_todas": "Chwiliwch am air yn nhestun y papurau newydd. Mae pob canlyniad yn agor yr erthygl o fewn ei rhifyn.",
+      "en_imagen": "mae'r gair yn llun y dudalen hon (testun heb ei drawsgrifio eto)"
     },
     "recorte": "Hefyd yn {edicion}",
-    "numero_completo": "Darllen rhifyn cyfan {titulo}"
+    "numero_completo": "Darllen rhifyn cyfan {titulo}",
+    "sin_numeros": "dim rhifynnau",
+    "en_curso": "Trawsgrifio ar y gweill: am y tro, darllenwch y rhifyn hwn yn lluniau ei dudalennau.",
+    "pagina_pendiente": "Tudalen {n}: heb ei thrawsgrifio eto",
+    "resumen_en_curso": "{paginas} tudalen · trawsgrifio ar y gweill"
   },
   "mundo": {
     "intro": "Eisteddfodau'r cymunedau Cymreig y tu allan i Batagonia, fesul gwlad. Mae gan bob gŵyl ei blynyddoedd a'i dogfennau ei hun.",

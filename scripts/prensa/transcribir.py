@@ -10,23 +10,27 @@ passes becomes `estado=transcrito`, one that does not stays as it was and is rep
   python3 -m scripts.prensa.transcribir --numero 1913-11-28            # every page of an issue
   python3 -m scripts.prensa.transcribir --numero 1913-11-28 --pagina 1 --dry-run
   python3 -m scripts.prensa.transcribir --pendientes --max 20           # next pages in run order
+  python3 -m scripts.prensa.transcribir --pendientes --guardadas        # write what a run has already read
 
-One job at a time; it stops at three errors in a row (the usage limit shows as errors)
-and picks up where it left: replies already kept are not asked again.
+One job at a time. At the usage limit it sleeps until the reset the error names, then reads
+on; other errors stop it at three in a row. It picks up where it left: replies already kept
+are not asked again.
 """
 from __future__ import annotations
 
 import argparse
+import re
 import hashlib
 import json
 import subprocess
 import sys
 import time
 from dataclasses import dataclass
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Callable
 
-from scripts.prensa import checker
+from scripts.prensa import checker, y_gastada
 from scripts.prensa.numero import Articulo, from_markdown, load, to_markdown
 from scripts.prensa.tiles import cut
 
@@ -44,6 +48,50 @@ VERSION = 1
 
 class ModelError(Exception):
     pass
+
+
+MARGEN = 300  # seconds after the named reset, so the first question is not refused again
+_RESET = re.compile(r"resets\s+(\d{1,2})(?::(\d{2}))?\s*([ap]m)(?:\s*\(([^)]+)\))?", re.I)
+
+
+def es_limite(msg: str) -> bool:
+    """The account's usage limit, as `claude -p` reports it, not a fault of the page."""
+    return "usage_limit_reached" in msg or "hit your" in msg
+
+
+def espera(msg: str, ahora: datetime | None = None) -> int:
+    """Seconds to sleep for a usage-limit error: to the reset it names («resets 4:40pm
+    (Europe/Stockholm)») plus a margin, or half an hour when no time can be read."""
+    m = _RESET.search(msg)
+    if not m:
+        return 1800
+    h, mi, ampm, zona = int(m[1]) % 12, int(m[2] or 0), m[3].lower(), m[4]
+    h += 12 if ampm == "pm" else 0
+    try:
+        from zoneinfo import ZoneInfo
+        tz = ZoneInfo(zona) if zona else None
+    except Exception:
+        tz = None
+    ahora = ahora or datetime.now().astimezone()
+    local = ahora.astimezone(tz) if tz else ahora
+    reset = local.replace(hour=h, minute=mi, second=0, microsecond=0)
+    if reset <= local:
+        reset += timedelta(days=1)
+    return int((reset - local).total_seconds()) + MARGEN
+
+
+def preguntar(pedir: Callable[[], dict], quien: str, dormir: Callable[[float], None] = time.sleep) -> dict:
+    """Ask, and at the usage limit sleep to the reset and ask again, as often as it takes.
+    Any other error goes up to the caller."""
+    while True:
+        try:
+            return pedir()
+        except ModelError as e:
+            if not es_limite(str(e)):
+                raise
+            s = espera(str(e))
+            print(f"{quien}: usage limit; sleeping {s // 60} min to the reset", file=sys.stderr, flush=True)
+            dormir(s)
 
 
 @dataclass
@@ -124,6 +172,28 @@ def reply_key(pg: Pagina, pista: bool, pase: int, model: str) -> str:
     return h.hexdigest()[:16]
 
 
+def guardada(pg: Pagina, work: Path, *, pista: bool = True, pase: int = 1, model: str = MODEL) -> dict | None:
+    """The reply already kept for this page and question, if any (no model is asked)."""
+    kept = work / pg.coleccion / pg.numero / f"p{pg.p:02d}" / f"respuesta-{reply_key(pg, pista, pase, model)}.json"
+    return json.loads(kept.read_text(encoding="utf-8")) if kept.exists() else None
+
+
+def ultima(pg: Pagina, work: Path) -> dict | None:
+    """The newest reading kept for this page, whatever question it answered. Writing a page's
+    other articles changes its question (the hint), not the image: a held article's reading
+    stands, and a second look need not ask again."""
+    folder = work / pg.coleccion / pg.numero / f"p{pg.p:02d}"
+    kept = sorted(folder.glob("respuesta-*.json"), key=lambda f: f.stat().st_mtime) if folder.exists() else []
+    return json.loads(kept[-1].read_text(encoding="utf-8")) if kept else None
+
+
+def completos(todo: list[Pagina], work: Path, *, pista: bool = True, model: str = MODEL) -> list[Pagina]:
+    """The pages of the issues whose every page in `todo` already has its reply kept: a batch goes out
+    as whole issues (the site shows only new text, so a half-read issue would lose pages of text)."""
+    falta = {pg.numero for pg in todo if guardada(pg, work, pista=pista, model=model) is None}
+    return [pg for pg in todo if pg.numero not in falta]
+
+
 def ask(pg: Pagina, work: Path, *, pista: bool = True, pase: int = 1, model: str = MODEL,
         run: Callable[[list[str], str], subprocess.CompletedProcess] = _run_claude) -> dict:
     """The model's reading of one page, from the cache when the same question was asked before."""
@@ -200,6 +270,9 @@ def main(argv=None) -> int:
     ap.add_argument("--sin-pista", action="store_true", help="do not give the machine text (a paper copy has none)")
     ap.add_argument("--model", default=MODEL)
     ap.add_argument("--dry-run", action="store_true", help="ask and check, do not write the text files")
+    ap.add_argument("--guardadas", action="store_true", help="only pages whose reply is already kept: write a batch while a run fills the store, asking nothing")
+    ap.add_argument("--completos", action="store_true", help="with --guardadas: only issues whose every page waiting is kept, so an issue is never half new text")
+    ap.add_argument("--retenidos", action="store_true", help="held articles: check them again against the newest reading kept for their page, asking nothing")
     ap.add_argument("--rehacer", action="store_true", help="also replace articles already `transcrito` (never `revisado`)")
     a = ap.parse_args(argv)
     store = Path(a.store)
@@ -215,20 +288,26 @@ def main(argv=None) -> int:
             if a.pendientes and not any(x.estado == "ocr" for x in pg.articulos):
                 continue
             todo.append(pg)
+    if a.completos:
+        todo = completos(todo, work, pista=not a.sin_pista, model=a.model)
     asked = errors = 0
     sin_texto: dict[str, list[dict]] = {}
     for pg in todo:
         if a.max and asked >= a.max:
             break
         t0 = time.time()
+        if a.guardadas and guardada(pg, work, pista=not a.sin_pista, model=a.model) is None:
+            continue
         try:
-            reply = ask(pg, work, pista=not a.sin_pista, model=a.model)
+            reply = ultima(pg, work) if a.retenidos else preguntar(lambda: ask(pg, work, pista=not a.sin_pista, model=a.model), f"{pg.numero} p{pg.p}")
         except ModelError as e:
             errors += 1
             print(f"{pg.numero} p{pg.p}: ERROR {e}", file=sys.stderr)
             if errors >= 3:
                 print("three errors in a row: stopping (usage limit?)", file=sys.stderr)
                 return 2
+            continue
+        if reply is None:
             continue
         errors = 0
         asked += 1
@@ -248,6 +327,9 @@ def main(argv=None) -> int:
             print(f"{numero}: text file written, {crear_texto(folders[numero], replies)}")
         except ValueError as e:
             print(f"{numero}: not written ({e}); run it again to finish its pages", file=sys.stderr)
+    if not a.dry_run:
+        archivos, palabras = y_gastada.arreglar_archivos(TEXTOS)
+        print(f"worn y written as y: {palabras} words in {archivos} files")
     return 0
 
 

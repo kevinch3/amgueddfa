@@ -170,7 +170,8 @@
     "ganadores_ver": "Winners: {titulo}",
     "ganadores_ayuda": "Transcription of the list of winners. The original document is not public yet.",
     "transcripcion_aporte": "Contributor's transcription: {titulo}",
-    "transcripcion_documento": "See the document"
+    "transcripcion_documento": "See the document",
+    "transcripcion_en_prensa": "See the page in the newspaper"
   },
   "item": {
     "restringido": "Available after review",
@@ -1201,6 +1202,7 @@
     },
     "con_transcripcion": "with transcript",
     "ficha": "See the record",
+    "en_prensa": "See the page in the newspaper",
     "leer_transcripcion": "Transcript"
   },
   "fuentes": {
@@ -1322,7 +1324,6 @@
       "transcrito": "Transcribed from the page",
       "revisado": "Reviewed by a person"
     },
-    "estado_nota": "The machine text comes from the Library's automatic reading and has errors. We are replacing it with a transcription made from the page image.",
     "tipo": {
       "noticia": "News",
       "aviso": "Advertisement",
@@ -1342,11 +1343,16 @@
       "pasajes": "Passages: {n}",
       "sin_resultados": "No issue says “{q}”.",
       "progreso": "Searching the years: {n} of {total}…",
-      "nota": "Much of the text is machine-read and has errors: a word may have been misread and not turn up.",
-      "ayuda_todas": "Search for a word in the text of the newspapers. Each result opens the article inside its issue."
+      "nota": "Issues not yet transcribed are searched in automatic text: a misread word may not turn up.",
+      "ayuda_todas": "Search for a word in the text of the newspapers. Each result opens the article inside its issue.",
+      "en_imagen": "the word is in the image of this page (text not transcribed yet)"
     },
     "recorte": "Also in {edicion}",
-    "numero_completo": "Read the whole issue of {titulo}"
+    "numero_completo": "Read the whole issue of {titulo}",
+    "sin_numeros": "no issues",
+    "en_curso": "Transcription in progress: for now, this issue is read in the images of its pages.",
+    "pagina_pendiente": "Page {n}: transcription pending",
+    "resumen_en_curso": "{paginas} pages · transcription in progress"
   },
   "mundo": {
     "intro": "The eisteddfodau of Welsh communities outside Patagonia, gathered by country. Each festival has its own years and documents.",

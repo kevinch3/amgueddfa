@@ -119,11 +119,29 @@ from it under an edition are linked both ways by their address at the source. Co
 `src/lib/prensa.ts`, `src/pages/prensa/`. Tests: `tests-js/prensa.test.ts` and the press
 case of `tests-js/build.test.ts`, which holds in both states.
 
+A page filed under an edition that a press collection also holds is kept once, in the press
+(maintainer, 2026-12-11). Its document leaves the archive (the file goes to `../.retirados/` with
+its `SOURCES.tsv` row) and `src/data/movidos.json` maps its old id to the press page (`prensa`,
+`pagina`, `articulo`) and, when it still belongs to an edition, to that edition and section
+(`edicion`, `tipo`). There it stands as a reference (`referencias()` in `src/lib/catalog.ts`,
+`src/lib/referencias.ts`): listed and counted with the edition's documents, its card opens the
+press page, and the programa or winners list kept under its old id (the `transcriptions` table keys
+them so) still shows. The article names the edition back with `ediciones=`. The old `/item/<id>/`
+addresses forward to the press page (`scripts/redirect_stubs.mjs`). Tests:
+`tests-js/referencias.test.ts` and the moved-document case of `tests-js/build.test.ts`.
+
 The text starts as the library's machine reading (`estado=ocr`) and is replaced, article by
 article, by a transcription made from the page image (`scripts/prensa/transcribir.py`,
 skill `prensa-transcription`): the model reads the page, `scripts/prensa/checker.py`
 decides what is written (`transcrito`); only a person marks an article `revisado`. Test:
 `tests/test_prensa_transcripcion.py`.
+
+Machine text is never printed (maintainer, 2026-12-09: it read as garbage). It stays in the file
+for search and for the checker, but the issue page, its `.md` twin and the year cards show only
+`transcrito`/`revisado` articles (`legibles()` in `src/lib/prensa.ts`); a page still waiting is
+listed as «Página N: transcripción pendiente» and read in its image, and a search hit in machine
+text opens the page image with no words shown. Batches go out as whole issues
+(`--guardadas --completos`), without asking.
 
 ### A festival from another country
 

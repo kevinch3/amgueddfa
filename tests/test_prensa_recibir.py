@@ -72,3 +72,22 @@ def test_it_refuses_what_it_cannot_file_and_a_dry_run_writes_nothing(tmp_path):
     d = recibir(tmp_path, "y-drafod", "1921-03-11", "Familia Morgan", ph, dry_run=True)
     assert d["accion"] == "nuevo" and not d["carpeta"].exists()
     assert slug("Familia Morgan (Bryn Gwyn)") == "familia-morgan-bryn-gwyn"
+
+
+def test_in_a_many_paper_collection_each_clipping_names_its_paper(tmp_path):
+    with pytest.raises(ValueError, match="name this one"):
+        recibir(tmp_path, "recortes", "1954-11-26", "Meirion Griffiths", photos(tmp_path, 1))
+    a = recibir(tmp_path, "recortes", "1954-11-26", "Meirion Griffiths", photos(tmp_path, 2), titulo="Jornada", hoy="2026-12-11")
+    assert a["accion"] == "nuevo" and a["numero"] == "1954-11-26" and numero.load(a["carpeta"])["titulo"] == "Jornada"
+    # another paper of the same day is another entry, not a second copy of Jornada
+    b = recibir(tmp_path, "recortes", "1954-11-26", "Meirion Griffiths", photos(tmp_path, 1, "b"), titulo="El Regional", hoy="2026-12-11")
+    assert b["numero"] == "1954-11-26-2" and numero.load(b["carpeta"])["titulo"] == "El Regional"
+    # the same paper and day from someone else is a copy beside the first
+    c = recibir(tmp_path, "recortes", "1954-11-26", "Otra persona", photos(tmp_path, 1, "c"), titulo="Jornada", hoy="2026-12-11")
+    assert c["accion"] == "copia" and c["numero"] == "1954-11-26"
+    # a day or month not printed is 00, here only
+    d = recibir(tmp_path, "recortes", "2016-08-00", "Facebook", photos(tmp_path, 1, "d"), titulo="El Chubut", hoy="2026-12-11")
+    assert d["numero"] == "2016-08-00"
+    with pytest.raises(ValueError):
+        recibir(tmp_path, "y-drafod", "1921-03-00", "Familia Morgan", photos(tmp_path, 1, "e"))
+    assert {i.cabecera for i in scan.scan_numeros(tmp_path)} == {"Jornada", "El Regional", "El Chubut"}

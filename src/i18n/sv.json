@@ -84,7 +84,8 @@
     "trevelin": "Eisteddfoden i Trevelin",
     "otros": "Andra eisteddfodau",
     "mundo": "Eisteddfodau i världen",
-    "y-drafod": "Y Drafod"
+    "y-drafod": "Y Drafod",
+    "recortes": "Pressklipp"
   },
   "festivales_cy": {
     "chubut": "Eisteddfod y Wladfa",
@@ -95,7 +96,8 @@
     "trevelin": "Eisteddfod Trevelin",
     "otros": "Eisteddfodau eraill",
     "mundo": "Eisteddfodau'r byd",
-    "y-drafod": "Y Drafod"
+    "y-drafod": "Y Drafod",
+    "recortes": "Toriadau o'r wasg"
   },
   "comun": {
     "n_documentos": "{n} dokument",
@@ -1297,7 +1299,8 @@
     "titulo": "Press",
     "lema": "Den walesiska kolonins tidningar, nummer för nummer: sidorna och texten till varje artikel.",
     "descripcion": {
-      "y-drafod": "Tidning för den walesiska kolonin i Chubut, grundad 1891. Detta är numren från 1913 till 1919 som Wales nationalbibliotek har på nätet."
+      "y-drafod": "Tidning för den walesiska kolonin i Chubut, grundad 1891. Detta är numren från 1913 till 1919 som Wales nationalbibliotek har på nätet.",
+      "recortes": "Artiklar om eisteddfodau ur olika tidningar och nyhetssajter: bilden eller texten till varje klipp, med tidning och datum."
     },
     "un_numero": "1 nummer",
     "n_numeros": "{n} nummer",
@@ -1352,7 +1355,11 @@
     "sin_numeros": "inga nummer",
     "en_curso": "Transkribering pågår: tills vidare läses detta nummer i bilderna av dess sidor.",
     "pagina_pendiente": "Sida {n}: transkribering väntar",
-    "resumen_en_curso": "{paginas} sidor · transkribering pågår"
+    "resumen_en_curso": "{paginas} sidor · transkribering pågår",
+    "sin_mes": "Okänd månad",
+    "hacia": "omkring {fecha}",
+    "resumen_sin_paginas": "Webbartikel: bara text, ingen sidbild",
+    "restringido_ayuda": "Det här klippet kan innehålla personuppgifter eller rättigheter som vi ännu inte har granskat, därför visas varken bild eller text."
   },
   "mundo": {
     "intro": "Eisteddfodau i walesiska samhällen utanför Patagonien, samlade per land. Varje festival har sina egna år och dokument.",

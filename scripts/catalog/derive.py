@@ -222,6 +222,10 @@ def derive(item: Item, archive: Path, out_root: Path) -> Item:
     if item.restricted:  # captions of restricted items may name participants
         item.note_public = ""
 
+    if item.numero and not item.src_pages:  # a press entry saved from a web page: its text is its file in src/data/prensa
+        item.pages, item.thumb, item.page_paths = 0, None, []
+        return item
+
     if item.src_pages:  # a dated issue: one image per page, in order
         thumb = out / "thumb.webp"
         srcs = [archive / s for s in item.src_pages]

@@ -8,14 +8,15 @@ import { fold } from './video-transcript';
 /** An article as its year's search file carries it: number, page, headline, language, paragraphs,
  *  and 1 when the text is still the Library's automatic one (searched, never shown: no headline). */
 export type SearchArticle = [n: number, p: number, titulo: string, lang: string, texto: string[], auto?: 1];
-export type SearchNumero = { numero: string; arts: SearchArticle[] };
+/** `cab`: the paper of an entry of a many-paper collection («Recortes»). */
+export type SearchNumero = { numero: string; cab?: string; arts: SearchArticle[] };
 export type SearchYear = { coleccion: string; year: number; numeros: SearchNumero[] };
 /** One year in /prensa/datos/texto/indice.json. */
 export type SearchYearEntry = { coleccion: string; year: number; n: number };
 
 /** A passage that answers: its article, the words shown and the [from, to) ranges to highlight in them. */
 export type Passage = { n: number; p: number; titulo: string; lang: string; text: string; marks: [number, number][]; auto?: true };
-export type NumeroHits = { numero: string; total: number; hits: Passage[] };
+export type NumeroHits = { numero: string; cab?: string; total: number; hits: Passage[] };
 
 export const yearKey = (coleccion: string, year: number) => `${coleccion}-${year}`;
 
@@ -65,7 +66,7 @@ export function numeroHits(numero: SearchNumero, terms: string[], max = 20): Num
       hits.push({ n: a[0], p: a[1], titulo: a[2], lang: a[3], ...passage(i === 0 ? a[2] : a[4][i - 1], terms) });
     }
   }
-  return { numero: numero.numero, total, hits };
+  return { numero: numero.numero, ...(numero.cab ? { cab: numero.cab } : {}), total, hits };
 }
 
 /** The issues of a year that print the query, oldest first; none for a query without words. */

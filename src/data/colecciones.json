@@ -231,6 +231,32 @@
       },
       "visibilidad_por_defecto": "publico",
       "abierta": "2026-12-09"
+    },
+    {
+      "id": "recortes",
+      "grupo": "prensa",
+      "forma": "numeros",
+      "carpeta": ".prensa/Recortes",
+      "pais": "AR",
+      "region": "Chubut",
+      "idiomas": [
+        "es",
+        "cy"
+      ],
+      "desde": 1865,
+      "tipos": [
+        "prensa"
+      ],
+      "ganadores_publicos": false,
+      "texto_de_videos": false,
+      "derechos_por_defecto": {
+        "licencia": "titulares-originales",
+        "titular": "Los diarios y autores originales"
+      },
+      "visibilidad_por_defecto": "publico",
+      "abierta": "2026-12-11",
+      "cabecera_por_numero": true,
+      "fecha_parcial": true
     }
   ]
 }

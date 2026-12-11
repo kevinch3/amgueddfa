@@ -84,7 +84,8 @@
     "trevelin": "Trevelin Eisteddfod",
     "otros": "Other eisteddfodau",
     "mundo": "Eisteddfodau around the world",
-    "y-drafod": "Y Drafod"
+    "y-drafod": "Y Drafod",
+    "recortes": "Press cuttings"
   },
   "festivales_cy": {
     "chubut": "Eisteddfod y Wladfa",
@@ -95,7 +96,8 @@
     "trevelin": "Eisteddfod Trevelin",
     "otros": "Eisteddfodau eraill",
     "mundo": "Eisteddfodau'r byd",
-    "y-drafod": "Y Drafod"
+    "y-drafod": "Y Drafod",
+    "recortes": "Toriadau o'r wasg"
   },
   "comun": {
     "n_documentos": "{n} documents",
@@ -1297,7 +1299,8 @@
     "titulo": "Press",
     "lema": "The newspapers of the Welsh settlement, issue by issue: the pages and the text of every article.",
     "descripcion": {
-      "y-drafod": "Newspaper of the Welsh settlement in Chubut, founded in 1891. These are the issues from 1913 to 1919 that the National Library of Wales keeps online."
+      "y-drafod": "Newspaper of the Welsh settlement in Chubut, founded in 1891. These are the issues from 1913 to 1919 that the National Library of Wales keeps online.",
+      "recortes": "Articles about the eisteddfodau from various newspapers and news sites: the image or text of each cutting, with its paper and date."
     },
     "un_numero": "1 issue",
     "n_numeros": "{n} issues",
@@ -1352,7 +1355,11 @@
     "sin_numeros": "no issues",
     "en_curso": "Transcription in progress: for now, this issue is read in the images of its pages.",
     "pagina_pendiente": "Page {n}: transcription pending",
-    "resumen_en_curso": "{paginas} pages · transcription in progress"
+    "resumen_en_curso": "{paginas} pages · transcription in progress",
+    "sin_mes": "Month unknown",
+    "hacia": "c. {fecha}",
+    "resumen_sin_paginas": "Web article: text only, no page image",
+    "restringido_ayuda": "This cutting may contain personal data or rights we have not reviewed yet, so its image and text are not shown."
   },
   "mundo": {
     "intro": "The eisteddfodau of Welsh communities outside Patagonia, gathered by country. Each festival has its own years and documents.",

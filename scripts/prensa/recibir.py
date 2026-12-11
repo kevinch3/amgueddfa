@@ -28,7 +28,7 @@ from datetime import date
 from pathlib import Path
 
 from scripts.colecciones import COLECCIONES
-from scripts.prensa.numero import load, parse_numero
+from scripts.prensa.numero import load, partes
 
 REPO = Path(__file__).resolve().parent.parent.parent
 IMAGES = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"}
@@ -61,7 +61,11 @@ def recibir(archive: Path, coleccion: str, fecha: str, prestador: str, paginas: 
     col = next((c for c in COLECCIONES if c["id"] == coleccion and c["forma"] == "numeros"), None)
     if col is None:
         raise ValueError(f"{coleccion} is not a press collection (add it to src/data/colecciones.json first)")
-    parse_numero(fecha)  # a real date
+    parcial = bool(col.get("fecha_parcial"))
+    partes(fecha, parcial)  # a real date (00 for an unknown month or day where the collection allows it)
+    porcab = bool(col.get("cabecera_por_numero"))
+    if porcab and not (titulo or "").strip():
+        raise ValueError(f"{coleccion} holds many papers: name this one (--titulo)")
     if not prestador.strip():
         raise ValueError("who lent it? (--prestador)")
     if not paginas:
@@ -71,7 +75,9 @@ def recibir(archive: Path, coleccion: str, fecha: str, prestador: str, paginas: 
             raise ValueError(f"not a page image: {p}")
     hoy = hoy or date.today().isoformat()
     root = archive / col["carpeta"]
-    held = existing(root, fecha)
+    dia = existing(root, fecha)
+    # In a many-paper collection, the same day of another paper is another entry, not a second copy.
+    held = {n: f for n, f in dia.items() if not porcab or load(f)["titulo"] == titulo.strip()}
     files = [f"p{k:02d}{p.suffix.lower()}" for k, p in enumerate(paginas, 1)]
     who = slug(prestador)
 
@@ -92,7 +98,7 @@ def recibir(archive: Path, coleccion: str, fecha: str, prestador: str, paginas: 
             (folder / "numero.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         return done
 
-    nth = 1 + max((parse_numero(n)[1] for n in held), default=0)
+    nth = 1 + max((partes(n, parcial)[3] for n in dia), default=0)
     if nth > 9:
         raise ValueError(f"{fecha}: too many issues of one day")
     numero = fecha if nth == 1 else f"{fecha}-{nth}"
@@ -102,7 +108,7 @@ def recibir(archive: Path, coleccion: str, fecha: str, prestador: str, paginas: 
         folder.mkdir(parents=True)
         for src, name in zip(paginas, files):
             shutil.copy2(src, folder / name)
-        meta = {"coleccion": coleccion, "fecha": fecha, "numero": numero, "titulo": titulo or _titulo(root, coleccion),
+        meta = {"coleccion": coleccion, "fecha": fecha, "numero": numero, "titulo": (titulo or "").strip() or _titulo(root, coleccion),
                 "fuente_url": None, "obtenido": hoy, "derechos": derechos, "prestador": prestador.strip(),
                 "paginas": [{"archivo": f, "id": None} for f in files]}
         (folder / "numero.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -114,9 +120,9 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--archive", default=str(REPO.parent))
     ap.add_argument("--coleccion", required=True)
-    ap.add_argument("--fecha", required=True, help="the printed date of the issue, YYYY-MM-DD")
+    ap.add_argument("--fecha", required=True, help="the printed date of the issue, YYYY-MM-DD (00 for an unknown month or day, where the collection allows it)")
     ap.add_argument("--prestador", required=True, help="who lent the paper copy, as they are to be credited")
-    ap.add_argument("--titulo", help="the title as printed (default: the collection's)")
+    ap.add_argument("--titulo", help="the title as printed (default: the collection's; required in a many-paper collection)")
     ap.add_argument("--derechos", default="")
     ap.add_argument("--suplemento", action="store_true", help="another issue of the same day, not a second copy")
     ap.add_argument("--dry-run", action="store_true")

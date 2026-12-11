@@ -41,6 +41,7 @@ def test_an_issue_is_one_record_with_its_day_and_pages(tmp_path):
     rec = as_record(it)
     assert rec["fecha"] == {"year": 1913, "inferred": False, "undated": False, "month": 11, "day": 28}
     assert rec["numero"] == "1913-11-28" and "src_pages" not in rec and "month" not in rec
+    assert "cabecera" not in rec  # one paper: the collection's name heads it
 
 
 def test_other_records_keep_their_shape():
@@ -120,3 +121,66 @@ def test_a_private_issue_gets_no_derivatives(tmp_path):
     assert not sin_derivados(doc)  # a held document keeps its admin-only copy
     it.visibilidad = "publico"
     assert not sin_derivados(it)
+
+
+# «Recortes»: one press collection of clippings from many papers (cabecera_por_numero, fecha_parcial).
+def recorte(archive: Path, numero_: str, titulo: str, pages: int = 1, **extra) -> Path:
+    folder = archive / ".prensa" / "Recortes" / numero_[:4] / f"{numero_}_{titulo.lower().replace(' ', '-')}"
+    folder.mkdir(parents=True)
+    files = []
+    for n in range(1, pages + 1):
+        f = f"p{n:02d}.jpg"
+        Image.new("RGB", (40 + n, 60), (n, 0, 0)).save(folder / f)
+        files.append({"archivo": f, "id": None})
+    (folder / "numero.json").write_text(json.dumps({
+        "coleccion": "recortes", "fecha": numero_[:10], "numero": numero_, "titulo": titulo, "fuente_url": None,
+        "obtenido": "2026-12-11", "derechos": "", "prestador": "Meirion Griffiths", "paginas": files} | extra))
+    return folder
+
+
+def test_a_clipping_names_its_paper_and_may_lack_a_day_or_month(tmp_path):
+    recorte(tmp_path, "1954-11-26", "Jornada", 2)
+    recorte(tmp_path, "2016-08-00", "El Chubut")
+    recorte(tmp_path, "2011-00-00", "Municipalidad de Trevelin", 0, formato="doc", fuente_url="http://web.archive.org/x", fecha_estimada=True)
+    items = {i.numero: i for i in scan.scan_numeros(tmp_path) if i.coleccion == "recortes"}
+    j = items["1954-11-26"]
+    assert (j.title, j.cabecera, j.year, j.month, j.day, len(j.src_pages)) == ("Jornada 1954-11-26", "Jornada", 1954, 11, 26, 2)
+    assert j.source_label == "Aporte de Meirion Griffiths"
+    c = items["2016-08-00"]
+    assert (c.title, c.month, c.day) == ("El Chubut 2016-08", 8, None)
+    assert as_record(c)["fecha"] == {"year": 2016, "inferred": False, "undated": False, "month": 8, "day": None}
+    t = items["2011-00-00"]
+    assert (t.title, t.formato, t.src_pages, t.year_inferred) == ("Municipalidad de Trevelin 2011", "doc", [], True)
+    assert as_record(t)["fecha"] == {"year": 2011, "inferred": True, "undated": False} and as_record(t)["cabecera"] == "Municipalidad de Trevelin"
+    assert t.src_path.endswith("numero.json")
+    derive(t, tmp_path, tmp_path / "media")  # no page images: nothing to make
+    assert (t.pages, t.thumb, t.page_paths, t.text_excerpt) == (0, None, [], None)
+    assert not (tmp_path / "media" / t.id).exists()
+
+
+def test_partial_dates_and_pageless_entries_are_checked(tmp_path):
+    assert numero.partes("1913-11-28-2") == (1913, 11, 28, 2)
+    assert numero.partes("2016-08-00", parcial=True) == (2016, 8, 0, 1)
+    for bad, parcial in (("2016-08-00", False), ("2011-00-05", True), ("2011-13-00", True), ("1913-02-30", False)):
+        with pytest.raises(ValueError):
+            numero.partes(bad, parcial)
+    # Y Drafod dates its issues to the day
+    f = issue(tmp_path, "1913-11-28", "a", 1)
+    d = json.loads((f / "numero.json").read_text())
+    (f / "numero.json").write_text(json.dumps(d | {"fecha": "1913-11-00", "numero": "1913-11-00"}))
+    with pytest.raises(ValueError):
+        numero.load(f)
+    # a web entry has no pages, and says where it is
+    w = recorte(tmp_path, "2006-00-00", "Vistas del Valle", 0, formato="web")
+    with pytest.raises(ValueError, match="needs its fuente_url"):
+        numero.load(w)
+    d = json.loads((w / "numero.json").read_text())
+    (w / "numero.json").write_text(json.dumps(d | {"fuente_url": "https://web.archive.org/x", "original": "original.html"}))
+    with pytest.raises(ValueError, match="original file missing"):
+        numero.load(w)
+    (w / "original.html").write_text("<p>x</p>")
+    assert numero.load(w)["formato"] == "web"
+    # an image entry needs its pages
+    i = recorte(tmp_path, "1969-10-28", "Jornada", 0)
+    with pytest.raises(ValueError, match="missing paginas"):
+        numero.load(i)

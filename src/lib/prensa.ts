@@ -114,7 +114,7 @@ export function anosDe(coleccion: string): { year: number; n: number }[] {
   return [...by].sort((a, b) => a[0] - b[0]).map(([year, n]) => ({ year, n }));
 }
 
-/** One year's issues by month (1–12, only months that have one), oldest first. */
+/** One year's issues by month (1–12, only months that have one), oldest first; entries with no known month (0) last. */
 export function porMes(coleccion: string, year: number): { month: number; numeros: Item[] }[] {
   const by = new Map<number, Item[]>();
   for (const i of numeros(coleccion)) {
@@ -122,7 +122,18 @@ export function porMes(coleccion: string, year: number): { month: number; numero
     const m = i.fecha.month ?? diaDe(i.numero!).month;
     by.set(m, [...(by.get(m) ?? []), i]);
   }
-  return [...by].sort((a, b) => a[0] - b[0]).map(([month, list]) => ({ month, numeros: list }));
+  return [...by].sort((a, b) => (a[0] || 13) - (b[0] || 13)).map(([month, list]) => ({ month, numeros: list }));
+}
+
+/** What an issue holds, for its card and its page: pages and articles read, or what is still pending. */
+export function resumenClave(pages: number, articulos: number): { key: string; vars: Record<string, number> } {
+  if (pages === 0) return { key: 'prensa.resumen_sin_paginas', vars: { articulos } };
+  return articulos ? { key: 'prensa.resumen', vars: { paginas: pages, articulos } } : { key: 'prensa.resumen_en_curso', vars: { paginas: pages } };
+}
+
+/** The ISO date of an issue as far as it is known ("1954-11-26", "2016-08", "2011"): for JSON-LD and the .md twin. */
+export function fechaIso(numero: string): string {
+  return numero.slice(0, 10).replace(/(-00)+$/, '');
 }
 
 /** A printed headline, tidied for a list: OCR leaves stray marks around it ("-I ADOLYGIAD. I"). */

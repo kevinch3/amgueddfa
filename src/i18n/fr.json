@@ -84,7 +84,8 @@
     "trevelin": "Eisteddfod de Trevelin",
     "otros": "Autres eisteddfodau",
     "mundo": "Eisteddfodau dans le monde",
-    "y-drafod": "Y Drafod"
+    "y-drafod": "Y Drafod",
+    "recortes": "Coupures de presse"
   },
   "festivales_cy": {
     "chubut": "Eisteddfod y Wladfa",
@@ -95,7 +96,8 @@
     "trevelin": "Eisteddfod Trevelin",
     "otros": "Eisteddfodau eraill",
     "mundo": "Eisteddfodau'r byd",
-    "y-drafod": "Y Drafod"
+    "y-drafod": "Y Drafod",
+    "recortes": "Toriadau o'r wasg"
   },
   "comun": {
     "n_documentos": "{n} documents",
@@ -1297,7 +1299,8 @@
     "titulo": "Presse",
     "lema": "Les journaux de la colonie galloise, numéro par numéro : les pages et le texte de chaque article.",
     "descripcion": {
-      "y-drafod": "Journal de la colonie galloise du Chubut, fondé en 1891. Voici les numéros de 1913 à 1919 que la Bibliothèque nationale du pays de Galles conserve en ligne."
+      "y-drafod": "Journal de la colonie galloise du Chubut, fondé en 1891. Voici les numéros de 1913 à 1919 que la Bibliothèque nationale du pays de Galles conserve en ligne.",
+      "recortes": "Articles sur les eisteddfodau parus dans divers journaux et sites d’information : l’image ou le texte de chaque coupure, avec son journal et sa date."
     },
     "un_numero": "1 numéro",
     "n_numeros": "{n} numéros",
@@ -1352,7 +1355,11 @@
     "sin_numeros": "aucun numéro",
     "en_curso": "Transcription en cours : pour l’instant, ce numéro se lit dans les images de ses pages.",
     "pagina_pendiente": "Page {n} : transcription en attente",
-    "resumen_en_curso": "{paginas} pages · transcription en cours"
+    "resumen_en_curso": "{paginas} pages · transcription en cours",
+    "sin_mes": "Mois inconnu",
+    "hacia": "vers {fecha}",
+    "resumen_sin_paginas": "Article en ligne : texte seul, sans image de page",
+    "restringido_ayuda": "Cette coupure peut contenir des données personnelles ou des droits que nous n’avons pas encore vérifiés ; son image et son texte ne sont donc pas affichés."
   },
   "mundo": {
     "intro": "Les eisteddfodau des communautés galloises hors de Patagonie, réunis par pays. Chaque festival a ses propres années et documents.",

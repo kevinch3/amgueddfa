@@ -35,6 +35,8 @@ class Item:
     day: int | None = None
     numero: str | None = None
     src_pages: list[str] = field(default_factory=list)
+    # The paper an entry of a many-paper collection («Recortes») is from, as printed.
+    cabecera: str | None = None
 
 
 def as_record(it: "Item") -> dict:
@@ -50,7 +52,7 @@ def as_record(it: "Item") -> dict:
                 out["fecha"] |= {"month": it.month, "day": it.day}
         elif k in ("year_inferred", "undated", "notes", "month", "day", "src_pages"):
             continue
-        elif k == "numero":
+        elif k in ("numero", "cabecera"):
             if v is not None:
                 out[k] = v
         else:

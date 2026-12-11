@@ -84,7 +84,8 @@
     "trevelin": "Eisteddfod de Trevelin",
     "otros": "Otros eisteddfodau",
     "mundo": "Eisteddfodau en el mundo",
-    "y-drafod": "Y Drafod"
+    "y-drafod": "Y Drafod",
+    "recortes": "Recortes de prensa"
   },
   "festivales_cy": {
     "chubut": "Eisteddfod y Wladfa",
@@ -95,7 +96,8 @@
     "trevelin": "Eisteddfod Trevelin",
     "otros": "Eisteddfodau eraill",
     "mundo": "Eisteddfodau'r byd",
-    "y-drafod": "Y Drafod"
+    "y-drafod": "Y Drafod",
+    "recortes": "Toriadau o'r wasg"
   },
   "comun": {
     "n_documentos": "{n} documentos",
@@ -1297,7 +1299,8 @@
     "titulo": "Prensa",
     "lema": "Los periódicos de la colonia galesa, número por número: las páginas y el texto de cada artículo.",
     "descripcion": {
-      "y-drafod": "Periódico de la colonia galesa del Chubut, fundado en 1891. Estos son los números de 1913 a 1919 que conserva en línea la Biblioteca Nacional de Gales."
+      "y-drafod": "Periódico de la colonia galesa del Chubut, fundado en 1891. Estos son los números de 1913 a 1919 que conserva en línea la Biblioteca Nacional de Gales.",
+      "recortes": "Notas sobre los eisteddfodau de distintos diarios y sitios de noticias: la imagen o el texto de cada recorte, con su diario y su fecha."
     },
     "un_numero": "1 número",
     "n_numeros": "{n} números",
@@ -1352,7 +1355,11 @@
     "sin_numeros": "sin números",
     "en_curso": "Transcripción en curso: por ahora, este número se lee en las imágenes de sus páginas.",
     "pagina_pendiente": "Página {n}: transcripción pendiente",
-    "resumen_en_curso": "{paginas} páginas · transcripción en curso"
+    "resumen_en_curso": "{paginas} páginas · transcripción en curso",
+    "sin_mes": "Sin mes conocido",
+    "hacia": "hacia {fecha}",
+    "resumen_sin_paginas": "Nota publicada en la web: solo texto, sin imagen de página",
+    "restringido_ayuda": "Este recorte puede tener datos personales o derechos que todavía no revisamos, por eso no mostramos su imagen ni su texto."
   },
   "mundo": {
     "intro": "Los eisteddfodau de las comunidades galesas fuera de la Patagonia, reunidos por país. Cada festival tiene sus propios años y documentos.",

@@ -84,7 +84,8 @@
     "trevelin": "Eisteddfod Trevelin",
     "otros": "Eisteddfodau eraill",
     "mundo": "Eisteddfodau'r byd",
-    "y-drafod": "Y Drafod"
+    "y-drafod": "Y Drafod",
+    "recortes": "Toriadau o'r wasg"
   },
   "festivales_cy": {
     "chubut": "Eisteddfod y Wladfa",
@@ -95,7 +96,8 @@
     "trevelin": "Eisteddfod Trevelin",
     "otros": "Eisteddfodau eraill",
     "mundo": "Eisteddfodau'r byd",
-    "y-drafod": "Y Drafod"
+    "y-drafod": "Y Drafod",
+    "recortes": "Toriadau o'r wasg"
   },
   "comun": {
     "n_documentos": "{n} o ddogfennau",
@@ -1297,7 +1299,8 @@
     "titulo": "Y wasg",
     "lema": "Papurau newydd y Wladfa Gymreig, rhifyn wrth rifyn: y tudalennau a thestun pob erthygl.",
     "descripcion": {
-      "y-drafod": "Papur newydd y Wladfa Gymreig yn Chubut, a sefydlwyd ym 1891. Dyma rifynnau 1913 i 1919 sydd ar-lein gan Lyfrgell Genedlaethol Cymru."
+      "y-drafod": "Papur newydd y Wladfa Gymreig yn Chubut, a sefydlwyd ym 1891. Dyma rifynnau 1913 i 1919 sydd ar-lein gan Lyfrgell Genedlaethol Cymru.",
+      "recortes": "Erthyglau am yr eisteddfodau o bapurau newydd a gwefannau newyddion amrywiol: delwedd neu destun pob toriad, gyda'i bapur a'i ddyddiad."
     },
     "un_numero": "1 rhifyn",
     "n_numeros": "{n} rhifyn",
@@ -1352,7 +1355,11 @@
     "sin_numeros": "dim rhifynnau",
     "en_curso": "Trawsgrifio ar y gweill: am y tro, darllenwch y rhifyn hwn yn lluniau ei dudalennau.",
     "pagina_pendiente": "Tudalen {n}: heb ei thrawsgrifio eto",
-    "resumen_en_curso": "{paginas} tudalen · trawsgrifio ar y gweill"
+    "resumen_en_curso": "{paginas} tudalen · trawsgrifio ar y gweill",
+    "sin_mes": "Mis anhysbys",
+    "hacia": "tua {fecha}",
+    "resumen_sin_paginas": "Erthygl ar y we: testun yn unig, heb ddelwedd o'r dudalen",
+    "restringido_ayuda": "Gall y toriad hwn gynnwys data personol neu hawliau nad ydym wedi'u hadolygu eto, felly nid ydym yn dangos ei ddelwedd na'i destun."
   },
   "mundo": {
     "intro": "Eisteddfodau'r cymunedau Cymreig y tu allan i Batagonia, fesul gwlad. Mae gan bob gŵyl ei blynyddoedd a'i dogfennau ei hun.",

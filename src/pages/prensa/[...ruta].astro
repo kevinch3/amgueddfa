@@ -8,7 +8,7 @@ import { numeros, thumbUrl } from '../../lib/catalog';
 import type { Coleccion } from '../../lib/colecciones';
 import { contentLang, intlLocales, t } from '../../lib/i18n';
 import { rootUrl, url } from '../../lib/paths';
-import { anosDe, conEisteddfod, diaDe, fechaCorta, legibles, mesNombre, porMes, prensaAbierta, textoDe, titular, titulares } from '../../lib/prensa';
+import { anosDe, conEisteddfod, diaDe, fechaCorta, legibles, mesNombre, porMes, prensaAbierta, resumenClave, textoDe, titular, titulares } from '../../lib/prensa';
 import { absUrl, breadcrumbJsonLd, ldGraph } from '../../lib/seo';
 
 export function getStaticPaths() {
@@ -139,19 +139,20 @@ const jsonLd = ldGraph(
       </ul>
       <ul class="pr-meses" aria-label={t('prensa.meses')}>
         {MESES.map((m) => <li>{conMes.has(m) ? <a href={`#mes-${m}`}>{mesNombre(m, locales, true)}</a> : <span class="muted">{mesNombre(m, locales, true)}</span>}</li>)}
+        {conMes.has(0) && <li><a href="#mes-0">{t('prensa.sin_mes')}</a></li>}
       </ul>
       {meses.map((m) => (
         <section class="pr-mes" aria-labelledby={`mes-${m.month}`}>
-          <h2 id={`mes-${m.month}`}>{mesNombre(m.month, locales)}</h2>
+          <h2 id={`mes-${m.month}`}>{m.month ? mesNombre(m.month, locales) : t('prensa.sin_mes')}</h2>
           <p class="muted small">{cuenta(m.cards.length)}</p>
           <ul class="pr-cards">
             {m.cards.map((c) => (
               <li class="pr-card">
                 {c.thumb ? <img src={c.thumb} alt="" width="92" height="140" loading="lazy" decoding="async" /> : <span class="pr-sin" aria-hidden="true"></span>}
                 <div>
-                  <h3><a href={url(`${col.id}/${c.item.numero}/`)}>{c.fecha}</a></h3>
+                  <h3><a href={url(`${col.id}/${c.item.numero}/`)}>{c.item.cabecera ? `${c.item.cabecera}, ${c.fecha}` : c.fecha}</a></h3>
                   {c.dia.nth > 1 && <p class="muted small">{t('prensa.otro_del_dia', { n: c.dia.nth })}</p>}
-                  <p class="muted small">{c.n > 0 ? t('prensa.resumen', { paginas: c.item.pages, articulos: c.n }) : t('prensa.resumen_en_curso', { paginas: c.item.pages })}</p>
+                  <p class="muted small">{t(resumenClave(c.item.pages, c.n).key, resumenClave(c.item.pages, c.n).vars)}</p>
                   {c.heads.length > 0 && <ul class="pr-heads">{c.heads.map((a) => <li lang={contentLang(a.lang)}><a href={`${url(`${col.id}/${c.item.numero}/`)}#a${a.n}`}>{titular(a.titulo)}</a></li>)}</ul>}
                   {c.eisteddfod && <p><span class="badge pr-eis">{t('prensa.con_eisteddfod')}</span></p>}
                 </div>

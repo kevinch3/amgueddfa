@@ -51,7 +51,7 @@ CEREMONY = {
     "gorsedd": re.compile(r"ceremonia\W+(?:\w+\W+){0,4}(gorsedd|gorse)\b", re.I),
 }
 CEREMONY_LABEL = {"corona": "Ceremonia de la Corona", "sillon": "Ceremonia del Sillón Bárdico",
-                  "medalla": "Ceremonia de la Medalla de Plata", "gorsedd": "Ceremonia de la Gorsedd"}
+                  "medalla": "Ceremonia de la Medalla de Plata", "gorsedd": "Ceremonia de Gorsedd"}
 STOP = set("para con por los las del una uno que sus este esta elección eleccion libre obra canción cancion "
            "hasta años anos voz solo a de la el y en o al hunanddewisiad agored".split())
 

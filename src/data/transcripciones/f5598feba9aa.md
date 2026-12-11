@@ -5,9 +5,9 @@
 - Cinta Azul al mejor solista, de los descendientes de Héctor y Sarah MacDonald · Rhuban Glas.
 - Excelencia musical, del Rotary Club Trelew.
 - Excelencia de recitación en castellano, del Museo Egidio Feruglio.
-- Excelencia de recitación en galés, de la Gorsedd Wladfa.
+- Excelencia de recitación en galés, de Gorsedd Wladfa.
 - Distinción especial a la mejor interpretación de música coral argentina, de ADICORA.
-- Premios de las competencias en galés, de los miembros de la Gorsedd y Wladfa.
+- Premios de las competencias en galés, de los miembros de Gorsedd y Wladfa.
 ## Literatura · Llenyddiaeth
 ### Poesía · Barddoniaeth: yn Gymraeg
 1. Cadair yr Eisteddfod (rhyngwladol): cerdd ar y testun «Myfyrio».

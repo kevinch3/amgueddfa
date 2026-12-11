@@ -239,3 +239,48 @@ def test_other_errors_are_not_slept_on():
 
     with pytest.raises(T.ModelError):
         T.preguntar(pedir, "x", dormir=lambda s: pytest.fail("slept"))
+
+
+# Machine text that is mostly noise: judged against its real words only (maintainer, 2026-12-11).
+
+RUIDO = " ".join(f"x{c}q j7f lf r" for c in "abcdefghijklmnop")  # 64 fragments nobody printed
+
+
+def test_a_reading_of_noisy_machine_text_is_judged_against_its_real_words():
+    lex = set(checker.words(OCR))
+    noisy = Articulo(1, "Ad", RUIDO + " " + OCR)  # about 40% real words
+    j = checker.revisar([noisy], reply((1, "Ad", [GOOD])), lex)[0]
+    assert j.ok and j.ruido and 0.9 < j.largo < 1.1 and j.parecido > 0.9
+    # garbled words are lost from the known ones: a reading longer than them still passes
+    longer = checker.revisar([noisy], reply((1, "Ad", [GOOD + " " + GOOD[:120]])), lex)[0]
+    assert longer.ok and longer.largo > 1.2
+
+
+def test_noisy_machine_text_still_holds_a_reading_that_is_not_the_article():
+    lex = set(checker.words(OCR))
+    noisy = Articulo(1, "Ad", RUIDO + " " + OCR)
+    short = checker.revisar([noisy], reply((1, "Ad", [" ".join(OCR.split()[:12])])), lex)[0]
+    other = checker.revisar([noisy], reply((1, "Ad", ["Gwerthir ceffylau a gwartheg rhad iawn yn y siop " * 3])), lex)[0]
+    assert not short.ok and "length" in short.motivo
+    assert not other.ok
+
+
+def test_clean_machine_text_is_judged_as_before():
+    lex = set(checker.words(OCR))
+    j = checker.revisar([Articulo(2, "b", OCR)], reply((2, "B", ["Dim ond hyn."])), lex)[0]
+    assert not j.ok and not j.ruido and "length" in j.motivo
+
+
+def test_a_held_article_is_judged_again_from_the_newest_reading_of_its_page(tmp_path):
+    folder, textos = issue(tmp_path)
+    pg2 = T.paginas(folder, textos)[1]
+    work = tmp_path / "work"
+    assert T.ultima(pg2, work) is None
+    d = work / "y-drafod" / "1913-11-28" / "p02"
+    d.mkdir(parents=True)
+    (d / "respuesta-viejo.json").write_text(json.dumps(reply((2, "", ["vieja"]))), encoding="utf-8")
+    nueva = d / "respuesta-nuevo.json"
+    nueva.write_text(json.dumps(reply((2, "", ["nueva"]))), encoding="utf-8")
+    import os
+    os.utime(nueva, (2_000_000_000, 2_000_000_000))
+    assert T.ultima(pg2, work)["articulos"][0]["parrafos"] == ["nueva"]

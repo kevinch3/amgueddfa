@@ -62,6 +62,8 @@ stay out of Pagefind: saves ~305 files and keeps Spanish stemming off Welsh text
 **The 14 articles already on Chubut pages stay there** (winners and programa
 transcriptions hang on them). Their issue's article section links to the edition, and the
 Chubut item links to the issue page.
+*Reversed 2026-12-11 (maintainer): the 14 copies left the archive; each stands in its edition
+as a reference to its press page (`src/data/movidos.json`, docs/reglas.md «A press collection»).*
 
 **Transcription = re-read from the image, OCR as a hint.** Faithful Welsh, original
 spelling, names as printed, `[ilegible]`, notes block: the `programa-transcription`

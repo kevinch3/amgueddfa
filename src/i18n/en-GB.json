@@ -170,7 +170,8 @@
     "ganadores_ver": "Winners: {titulo}",
     "ganadores_ayuda": "Transcription of the list of winners. The original document is not public yet.",
     "transcripcion_aporte": "Contributor's transcription: {titulo}",
-    "transcripcion_documento": "See the document"
+    "transcripcion_documento": "See the document",
+    "transcripcion_en_prensa": "See the page in the newspaper"
   },
   "item": {
     "restringido": "Available after review",
@@ -1201,6 +1202,7 @@
     },
     "con_transcripcion": "with transcript",
     "ficha": "See the record",
+    "en_prensa": "See the page in the newspaper",
     "leer_transcripcion": "Transcript"
   },
   "fuentes": {

@@ -6,6 +6,7 @@ import { factDisplay, forEdition, sortFacts, type Contribution } from '../../../
 import { t } from '../../../lib/i18n';
 import { editionMarkdown } from '../../../lib/markdown';
 import { url } from '../../../lib/paths';
+import { itemHref } from '../../../lib/enlace';
 import { absUrl } from '../../../lib/seo';
 import { byTitle, stateLabel } from '../../../lib/site';
 import { transcriptionDoc } from '../../../lib/transcripciones';
@@ -32,7 +33,7 @@ export const GET: APIRoute = ({ params }) => {
     return { label, value, fuente: fuente ? `fuente: ${fuente}` : null, by: c.display_name ? `aportó ${c.display_name}` : '' };
   });
   const docs = editionItems(slug, year).filter((i) => isPublic(i)).sort(byTitle).map((i) => ({
-    title: i.title, tipo: t(`categorias.${i.tipo}`), url: absUrl(url(`item/${i.id}/`)), transcribed: transcriptionDoc(i.id) !== null,
+    title: i.title, tipo: t(`categorias.${i.tipo}`), url: absUrl(itemHref(i)), transcribed: transcriptionDoc(i.id) !== null,
   }));
   const body = editionMarkdown({
     name: fest.name, coleccion: slug, year, url: absUrl(url(`${slug}/${year}/`)), status, estado: state,

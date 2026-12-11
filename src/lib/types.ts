@@ -52,4 +52,9 @@ export interface Item {
   page_size?: [number, number] | null;
   text_excerpt: string | null;
   table: Record<string, unknown>[] | null;
+  /**
+   * A reference: a document that moved to the press (src/data/movidos.json) and still stands in its
+   * edition, pointing at its page there. It has no /item/ page of its own (lib/referencias.ts).
+   */
+  prensa?: { coleccion: string; numero: string; pagina: number; articulo: number | null };
 }

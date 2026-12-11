@@ -6,8 +6,9 @@ import type { Item } from './types';
 
 export type MediaKind = 'foto' | 'prensa';
 
-/** "foto" or "prensa" by the item's archive folder; null for anything else. */
-export function mediaKind(item: Pick<Item, 'src_path'>): MediaKind | null {
+/** "foto" or "prensa" by the item's archive folder; null for anything else. A reference to a press page filed as «otros» is press. */
+export function mediaKind(item: Pick<Item, 'src_path' | 'prensa' | 'tipo'>): MediaKind | null {
+  if (item.prensa) return item.tipo === 'otros' ? 'prensa' : null;
   const folder = item.src_path.split('/').at(-2);
   return folder === 'Fotos' ? 'foto' : folder === 'Prensa' ? 'prensa' : null;
 }

@@ -6,6 +6,7 @@ import {
   approveUpload,
   approveVideoText,
   creditOptions,
+  enterSubmits,
   gapChoice,
   gapOverride,
   groupQueue,
@@ -24,6 +25,7 @@ import {
   releaseItem,
   restrictedPreview,
   reviewFlags,
+  saidLine,
   searchUsers,
   signedUrl,
   textOnly,
@@ -37,7 +39,7 @@ import {
   type ReviewFlags,
 } from '../lib/admin';
 import { currentProfile } from '../lib/auth';
-import type { Kind } from '../lib/contrib';
+import { errorText, type Kind, type Vars } from '../lib/contrib';
 import { changeHeadText, isCambio, keptCambios, unreadable, videoCardRows, type VideoCardRow } from '../lib/admin-video-card';
 import { lineIdioma } from '../lib/transcript-draft';
 import {
@@ -294,8 +296,8 @@ function card(c: Pending, done: (key: string) => void): HTMLLIElement {
     // Programa: the admin confirms what the contributor said (complete / cover).
     flags = reviewFlags(c);
     if (flags) {
-      const said = String(c.payload?.alcance ?? '');
-      if (said) li.append(el('p', { class: 'muted small' }, t('admin.dijo', { alcance: t(`contrib.alcances.${said}`) })));
+      const said = saidLine(c);
+      if (said) li.append(el('p', { class: 'muted small' }, said));
       const f = flags;
       for (const [key, label] of [['complete', 'admin.completo'], ['tapa', 'admin.es_tapa']] as const) {
         const fid = `${key}-${c.id}`;
@@ -882,7 +884,7 @@ async function setupCargar(): Promise<void> {
   const who = $('a-acreditar') as HTMLSelectElement;
   const fest = $('a-coleccion') as HTMLSelectElement;
   const year = $('a-year') as HTMLInputElement;
-  const say = (key: string | null) => show(msg, key ? t(key) : '');
+  const say = (key: string | null, o: { vars?: Vars; index?: number } = {}) => show(msg, key ? errorText(key, o) : '');
   const editor = mountFactEditor($('apanel-cargar'), { prefix: 'a', yearInput: year, say, max: ADMIN_MAX_FACTS });
 
   const [me, users] = await Promise.all([currentProfile().catch(() => null), searchUsers('')]);
@@ -893,6 +895,10 @@ async function setupCargar(): Promise<void> {
   }));
   if (users.offline) say('estado.sin_conexion');
 
+  // Enter in a field would publish without review: only «Publicar» does (#13).
+  $('a-cargar').addEventListener('keydown', (ev) => {
+    if (enterSubmits(ev)) ev.preventDefault();
+  });
   $('a-cargar').addEventListener('submit', async (ev) => {
     ev.preventDefault();
     const btn = $('a-publicar') as HTMLButtonElement;
@@ -900,14 +906,12 @@ async function setupCargar(): Promise<void> {
     const y = Number(year.value);
     if (!fest.value || !Number.isInteger(y) || y < desdeDe(fest.value) || y > new Date().getFullYear()) return say('contrib.error.edicion');
     const c = editor.collect();
-    if ('error' in c) return say(c.error);
+    if ('error' in c) return say(c.error, c);
     btn.disabled = true;
     show(msg, t('admin.procesando'));
     const r = await adminAddFacts(who.value, fest.value as FestivalSlug, y, c.facts, c.fuente);
     btn.disabled = false;
-    if (!r.ok) {
-      return show(msg, r.index !== undefined ? t('contrib.dato_n', { n: r.index + 1, error: t(r.key) }) : t(r.key));
-    }
+    if (!r.ok) return show(msg, errorText(r.key, r));
     editor.reset();
     msg.hidden = false;
     msg.textContent = t('admin.publicados', { n: c.facts.length });

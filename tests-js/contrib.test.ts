@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { approvedForEdition, approvedNotes, isoFromParts, longDate, mergeApproved, ownPending, pendingView, sourceLine, splitFuente, submit, submitFacts, validate, type Contribution } from '../src/lib/contrib';
+import { approvedForEdition, approvedNotes, errorText, isoFromParts, longDate, mergeApproved, ownPending, pendingView, sourceLine, splitFuente, submit, submitFacts, validate, type Contribution } from '../src/lib/contrib';
 import { t } from '../src/lib/i18n';
 
 const MB = 1024 * 1024;
@@ -352,11 +352,22 @@ describe('submitFacts', () => {
       .toEqual({ ok: false, key: 'contrib.error.fecha', index: 1 });
     expect(await submitFacts('chubut', 1937, [], '', fakeClient().client)).toEqual({ ok: false, key: 'contrib.error.campo' });
     expect(await submitFacts('chubut', 1937, Array(16).fill({ field: 'venue', value: 'X' }), '', fakeClient().client))
-      .toEqual({ ok: false, key: 'contrib.error.demasiados' });
+      .toEqual({ ok: false, key: 'contrib.error.demasiados', vars: { max: 15 } });
     expect(await submitFacts('chubut', 1937, [{ field: 'venue', value: 'X' }], '', fakeClient({ insertError: { message: 'daily_limit' } }).client))
       .toEqual({ ok: false, key: 'contrib.error.limite' });
     expect(await submitFacts('chubut', 1937, [{ field: 'venue', value: 'X' }], '', fakeClient({ uid: null }).client))
       .toEqual({ ok: false, key: 'contrib.error.sesion' });
+  });
+});
+
+describe('errorText', () => {
+  it('fills in the limit it is given (#7)', () => {
+    expect(errorText('contrib.error.demasiados', { vars: { max: 50 } })).toBe('Podés mandar hasta 50 datos por vez.');
+    expect(errorText('contrib.error.demasiados', { vars: { max: 15 } })).toBe('Podés mandar hasta 15 datos por vez.');
+  });
+  it('names the fact of a batch it is about', () => {
+    expect(errorText('contrib.error.fecha', { index: 2 })).toBe('Dato 3: Revisá la fecha: tiene que ser un día que exista.');
+    expect(errorText('contrib.error.campo')).toBe('Elegí qué dato vas a cargar.');
   });
 });
 

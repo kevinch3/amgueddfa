@@ -7,8 +7,12 @@
 import { FACT_FIELDS, FUENTE_MAX } from '../lib/contrib';
 import { intlLocales, t } from '../lib/i18n';
 
-interface Props { prefix: string }
-const { prefix: p } = Astro.props;
+interface Props {
+  prefix: string;
+  /** A control that empties the Fuente, which outlives a batch (admin "Cargar datos", #13). */
+  limpiarFuente?: boolean;
+}
+const { prefix: p, limpiarFuente = false } = Astro.props;
 // Month names spelled out, so the date never depends on the browser's day/month order.
 const MONTHS = Array.from({ length: 12 }, (_, i) => new Date(Date.UTC(2000, i, 15)).toLocaleDateString(intlLocales(), { month: 'long', timeZone: 'UTC' }));
 ---
@@ -71,6 +75,7 @@ const MONTHS = Array.from({ length: 12 }, (_, i) => new Date(Date.UTC(2000, i, 1
   <div class="campo">
     <label for={`${p}-fuente`}>{t('contrib.fuente_label')}</label>
     <input id={`${p}-fuente`} name="fuente" toolparamdescription="Where the fact comes from: a book, newspaper or person (optional, shown with the fact)." type="text" maxlength={FUENTE_MAX} aria-describedby={`${p}-fuente-ayuda`} />
+    {limpiarFuente && <button type="button" class="btn-link" id={`${p}-fuente-limpiar`}>{t('contrib.fuente_borrar')}</button>}
     <p id={`${p}-fuente-ayuda`} class="muted small">{t('contrib.fuente_ayuda')}</p>
   </div>
 </div>

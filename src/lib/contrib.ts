@@ -7,7 +7,9 @@ import type { Cambio } from './video-corrections';
 import { DOC_TIPOS, FESTIVAL_IDS, VIDEO_TEXT_FESTIVALS, YEAR_MIN, yearMax } from './colecciones';
 
 export type Kind = 'upload' | 'fact' | 'tag' | 'transcription' | 'memory' | 'report' | 'note' | 'video_text';
-export type Result = { ok: true } | { ok: false; key: string };
+/** Values for a message's {placeholders}, as t() takes them. */
+export type Vars = Record<string, string | number>;
+export type Result = { ok: true } | { ok: false; key: string; vars?: Vars };
 export type Validation = { ok: true; payload: Record<string, unknown> } | { ok: false; key: string };
 
 /** A row of the `public_contributions` view (also the shape of data/approved/contributions.json). */
@@ -316,6 +318,15 @@ function signedInUid(client: SupabaseClient) {
 export const MAX_FACTS = 15;
 
 /**
+ * A failure in words: its {vars} filled in (the limit of "too many facts", #7), and
+ * "Dato 3: …" when it is about one fact of a batch (`index`, from 0).
+ */
+export function errorText(key: string, o: { vars?: Vars; index?: number } = {}): string {
+  const s = t(key, o.vars);
+  return o.index === undefined ? s : t('contrib.dato_n', { n: o.index + 1, error: s });
+}
+
+/**
  * Send several facts of one edition as pending rows in a single insert (all or
  * nothing, e.g. at the daily limit). They share the optional fuente and, when
  * more than one, a `lote` id so the admin queue can review them together.
@@ -329,7 +340,7 @@ export async function submitFacts(
   client: SupabaseClient | null = getClient(),
 ): Promise<Result & { index?: number }> {
   if (!facts.length) return fail('campo');
-  if (facts.length > MAX_FACTS) return fail('demasiados');
+  if (facts.length > MAX_FACTS) return { ok: false, key: 'contrib.error.demasiados', vars: { max: MAX_FACTS } };
   const payloads: Record<string, unknown>[] = [];
   for (const [index, f] of facts.entries()) {
     const v = validate('fact', { ...f, fuente });

@@ -3,6 +3,7 @@ import {
   adminAddFacts,
   approve,
   creditOptions,
+  enterSubmits,
   groupState,
   approveAll,
   approveUpload,
@@ -18,9 +19,11 @@ import {
   restrictedPreview,
   reportAction,
   reviewFlags,
+  saidLine,
   searchUsers,
   type Pending,
 } from '../src/lib/admin';
+import { DEFAULT_LOCALE, LOCALES, setLocale, t } from '../src/lib/i18n';
 
 const catalog = editionKeys([
   { coleccion: 'chubut', year: 1990, tipo: 'programa' },
@@ -124,6 +127,37 @@ describe('reviewFlags', () => {
     expect(reviewFlags(p({ tipo: 'programa', alcance: 'parcial' }))).toEqual({ complete: false, tapa: false });
     expect(reviewFlags(p({ tipo: 'programa' }))).toEqual({ complete: false, tapa: false });
     expect(reviewFlags(p({ tipo: 'bases' }))).toBeNull();
+  });
+});
+
+describe('enterSubmits (#13)', () => {
+  const press = (key: string, tagName: string, type: string, isComposing = false) => ({ key, isComposing, target: { tagName, type } });
+  it('Enter in a field would publish the form on its own (implicit submission)', () => {
+    expect(enterSubmits(press('Enter', 'INPUT', 'text'))).toBe(true);
+    expect(enterSubmits(press('Enter', 'INPUT', 'number'))).toBe(true);
+    expect(enterSubmits(press('Enter', 'INPUT', 'radio'))).toBe(true);
+  });
+  it('a new line in a textarea, a press on a button or a menu, other keys and IME input do not', () => {
+    expect(enterSubmits(press('Enter', 'TEXTAREA', 'textarea'))).toBe(false);
+    expect(enterSubmits(press('Enter', 'BUTTON', 'submit'))).toBe(false);
+    expect(enterSubmits(press('Enter', 'INPUT', 'submit'))).toBe(false);
+    expect(enterSubmits(press('Enter', 'INPUT', 'button'))).toBe(false);
+    expect(enterSubmits(press('Enter', 'SELECT', 'select-one'))).toBe(false);
+    expect(enterSubmits(press('a', 'INPUT', 'text'))).toBe(false);
+    expect(enterSubmits(press('Enter', 'INPUT', 'text', true))).toBe(false);
+    expect(enterSubmits({ key: 'Enter', target: null })).toBe(false);
+  });
+});
+
+describe('saidLine (#6)', () => {
+  const p = (alcance: unknown): Pending => ({ ...upload, payload: { storage_path: 'u1/x.jpg', tipo: 'programa', alcance } });
+  it('says in words what the contributor chose', () => {
+    expect(saidLine(p('tapa'))).toBe('Según quien lo subió: Solo la tapa');
+  });
+  it('says nothing for a value the form never sends, never a raw key', () => {
+    expect(saidLine(p('todo'))).toBeNull();
+    expect(saidLine(p(''))).toBeNull();
+    expect(saidLine(p(undefined))).toBeNull();
   });
 });
 
@@ -530,11 +564,41 @@ describe('adminAddFacts', () => {
     expect(await adminAddFacts(U, 'chubut', 1937, [{ field: 'venue', value: 'X' }, { field: 'start_date', value: '1937-02-30' }], '', client))
       .toEqual({ ok: false, key: 'contrib.error.fecha', index: 1 });
     expect(await adminAddFacts(U, 'chubut', 1937, [], '', client)).toEqual({ ok: false, key: 'contrib.error.campo' });
-    expect(await adminAddFacts(U, 'chubut', 1937, Array(51).fill({ field: 'venue', value: 'X' }), '', client)).toEqual({ ok: false, key: 'contrib.error.demasiados' });
+    expect(await adminAddFacts(U, 'chubut', 1937, Array(51).fill({ field: 'venue', value: 'X' }), '', client))
+      .toEqual({ ok: false, key: 'contrib.error.demasiados', vars: { max: 50 } });
     expect(calls).toHaveLength(0);
     expect(await adminAddFacts(U, 'chubut', 1937, [{ field: 'venue', value: 'X' }], '', rpcClient({ message: 'not_admin' }).client))
       .toEqual({ ok: false, key: 'admin.error.no_admin' });
     expect(await adminAddFacts('', 'chubut', 1937, [{ field: 'venue', value: 'X' }], '', client)).toEqual({ ok: false, key: 'admin.error.acreditar' });
+  });
+
+  it('the limit message names the admin limit, 50, in every language (#7)', async () => {
+    const r = await adminAddFacts(U, 'chubut', 1937, Array(51).fill({ field: 'venue', value: 'X' }), '', rpcClient().client);
+    if (r.ok) throw new Error('51 facts were accepted');
+    try {
+      for (const l of LOCALES) {
+        setLocale(l);
+        expect(t(r.key, r.vars), l).toContain('50');
+        expect(t(r.key, r.vars), l).not.toContain('15');
+      }
+    } finally {
+      setLocale(DEFAULT_LOCALE);
+    }
+  });
+
+  it('crediting a profile that does not exist says so, not «sin conexión» (#10)', async () => {
+    const one = [{ field: 'venue', value: 'X' }];
+    // PostgREST's error for a foreign-key violation inside the rpc.
+    const fk = {
+      code: '23503',
+      message: 'insert or update on table "contributions" violates foreign key constraint "contributions_user_id_fkey"',
+      details: 'Key (user_id)=(aea0d3f8-855c-41dc-82bf-b43f84696f82) is not present in table "profiles".',
+    };
+    const r = await adminAddFacts(U, 'chubut', 1937, one, '', rpcClient(fk).client);
+    expect(r).toEqual({ ok: false, key: 'admin.error.no_existe' });
+    expect(await adminAddFacts(U, 'chubut', 1937, one, '', rpcClient({ code: '23503', message: '' }).client)).toEqual(r);
+    expect(await adminAddFacts(U, 'chubut', 1937, one, '', rpcClient({ message: fk.message }).client)).toEqual(r);
+    expect(t('admin.error.no_existe')).not.toBe(t('estado.sin_conexion'));
   });
 });
 

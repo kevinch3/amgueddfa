@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { uuid, validate, type Kind } from './contrib';
+import { ALCANCES, uuid, validate, type Kind, type Vars } from './contrib';
 import { makePages } from './derive';
 import { liveQuery } from './live';
 import { t } from './i18n';
@@ -9,7 +9,7 @@ import { reanchoredCambios, type ApprovedVideoText, type Eleccion, type Motivo }
 import { isCambio } from './admin-video-card';
 import type { Cambio } from './video-corrections';
 
-export type Result = { ok: true } | { ok: false; key: string };
+export type Result = { ok: true } | { ok: false; key: string; vars?: Vars };
 
 /** A contribution row as an admin reads it from `contributions`. */
 export interface Pending {
@@ -103,8 +103,10 @@ export function recordApprovedUpload(c: Pending, ctx: GapCtx, choices: GapChoice
 }
 
 /** rpc error → es-AR message key. */
-export function mapRpcError(e: { message?: string } | null | undefined): Result {
+export function mapRpcError(e: { message?: string; code?: string } | null | undefined): Result {
   const m = e?.message ?? '';
+  // A row it points at is gone, e.g. "Cargar datos" credited to a profile that does not exist (#10).
+  if (e?.code === '23503' || m.includes('foreign key')) return { ok: false, key: 'admin.error.no_existe' };
   if (m.includes('not_pending')) return { ok: false, key: 'admin.error.ya_revisado' };
   if (m.includes('not_approved')) return { ok: false, key: 'admin.error.no_aprobada' };
   if (m.includes('not_admin') || m.includes('forbidden')) return { ok: false, key: 'admin.error.no_admin' };
@@ -195,6 +197,16 @@ export function reviewFlags(c: Pending): ReviewFlags | null {
   if (c.payload?.tipo !== 'programa') return null;
   const alcance = c.payload?.alcance;
   return { complete: alcance === 'completo', tapa: alcance === 'tapa' };
+}
+
+/**
+ * "Según quien lo subió: …", what the contributor said a programa upload is; null for a value
+ * the form never sends (a direct insert), which would otherwise show a raw message key (#6).
+ */
+export function saidLine(c: Pending): string | null {
+  const said = String(c.payload?.alcance ?? '');
+  if (!(ALCANCES as readonly string[]).includes(said)) return null;
+  return t('admin.dijo', { alcance: t(`contrib.alcances.${said}`) });
 }
 
 export interface UploadOpts {
@@ -569,6 +581,19 @@ export async function searchUsers(q: string, client: SupabaseClient | null = get
 /** Most facts an admin may publish in one go. */
 export const ADMIN_MAX_FACTS = 50;
 
+/** Input types that Enter presses like a button instead of submitting the form. */
+const PRESSED = new Set(['button', 'submit', 'reset', 'image']);
+
+/**
+ * True when a key press would submit "Cargar datos" on its own: Enter in one of its fields
+ * (implicit submission). That publishes without review, so only «Publicar» may (#13).
+ * Enter in a textarea (a new line), on a button or while an IME is composing is left alone.
+ */
+export function enterSubmits(ev: { key: string; isComposing?: boolean; target: EventTarget | { tagName?: string; type?: string } | null }): boolean {
+  const el = ev.target as { tagName?: string; type?: string } | null;
+  return ev.key === 'Enter' && !ev.isComposing && el?.tagName === 'INPUT' && !PRESSED.has(el.type ?? '');
+}
+
 /**
  * Publish facts straight away (no review), credited to `target`, who gets the
  * points and badges. Validated like a contribution; a failing fact is reported
@@ -584,7 +609,7 @@ export async function adminAddFacts(
 ): Promise<Result & { index?: number; points?: number }> {
   if (!target) return { ok: false, key: 'admin.error.acreditar' };
   if (!facts.length) return { ok: false, key: 'contrib.error.campo' };
-  if (facts.length > ADMIN_MAX_FACTS) return { ok: false, key: 'contrib.error.demasiados' };
+  if (facts.length > ADMIN_MAX_FACTS) return { ok: false, key: 'contrib.error.demasiados', vars: { max: ADMIN_MAX_FACTS } };
   const payloads: Record<string, unknown>[] = [];
   for (const [index, f] of facts.entries()) {
     const v = validate('fact', { ...f, fuente });

@@ -4,6 +4,7 @@
  * library in this project).
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { errorText } from '../src/lib/contrib';
 import { mountFactEditor } from '../src/scripts/fact-editor';
 
 type Listener = (ev: { type: string; target: El; preventDefault(): void }) => void;
@@ -160,5 +161,39 @@ describe('fact editor: the list limit', () => {
     expect($('lista').children).toHaveLength(3);
     expect($('agregar-error').hidden).toBe(false);
     expect($('agregar-error').textContent).toBe('Podés mandar hasta 3 datos por vez.');
+  });
+
+  it('a full list blocks the editor and says why, until a fact is removed (#8)', () => {
+    const { $, add } = mount(2);
+    add('Trelew');
+    add('Gaiman');
+    expect([$('field').disabled, $('value').disabled, $('agregar').disabled]).toEqual([true, true, true]);
+    expect($('agregar-error').hidden).toBe(false);
+    expect($('agregar-error').textContent).toBe('Podés mandar hasta 2 datos por vez.');
+
+    $('lista').children[0].children[0].click(); // «Quitar» on the first fact
+    expect($('lista').children).toHaveLength(1);
+    expect([$('field').disabled, $('value').disabled, $('agregar').disabled]).toEqual([false, false, false]);
+    expect($('agregar-error').hidden).toBe(true);
+  });
+
+  it('a fact in the editor beyond a full list is refused with its position, not sent (#8)', () => {
+    const { editor, fill, add } = mount(2);
+    add('Trelew');
+    add('Gaiman');
+    fill('Dolavon');
+    const c = editor.collect();
+    expect(c).toEqual({ error: 'contrib.error.demasiados', vars: { max: 2 }, index: 2 });
+    if (!('error' in c)) throw new Error('collected');
+    expect(errorText(c.error, c)).toBe('Dato 3: Podés mandar hasta 2 datos por vez.');
+  });
+
+  it('collects the list plus the fact in the editor while there is room', () => {
+    const { editor, $, fill, add } = mount(2);
+    add('Trelew');
+    fill('Gaiman');
+    $('fuente').value = 'Libro';
+    const venue = (value: string) => ({ field: 'venue', value, numero: '', descripcion: '', categoria: '', idioma: '' });
+    expect(editor.collect()).toEqual({ facts: [venue('Trelew'), venue('Gaiman')], fuente: 'Libro' });
   });
 });

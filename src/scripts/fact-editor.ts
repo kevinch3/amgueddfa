@@ -6,7 +6,8 @@
 import { factDisplay, isoFromParts, longDate, MAX_FACTS, validate, type Contribution, type Vars } from '../lib/contrib';
 import { t } from '../lib/i18n';
 
-export type Collected = { facts: Record<string, unknown>[]; fuente: string } | { error: string };
+/** What to send, or why not: an error that is about one fact carries its position (`index`, from 0). */
+export type Collected = { facts: Record<string, unknown>[]; fuente: string } | { error: string; vars?: Vars; index?: number };
 
 export interface FactEditor {
   /** The listed facts plus the one in the editor (when a field is chosen), and the Fuente. */
@@ -31,6 +32,7 @@ export function mountFactEditor(
   const listBox = $<HTMLDivElement>('lista-box');
   const listTitle = $<HTMLHeadingElement>('lista-titulo');
   const listEl = $<HTMLOListElement>('lista');
+  const agregar = $<HTMLButtonElement>('agregar');
   // "+ Agregar" errors show under the button: the form's message line can be off-screen on phones (#14).
   const addError = $<HTMLParagraphElement>('agregar-error');
   const sayAdd = (key: string | null, vars?: Vars): void => {
@@ -77,7 +79,15 @@ export function mountFactEditor(
     syncField();
   }
 
+  /** A full list blocks the editor, saying why, so no fact is left in it that cannot be sent (#8). */
+  function syncRoom(): void {
+    const full = list.length >= max;
+    for (const el of [field, agregar, ...root.querySelectorAll<HTMLInputElement>('[data-for] input, [data-for] select')]) el.disabled = full;
+    sayAdd(full ? 'contrib.error.demasiados' : null, { max });
+  }
+
   function renderList(): void {
+    syncRoom();
     listEl.replaceChildren();
     listBox.hidden = list.length === 0;
     listTitle.textContent = t('contrib.lista_titulo', { n: list.length });
@@ -100,18 +110,18 @@ export function mountFactEditor(
     });
   }
 
-  $<HTMLButtonElement>('agregar').addEventListener('click', () => {
+  agregar.addEventListener('click', () => {
     opts.say(null);
     sayAdd(null);
-    if (!field.value) return sayAdd('contrib.error.campo');
     if (list.length >= max) return sayAdd('contrib.error.demasiados', { max });
+    if (!field.value) return sayAdd('contrib.error.campo');
     const fact = readFact();
     const v = validate('fact', fact);
     if (!v.ok) return sayAdd(v.key);
     list.push(fact);
     renderList();
     clearEditor();
-    field.focus();
+    (field.disabled ? fuente : field).focus();
   });
 
   field.addEventListener('change', syncField);
@@ -125,7 +135,11 @@ export function mountFactEditor(
   return {
     collect(): Collected {
       const facts = [...list];
-      if (field.value) facts.push(readFact());
+      if (field.value) {
+        // No room for the fact in the editor: say which one is over the limit (#8).
+        if (list.length >= max) return { error: 'contrib.error.demasiados', vars: { max }, index: list.length };
+        facts.push(readFact());
+      }
       if (!facts.length) return { error: 'contrib.error.campo' };
       return { facts, fuente: fuente.value };
     },

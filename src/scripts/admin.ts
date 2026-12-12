@@ -38,7 +38,7 @@ import {
   type ReviewFlags,
 } from '../lib/admin';
 import { currentProfile } from '../lib/auth';
-import { errorText, type Kind } from '../lib/contrib';
+import { errorText, type Kind, type Vars } from '../lib/contrib';
 import { changeHeadText, isCambio, keptCambios, unreadable, videoCardRows, type VideoCardRow } from '../lib/admin-video-card';
 import { lineIdioma } from '../lib/transcript-draft';
 import {
@@ -883,7 +883,7 @@ async function setupCargar(): Promise<void> {
   const who = $('a-acreditar') as HTMLSelectElement;
   const fest = $('a-coleccion') as HTMLSelectElement;
   const year = $('a-year') as HTMLInputElement;
-  const say = (key: string | null) => show(msg, key ? t(key) : '');
+  const say = (key: string | null, o: { vars?: Vars; index?: number } = {}) => show(msg, key ? errorText(key, o) : '');
   const editor = mountFactEditor($('apanel-cargar'), { prefix: 'a', yearInput: year, say, max: ADMIN_MAX_FACTS });
 
   const [me, users] = await Promise.all([currentProfile().catch(() => null), searchUsers('')]);
@@ -901,7 +901,7 @@ async function setupCargar(): Promise<void> {
     const y = Number(year.value);
     if (!fest.value || !Number.isInteger(y) || y < desdeDe(fest.value) || y > new Date().getFullYear()) return say('contrib.error.edicion');
     const c = editor.collect();
-    if ('error' in c) return say(c.error);
+    if ('error' in c) return say(c.error, c);
     btn.disabled = true;
     show(msg, t('admin.procesando'));
     const r = await adminAddFacts(who.value, fest.value as FestivalSlug, y, c.facts, c.fuente);

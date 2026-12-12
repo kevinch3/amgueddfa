@@ -259,7 +259,7 @@ const firsts = Object.fromEntries(festivals().map((f) => [f.slug, yearRange(f.sl
       let collected: ReturnType<typeof facts.collect> | null = null;
       if (kind === 'fact') {
         collected = facts.collect();
-        if ('error' in collected) return say(collected.error);
+        if ('error' in collected) return say(collected.error, collected);
       }
       btn.disabled = true;
       btn.textContent = t('contrib.enviando');

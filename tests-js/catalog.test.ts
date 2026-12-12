@@ -2,7 +2,7 @@ import type { Fecha } from '../src/lib/types';
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
   editionState, mostWanted, pageUrls, setItems, thumbUrl, yearRange, editionItems, festivals,
-  firstMaterialYear, editionYears, undocumented, editionCover, coverBox, items, allItems,
+  firstMaterialYear, editionYears, undocumented, editionCover, coverBox, items, allItems, textExcerpt,
 } from '../src/lib/catalog';
 import type { Item } from '../src/lib/types';
 import { MEDIA_BASE, siteMedia } from '../src/lib/paths';
@@ -179,5 +179,17 @@ describe('catalog', () => {
       setItems([mk({ id: '000000000009', fecha: { year: 1990 }, tipo: 'programa', formato: 'pdf', restricted: true })]);
       expect(editionCover('chubut', 1990, [], B)).toBeNull();
     });
+  });
+});
+
+describe('textExcerpt', () => {
+  it('shows the embedded text of a public item', () => {
+    expect(textExcerpt(mk({ text_excerpt: 'PROGRAMA DEL DIA' }))).toBe('PROGRAMA DEL DIA');
+  });
+  it('hides it when the item is tagged "nothing to transcribe" (#179)', () => {
+    expect(textExcerpt(mk({ text_excerpt: 'PROGRAMA DEL DIA', no_text: true }))).toBeNull();
+  });
+  it('hides it on a restricted item', () => {
+    expect(textExcerpt(mk({ text_excerpt: 'PROGRAMA DEL DIA', restricted: true }))).toBeNull();
   });
 });

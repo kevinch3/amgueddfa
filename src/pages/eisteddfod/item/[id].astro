@@ -11,7 +11,7 @@ import { itemSourceKey, sourceSlug } from '../../../lib/fuentes';
 import { contributionSourceSlugs, sourceSlugs } from '../../../lib/fuentes-site';
 import { transcriptionDoc } from '../../../lib/transcripciones';
 import { ocrFor } from '../../../lib/ocr';
-import { allItems, grupoDe, pageUrls, thumbUrl } from '../../../lib/catalog';
+import { allItems, grupoDe, pageUrls, textExcerpt, thumbUrl } from '../../../lib/catalog';
 import { documentPages } from '../../../lib/documento';
 import { articuloDe } from '../../../lib/prensa';
 import { absUrl, breadcrumbJsonLd, editionFacts, isEventEdition, itemJsonLd, ldGraph } from '../../../lib/seo';
@@ -71,6 +71,7 @@ const trDoc = !isPublic(item) ? null : transcriptionDoc(item.id);
 const transcription = trDoc?.text ?? null;
 // Machine text (scripts/ocr.py), only when there is no transcription and no embedded text.
 const ocr = !isPublic(item) || transcription || item.text_excerpt ? null : ocrFor(item.id);
+const excerpt = textExcerpt(item);
 // A transcription shared by several images of one document: link the other images.
 const byIdAll = new Map(allItems().map((i) => [i.id, i] as const));
 const trSiblings = (trDoc?.items ?? []).filter((x) => x !== item.id).map((x) => byIdAll.get(x)).filter((x) => x && isPublic(x));
@@ -142,11 +143,11 @@ const numeroDe = articuloDe(item);
             </table>
           </div>
         </section>
-      ) : item.text_excerpt && !transcription ? (
+      ) : excerpt && !transcription ? (
         <section aria-labelledby="texto-t">
           <h2 id="texto-t">{t('item.texto_titulo')}</h2>
           <p class="muted small">{t('item.texto_ayuda')}</p>
-          <div class="textcard" lang={contentLang()}>{item.text_excerpt}</div>
+          <div class="textcard" lang={contentLang()}>{excerpt}</div>
         </section>
       ) : transcription || ocr ? null : (
         <p class="textcard">{t('item.sin_vista')}</p>

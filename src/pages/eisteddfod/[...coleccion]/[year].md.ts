@@ -1,10 +1,10 @@
 import { isPublic } from '../../../lib/visibilidad';
 import type { APIRoute } from 'astro';
 import approvedRaw from '../../../../data/approved/contributions.json';
-import { editionItems, editionState, editionStatus, festivalPath, festivals, yearRange } from '../../../lib/catalog';
+import { allItems, editionItems, editionState, editionStatus, festivalPath, festivals, yearRange } from '../../../lib/catalog';
 import { factDisplay, forEdition, sortFacts, type Contribution } from '../../../lib/contrib';
 import { t } from '../../../lib/i18n';
-import { editionMarkdown } from '../../../lib/markdown';
+import { editionMarkdown, twinFuente } from '../../../lib/markdown';
 import { url } from '../../../lib/paths';
 import { itemHref } from '../../../lib/enlace';
 import { absUrl } from '../../../lib/seo';
@@ -27,9 +27,11 @@ export const GET: APIRoute = ({ params }) => {
   const approved = approvedRaw as Contribution[];
   const status = editionStatus(slug, year);
   const state = editionState(slug, year);
+  // A document of the catalog that is not public; an id it doesn't hold (a page moved to the press) keeps its link.
+  const held = new Set(allItems().filter((i) => !isPublic(i)).map((i) => i.id));
   const facts = sortFacts(forEdition(approved, slug, year, 'fact')).map((c) => {
     const { label, value } = factDisplay(c);
-    const fuente = String(c.payload?.fuente ?? '').trim();
+    const fuente = twinFuente(String(c.payload?.fuente ?? '').trim(), (id) => held.has(id));
     return { label, value, fuente: fuente ? `fuente: ${fuente}` : null, by: c.display_name ? `aportó ${c.display_name}` : '' };
   });
   const docs = editionItems(slug, year).filter((i) => isPublic(i)).sort(byTitle).map((i) => ({

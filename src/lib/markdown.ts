@@ -145,3 +145,17 @@ export function articuloMarkdown(o: {
     '',
   ].join('\n');
 }
+
+/** A source that ends in a link to a document page of this site (old or new address). */
+const ITEM_LINK = /^(.*?)[\s:,]*\(?https?:\/\/(?:www\.)?([^\s/()]+)\/(?:eisteddfod\/)?item\/([0-9a-f]{12})\/?\)?\s*$/;
+
+/**
+ * A fact's source as a Markdown twin prints it. Twins never name a document that is not
+ * public, so a source citing one keeps its words and drops the link: a document can become
+ * admin-only after facts cited it (#179).
+ */
+export function twinFuente(f: string, hidden: (id: string) => boolean): string {
+  const m = ITEM_LINK.exec(f.trim());
+  if (!m || !hidden(m[3])) return f;
+  return m[1].trim() || m[2];
+}

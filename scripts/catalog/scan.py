@@ -37,7 +37,8 @@ PLATFORMS = {
 }
 PRE_EXISTING = "(pre-existing in folder; origin not recorded)"
 # Videos/ + VIDEOS.tsv: YouTube thumbnails and links, catalogued separately (not items yet).
-IGNORED = {"INDEX.md", "SOURCES.tsv", "amgueddfa", "Videos", "VIDEOS.tsv"}
+# CLAUDE.md: the private working map beside the archive (not an archive file).
+IGNORED = {"INDEX.md", "SOURCES.tsv", "amgueddfa", "Videos", "VIDEOS.tsv", "CLAUDE.md"}
 
 
 def _title(name: str) -> str:

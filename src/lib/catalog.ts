@@ -246,6 +246,13 @@ export function thumbUrl(item: Item): string | null {
   return siteMedia(item.thumb);
 }
 
+/** Embedded text shown on the item page: none for restricted items, nor for those tagged
+ * "nothing to transcribe" (a cover, a download stub, a hosts' script), #179. */
+export function textExcerpt(item: Item): string | null {
+  if (!isPublic(item) || item.no_text) return null;
+  return item.text_excerpt || null;
+}
+
 /** Public page image URLs; empty for restricted items. */
 export function pageUrls(item: Item): string[] {
   if (!isPublic(item)) return [];

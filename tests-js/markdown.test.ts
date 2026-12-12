@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { articuloMarkdown, editionMarkdown, frontMatter, itemMarkdown, nestHeadings } from '../src/lib/markdown';
+import { articuloMarkdown, editionMarkdown, frontMatter, itemMarkdown, nestHeadings, twinFuente } from '../src/lib/markdown';
 
 describe('markdown twins', () => {
   it('frontMatter quotes strings as JSON (valid YAML) and keeps null', () => {
@@ -59,5 +59,20 @@ describe('markdown twins', () => {
     expect(md).toContain('Resumen.');
     expect(md).toContain('Cuerpo.');
     expect(md).toContain('© M, publicado con permiso.');
+  });
+});
+
+describe('twinFuente', () => {
+  const hidden = (id: string) => id === 'aaaaaaaaaaaa';
+  it('drops the link to a document that is not public, keeping the label', () => {
+    expect(twinFuente('Programa del día 2011 (archivo): https://amgueddfa.org/item/aaaaaaaaaaaa/', hidden)).toBe('Programa del día 2011 (archivo)');
+    expect(twinFuente('https://amgueddfa.org/eisteddfod/item/aaaaaaaaaaaa/', hidden)).toBe('amgueddfa.org');
+  });
+  it('keeps a link to a public document', () => {
+    expect(twinFuente('Programa 2011: https://amgueddfa.org/item/bbbbbbbbbbbb/', hidden)).toBe('Programa 2011: https://amgueddfa.org/item/bbbbbbbbbbbb/');
+  });
+  it('leaves other sources alone', () => {
+    expect(twinFuente('Diario Jornada, 3 de noviembre: https://www.diariojornada.com.ar/nota/1/', hidden)).toBe('Diario Jornada, 3 de noviembre: https://www.diariojornada.com.ar/nota/1/');
+    expect(twinFuente('Libro de actas', hidden)).toBe('Libro de actas');
   });
 });

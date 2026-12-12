@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T15:42:23+00:00",
+ "generated": "2026-12-12T16:04:37+00:00",
  "items": [
   {
    "id": "84b01d326cbc",
@@ -9127,8 +9127,8 @@
    "retrieved": "2026-11-13",
    "note_public": "",
    "rights": "",
-   "restricted": false,
-   "visibilidad": "publico",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
    "publico_desde": null,
    "hidden": false,
    "no_text": true,
@@ -9136,7 +9136,7 @@
    "thumb": null,
    "page_paths": [],
    "page_size": null,
-   "text_excerpt": "EISTEDDFOD DEL CHUBUT 2007 PROGRAMA DEL DIA – RHAGLEN Y DYDD Día Viernes 02/Dydd Gwener 02, 18 horas PALABRAS DE APERTURA Y BIENVENIDA DE LOS LOCUTORES ORACIÓN INICIAL EN GALÉS Y CASTELLANO A CARGO DEL PASTOR W. J. EDWARDS DE LA CAPILLA TABERNACL DE TRELEW Y LA SRA. NELIA HUMPHREYS DE LA IGESIA METODISTA DE TRELEW ENTONACIÓN DEL HIMNO NACIONAL ARGENTINO (convocar al Jurado de Mósica en Castellano DIEGO LENGUER para que dirija el himno) MINUTO DE SILENCIO CUADRO DE APERTURA A CARGO DE JOSE LUIS ACUÑA (DIFERENTES ESTAMPAS DE TANGO ARGENTINO) DESIGNACIÓN DEL PRESIDENTE DE LA SESIÓN: Nació en Trev",
+   "text_excerpt": null,
    "table": null
   },
   {
@@ -15753,8 +15753,8 @@
    "retrieved": "2026-11-13",
    "note_public": "",
    "rights": "",
-   "restricted": false,
-   "visibilidad": "publico",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
    "publico_desde": null,
    "hidden": false,
    "no_text": true,
@@ -15762,7 +15762,7 @@
    "thumb": null,
    "page_paths": [],
    "page_size": null,
-   "text_excerpt": "EISTEDDFOD DEL CHUBUT / EISTEDDFOD Y WLADFA TRELEW 28 y 29 de octubre de 2011 PROGRAMA DEL DÍA – RHAGLEN Y DYDD Día Viernes 28/Dydd Gwener 28, 18 horas Palabras de apertura y bienvenida de los locutores. Oración inicial en galés y castellano a cargo del pastor Glyn Jones y de Estela Williams de Morgan. Entonación del Himno Nacional Argentino. Dirge: Diego Boero Al Piano: Alicia Ferrari Minuto de silencio. Cuadro de apertura: Trío compuesto por Norberto Arnaudo, Patricio Flores y Eduardo Castro. La memoria de lo cotidiano en el valle del Chubut nos remonta en el tiempo y como primer esfuerzo pa",
+   "text_excerpt": null,
    "table": null
   },
   {

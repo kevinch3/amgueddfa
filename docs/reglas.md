@@ -4,6 +4,7 @@ amgueddfa.org grows by collections (the four Eisteddfod festivals today; the pre
 the Gorsedd and others later) and by records (documents, videos, articles, photos).
 These rules keep that growth to data changes. Each names the test that enforces it.
 Design and reasons: `docs/superpowers/specs/2026-11-27-reglas-de-datos-design.md`.
+Decisions without a test, and what may be done without asking: `docs/decisiones.md`.
 
 1. **A collection exists only as an entry in `src/data/colecciones.json`.**
    Pages, addresses (`url()` in `src/lib/paths.ts`), contribution forms, the catalog

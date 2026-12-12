@@ -18,6 +18,7 @@ import {
   restrictedPreview,
   reportAction,
   reviewFlags,
+  saidLine,
   searchUsers,
   type Pending,
 } from '../src/lib/admin';
@@ -124,6 +125,18 @@ describe('reviewFlags', () => {
     expect(reviewFlags(p({ tipo: 'programa', alcance: 'parcial' }))).toEqual({ complete: false, tapa: false });
     expect(reviewFlags(p({ tipo: 'programa' }))).toEqual({ complete: false, tapa: false });
     expect(reviewFlags(p({ tipo: 'bases' }))).toBeNull();
+  });
+});
+
+describe('saidLine (#6)', () => {
+  const p = (alcance: unknown): Pending => ({ ...upload, payload: { storage_path: 'u1/x.jpg', tipo: 'programa', alcance } });
+  it('says in words what the contributor chose', () => {
+    expect(saidLine(p('tapa'))).toBe('Según quien lo subió: Solo la tapa');
+  });
+  it('says nothing for a value the form never sends, never a raw key', () => {
+    expect(saidLine(p('todo'))).toBeNull();
+    expect(saidLine(p(''))).toBeNull();
+    expect(saidLine(p(undefined))).toBeNull();
   });
 });
 

@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { uuid, validate, type Kind } from './contrib';
+import { ALCANCES, uuid, validate, type Kind } from './contrib';
 import { makePages } from './derive';
 import { liveQuery } from './live';
 import { t } from './i18n';
@@ -195,6 +195,16 @@ export function reviewFlags(c: Pending): ReviewFlags | null {
   if (c.payload?.tipo !== 'programa') return null;
   const alcance = c.payload?.alcance;
   return { complete: alcance === 'completo', tapa: alcance === 'tapa' };
+}
+
+/**
+ * "Según quien lo subió: …", what the contributor said a programa upload is; null for a value
+ * the form never sends (a direct insert), which would otherwise show a raw message key (#6).
+ */
+export function saidLine(c: Pending): string | null {
+  const said = String(c.payload?.alcance ?? '');
+  if (!(ALCANCES as readonly string[]).includes(said)) return null;
+  return t('admin.dijo', { alcance: t(`contrib.alcances.${said}`) });
 }
 
 export interface UploadOpts {

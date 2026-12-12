@@ -24,6 +24,7 @@ import {
   releaseItem,
   restrictedPreview,
   reviewFlags,
+  saidLine,
   searchUsers,
   signedUrl,
   textOnly,
@@ -294,8 +295,8 @@ function card(c: Pending, done: (key: string) => void): HTMLLIElement {
     // Programa: the admin confirms what the contributor said (complete / cover).
     flags = reviewFlags(c);
     if (flags) {
-      const said = String(c.payload?.alcance ?? '');
-      if (said) li.append(el('p', { class: 'muted small' }, t('admin.dijo', { alcance: t(`contrib.alcances.${said}`) })));
+      const said = saidLine(c);
+      if (said) li.append(el('p', { class: 'muted small' }, said));
       const f = flags;
       for (const [key, label] of [['complete', 'admin.completo'], ['tapa', 'admin.es_tapa']] as const) {
         const fid = `${key}-${c.id}`;

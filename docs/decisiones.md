@@ -31,6 +31,8 @@ the private map outside this repository. Data rules with tests live in `docs/reg
 
 | Date | Decision | Scope | Source |
 |---|---|---|---|
+| 2026-12-12 | Items tagged «sin texto» (nothing to transcribe) don't show their embedded text excerpt; the Chubut 2007 and 2011 hosts' running scripts are admin-only (personal details further in) | visibility | maintainer, #179 |
+| 2026-12-12 | Recitations and sung works in automatic video transcripts are not cut, ceremony recitations of winning poems included; an author's takedown request is handled case by case | videos, rights | maintainer, #180 |
 | 2026-12-12 | Tested code and docs PRs merge without asking; publishing new or held material still asks first | workflow | maintainer |
 | 2026-12-12 | Two-layer project map: `CLAUDE.md` and this file in the repo; a private map outside it | workflow | design 2026-12-11 |
 | 2026-12-11 | Press clippings leave the Eisteddfod section for one press title, «Recortes» (not one title per paper), each keeping its visibility; the 14 Y Drafod pages filed under Chubut move to Y Drafod. Replaces 2026-12-09 "the 14 stay in Chubut" | press | PR #296 |

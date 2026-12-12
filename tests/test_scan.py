@@ -230,3 +230,12 @@ def test_caption_titles_replace_only_numbered_slug_titles():
     caption_titles(its)
     number_repeats(its)
     assert [i.title for i in its] == ["Competencias de Fotografía", "Bases", "Competencias de Artesanías", "Programa 1990"]
+
+
+def test_the_private_map_beside_the_archive_is_not_scanned(tmp_path):
+    # The private CLAUDE.md at the archive root is a working map, not an archive file.
+    a = tmp_path / "a"
+    shutil.copytree(FIX, a)
+    before = {i.id for i in scan(a, set())}
+    (a / "CLAUDE.md").write_text("# Private map\n", encoding="utf-8")
+    assert {i.id for i in scan(a, set())} == before

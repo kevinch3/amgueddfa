@@ -122,17 +122,29 @@ def changed_since(root: Path, since: float) -> bool:
     return False
 
 
+def _inside(path: Path, root: Path) -> bool:
+    return path == root or root in path.parents
+
+
 def processes_inside(root: Path, proc: Path = Path("/proc")) -> bool:
+    """True when a running process works inside the worktree, or was started with a path
+    inside it (`python3 <worktree>/scripts/x.py` run from elsewhere)."""
     root = Path(os.path.abspath(root))
     for entry in proc.iterdir():
         if entry.name == "self":
             continue
         try:
-            cwd = Path(os.readlink(entry / "cwd"))
+            if _inside(Path(os.readlink(entry / "cwd")), root):
+                return True
+        except OSError:
+            pass
+        try:
+            args = (entry / "cmdline").read_bytes().split(b"\0")
         except OSError:
             continue
-        if cwd == root or root in cwd.parents:
-            return True
+        for arg in args:
+            if arg.startswith(b"/") and _inside(Path(os.fsdecode(arg)), root):
+                return True
     return False
 
 
@@ -211,6 +223,33 @@ def _act(cmd: list[str]) -> bool:
     return True
 
 
+def delete_branch(repo: Path, branch: str, head: str) -> bool:
+    """Delete a local branch only if it still points at `head` (the commit that was checked)."""
+    return _act(["git", "-C", str(repo), "update-ref", "-d", f"refs/heads/{branch}", head])
+
+
+def delete_remote_branch(repo: Path, branch: str, head: str) -> bool:
+    """Delete a branch on origin only if origin still has it at `head`, not a later push."""
+    return _act(["git", "-C", str(repo), "push", f"--force-with-lease=refs/heads/{branch}:{head}",
+                 "origin", "--delete", branch])
+
+
+def remove_worktree(repo: Path, wt: Worktree, merged: dict[str, set[str]], opened: set[str], since: float) -> bool:
+    """Check the worktree again right before removing it (a session may have worked there
+    since the listing), then remove it and its branch."""
+    current = _git("-C", str(wt.path), "rev-parse", "HEAD", check=False).strip()
+    if current != wt.head:
+        print(f"  skipped {wt.path.name}: HEAD moved since the check")
+        return False
+    reason = verdict(wt, merged, opened, probe_worktree(wt, since))
+    if reason:
+        print(f"  skipped {wt.path.name}: {reason}")
+        return False
+    if not _act(["git", "-C", str(repo), "worktree", "remove", str(wt.path)]):
+        return False
+    return delete_branch(repo, wt.branch, wt.head)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--borrar", action="store_true", help="remove what passes every test")
@@ -254,15 +293,15 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     repo = common.parent
     for wt, reason in rows:
-        if reason is None and _act(["git", "-C", str(repo), "worktree", "remove", str(wt.path)]):
-            _act(["git", "-C", str(repo), "branch", "-D", wt.branch])
+        if reason is None:
+            remove_worktree(repo, wt, merged, opened, since)
     _act(["git", "-C", str(repo), "worktree", "prune"])
-    for b, _, reason in local:
+    for b, h, reason in local:
         if reason is None:
-            _act(["git", "-C", str(repo), "branch", "-D", b])
-    for b, _, reason in remote:
+            delete_branch(repo, b, h)
+    for b, h, reason in remote:
         if reason is None:
-            _act(["git", "-C", str(repo), "push", "origin", "--delete", b])
+            delete_remote_branch(repo, b, h)
     return 0
 
 

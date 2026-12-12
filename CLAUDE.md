@@ -37,10 +37,12 @@ public.
   `scripts/catalog/` (archive scan), `scripts/reconstruct/` (video text),
   `scripts/prensa/` (press), `scripts/visual/` (what videos show), `scripts/backup/`,
   `scripts/kpc/` and `scripts/colab/` (jobs on other machines).
-- `supabase/migrations/` — schema, RLS and functions; `supabase/tests/`.
-- `tests/` — pytest; `tests-js/` — vitest (includes the static build and a PGlite database).
+- `supabase/migrations/` — schema, RLS and functions; `supabase/tests/` — database tests
+  on PGlite (vitest).
+- `tests/` — pytest; `tests-js/` — vitest, including the static build (`tests-js/build.test.ts`).
 - `.claude/skills/` — procedures (below); `.claude/workflows/` — saved workflows.
-- `.github/workflows/` — `deploy` (push to main), `export` (weekly, or by hand), `keepalive`.
+- `.github/workflows/` — `deploy` (push to main), `export` (every 15 min when the database
+  changed, in full on Mondays, or by hand), `keepalive`.
 
 ## Working rules
 
@@ -52,17 +54,22 @@ public.
 - **PR, then squash merge**: `gh pr merge N --squash --subject "<area>: … (#N)"`, with N
   read from the URL `gh pr create` prints (never guessed). No "wip" commits.
 - **No Claude attribution** in commits or PRs: no Co-Authored-By, no session trailers.
-- **After merging, run `python3 -m scripts.limpiar_worktrees --borrar`.** It removes only
-  merged, clean, idle worktrees and local branches; the one you stand in goes in a later
-  sweep. `--remotas` deletes on GitHub: ask first.
+- **After merging, run `python3 -m scripts.limpiar_worktrees --borrar`** (allowed without
+  asking since the first approved run, 2026-12-12). It removes only merged, clean, idle
+  worktrees and local branches; the one you stand in goes in a later sweep. `--remotas`
+  deletes on GitHub: ask first.
 - **Tests never depend on real data**: unit tests pass their data explicitly; build tests
-  loop over whatever the data is. CI skips `tests-js/build.test.ts`: run it locally.
+  loop over whatever the data is. CI runs only `vitest run tests-js` without
+  `tests-js/build.test.ts`, then the build: pytest, `supabase/tests/` and the build test run
+  only locally.
 - **Checks before a push**: `python3 -m pytest -q`, `npx vitest run`, `npm run build`.
   `npx astro check` hangs here: don't run it.
 - **Killing a process by pattern**: write `pkill -f "[a]stro"` (a bracket), or the pattern
   matches your own shell and kills it.
-- **Approved data shows on static pages only after the export**: `gh workflow run export.yml`.
-- **A new public item**: before its merge, `python3 -m scripts.build_catalog --only <id>`
+- **Approved data reaches static pages through the export** (within 15 min); run
+  `gh workflow run export.yml` by hand to skip the wait or for edits its stamp can't see.
+- **A new public item** (ask first, `docs/decisiones.md`): before its merge,
+  `python3 -m scripts.build_catalog --only <id>`
   uploads its media, then check `p01.webp` and `thumb.webp` for a 200. Merge and deploy do
   not upload media.
 - **Mockups opened in a browser are self-contained**: inline the CSS; a linked stylesheet

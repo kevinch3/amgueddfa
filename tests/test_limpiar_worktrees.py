@@ -19,6 +19,9 @@ from scripts.limpiar_worktrees import (
     processes_inside,
     review,
     verdict,
+    delete_branch,
+    delete_remote_branch,
+    remove_worktree,
 )
 
 PORCELAIN = """worktree /x/main
@@ -178,3 +181,90 @@ def test_keepers_lets_supabase_cli_state_go(tmp_path):
         (tmp_path / d).mkdir(parents=True)
     status = "!! supabase/.temp/\n!! supabase/.branches/\n!! other/.temp/\n"
     assert keepers(status, tmp_path) == ["other/.temp/"]
+
+
+# --- review fixes: act only on what was checked (re-check right before acting) ---
+
+def _git(*args, cwd):
+    return subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
+
+
+def _repo(tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _git("init", "-q", "-b", "main", cwd=repo)
+    _git("-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "--allow-empty", "-m", "init", cwd=repo)
+    return repo
+
+
+def _worktree(repo, tmp_path, branch):
+    path = tmp_path / f"wt-{branch.replace('/', '-')}"
+    _git("worktree", "add", "-q", "-b", branch, str(path), cwd=repo)
+    return Worktree(path, _git("rev-parse", "HEAD", cwd=path), branch)
+
+
+FUTURE = time.time() + 3600   # nothing counts as "changed in the last 24 h"
+
+
+def test_remove_worktree_removes_a_checked_worktree(tmp_path):
+    repo = _repo(tmp_path)
+    wt = _worktree(repo, tmp_path, "videos/a")
+    assert remove_worktree(repo, wt, {"videos/a": {wt.head}}, set(), FUTURE) is True
+    assert not wt.path.exists()
+    assert _git("branch", "--list", "videos/a", cwd=repo) == ""
+
+
+def test_remove_worktree_refuses_when_a_commit_arrived_after_the_check(tmp_path):
+    repo = _repo(tmp_path)
+    wt = _worktree(repo, tmp_path, "videos/a")
+    _git("-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "--allow-empty", "-m", "late", cwd=wt.path)
+    assert remove_worktree(repo, wt, {"videos/a": {wt.head}}, set(), FUTURE) is False
+    assert wt.path.exists()
+    assert _git("branch", "--list", "videos/a", cwd=repo) != ""
+
+
+def test_remove_worktree_refuses_when_a_file_arrived_after_the_check(tmp_path):
+    repo = _repo(tmp_path)
+    wt = _worktree(repo, tmp_path, "videos/a")
+    (wt.path / "new.txt").write_text("x")
+    assert remove_worktree(repo, wt, {"videos/a": {wt.head}}, set(), FUTURE) is False
+    assert (wt.path / "new.txt").exists()
+
+
+def test_delete_branch_refuses_a_branch_that_moved(tmp_path):
+    repo = _repo(tmp_path)
+    old = _git("rev-parse", "HEAD", cwd=repo)
+    _git("branch", "b", cwd=repo)
+    _git("-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "--allow-empty", "-m", "x", cwd=repo)
+    _git("branch", "-f", "b", "HEAD", cwd=repo)
+    assert delete_branch(repo, "b", old) is False
+    assert _git("branch", "--list", "b", cwd=repo) != ""
+    assert delete_branch(repo, "b", _git("rev-parse", "b", cwd=repo)) is True
+    assert _git("branch", "--list", "b", cwd=repo) == ""
+
+
+def test_delete_remote_branch_refuses_when_the_remote_moved(tmp_path):
+    bare = tmp_path / "origin.git"
+    _git("init", "-q", "--bare", "-b", "main", str(bare), cwd=tmp_path)
+    mine = _repo(tmp_path)
+    _git("remote", "add", "origin", str(bare), cwd=mine)
+    _git("push", "-q", "origin", "main", "main:b", cwd=mine)
+    seen = _git("rev-parse", "HEAD", cwd=mine)
+    other = tmp_path / "other"
+    _git("clone", "-q", str(bare), str(other), cwd=tmp_path)
+    _git("-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "--allow-empty", "-m", "pushed later", cwd=other)
+    _git("push", "-q", "origin", "HEAD:b", cwd=other)
+    assert delete_remote_branch(mine, "b", seen) is False
+    assert _git("ls-remote", "--heads", str(bare), "b", cwd=tmp_path) != ""
+    moved = _git("rev-parse", "HEAD", cwd=other)
+    assert delete_remote_branch(mine, "b", moved) is True
+    assert _git("ls-remote", "--heads", str(bare), "b", cwd=tmp_path) == ""
+
+
+def test_processes_inside_sees_a_script_path_in_the_command_line(tmp_path):
+    proc = tmp_path / "proc"
+    (proc / "7").mkdir(parents=True)
+    (proc / "7" / "cwd").symlink_to(tmp_path)
+    (proc / "7" / "cmdline").write_bytes(b"python3\0/x/wt/scripts/run.py\0--ids\0")
+    assert processes_inside(Path("/x/wt"), proc) is True
+    assert processes_inside(Path("/x/w"), proc) is False

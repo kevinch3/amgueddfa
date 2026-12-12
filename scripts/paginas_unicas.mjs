@@ -228,6 +228,11 @@ export function deepPages(dist) {
   return out;
 }
 
+/** Translated deep pages still in the language folders (dist/cy/eisteddfod/item/x/, …): files the site keeps. */
+export function translatedCopies(dist) {
+  return LANGS.reduce((n, lang) => n + deepPages(join(dist, lang)).length, 0);
+}
+
 /** Read one language's dictionary as the build wrote it. */
 export function readDict(dist, lang) {
   return JSON.parse(readFileSync(join(dist, DICT_DIR, `${lang}.json`), 'utf8'));
@@ -258,7 +263,7 @@ function main(dist) {
     if (problems.length || wrong.length) failed++;
   }
   if (failed) {
-    console.error('paginas_unicas: the label swap does not reproduce every translated page; translated copies kept');
+    console.error(`paginas_unicas: the label swap does not reproduce every translated page; ${translatedCopies(dist)} translated copies kept`);
     process.exit(1);
   }
   let removed = 0;
@@ -271,7 +276,8 @@ function main(dist) {
       }
     }
   }
-  console.log(`paginas_unicas: ${pages.length} deep pages built once; ${removed} translated copies removed`);
+  // A translated copy with no Spanish page is not checked, so it stays: the count shows it.
+  console.log(`paginas_unicas: ${pages.length} deep pages built once; ${removed} translated copies removed, ${translatedCopies(dist)} kept`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) main(process.argv[2] ?? 'dist');

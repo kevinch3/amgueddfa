@@ -71,8 +71,9 @@ Decisions without a test, and what may be done without asking: `docs/decisiones.
 
 6. **The built site stays under the budget** in `scripts/presupuesto.mjs`
    (700 MB, 20,000 files: GitHub Pages serves at most 1 GB, Cloudflare Pages takes at most 20,000 files). `npm run build` prints
-   the size per folder.
-   Test: `tests-js/build.test.ts` ("size budget").
+   the size per folder, and fails over budget, naming the folders with the most files.
+   Test: the build itself (`scripts/presupuesto.mjs`), `tests-js/presupuesto.test.ts`,
+   `tests-js/build.test.ts` ("size budget").
 
 ## Adding a collection
 

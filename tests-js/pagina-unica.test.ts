@@ -1,7 +1,11 @@
-import { describe, expect, it } from 'vitest';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { afterEach, describe, expect, it } from 'vitest';
 import { isDeep, localizeHref, translateText, withLang, decodeEntities } from '../src/lib/pagina-unica';
 import { alternates, url } from '../src/lib/paths';
-import { translateHtml } from '../scripts/paginas_unicas.mjs';
+import { translateHtml, translatedCopies } from '../scripts/paginas_unicas.mjs';
 
 const LANGS = ['cy', 'en', 'zh', 'it', 'fr', 'sv'];
 
@@ -61,5 +65,46 @@ describe('deep pages built once', () => {
     expect(out).toContain('<span lang="cy-AR" data-idioma-actual>Cymraeg</span>');
     expect(out).toContain('<a href="/" data-idioma="cy" aria-current="true">');
     expect(out).toContain('<p data-solo-traducida>Nodyn</p>');
+  });
+});
+
+// A translated copy the build keeps is a file it uploads: the deploy log says how many (#297).
+describe('translated copies the build keeps', () => {
+  const SCRIPT = join(__dirname, '..', 'scripts', 'paginas_unicas.mjs');
+  const page = (title: string, h1: string, extra = '') => `<!DOCTYPE html><html lang="es-AR"><head><title>${title}</title></head><body><h1>${h1}</h1>${extra}</body></html>`;
+  let dist: string;
+  const put = (path: string, html: string) => {
+    mkdirSync(dirname(join(dist, path)), { recursive: true });
+    writeFileSync(join(dist, path), html);
+  };
+  const run = () => spawnSync(process.execPath, [SCRIPT, dist], { encoding: 'utf8' });
+  const fake = (cyCopy: string) => {
+    dist = mkdtempSync(join(tmpdir(), 'paginas-unicas-'));
+    put('eisteddfod/item/a/index.html', page('Ficha', 'Hola'));
+    put('cy/eisteddfod/item/a/index.html', cyCopy);
+    // A translated deep page with no Spanish page: nothing to check it against, so it stays.
+    put('cy/fuente/b/index.html', page('Ffynhonnell', 'Helo'));
+    put('cy/eisteddfod/chubut/1937/index.html', page('Chubut', 'Chubut')); // not a deep page
+  };
+  afterEach(() => rmSync(dist, { recursive: true, force: true }));
+
+  it('counts the deep pages left in the language folders', () => {
+    fake(page('Ffeil', 'Helo'));
+    expect(translatedCopies(dist)).toBe(2);
+  });
+
+  it('prints how many it kept when the swap reproduces every page', () => {
+    fake(page('Ffeil', 'Helo'));
+    const r = run();
+    expect(r.status, r.stderr).toBe(0);
+    expect(r.stdout).toMatch(/1 translated copies removed, 1 kept/);
+    expect(translatedCopies(dist)).toBe(1);
+  });
+
+  it('prints how many it kept when the swap fails', () => {
+    fake(page('Ffeil', 'Helo', '<p>ychwanegol</p>'));
+    const r = run();
+    expect(r.status).toBe(1);
+    expect(r.stderr).toMatch(/2 translated copies kept/);
   });
 });

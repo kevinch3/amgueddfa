@@ -22,7 +22,7 @@ import {
   searchUsers,
   type Pending,
 } from '../src/lib/admin';
-import { t } from '../src/lib/i18n';
+import { DEFAULT_LOCALE, LOCALES, setLocale, t } from '../src/lib/i18n';
 
 const catalog = editionKeys([
   { coleccion: 'chubut', year: 1990, tipo: 'programa' },
@@ -544,11 +544,26 @@ describe('adminAddFacts', () => {
     expect(await adminAddFacts(U, 'chubut', 1937, [{ field: 'venue', value: 'X' }, { field: 'start_date', value: '1937-02-30' }], '', client))
       .toEqual({ ok: false, key: 'contrib.error.fecha', index: 1 });
     expect(await adminAddFacts(U, 'chubut', 1937, [], '', client)).toEqual({ ok: false, key: 'contrib.error.campo' });
-    expect(await adminAddFacts(U, 'chubut', 1937, Array(51).fill({ field: 'venue', value: 'X' }), '', client)).toEqual({ ok: false, key: 'contrib.error.demasiados' });
+    expect(await adminAddFacts(U, 'chubut', 1937, Array(51).fill({ field: 'venue', value: 'X' }), '', client))
+      .toEqual({ ok: false, key: 'contrib.error.demasiados', vars: { max: 50 } });
     expect(calls).toHaveLength(0);
     expect(await adminAddFacts(U, 'chubut', 1937, [{ field: 'venue', value: 'X' }], '', rpcClient({ message: 'not_admin' }).client))
       .toEqual({ ok: false, key: 'admin.error.no_admin' });
     expect(await adminAddFacts('', 'chubut', 1937, [{ field: 'venue', value: 'X' }], '', client)).toEqual({ ok: false, key: 'admin.error.acreditar' });
+  });
+
+  it('the limit message names the admin limit, 50, in every language (#7)', async () => {
+    const r = await adminAddFacts(U, 'chubut', 1937, Array(51).fill({ field: 'venue', value: 'X' }), '', rpcClient().client);
+    if (r.ok) throw new Error('51 facts were accepted');
+    try {
+      for (const l of LOCALES) {
+        setLocale(l);
+        expect(t(r.key, r.vars), l).toContain('50');
+        expect(t(r.key, r.vars), l).not.toContain('15');
+      }
+    } finally {
+      setLocale(DEFAULT_LOCALE);
+    }
   });
 
   it('crediting a profile that does not exist says so, not «sin conexión» (#10)', async () => {

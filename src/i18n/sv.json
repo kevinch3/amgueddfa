@@ -427,7 +427,7 @@
       "archivo": "Välj en fil att ladda upp.",
       "alcance": "Berätta vilken del av programmet du laddar upp.",
       "fuente": "Källan får vara högst 200 tecken.",
-      "demasiados": "Du kan skicka högst 15 uppgifter åt gången.",
+      "demasiados": "Du kan skicka högst {max} uppgifter åt gången.",
       "tipo_archivo": "Vi tar inte emot den filtypen. Ladda upp ett foto (JPG, PNG eller WebP) eller en PDF.",
       "muy_grande": "Filen är större än 20 MB. Prova med ett mindre foto eller en komprimerad PDF.",
       "categoria": "Välj vilken typ av dokument det är.",

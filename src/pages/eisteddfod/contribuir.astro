@@ -149,7 +149,7 @@ const firsts = Object.fromEntries(festivals().map((f) => [f.slug, yearRange(f.sl
 
 <script>
   import { currentProfile } from '../../lib/auth';
-  import { submit, submitFacts, type Kind } from '../../lib/contrib';
+  import { errorText, submit, submitFacts, type Kind, type Vars } from '../../lib/contrib';
   import { t } from '../../lib/i18n';
   import { url } from '../../lib/paths';
   import { hasEditionPage } from '../../lib/timeline';
@@ -181,9 +181,10 @@ const firsts = Object.fromEntries(festivals().map((f) => [f.slug, yearRange(f.sl
   year.addEventListener('input', syncBack);
   syncBack();
 
-  function say(key: string | null) {
+  /** A message key, with its {vars} and the fact of a batch it is about ("Dato 3: …"), if any. */
+  function say(key: string | null, o: { vars?: Vars; index?: number } = {}) {
     msg.hidden = !key;
-    msg.textContent = key ? t(key) : '';
+    msg.textContent = key ? errorText(key, o) : '';
     // On a phone the message line (above the tabs) is often off-screen when "Enviar" is pressed.
     if (key) msg.scrollIntoView({ block: 'nearest' });
   }
@@ -262,17 +263,13 @@ const firsts = Object.fromEntries(festivals().map((f) => [f.slug, yearRange(f.sl
       }
       btn.disabled = true;
       btn.textContent = t('contrib.enviando');
-      const r: { ok: boolean; key?: string; index?: number } = collected && !('error' in collected)
+      const r: { ok: boolean; key?: string; vars?: Vars; index?: number } = collected && !('error' in collected)
         ? await submitFacts(fest.value as FestivalSlug, y, collected.facts, collected.fuente)
         : await submit(kind, fest.value as FestivalSlug, y, itemId, inputFor(kind, form));
       btn.disabled = false;
       btn.textContent = t('contrib.enviar');
       if (!r.ok) {
-        // A fact from the list: say which one ("Dato 3: …").
-        if (r.index !== undefined) {
-          msg.hidden = false;
-          msg.textContent = t('contrib.dato_n', { n: r.index + 1, error: t(r.key!) });
-        } else say(r.key!);
+        say(r.key!, r); // a fact from the list says which one ("Dato 3: …")
         if (r.key === 'contrib.error.sesion') void start();
         return;
       }

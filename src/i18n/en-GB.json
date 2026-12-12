@@ -427,7 +427,7 @@
       "archivo": "Choose a file to upload.",
       "alcance": "Tell us which part of the programme you're uploading.",
       "fuente": "The source can be up to 200 characters.",
-      "demasiados": "You can send up to 15 facts at a time.",
+      "demasiados": "You can send up to {max} facts at a time.",
       "tipo_archivo": "We don't accept that type of file. Upload a photo (JPG, PNG or WebP) or a PDF.",
       "muy_grande": "The file is larger than 20 MB. Try a smaller photo or a compressed PDF.",
       "categoria": "Choose what type of document it is.",

@@ -3,7 +3,7 @@
  * the chosen field, reads dates back in words, and keeps the list of facts to
  * send together ("+ Agregar otro dato").
  */
-import { factDisplay, isoFromParts, longDate, MAX_FACTS, validate, type Contribution } from '../lib/contrib';
+import { factDisplay, isoFromParts, longDate, MAX_FACTS, validate, type Contribution, type Vars } from '../lib/contrib';
 import { t } from '../lib/i18n';
 
 export type Collected = { facts: Record<string, unknown>[]; fuente: string } | { error: string };
@@ -33,9 +33,9 @@ export function mountFactEditor(
   const listEl = $<HTMLOListElement>('lista');
   // "+ Agregar" errors show under the button: the form's message line can be off-screen on phones (#14).
   const addError = $<HTMLParagraphElement>('agregar-error');
-  const sayAdd = (key: string | null): void => {
+  const sayAdd = (key: string | null, vars?: Vars): void => {
     addError.hidden = !key;
-    addError.textContent = key ? t(key) : '';
+    addError.textContent = key ? t(key, vars) : '';
     if (key) addError.scrollIntoView({ block: 'nearest' });
   };
   const list: Record<string, unknown>[] = [];
@@ -104,7 +104,7 @@ export function mountFactEditor(
     opts.say(null);
     sayAdd(null);
     if (!field.value) return sayAdd('contrib.error.campo');
-    if (list.length >= max) return sayAdd('contrib.error.demasiados');
+    if (list.length >= max) return sayAdd('contrib.error.demasiados', { max });
     const fact = readFact();
     const v = validate('fact', fact);
     if (!v.ok) return sayAdd(v.key);

@@ -427,7 +427,7 @@
       "archivo": "Choisissez un fichier à déposer.",
       "alcance": "Dites-nous quelle partie du programme vous déposez.",
       "fuente": "La source peut comporter jusqu'à 200 caractères.",
-      "demasiados": "Vous pouvez envoyer jusqu'à 15 informations à la fois.",
+      "demasiados": "Vous pouvez envoyer jusqu'à {max} informations à la fois.",
       "tipo_archivo": "Nous n'acceptons pas ce type de fichier. Déposez une photo (JPG, PNG ou WebP) ou un PDF.",
       "muy_grande": "Le fichier dépasse 20 Mo. Essayez avec une photo plus légère ou un PDF compressé.",
       "categoria": "Choisissez le type de document.",

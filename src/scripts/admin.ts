@@ -38,7 +38,7 @@ import {
   type ReviewFlags,
 } from '../lib/admin';
 import { currentProfile } from '../lib/auth';
-import type { Kind } from '../lib/contrib';
+import { errorText, type Kind } from '../lib/contrib';
 import { changeHeadText, isCambio, keptCambios, unreadable, videoCardRows, type VideoCardRow } from '../lib/admin-video-card';
 import { lineIdioma } from '../lib/transcript-draft';
 import {
@@ -906,9 +906,7 @@ async function setupCargar(): Promise<void> {
     show(msg, t('admin.procesando'));
     const r = await adminAddFacts(who.value, fest.value as FestivalSlug, y, c.facts, c.fuente);
     btn.disabled = false;
-    if (!r.ok) {
-      return show(msg, r.index !== undefined ? t('contrib.dato_n', { n: r.index + 1, error: t(r.key) }) : t(r.key));
-    }
+    if (!r.ok) return show(msg, errorText(r.key, r));
     editor.reset();
     msg.hidden = false;
     msg.textContent = t('admin.publicados', { n: c.facts.length });

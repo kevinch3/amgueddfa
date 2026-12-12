@@ -427,7 +427,7 @@
       "archivo": "请选择要上传的文件。",
       "alcance": "请告诉我们您上传的是节目单的哪一部分。",
       "fuente": "来源最多 200 个字符。",
-      "demasiados": "每次最多提交 15 条资料。",
+      "demasiados": "每次最多提交 {max} 条资料。",
       "tipo_archivo": "我们不接受这种文件类型。请上传照片（JPG、PNG 或 WebP）或 PDF。",
       "muy_grande": "文件超过 20 MB。请换一张较小的照片或压缩后的 PDF。",
       "categoria": "请选择文献类型。",

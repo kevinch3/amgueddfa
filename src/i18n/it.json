@@ -427,7 +427,7 @@
       "archivo": "Scegli un file da caricare.",
       "alcance": "Dicci quale parte del programma stai caricando.",
       "fuente": "La fonte può avere al massimo 200 caratteri.",
-      "demasiados": "Puoi inviare fino a 15 dati alla volta.",
+      "demasiados": "Puoi inviare fino a {max} dati alla volta.",
       "tipo_archivo": "Questo tipo di file non lo accettiamo. Carica una foto (JPG, PNG o WebP) o un PDF.",
       "muy_grande": "Il file supera i 20 MB. Prova con una foto più leggera o un PDF compresso.",
       "categoria": "Scegli che tipo di documento è.",

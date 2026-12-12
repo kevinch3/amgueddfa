@@ -427,7 +427,7 @@
       "archivo": "Dewiswch ffeil i'w huwchlwytho.",
       "alcance": "Dywedwch wrthon ni pa ran o'r rhaglen rydych chi'n ei huwchlwytho.",
       "fuente": "Gall y ffynhonnell fod hyd at 200 nod.",
-      "demasiados": "Mi fedrwch chi yrru hyd at 15 ffaith ar y tro.",
+      "demasiados": "Mi fedrwch chi yrru hyd at {max} ffaith ar y tro.",
       "tipo_archivo": "'Dan ni ddim yn derbyn y math yna o ffeil. Uwchlwythwch lun (JPG, PNG neu WebP) neu PDF.",
       "muy_grande": "Mae'r ffeil yn fwy na 20 MB. Rhowch gynnig ar lun llai neu PDF wedi'i gywasgu.",
       "categoria": "Dewiswch pa fath o ddogfen ydy hi.",

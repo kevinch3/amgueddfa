@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { ALCANCES, uuid, validate, type Kind } from './contrib';
+import { ALCANCES, uuid, validate, type Kind, type Vars } from './contrib';
 import { makePages } from './derive';
 import { liveQuery } from './live';
 import { t } from './i18n';
@@ -9,7 +9,7 @@ import { reanchoredCambios, type ApprovedVideoText, type Eleccion, type Motivo }
 import { isCambio } from './admin-video-card';
 import type { Cambio } from './video-corrections';
 
-export type Result = { ok: true } | { ok: false; key: string };
+export type Result = { ok: true } | { ok: false; key: string; vars?: Vars };
 
 /** A contribution row as an admin reads it from `contributions`. */
 export interface Pending {
@@ -596,7 +596,7 @@ export async function adminAddFacts(
 ): Promise<Result & { index?: number; points?: number }> {
   if (!target) return { ok: false, key: 'admin.error.acreditar' };
   if (!facts.length) return { ok: false, key: 'contrib.error.campo' };
-  if (facts.length > ADMIN_MAX_FACTS) return { ok: false, key: 'contrib.error.demasiados' };
+  if (facts.length > ADMIN_MAX_FACTS) return { ok: false, key: 'contrib.error.demasiados', vars: { max: ADMIN_MAX_FACTS } };
   const payloads: Record<string, unknown>[] = [];
   for (const [index, f] of facts.entries()) {
     const v = validate('fact', { ...f, fuente });

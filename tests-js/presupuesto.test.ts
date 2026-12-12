@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { LIMITS, biggestFolders, overBudget } from '../scripts/presupuesto.mjs';
+import { LIMITS, WARNINGS, biggestFolders, overBudget } from '../scripts/presupuesto.mjs';
 
 const SCRIPT = join(__dirname, '..', 'scripts', 'presupuesto.mjs');
 
@@ -19,9 +19,16 @@ describe('size budget', () => {
     ]);
   });
 
-  it('checks against the site limits by default', () => {
-    expect(overBudget({ bytes: 0, files: LIMITS.files })).toEqual([]);
-    expect(overBudget({ bytes: 0, files: LIMITS.files + 1 })).toEqual([{ what: 'files', total: LIMITS.files + 1, limit: LIMITS.files }]);
+  it("fails by default only past GitHub Pages' 1 GB, whatever the file count (maintainer, 2026-12-12)", () => {
+    expect(LIMITS).toEqual({ bytes: 1_000_000_000 });
+    expect(overBudget({ bytes: 1_000_000_000, files: 1_000_000 })).toEqual([]);
+    expect(overBudget({ bytes: 1_000_000_001, files: 0 })).toEqual([{ what: 'bytes', total: 1_000_000_001, limit: 1_000_000_000 }]);
+  });
+
+  it("warns past 20,000 files (Cloudflare Pages' limit, the fallback host) and 700 MB", () => {
+    expect(WARNINGS).toEqual({ bytes: 700 * 1024 * 1024, files: 20000 });
+    expect(overBudget({ bytes: 0, files: 20000 }, WARNINGS)).toEqual([]);
+    expect(overBudget({ bytes: 0, files: 20001 }, WARNINGS)).toEqual([{ what: 'files', total: 20001, limit: 20000 }]);
   });
 
   it('lists the five biggest folders by file count', () => {
@@ -66,6 +73,14 @@ describe('size budget', () => {
       expect(r.stderr).toMatch(/over budget: 8 files \(limit 5\)/);
       expect(r.stderr).toMatch(/6 files {2}grande/);
       expect(r.stderr.indexOf('grande')).toBeLessThan(r.stderr.indexOf('chica'));
+    });
+
+    it('past a warning: exits 0, warns and names the biggest folders', () => {
+      const r = run('--warn-files', '5');
+      expect(r.status, r.stderr).toBe(0);
+      expect(r.stderr).toMatch(/warning: 8 files \(warning at 5;/);
+      expect(r.stderr).toMatch(/6 files {2}grande/);
+      expect(r.stderr).not.toMatch(/over budget/);
     });
 
     it('over the size limit: exits 1 too', () => {

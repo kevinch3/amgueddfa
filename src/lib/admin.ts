@@ -103,8 +103,10 @@ export function recordApprovedUpload(c: Pending, ctx: GapCtx, choices: GapChoice
 }
 
 /** rpc error → es-AR message key. */
-export function mapRpcError(e: { message?: string } | null | undefined): Result {
+export function mapRpcError(e: { message?: string; code?: string } | null | undefined): Result {
   const m = e?.message ?? '';
+  // A row it points at is gone, e.g. "Cargar datos" credited to a profile that does not exist (#10).
+  if (e?.code === '23503' || m.includes('foreign key')) return { ok: false, key: 'admin.error.no_existe' };
   if (m.includes('not_pending')) return { ok: false, key: 'admin.error.ya_revisado' };
   if (m.includes('not_approved')) return { ok: false, key: 'admin.error.no_aprobada' };
   if (m.includes('not_admin') || m.includes('forbidden')) return { ok: false, key: 'admin.error.no_admin' };

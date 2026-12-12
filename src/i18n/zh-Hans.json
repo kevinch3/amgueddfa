@@ -558,6 +558,7 @@
       "ya_revisado": "这项贡献已被其他人审核。",
       "no_admin": "您的账户没有管理权限。",
       "no_encontrado": "找不到该记录。",
+      "no_existe": "你所选的内容已不在数据库中（例如资料的积分归属人）。请刷新页面后重试。",
       "valor": "该值对这项贡献无效。",
       "sin_archivo": "无法下载原始文件。",
       "derivados": "无法在此浏览器中生成图片。请使用最新版的 Chrome 或 Firefox。",

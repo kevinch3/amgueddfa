@@ -558,6 +558,7 @@
       "ya_revisado": "Someone else has already reviewed this contribution.",
       "no_admin": "Your account doesn't have admin permission.",
       "no_encontrado": "We couldn't find that record.",
+      "no_existe": "Something you chose no longer exists in the database (the person you're crediting the facts to, for example). Reload the page and try again.",
       "valor": "The value isn't valid for this contribution.",
       "sin_archivo": "We couldn't download the original file.",
       "derivados": "We couldn't generate the images in this browser. Try an up-to-date Chrome or Firefox.",

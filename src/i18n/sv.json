@@ -558,6 +558,7 @@
       "ya_revisado": "Någon annan har redan granskat det här bidraget.",
       "no_admin": "Ditt konto har inte administratörsbehörighet.",
       "no_encontrado": "Vi hittade inte den posten.",
+      "no_existe": "Något du valde finns inte längre i databasen (till exempel personen som uppgifterna ska tillskrivas). Ladda om sidan och försök igen.",
       "valor": "Värdet är inte giltigt för det här bidraget.",
       "sin_archivo": "Vi kunde inte ladda ner originalfilen.",
       "derivados": "Vi kunde inte skapa bilderna i den här webbläsaren. Prova med en uppdaterad Chrome eller Firefox.",

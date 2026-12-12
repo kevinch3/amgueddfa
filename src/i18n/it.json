@@ -558,6 +558,7 @@
       "ya_revisado": "Questo contributo è già stato revisionato da un'altra persona.",
       "no_admin": "Il tuo account non ha i permessi di amministrazione.",
       "no_encontrado": "Non abbiamo trovato questo record.",
+      "no_existe": "Qualcosa che hai scelto non esiste più nel database (per esempio, la persona a cui attribuisci i dati). Ricarica la pagina e riprova.",
       "valor": "Il valore non è valido per questo contributo.",
       "sin_archivo": "Non siamo riusciti a scaricare il file originale.",
       "derivados": "Non siamo riusciti a generare le immagini in questo browser. Prova con Chrome o Firefox aggiornati.",

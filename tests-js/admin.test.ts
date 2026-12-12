@@ -22,6 +22,7 @@ import {
   searchUsers,
   type Pending,
 } from '../src/lib/admin';
+import { t } from '../src/lib/i18n';
 
 const catalog = editionKeys([
   { coleccion: 'chubut', year: 1990, tipo: 'programa' },
@@ -548,6 +549,21 @@ describe('adminAddFacts', () => {
     expect(await adminAddFacts(U, 'chubut', 1937, [{ field: 'venue', value: 'X' }], '', rpcClient({ message: 'not_admin' }).client))
       .toEqual({ ok: false, key: 'admin.error.no_admin' });
     expect(await adminAddFacts('', 'chubut', 1937, [{ field: 'venue', value: 'X' }], '', client)).toEqual({ ok: false, key: 'admin.error.acreditar' });
+  });
+
+  it('crediting a profile that does not exist says so, not «sin conexión» (#10)', async () => {
+    const one = [{ field: 'venue', value: 'X' }];
+    // PostgREST's error for a foreign-key violation inside the rpc.
+    const fk = {
+      code: '23503',
+      message: 'insert or update on table "contributions" violates foreign key constraint "contributions_user_id_fkey"',
+      details: 'Key (user_id)=(aea0d3f8-855c-41dc-82bf-b43f84696f82) is not present in table "profiles".',
+    };
+    const r = await adminAddFacts(U, 'chubut', 1937, one, '', rpcClient(fk).client);
+    expect(r).toEqual({ ok: false, key: 'admin.error.no_existe' });
+    expect(await adminAddFacts(U, 'chubut', 1937, one, '', rpcClient({ code: '23503', message: '' }).client)).toEqual(r);
+    expect(await adminAddFacts(U, 'chubut', 1937, one, '', rpcClient({ message: fk.message }).client)).toEqual(r);
+    expect(t('admin.error.no_existe')).not.toBe(t('estado.sin_conexion'));
   });
 });
 

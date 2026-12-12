@@ -558,6 +558,7 @@
       "ya_revisado": "Este aporte ya fue revisado por otra persona.",
       "no_admin": "Tu cuenta no tiene permiso de administración.",
       "no_encontrado": "No encontramos ese registro.",
+      "no_existe": "Algo de lo que elegiste ya no existe en la base de datos (por ejemplo, la persona a quien acreditás los datos). Recargá la página y probá de nuevo.",
       "valor": "El valor no es válido para este aporte.",
       "sin_archivo": "No pudimos bajar el archivo original.",
       "derivados": "No pudimos generar las imágenes en este navegador. Probá con Chrome o Firefox actualizados.",

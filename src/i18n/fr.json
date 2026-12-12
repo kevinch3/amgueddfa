@@ -890,6 +890,7 @@
       "nocontar_para": "Se souvenir que vous ne voulez pas que nous comptions vos visites.",
       "lectura_para": "Se souvenir de vos réglages de lecture (taille du texte, contraste, espacement, police, animations et liens).",
       "borrador_para": "Conserver les corrections de la transcription d'une vidéo que vous n'avez pas encore envoyées, pour qu'elles ne se perdent pas si vous fermez le lecteur ou l'onglet.",
+      "cabecera_para": "Afficher votre nom et vos points dans l'en-tête dès l'ouverture de chaque page, pour qu'elle ne saute pas pendant le chargement.",
       "tipo_necesaria": "Nécessaire",
       "tipo_preferencia": "Préférence",
       "dura_sesion": "Jusqu'à ce que vous vous déconnectiez.",

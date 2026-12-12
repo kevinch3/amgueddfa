@@ -287,6 +287,19 @@ describe('signOut (shared computers must not stay signed in)', () => {
     expect(calls.signOut).toEqual([{ scope: 'local' }]);
   });
 
+  it('forgets the name and points the header draws before the first paint (#173)', async () => {
+    const kept = new Map([['amg:cabecera', '{"l":"es-AR","h":"Ana"}'], ['amg:tz', 'America/Argentina/Buenos_Aires']]);
+    const g = globalThis as { localStorage?: unknown };
+    g.localStorage = { setItem: (k: string, v: string) => kept.set(k, v), removeItem: (k: string) => kept.delete(k) };
+    try {
+      const { client } = fakeClient();
+      await signOut(client);
+      expect([...kept.keys()]).toEqual(['amg:tz']);
+    } finally {
+      delete g.localStorage;
+    }
+  });
+
   it('reports success when signOut resolves {error} but the local session is gone', async () => {
     const { client } = fakeClient({ signOut: () => ({ error: offlineErr() }) });
     expect(await signOut(client)).toEqual({ ok: true });

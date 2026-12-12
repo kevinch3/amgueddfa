@@ -890,6 +890,7 @@
       "nocontar_para": "Recordar que usted no desea que contemos sus visitas.",
       "lectura_para": "Recordar sus ajustes de lectura (tamaño del texto, contraste, espaciado, tipo de letra, animaciones y enlaces).",
       "borrador_para": "Guardar las correcciones de la transcripción de un video que todavía no envió, para que no se pierdan si cierra el reproductor o la pestaña.",
+      "cabecera_para": "Mostrar su nombre y sus puntos en la cabecera desde que abre cada página, sin que la página salte al cargar.",
       "tipo_necesaria": "Necesaria",
       "tipo_preferencia": "Preferencia",
       "dura_sesion": "Hasta que cierre la sesión.",

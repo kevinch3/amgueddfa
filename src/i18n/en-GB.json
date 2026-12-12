@@ -890,6 +890,7 @@
       "nocontar_para": "Remembering that you don't want us to count your visits.",
       "lectura_para": "Remembering your reading settings (text size, contrast, spacing, typeface, animations and links).",
       "borrador_para": "Keeping the corrections to a video's transcript that you haven't sent yet, so they aren't lost if you close the player or the tab.",
+      "cabecera_para": "Showing your name and points in the header as soon as each page opens, so the page doesn't jump as it loads.",
       "tipo_necesaria": "Necessary",
       "tipo_preferencia": "Preference",
       "dura_sesion": "Until you sign out.",

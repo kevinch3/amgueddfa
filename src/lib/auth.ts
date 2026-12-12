@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { olvidarCabecera } from './cabecera';
 import { liveQuery, withOptionalCols } from './live';
 import { DEFAULT_LOCALE, locale } from './i18n';
 import { rootUrl, url } from './paths';
@@ -285,6 +286,7 @@ export async function currentProfile(client: SupabaseClient | null = getClient()
  * only report failure when it is.
  */
 export async function signOut(client: SupabaseClient | null = getClient()): Promise<Result> {
+  olvidarCabecera(); // the header's name and points drawn before the first paint (lib/cabecera.ts)
   if (!client) return { ok: true };
   try {
     const { error } = await client.auth.signOut({ scope: 'local' });

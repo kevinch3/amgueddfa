@@ -24,6 +24,7 @@ import { FESTIVAL_IDS, familiaDe } from '../src/lib/colecciones';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_INFO, setLocale, t } from '../src/lib/i18n';
 import { CLAIM, EVALUATED, WCAG } from '../src/lib/accesibilidad';
 import { AJUSTES, OPCIONES } from '../src/lib/lectura';
+import { CABECERA_KEY, dibujarCabecera } from '../src/lib/cabecera';
 import { loadEnv } from 'vite';
 
 const DIST = join(__dirname, '..', 'dist');
@@ -106,6 +107,48 @@ describe('static build', () => {
       expect(m?.[1] ?? '', l).toMatch(new RegExp(`<a [^>]*class="sesion-link"[^>]*>${t('sesion.ingresar')}</a>`));
     }
     setLocale(DEFAULT_LOCALE);
+  });
+
+  it('a signed-in header is drawn before the first paint, by a script in <head> that never waits for the stylesheet (#173)', () => {
+    // Drawn by session.ts after the first paint, the signed-in row (name, points, Administrar, Salir) pushed the
+    // menus to a second row and the page down 49 px (CLS 0.62 on a desktop screen, 0.08 on a phone).
+    const script = `<script>${dibujarCabecera()}</script>`;
+    // The museum hub, the archive home, a few other pages and languages, as built.
+    const pages = ['index.html', 'eisteddfod/index.html', 'eisteddfod/buscar/index.html', 'cookies/index.html', 'cy/index.html', 'en/eisteddfod/index.html'];
+    for (const p of pages) {
+      const html = readFileSync(join(DIST, p), 'utf8');
+      const head = html.slice(0, html.indexOf('</head>'));
+      expect(head.indexOf(script), p).toBeGreaterThan(-1);
+      expect(head.indexOf(script), p).toBeLessThan(head.indexOf('rel="stylesheet"'));
+      expect(html.indexOf('id="sesion"'), p).toBeGreaterThan(head.length);
+    }
+    expect(read('cookies/index.html')).toContain(CABECERA_KEY);
+  });
+
+  it('the footer keeps the line of its "Último cambio" from the first paint, out of sight until it is written (#173)', () => {
+    // Added after the first paint, it made the footer taller; on a short page the footer sits at the bottom, so it moved.
+    for (const p of ['index.html', 'eisteddfod/buscar/index.html', 'cy/index.html']) {
+      const html = readFileSync(join(DIST, p), 'utf8');
+      expect(html, p).toMatch(/<p id="ultimo-cambio"[^>]* hidden>(&nbsp;|\u00a0)<\/p>/);
+      expect(html.slice(0, html.indexOf('</head>')), p).toContain('<noscript><style>.site-foot #ultimo-cambio[hidden] { display: none; }</style></noscript>');
+    }
+    const css = readdirSync(join(DIST, '_astro')).filter((f) => f.endsWith('.css')).map((f) => readFileSync(join(DIST, '_astro', f), 'utf8')).join('\n');
+    const rule = css.match(/#ultimo-cambio\[hidden\]\s*\{([^}]*)\}/)?.[1] ?? '';
+    expect(rule).toMatch(/display:\s*block/);
+    expect(rule).toMatch(/visibility:\s*hidden/);
+  });
+
+  it('the search tabs and the room for the search box are in the first paint, not added after it (#173)', () => {
+    const html = read('buscar/index.html');
+    const tabs = html.match(/<div [^>]*data-buscar-tabs[^>]*>/)?.[0] ?? '';
+    expect(tabs).not.toBe('');
+    expect(tabs).not.toMatch(/\shidden/);
+    // Without scripts the tabs do nothing, so they stay out of sight.
+    const head = html.slice(0, html.indexOf('</head>'));
+    expect(head).toContain('<noscript><style>div[data-buscar-tabs] { display: none; }</style></noscript>');
+    const css = readdirSync(join(DIST, '_astro')).filter((f) => f.endsWith('.css')).map((f) => readFileSync(join(DIST, '_astro', f), 'utf8')).join('\n');
+    // Pagefind's box: 64px × --pagefind-ui-scale 0.8 (the minifier writes 51.2px).
+    expect(css + html).toMatch(/#buscador\s*\{[^}]*min-height:\s*(51\.2px|calc\(64px\s*\*\s*0?\.8\))/);
   });
 
   it('the Eisteddfod archive lives under /eisteddfod/, the root is the museum hub, old addresses forward (#189)', () => {

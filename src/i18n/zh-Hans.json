@@ -890,6 +890,7 @@
       "nocontar_para": "记住您不希望我们统计您的访问。",
       "lectura_para": "记住您的阅读设置（文字大小、对比度、间距、字体、动画和链接）。",
       "borrador_para": "保存您尚未发送的视频文字稿更正，以免关闭播放器或标签页时丢失。",
+      "cabecera_para": "每个页面一打开就在页眉显示您的名字和积分，避免页面在加载时跳动。",
       "tipo_necesaria": "必要",
       "tipo_preferencia": "偏好",
       "dura_sesion": "直到您退出账户。",

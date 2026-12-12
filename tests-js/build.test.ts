@@ -91,10 +91,9 @@ describe('static build', () => {
   }, 300_000);
 
   it('the built site stays under the size budget (docs/reglas.md, rule 6)', async () => {
-    const { LIMITS, measure } = await import('../scripts/presupuesto.mjs');
-    const { total } = measure(DIST);
-    expect(total.bytes, 'bytes').toBeLessThan(LIMITS.bytes);
-    expect(total.files, 'files').toBeLessThan(LIMITS.files);
+    // The build's last step (scripts/presupuesto.mjs) fails on the same rule; tested alone in presupuesto.test.ts.
+    const { measure, overBudget } = await import('../scripts/presupuesto.mjs');
+    expect(overBudget(measure(DIST).total)).toEqual([]);
   });
 
   it('the header carries the signed-out session link in its HTML, so filling it on load does not shift the page (#173)', () => {

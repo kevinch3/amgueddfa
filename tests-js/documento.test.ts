@@ -36,4 +36,10 @@ describe('the pages of a document photographed in several images', () => {
     expect(restricted).toBeTruthy();
     expect(documentPages(restricted)).toEqual([]);
   });
+
+  it("every page carries its item's image size, so the viewer reserves its space before it loads (#173)", () => {
+    const docs = allItems().filter((i) => isPublic(i) && i.page_paths.length > 0);
+    expect(docs.length).toBeGreaterThan(0);
+    for (const i of docs) for (const p of documentPages(i)) expect(p.size, p.item.id).toEqual(p.item.page_size ?? null);
+  });
 });

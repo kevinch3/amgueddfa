@@ -21,6 +21,8 @@ const mine = pages.findIndex((p) => p.item.id === item.id);
               alt={t('item.imagen_alt', { titulo: p.item.title, n: p.n })}
               loading={i < 2 || Math.abs(i - mine) < 2 ? 'eager' : 'lazy'}
               decoding="async"
+              width={p.size?.[0]}
+              height={p.size?.[1]}
             />
             {total > 1 && <span class="pn" aria-hidden="true">{i + 1}/{total}</span>}
           </a>

@@ -217,6 +217,8 @@ html[data-contraste='alto'] .st-some, html[data-contraste='alto'] .swatch.st-som
 /* Footer -------------------------------------------------------------- */
 .site-foot { border-top: 4px solid var(--valance); background: var(--shade); padding: 1.5rem 0 2rem; font-size: 1rem; }
 .site-foot p { max-width: var(--measure); }
+/* Keeps its line until ultimo-cambio.ts writes it, so the footer does not grow after the first paint (#173). */
+#ultimo-cambio[hidden] { display: block; visibility: hidden; }
 .contacto { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
 .contacto img { display: block; height: 24px; width: auto; }
 

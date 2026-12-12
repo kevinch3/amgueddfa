@@ -888,6 +888,7 @@
       "nocontar_para": "Komma ihåg att du inte vill att vi räknar dina besök.",
       "lectura_para": "Komma ihåg dina läsinställningar (textstorlek, kontrast, avstånd, typsnitt, animationer och länkar).",
       "borrador_para": "Spara rättelser av en videos transkription som du ännu inte har skickat, så att de inte försvinner om du stänger spelaren eller fliken.",
+      "cabecera_para": "Visa ditt namn och dina poäng i sidhuvudet så fort varje sida öppnas, så att sidan inte hoppar medan den laddas.",
       "tipo_necesaria": "Nödvändig",
       "tipo_preferencia": "Inställning",
       "dura_sesion": "Tills du loggar ut.",

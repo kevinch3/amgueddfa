@@ -1,4 +1,5 @@
 import { currentProfile, rememberLanguage, signOut, type Profile } from '../lib/auth';
+import { guardarCabecera, olvidarCabecera } from '../lib/cabecera';
 import { setUserTimeZone } from '../lib/dates';
 import { t } from '../lib/i18n';
 import { liveQuery } from '../lib/live';
@@ -99,6 +100,9 @@ async function hydrate(): Promise<void> {
   else if (!offline) setUserTimeZone(null);
   if (profile) void rememberLanguage(client);
   renderSession(el, profile, offline);
+  // The next page draws this row before its first paint (lib/cabecera.ts); offline, keep the last one.
+  if (profile) guardarCabecera(document.documentElement.lang, el.innerHTML);
+  else if (!offline) olvidarCabecera();
   renderContact(document.getElementById('contacto-mail'), profile);
 }
 

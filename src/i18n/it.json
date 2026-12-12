@@ -888,6 +888,7 @@
       "nocontar_para": "Ricordare che non vuoi che contiamo le tue visite.",
       "lectura_para": "Ricordare le tue impostazioni di lettura (dimensione del testo, contrasto, spaziatura, carattere, animazioni e link).",
       "borrador_para": "Conservare le correzioni alla trascrizione di un video che non hai ancora inviato, perché non vadano perse se chiudi il lettore o la scheda.",
+      "cabecera_para": "Mostrare il tuo nome e i tuoi punti nell’intestazione appena si apre ogni pagina, così che la pagina non salti durante il caricamento.",
       "tipo_necesaria": "Necessaria",
       "tipo_preferencia": "Preferenza",
       "dura_sesion": "Finché non esci dal tuo account.",

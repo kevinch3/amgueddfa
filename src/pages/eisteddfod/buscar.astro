@@ -29,9 +29,11 @@ const prefix = rootUrl();
 ---
 <Base title={t('buscar.titulo')} description={t('buscar.ayuda')} current="buscar">
   <link slot="head" rel="stylesheet" href={url('pagefind/pagefind-ui.css')} />
+  {/* The tabs are in the first paint (shown later, they pushed the search down: #173); without scripts they do nothing. */}
+  <noscript slot="head"><style is:inline>div[data-buscar-tabs] { display: none; }</style></noscript>
   <article class="measure">
     <h1>{t('buscar.titulo')}</h1>
-    <div class="tabs" role="tablist" aria-label={t('buscar.pestanas.etiqueta')} data-buscar-tabs hidden>
+    <div class="tabs" role="tablist" aria-label={t('buscar.pestanas.etiqueta')} data-buscar-tabs>
       <button type="button" role="tab" id="btab-documentos" aria-controls="bpanel-documentos" aria-selected="true" tabindex="0" data-tab="documentos">{t('buscar.pestanas.documentos')}</button>
       <button type="button" role="tab" id="btab-videos" aria-controls="bpanel-videos" aria-selected="false" tabindex="-1" data-tab="videos">{t('buscar.pestanas.videos')}</button>
       {hayPrensa && <button type="button" role="tab" id="btab-prensa" aria-controls="bpanel-prensa" aria-selected="false" tabindex="-1" data-tab="prensa">{t('buscar.pestanas.prensa')}</button>}
@@ -56,7 +58,9 @@ const prefix = rootUrl();
   <script is:inline>
     (function () {
       var el = document.getElementById('buscador');
-      if (!el || !window.PagefindUI) return;
+      var tablist = document.querySelector('[data-buscar-tabs]');
+      // No search (pagefind-ui.js did not load): no tabs either.
+      if (!el || !window.PagefindUI) { if (tablist) tablist.hidden = true; return; }
       var prefix = el.dataset.prefix || '/';
       // Results are the Spanish pages; point them at this language's version.
       var local = function (u) { return prefix === '/' ? u : prefix + u.replace(/^\//, ''); };
@@ -111,7 +115,6 @@ const prefix = rootUrl();
           show(next.dataset.tab, true);
         });
       });
-      document.querySelector('[data-buscar-tabs]').hidden = false;
       var en = new URLSearchParams(location.search).get('en');
       if (en && own[en]) show(en, false);
       else if (q) ui.triggerSearch(q);
@@ -133,6 +136,8 @@ const prefix = rootUrl();
     --pagefind-ui-font: var(--sans);
     --pagefind-ui-border-radius: 2px;
     margin-block: 1.5rem;
+    /* Room for Pagefind's search box (pagefind-ui.css: 64px × --pagefind-ui-scale 0.8) before it draws (#173). */
+    min-height: calc(64px * 0.8);
   }
   /* Same tabs as /contribuir/. */
   [data-buscar-tabs] { display: flex; gap: 0.25rem; border-bottom: 2px solid var(--valance-deep); margin-bottom: 1rem; flex-wrap: wrap; }

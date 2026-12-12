@@ -18,6 +18,7 @@ import { BUILD_CHANGED_AT } from '../lib/actividad';
 import { HOME_EXTRAS } from '../lib/features';
 import { articulos } from '../lib/articulos-data';
 import { prensaAbierta } from '../lib/prensa';
+import { dibujarCabecera } from '../lib/cabecera';
 
 interface Props {
   title?: string;
@@ -92,6 +93,10 @@ const webmcpToken = (import.meta.env.PUBLIC_WEBMCP_OT_TOKEN ?? '').trim();
         for (var k in opciones) if (opciones[k].indexOf(a[k]) > 0) document.documentElement.setAttribute('data-' + k, a[k]);
       } catch (e) { /* storage blocked: defaults */ }
     </script>
+    {/* A signed-in visitor's header row, as the last page drew it, before the first paint (lib/cabecera.ts, #173). */}
+    <script is:inline set:html={dibujarCabecera()} />
+    {/* Without scripts nobody writes the footer's "Último cambio", so its kept line goes (global.css). */}
+    <noscript><style is:inline>.site-foot #ultimo-cambio[hidden] { display: none; }</style></noscript>
     <meta name="description" content={description} />
     {!noindex && <link rel="canonical" href={canonical} />}
     {!deep && versions.map((v) => <link rel="alternate" hreflang={LOCALE_INFO[v.locale].tag} href={absUrl(v.href)} />)}
@@ -140,7 +145,9 @@ const webmcpToken = (import.meta.env.PUBLIC_WEBMCP_OT_TOKEN ?? '').trim();
           </ul>
         </nav>
         {/* The signed-out state is in the HTML, as session.ts renders it, so filling #sesion on load does not
-            change its width: empty until then, it pushed the menus to a second row (CLS 0.61, #173). */}
+            change its width: empty until then, it pushed the menus to a second row (CLS 0.61, #173). A signed-in
+            visitor's row (name, points, Administrar, Salir) is wider still: a script in <head> draws it from the
+            last page, before the first paint (lib/cabecera.ts). */}
         <Mount id="sesion" coleccion={coleccion} year={year} item={item}><a class="sesion-link" href={url('ingresar')}>{t('sesion.ingresar')}</a></Mount>
         <SessionBadge />
         <div class="cabecera-menus">
@@ -173,7 +180,9 @@ const webmcpToken = (import.meta.env.PUBLIC_WEBMCP_OT_TOKEN ?? '').trim();
           ) : null}
           <a href={url('accesibilidad')}>{t('pie.normas')}</a>
         </p>
-        <p id="ultimo-cambio" class="small muted" data-at={BUILD_CHANGED_AT} aria-live="off" hidden></p>
+        {/* Its line is kept (blank, out of sight) until ultimo-cambio.ts writes it: added later, it made the footer
+            taller after the first paint, and on a short page, where the footer sits at the bottom, moved it (#173). */}
+        <p id="ultimo-cambio" class="small muted" data-at={BUILD_CHANGED_AT} aria-live="off" hidden>&nbsp;</p>
         <LanguageMenu variant="list" />
         {deep ? (
           <p class="small muted" data-solo-traducida hidden={here === DEFAULT_LOCALE}>{t('idiomas.original')}</p>

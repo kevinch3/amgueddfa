@@ -69,9 +69,11 @@ Decisions without a test, and what may be done without asking: `docs/decisiones.
    Children's names and results follow #29.
    Test: `tests-js/visibilidad.test.ts`, `tests/test_visibilidad.py`.
 
-6. **The built site stays under the budget** in `scripts/presupuesto.mjs`
-   (700 MB, 20,000 files: GitHub Pages serves at most 1 GB, Cloudflare Pages takes at most 20,000 files). `npm run build` prints
-   the size per folder, and fails over budget, naming the folders with the most files.
+6. **The built site stays under the budget** in `scripts/presupuesto.mjs`: 1 GB, the host's
+   real limit (GitHub Pages; it counts no files). `npm run build` prints the size per folder, and
+   fails over budget, naming the folders with the most files. Past 700 MB or 20,000 files it only
+   warns: 20,000 is Cloudflare Pages' limit, so staying under it keeps that host open as a
+   fallback, and the old-address forwarding pages (about 8,000 files) go after 2027-06.
    Test: the build itself (`scripts/presupuesto.mjs`), `tests-js/presupuesto.test.ts`,
    `tests-js/build.test.ts` ("size budget").
 

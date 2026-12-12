@@ -141,3 +141,6 @@ e9a16441ed44
 1f1461d946a8
 3167f0f97afc
 addb2560b885
+# Chubut 2007 and 2011 hosts' running scripts (Programa del día locutores): further in they carry a presider's biography and birth date and a competitor's age; admin-only (maintainer, 2026-12-12, #179)
+34d35cea1cf4
+22f2a0f04e53

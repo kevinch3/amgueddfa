@@ -370,6 +370,7 @@
     "valor_label": "资料内容",
     "fuente_label": "来源（选填）",
     "fuente_ayuda": "资料出自哪本书、哪份报纸或哪位人士。会显示在资料旁边。",
+    "fuente_borrar": "清除来源",
     "agregar_otro": "+ 再添加一条资料",
     "lista_titulo": "待提交的资料（{n}）",
     "quitar": "移除",

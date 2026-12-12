@@ -581,6 +581,19 @@ export async function searchUsers(q: string, client: SupabaseClient | null = get
 /** Most facts an admin may publish in one go. */
 export const ADMIN_MAX_FACTS = 50;
 
+/** Input types that Enter presses like a button instead of submitting the form. */
+const PRESSED = new Set(['button', 'submit', 'reset', 'image']);
+
+/**
+ * True when a key press would submit "Cargar datos" on its own: Enter in one of its fields
+ * (implicit submission). That publishes without review, so only «Publicar» may (#13).
+ * Enter in a textarea (a new line), on a button or while an IME is composing is left alone.
+ */
+export function enterSubmits(ev: { key: string; isComposing?: boolean; target: EventTarget | { tagName?: string; type?: string } | null }): boolean {
+  const el = ev.target as { tagName?: string; type?: string } | null;
+  return ev.key === 'Enter' && !ev.isComposing && el?.tagName === 'INPUT' && !PRESSED.has(el.type ?? '');
+}
+
 /**
  * Publish facts straight away (no review), credited to `target`, who gets the
  * points and badges. Validated like a contribution; a failing fact is reported

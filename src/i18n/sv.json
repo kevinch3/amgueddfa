@@ -370,6 +370,7 @@
     "valor_label": "Uppgiften",
     "fuente_label": "Källa (frivilligt)",
     "fuente_ayuda": "Bok, tidning eller person som uppgiften kommer från. Den visas bredvid uppgiften.",
+    "fuente_borrar": "Rensa källan",
     "agregar_otro": "+ Lägg till en uppgift till",
     "lista_titulo": "Uppgifter att skicka ({n})",
     "quitar": "Ta bort",

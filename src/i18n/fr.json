@@ -370,6 +370,7 @@
     "valor_label": "L'information",
     "fuente_label": "Source (facultatif)",
     "fuente_ayuda": "Livre, journal ou personne d'où vient l'information. Elle s'affiche à côté de l'information.",
+    "fuente_borrar": "Effacer la source",
     "agregar_otro": "+ Ajouter une autre information",
     "lista_titulo": "Informations à envoyer ({n})",
     "quitar": "Retirer",

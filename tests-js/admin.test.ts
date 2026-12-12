@@ -3,6 +3,7 @@ import {
   adminAddFacts,
   approve,
   creditOptions,
+  enterSubmits,
   groupState,
   approveAll,
   approveUpload,
@@ -126,6 +127,25 @@ describe('reviewFlags', () => {
     expect(reviewFlags(p({ tipo: 'programa', alcance: 'parcial' }))).toEqual({ complete: false, tapa: false });
     expect(reviewFlags(p({ tipo: 'programa' }))).toEqual({ complete: false, tapa: false });
     expect(reviewFlags(p({ tipo: 'bases' }))).toBeNull();
+  });
+});
+
+describe('enterSubmits (#13)', () => {
+  const press = (key: string, tagName: string, type: string, isComposing = false) => ({ key, isComposing, target: { tagName, type } });
+  it('Enter in a field would publish the form on its own (implicit submission)', () => {
+    expect(enterSubmits(press('Enter', 'INPUT', 'text'))).toBe(true);
+    expect(enterSubmits(press('Enter', 'INPUT', 'number'))).toBe(true);
+    expect(enterSubmits(press('Enter', 'INPUT', 'radio'))).toBe(true);
+  });
+  it('a new line in a textarea, a press on a button or a menu, other keys and IME input do not', () => {
+    expect(enterSubmits(press('Enter', 'TEXTAREA', 'textarea'))).toBe(false);
+    expect(enterSubmits(press('Enter', 'BUTTON', 'submit'))).toBe(false);
+    expect(enterSubmits(press('Enter', 'INPUT', 'submit'))).toBe(false);
+    expect(enterSubmits(press('Enter', 'INPUT', 'button'))).toBe(false);
+    expect(enterSubmits(press('Enter', 'SELECT', 'select-one'))).toBe(false);
+    expect(enterSubmits(press('a', 'INPUT', 'text'))).toBe(false);
+    expect(enterSubmits(press('Enter', 'INPUT', 'text', true))).toBe(false);
+    expect(enterSubmits({ key: 'Enter', target: null })).toBe(false);
   });
 });
 

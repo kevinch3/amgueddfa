@@ -6,6 +6,7 @@ import {
   approveUpload,
   approveVideoText,
   creditOptions,
+  enterSubmits,
   gapChoice,
   gapOverride,
   groupQueue,
@@ -894,6 +895,10 @@ async function setupCargar(): Promise<void> {
   }));
   if (users.offline) say('estado.sin_conexion');
 
+  // Enter in a field would publish without review: only «Publicar» does (#13).
+  $('a-cargar').addEventListener('keydown', (ev) => {
+    if (enterSubmits(ev)) ev.preventDefault();
+  });
   $('a-cargar').addEventListener('submit', async (ev) => {
     ev.preventDefault();
     const btn = $('a-publicar') as HTMLButtonElement;

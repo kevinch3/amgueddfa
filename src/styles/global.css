@@ -499,6 +499,7 @@ html[data-contraste='alto'] .st-some, html[data-contraste='alto'] .swatch.st-som
 /* Contribution forms (contribuir, item micro-tasks) ------------------------------ */
 .campo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.35rem; margin: 0 0 0.9rem; } /* a select with long options shrinks to the screen */
 .campo[hidden], [data-for][hidden] { display: none; }
+.campo > .btn-link { justify-self: start; } /* a small control under a field (Fuente's «Borrar»), not a full-width bar */
 .campo > label, .campo > legend { font: 600 1rem/1.3 var(--sans); }
 fieldset.campo { border: 0; padding: 0; }
 .campo input[type='text'], .campo input[type='search'], .campo input[type='number'], .campo input[type='date'], .campo input[type='file'], .campo select, .campo textarea {

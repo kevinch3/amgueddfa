@@ -370,6 +370,7 @@
     "valor_label": "The fact",
     "fuente_label": "Source (optional)",
     "fuente_ayuda": "The book, newspaper or person the fact comes from. It's shown alongside the fact.",
+    "fuente_borrar": "Clear the source",
     "agregar_otro": "+ Add another fact",
     "lista_titulo": "Facts to send ({n})",
     "quitar": "Remove",

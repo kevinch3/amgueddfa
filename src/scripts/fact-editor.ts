@@ -12,7 +12,7 @@ export type Collected = { facts: Record<string, unknown>[]; fuente: string } | {
 export interface FactEditor {
   /** The listed facts plus the one in the editor (when a field is chosen), and the Fuente. */
   collect(): Collected;
-  /** Empty the editor, the list and the Fuente. */
+  /** Empty the editor and the list; the Fuente stays (one book often fills several batches, #13). */
   reset(): void;
 }
 
@@ -124,6 +124,12 @@ export function mountFactEditor(
     (field.disabled ? fuente : field).focus();
   });
 
+  // The Fuente outlives a batch: its clear control (admin "Cargar datos") empties it by hand (#13).
+  root.querySelector<HTMLButtonElement>(`#${p}-fuente-limpiar`)?.addEventListener('click', () => {
+    fuente.value = '';
+    fuente.focus();
+  });
+
   field.addEventListener('change', syncField);
   for (const x of [dDay, dMonth, dYear]) x.addEventListener('input', syncDate);
   opts.yearInput?.addEventListener('input', () => {
@@ -147,7 +153,6 @@ export function mountFactEditor(
       sayAdd(null);
       list.length = 0;
       renderList();
-      fuente.value = '';
       clearEditor();
     },
   };

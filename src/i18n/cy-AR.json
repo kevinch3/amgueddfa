@@ -370,6 +370,7 @@
     "valor_label": "Y ffaith",
     "fuente_label": "Ffynhonnell (dewisol)",
     "fuente_ayuda": "Llyfr, papur newydd neu berson y daw'r ffaith ohono. Mae'n cael ei dangos wrth ymyl y ffaith.",
+    "fuente_borrar": "Clirio'r ffynhonnell",
     "agregar_otro": "+ Ychwanegu ffaith arall",
     "lista_titulo": "Ffeithiau i'w gyrru ({n})",
     "quitar": "Tynnu",

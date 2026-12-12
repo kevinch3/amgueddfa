@@ -370,6 +370,7 @@
     "valor_label": "Il dato",
     "fuente_label": "Fonte (facoltativa)",
     "fuente_ayuda": "Libro, giornale o persona da cui viene il dato. Viene mostrata accanto al dato.",
+    "fuente_borrar": "Cancella la fonte",
     "agregar_otro": "+ Aggiungi un altro dato",
     "lista_titulo": "Dati da inviare ({n})",
     "quitar": "Rimuovi",

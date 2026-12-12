@@ -101,7 +101,7 @@ function matches(e: El, sel: string): boolean {
 
 const h = (tag: string, attrs: Record<string, string> = {}, ...children: El[]) => new El(tag, attrs, children);
 
-/** What FactEditor.astro renders for prefix "a" (the admin's "Cargar datos"). */
+/** What FactEditor.astro renders for prefix "a" (the admin's "Cargar datos", with the Fuente's clear control). */
 function editorTree(): El {
   return h('div', {},
     h('select', { id: 'a-field', name: 'field' }),
@@ -123,6 +123,7 @@ function editorTree(): El {
     h('p', { id: 'a-agregar-error' }),
     h('div', { id: 'a-lista-box' }, h('h3', { id: 'a-lista-titulo' }), h('ol', { id: 'a-lista' })),
     h('input', { id: 'a-fuente', name: 'fuente', type: 'text' }),
+    h('button', { id: 'a-fuente-limpiar', type: 'button' }),
   );
 }
 
@@ -195,5 +196,25 @@ describe('fact editor: the list limit', () => {
     $('fuente').value = 'Libro';
     const venue = (value: string) => ({ field: 'venue', value, numero: '', descripcion: '', categoria: '', idioma: '' });
     expect(editor.collect()).toEqual({ facts: [venue('Trelew'), venue('Gaiman')], fuente: 'Libro' });
+  });
+});
+
+describe('fact editor: the Fuente (#13)', () => {
+  it('stays after a reset, which empties the list and the editor: one book often fills several batches', () => {
+    const { editor, $, fill, add } = mount(5);
+    add('Trelew');
+    fill('Gaiman');
+    $('fuente').value = 'Libro del centenario';
+    editor.reset();
+    expect($('lista').children).toHaveLength(0);
+    expect([$('field').value, $('value').value]).toEqual(['', '']);
+    expect($('fuente').value).toBe('Libro del centenario');
+  });
+
+  it('has a control that empties it', () => {
+    const { $ } = mount(5);
+    $('fuente').value = 'Libro del centenario';
+    $('fuente-limpiar').click();
+    expect($('fuente').value).toBe('');
   });
 });

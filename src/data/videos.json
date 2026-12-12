@@ -19366,6 +19366,21 @@
 "formato": "video"
 },
 {
+"id": "2Xwj95u87zI",
+"coleccion": "chubut",
+"fecha": {
+"year": 2025,
+"inferred": false,
+"undated": false
+},
+"kind": "ceremonia",
+"title": "GORSEDD Y WLADFA, PATAGONIA 2.025. GAIMAN-CHUBUT 16 DE OCTUBRE 2.025",
+"channel": "PATAGONIALAND7WENHD777",
+"date": "2025-11-05",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "3jRbxqunmSc",
 "coleccion": "chubut",
 "fecha": {
@@ -31002,21 +31017,6 @@
 "title": "EISTEDDFOD DE TREVELIN 2.024, CAP. 4: COMPETENCIAS N°59, 116 y 125",
 "channel": "PATAGONIALAND7WENHD777",
 "date": "2024-06-05",
-"tipo": "video",
-"formato": "video"
-},
-{
-"id": "2Xwj95u87zI",
-"coleccion": "trevelin",
-"fecha": {
-"year": 2025,
-"inferred": false,
-"undated": false
-},
-"kind": "ceremonia",
-"title": "GORSEDD Y WLADFA, PATAGONIA 2.025. GAIMAN-CHUBUT 16 DE OCTUBRE 2.025",
-"channel": "PATAGONIALAND7WENHD777",
-"date": "2025-11-05",
 "tipo": "video",
 "formato": "video"
 },

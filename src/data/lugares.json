@@ -1,0 +1,60 @@
+[
+  {
+    "slug": "capilla-moriah",
+    "nombre": "Capilla Moriah",
+    "donde": "Trelew",
+    "tipo": "capilla",
+    "destacado": true,
+    "lat": -43.2755,
+    "lon": -65.2817,
+    "precision": "osm",
+    "fuente_posicion": "w459834387",
+    "zona": "valle",
+    "anio": 1880,
+    "congregacion": "Iglesia Protestante Independiente",
+    "resumen": "Capilla galesa de 1880 en las afueras de Trelew, una de las más antiguas del valle.",
+    "fuentes": [
+      { "texto": "OpenStreetMap", "url": "https://www.openstreetmap.org/way/459834387" },
+      { "texto": "Wikipedia: Capilla Moriah", "url": "https://es.wikipedia.org/wiki/Capilla_Moriah" }
+    ],
+    "vista3d": "capilla-moriah",
+    "relacionado": ["cementerio-moriah"]
+  },
+  {
+    "slug": "cementerio-moriah",
+    "nombre": "Cementerio de Moriah",
+    "donde": "Trelew",
+    "tipo": "cementerio",
+    "destacado": false,
+    "lat": -43.2754,
+    "lon": -65.2822,
+    "precision": "osm",
+    "fuente_posicion": "w459834498",
+    "zona": "valle",
+    "desplazamiento": [-9, 6],
+    "resumen": "El cementerio junto a la capilla, donde descansan colonos llegados en el Mimosa.",
+    "fuentes": [
+      { "texto": "OpenStreetMap", "url": "https://www.openstreetmap.org/way/459834498" },
+      { "texto": "Wikipedia: Capilla Moriah", "url": "https://es.wikipedia.org/wiki/Capilla_Moriah" }
+    ],
+    "vista3d": "capilla-moriah",
+    "relacionado": ["capilla-moriah"]
+  },
+  {
+    "slug": "cementerio-tir-halen",
+    "nombre": "Cementerio de Tir Halen",
+    "donde": "28 de Julio",
+    "tipo": "cementerio",
+    "destacado": false,
+    "lat": -43.3883,
+    "lon": -65.7444,
+    "precision": "osm",
+    "fuente_posicion": "w442751481",
+    "zona": "valle",
+    "resumen": "El cementerio de Veintiocho de Julio, en el extremo oeste del valle; la capilla más cercana es Bethel.",
+    "fuentes": [
+      { "texto": "OpenStreetMap", "url": "https://www.openstreetmap.org/way/442751481" }
+    ],
+    "vista3d": "cementerio-tir-halen"
+  }
+]

@@ -1,5 +1,34 @@
 [
   {
+    "slug": "capilla-seion-bryn-gwyn",
+    "nombre": "Capilla Seion",
+    "donde": "Bryn Gwyn",
+    "tipo": "capilla",
+    "destacado": false,
+    "lat": -43.3277,
+    "lon": -65.4796,
+    "precision": "osm",
+    "fuente_posicion": "n2531700112",
+    "zona": "valle",
+    "anio": 1870,
+    "congregacion": "Iglesia Protestante Independiente",
+    "resumen": "La capilla galesa más antigua de la lista, en el caserío rural de Bryn Gwyn, sobre la ruta provincial 7, a unos 10 km de Gaiman. Es Monumento Histórico Nacional.",
+    "fuentes": [
+      {
+        "texto": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/2531700112"
+      },
+      {
+        "texto": "Wikipedia: Capilla Seion",
+        "url": "https://es.wikipedia.org/wiki/Capilla_Seion"
+      },
+      {
+        "texto": "Wikipedia: Anexo:Capillas galesas en el valle inferior del río Chubut",
+        "url": "https://es.wikipedia.org/wiki/Anexo:Capillas_galesas_en_el_valle_inferior_del_r%C3%ADo_Chubut"
+      }
+    ]
+  },
+  {
     "slug": "capilla-moriah",
     "nombre": "Capilla Moriah",
     "donde": "Trelew",
@@ -12,13 +41,479 @@
     "zona": "valle",
     "anio": 1880,
     "congregacion": "Iglesia Protestante Independiente",
-    "resumen": "Capilla galesa de 1880 en las afueras de Trelew, una de las más antiguas del valle.",
+    "resumen": "Su culto inaugural fue el 4 de enero de 1880, con el reverendo Abraham Matthews. Junto a ella está el cementerio donde descansan colonos llegados en el Mimosa.",
     "fuentes": [
-      { "texto": "OpenStreetMap", "url": "https://www.openstreetmap.org/way/459834387" },
-      { "texto": "Wikipedia: Capilla Moriah", "url": "https://es.wikipedia.org/wiki/Capilla_Moriah" }
+      {
+        "texto": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/459834387"
+      },
+      {
+        "texto": "Wikipedia: Capilla Moriah",
+        "url": "https://es.wikipedia.org/wiki/Capilla_Moriah"
+      },
+      {
+        "texto": "Wikipedia: Anexo:Capillas galesas en el valle inferior del río Chubut",
+        "url": "https://es.wikipedia.org/wiki/Anexo:Capillas_galesas_en_el_valle_inferior_del_r%C3%ADo_Chubut"
+      }
     ],
     "vista3d": "capilla-moriah",
-    "relacionado": ["cementerio-moriah"]
+    "relacionado": [
+      "cementerio-moriah"
+    ],
+    "desplazamiento": [
+      -0.1,
+      6.9
+    ]
+  },
+  {
+    "slug": "capilla-vieja-gaiman",
+    "nombre": "Capilla Vieja (Bethel Vieja)",
+    "donde": "Gaiman",
+    "tipo": "capilla",
+    "destacado": true,
+    "lat": -43.2927,
+    "lon": -65.5017,
+    "precision": "osm",
+    "fuente_posicion": "n2557843183",
+    "zona": "valle",
+    "anio": 1880,
+    "congregacion": "Congregación Protestante Independiente",
+    "resumen": "La primera capilla Bethel de Gaiman, de 1880. A su lado se levantó en 1913 la Bethel Nueva, que la reemplazó.",
+    "fuentes": [
+      {
+        "texto": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/2557843183"
+      },
+      {
+        "texto": "Wikipedia: Anexo:Capillas galesas en el valle inferior del río Chubut",
+        "url": "https://es.wikipedia.org/wiki/Anexo:Capillas_galesas_en_el_valle_inferior_del_r%C3%ADo_Chubut"
+      },
+      {
+        "texto": "Wikipedia: Capilla Bethel Nueva",
+        "url": "https://es.wikipedia.org/wiki/Capilla_Bethel"
+      }
+    ],
+    "relacionado": [
+      "capilla-bethel-gaiman"
+    ],
+    "desplazamiento": [
+      -9.9,
+      1.0
+    ]
+  },
+  {
+    "slug": "capilla-berwyn",
+    "nombre": "Capilla Berwyn",
+    "donde": "Rawson",
+    "tipo": "capilla",
+    "destacado": false,
+    "lat": -43.2956,
+    "lon": -65.1112,
+    "precision": "osm",
+    "fuente_posicion": "n4758901421",
+    "zona": "valle",
+    "anio": 1881,
+    "congregacion": "Congregación Protestante Metodista Calvinista",
+    "resumen": "Capilla galesa de Rawson, la primera población de la colonia, construida en 1881.",
+    "fuentes": [
+      {
+        "texto": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/4758901421"
+      },
+      {
+        "texto": "Wikipedia: Anexo:Capillas galesas en el valle inferior del río Chubut",
+        "url": "https://es.wikipedia.org/wiki/Anexo:Capillas_galesas_en_el_valle_inferior_del_r%C3%ADo_Chubut"
+      }
+    ]
+  },
+  {
+    "slug": "capilla-glan-alaw",
+    "nombre": "Capilla Glan Alaw",
+    "donde": "Glan Alaw",
+    "tipo": "capilla",
+    "destacado": false,
+    "lat": -43.3278,
+    "lon": -65.6475,
+    "precision": "osm",
+    "fuente_posicion": "n13205494001",
+    "zona": "valle",
+    "anio": 1887,
+    "congregacion": "Congregación Protestante Metodista Calvinista",
+    "resumen": "Capilla rural de 1887 en la zona de Glan Alaw, al oeste de Gaiman.",
+    "fuentes": [
+      {
+        "texto": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/13205494001"
+      },
+      {
+        "texto": "Wikipedia: Anexo:Capillas galesas en el valle inferior del río Chubut",
+        "url": "https://es.wikipedia.org/wiki/Anexo:Capillas_galesas_en_el_valle_inferior_del_r%C3%ADo_Chubut"
+      }
+    ],
+    "desplazamiento": [
+      -4.8,
+      -6.3
+    ]
+  },
+  {
+    "slug": "capilla-tabernacl",
+    "nombre": "Capilla Tabernacl",
+    "donde": "Trelew",
+    "tipo": "capilla",
+    "destacado": false,
+    "lat": -43.2525,
+    "lon": -65.3078,
+    "precision": "osm",
+    "fuente_posicion": "w767477975",
+    "zona": "valle",
+    "anio": 1889,
+    "congregacion": "Iglesia Protestante Metodista",
+    "resumen": "En la calle Belgrano, en el centro de Trelew. Abrió sus puertas en 1889 y es el edificio en pie más antiguo de la ciudad.",
+    "fuentes": [
+      {
+        "texto": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/767477975"
+      },
+      {
+        "texto": "Wikipedia: Capilla Tabernacl",
+        "url": "https://es.wikipedia.org/wiki/Capilla_Tabernacl"
+      },
+      {
+        "texto": "Wikipedia: Anexo:Capillas galesas en el valle inferior del río Chubut",
+        "url": "https://es.wikipedia.org/wiki/Anexo:Capillas_galesas_en_el_valle_inferior_del_r%C3%ADo_Chubut"
+      }
+    ]
+  },
+  {
+    "slug": "capilla-nazareth",
+    "nombre": "Capilla Nazareth",
+    "donde": "Drofa Dulog",
+    "tipo": "capilla",
+    "destacado": false,
+    "lat": -43.3162,
+    "lon": -65.3717,
+    "precision": "osm",
+    "fuente_posicion": "w459835048",
+    "zona": "valle",
+    "anio": 1891,
+    "congregacion": "Congregación Protestante Metodista Calvinista",
+    "resumen": "Capilla rural de 1891 en Drofa Dulog, entre Trelew y Gaiman.",
+    "fuentes": [
+      {
+        "texto": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/459835048"
+      },
+      {
+        "texto": "Wikipedia: Anexo:Capillas galesas en el valle inferior del río Chubut",
+        "url": "https://es.wikipedia.org/wiki/Anexo:Capillas_galesas_en_el_valle_inferior_del_r%C3%ADo_Chubut"
+      }
+    ]
+  },
+  {
+    "slug": "capilla-ebenezer",
+    "nombre": "Capilla Ebenezer",
+    "donde": "cerca de Dolavon",
+    "tipo": "capilla",
+    "destacado": false,
+    "lat": -43.337,
+    "lon": -65.735,
+    "precision": "aproximada",
+    "fuente_posicion": "Mapa Interactivo Cultural (código M778+22), cotejado con imagen aérea",
+    "zona": "valle",
+    "anio": 1894,
+    "resumen": "Construida en 1894 en la zona rural de Ebenezer, a unos 5 km de Dolavon camino a 28 de Julio. Su nombre significa «hasta aquí nos ayudó Jehová».",
+    "fuentes": [
+      {
+        "texto": "Mapa Interactivo Cultural: Capilla Ebenezer de Dolavon",
+        "url": "https://mapainteractivocultural.ar/places/detail/cdd85ea4-bd2f-4a7a-8c02-92b1c445d247"
+      },
+      {
+        "texto": "Wikipedia: Dolavon",
+        "url": "https://es.wikipedia.org/wiki/Dolavon"
+      },
+      {
+        "texto": "Wikipedia: Anexo:Capillas galesas en el valle inferior del río Chubut",
+        "url": "https://es.wikipedia.org/wiki/Anexo:Capillas_galesas_en_el_valle_inferior_del_r%C3%ADo_Chubut"
+      }
+    ]
+  },
+  {
+    "slug": "capilla-bethlehem",
+    "nombre": "Capilla Bethlehem",
+    "donde": "Treorky",
+    "tipo": "capilla",
+    "destacado": false,
+    "lat": -43.2881,
+    "lon": -65.4096,
+    "precision": "osm",
+    "fuente_posicion": "n5944326685",
+    "zona": "valle",
+    "anio": 1896,
+    "congregacion": "Congregación Protestante Metodista Calvinista",
+    "resumen": "Capilla rural de 1896 en Treorky, entre Trelew y Gaiman.",
+    "fuentes": [
+      {
+        "texto": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/5944326685"
+      },
+      {
+        "texto": "Wikipedia: Anexo:Capillas galesas en el valle inferior del río Chubut",
+        "url": "https://es.wikipedia.org/wiki/Anexo:Capillas_galesas_en_el_valle_inferior_del_r%C3%ADo_Chubut"
+      }
+    ]
+  },
+  {
+    "slug": "capilla-bryn-crwn",
+    "nombre": "Capilla Bryn Crwn",
+    "donde": "Bryn Crwn",
+    "tipo": "capilla",
+    "destacado": false,
+    "lat": -43.3058,
+    "lon": -65.5888,
+    "precision": "osm",
+    "fuente_posicion": "n2531703636",
+    "zona": "valle",
+    "anio": 1900,
+    "congregacion": "Congregaciones protestantes Independiente y Metodista Calvinista",
+    "resumen": "Capilla rural de 1900 en Bryn Crwn, compartida por congregaciones independientes y metodistas calvinistas.",
+    "fuentes": [
+      {
+        "texto": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/2531703636"
+      },
+      {
+        "texto": "Wikipedia: Anexo:Capillas galesas en el valle inferior del río Chubut",
+        "url": "https://es.wikipedia.org/wiki/Anexo:Capillas_galesas_en_el_valle_inferior_del_r%C3%ADo_Chubut"
+      }
+    ]
+  },
+  {
+    "slug": "capilla-bethel-tir-halen",
+    "nombre": "Capilla Bethel",
+    "donde": "Tir Halen (28 de Julio)",
+    "tipo": "capilla",
+    "destacado": false,
+    "lat": -43.371,
+    "lon": -65.762,
+    "precision": "aproximada",
+    "fuente_posicion": "edificio visto en imagen aérea, a unos 2,4 km del cementerio de Tir Halen",
+    "zona": "valle",
+    "anio": 1901,
+    "congregacion": "Congregación Protestantes Unidos del Valle",
+    "resumen": "Fundada en 1901 por colonos galeses en Tir Halen, cerca de 28 de Julio; conserva su edificio original.",
+    "fuentes": [
+      {
+        "texto": "Wikipedia: Anexo:Capillas galesas en el valle inferior del río Chubut",
+        "url": "https://es.wikipedia.org/wiki/Anexo:Capillas_galesas_en_el_valle_inferior_del_r%C3%ADo_Chubut"
+      },
+      {
+        "texto": "Mapa Interactivo Cultural: Capilla Bethel, Tir Halen",
+        "url": "https://mapainteractivocultural.ar/places/detail/19db118b-eb6d-4967-bfee-7291e2461deb"
+      }
+    ],
+    "relacionado": [
+      "cementerio-tir-halen"
+    ]
+  },
+  {
+    "slug": "capilla-bethesda",
+    "nombre": "Capilla Bethesda",
+    "donde": "Bethesda",
+    "tipo": "capilla",
+    "destacado": false,
+    "lat": -43.3084,
+    "lon": -65.6358,
+    "precision": "osm",
+    "fuente_posicion": "n6017575985",
+    "zona": "valle",
+    "anio": 1904,
+    "congregacion": "Congregación Protestante Independiente",
+    "resumen": "Capilla rural de 1904 en la zona de Bethesda, entre Gaiman y Dolavon.",
+    "fuentes": [
+      {
+        "texto": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/6017575985"
+      },
+      {
+        "texto": "Wikipedia: Anexo:Capillas galesas en el valle inferior del río Chubut",
+        "url": "https://es.wikipedia.org/wiki/Anexo:Capillas_galesas_en_el_valle_inferior_del_r%C3%ADo_Chubut"
+      }
+    ]
+  },
+  {
+    "slug": "capilla-salem-la-angostura",
+    "nombre": "Capilla Salem",
+    "donde": "La Angostura",
+    "tipo": "capilla",
+    "destacado": false,
+    "lat": -43.328,
+    "lon": -65.5402,
+    "precision": "osm",
+    "fuente_posicion": "n2531698047",
+    "zona": "valle",
+    "anio": 1912,
+    "congregacion": "Congregación Protestante Independiente",
+    "resumen": "Capilla rural de 1912 en La Angostura, al oeste de Gaiman.",
+    "fuentes": [
+      {
+        "texto": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/2531698047"
+      },
+      {
+        "texto": "Wikipedia: Anexo:Capillas galesas en el valle inferior del río Chubut",
+        "url": "https://es.wikipedia.org/wiki/Anexo:Capillas_galesas_en_el_valle_inferior_del_r%C3%ADo_Chubut"
+      }
+    ]
+  },
+  {
+    "slug": "capilla-bethel-gaiman",
+    "nombre": "Capilla Bethel Nueva",
+    "donde": "Gaiman",
+    "tipo": "capilla",
+    "destacado": false,
+    "lat": -43.2929,
+    "lon": -65.5014,
+    "precision": "osm",
+    "fuente_posicion": "n2523742865",
+    "zona": "valle",
+    "anio": 1913,
+    "congregacion": "Unión de Iglesias Cristianas Libres",
+    "resumen": "Construida entre 1912 y 1914 junto a la Capilla Vieja, a la que reemplazó. Es la capilla más grande del valle, con lugar para unas 450 a 500 personas.",
+    "fuentes": [
+      {
+        "texto": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/2523742865"
+      },
+      {
+        "texto": "Wikipedia: Capilla Bethel Nueva",
+        "url": "https://es.wikipedia.org/wiki/Capilla_Bethel"
+      },
+      {
+        "texto": "Wikipedia: Anexo:Capillas galesas en el valle inferior del río Chubut",
+        "url": "https://es.wikipedia.org/wiki/Anexo:Capillas_galesas_en_el_valle_inferior_del_r%C3%ADo_Chubut"
+      }
+    ],
+    "relacionado": [
+      "capilla-vieja-gaiman"
+    ],
+    "desplazamiento": [
+      -2.6,
+      10.2
+    ]
+  },
+  {
+    "slug": "capilla-san-david",
+    "nombre": "Capilla San David",
+    "donde": "Maesteg",
+    "tipo": "capilla",
+    "destacado": false,
+    "lat": -43.3293,
+    "lon": -65.6621,
+    "precision": "osm",
+    "fuente_posicion": "w442750463",
+    "zona": "valle",
+    "anio": 1917,
+    "congregacion": "Iglesia Anglicana",
+    "resumen": "La capilla anglicana de la colonia, de 1917, en la zona rural de Maesteg.",
+    "fuentes": [
+      {
+        "texto": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/442750463"
+      },
+      {
+        "texto": "Wikipedia: Anexo:Capillas galesas en el valle inferior del río Chubut",
+        "url": "https://es.wikipedia.org/wiki/Anexo:Capillas_galesas_en_el_valle_inferior_del_r%C3%ADo_Chubut"
+      }
+    ],
+    "desplazamiento": [
+      4.8,
+      6.3
+    ]
+  },
+  {
+    "slug": "capilla-carmel",
+    "nombre": "Capilla Carmel",
+    "donde": "Dolavon",
+    "tipo": "capilla",
+    "destacado": false,
+    "lat": -43.306,
+    "lon": -65.707,
+    "precision": "aproximada",
+    "fuente_posicion": "Mapa Interactivo Cultural (código M7VV+M7), cotejado con imagen aérea",
+    "zona": "valle",
+    "anio": 1925,
+    "congregacion": "Unión de Iglesias Libres",
+    "resumen": "La capilla del pueblo de Dolavon, junto al canal de riego. La congregación se estableció en 1920 y el edificio actual es de 1925.",
+    "fuentes": [
+      {
+        "texto": "Mapa Interactivo Cultural: Capilla Carmel",
+        "url": "https://mapainteractivocultural.ar/places/detail/f7c39889-2656-41c0-b2b6-15762499419b"
+      },
+      {
+        "texto": "Wikipedia: Dolavon",
+        "url": "https://es.wikipedia.org/wiki/Dolavon"
+      },
+      {
+        "texto": "Wikipedia: Anexo:Capillas galesas en el valle inferior del río Chubut",
+        "url": "https://es.wikipedia.org/wiki/Anexo:Capillas_galesas_en_el_valle_inferior_del_r%C3%ADo_Chubut"
+      }
+    ],
+    "desplazamiento": [
+      -0.4,
+      -6.2
+    ]
+  },
+  {
+    "slug": "capilla-bethel-trevelin",
+    "nombre": "Capilla Bethel",
+    "donde": "Trevelin",
+    "tipo": "capilla",
+    "destacado": true,
+    "lat": -43.0917,
+    "lon": -71.4683,
+    "precision": "osm",
+    "fuente_posicion": "w1194044943",
+    "zona": "cordillera",
+    "anio": 1897,
+    "resumen": "La primera capilla del valle 16 de Octubre: la de 1897, de madera y paja, junto al río Percy; el edificio de ladrillo de enfrente se terminó en 1910.",
+    "fuentes": [
+      {
+        "texto": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/1194044943"
+      },
+      {
+        "texto": "Wikipedia: Capilla Bethel (Trevelin)",
+        "url": "https://es.wikipedia.org/wiki/Capilla_Bethel_(Trevelin)"
+      }
+    ]
+  },
+  {
+    "slug": "capilla-seion-esquel",
+    "nombre": "Capilla Seion",
+    "donde": "Esquel",
+    "tipo": "capilla",
+    "destacado": false,
+    "lat": -42.9141,
+    "lon": -71.3198,
+    "precision": "osm",
+    "fuente_posicion": "w838259365",
+    "zona": "cordillera",
+    "anio": 1915,
+    "resumen": "La capilla galesa de Esquel, en el centro de la ciudad. La congregación empezó en 1904 y el edificio se inauguró en 1915.",
+    "fuentes": [
+      {
+        "texto": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/838259365"
+      },
+      {
+        "texto": "Infotur Chubut: Capilla Seion en Esquel",
+        "url": "https://www.infoturchubut.ar/capilla-seion-en-esquel/"
+      },
+      {
+        "texto": "Red43: la Capilla Seion, un símbolo de la historia galesa",
+        "url": "https://www.red43.com.ar/nota/2026-7-28-12-25-35-28-de-julio-la-capilla-seion-un-simbolo-de-la-historia-galesa-que-permanece-en-esquel"
+      }
+    ]
   },
   {
     "slug": "cementerio-moriah",
@@ -26,19 +521,30 @@
     "donde": "Trelew",
     "tipo": "cementerio",
     "destacado": false,
-    "lat": -43.2754,
-    "lon": -65.2822,
+    "lat": -43.2753,
+    "lon": -65.2821,
     "precision": "osm",
     "fuente_posicion": "w459834498",
     "zona": "valle",
-    "desplazamiento": [-9, 6],
-    "resumen": "El cementerio junto a la capilla, donde descansan colonos llegados en el Mimosa.",
+    "resumen": "El cementerio junto a la capilla Moriah, donde descansan colonos llegados en el Mimosa.",
     "fuentes": [
-      { "texto": "OpenStreetMap", "url": "https://www.openstreetmap.org/way/459834498" },
-      { "texto": "Wikipedia: Capilla Moriah", "url": "https://es.wikipedia.org/wiki/Capilla_Moriah" }
+      {
+        "texto": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/459834498"
+      },
+      {
+        "texto": "Wikipedia: Capilla Moriah",
+        "url": "https://es.wikipedia.org/wiki/Capilla_Moriah"
+      }
     ],
     "vista3d": "capilla-moriah",
-    "relacionado": ["capilla-moriah"]
+    "relacionado": [
+      "capilla-moriah"
+    ],
+    "desplazamiento": [
+      0.1,
+      -6.9
+    ]
   },
   {
     "slug": "cementerio-tir-halen",
@@ -53,8 +559,318 @@
     "zona": "valle",
     "resumen": "El cementerio de Veintiocho de Julio, en el extremo oeste del valle; la capilla más cercana es Bethel.",
     "fuentes": [
-      { "texto": "OpenStreetMap", "url": "https://www.openstreetmap.org/way/442751481" }
+      {
+        "texto": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/442751481"
+      },
+      {
+        "texto": "Pelegrin y Forgione: Patrimonio fúnebre vivencial de cementerios galeses del valle (Anuario de Investigación USAL, 2016)",
+        "url": "https://p3.usal.edu.ar/index.php/anuarioinvestigacion/article/view/3585"
+      }
     ],
-    "vista3d": "cementerio-tir-halen"
+    "vista3d": "cementerio-tir-halen",
+    "relacionado": [
+      "capilla-bethel-tir-halen"
+    ]
+  },
+  {
+    "slug": "cementerio-gaiman",
+    "nombre": "Cementerio de Gaiman",
+    "donde": "Gaiman",
+    "tipo": "cementerio",
+    "destacado": false,
+    "lat": -43.2848,
+    "lon": -65.4821,
+    "precision": "osm",
+    "fuente_posicion": "w125111283",
+    "zona": "valle",
+    "resumen": "La mayoría de quienes descansan aquí fueron colonos galeses o sus descendientes; muchas lápidas llevan inscripciones en galés. Reúne tumbas trasladadas de cementerios más antiguos del pueblo.",
+    "fuentes": [
+      {
+        "texto": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/125111283"
+      },
+      {
+        "texto": "Codeseira: Historia, religión y ritos funerarios (Revista Cruz del Sur, 2014)",
+        "url": "https://www.revistacruzdelsur.ar/Numeros_001-010/RHCZDS-00804-Codeseira-Historia_Religion_ritos_funerarios.pdf"
+      }
+    ],
+    "desplazamiento": [
+      1.5,
+      -3.5
+    ]
+  },
+  {
+    "slug": "punta-cuevas",
+    "nombre": "Punta Cuevas",
+    "donde": "Puerto Madryn",
+    "tipo": "sitio",
+    "destacado": true,
+    "lat": -42.7803,
+    "lon": -65.0014,
+    "precision": "osm",
+    "fuente_posicion": "n3202808367",
+    "zona": "madryn",
+    "resumen": "Donde desembarcaron del velero Mimosa los colonos galeses, el 28 de julio de 1865, y vivieron en cuevas excavadas en la barranca hasta fundar Rawson. Hoy es parque histórico, con el Museo del Desembarco.",
+    "fuentes": [
+      {
+        "texto": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/3202808367"
+      },
+      {
+        "texto": "Wikipedia: Punta Cuevas (Chubut)",
+        "url": "https://es.wikipedia.org/wiki/Punta_Cuevas_(Chubut)"
+      },
+      {
+        "texto": "Wikipedia: Museo del Desembarco",
+        "url": "https://es.wikipedia.org/wiki/Museo_del_Desembarco"
+      }
+    ]
+  },
+  {
+    "slug": "monumento-colonos-galeses",
+    "nombre": "Monumento a los Colonos Galeses",
+    "donde": "Puerto Madryn",
+    "tipo": "sitio",
+    "destacado": false,
+    "lat": -42.7665,
+    "lon": -65.0325,
+    "precision": "osm",
+    "fuente_posicion": "n4110055084",
+    "zona": "madryn",
+    "resumen": "Monumento a los colonos galeses en la costanera de Puerto Madryn.",
+    "fuentes": [
+      {
+        "texto": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/4110055084"
+      }
+    ]
+  },
+  {
+    "slug": "primera-casa-gaiman",
+    "nombre": "Primera Casa",
+    "donde": "Gaiman",
+    "tipo": "sitio",
+    "destacado": true,
+    "lat": -43.2908,
+    "lon": -65.4997,
+    "precision": "osm",
+    "fuente_posicion": "n2524662176",
+    "zona": "valle",
+    "resumen": "La primera casa de Gaiman, la «Casa de Piedra», construida en 1874 por David D. Roberts.",
+    "fuentes": [
+      {
+        "texto": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/2524662176"
+      },
+      {
+        "texto": "Wikipedia: Gaiman",
+        "url": "https://es.wikipedia.org/wiki/Gaiman"
+      }
+    ],
+    "desplazamiento": [
+      -8.6,
+      -9.0
+    ]
+  },
+  {
+    "slug": "gorsedd-gaiman",
+    "nombre": "Círculo del Gorsedd",
+    "donde": "Gaiman",
+    "tipo": "sitio",
+    "destacado": false,
+    "lat": -43.2956,
+    "lon": -65.5006,
+    "precision": "osm",
+    "fuente_posicion": "n3893337648",
+    "zona": "valle",
+    "resumen": "El círculo de piedras del Gorsedd (Meini'r Orsedd), escenario de las ceremonias del Círculo Bárdico (Gorsedd y Wladfa) ligadas al Eisteddfod.",
+    "fuentes": [
+      {
+        "texto": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/3893337648"
+      },
+      {
+        "texto": "Wikipedia: Eisteddfod del Chubut",
+        "url": "https://es.wikipedia.org/wiki/Eisteddfod_del_Chubut"
+      }
+    ],
+    "desplazamiento": [
+      8.8,
+      7.8
+    ]
+  },
+  {
+    "slug": "tunel-gaiman",
+    "nombre": "Túnel del ferrocarril",
+    "donde": "Gaiman",
+    "tipo": "sitio",
+    "destacado": false,
+    "lat": -43.2874,
+    "lon": -65.4964,
+    "precision": "osm",
+    "fuente_posicion": "w945058529",
+    "zona": "valle",
+    "resumen": "Túnel curvo de ladrillo, de 282 metros, que el Ferrocarril Central del Chubut abrió en 1914 para seguir hacia Dolavon.",
+    "fuentes": [
+      {
+        "texto": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/945058529"
+      },
+      {
+        "texto": "Wikipedia: Túnel de Gaiman",
+        "url": "https://es.wikipedia.org/wiki/T%C3%BAnel_de_Gaiman"
+      }
+    ],
+    "desplazamiento": [
+      0.1,
+      -11.1
+    ]
+  },
+  {
+    "slug": "museo-regional-gaiman",
+    "nombre": "Museo Histórico Regional",
+    "donde": "Gaiman",
+    "tipo": "sitio",
+    "destacado": false,
+    "lat": -43.2888,
+    "lon": -65.4921,
+    "precision": "osm",
+    "fuente_posicion": "n2557858598",
+    "zona": "valle",
+    "resumen": "El museo regional galés de Gaiman, en la vieja estación del ferrocarril.",
+    "fuentes": [
+      {
+        "texto": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/2557858598"
+      },
+      {
+        "texto": "Wikipedia: Museo histórico regional de Gaiman",
+        "url": "https://es.wikipedia.org/wiki/Museo_hist%C3%B3rico_regional_de_Gaiman"
+      }
+    ],
+    "desplazamiento": [
+      10.7,
+      4.6
+    ]
+  },
+  {
+    "slug": "molino-norias-dolavon",
+    "nombre": "Molino y norias",
+    "donde": "Dolavon",
+    "tipo": "sitio",
+    "destacado": true,
+    "lat": -43.3077,
+    "lon": -65.7082,
+    "precision": "osm",
+    "fuente_posicion": "n7891738673",
+    "zona": "valle",
+    "resumen": "Dolavon tuvo el primer molino harinero de la zona y conserva una noria del canal de riego que los galeses construyeron a fines del siglo XIX.",
+    "fuentes": [
+      {
+        "texto": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/7891738673"
+      },
+      {
+        "texto": "Wikipedia: Dolavon",
+        "url": "https://es.wikipedia.org/wiki/Dolavon"
+      }
+    ],
+    "desplazamiento": [
+      0.4,
+      6.2
+    ]
+  },
+  {
+    "slug": "valle-de-los-martires",
+    "nombre": "Valle de los Mártires",
+    "donde": "Las Plumas",
+    "tipo": "sitio",
+    "destacado": true,
+    "lat": -43.737,
+    "lon": -67.311,
+    "precision": "wikidata",
+    "fuente_posicion": "coordenadas de Wikipedia",
+    "zona": "meseta",
+    "resumen": "Dyffryn y Merthyron: aquí, en marzo de 1884, fueron muertos tres compañeros de John Daniel Evans, que se salvó por el salto de su caballo Malacara.",
+    "fuentes": [
+      {
+        "texto": "Wikipedia: Valle de los Mártires",
+        "url": "https://es.wikipedia.org/wiki/Valle_de_los_M%C3%A1rtires"
+      },
+      {
+        "texto": "Wikipedia: Malacara (caballo)",
+        "url": "https://es.wikipedia.org/wiki/Malacara_(caballo)"
+      }
+    ]
+  },
+  {
+    "slug": "molino-nant-fach",
+    "nombre": "Molino Nant Fach",
+    "donde": "Trevelin",
+    "tipo": "sitio",
+    "destacado": true,
+    "lat": -43.2029,
+    "lon": -71.5635,
+    "precision": "osm",
+    "fuente_posicion": "n4079321498",
+    "zona": "cordillera",
+    "resumen": "Museo en una reproducción de los viejos molinos harineros de la zona, a 22 km de Trevelin por la ruta 259, construida por Mervyn Evans.",
+    "fuentes": [
+      {
+        "texto": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/4079321498"
+      },
+      {
+        "texto": "Wikipedia: Molino Harinero Nant Fach",
+        "url": "https://es.wikipedia.org/wiki/Molino_Harinero_Nant_Fach"
+      }
+    ]
+  },
+  {
+    "slug": "museo-molino-andes",
+    "nombre": "Museo Regional (Molino Andes)",
+    "donde": "Trevelin",
+    "tipo": "sitio",
+    "destacado": false,
+    "lat": -43.0797,
+    "lon": -71.459,
+    "precision": "osm",
+    "fuente_posicion": "n11593674656",
+    "zona": "cordillera",
+    "resumen": "El viejo molino Andes de Trevelin, que cerró en 1953; desde 1971 es el Museo Regional.",
+    "fuentes": [
+      {
+        "texto": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/11593674656"
+      },
+      {
+        "texto": "Wikipedia: Trevelin",
+        "url": "https://es.wikipedia.org/wiki/Trevelin"
+      }
+    ]
+  },
+  {
+    "slug": "tumba-malacara",
+    "nombre": "Tumba de Malacara",
+    "donde": "Trevelin",
+    "tipo": "sitio",
+    "destacado": true,
+    "lat": -43.077,
+    "lon": -71.4597,
+    "precision": "osm",
+    "fuente_posicion": "n1684103937",
+    "zona": "cordillera",
+    "resumen": "La tumba del caballo que salvó a John Daniel Evans en el Valle de los Mártires; Evans lo enterró en Trevelin en 1909.",
+    "fuentes": [
+      {
+        "texto": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/node/1684103937"
+      },
+      {
+        "texto": "Wikipedia: Malacara (caballo)",
+        "url": "https://es.wikipedia.org/wiki/Malacara_(caballo)"
+      }
+    ]
   }
 ]

@@ -35,7 +35,13 @@ export function montarHub(raiz: HTMLElement): void {
     for (const m of marcas) m.classList.toggle('elegido', m.dataset.slug === slug);
     const f = fila(slug);
     if (f && f.hidden) aplicar('todos');
-    if (f && desplazar) f.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    if (f && desplazar) {
+      // On wide screens the list scrolls on its own: move only the list, so the map stays in view.
+      const lista = f.parentElement!;
+      const suave = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+      if (lista.scrollHeight > lista.clientHeight + 1) lista.scrollTo({ top: f.offsetTop - 8, behavior: suave });
+      else f.scrollIntoView({ block: 'nearest', behavior: suave });
+    }
   };
 
   const aplicar = (filtro: string) => {
@@ -71,6 +77,10 @@ export function montarHub(raiz: HTMLElement): void {
 
   raiz.classList.add('con-js');
   for (const f of filas) f.querySelector<HTMLElement>('.lugar-ficha')!.hidden = true;
-  const inicial = location.hash.startsWith('#l-') ? location.hash.slice(3) : '';
-  if (inicial && fila(inicial)) abrir(inicial, true);
+  const desdeHash = () => {
+    const slug = location.hash.startsWith('#l-') ? decodeURIComponent(location.hash.slice(3)) : '';
+    if (slug && fila(slug)) abrir(slug, true);
+  };
+  window.addEventListener('hashchange', desdeHash);
+  desdeHash();
 }

@@ -7,4 +7,5 @@ export const CARGAR: Record<string, () => Promise<{ default: Construir }>> = {
   'capilla-vieja-gaiman': () => import('./sitios/capilla-vieja-gaiman'),
   'capilla-bethel-trevelin': () => import('./sitios/capilla-bethel-trevelin'),
   'punta-cuevas': () => import('./sitios/punta-cuevas'),
+  'primera-casa-gaiman': () => import('./sitios/primera-casa-gaiman'),
 };

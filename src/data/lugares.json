@@ -95,6 +95,7 @@
     "relacionado": [
       "capilla-bethel-gaiman"
     ],
+    "vista3d": "capilla-vieja-gaiman",
     "desplazamiento": [
       -27.0,
       8.6
@@ -395,6 +396,7 @@
     "relacionado": [
       "capilla-vieja-gaiman"
     ],
+    "vista3d": "capilla-vieja-gaiman",
     "desplazamiento": [
       -23.1,
       -6.8

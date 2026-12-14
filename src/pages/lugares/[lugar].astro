@@ -12,17 +12,19 @@ import { url } from '../../lib/paths';
 export function getStaticPaths() {
   return VISTAS.map((vista) => {
     const lugar = LUGARES.find((l) => l.slug === vista) ?? LUGARES.find((l) => l.vista3d === vista)!;
-    return { params: { lugar: vista }, props: { lugar } };
+    // the squares and sample tombs belong to cemeteries: a view of chapels alone has neither
+    const conCementerio = LUGARES.some((l) => l.vista3d === vista && l.tipo === 'cementerio');
+    return { params: { lugar: vista }, props: { lugar, conCementerio } };
   });
 }
-const { lugar } = Astro.props as { lugar: Lugar };
+const { lugar, conCementerio } = Astro.props as { lugar: Lugar; conCementerio: boolean };
 ---
 <Base title={`${lugar.nombre} · ${lugar.donde}`} description={lugar.resumen} noindex>
   {/* The place texts are Spanish until the section is translated (an open issue): marked as such. */}
   <div lang="es">
   <nav class="lugar-miga" aria-label="Lugares">
     <a href={url('lugares')}>Lugares</a> › <b>{lugar.nombre}</b> · {lugar.donde}
-    <span class="lugar-aviso">Vista previa · tumbas de ejemplo</span>
+    <span class="lugar-aviso">{conCementerio ? 'Vista previa · tumbas de ejemplo' : 'Vista previa'}</span>
   </nav>
   <div class="lugar" data-lugar={lugar.slug}>
     <div class="lugar-stage" data-stage>
@@ -32,8 +34,8 @@ const { lugar } = Astro.props as { lugar: Lugar };
         <button type="button" class="volver" data-volver hidden>← Volver</button>
       </div>
       <div class="lugar-controles">
-        <span class="ley"><span class="sw reg"></span> Cuadro con tumbas</span>
-        <span class="ley"><span class="sw sel"></span> Cuadro elegido</span>
+        {conCementerio && <span class="ley"><span class="sw reg"></span> Cuadro con tumbas</span>}
+        {conCementerio && <span class="ley"><span class="sw sel"></span> Cuadro elegido</span>}
         <span class="pista"><span data-toca></span> <span class="pista-mas">Arrastrá para girar · rueda o pellizco para acercar · clic derecho o dos dedos para mover.</span></span>
       </div>
       <noscript><p class="lugar-sin-js">La vista en 3D necesita JavaScript.</p></noscript>

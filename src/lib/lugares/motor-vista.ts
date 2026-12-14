@@ -29,8 +29,9 @@ export function montar(stage: HTMLElement, panel: HTMLElement, construir: Constr
     .map(([k, v]) => `<button type="button" data-vista="${k}" aria-pressed="${k === sitio.vistaInicial}">${v.nombre}</button>`).join('');
 
   /* ---------- squares and tombs (SAMPLES) ---------- */
-  const CM = sitio.cementerio, CELL = CM.celda;
-  const R = rng(CM.semilla), TIPOS: Tipo[] = ['lápida', 'lápida', 'lápida', 'pilar', 'obelisco'];
+  // A place without a cemetery (two chapels, say) has no squares, tombs or row labels.
+  const CM = sitio.cementerio, CELL = CM?.celda ?? 1;
+  const R = rng(CM?.semilla ?? 0), TIPOS: Tipo[] = ['lápida', 'lápida', 'lápida', 'pilar', 'obelisco'];
   const squares: Sq[] = [], tombs: Tumba[] = [];
   const sqGeo = new THREE.PlaneGeometry(CELL - 0.4, CELL - 0.4);
   sqGeo.rotateX(-Math.PI / 2);
@@ -49,7 +50,7 @@ export function montar(stage: HTMLElement, panel: HTMLElement, construir: Constr
     return g;
   }
   const colsSlot = Math.max(2, Math.floor(CELL / 4));
-  for (const q of cuadros(CM)) {
+  for (const q of CM ? cuadros(CM) : []) {
     const mat = new THREE.MeshBasicMaterial({ color: GOLD, transparent: true, opacity: 0, depthWrite: false });
     const m = new THREE.Mesh(sqGeo, mat);
     m.position.set(q.cx, 0.04, q.cz);
@@ -57,12 +58,12 @@ export function montar(stage: HTMLElement, panel: HTMLElement, construir: Constr
     const sq: Sq = { id: q.id, fila: q.fila, col: q.col, mesh: m, tumbas: [] };
     m.userData.sq = sq;
     squares.push(sq);
-    if (R() < CM.densidad(q.cx, q.cz)) {
-      const n = 1 + Math.floor(R() * CM.maxTumbas);
+    if (R() < CM!.densidad(q.cx, q.cz)) {
+      const n = 1 + Math.floor(R() * CM!.maxTumbas);
       for (let i = 0; i < n; i++) {
         const tipo = TIPOS[Math.floor(R() * TIPOS.length)], line = new THREE.LineBasicMaterial({ color: INK });
         const verja = R() < 0.25, px = q.x0 + 1.0 + (Math.floor(i / 3) % colsSlot) * 4.0, pz = q.z0 + ((i % 3) + 0.5) * CELL / 3;
-        if (!inside([px, pz + 1], CM.poligono) || (CM.libre && !CM.libre(px, pz + 1))) continue; // never on paths, fenced areas or outside the boundary
+        if (!inside([px, pz + 1], CM!.poligono) || (CM!.libre && !CM!.libre(px, pz + 1))) continue; // never on paths, fenced areas or outside the boundary
         const s = stone(tipo, line, verja);
         s.rotation.y = Math.PI / 2; // they face +x (the front of the place)
         s.position.set(px, 0, pz);
@@ -80,11 +81,11 @@ export function montar(stage: HTMLElement, panel: HTMLElement, construir: Constr
   }
   // row letters and column numbers, faded out: only the hovered or chosen square's show, faintly
   const rotFila: Record<string, THREE.Sprite> = {}, rotCol: Record<number, THREE.Sprite> = {};
-  for (let r = 0; r < CM.nrow; r++) {
+  if (CM) for (let r = 0; r < CM.nrow; r++) {
     const L = CM.filas[r], fila = squares.filter((s) => s.fila === L);
     if (fila.length) rotFila[L] = rotulo(L, Math.max(...fila.map((s) => s.mesh.position.x)) + CELL / 2 + CM.rotulo * 0.5, CM.z0 + r * CELL + CELL / 2, CM.rotulo);
   }
-  for (let col = 1; col <= CM.ncol; col++) {
+  if (CM) for (let col = 1; col <= CM.ncol; col++) {
     const cs = squares.filter((s) => s.col === col);
     if (cs.length) rotCol[col] = rotulo(String(col), CM.x1 - (col - 1) * CELL - CELL / 2, Math.max(...cs.map((s) => s.mesh.position.z)) + CELL / 2 + CM.rotulo * 0.55, CM.rotulo);
   }

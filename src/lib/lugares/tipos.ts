@@ -61,7 +61,8 @@ export interface Sitio {
   enfoque: { d: number; h: number };
   /** The hint's first sentence ("Tocá un cuadro o la capilla."). */
   toca: string;
-  cementerio: Cementerio;
+  /** The cemetery's squares and sample tombs; a place without a cemetery (Bethel in Gaiman) has none. */
+  cementerio?: Cementerio;
   /** The panel's HTML when nothing is chosen. */
   inicio: () => string;
   /** Called once a frame (the Moriah flags turn to face the camera). */

@@ -608,6 +608,15 @@ describe('static build', () => {
     expect(read('index.html')).not.toContain('/lugares/');
   });
 
+  it('a Lugares 3D view shows the squares legend and the sample-tombs notice only when one of its places is a cemetery', () => {
+    for (const v of VISTAS) {
+      const html = read(`lugares/${v}/index.html`);
+      const conCementerio = LUGARES.some((l) => l.vista3d === v && l.tipo === 'cementerio');
+      expect(html.includes('Cuadro con tumbas'), v).toBe(conCementerio);
+      expect(html.includes('tumbas de ejemplo'), v).toBe(conCementerio);
+    }
+  });
+
   it('Lugares hub lists every place, on the map and in the list, readable without JavaScript', () => {
     const html = read('lugares/index.html');
     for (const l of LUGARES) {

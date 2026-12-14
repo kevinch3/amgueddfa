@@ -459,8 +459,8 @@
       }
     ],
     "desplazamiento": [
-      6.6,
-      0.8
+      2.3,
+      -6.5
     ]
   },
   {
@@ -539,6 +539,10 @@
       {
         "texto": "Wikipedia: Capilla Moriah",
         "url": "https://es.wikipedia.org/wiki/Capilla_Moriah"
+      },
+      {
+        "texto": "Pelegrin y Forgione: Patrimonio fúnebre vivencial de cementerios galeses del valle (Anuario de Investigación USAL, 2016)",
+        "url": "https://p3.usal.edu.ar/index.php/anuarioinvestigacion/article/view/3585"
       }
     ],
     "vista3d": "capilla-moriah",
@@ -575,6 +579,33 @@
     "vista3d": "cementerio-tir-halen",
     "relacionado": [
       "capilla-bethel-tir-halen"
+    ]
+  },
+  {
+    "slug": "cementerio-dolavon",
+    "nombre": "Cementerio de Dolavon",
+    "donde": "Dolavon",
+    "tipo": "cementerio",
+    "destacado": false,
+    "lat": -43.3027,
+    "lon": -65.7111,
+    "precision": "osm",
+    "fuente_posicion": "w260225082",
+    "zona": "valle",
+    "resumen": "Uno de los cementerios del valle cuyas lápidas y epitafios galeses relevó un equipo de la Universidad del Salvador, junto con los de Moriah y Tir Halen.",
+    "fuentes": [
+      {
+        "texto": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/260225082"
+      },
+      {
+        "texto": "Pelegrin y Forgione: Patrimonio fúnebre vivencial de cementerios galeses del valle (Anuario de Investigación USAL, 2016)",
+        "url": "https://p3.usal.edu.ar/index.php/anuarioinvestigacion/article/view/3585"
+      }
+    ],
+    "desplazamiento": [
+      5.0,
+      8.6
     ]
   },
   {
@@ -781,8 +812,8 @@
       }
     ],
     "desplazamiento": [
-      -6.6,
-      -0.8
+      -7.4,
+      -2.0
     ]
   },
   {

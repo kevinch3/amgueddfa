@@ -1,0 +1,7 @@
+/** Loads a place's 3D view on the client (each place is its own chunk, with Three.js shared). */
+import type { Construir } from './motor-vista';
+
+export const CARGAR: Record<string, () => Promise<{ default: Construir }>> = {
+  'capilla-moriah': () => import('./sitios/capilla-moriah'),
+  'cementerio-tir-halen': () => import('./sitios/cementerio-tir-halen'),
+};

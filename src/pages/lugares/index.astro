@@ -1,0 +1,32 @@
+---
+/**
+ * Lugares: chapels and cemeteries of the Welsh settlement, each as a 3D view. Unlisted (noindex,
+ * outside the sitemap, llms.txt, search and the navigation) until real data arrives.
+ */
+import Base from '../../layouts/Base.astro';
+import { LUGARES } from '../../lib/lugares';
+import { url } from '../../lib/paths';
+---
+<Base title="Lugares" description="Capillas y cementerios de la colonia galesa, en vistas 3D para explorar." noindex>
+  <article class="measure lugares-hub" lang="es">
+    <p class="lugar-aviso-hub">Vista previa</p>
+    <h1>Lugares</h1>
+    <p class="lead">Capillas y cementerios de la colonia galesa, cada uno como una vista en 3D: se puede girar, acercar y tocar cada cuadro del cementerio para ver quiénes están ahí. Las tumbas son, por ahora, de ejemplo; los datos llegarán de las congregaciones y de quienes quieran aportar.</p>
+    <ul class="lugares-lista">
+      {LUGARES.map((l) => (
+        <li>
+          <a href={url(`lugares/${l.slug}`)}><b>{l.nombre}</b> · {l.donde}</a>
+          <p>{l.resumen}</p>
+        </li>
+      ))}
+    </ul>
+  </article>
+</Base>
+
+<style>
+  .lugar-aviso-hub { display: inline-block; margin: 0.5rem 0 0; font-size: 0.75rem; padding: 0.15rem 0.5rem; border: 1px dashed var(--highlight); color: var(--highlight); border-radius: 3px; }
+  .lugares-lista { list-style: none; padding: 0; margin: 1.5rem 0 2rem; display: grid; gap: 1rem; }
+  .lugares-lista li { border: 1px solid var(--rule); background: var(--paper-hi); padding: 0.9rem 1rem; }
+  .lugares-lista a { font-size: 1.1rem; }
+  .lugares-lista p { margin: 0.3rem 0 0; color: var(--ink-soft); }
+</style>

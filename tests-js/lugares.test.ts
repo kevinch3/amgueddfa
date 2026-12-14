@@ -1,0 +1,61 @@
+import { describe, expect, it } from 'vitest';
+import { cuadros, inside, marco, rng } from '../src/lib/lugares/geo';
+import type { Cementerio } from '../src/lib/lugares/tipos';
+
+const cerca = (a: number, b: number) => expect(a).toBeCloseTo(b, 6);
+
+describe('marco', () => {
+  it('turns East/North metres into the local frame of the given axis', () => {
+    const este = marco(0);
+    expect(este([10, 0])).toEqual([10, 0]); // the axis points East: x = E
+    const [x, z] = este([0, 10]);
+    cerca(x, 0); cerca(z, -10); // North is 90° to the left of an East axis
+    const norte = marco(90);
+    const [x2, z2] = norte([0, 10]);
+    cerca(x2, 10); cerca(z2, 0);
+  });
+
+  it('adds the offset', () => {
+    expect(marco(0, [5, -2])([1, 0])).toEqual([6, -2]);
+  });
+});
+
+describe('inside', () => {
+  const cuadrado: [number, number][] = [[0, 0], [10, 0], [10, 10], [0, 10]];
+  it('tells points inside from points outside', () => {
+    expect(inside([5, 5], cuadrado)).toBe(true);
+    expect(inside([11, 5], cuadrado)).toBe(false);
+    expect(inside([5, -1], cuadrado)).toBe(false);
+  });
+});
+
+describe('rng', () => {
+  it('repeats with the same seed and stays in [0, 1)', () => {
+    const a = rng(7), b = rng(7);
+    const xs = Array.from({ length: 50 }, () => a());
+    expect(xs).toEqual(Array.from({ length: 50 }, () => b()));
+    expect(xs.every((x) => x >= 0 && x < 1)).toBe(true);
+  });
+});
+
+describe('cuadros', () => {
+  const base: Cementerio = {
+    poligono: [[0, 0], [20, 0], [20, 10], [0, 10]], celda: 5, filas: 'AB', x1: 20, z0: 0, ncol: 4, nrow: 2,
+    grilla: 'provisoria', rotulo: 3, semilla: 1, densidad: () => 0, maxTumbas: 1,
+  };
+
+  it('numbers columns from x1 backwards and letters rows from z0', () => {
+    const qs = cuadros(base);
+    expect(qs.map((q) => q.id)).toEqual(['A1', 'A2', 'A3', 'A4', 'B1', 'B2', 'B3', 'B4']);
+    const a1 = qs[0];
+    expect([a1.x0, a1.z0, a1.cx, a1.cz]).toEqual([15, 0, 17.5, 2.5]);
+  });
+
+  it('keeps only squares whose centre is inside the outline', () => {
+    const triangulo: Cementerio = { ...base, poligono: [[0, 0], [20, 0], [0, 10]] };
+    const qs = cuadros(triangulo);
+    expect(qs.every((q) => inside([q.cx, q.cz], triangulo.poligono))).toBe(true);
+    expect(qs.length).toBeLessThan(8);
+    expect(new Set(qs.map((q) => q.id)).size).toBe(qs.length);
+  });
+});

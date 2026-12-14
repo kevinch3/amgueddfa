@@ -25,6 +25,7 @@ import { DEFAULT_LOCALE, LOCALES, LOCALE_INFO, setLocale, t } from '../src/lib/i
 import { CLAIM, EVALUATED, WCAG } from '../src/lib/accesibilidad';
 import { AJUSTES, OPCIONES } from '../src/lib/lectura';
 import { CABECERA_KEY, dibujarCabecera } from '../src/lib/cabecera';
+import { LUGARES } from '../src/lib/lugares';
 import { loadEnv } from 'vite';
 
 const DIST = join(__dirname, '..', 'dist');
@@ -593,6 +594,18 @@ describe('static build', () => {
     const llms = read('llms.txt');
     expect(llms).toContain('https://amgueddfa.org/eisteddfod/datos/ediciones.json');
     expect(llms).toContain('https://amgueddfa.org/eisteddfod/datos/documentos.json');
+  });
+
+  it('Lugares stays unlisted: noindex, no canonical, outside the sitemap, llms.txt and search', () => {
+    for (const p of ['lugares/', ...LUGARES.map((l) => `lugares/${l.slug}/`)]) {
+      const html = read(`${p}index.html`);
+      expect(html, p).toContain('<meta name="robots" content="noindex"');
+      expect(html, p).not.toContain('rel="canonical"');
+      expect(html, p).not.toContain('data-pagefind-body');
+    }
+    expect(read('sitemap.xml')).not.toContain('/lugares/');
+    expect(read('llms.txt')).not.toContain('/lugares/');
+    expect(read('index.html')).not.toContain('/lugares/');
   });
 
   it('upload form asks what part of the programa is uploaded', () => {

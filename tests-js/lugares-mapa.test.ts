@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { validar, type Lugar } from '../src/lib/lugares/index';
-import { MARCOS, proyectar, type Zona } from '../src/lib/lugares/mapa';
+import { MARCOS, cajaDibujada, dibujar, proyectar, type Zona } from '../src/lib/lugares/mapa';
 import { filtrar } from '../src/lib/lugares/hub';
 
 describe('proyectar', () => {
@@ -60,4 +60,24 @@ describe('filtrar', () => {
   it('shows one type', () => expect(filtrar(items, 'capilla')).toEqual([true, false, false]));
   it('shows the highlighted places', () => expect(filtrar(items, 'destacado')).toEqual([true, false, false]));
   it('shows everything for an unknown filter', () => expect(filtrar(items, 'xx')).toEqual([true, true, true]));
+});
+
+describe('validar: insets', () => {
+  const base: Lugar = {
+    slug: 'a', nombre: 'A', donde: 'x', tipo: 'capilla', destacado: false,
+    lat: -43.29, lon: -65.49, precision: 'osm', fuente_posicion: 'n1', zona: 'valle',
+    resumen: 'x', fuentes: [{ texto: 'OSM', url: 'https://www.openstreetmap.org/node/1' }],
+  };
+  it('rejects a valley place that would be drawn under an inset box', () =>
+    expect(validar([{ ...base, lon: -65.9, lat: -43.12 }]).join()).toMatch(/recuadro/));
+});
+
+describe('dibujar', () => {
+  it('draws insets below their title, inside their drawn box', () => {
+    for (const z of ['madryn', 'cordillera', 'meseta'] as Zona[]) {
+      const m = MARCOS[z], c = cajaDibujada(z);
+      const [x, y] = dibujar(z, (m.lon0 + m.lon1) / 2, (m.lat0 + m.lat1) / 2);
+      expect(x > c.x && x < c.x + c.w && y > c.y && y < c.y + c.h, z).toBe(true);
+    }
+  });
 });

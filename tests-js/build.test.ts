@@ -615,7 +615,10 @@ describe('static build', () => {
       expect(html, l.slug).toMatch(new RegExp(`<a[^>]*href="#l-${l.slug}"[^>]*aria-label="[^"]+"`));
       const fila = html.slice(html.indexOf(`id="l-${l.slug}"`)).split('</li>')[0];
       expect(fila, l.slug).toContain(l.nombre.replace(/'/g, '&#39;').split(' (')[0]);
-      if (l.precision === 'aproximada') expect(fila, l.slug).toContain('ubicación aproximada');
+      if (l.precision === 'aproximada') {
+        expect(fila, l.slug).toContain('ubicación aproximada');
+        expect(fila, l.slug).not.toContain('mlat=');
+      }
     }
     expect(html).toContain('colaboradores de OpenStreetMap');
   });

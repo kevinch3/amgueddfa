@@ -16,7 +16,11 @@ const ORDEN = { capilla: 0, cementerio: 1, sitio: 2 } as const;
 const lista = [...LUGARES].sort(
   (a, b) => Number(b.destacado) - Number(a.destacado) || ORDEN[a.tipo] - ORDEN[b.tipo] || (a.anio ?? 9999) - (b.anio ?? 9999) || a.nombre.localeCompare(b.nombre, 'es'),
 );
-const osm = (l: Lugar) => `https://www.openstreetmap.org/?mlat=${l.lat}&mlon=${l.lon}#map=17/${l.lat}/${l.lon}`;
+/** An approximate place opens zoomed out and without a pin, so the map claims no more precision than we have. */
+const osm = (l: Lugar) =>
+  l.precision === 'aproximada'
+    ? `https://www.openstreetmap.org/#map=15/${l.lat}/${l.lon}`
+    : `https://www.openstreetmap.org/?mlat=${l.lat}&mlon=${l.lon}#map=17/${l.lat}/${l.lon}`;
 const FILTROS = [
   ['todos', 'Todos'],
   ['capilla', '● Capillas'],

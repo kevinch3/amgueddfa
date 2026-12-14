@@ -48,3 +48,26 @@ export const dentro = (zona: Zona, lon: number, lat: number) => {
   const m = MARCOS[zona];
   return lon >= m.lon0 && lon <= m.lon1 && lat <= m.lat0 && lat >= m.lat1;
 };
+
+/** Px above each inset's frame for its title. */
+export const TITULO = 14;
+
+/** The box a zone is drawn in (an inset's box excludes its title strip). */
+export function cajaDibujada(zona: Zona): { x: number; y: number; w: number; h: number } {
+  const m = MARCOS[zona];
+  return zona === 'valle' ? { x: 0, y: 0, w: ANCHO, h: ALTO } : { x: m.x, y: m.y + TITULO, w: m.ancho, h: altoDe(zona) };
+}
+
+/** Where a position is drawn: insets sit TITULO px below their frame. */
+export function dibujar(zona: Zona, lon: number, lat: number): [number, number] {
+  const [x, y] = proyectar(zona, lon, lat);
+  return [x, zona === 'valle' ? y : y + TITULO];
+}
+
+/** Whether a drawn point (with a margin) falls on an inset box, title included. */
+export function bajoRecuadro(x: number, y: number, margen = 8): boolean {
+  return (['madryn', 'cordillera', 'meseta'] as Zona[]).some((z) => {
+    const c = cajaDibujada(z);
+    return x > c.x - margen && x < c.x + c.w + margen && y > c.y - TITULO - margen && y < c.y + c.h + margen;
+  });
+}

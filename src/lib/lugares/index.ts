@@ -5,7 +5,7 @@
  * (docs/decisiones.md, 2026-12-14). Design: docs/superpowers/specs/2026-12-14-lugares-mapa-design.md.
  */
 import datos from '../../data/lugares.json';
-import { dentro } from './mapa';
+import { bajoRecuadro, dentro, dibujar } from './mapa';
 
 export type Tipo = 'capilla' | 'cementerio' | 'sitio';
 export type Zona = 'valle' | 'madryn' | 'cordillera' | 'meseta';
@@ -65,6 +65,7 @@ export function validar(lugares: Lugar[]): string[] {
     if (!PRECISIONES.includes(l.precision)) errores.push(`${s}: precision inválida`);
     if (!ZONAS.includes(l.zona)) errores.push(`${s}: zona inválida`);
     else if (!dentro(l.zona, l.lon, l.lat)) errores.push(`${s}: posición fuera de su zona (${l.zona})`);
+    else if (l.zona === 'valle' && bajoRecuadro(...dibujar('valle', l.lon, l.lat))) errores.push(`${s}: queda bajo un recuadro del mapa`);
     if (!l.fuentes?.length) errores.push(`${s}: sin fuentes`);
     for (const f of l.fuentes ?? []) if (!f.texto?.trim() || !/^https:\/\//.test(f.url ?? '')) errores.push(`${s}: fuente sin url`);
     for (const r of l.relacionado ?? []) if (!slugs.has(r)) errores.push(`${s}: relacionado desconocido (${r})`);

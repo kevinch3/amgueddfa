@@ -6,7 +6,7 @@
  */
 import base from '../../data/lugares-base.json';
 import type { Lugar, Zona } from '../../lib/lugares';
-import { ALTO, ANCHO, MARCOS, altoDe, proyectar } from '../../lib/lugares/mapa';
+import { ALTO, ANCHO, TITULO, cajaDibujada, dibujar } from '../../lib/lugares/mapa';
 
 interface Props {
   lugares: Lugar[];
@@ -14,27 +14,16 @@ interface Props {
 const { lugares } = Astro.props;
 
 type Punto = [number, number];
-const camino = (zona: Zona, linea: Punto[]) =>
-  'M' + linea.map(([lon, lat]) => proyectar(zona, lon, lat).map((v) => v.toFixed(1)).join(',')).join('L');
 
 const RECUADROS: { zona: Exclude<Zona, 'valle'>; titulo: string }[] = [
   { zona: 'cordillera', titulo: 'Cordillera ← 400 km' },
   { zona: 'meseta', titulo: 'Meseta ← 180 km' },
   { zona: 'madryn', titulo: 'Puerto Madryn ↑ 60 km' },
 ];
-const TITULO = 14; // px above each inset's frame for its title
 const zonas: Zona[] = ['valle', 'cordillera', 'meseta', 'madryn'];
-const caja = (zona: Zona) => {
-  const m = MARCOS[zona];
-  return zona === 'valle' ? { x: 0, y: 0, w: ANCHO, h: ALTO } : { x: m.x, y: m.y + TITULO, w: m.ancho, h: altoDe(zona) };
-};
-// Insets are drawn TITULO px lower than their frame, so their projection is shifted by that much.
-const punto = (zona: Zona, lon: number, lat: number): Punto => {
-  const [x, y] = proyectar(zona, lon, lat);
-  return [x, zona === 'valle' ? y : y + TITULO];
-};
-const caminoEn = (zona: Zona, linea: Punto[]) =>
-  zona === 'valle' ? camino(zona, linea) : 'M' + linea.map(([lon, lat]) => punto(zona, lon, lat).map((v) => v.toFixed(1)).join(',')).join('L');
+const caja = cajaDibujada;
+const punto = dibujar;
+const caminoEn = (zona: Zona, linea: Punto[]) => 'M' + linea.map(([lon, lat]) => punto(zona, lon, lat).map((v) => v.toFixed(1)).join(',')).join('L');
 
 const ANCHO_LETRA = 5.4; // rough px per character of a 10px label
 const marcas = lugares.map((l) => {

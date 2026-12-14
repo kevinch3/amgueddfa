@@ -5,11 +5,15 @@
  * The engine is src/lib/lugares/; each place's model and texts are in src/lib/lugares/sitios/.
  */
 import Base from '../../layouts/Base.astro';
-import { LUGARES, type Lugar } from '../../lib/lugares';
+import { LUGARES, VISTAS, type Lugar } from '../../lib/lugares';
 import { url } from '../../lib/paths';
 
+/** One page per 3D view; it is named after the place whose slug is the view's (Moriah: the chapel). */
 export function getStaticPaths() {
-  return LUGARES.map((lugar) => ({ params: { lugar: lugar.slug }, props: { lugar } }));
+  return VISTAS.map((vista) => {
+    const lugar = LUGARES.find((l) => l.slug === vista) ?? LUGARES.find((l) => l.vista3d === vista)!;
+    return { params: { lugar: vista }, props: { lugar } };
+  });
 }
 const { lugar } = Astro.props as { lugar: Lugar };
 ---

@@ -1,0 +1,121 @@
+---
+/**
+ * The Lugares map: an SVG line drawing of the lower Chubut valley with inset boxes for Puerto Madryn,
+ * the Cordillera and the meseta, one marker per place. Static: every marker is a link to its list row,
+ * so the map works without JavaScript. Base layers from OpenStreetMap (src/data/lugares-base.json).
+ */
+import base from '../../data/lugares-base.json';
+import type { Lugar, Zona } from '../../lib/lugares';
+import { ALTO, ANCHO, TITULO, cajaDibujada, dibujar } from '../../lib/lugares/mapa';
+
+interface Props {
+  lugares: Lugar[];
+}
+const { lugares } = Astro.props;
+
+type Punto = [number, number];
+
+const RECUADROS: { zona: Exclude<Zona, 'valle'>; titulo: string }[] = [
+  { zona: 'cordillera', titulo: 'Cordillera ← 400 km' },
+  { zona: 'meseta', titulo: 'Meseta ← 180 km' },
+  { zona: 'madryn', titulo: 'Puerto Madryn ↑ 60 km' },
+];
+const zonas: Zona[] = ['valle', 'cordillera', 'meseta', 'madryn'];
+const caja = cajaDibujada;
+const punto = dibujar;
+const caminoEn = (zona: Zona, linea: Punto[]) => 'M' + linea.map(([lon, lat]) => punto(zona, lon, lat).map((v) => v.toFixed(1)).join(',')).join('L');
+
+const ANCHO_LETRA = 5.4; // rough px per character of a 10px label
+const marcas = lugares.map((l) => {
+  const [x0, y0] = punto(l.zona, l.lon, l.lat);
+  const [dx, dy] = l.desplazamiento ?? [0, 0];
+  return { l, x: x0 + dx, y: y0 + dy, r: l.destacado ? 6 : 4.2, izquierda: false };
+});
+// A label faces away from its neighbours, and stays inside its inset box.
+for (const m of marcas) {
+  const vecinos = marcas.filter((o) => o.l.zona === m.l.zona && Math.hypot(o.x - m.x, o.y - m.y) < 25);
+  const cx = vecinos.reduce((s, o) => s + o.x, 0) / vecinos.length;
+  m.izquierda = m.x < cx - 1;
+  const c = caja(m.l.zona);
+  const largo = m.l.nombre.length * ANCHO_LETRA + m.r + 4;
+  if (!m.izquierda && m.x + largo > c.x + c.w) m.izquierda = true;
+  else if (m.izquierda && m.x - largo < c.x) m.izquierda = false;
+}
+// Highlighted markers on top.
+marcas.sort((a, b) => Number(a.l.destacado) - Number(b.l.destacado));
+const alto = Math.ceil(ALTO);
+---
+<figure class="lm-mapa">
+  <svg viewBox={`0 0 ${ANCHO} ${alto}`} role="group" aria-label="Mapa de los lugares">
+    <defs>
+      {zonas.map((z) => {
+        const c = caja(z);
+        return <clipPath id={`lm-clip-${z}`}><rect x={c.x} y={c.y} width={c.w} height={c.h} /></clipPath>;
+      })}
+    </defs>
+    <rect class="lm-fondo" x="0" y="0" width={ANCHO} height={alto} />
+    {zonas.map((z) => {
+      const c = caja(z);
+      return (
+        <g class={`lm-zona lm-zona-${z}`}>
+          {z !== 'valle' && <rect class="lm-recuadro" x={c.x} y={c.y - TITULO} width={c.w} height={c.h + TITULO} />}
+          {z !== 'valle' && <text class="lm-titulo" x={c.x + 5} y={c.y - 4}>{RECUADROS.find((r) => r.zona === z)!.titulo}</text>}
+          <g clip-path={`url(#lm-clip-${z})`}>
+            {z === 'valle' && (base.rio as Punto[][]).map((linea) => <path class="lm-banda" d={caminoEn(z, linea)} />)}
+            {(base.rio as Punto[][]).map((linea) => <path class="lm-rio" d={caminoEn(z, linea)} />)}
+            {(base.costa as Punto[][]).map((linea) => <path class="lm-costa" d={caminoEn(z, linea)} />)}
+            {base.pueblos.filter((p) => p.zona === z).map((p) => {
+              const [x, y] = punto(z, p.lon, p.lat);
+              const medio = (p.nombre.length * 6.2) / 2;
+              const [tx, ancla] = x - medio < c.x + 2 ? [c.x + 3, 'start'] : x + medio > c.x + c.w - 2 ? [c.x + c.w - 3, 'end'] : [x, 'middle'];
+              const ty = y - 9 < c.y + 9 ? y + 16 : y - 9;
+              return <text class="lm-pueblo" x={tx.toFixed(1)} y={ty.toFixed(1)} text-anchor={ancla}>{p.nombre}</text>;
+            })}
+          </g>
+        </g>
+      );
+    })}
+    {marcas.map(({ l, x, y, r, izquierda }) => (
+      <a
+        class:list={['lm', `lm-${l.tipo}`, { 'lm-dest': l.destacado, 'lm-recuadrado': l.zona !== 'valle' }]}
+        href={`#l-${l.slug}`}
+        data-slug={l.slug}
+        data-tipo={l.tipo}
+        data-destacado={String(l.destacado)}
+        aria-label={`${l.nombre}, ${l.donde}`}
+      >
+        <title>{l.nombre} · {l.donde}</title>
+        {l.tipo === 'capilla' && <circle cx={x.toFixed(1)} cy={y.toFixed(1)} r={r} />}
+        {l.tipo === 'cementerio' && <rect x={(x - r * 0.9).toFixed(1)} y={(y - r * 0.9).toFixed(1)} width={(r * 1.8).toFixed(1)} height={(r * 1.8).toFixed(1)} />}
+        {l.tipo === 'sitio' && <path d={`M${x.toFixed(1)},${(y - r * 1.25).toFixed(1)}l${(r * 1.25).toFixed(1)},${(r * 1.25).toFixed(1)}l${(-r * 1.25).toFixed(1)},${(r * 1.25).toFixed(1)}l${(-r * 1.25).toFixed(1)},${(-r * 1.25).toFixed(1)}z`} />}
+        <text class="lm-nombre" x={(izquierda ? x - r - 4 : x + r + 4).toFixed(1)} y={(y + 4).toFixed(1)} text-anchor={izquierda ? 'end' : 'start'}>{l.nombre}</text>
+      </a>
+    ))}
+  </svg>
+  <figcaption>Mapa: {base.fuente}. Posiciones de OpenStreetMap y Wikipedia; las marcadas como aproximadas, ubicadas a mano. Los puntos de un mismo pueblo se separan un poco para poder elegirlos.</figcaption>
+</figure>
+
+<style is:global>
+  .lm-mapa { margin: 0; }
+  .lm-mapa svg { display: block; width: 100%; height: auto; font-family: inherit; }
+  .lm-fondo { fill: var(--paper); }
+  .lm-recuadro { fill: var(--paper-hi); stroke: var(--rule); }
+  .lm-titulo { font-size: 10px; font-weight: 600; fill: var(--ink-soft); }
+  .lm-banda { fill: none; stroke: #e6dfd1; stroke-width: 26; stroke-linecap: round; stroke-linejoin: round; }
+  .lm-rio { fill: none; stroke: #7f9493; stroke-width: 1.4; stroke-linejoin: round; }
+  .lm-costa { fill: none; stroke: var(--ink); stroke-width: 1; }
+  .lm-pueblo { font-size: 9px; letter-spacing: 0.06em; text-transform: uppercase; fill: #737d7b; paint-order: stroke; stroke: var(--paper); stroke-width: 3px; }
+  .lm { cursor: pointer; }
+  .lm circle, .lm rect, .lm path { fill: var(--paper-hi); stroke: var(--ink); stroke-width: 1.1; }
+  .lm-dest circle, .lm-dest rect, .lm-dest path { fill: var(--highlight); }
+  .lm-nombre { font-size: 10px; fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 3px; visibility: hidden; pointer-events: none; }
+  .lm-dest .lm-nombre { font-size: 10.5px; font-weight: 600; visibility: visible; }
+  /* Inset boxes are too small for standing names: there they show on hover or focus, like the rest. */
+  .lm-dest.lm-recuadrado .lm-nombre { visibility: hidden; }
+  .lm:hover .lm-nombre, .lm:focus-visible .lm-nombre, .lm.activo .lm-nombre, .lm.elegido .lm-nombre { visibility: visible; }
+  .lm.activo circle, .lm.activo rect, .lm.activo path, .lm.elegido circle, .lm.elegido rect, .lm.elegido path { stroke-width: 2.4; }
+  .lm:focus-visible { outline: none; }
+  .lm:focus-visible circle, .lm:focus-visible rect, .lm:focus-visible path { stroke: var(--accent); stroke-width: 3; }
+  .lm.oculto { display: none; }
+  .lm-mapa figcaption { font-size: 0.75rem; color: var(--ink-soft); margin-top: 0.35rem; }
+</style>

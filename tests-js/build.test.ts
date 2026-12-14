@@ -25,7 +25,7 @@ import { DEFAULT_LOCALE, LOCALES, LOCALE_INFO, setLocale, t } from '../src/lib/i
 import { CLAIM, EVALUATED, WCAG } from '../src/lib/accesibilidad';
 import { AJUSTES, OPCIONES } from '../src/lib/lectura';
 import { CABECERA_KEY, dibujarCabecera } from '../src/lib/cabecera';
-import { LUGARES } from '../src/lib/lugares';
+import { LUGARES, VISTAS } from '../src/lib/lugares';
 import { loadEnv } from 'vite';
 
 const DIST = join(__dirname, '..', 'dist');
@@ -597,7 +597,7 @@ describe('static build', () => {
   });
 
   it('Lugares stays unlisted: noindex, no canonical, outside the sitemap, llms.txt and search', () => {
-    for (const p of ['lugares/', ...LUGARES.map((l) => `lugares/${l.slug}/`)]) {
+    for (const p of ['lugares/', ...VISTAS.map((s) => `lugares/${s}/`)]) {
       const html = read(`${p}index.html`);
       expect(html, p).toContain('<meta name="robots" content="noindex"');
       expect(html, p).not.toContain('rel="canonical"');
@@ -606,6 +606,21 @@ describe('static build', () => {
     expect(read('sitemap.xml')).not.toContain('/lugares/');
     expect(read('llms.txt')).not.toContain('/lugares/');
     expect(read('index.html')).not.toContain('/lugares/');
+  });
+
+  it('Lugares hub lists every place, on the map and in the list, readable without JavaScript', () => {
+    const html = read('lugares/index.html');
+    for (const l of LUGARES) {
+      expect(html, l.slug).toContain(`id="l-${l.slug}"`);
+      expect(html, l.slug).toMatch(new RegExp(`<a[^>]*href="#l-${l.slug}"[^>]*aria-label="[^"]+"`));
+      const fila = html.slice(html.indexOf(`id="l-${l.slug}"`)).split('</li>')[0];
+      expect(fila, l.slug).toContain(l.nombre.replace(/'/g, '&#39;').split(' (')[0]);
+      if (l.precision === 'aproximada') {
+        expect(fila, l.slug).toContain('ubicación aproximada');
+        expect(fila, l.slug).not.toContain('mlat=');
+      }
+    }
+    expect(html).toContain('colaboradores de OpenStreetMap');
   });
 
   it('upload form asks what part of the programa is uploaded', () => {

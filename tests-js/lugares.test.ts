@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cuadros, inside, marco, rng } from '../src/lib/lugares/geo';
+import { alturaEn, cuadros, curvas, inside, marco, rng } from '../src/lib/lugares/geo';
 import type { Cementerio } from '../src/lib/lugares/tipos';
 
 const cerca = (a: number, b: number) => expect(a).toBeCloseTo(b, 6);
@@ -57,5 +57,38 @@ describe('cuadros', () => {
     expect(qs.every((q) => inside([q.cx, q.cz], triangulo.poligono))).toBe(true);
     expect(qs.length).toBeLessThan(8);
     expect(new Set(qs.map((q) => q.id)).size).toBe(qs.length);
+  });
+});
+
+describe('alturaEn', () => {
+  // 3 × 3 grid, 100 m apart, rows north → south, columns west → east; the centre is (E 0, N 0)
+  const t = { lado: 200, paso: 100, alturas: [[0, 10, 20], [30, 40, 50], [60, 70, 80]] };
+  it('reads the grid nodes', () => {
+    expect(alturaEn(t, 0, 0)).toBe(40);
+    expect(alturaEn(t, -100, 100)).toBe(0); // north-west corner
+    expect(alturaEn(t, 100, -100)).toBe(80); // south-east corner
+  });
+  it('interpolates between nodes', () => {
+    expect(alturaEn(t, 50, 0)).toBe(45);
+    expect(alturaEn(t, 0, -50)).toBe(55);
+  });
+  it('holds the edge value outside the grid', () => {
+    expect(alturaEn(t, 500, 0)).toBe(50);
+    expect(alturaEn(t, 0, 500)).toBe(10);
+  });
+});
+
+describe('curvas', () => {
+  // west column at 0 m, east column at 10 m: the 5 m contour runs north–south through E 0
+  const t = { lado: 100, paso: 100, alturas: [[0, 10], [0, 10]] };
+  it('crosses a cell where the level lies between its corners', () => {
+    const s = curvas(t, 5);
+    expect(s).toHaveLength(1);
+    const [[e1, n1], [e2, n2]] = s[0];
+    expect([e1, e2]).toEqual([0, 0]);
+    expect([n1, n2].sort((a, b) => a - b)).toEqual([-50, 50]);
+  });
+  it('gives nothing for a level outside the grid heights', () => {
+    expect(curvas(t, 20)).toEqual([]);
   });
 });

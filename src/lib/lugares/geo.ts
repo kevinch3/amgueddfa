@@ -66,3 +66,45 @@ export function cuadros(cm: Cementerio): Cuadro[] {
   }
   return out;
 }
+
+/** A height grid from scripts/lugares_terreno.py: a square `lado` metres wide centred on the
+ *  place, a node every `paso` metres, rows from north to south and columns from west to east. */
+export interface Terreno {
+  lado: number;
+  paso: number;
+  alturas: number[][];
+}
+
+/** Ground height at (E, N) metres from the grid's centre, interpolated; outside the grid it holds the edge value. */
+export function alturaEn(t: Terreno, e: number, n: number): number {
+  const filas = t.alturas.length, cols = t.alturas[0].length;
+  const fi = Math.min(Math.max((e + t.lado / 2) / t.paso, 0), cols - 1);
+  const fj = Math.min(Math.max((t.lado / 2 - n) / t.paso, 0), filas - 1);
+  const i = Math.min(Math.floor(fi), cols - 2), j = Math.min(Math.floor(fj), filas - 2);
+  const tx = fi - i, ty = fj - j, a = t.alturas;
+  return (a[j][i] * (1 - tx) + a[j][i + 1] * tx) * (1 - ty) + (a[j + 1][i] * (1 - tx) + a[j + 1][i + 1] * tx) * ty;
+}
+
+/** The contour at height `nivel` as segments [[E, N], [E, N]] (marching squares over each grid cell). */
+export function curvas(t: Terreno, nivel: number): [Punto, Punto][] {
+  const a = t.alturas, filas = a.length, cols = a[0].length, out: [Punto, Punto][] = [];
+  const en = (i: number, j: number): Punto => [-t.lado / 2 + i * t.paso, t.lado / 2 - j * t.paso];
+  const corte = (p: Punto, hp: number, q: Punto, hq: number): Punto => {
+    const f = (nivel - hp) / (hq - hp);
+    return [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f];
+  };
+  for (let j = 0; j < filas - 1; j++) {
+    for (let i = 0; i < cols - 1; i++) {
+      // corners: nw, ne, se, sw; the edges between them, in order
+      const c: [Punto, number][] = [[en(i, j), a[j][i]], [en(i + 1, j), a[j][i + 1]], [en(i + 1, j + 1), a[j + 1][i + 1]], [en(i, j + 1), a[j + 1][i]]];
+      const cruces: Punto[] = [];
+      for (let k = 0; k < 4; k++) {
+        const [p, hp] = c[k], [q, hq] = c[(k + 1) % 4];
+        if ((hp < nivel) !== (hq < nivel)) cruces.push(corte(p, hp, q, hq));
+      }
+      if (cruces.length === 2) out.push([cruces[0], cruces[1]]);
+      else if (cruces.length === 4) out.push([cruces[0], cruces[1]], [cruces[2], cruces[3]]); // saddle: either pairing reads
+    }
+  }
+  return out;
+}

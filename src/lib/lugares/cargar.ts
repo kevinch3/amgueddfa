@@ -9,4 +9,5 @@ export const CARGAR: Record<string, () => Promise<{ default: Construir }>> = {
   'punta-cuevas': () => import('./sitios/punta-cuevas'),
   'primera-casa-gaiman': () => import('./sitios/primera-casa-gaiman'),
   'molino-norias-dolavon': () => import('./sitios/molino-norias-dolavon'),
+  'valle-de-los-martires': () => import('./sitios/valle-de-los-martires'),
 };

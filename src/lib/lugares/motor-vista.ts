@@ -143,6 +143,7 @@ export function montar(stage: HTMLElement, panel: HTMLElement, construir: Constr
 
   /* ---------- navigation ---------- */
   const VISTAS = sitio.vistas, LIM = sitio.limites;
+  if (sitio.distancia[1] * 1.5 > camera.far) { camera.far = sitio.distancia[1] * 1.5; camera.near = Math.max(camera.near, camera.far / 4000); camera.updateProjectionMatrix(); } // landscapes kilometres wide
   const controls = new OrbitControls(camera, renderer.domElement);
   Object.assign(controls, {
     enableDamping: true, dampingFactor: 0.08, minDistance: sitio.distancia[0], maxDistance: sitio.distancia[1],

@@ -61,13 +61,13 @@
       "cementerio-moriah"
     ],
     "desplazamiento": [
-      -0.1,
-      6.9
+      -7.1,
+      -0.1
     ]
   },
   {
     "slug": "capilla-vieja-gaiman",
-    "nombre": "Capilla Vieja (Bethel Vieja)",
+    "nombre": "Capilla Vieja",
     "donde": "Gaiman",
     "tipo": "capilla",
     "destacado": true,
@@ -78,7 +78,7 @@
     "zona": "valle",
     "anio": 1880,
     "congregacion": "Congregación Protestante Independiente",
-    "resumen": "La primera capilla Bethel de Gaiman, de 1880. A su lado se levantó en 1913 la Bethel Nueva, que la reemplazó.",
+    "resumen": "La primera capilla Bethel de Gaiman (Bethel Vieja), de 1880. A su lado se levantó en 1913 la Bethel Nueva, que la reemplazó.",
     "fuentes": [
       {
         "texto": "OpenStreetMap",
@@ -97,8 +97,8 @@
       "capilla-bethel-gaiman"
     ],
     "desplazamiento": [
-      -9.9,
-      1.0
+      -10.3,
+      -2.1
     ]
   },
   {
@@ -151,8 +151,8 @@
       }
     ],
     "desplazamiento": [
-      -4.8,
-      -6.3
+      -11.8,
+      0.7
     ]
   },
   {
@@ -397,8 +397,8 @@
       "capilla-vieja-gaiman"
     ],
     "desplazamiento": [
-      -2.6,
-      10.2
+      -5.2,
+      -13.1
     ]
   },
   {
@@ -426,8 +426,8 @@
       }
     ],
     "desplazamiento": [
-      4.8,
-      6.3
+      11.8,
+      -0.7
     ]
   },
   {
@@ -459,8 +459,8 @@
       }
     ],
     "desplazamiento": [
-      -0.4,
-      -6.2
+      6.6,
+      0.8
     ]
   },
   {
@@ -485,6 +485,10 @@
         "texto": "Wikipedia: Capilla Bethel (Trevelin)",
         "url": "https://es.wikipedia.org/wiki/Capilla_Bethel_(Trevelin)"
       }
+    ],
+    "desplazamiento": [
+      -4.8,
+      -4.6
     ]
   },
   {
@@ -542,8 +546,8 @@
       "capilla-moriah"
     ],
     "desplazamiento": [
-      0.1,
-      -6.9
+      7.1,
+      0.1
     ]
   },
   {
@@ -596,8 +600,8 @@
       }
     ],
     "desplazamiento": [
-      1.5,
-      -3.5
+      -18.0,
+      15.9
     ]
   },
   {
@@ -669,8 +673,8 @@
       }
     ],
     "desplazamiento": [
-      -8.6,
-      -9.0
+      14.7,
+      5.7
     ]
   },
   {
@@ -696,8 +700,8 @@
       }
     ],
     "desplazamiento": [
-      8.8,
-      7.8
+      5.9,
+      -18.2
     ]
   },
   {
@@ -723,8 +727,8 @@
       }
     ],
     "desplazamiento": [
-      0.1,
-      -11.1
+      12.5,
+      -3.3
     ]
   },
   {
@@ -750,8 +754,8 @@
       }
     ],
     "desplazamiento": [
-      10.7,
-      4.6
+      0.3,
+      15.0
     ]
   },
   {
@@ -777,8 +781,8 @@
       }
     ],
     "desplazamiento": [
-      0.4,
-      6.2
+      -6.6,
+      -0.8
     ]
   },
   {
@@ -848,6 +852,10 @@
         "texto": "Wikipedia: Trevelin",
         "url": "https://es.wikipedia.org/wiki/Trevelin"
       }
+    ],
+    "desplazamiento": [
+      2.3,
+      -4.5
     ]
   },
   {
@@ -871,6 +879,10 @@
         "texto": "Wikipedia: Malacara (caballo)",
         "url": "https://es.wikipedia.org/wiki/Malacara_(caballo)"
       }
+    ],
+    "desplazamiento": [
+      2.5,
+      9.0
     ]
   }
 ]

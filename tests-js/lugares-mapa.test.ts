@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { validar, type Lugar } from '../src/lib/lugares/index';
 import { MARCOS, proyectar, type Zona } from '../src/lib/lugares/mapa';
+import { filtrar } from '../src/lib/lugares/hub';
 
 describe('proyectar', () => {
   it('puts the frame corners at the frame edges', () => {
@@ -47,4 +48,16 @@ describe('validar', () => {
   it('rejects a bad tipo', () => expect(validar([{ ...ok, tipo: 'templo' as Lugar['tipo'] }]).join()).toMatch(/tipo/));
   it('rejects a source without URL', () => expect(validar([{ ...ok, fuentes: [{ texto: 'x', url: '' }] }]).join()).toMatch(/url/));
   it('rejects a relacionado to an unknown slug', () => expect(validar([{ ...ok, relacionado: ['zz'] }]).join()).toMatch(/relacionado/));
+});
+
+describe('filtrar', () => {
+  const items = [
+    { tipo: 'capilla', destacado: true },
+    { tipo: 'cementerio', destacado: false },
+    { tipo: 'sitio', destacado: false },
+  ];
+  it("shows everything for 'todos'", () => expect(filtrar(items, 'todos')).toEqual([true, true, true]));
+  it('shows one type', () => expect(filtrar(items, 'capilla')).toEqual([true, false, false]));
+  it('shows the highlighted places', () => expect(filtrar(items, 'destacado')).toEqual([true, false, false]));
+  it('shows everything for an unknown filter', () => expect(filtrar(items, 'xx')).toEqual([true, true, true]));
 });

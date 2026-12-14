@@ -1,32 +1,104 @@
 ---
 /**
- * Lugares: chapels and cemeteries of the Welsh settlement, each as a 3D view. Unlisted (noindex,
- * outside the sitemap, llms.txt, search and the navigation) until real data arrives.
+ * Lugares: every Welsh chapel, cemetery and well-known site of the circuit, on a map and in a list,
+ * with a card per place and a link to its 3D view when it has one. Unlisted (noindex, outside the
+ * sitemap, llms.txt, search and the navigation) until real data arrives.
+ * Design: docs/superpowers/specs/2026-12-14-lugares-mapa-design.md.
  */
 import Base from '../../layouts/Base.astro';
-import { LUGARES } from '../../lib/lugares';
+import MapaLugares from '../../components/lugares/MapaLugares.astro';
+import { LUGARES, type Lugar } from '../../lib/lugares';
 import { url } from '../../lib/paths';
+
+const TIPO = { capilla: 'Capilla', cementerio: 'Cementerio', sitio: 'Sitio' } as const;
+const SIMBOLO = { capilla: '●', cementerio: '■', sitio: '◆' } as const;
+const ORDEN = { capilla: 0, cementerio: 1, sitio: 2 } as const;
+const lista = [...LUGARES].sort(
+  (a, b) => Number(b.destacado) - Number(a.destacado) || ORDEN[a.tipo] - ORDEN[b.tipo] || (a.anio ?? 9999) - (b.anio ?? 9999) || a.nombre.localeCompare(b.nombre, 'es'),
+);
+const osm = (l: Lugar) => `https://www.openstreetmap.org/?mlat=${l.lat}&mlon=${l.lon}#map=17/${l.lat}/${l.lon}`;
+const FILTROS = [
+  ['todos', 'Todos'],
+  ['capilla', '● Capillas'],
+  ['cementerio', '■ Cementerios'],
+  ['sitio', '◆ Sitios'],
+  ['destacado', '★ Destacados'],
+] as const;
 ---
-<Base title="Lugares" description="Capillas y cementerios de la colonia galesa, en vistas 3D para explorar." noindex>
-  <article class="measure lugares-hub" lang="es">
+<Base title="Lugares" description="Las capillas galesas, los cementerios y los sitios del circuito galés del Chubut, en un mapa." noindex>
+  <article class="lugares-hub" lang="es">
     <p class="lugar-aviso-hub">Vista previa</p>
     <h1>Lugares</h1>
-    <p class="lead">Capillas y cementerios de la colonia galesa, cada uno como una vista en 3D: se puede girar, acercar y tocar cada cuadro del cementerio para ver quiénes están ahí. Las tumbas son, por ahora, de ejemplo; los datos llegarán de las congregaciones y de quienes quieran aportar.</p>
-    <ul class="lugares-lista">
-      {LUGARES.map((l) => (
-        <li>
-          <a href={url(`lugares/${l.slug}`)}><b>{l.nombre}</b> · {l.donde}</a>
-          <p>{l.resumen}</p>
-        </li>
-      ))}
-    </ul>
+    <p class="lead">Las capillas, los cementerios y los sitios del circuito galés del Chubut. Algunos ya tienen una vista en 3D para recorrer; los demás la tendrán a medida que lleguen los datos de las congregaciones y de quienes quieran aportar.</p>
+    <div class="lugares-mapa" data-hub>
+      <MapaLugares lugares={LUGARES} />
+      <div class="lugares-columna">
+        <div class="lugares-filtros" role="group" aria-label="Mostrar">
+          {FILTROS.map(([f, t]) => <button type="button" data-filtro={f} aria-pressed={String(f === 'todos')}>{t}</button>)}
+        </div>
+        <ul class="lugares-lista">
+          {lista.map((l) => (
+            <li class="lf" id={`l-${l.slug}`} data-slug={l.slug} data-tipo={l.tipo} data-destacado={String(l.destacado)}>
+              <button type="button" class="lf-boton" data-abrir aria-expanded="false" aria-controls={`f-${l.slug}`}>
+                <span class="lf-sim" aria-hidden="true">{SIMBOLO[l.tipo]}</span>
+                <span class="lf-texto">
+                  {l.destacado && <span class="lf-estrella" title="Destacado">★ </span>}
+                  <b>{l.nombre}</b> <span class="lf-donde">· {l.donde}</span>
+                </span>
+                {l.vista3d && <span class="lf-3d">3D</span>}
+              </button>
+              <div class="lugar-ficha" id={`f-${l.slug}`}>
+                <p class="lf-meta">{TIPO[l.tipo]} · {l.donde}{l.anio && ` · ${l.anio}`}{l.congregacion && <><br />{l.congregacion}</>}</p>
+                <p>{l.resumen}</p>
+                {l.precision === 'aproximada' && <p class="lf-aprox">ubicación aproximada: {l.fuente_posicion}</p>}
+                <p class="lf-acciones">
+                  {l.vista3d ? <a class="lf-ver3d" href={url(`lugares/${l.vista3d}`)}>Ver en 3D</a> : <span class="lf-pendiente">vista 3D pendiente</span>}
+                  <a href={osm(l)} rel="noopener">Abrir en OpenStreetMap</a>
+                </p>
+                <p class="lf-fuentes">Fuentes: {l.fuentes.map((f, i) => <>{i > 0 && ' · '}<a href={f.url} rel="noopener">{f.texto}</a></>)}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
   </article>
 </Base>
 
-<style>
+<script>
+  import { montarHub } from '../../lib/lugares/hub';
+  const raiz = document.querySelector<HTMLElement>('[data-hub]');
+  if (raiz) montarHub(raiz);
+</script>
+
+<style is:global>
+  .lugares-hub { max-width: 78rem; }
   .lugar-aviso-hub { display: inline-block; margin: 0.5rem 0 0; font-size: 0.75rem; padding: 0.15rem 0.5rem; border: 1px dashed var(--highlight); color: var(--highlight); border-radius: 3px; }
-  .lugares-lista { list-style: none; padding: 0; margin: 1.5rem 0 2rem; display: grid; gap: 1rem; }
-  .lugares-lista li { border: 1px solid var(--rule); background: var(--paper-hi); padding: 0.9rem 1rem; }
-  .lugares-lista a { font-size: 1.1rem; }
-  .lugares-lista p { margin: 0.3rem 0 0; color: var(--ink-soft); }
+  .lugares-hub .lead { max-width: var(--measure); }
+  .lugares-mapa { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(16rem, 1fr); gap: 1.25rem; align-items: start; margin: 1.25rem 0 2rem; }
+  .lugares-columna { display: flex; flex-direction: column; min-height: 0; }
+  .lugares-filtros { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.5rem; }
+  .lugares-filtros button { font: inherit; font-size: 0.82rem; padding: 0.2rem 0.6rem; border: 1px solid var(--ink); border-radius: 3px; background: var(--paper-hi); color: var(--ink); cursor: pointer; }
+  .lugares-filtros button[aria-pressed='true'] { background: var(--ink); color: var(--paper-hi); }
+  .lugares-lista { list-style: none; margin: 0; padding: 0; }
+  .con-js .lugares-lista { max-height: 34rem; overflow-y: auto; }
+  .lf { border-bottom: 1px solid var(--rule); }
+  .lf-boton { display: flex; gap: 0.5rem; align-items: baseline; width: 100%; padding: 0.4rem 0.25rem; border: 0; background: none; font: inherit; font-size: 0.9rem; text-align: left; color: var(--ink); cursor: pointer; }
+  .lf.activo .lf-boton, .lf.abierta .lf-boton { background: var(--paper-hi); }
+  .lf-sim { width: 1rem; flex: none; }
+  .lf-texto { flex: 1; }
+  .lf-estrella { color: var(--highlight); }
+  .lf-donde { color: var(--ink-soft); }
+  .lf-3d { font-size: 0.7rem; border: 1px solid var(--highlight); color: var(--highlight); padding: 0 0.3rem; border-radius: 2px; }
+  .lugar-ficha { padding: 0.1rem 0.25rem 0.7rem 1.75rem; font-size: 0.88rem; }
+  .lugar-ficha p { margin: 0.35rem 0; }
+  .lf-meta, .lf-fuentes, .lf-aprox { color: var(--ink-soft); font-size: 0.8rem; }
+  .lf-aprox { font-style: italic; }
+  .lf-acciones { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; align-items: baseline; }
+  .lf-ver3d { font-weight: 600; }
+  .lf-pendiente { color: var(--ink-soft); font-size: 0.8rem; }
+  @media (max-width: 820px) {
+    .lugares-mapa { grid-template-columns: 1fr; }
+    .con-js .lugares-lista { max-height: none; }
+  }
 </style>

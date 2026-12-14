@@ -11,9 +11,10 @@ describe('lugares.json', () => {
     expect([...VISTAS].sort()).toEqual(Object.keys(CARGAR).sort());
   });
 
-  it('keeps valley markers at least 10 px apart once nudged', () => {
-    const valle = LUGARES.filter((l) => l.zona === 'valle').map((l) => {
-      const [x, y] = proyectar('valle', l.lon, l.lat);
+  it('keeps markers in the same frame at least 10 px apart once nudged', () => {
+    for (const zona of ['valle', 'madryn', 'cordillera', 'meseta'] as const) {
+    const valle = LUGARES.filter((l) => l.zona === zona).map((l) => {
+      const [x, y] = proyectar(zona, l.lon, l.lat);
       const [dx, dy] = l.desplazamiento ?? [0, 0];
       return { s: l.slug, x: x + dx, y: y + dy };
     });
@@ -22,6 +23,7 @@ describe('lugares.json', () => {
         const d = Math.hypot(valle[i].x - valle[j].x, valle[i].y - valle[j].y);
         expect(d, `${valle[i].s} / ${valle[j].s}`).toBeGreaterThanOrEqual(10);
       }
+    }
   });
 
   it('says where an approximate position comes from', () => {

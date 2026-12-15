@@ -30,6 +30,8 @@ const PIE: [number, number, number][] = [
   [313.3, -47.5, 3], [323.9, -59.5, 3], [342.1, -85.7, 3],
 ];
 const TIERRA: EN[] = [...PIE.map(([e, n]): EN => [e, n]), [342.1, -300], [-10.1, -300]];
+/** The Monumento al Indio Tehuelche (OSM node 3202808408) and the height of the hill top in the height grid. */
+const INDIO: [number, number] = [181.4, -2.2], CIMA = 20.5;
 const ORILLA = 0.3; // the rock shelf and the beach, just above the water
 
 /** The nearest point of the cliff foot: its distance, the cliff height there, the point and the way the sea lies. */
@@ -47,7 +49,10 @@ const suave = (t: number) => { const u = Math.min(1, Math.max(0, t)); return u *
 export function alturaPuntaCuevas(e: number, n: number): number {
   if (!inside([e, n], TIERRA)) return ORILLA;
   const p = pie(e, n);
-  return p.h + Math.max(0, alturaEn(terreno, e, n) - p.h) * suave(p.d / 35);
+  // the height grid is coarse (about 30 m) and puts the hill's top some 30 m west of the Indio, who stands on it:
+  // around the monument the ground is raised to that top, blending back over 14 to 46 m
+  const alto = alturaEn(terreno, e, n), k = 1 - suave((Math.hypot(e - INDIO[0], n - INDIO[1]) - 14) / 32);
+  return p.h + Math.max(0, alto + Math.max(0, CIMA - alto) * k - p.h) * suave(p.d / 35);
 }
 
 export default function construir(c: Contexto): Sitio {
@@ -68,12 +73,12 @@ export default function construir(c: Contexto): Sitio {
   const costa: EN[] = [[298.2, -8.6], [287.2, 1.2], [266.4, 12.8], [249.0, 15.9], [236.9, 14.9], [227.3, 18.3], [218.4, 17.0], [213.7, 26.7], [205.0, 29.5], [178.9, 32.0], [161.5, 44.9], [149.0, 44.5], [139.0, 46.5], [140.0, 51.9], [136.3, 55.7], [116.3, 53.3], [104.4, 53.8], [87.7, 49.5], [82.6, 52.0], [74.2, 49.9], [73.7, 57.4], [66.8, 57.3], [63.4, 49.9], [58.0, 53.5], [50.2, 53.3], [44.8, 48.8], [40.4, 49.7], [37.5, 56.6], [28.1, 49.2], [21.9, 41.5], [13.2, 38.0], [10.3, 45.6], [7.1, 42.2], [-2.8, 44.4], [-8.2, 57.5], [-13.9, 54.3], [-16.8, 48.9], [-11.7, 19.5], [-3.4, -11.0], [-2.3, -21.5], [-6.5, -43.4], [-18.5, -71.5], [-20.5, -97.6], [-18.3, -133.8], [-15.3, -166.9], [-15.3, -193.4], [-18.3, -212.1], [-24.5, -233.0], [-26.4, -272.6], [-27.3, -295.3]];
   const plano = (en: EN[], color: number, y: number) => {
     const geo = new THREE.ShapeGeometry(new THREE.Shape(en.map(L).map(([x, z]) => new THREE.Vector2(x, -z)))).rotateX(-Math.PI / 2);
-    const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color, depthWrite: false })); m.position.y = y; world.add(m); return m;
+    const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color })); m.position.y = y; world.add(m); return m; // each layer at its own height, well apart: layers a few millimetres apart flicker from far away
   };
-  plano([...costa, [-400, -295.3], [-400, 420], [420, 420], [420, -8.6]], 0xdde5e6, 0.005); // the sea, tinted
-  plano([...costa, [342, -300], [342, -8.6]], 0xdfe0d2, ORILLA - 0.02).material.depthWrite = true; // the shelf the tide uncovers (restinga)
-  plano([[-0.5, -77], [0.7, -98.1], [0.7, -121.8], [-0.4, -158.2], [0.1, -201], [3.7, -227.4], [-1.4, -235.8], [-6.2, -248.4], [-10.1, -276.3], [-11.3, -295.3], [-27.3, -295.3], [-26.4, -272.6], [-24.5, -233], [-18.3, -212.1], [-15.3, -193.4], [-15.3, -166.9], [-18.3, -133.8], [-20.5, -97.6], [-20.5, -84.4]], 0xece3cd, ORILLA - 0.01); // the beach of bahía Galeses
-  world.add(polyline(costa.map(L).map(([x, z]) => V(x, 0.02, z)), inkLine)); // the waterline
+  plano([...costa, [-400, -295.3], [-400, 420], [420, 420], [420, -8.6]], 0xdde5e6, 0.1); // the sea, tinted
+  plano([...costa, [342, -300], [342, -8.6]], 0xdfe0d2, 0.19); // the shelf the tide uncovers (restinga)
+  plano([[-0.5, -77], [0.7, -98.1], [0.7, -121.8], [-0.4, -158.2], [0.1, -201], [3.7, -227.4], [-1.4, -235.8], [-6.2, -248.4], [-10.1, -276.3], [-11.3, -295.3], [-27.3, -295.3], [-26.4, -272.6], [-24.5, -233], [-18.3, -212.1], [-15.3, -193.4], [-15.3, -166.9], [-18.3, -133.8], [-20.5, -97.6], [-20.5, -84.4]], 0xece3cd, 0.27); // the beach of bahía Galeses
+  world.add(polyline(costa.map(L).map(([x, z]) => V(x, 0.21, z)), inkLine)); // the waterline
 
   /* ---------- the ground behind the cliff: a grid cut along the cliff foot ---------- */
   const barranca = new THREE.Group(), barrancaLine = c.linea();
@@ -307,7 +312,7 @@ export default function construir(c: Contexto): Sitio {
   }
 
   /* ---------- «el Indio»: Perlotti's Tehuelche archer on his cairn, on the top of the hill ---------- */
-  const tehuelche = new THREE.Group(), tehLine = c.linea(), TE: EN = [181.4, -2.2];
+  const tehuelche = new THREE.Group(), tehLine = c.linea(), TE: EN = INDIO;
   world.add(tehuelche);
   {
     const cesped: EN[] = [[181.9, -9.6], [179.3, -8.1], [176.9, -6.6], [162.9, 8.2], [163.3, 9.0], [182.5, 2.9], [184.6, 2.0], [187.0, 0.7], [189.7, -1.1], [191.8, -3.2], [192.5, -5.6], [192.1, -8.0], [191.0, -9.5], [188.7, -10.7], [185.4, -10.4]];
@@ -345,8 +350,10 @@ export default function construir(c: Contexto): Sitio {
   {
     const argentina = flagTex((k, w, h) => { k.fillStyle = '#74acdf'; k.fillRect(0, 0, w, h); k.fillStyle = '#fff'; k.fillRect(0, h / 3, w, h / 3); k.fillStyle = '#f6b40e'; k.beginPath(); k.arc(w / 2, h / 2, 17, 0, Math.PI * 2); k.fill(); });
     const gales = flagTex((k, w, h) => { k.fillStyle = '#fff'; k.fillRect(0, 0, w, h / 2); k.fillStyle = '#00a651'; k.fillRect(0, h / 2, w, h / 2); k.fillStyle = '#d30731'; k.beginPath(); k.ellipse(w / 2, h / 2, 70, 34, 0, 0, Math.PI * 2); k.fill(); });
-    // OSM: Argentina, Wales, Aonikenk-Mapuche (this one as a plain pole: its colours are not given here)
-    for (const [E, N, tex, alto, ancho] of [[92.7, 17.5, argentina, 12, 3.2], [90.4, 15.2, gales, 7, 1.8], [95.9, 19.3, null, 7, 0]] as [number, number, THREE.Texture | null, number, number][]) {
+    // the Mapuche-Tehuelche flag of Chubut: blue, white and yellow bands, a blue arrowhead on the white (Commons, public domain)
+    const tehuelcheF = flagTex((k, w, h) => { k.fillStyle = '#0000cc'; k.fillRect(0, 0, w, h / 3); k.fillStyle = '#fff'; k.fillRect(0, h / 3, w, h / 3); k.fillStyle = '#ffcc00'; k.fillRect(0, (2 * h) / 3, w, h / 3); k.fillStyle = '#0000cc'; k.beginPath(); k.moveTo(w * 0.66, h / 2); k.lineTo(w * 0.41, h * 0.38); k.quadraticCurveTo(w * 0.45, h * 0.46, w * 0.35, h * 0.43); k.quadraticCurveTo(w * 0.39, h / 2, w * 0.35, h * 0.57); k.quadraticCurveTo(w * 0.45, h * 0.54, w * 0.41, h * 0.62); k.closePath(); k.fill(); });
+    // OSM: Argentina, Wales, Aonikenk-Mapuche
+    for (const [E, N, tex, alto, ancho] of [[92.7, 17.5, argentina, 12, 3.2], [90.4, 15.2, gales, 7, 1.8], [95.9, 19.3, tehuelcheF, 7, 1.8]] as [number, number, THREE.Texture | null, number, number][]) {
       const b = P(E, N);
       const palo = outlined(new THREE.CylinderGeometry(0.07, 0.1, alto, 6), wallMat, mirLine); palo.position.set(b.x, b.y + alto / 2, b.z); mirador.add(palo);
       if (!tex) continue;
@@ -431,15 +438,16 @@ export default function construir(c: Contexto): Sitio {
   <dl class="datos"><dt>Nombre</dt><dd>Monumento al Indio Tehuelche</dd><dt>Escultor</dt><dd>Luis Perlotti</dd><dt>Año</dt><dd>1965</dd></dl>
   <p>En lo alto de la loma, dentro de la vuelta del boulevard: un tehuelche de pie con su arco, sobre un pilar de piedras apiladas. La piedra basal se puso el 28 de julio de 1965, en el Centenario del desembarco galés, y la estatua en noviembre de ese año. Recuerda a quienes ya vivían aquí y con quienes los colonos trataron desde el principio.</p>
   <p>Por él la punta también se llama Punta del Indio. Es monumento municipal (ordenanza 2822/98) y Bien de interés artístico e histórico nacional (decreto 769/2019). OpenStreetMap lo nombra «Monumento al Indio Aonikenk», por el nombre propio de ese pueblo.</p>
-  <p class="ph">Lugar y césped: OpenStreetMap. La figura y el pilar se dibujaron de una foto: alturas aproximadas (pilar de unos 4,5 m, figura de unos 3 m).</p>
+  <p class="ph">Lugar y césped: OpenStreetMap. La figura y el pilar se dibujaron de una foto: alturas aproximadas (pilar de unos 4,5 m, figura de unos 3 m). Los datos abiertos de relieve, de unos 30 m de detalle, ponen la cima unos 30 m al oeste: aquí la loma se dibuja con su cima bajo el monumento.</p>
   ${FOTOS(2)}${FUENTE}`,
   });
   objeto({
     id: 'mirador', tipo: 'sector', nombre: 'El mirador y las banderas', linea: mirLine, hits: mallas(mirador), vuelo: { target: pt(93, 18, Y(93, 18) + 5), pos: pt(120, -8, Y(93, 18) + 12) },
     ficha: () => `<div class="kicker">Sector</div><h1>El mirador y las banderas</h1>
   <p>En lo alto de la punta, sobre la barranca: donde los galeses izaron su bandera hoy flamea una argentina, en el mástil más alto. OpenStreetMap anota a sus lados la bandera de Gales y la bandera Aonikenk-Mapuche, y junto a ellas el mirador y el cartel con el nombre de la ciudad.</p>
-  <p class="ph">Lugares: OpenStreetMap. Alturas de los mástiles: de fotos, aproximadas. El tercer mástil se dibuja sin bandera porque no tenemos una fuente abierta de sus colores.</p>
-  ${FUENTE}`,
+  <p>La bandera mapuche-tehuelche, azul, blanca y amarilla con una punta de flecha, la creó Julio Antieco en 1987; las comunidades la adoptaron en Trevelin en 1991 y la provincia la reconoció por la ley 4072, en 1995, como símbolo de las comunidades aborígenes del Chubut.</p>
+  <p class="ph">Lugares: OpenStreetMap. Alturas de los mástiles: de fotos, aproximadas.</p>
+  ${FUENTE}<p class="fuente">La bandera mapuche-tehuelche: ${A('https://es.wikipedia.org/wiki/Bandera_mapuche', 'Wikipedia en español, «Bandera mapuche»')} (CC BY-SA 4.0) y ${CM('Tehuelche flag.svg', 'Wikimedia Commons')} (dominio público).</p>`,
   });
 
   const yM = Y(93, 18);

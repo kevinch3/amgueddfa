@@ -8,13 +8,15 @@
 import * as THREE from 'three';
 import { desdeArriba, marco, sur, type Punto } from '../geo';
 import { nave } from '../capilla';
+import { detalles } from '../detalle';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
 
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
 
 export default function construir(c: Contexto): Sitio {
-  const { V, world, inkLine, softLine, polyline, opening, plaque, place, senda, rotulo, mallas, objeto, FUENTES, FOTOS } = c;
+  const { V, world, inkLine, softLine, polyline, outlined, senda, rotulo, mallas, objeto, FUENTES, FOTOS } = c;
+  const D = detalles(c);
   const L = marco(134.8);
   const FUENTE = FUENTES([
     `constructores y materiales: nota del punto en ${A('https://www.openstreetmap.org/node/2531698047', 'OpenStreetMap')} (ODbL)`,
@@ -26,18 +28,46 @@ export default function construir(c: Contexto): Sitio {
   const capilla = new THREE.Group(), linea = c.linea();
   capilla.position.x = -12; world.add(capilla);
   const W = 7, ALERO = 4.0, LARGO = 13;
-  const { x0, x1 } = nave(c, capilla, linea, { largo: LARGO, ancho: W, alero: ALERO, cumbrera: 6.1, zocalo: 0.15 });
-  const ab = (spec: Parameters<typeof opening>[0]) => opening(spec, linea);
-  const frente = { axis: 'x', at: x1, sign: 1 } as const;
-  place(capilla, ab({ w: 1.1, h: 2.3, kind: 'rect', door: true }), frente, -0.6, 0);
-  for (const u of [-2.5, 1.7]) place(capilla, ab({ w: 0.8, h: 1.5, kind: 'rect' }), frente, u, 1.1);
-  place(capilla, plaque(linea), frente, -0.6, 3.1);
-  for (const s of [1, -1]) for (const x of [-3.8, 0.4, 4.4]) place(capilla, ab({ w: 0.8, h: 1.5, kind: 'rect' }), { axis: 'z', at: s * W / 2, sign: s }, s * x, 1.1);
-  { // the corrugation, as a few vertical lines on the long walls
-    for (const s of [1, -1]) for (let x = x0 + 0.6; x < x1 - 0.3; x += 0.6) {
-      capilla.add(polyline([V(x, 0.2, s * (W / 2 + 0.02)), V(x, ALERO - 0.1, s * (W / 2 + 0.02))], softLine));
-    }
+  const CU = 6.1, cinc = D.mat(0xc9cdcc), marron = D.mat(0x9a7466), blanco = D.mat(0xf4f1ea), vidrio = D.mat(0xa9bcc6), onda = new THREE.LineBasicMaterial({ color: 0xa3a9a9 });
+  const { x0, x1 } = nave(c, capilla, linea, { largo: LARGO, ancho: W, alero: ALERO, cumbrera: CU, zocalo: 0.15, muro: cinc, techo: D.mat(0xd6d9d8), zocaloMat: D.mat(D.PIEDRA) });
+  D.costillas(capilla, x0, x1, W, ALERO, CU, 0.3, 0.5);
+  // a sash window: brown frame, white sashes, glass. `eje` says which wall it is on
+  const ventana = (eje: 'x' | 'z', at: number, u: number, sg: number) => {
+    const caja = (w: number, h: number, d: number, m: THREE.Material, l = softLine) => { const o = outlined(eje === 'x' ? new THREE.BoxGeometry(d, h, w) : new THREE.BoxGeometry(w, h, d), m, l); o.position.set(eje === 'x' ? at + sg * d / 2 : u, 1.1 + 0.8, eje === 'x' ? u : at + sg * d / 2); capilla.add(o); return o; };
+    caja(1.0, 1.75, 0.06, marron, linea); caja(0.8, 1.55, 0.1, blanco); caja(0.66, 1.41, 0.13, vidrio);
+    caja(0.8, 0.07, 0.15, blanco); caja(0.05, 1.41, 0.15, blanco);
+  };
+  for (const z of [-2.3, 2.3]) ventana('x', x1, z, 1); // the gable towards the road: a window each side of the door
+  for (const sg of [1, -1]) for (const x of [-3.8, 0.4, 4.4]) ventana('z', (sg * W) / 2, x, sg); // three windows a side
+  { // the door, with its glazed panels and a small hood; over it the «Salem» board and a lamp
+    const f = x1;
+    capilla.add(outlined(new THREE.BoxGeometry(0.08, 2.35, 1.25).translate(f + 0.04, 1.3, 0), marron, linea));
+    for (const z of [-0.28, 0.28]) { capilla.add(outlined(new THREE.BoxGeometry(0.11, 0.95, 0.24).translate(f + 0.05, 1.75, z), blanco, softLine)); capilla.add(outlined(new THREE.BoxGeometry(0.11, 0.45, 0.24).translate(f + 0.05, 0.7, z), blanco, softLine)); }
+    capilla.add(outlined(new THREE.BoxGeometry(0.4, 0.08, 1.5).translate(f + 0.2, 2.55, 0), marron, linea));
+    const cv = document.createElement('canvas'); cv.width = 256; cv.height = 128; const g = cv.getContext('2d')!;
+    g.fillStyle = '#6b5148'; g.fillRect(0, 0, 256, 128); g.fillStyle = '#f4f1ea'; g.font = 'bold 72px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('SALEM', 128, 68);
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace;
+    const car = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.5), new THREE.MeshBasicMaterial({ map: t })); car.rotation.y = Math.PI / 2; car.position.set(f + 0.05, 3.45, 0); capilla.add(car);
+    capilla.add(outlined(new THREE.BoxGeometry(0.2, 0.16, 0.16).translate(f + 0.12, 4.05, 0), D.mat(0xe9e6dc), softLine));
   }
+  // the corrugation, as vertical lines on every wall
+  for (const sg of [1, -1]) for (let x = x0 + 0.5; x < x1 - 0.2; x += 0.5) capilla.add(polyline([V(x, 0.2, sg * (W / 2 + 0.02)), V(x, ALERO - 0.1, sg * (W / 2 + 0.02))], onda));
+  for (const [x, sg] of [[x1, 1], [x0, -1]] as const) for (let z = -W / 2 + 0.5; z < W / 2 - 0.2; z += 0.5) capilla.add(polyline([V(x + sg * 0.02, 0.2, z), V(x + sg * 0.02, ALERO + (CU - ALERO) * (1 - Math.abs(z) / (W / 2)) - 0.1, z)], onda));
+  { // the scalloped board under the front verge, a finial on the ridge, a downpipe at each front corner
+    const pts: THREE.Vector3[] = [];
+    for (let k = 0; k <= 28; k++) { const z = -W / 2 - 0.2 + (k * (W + 0.4)) / 28, y = ALERO + (CU - ALERO) * (1 - Math.abs(z) / (W / 2)); pts.push(V(x1 + 0.32, y - (k % 2 ? 0.2 : 0.05), z)); }
+    capilla.add(polyline(pts, linea));
+    capilla.add(outlined(new THREE.CylinderGeometry(0.02, 0.04, 0.5, 5).translate(x1 + 0.28, CU + 0.3, 0), cinc, softLine));
+    for (const sg of [1, -1]) capilla.add(outlined(new THREE.CylinderGeometry(0.05, 0.05, ALERO - 0.1, 6).translate(x1 - 0.12, (ALERO - 0.1) / 2, sg * (W / 2 + 0.08)), blanco, softLine));
+  }
+
+  /* ---------- round it: the concrete walk, grass, a willow (photo; places approximate) ---------- */
+  const predio = new THREE.Group(); world.add(predio);
+  D.paño(predio, -26, -2.5, -11, 11, D.plano(D.CESPED), 0.04);
+  D.paño(predio, x1 - 12, x1 - 10.6, -W / 2 - 1.3, W / 2 + 1.3, D.plano(0xe2dfd6), 0.07);
+  for (const sg of [1, -1]) D.paño(predio, x0 - 12, x1 - 12, sg > 0 ? W / 2 : -W / 2 - 1.3, sg > 0 ? W / 2 + 1.3 : -W / 2, D.plano(0xe2dfd6), 0.07);
+  D.copa(predio, -3.5, -10, 1.3, 0xb9c79a, 1.1);
+  for (const [x, z] of [[-25, 7], [-24, -6], [-21, 10]]) D.copa(predio, x, z, 1.0, 0xc4cf9f, 1.6);
 
   /* ---------- around (OpenStreetMap) ---------- */
   senda(([[-54.3, -48.8], [-53.5, -48.1], [28.4, 33.2]] as Punto[]).map(L), 8, inkLine);
@@ -59,6 +89,7 @@ export default function construir(c: Contexto): Sitio {
   <dt>Materiales</dt><dd>chapa de cinc por fuera; pisos, paredes y cielorrasos de madera por dentro</dd>
   <dt>Congregación</dt><dd>protestante independiente</dd></dl>
   <p>Según la nota de OpenStreetMap, es la única capilla del valle hecha toda de chapa de cinc. En el frente, sobre la puerta, un cartel dice «Salem».</p>
+  <p>Paredes y techo de chapa acanalada gris; ventanas de guillotina blancas con marco marrón, dos en el frente y tres por costado; puerta marrón con paños de vidrio bajo un pequeño alero; una tabla festoneada bajo el borde del techo, y una vereda de hormigón alrededor.</p>
   <p class="ph">OpenStreetMap marca solo un punto junto a la avenida: ubicación, medidas y orientación aproximadas, con el hastial hacia la avenida. La forma sigue una foto de 2017.</p>
   ${FOTOS(2)}${FUENTE}`,
   });

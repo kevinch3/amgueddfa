@@ -814,6 +814,35 @@
     ]
   },
   {
+    "slug": "estacion-trelew",
+    "nombre": "Estación Trelew · Museo Pueblo de Luis",
+    "donde": "Trelew",
+    "tipo": "sitio",
+    "destacado": false,
+    "lat": -43.25,
+    "lon": -65.3071,
+    "precision": "osm",
+    "fuente_posicion": "w187760864",
+    "zona": "valle",
+    "anio": 1889,
+    "resumen": "La vieja estación del Ferrocarril Central del Chubut, alrededor de la cual nació Trelew; desde 1968 es el museo regional de la ciudad. Su locomotora de 1936 está en restauración desde 2026.",
+    "fuentes": [
+      {
+        "texto": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/187760864"
+      },
+      {
+        "texto": "Wikipedia: Museo regional Pueblo de Luis",
+        "url": "https://es.wikipedia.org/wiki/Museo_regional_Pueblo_de_Luis"
+      }
+    ],
+    "vista3d": "estacion-trelew",
+    "desplazamiento": [
+      3,
+      -11
+    ]
+  },
+  {
     "slug": "molino-norias-dolavon",
     "nombre": "Molino y norias",
     "donde": "Dolavon",

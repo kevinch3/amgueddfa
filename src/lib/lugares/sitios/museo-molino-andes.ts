@@ -9,6 +9,7 @@ import * as THREE from 'three';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
 import { desdeArriba, sur } from '../geo';
+import terreno from '../terrenos/museo-molino-andes.json';
 
 type EN = [number, number];
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
@@ -18,6 +19,7 @@ const PISO = 3.3;
 export default function construir(c: Contexto): Sitio {
   const { V, world, softLine, inkLine, wallMat, roofMat, baseMat, outlined, polyline, senda, rotulo, arbol, mallas, objeto, FUENTES, FOTOS } = c;
   const FUENTE = FUENTES([
+    `relieve: ${A('https://registry.opendata.aws/terrain-tiles/', 'Terrain Tiles')} (AWS Open Data; SRTM y otras fuentes públicas), unos 30 m de detalle`,
     `Wikipedia en español, «${A('https://es.wikipedia.org/wiki/Trevelin', 'Trevelin')}», y en inglés, «${A('https://en.wikipedia.org/wiki/Trevelin', 'Trevelin')}» (CC BY-SA 4.0), resumidos`,
     `edificios, pisos, calle y escultura: ${A('https://www.openstreetmap.org/node/11593674656', 'OpenStreetMap')} (ODbL); fecha del museo: ${A('https://www.wikidata.org/wiki/Q84511176', 'Wikidata')}`,
   ]);
@@ -125,6 +127,7 @@ export default function construir(c: Contexto): Sitio {
       costado: { nombre: 'Costado', target: V(10, 6, 5), pos: V(48, 22, 40) },
       planta: { nombre: 'Planta', ...desdeArriba([0, 0], 190, sur()) },
     },
+    relieve: { datos: terreno, eje: 0, lado: 1000 },
     vistaInicial: 'frente',
     intro: { target: V(5, 6, 5), pos: V(-55, 40, 70) },
     limites: { x: [-120, 100], z: [-90, 130] }, distancia: [6, 300], enfoque: { d: 30, h: 16 },

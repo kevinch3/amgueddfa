@@ -9,6 +9,7 @@ import * as THREE from 'three';
 import { rng, type Punto, desdeArriba, sur } from '../geo';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
+import terreno from '../terrenos/gorsedd-gaiman.json';
 
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
 const L = ([e, n]: Punto): Punto => [e, -n];
@@ -17,6 +18,7 @@ const PIEDRAS: Punto[] = [[8.3, -9.1], [11.3, 5.6], [5.2, 12.1], [-5.0, -12.7], 
 export default function construir(c: Contexto): Sitio {
   const { V, world, inkLine, softLine, outlined, polyline, senda, rotulo, mallas, objeto, FUENTES, FOTOS } = c;
   const FUENTE = FUENTES([
+    `relieve: ${A('https://registry.opendata.aws/terrain-tiles/', 'Terrain Tiles')} (AWS Open Data; SRTM y otras fuentes públicas), unos 30 m de detalle`,
     `Wikipedia en español, «${A('https://es.wikipedia.org/wiki/Eisteddfod_del_Chubut', 'Eisteddfod del Chubut')}», y en inglés, «${A('https://en.wikipedia.org/wiki/Gorsedd_Cymru', 'Gorsedd Cymru')}» (CC BY-SA 4.0), resumidos`,
     `piedras, plaza, sendas y calles: ${A('https://www.openstreetmap.org/node/3893337648', 'OpenStreetMap')} (ODbL)`,
     `forma de las piedras: ${A('https://commons.wikimedia.org/wiki/File:Plaza_de_los_Colonos_Gaiman.jpg', 'foto de Semudobia en Wikimedia Commons')} (CC BY-SA 4.0)`,
@@ -81,6 +83,7 @@ export default function construir(c: Contexto): Sitio {
       plaza: { nombre: 'La plaza', target: V(5, 0, -5), pos: V(70, 60, 95) },
       planta: { nombre: 'Planta', ...desdeArriba([5, -5], 210, sur()) },
     },
+    relieve: { datos: terreno, eje: 0, lado: 900 },
     vistaInicial: 'sendero',
     intro: { target: V(0, 1, 0), pos: V(60, 45, -90) },
     limites: { x: [-120, 120], z: [-120, 120] }, distancia: [4, 300], enfoque: { d: 22, h: 8 },

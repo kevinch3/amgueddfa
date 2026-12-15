@@ -5,8 +5,9 @@
  * [data-volver] and [data-toca] inside it) and the panel.
  */
 import * as THREE from 'three';
+import { asentar } from './relieve';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { cuadros, inside, rng } from './geo';
+import { cuadros, inside, rng, type Punto } from './geo';
 import { COLOR, crearContexto, type Contexto, type ObjetoEscena } from './motor-escena';
 import type { Sitio } from './tipos';
 
@@ -22,6 +23,13 @@ export function montar(stage: HTMLElement, panel: HTMLElement, construir: Constr
   const ctx = crearContexto(stage);
   const { renderer, scene, camera, world, V, wallMat, ruleLine, outlined, polyline, roundArch, rotulo, objetos } = ctx;
   const sitio = construir(ctx);
+  if (sitio.relieve) { // a place with real ground gets a view of the whole block, and room to zoom out to it
+    const L = sitio.relieve.lado;
+    sitio.vistas.relieve = { nombre: 'Relieve', target: V(0, 0, 0), pos: V(L * 0.42, L * 0.36, L * 0.56) };
+    sitio.distancia = [sitio.distancia[0], Math.max(sitio.distancia[1], L * 1.1)];
+    const lim = sitio.limites, m = L / 2;
+    sitio.limites = { ...lim, x: [Math.min(lim.x[0], -m), Math.max(lim.x[1], m)], z: [Math.min(lim.z[0], -m), Math.max(lim.z[1], m)] };
+  }
   const $ = <T extends HTMLElement>(sel: string) => stage.querySelector(sel) as T;
   const tip = $<HTMLElement>('[data-tip]'), volverBtn = $<HTMLButtonElement>('[data-volver]');
   $<HTMLElement>('[data-toca]').textContent = sitio.toca;
@@ -90,6 +98,8 @@ export function montar(stage: HTMLElement, panel: HTMLElement, construir: Constr
     if (cs.length) rotCol[col] = rotulo(String(col), CM.x1 - (col - 1) * CELL - CELL / 2, Math.max(...cs.map((s) => s.mesh.position.z)) + CELL / 2 + CM.rotulo * 0.55, CM.rotulo);
   }
   for (const sp of [...Object.values(rotFila), ...Object.values(rotCol)]) sp.material.opacity = 0;
+  // real ground, when the place names a height grid: laid last, under everything built so far
+  if (sitio.relieve) asentar(ctx, sitio.relieve, CM ? [CM.poligono.map(([x, z]) => [x, z] as Punto)] : []);
   const marker = new THREE.Mesh(new THREE.ConeGeometry(0.5, 1.1, 4), new THREE.MeshBasicMaterial({ color: HI }));
   marker.rotation.x = Math.PI;
   marker.visible = false;

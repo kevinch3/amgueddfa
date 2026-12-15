@@ -50,11 +50,10 @@ export function crearContexto(stage: HTMLElement) {
   const ruleLine = new THREE.LineBasicMaterial({ color: RULE });
   const linea = () => new THREE.LineBasicMaterial({ color: INK });
 
-  {
-    const g = new THREE.Mesh(new THREE.PlaneGeometry(1200, 1200), new THREE.MeshBasicMaterial({ color: PAPER }));
-    g.rotation.x = -Math.PI / 2;
-    world.add(g);
-  }
+  /** The flat paper the places stand on; a place with real ground (relieve.ts) hides it. */
+  const papel = new THREE.Mesh(new THREE.PlaneGeometry(1200, 1200), new THREE.MeshBasicMaterial({ color: PAPER }));
+  papel.rotation.x = -Math.PI / 2;
+  world.add(papel);
 
   function outlined(geo: THREE.BufferGeometry, mat: THREE.Material, line: THREE.LineBasicMaterial, thresh = 25) {
     const g = new THREE.Group(), m = new THREE.Mesh(geo, mat);
@@ -223,6 +222,6 @@ export function crearContexto(stage: HTMLElement) {
     THREE, renderer, scene, camera, world, V,
     wallMat, roofMat, baseMat, glassMat, doorMat, inkLine, softLine, ruleLine, linea,
     outlined, polyline, SL, T, ext, house, parapet, chevron, roundArch, pointedArch, circle, opening, anchor, plaque, place,
-    casita, arbol, senda, rotulo, flagTex, mallas, objetos, objeto, FUENTES, FOTOS,
+    casita, arbol, senda, rotulo, flagTex, mallas, objetos, objeto, FUENTES, FOTOS, papel,
   };
 }

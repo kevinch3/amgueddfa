@@ -9,6 +9,7 @@ import * as THREE from 'three';
 import { marco, desdeArriba, sur } from '../geo';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
+import terreno from '../terrenos/punta-cuevas.json';
 
 type EN = [number, number];
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
@@ -17,6 +18,7 @@ export default function construir(c: Contexto): Sitio {
   const { V, world, inkLine, softLine, wallMat, baseMat, outlined, polyline, roundArch, senda, rotulo, flagTex, mallas, objeto, FUENTES, FOTOS, camera } = c;
   const L = marco(0, [-80, -25]);
   const FUENTE = FUENTES([
+    `relieve: ${A('https://registry.opendata.aws/terrain-tiles/', 'Terrain Tiles')} (AWS Open Data; SRTM y otras fuentes públicas), unos 30 m de detalle`,
     `Wikipedia en español, «${A('https://es.wikipedia.org/wiki/Punta_Cuevas_(Chubut)', 'Punta Cuevas (Chubut)')}» y «${A('https://es.wikipedia.org/wiki/Museo_del_Desembarco', 'Museo del Desembarco')}» (CC BY-SA 4.0), resumidos`,
     `costa, edificios, caminos y monumentos: ${A('https://www.openstreetmap.org/node/3202808367', 'OpenStreetMap')} (ODbL)`,
   ]);
@@ -160,6 +162,7 @@ export default function construir(c: Contexto): Sitio {
       punta: { nombre: 'La punta', target: V(L([70, 10])[0], 2, L([70, 10])[1]), pos: V(L([140, 120])[0], 45, L([140, 120])[1]) },
       planta: { nombre: 'Planta', ...desdeArriba([ox, oz], 470, sur()) },
     },
+    relieve: { datos: terreno, eje: 0, d: [-80, -25], lado: 800 },
     vistaInicial: 'mar',
     intro: { target: V(L([10, -10])[0], 3, L([10, -10])[1]), pos: V(L([-220, 140])[0], 40, L([-220, 140])[1]) },
     limites: { x: [-140, 220], z: [-120, 160] }, distancia: [12, 500], enfoque: { d: 25, h: 20 },

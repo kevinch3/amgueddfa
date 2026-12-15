@@ -59,6 +59,19 @@ def muestrear(lat0: float, lon0: float, lado: float, paso: float, leer: Callable
     return filas
 
 
+def suavizar(filas: list[list[float]], veces: int) -> list[list[float]]:
+    """The grid blurred `veces` times with a 1-2-1 kernel (edges repeat their own value). The tiles'
+    heights come from data about 30 m apart with a few metres of noise; on flat ground that noise
+    draws as rings of contour lines, and two passes at 15 m spacing take it out."""
+    g = [list(f) for f in filas]
+    for _ in range(veces):
+        n, m = len(g), len(g[0])
+        v = lambda j, i: g[min(max(j, 0), n - 1)][min(max(i, 0), m - 1)]
+        g = [[sum(v(j + dj, i + di) * (2 - abs(dj)) * (2 - abs(di)) for dj in (-1, 0, 1) for di in (-1, 0, 1)) / 16
+              for i in range(m)] for j in range(n)]
+    return g
+
+
 def recortar(linea: list[tuple[float, float]], medio: float) -> list[list[tuple[float, float]]]:
     """The runs of `linea` (E, N metres) that fall inside the square |E|, |N| <= `medio`, each with
     its neighbouring point on either side so the line still reaches the square's edge."""
@@ -130,20 +143,26 @@ def main() -> None:  # pragma: no cover - network
     ap.add_argument('lon', type=float)
     ap.add_argument('--lado', type=float, default=3000, help='width of the square, metres')
     ap.add_argument('--paso', type=float, default=30, help='grid spacing, metres')
+    ap.add_argument('--zoom', type=int, default=ZOOM, help='tile zoom (14: about 7 m a pixel; the data under it is about 30 m)')
+    ap.add_argument('--suavizar', type=int, default=2, help='passes of a 1-2-1 blur (0: none)')
+    ap.add_argument('--solo-alturas', action='store_true', help='heights only: no rivers or roads (the view draws its own)')
     a = ap.parse_args()
-    filas = muestrear(a.lat, a.lon, a.lado, a.paso, lector_teselas())
+    leer = lector_teselas(a.zoom)
+    filas = muestrear(a.lat, a.lon, a.lado, a.paso, lambda la, lo: max(leer(la, lo), 0.0))  # the tiles carry the seabed: the sea is drawn at 0
+    filas = suavizar(filas, a.suavizar)
     minimo = math.floor(min(min(f) for f in filas))
     salida = {
         'fuente': 'Terrain Tiles on AWS Open Data (SRTM y otras fuentes públicas); ríos y rutas: OpenStreetMap (ODbL)',
         'lat': a.lat, 'lon': a.lon, 'lado': a.lado, 'paso': a.paso, 'minimo': minimo,
         'alturas': [[round(h - minimo, 1) for h in f] for f in filas],
-        'rios': lineas(a.lat, a.lon, a.lado, '["waterway"="river"]'),
-        'caminos': lineas(a.lat, a.lon, a.lado, '["highway"~"^(trunk|primary|secondary|tertiary)$"]'),
     }
+    if not a.solo_alturas:
+        salida['rios'] = lineas(a.lat, a.lon, a.lado, '["waterway"="river"]')
+        salida['caminos'] = lineas(a.lat, a.lon, a.lado, '["highway"~"^(trunk|primary|secondary|tertiary)$"]')
     SALIDA.mkdir(parents=True, exist_ok=True)
     destino = SALIDA / f'{a.slug}.json'
     destino.write_text(json.dumps(salida, separators=(',', ':')) + '\n')
-    print(destino, len(filas), 'rows; relief', minimo, '+', max(max(f) for f in salida['alturas']), 'm;', len(salida['rios']), 'river lines,', len(salida['caminos']), 'road lines')
+    print(destino, len(filas), 'rows; relief', minimo, '+', max(max(f) for f in salida['alturas']), 'm;', len(salida.get('rios', [])), 'river lines,', len(salida.get('caminos', [])), 'road lines')
 
 
 if __name__ == '__main__':  # pragma: no cover

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { alturaEn, cuadros, curvas, desdeArriba, inside, marco, rng, sur } from '../src/lib/lugares/geo';
+import { aEN, alturaEn, cuadros, curvas, desdeArriba, distanciaA, inside, marco, mezcla, relieveLocal, rng, sur } from '../src/lib/lugares/geo';
 import type { Cementerio } from '../src/lib/lugares/tipos';
 
 const cerca = (a: number, b: number) => expect(a).toBeCloseTo(b, 6);
@@ -120,5 +120,68 @@ describe('curvas', () => {
   });
   it('gives nothing for a level outside the grid heights', () => {
     expect(curvas(t, 20)).toEqual([]);
+  });
+});
+
+describe('aEN', () => {
+  it('undoes marco, offset included', () => {
+    for (const eje of [0, 37, -136, 210]) {
+      const ida = marco(eje, [4, -7]), vuelta = aEN(eje, [4, -7]);
+      const [e, n] = vuelta(ida([12.5, -3]));
+      expect(e).toBeCloseTo(12.5, 9);
+      expect(n).toBeCloseTo(-3, 9);
+    }
+  });
+});
+
+describe('distanciaA', () => {
+  const sq: [number, number][] = [[0, 0], [10, 0], [10, 10], [0, 10]];
+  it('is 0 inside the polygon', () => {
+    expect(distanciaA([5, 5], sq)).toBe(0);
+  });
+  it('is the distance to the nearest edge outside it', () => {
+    expect(distanciaA([13, 5], sq)).toBeCloseTo(3, 9);
+    expect(distanciaA([13, 14], sq)).toBeCloseTo(5, 9); // to the corner (10, 10)
+  });
+});
+
+describe('mezcla', () => {
+  it('flattens to 0 on the pad and keeps the real height beyond the margin', () => {
+    expect(mezcla(8, 0, 20)).toBe(0);
+    expect(mezcla(8, 25, 20)).toBe(8);
+  });
+  it('rises smoothly in between', () => {
+    const a = mezcla(8, 5, 20), b = mezcla(8, 10, 20), c = mezcla(8, 15, 20);
+    expect(0 < a && a < b && b < c && c < 8).toBe(true);
+    expect(b).toBeCloseTo(4, 9); // halfway is half the height
+  });
+});
+
+describe('relieveLocal', () => {
+  // a plane rising 1 m every 10 m to the East: 100 m square, a node every 10 m
+  const T = { lado: 100, paso: 10, alturas: Array.from({ length: 11 }, () => Array.from({ length: 11 }, (_, i) => i)) };
+  it('is 0 at the site origin, which may sit off the grid centre', () => {
+    const h = relieveLocal(T, { eje: 0, centro: [20, 0] });
+    expect(h(0, 0)).toBeCloseTo(0, 9);
+    expect(h(10, 0)).toBeCloseTo(1, 9); // with eje 0, local x is East
+  });
+  it('follows the frame turn', () => {
+    const h = relieveLocal(T, { eje: 90 }); // local x is North, local z is East
+    expect(h(10, 0)).toBeCloseTo(0, 9);
+    expect(h(0, 10)).toBeCloseTo(1, 9);
+  });
+  it('flattens the pad and blends out over the margin', () => {
+    const pad: [number, number][] = [[-5, -5], [5, -5], [5, 5], [-5, 5]];
+    const h = relieveLocal(T, { eje: 0, plataformas: [pad], margen: 10 });
+    expect(h(4, 0)).toBe(0);
+    expect(h(30, 0)).toBeCloseTo(3, 9);
+    expect(h(10, 0)).toBeGreaterThan(0);
+    expect(h(10, 0)).toBeLessThan(1);
+  });
+  it('takes the nearest of several pads', () => {
+    const a: [number, number][] = [[-5, -5], [5, -5], [5, 5], [-5, 5]], b: [number, number][] = [[25, -5], [35, -5], [35, 5], [25, 5]];
+    const h = relieveLocal(T, { eje: 0, plataformas: [a, b], margen: 10 });
+    expect(h(30, 0)).toBe(0); // on the second pad
+    expect(h(15, 0)).toBeCloseTo(1.5, 9); // 10 m from both pads: the real ground again
   });
 });

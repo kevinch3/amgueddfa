@@ -9,6 +9,7 @@ import * as THREE from 'three';
 import { desdeArriba, marco, sur, type Punto } from '../geo';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
+import terreno from '../terrenos/cementerio-dolavon.json';
 
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
 const EJE = -136;
@@ -18,6 +19,7 @@ export default function construir(c: Contexto): Sitio {
   const L = marco(EJE);
   const P = ([[-132.1, 20.0], [14.5, -131.7], [132.1, -18.2], [-19.6, 131.7]] as Punto[]).map(L);
   const FUENTE = FUENTES([
+    `relieve: ${A('https://registry.opendata.aws/terrain-tiles/', 'Terrain Tiles')} (AWS Open Data; SRTM y otras fuentes públicas), unos 30 m de detalle`,
     `${A('https://p3.usal.edu.ar/index.php/anuarioinvestigacion/article/view/3585', 'M. Pelegrin y C. Forgione, «Patrimonio fúnebre vivencial de cementerios galeses del valle inferior del Chubut»')}, <i>Anuario de Investigación USAL</i> 3 (2016)`,
     `contorno y calles: ${A('https://www.openstreetmap.org/way/260225082', 'OpenStreetMap')} (ODbL)`,
     'cerco: dibujado como un muro simple; la entrada no está en el mapa',
@@ -54,6 +56,7 @@ export default function construir(c: Contexto): Sitio {
       cementerio: { nombre: 'Cementerio', target: V(0, 0, 0), pos: V(210, 150, 170) },
       planta: { nombre: 'Planta', ...desdeArriba([0, 0], 470, sur(EJE)) },
     },
+    relieve: { datos: terreno, eje: -136, lado: 900 },
     vistaInicial: 'avenida',
     intro: { target: V(60, 3, 0), pos: V(200, 30, 60) },
     limites: { x: [-150, 160], z: [-160, 160] }, distancia: [12, 540], enfoque: { d: 34, h: 38 },

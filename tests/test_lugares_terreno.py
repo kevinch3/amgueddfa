@@ -1,7 +1,7 @@
 """Unit tests for scripts/lugares_terreno.py: data passed in explicitly, no network."""
 import math
 
-from scripts.lugares_terreno import a_local, altura_terrarium, muestrear, recortar, tesela
+from scripts.lugares_terreno import a_local, altura_terrarium, muestrear, recortar, suavizar, tesela
 
 
 def test_altura_terrarium_decodes_red_green_blue():
@@ -52,3 +52,23 @@ def test_recortar_keeps_only_the_runs_inside_the_square_plus_one_point_each_side
 
 def test_recortar_of_a_line_that_never_enters_is_empty():
     assert recortar([(-500, 0), (-400, 0)], 100) == []
+
+
+def test_suavizar_leaves_a_plane_alone():
+    plano = [[float(i + 2 * j) for i in range(7)] for j in range(7)]
+    assert suavizar(plano, 2)[3][2:5] == plano[3][2:5]  # two cells in from the edges a sloping plane stays a plane
+
+
+def test_suavizar_flattens_a_spike_and_keeps_the_grid_size():
+    g = [[0.0] * 5 for _ in range(5)]
+    g[2][2] = 16.0
+    s = suavizar(g, 1)
+    assert len(s) == 5 and len(s[0]) == 5
+    assert s[2][2] == 4.0  # the centre keeps 4/16 of the spike
+    assert s[1][2] == 2.0 and s[1][1] == 1.0  # neighbours get 2/16 and corners 1/16
+    assert g[2][2] == 16.0  # the input is untouched
+
+
+def test_suavizar_zero_passes_is_a_copy():
+    g = [[1.0, 2.0], [3.0, 4.0]]
+    assert suavizar(g, 0) == g

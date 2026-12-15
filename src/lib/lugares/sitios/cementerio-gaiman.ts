@@ -10,6 +10,7 @@ import * as THREE from 'three';
 import { desdeArriba, marco, sur, type Punto } from '../geo';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
+import terreno from '../terrenos/cementerio-gaiman.json';
 
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
 const EJE = -75.7;
@@ -34,6 +35,7 @@ export default function construir(c: Contexto): Sitio {
   const L = marco(EJE);
   const P = ([[-129.8, 82.0], [-76.7, -133.3], [126.2, -81.5], [129.8, -76.8], [76.2, 133.3]] as Punto[]).map(L);
   const FUENTE = FUENTES([
+    `relieve: ${A('https://registry.opendata.aws/terrain-tiles/', 'Terrain Tiles')} (AWS Open Data; SRTM y otras fuentes públicas), unos 30 m de detalle`,
     `${A('https://www.revistacruzdelsur.ar/Numeros_001-010/RHCZDS-00804-Codeseira-Historia_Religion_ritos_funerarios.pdf', 'Codeseira, «Historia, religión y ritos funerarios»')}, <i>Revista Cruz del Sur</i> (2014), resumido`,
     `contorno, entrada, calles: ${A('https://www.openstreetmap.org/way/125111283', 'OpenStreetMap')} (ODbL)`,
     'cerco y portón: dibujados como un muro simple',
@@ -106,6 +108,7 @@ export default function construir(c: Contexto): Sitio {
       cementerio: { nombre: 'Cementerio', target: V(0, 0, 0), pos: V(250, 170, 190) },
       planta: { nombre: 'Planta', ...desdeArriba([0, 0], 500, sur(EJE)) },
     },
+    relieve: { datos: terreno, eje: -75.7, lado: 1000 },
     vistaInicial: 'entrada',
     intro: { target: V(100, 3, 0), pos: V(220, 30, 60) },
     limites: { x: [-160, 170], z: [-160, 160] }, distancia: [12, 560], enfoque: { d: 34, h: 38 },

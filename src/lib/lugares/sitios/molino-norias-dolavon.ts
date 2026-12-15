@@ -10,6 +10,7 @@ import * as THREE from 'three';
 import { marco, desdeArriba, sur } from '../geo';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
+import terreno from '../terrenos/molino-norias-dolavon.json';
 
 type EN = [number, number];
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
@@ -18,6 +19,7 @@ export default function construir(c: Contexto): Sitio {
   const { V, world, inkLine, softLine, wallMat, baseMat, outlined, polyline, opening, place, senda, rotulo, arbol, mallas, objeto, FUENTES, FOTOS } = c;
   const L = marco(-45.7, [6.38, 8.89]);
   const FUENTE = FUENTES([
+    `relieve: ${A('https://registry.opendata.aws/terrain-tiles/', 'Terrain Tiles')} (AWS Open Data; SRTM y otras fuentes públicas), unos 30 m de detalle`,
     `Wikipedia en español, «${A('https://es.wikipedia.org/wiki/Dolavon', 'Dolavon')}» (CC BY-SA 4.0), resumido`,
     `ubicación del molino, calles y canal: ${A('https://www.openstreetmap.org/node/7891738673', 'OpenStreetMap')} (ODbL)`,
   ]);
@@ -109,6 +111,7 @@ export default function construir(c: Contexto): Sitio {
       conjunto: { nombre: 'Molino y canal', target: V(-34, 0, 32), pos: V(-20, 105, -70) },
       planta: { nombre: 'Planta', ...desdeArriba([-30, 30], 230, sur(-45.7)) },
     },
+    relieve: { datos: terreno, eje: -45.7, d: [6.38, 8.89], lado: 900 },
     vistaInicial: 'frente',
     intro: { target: V(-20, 2, 15), pos: V(40, 40, -70) },
     limites: { x: [-130, 150], z: [-80, 150] }, distancia: [8, 260], enfoque: { d: 18, h: 14 },

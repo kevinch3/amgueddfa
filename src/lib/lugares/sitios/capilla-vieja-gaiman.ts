@@ -9,12 +9,14 @@ import * as THREE from 'three';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
 import { desdeArriba } from '../geo';
+import terreno from '../terrenos/capilla-vieja-gaiman.json';
 
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
 
 export default function construir(c: Contexto): Sitio {
   const { V, world, inkLine, softLine, wallMat, roofMat, baseMat, outlined, polyline, SL, ext, house, chevron, opening, plaque, place, senda, rotulo, arbol, mallas, objeto, FUENTES, FOTOS } = c;
   const FUENTE = FUENTES([
+    `relieve: ${A('https://registry.opendata.aws/terrain-tiles/', 'Terrain Tiles')} (AWS Open Data; SRTM y otras fuentes públicas), unos 30 m de detalle`,
     `Wikipedia en español, «${A('https://es.wikipedia.org/wiki/Capilla_Bethel', 'Capilla Bethel')}» y «${A('https://es.wikipedia.org/wiki/Anexo:Capillas_galesas_en_el_valle_inferior_del_r%C3%ADo_Chubut', 'Anexo: Capillas galesas en el valle inferior del río Chubut')}» (CC BY-SA 4.0), resumidos`,
     `Interpatagonia, «${A('https://www.interpatagonia.com/gaiman/capillas-gaiman.html', 'Capillas de Gaiman')}»`,
     `plantas: OpenStreetMap, ${A('https://www.openstreetmap.org/way/357539854', 'capilla vieja')} y ${A('https://www.openstreetmap.org/way/357539853', 'capilla nueva')} (ODbL)`,
@@ -139,6 +141,7 @@ export default function construir(c: Contexto): Sitio {
       vieja: { nombre: 'Capilla Vieja', target: V(12, 2.5, 8), pos: V(54, 9, 18) }, // from the east: the arched door, the wing on the left
       planta: { nombre: 'Planta', ...desdeArriba([16, 30], 130, [-0.3, 0.4]) }, // from above, north up
     },
+    relieve: { datos: terreno, eje: 35.6, lado: 900 },
     vistaInicial: 'frente',
     intro: { target: V(20, 5, 38), pos: V(110, 22, 70) },
     limites: { x: [-30, 60], z: [-20, 75] }, distancia: [10, 180], enfoque: { d: 20, h: 18 },

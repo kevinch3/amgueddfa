@@ -60,7 +60,7 @@ export default function construir(c: Contexto): Sitio {
     place(molino, ab({ w: 0.8, h: 0.9, kind: 'rect' }), frenteG, G.x, M.base + G.eave + 0.4);
     for (const u of [-4.6]) place(molino, ab({ w: 0.8, h: 0.9, kind: 'rect' }), frente, u, M.base + 1.2);
     // steps up to the door
-    for (let k = 0; k < 4; k++) add(new THREE.BoxGeometry(1.6, 0.25, 0.35).translate(G.x, M.base - 0.25 * k - 0.12, M.W / 2 + G.d + 0.18 + 0.35 * k), baseMat);
+    for (let k = 0; k < 4; k++) { const top = M.base - 0.25 * k, pie = -0.5; add(new THREE.BoxGeometry(1.6, top - pie, 0.35).translate(G.x, (top + pie) / 2, M.W / 2 + G.d + 0.18 + 0.35 * k), baseMat); } // solid down into the ground, so no step hangs in the air
   }
   { // a rail by the steps and along the front
     const z = M.W / 2 + 0.9, xa = x0 + 0.3, xb = G.x - G.W / 2 - 0.2;

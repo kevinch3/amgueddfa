@@ -6,7 +6,7 @@
  * carries the tower is taken from the photo, not from a mapped source. The ditch is from OpenStreetMap.
  */
 import * as THREE from 'three';
-import { marco, type Punto } from '../geo';
+import { marco, type Punto, desdeArriba, sur } from '../geo';
 import { nave } from '../capilla';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
@@ -74,7 +74,7 @@ export default function construir(c: Contexto): Sitio {
       costado: { nombre: 'Costado', target: V(0.5, 4, 0), pos: V(-3, 7, 36) },
       torre: { nombre: 'La torre', target: V(3, 5, 0), pos: V(30, 8, 20) },
       conjunto: { nombre: 'Conjunto', target: V(0, 2, -10), pos: V(-35, 28, 40) },
-      planta: { nombre: 'Planta', target: V(0, 0, -10), pos: V(-0.017, 140, -0.099) }, // from above, north up: the camera a hair south of the target
+      planta: { nombre: 'Planta', ...desdeArriba([0, -10], 140, sur(170.1)) },
     },
     vistaInicial: 'costado',
     intro: { target: V(0, 3, 0), pos: V(-25, 20, 35) },

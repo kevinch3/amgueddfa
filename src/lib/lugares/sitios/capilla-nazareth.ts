@@ -6,7 +6,7 @@
  * facing the road. Roads from OpenStreetMap.
  */
 import * as THREE from 'three';
-import { marco, type Punto } from '../geo';
+import { marco, type Punto, desdeArriba, sur } from '../geo';
 import { nave } from '../capilla';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
@@ -64,7 +64,7 @@ export default function construir(c: Contexto): Sitio {
       ruta: { nombre: 'Desde la ruta', target: V(1, 2.4, 0), pos: V(14, 6, 28) },
       testero: { nombre: 'Testero', target: V(x1, 2.4, 0), pos: V(x1 + 22, 5, 10) },
       conjunto: { nombre: 'Conjunto', target: V(0, 0, 15), pos: V(-50, 45, 80) },
-      planta: { nombre: 'Planta', target: V(0, 0, 15), pos: V(3.0, 170, 15 + 7.4) }, // from above, north up: the camera 8 m south of the target (a hair is not enough)
+      planta: { nombre: 'Planta', ...desdeArriba([0, 15], 170, sur(-22)) },
     },
     vistaInicial: 'ruta',
     intro: { target: V(0, 2, 0), pos: V(30, 22, 40) },

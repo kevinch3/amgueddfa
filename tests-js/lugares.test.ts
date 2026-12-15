@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { alturaEn, cuadros, curvas, inside, marco, rng } from '../src/lib/lugares/geo';
+import { alturaEn, cuadros, curvas, desdeArriba, inside, marco, rng, sur } from '../src/lib/lugares/geo';
 import type { Cementerio } from '../src/lib/lugares/tipos';
 
 const cerca = (a: number, b: number) => expect(a).toBeCloseTo(b, 6);
@@ -17,6 +17,36 @@ describe('marco', () => {
 
   it('adds the offset', () => {
     expect(marco(0, [5, -2])([1, 0])).toEqual([6, -2]);
+  });
+});
+
+describe('sur', () => {
+  it('gives South in the local frame of marco(eje)', () => {
+    const [x, z] = sur(0); cerca(x, 0); cerca(z, 1); // an East axis: South is +z
+    const [x2, z2] = sur(90); cerca(x2, -1); cerca(z2, 0); // a North axis: South is −x
+    const [e, n] = [0, -1], m = marco(37)([e, n]), s = sur(37); // agrees with marco for a point due South
+    cerca(m[0], s[0]); cerca(m[1], s[1]);
+  });
+});
+
+describe('desdeArriba', () => {
+  it('looks down at the target from the given height', () => {
+    const t = desdeArriba([10, 5], 200, [0, 1]);
+    expect(t.target).toEqual({ x: 10, y: 0, z: 5 });
+    cerca(t.pos.y, 200);
+  });
+
+  it('leans clearly towards the side that goes at the bottom of the screen', () => {
+    const { pos } = desdeArriba([10, 5], 200, [0, 1]);
+    cerca(pos.x, 10);
+    expect(pos.z - 5).toBeGreaterThan(200 * 0.04); // a hair off vertical does not fix the screen's turn
+    expect(pos.z - 5).toBeLessThan(200 * 0.08);
+  });
+
+  it('only uses the direction of abajo, not its length', () => {
+    const a = desdeArriba([0, 0], 100, [3, 4]).pos, b = desdeArriba([0, 0], 100, [0.3, 0.4]).pos;
+    cerca(a.x, b.x); cerca(a.z, b.z);
+    cerca(a.x / a.z, 3 / 4);
   });
 });
 

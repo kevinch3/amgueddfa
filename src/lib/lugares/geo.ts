@@ -3,7 +3,7 @@
  * place, the point-in-outline test, the seeded random numbers of the sample tombs, and the
  * squares a cemetery is divided into.
  */
-import type { Cementerio } from './tipos';
+import type { Cementerio, Toma } from './tipos';
 
 export type Punto = [number, number];
 
@@ -15,6 +15,22 @@ export type Punto = [number, number];
 export function marco(eje: number, [dx, dz]: Punto = [0, 0]): (p: Punto) => Punto {
   const a = (eje * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a);
   return ([E, N]) => [E * c + N * s + dx, E * s - N * c + dz];
+}
+
+/** South, as a unit direction in the local frame of `marco(eje)` (for a frame with x = East and z = South, eje = 0). */
+export function sur(eje = 0): Punto {
+  const a = (eje * Math.PI) / 180;
+  return [-Math.sin(a), Math.cos(a)];
+}
+
+/**
+ * A view from straight above, turned so that `abajo` (a local direction, e.g. `sur(eje)` for north up) sits at
+ * the bottom of the screen. The camera leans about 3° that way: one only a hair off vertical does not fix the
+ * screen's turn reliably (a plan came out south-up).
+ */
+export function desdeArriba([x, z]: Punto, alto: number, abajo: Punto): Toma {
+  const l = Math.hypot(abajo[0], abajo[1]) || 1, d = alto * 0.055;
+  return { target: { x, y: 0, z }, pos: { x: x + (abajo[0] / l) * d, y: alto, z: z + (abajo[1] / l) * d } };
 }
 
 /** Whether a point is inside a polygon (ray casting). */

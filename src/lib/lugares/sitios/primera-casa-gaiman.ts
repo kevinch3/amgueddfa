@@ -6,7 +6,7 @@
  * estimated from photos. No cemetery.
  */
 import * as THREE from 'three';
-import { marco } from '../geo';
+import { marco, desdeArriba, sur } from '../geo';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
 
@@ -87,7 +87,7 @@ export default function construir(c: Contexto): Sitio {
     vistas: {
       frente: { nombre: 'Frente', target: V(0, 1.6, 0), pos: V(11, 4.5, 23) },
       costado: { nombre: 'Costado', target: V(0, 1.6, 0), pos: V(22, 6, 6) },
-      planta: { nombre: 'Planta', target: V(4, 0, -4), pos: V(4 - 0.088, 120, -4 + 0.287) }, // from above, north up: the camera sits a hair south of the target (north is (sin 17°, −cos 17°) here)
+      planta: { nombre: 'Planta', ...desdeArriba([4, -4], 120, sur(17)) },
     },
     vistaInicial: 'frente',
     intro: { target: V(0, 2, 0), pos: V(30, 12, 40) },

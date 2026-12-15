@@ -6,7 +6,7 @@
  * (approximate). Streets and neighbouring outlines from OpenStreetMap. No cemetery.
  */
 import * as THREE from 'three';
-import { marco, type Punto } from '../geo';
+import { marco, type Punto, desdeArriba, sur } from '../geo';
 import { nave } from '../capilla';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
@@ -88,7 +88,7 @@ export default function construir(c: Contexto): Sitio {
       frente: { nombre: 'Frente', target: V(x1, 3.2, 0), pos: V(x1 + 24, 4, 7) },
       costado: { nombre: 'Costado', target: V(0, 3, 0), pos: V(18, 11, 44) },
       cuadra: { nombre: 'La cuadra', target: V(0, 0, 0), pos: V(70, 70, 90) },
-      planta: { nombre: 'Planta', target: V(0, 0, 0), pos: V(-0.04, 180, 0.09) }, // from above, north up: the camera a hair south of the target
+      planta: { nombre: 'Planta', ...desdeArriba([0, 0], 180, sur(23.8)) },
     },
     vistaInicial: 'frente',
     intro: { target: V(0, 3, 0), pos: V(60, 35, 60) },

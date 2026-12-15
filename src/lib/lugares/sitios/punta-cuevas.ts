@@ -6,7 +6,7 @@
  * drawn simplified (their real shape is not surveyed here). No cemetery.
  */
 import * as THREE from 'three';
-import { marco } from '../geo';
+import { marco, desdeArriba, sur } from '../geo';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
 
@@ -158,7 +158,7 @@ export default function construir(c: Contexto): Sitio {
     vistas: {
       mar: { nombre: 'Desde el mar', target: V(L([10, -10])[0], 2, L([10, -10])[1]), pos: V(L([-110, 60])[0], 22, L([-110, 60])[1]) },
       punta: { nombre: 'La punta', target: V(L([70, 10])[0], 2, L([70, 10])[1]), pos: V(L([140, 120])[0], 45, L([140, 120])[1]) },
-      planta: { nombre: 'Planta', target: V(ox, 0, oz), pos: V(ox, 470, oz + 0.3) }, // from above, north up
+      planta: { nombre: 'Planta', ...desdeArriba([ox, oz], 470, sur()) },
     },
     vistaInicial: 'mar',
     intro: { target: V(L([10, -10])[0], 3, L([10, -10])[1]), pos: V(L([-220, 140])[0], 40, L([-220, 140])[1]) },

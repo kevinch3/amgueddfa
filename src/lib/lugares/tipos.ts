@@ -64,6 +64,8 @@ export interface Relieve {
   curvas?: number;
   /** Groups the place has already set at their own heights: they are left where they are, and make no pads. */
   fijos?: object[];
+  /** Hints of snow: above this height (metres over the place's own ground) the block pales to white. */
+  nieve?: number;
   /** No «Relieve» view button: the ground is there, but the place is not about its landform. */
   sinVista?: boolean;
 }

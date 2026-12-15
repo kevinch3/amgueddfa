@@ -109,12 +109,13 @@ export function asentar(c: Contexto, r: Relieve, extra: Punto[][] = []) {
   // a hillshade baked into the vertices (light from the north-west, as on printed maps), so slopes read
   // whatever the scene's lights: paper colour on the flat, darker on slopes facing away
   const nor = geo.attributes.normal as THREE.BufferAttribute, luz = new THREE.Vector3(-1, 1.6, -1).normalize(), col: number[] = [];
-  const claro = new THREE.Color(0xf3eee3), oscuro = new THREE.Color(0xc9bfa8), tinta = new THREE.Color();
+  const claro = new THREE.Color(0xf3eee3), oscuro = new THREE.Color(0xc9bfa8), tinta = new THREE.Color(), blancoNieve = new THREE.Color(0xffffff), nieveSombra = new THREE.Color(0xc3d2de), nieveTinta = new THREE.Color();
   for (let k = 0; k < nor.count; k++) {
     const nx = nor.getX(k), ny = nor.getY(k), nz = nor.getZ(k);
     const sombra = Math.min(1, Math.max(0, (nx * luz.x + ny * luz.y + nz * luz.z) / luz.y)); // 1 on the flat
     const t = Math.min(1, (1 - sombra) * 6);
     tinta.copy(claro).lerp(oscuro, t);
+    if (r.nieve !== undefined) { const s = Math.min(1, Math.max(0, (gp.getY(k) - r.nieve) / 90)); if (s > 0) tinta.lerp(nieveTinta.copy(blancoNieve).lerp(nieveSombra, t), s); } // snow: white on the flat, blue-grey in its shade
     col.push(tinta.r, tinta.g, tinta.b);
   }
   geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));

@@ -10,7 +10,7 @@ import * as THREE from 'three';
 import type { Objeto } from './tipos';
 
 export const COLOR = {
-  INK: 0x22282b, PAPER: 0xf3efe6, FILL: 0xfdfcf8, ROOF: 0xebe6da, BASE: 0xe4dfd4, GLASS: 0xe6dfd1,
+  INK: 0x22282b, PAPER: 0xf3efe6, FILL: 0xfdfcf8, ROOF: 0xebe6da, BASE: 0xe4dfd4, GLASS: 0xe6dfd1, DOOR: 0xb59c84,
   RULE: 0xcfc7b5, GOLD: 0xc9a04a, GOLD_DK: 0x9a7a2e, HI: 0xa14f33,
 } as const;
 
@@ -26,7 +26,7 @@ export interface Cara { axis: 'x' | 'z'; at: number; sign: 1 | -1 }
 export type Contexto = ReturnType<typeof crearContexto>;
 
 export function crearContexto(stage: HTMLElement) {
-  const { INK, PAPER, FILL, ROOF, BASE, GLASS, RULE } = COLOR;
+  const { INK, PAPER, FILL, ROOF, BASE, GLASS, DOOR, RULE } = COLOR;
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   stage.prepend(renderer.domElement); // the canvas goes first: buttons, legend and tooltip stay above it
@@ -44,7 +44,8 @@ export function crearContexto(stage: HTMLElement) {
   const lam = (c: number) => new THREE.MeshLambertMaterial({ color: c, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
   const wallMat = lam(FILL), roofMat = lam(ROOF), baseMat = lam(BASE);
   const glassMat = new THREE.MeshBasicMaterial({ color: GLASS, side: THREE.DoubleSide });
-  const doorMat = new THREE.MeshBasicMaterial({ color: FILL, side: THREE.DoubleSide });
+  const doorMat = new THREE.MeshBasicMaterial({ color: DOOR, side: THREE.DoubleSide }); // doors are drawn shut, in wood
+  const panelLine = new THREE.LineBasicMaterial({ color: 0x7d6a58 });
   const inkLine = new THREE.LineBasicMaterial({ color: INK });
   const softLine = new THREE.LineBasicMaterial({ color: 0x9a9e96 });
   const ruleLine = new THREE.LineBasicMaterial({ color: RULE });
@@ -106,6 +107,17 @@ export function crearContexto(stage: HTMLElement) {
   interface Abertura { w: number; h?: number; kind?: 'round' | 'pointed' | 'circle' | 'rect'; door?: boolean }
   function opening({ w, h = 0, kind = 'round', door = false }: Abertura, line: THREE.LineBasicMaterial) {
     const g = new THREE.Group(), r = w / 2, L = (pts: P2[]) => g.add(polyline(pts, line));
+    /** A shut door, `alto` high: one leaf, or two when it is wide; each with two sunk panels, and a knob by the meeting edge. */
+    const hojas = (alto: number) => {
+      const doble = w >= 1.3, m = 0.09;
+      if (doble) L([{ x: 0, y: 0 }, { x: 0, y: alto }]);
+      for (const [x0, x1] of doble ? [[-r, 0], [0, r]] : [[-r, r]]) {
+        const corte = alto * 0.42;
+        for (const [y0, y1] of [[m, corte - m / 2], [corte + m / 2, alto - m]]) if (x1 - x0 > 3 * m && y1 - y0 > m) g.add(polyline([{ x: x0 + m, y: y0 }, { x: x1 - m, y: y0 }, { x: x1 - m, y: y1 }, { x: x0 + m, y: y1 }], panelLine, true));
+      }
+      const kx = doble ? 0.07 : r - 0.1;
+      for (const sx of doble ? [-1, 1] : [1]) L([{ x: sx * kx - 0.025, y: 1.0 }, { x: sx * kx + 0.025, y: 1.0 }]);
+    };
     if (kind === 'circle') {
       const m = new THREE.Mesh(new THREE.ShapeGeometry(circle(r), 8), glassMat);
       m.position.z = -0.005; g.add(m);
@@ -119,7 +131,7 @@ export function crearContexto(stage: HTMLElement) {
       const m = new THREE.Mesh(new THREE.ShapeGeometry(s), door ? doorMat : glassMat);
       m.position.z = -0.005; g.add(m);
       g.add(polyline(s.getPoints(), line, true));
-      if (!door) L([{ x: 0, y: 0 }, { x: 0, y: h }]);
+      if (door) hojas(h); else L([{ x: 0, y: 0 }, { x: 0, y: h }]);
       return g;
     }
     const shp = kind === 'pointed' ? pointedArch : roundArch, hs = kind === 'pointed' ? h - 0.866 * w : h - r;
@@ -131,7 +143,8 @@ export function crearContexto(stage: HTMLElement) {
       const d = new THREE.Mesh(new THREE.PlaneGeometry(w, hs), doorMat);
       d.position.set(0, hs / 2, -0.002); g.add(d);
       L([{ x: -r, y: hs }, { x: r, y: hs }]);
-      if (kind === 'pointed') L([{ x: 0, y: 0 }, { x: 0, y: h - 0.05 }]); // double door
+      hojas(hs);
+      if (kind === 'pointed') L([{ x: 0, y: hs }, { x: 0, y: h - 0.05 }]); // the mullion of the light above
       else for (const a of [0.25, 0.5, 0.75]) L([{ x: 0, y: hs }, { x: r * Math.cos(a * Math.PI), y: hs + r * Math.sin(a * Math.PI) }]); // fanlight
     } else {
       L([{ x: 0, y: 0 }, { x: 0, y: h - 0.03 }]);

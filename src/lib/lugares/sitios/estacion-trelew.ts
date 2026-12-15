@@ -74,7 +74,6 @@ export default function construir(c: Contexto): Sitio {
     add(new THREE.BoxGeometry(w, 3.3, z1 - z0).translate(xc, 1.65, (z0 + z1) / 2));
     add(ext(parapet(w + 0.3, 3.6, 4.9, 0.35), 0.3).translate(xc, 0, z1 - 0.3));
     place(estacion, opening({ w: 1.5, h: 2.4, kind: 'rect', door: true }, linea), { axis: 'z', at: z1, sign: 1 }, xc, 0.1);
-    estacion.add(polyline([V(xc, 0.1, z1 + 0.012), V(xc, 2.5, z1 + 0.012)], linea)); // a double door
     for (const sx of [-1, 1]) estacion.add(polyline([V(xc + sx * (w / 2 - 0.3), 0, z1 + 0.012), V(xc + sx * (w / 2 - 0.3), 3.3, z1 + 0.012)], softLine)); // pilasters
     add(new THREE.CylinderGeometry(0.035, 0.045, 3.4, 5).translate(xc, 4.9 + 1.7, z1 - 0.15), baseMat);
   }

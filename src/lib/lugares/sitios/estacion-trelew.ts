@@ -9,6 +9,8 @@
  * gables, a round terrace and, below it, the Plaza de las Colectividades, a sunk cobbled circle whose two
  * arcs of railing are in OSM; the flagpoles stand round it. Ground: Trelew is flat here, so no relieve; the
  * paper is cut open over the circle so that its floor can lie below the pavement.
+ * The yard on the rail side is drawn as Commons photos show it in 2021 (lawns from OSM): the locomotive by the
+ * east end of the platform, the settlers' wagon and carts on the cobbled walk, the field machines on a lawn.
  */
 import * as THREE from 'three';
 import { marco, desdeArriba, sur } from '../geo';
@@ -25,6 +27,12 @@ export default function construir(c: Contexto): Sitio {
     `Wikipedia en español, «${A('https://es.wikipedia.org/wiki/Museo_regional_Pueblo_de_Luis', 'Museo regional Pueblo de Luis')}» (CC BY-SA 4.0), resumido`,
     `planta de la estación, calles, plazas y edificios vecinos: ${A('https://www.openstreetmap.org/way/187760864', 'OpenStreetMap')} (ODbL)`,
     `forma del edificio, del andén y de la locomotora: fotos de ${A('https://commons.wikimedia.org/wiki/File:Ex_Estaci%C3%B3n_Ferroviaria_de_Trelew_(IV).JPG', 'Ivalú Henriquez')} (CC BY-SA 3.0), ${A('https://commons.wikimedia.org/wiki/File:Estacion_Trelew_y_Plaza_de_las_Colectividades.JPG', 'Gastón Cuello')} (CC BY-SA 3.0) y ${A('https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_ferroviaria_de_Trelew_locomotora.jpg', 'Rmolfino')} (CC BY-SA 3.0) en Wikimedia Commons`,
+  ]);
+  const CM = (archivo: string, txt: string) => A('https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(archivo.replace(/ /g, '_')), txt);
+  const FUENTE_PATIO = FUENTES([
+    `canteros y veredas: ${A('https://www.openstreetmap.org/way/821951812', 'OpenStreetMap')} (ODbL)`,
+    `el patio en 2021: ${CM('Area ferrocarrilera.jpg', 'foto de Berebassa')} (CC BY-SA 4.0); en 2015: ${CM('Carro, museo Pueblo de Luis 02.JPG', 'foto de Gastón Cuello')} (CC BY-SA 4.0); en 2013: ${CM('Estación Trelew 2.JPG', 'foto de Gastón Cuello')} (CC BY-SA 3.0); en 2006: ${CM('Estación ferroviaria de Trelew locomotora.jpg', 'foto de Rmolfino')} (CC BY-SA 3.0), en Wikimedia Commons`,
+    `hacia 1990 y hacia 1920: ${CM('Orenstein & Koppel narrow gauge steam locomotive N° 12861 of 1936 in Museo Regional Pueblo de Luis at Trelew train station.jpg', 'foto de autor desconocido')} y ${CM('Estación Trelew 1920.jpg', 'foto de autor desconocido')} (dominio público), en Wikimedia Commons`,
   ]);
   const FUENTE_TREN = FUENTES([
     `placa de fábrica: ${A('https://commons.wikimedia.org/wiki/File:Locomotora_Orenstein_%26_Koppel,_ex_Estaci%C3%B3n_Trelew.JPG', 'foto de Gastón Cuello en Wikimedia Commons')} (CC BY-SA 4.0)`,
@@ -48,8 +56,8 @@ export default function construir(c: Contexto): Sitio {
     const x0 = -6.4, x1 = 11.1, W = ZF - ZN, cum = alero + 2.4, zm = (ZN + ZF) / 2;
     add(alongX(ext(house(W, alero, cum), x1 - x0)).translate(x0, 0, zm));
     add(alongX(ext(chevron(W, alero, cum, 0.35), x1 - x0 + 0.3)).translate(x0, 0.03, zm), teja);
-    add(ext(house(5.2, alero, cumG), ZG - zm).translate(4.3, 0, zm));
-    add(ext(chevron(5.2, alero, cumG, 0.35), ZG - zm + 0.3).translate(4.3, 0.03, zm), teja);
+    add(ext(house(5.2, alero, cumG), ZG - ZN).translate(4.3, 0, ZN)); // it runs through: its other gable looks at the rails
+    add(ext(chevron(5.2, alero, cumG, 0.35), ZG - ZN + 0.6).translate(4.3, 0.03, ZN - 0.3), teja);
     for (const [x, w, d, top] of [[-5.3, 1.3, 0.9, 7.0], [1.0, 1.3, 0.9, 7.0], [10.5, 0.6, 0.6, 6.5]]) { // white chimneys, each with its cap
       add(new THREE.BoxGeometry(w, top - 4.4, d).translate(x, (top + 4.4) / 2, zm + 0.4));
       add(new THREE.BoxGeometry(w + 0.2, 0.14, d + 0.2).translate(x, top + 0.07, zm + 0.4));
@@ -68,9 +76,7 @@ export default function construir(c: Contexto): Sitio {
   {
     const ab = (spec: Parameters<typeof opening>[0]) => opening(spec, linea);
     const andenCara = { axis: 'z', at: ZN, sign: -1 } as const;
-    for (const [u, door] of [[-9, false], [-6, true], [-2.5, false], [1, true], [4.5, false], [8, true]] as [number, boolean][])
-      place(estacion, ab(door ? { w: 1.1, h: 2.4, kind: 'rect', door: true } : { w: 1.1, h: 1.6, kind: 'rect' }), andenCara, -u, door ? 0.1 : 0.9);
-    const ventana = (xc: number, z: number, w: number) => { // the plaza side: wide windows under a flat arch, in small panes
+    const ventana = (xc: number, z: number, w: number, cara: 1 | -1 = 1) => { // the plaza side: wide windows under a flat arch, in small panes
       const g = new THREE.Group(), r = w / 2, h = 1.3, f = 0.2, sh = new THREE.Shape(), arco = (x: number) => h + f * (1 - (x / r) ** 2);
       sh.moveTo(-r, 0); sh.lineTo(r, 0); sh.lineTo(r, h); sh.quadraticCurveTo(0, h + 2 * f, -r, h); sh.closePath();
       const m = new THREE.Mesh(new THREE.ShapeGeometry(sh, 8), glassMat); m.position.z = -0.004; g.add(m);
@@ -79,8 +85,15 @@ export default function construir(c: Contexto): Sitio {
       for (let i = 1; i < n; i++) { const x = -r + (i * w) / n; g.add(polyline([V(x, 0, 0), V(x, arco(x), 0)], softLine)); }
       for (const y of [h / 3, (2 * h) / 3]) g.add(polyline([V(-r, y, 0), V(r, y, 0)], softLine));
       g.add(polyline([V(-r - 0.12, -0.06, 0), V(r + 0.12, -0.06, 0)], linea)); // sill
-      g.position.set(xc, 1.0, z + 0.014); estacion.add(g);
+      g.position.set(xc, 1.0, z + cara * 0.014); if (cara < 0) g.rotation.y = Math.PI; estacion.add(g);
     };
+    for (const [u, door] of [[-8.9, false], [-6, true], [-2.5, false], [1, true], [4.3, false], [8, true]] as [number, boolean][]) { // the rail side, under the canopy
+      if (door) place(estacion, ab({ w: 1.1, h: 2.4, kind: 'rect', door: true }), andenCara, -u, 0.1); else ventana(u, ZN, 1.5, -1);
+    }
+    for (const x of [-8.9, 4.3]) { // the two gables over the platform: a king post and a collar under the bargeboards
+      const yc = alero + 1.2, m = ((cumG - yc) / (cumG - alero)) * 2.6, z = ZN - 0.62;
+      estacion.add(polyline([V(x - m, yc, z), V(x + m, yc, z)], linea)); estacion.add(polyline([V(x, yc - 0.25, z), V(x, cumG + 0.45, z)], linea));
+    }
     const frente: [number, number, number, [number, number][]][] = [[-11.5, -6.3, ZG, [[-8.9, 1.9]]], [-6.3, -4, ZF, [[-5.15, 1.1]]], [-0.6, 1.7, ZF, [[0.55, 1.1]]], [1.7, 6.9, ZG, [[4.3, 1.9]]], [6.9, 11.1, ZF, [[9, 1.6]]]];
     for (const [x0, x1, z, huecos] of frente) {
       for (const [xc, w] of huecos) ventana(xc, z, w);
@@ -95,28 +108,76 @@ export default function construir(c: Contexto): Sitio {
   const anden = new THREE.Group(), lineaA = c.linea();
   world.add(anden);
   const xa = -11.8, xb = 11.6, zf = ZN - 3.6;
-  add(new THREE.BoxGeometry(xb - xa + 1.6, 0.3, 4.1).translate((xa + xb) / 2, 0.15, ZN - 2.05), baseMat, anden, lineaA);
+  const baldosa = new THREE.MeshLambertMaterial({ color: 0xe6cfc3 }), madera = new THREE.MeshLambertMaterial({ color: 0xc4a184 });
+  add(new THREE.BoxGeometry(xb - xa + 1.6, 0.3, 4.1).translate((xa + xb) / 2, 0.15, ZN - 2.05), baldosa, anden, lineaA);
+  for (const dz of [3.72, 3.92]) anden.add(polyline([V(xa - 0.8, 0.31, ZN - dz), V(xb + 0.8, 0.31, ZN - dz)], softLine)); // the drain along its edge
   {
     const y1 = 3.1, y2 = 2.8;
     const g = new THREE.BufferGeometry().setFromPoints([V(xa, y1, ZN), V(xb, y1, ZN), V(xb, y2, zf), V(xa, y1, ZN), V(xb, y2, zf), V(xa, y2, zf)]);
     g.computeVertexNormals();
     anden.add(new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: 0xdfe3dc, side: THREE.DoubleSide })));
     anden.add(polyline([V(xa, y1, ZN), V(xb, y1, ZN), V(xb, y2, zf), V(xa, y2, zf), V(xa, y1, ZN)], lineaA));
-    const fleco: THREE.Vector3[] = [];
-    for (let i = 0, x = xa; x <= xb; i++, x = xa + i * 0.15) fleco.push(V(x, y2 - 0.32 + 0.12 * Math.abs(Math.sin((i * Math.PI) / 4)), zf - 0.01));
-    anden.add(polyline(fleco, softLine));
-    anden.add(polyline([V(xa, y2, zf - 0.01), V(xb, y2, zf - 0.01)], softLine));
-    for (let x = xa + 0.4; x <= xb; x += (xb - xa - 0.8) / 6) add(new THREE.CylinderGeometry(0.07, 0.07, y2 - 0.3, 6).translate(x, 0.3 + (y2 - 0.3) / 2, zf + 0.25), baseMat, anden, lineaA);
+    // the valance: fascia boards with a round end and a drilled hole each, in the proportions of the site's own header
+    // (global.css: boards 22 wide and 31 tall, the round end of radius 10, the hole of radius 2.2 at 21 down)
+    const tablas = new THREE.MeshBasicMaterial({ color: 0x7f9493, side: THREE.DoubleSide }), liston = new THREE.MeshBasicMaterial({ color: 0x566b6a, side: THREE.DoubleSide });
+    const valance = (largo: number, pone: (u: number, v: number) => THREE.Vector3) => {
+      const n = Math.round(largo / 0.22), w = largo / n, k = w / 22, sh = new THREE.Shape();
+      sh.moveTo(0, 0); sh.lineTo(largo, 0);
+      for (let i = n - 1; i >= 0; i--) { const cx = (i + 0.5) * w; sh.lineTo(cx + 10 * k, -20 * k); sh.absarc(cx, -20 * k, 10 * k, 0, -Math.PI, true); sh.lineTo(cx - 10 * k, -20 * k); sh.lineTo(i * w, -20 * k + 0.001); sh.lineTo(i * w, -19 * k); }
+      sh.lineTo(0, 0);
+      for (let i = 0; i < n; i++) { const h = new THREE.Path(); h.absarc((i + 0.5) * w, -21 * k, 2.2 * k, 0, Math.PI * 2, true); sh.holes.push(h); }
+      const mapa = (g: THREE.BufferGeometry) => { const q = g.attributes.position; for (let i = 0; i < q.count; i++) { const v = pone(q.getX(i), q.getY(i)); q.setXYZ(i, v.x, v.y, v.z); } return g; };
+      anden.add(new THREE.Mesh(mapa(new THREE.ShapeGeometry(sh, 5)), tablas));
+      anden.add(new THREE.Mesh(mapa(new THREE.PlaneGeometry(largo, 0.05).translate(largo / 2, 0.015, 0)), liston));
+      anden.add(polyline(sh.getPoints(5).map((q2) => pone(q2.x, q2.y)), softLine));
+    };
+    valance(xb - xa, (u, v) => V(xa + u, y2 + v, zf - 0.02));
+    for (const x of [xa - 0.02, xb + 0.02]) valance(zf - ZN < 0 ? ZN - zf : zf - ZN, (u, v) => V(x, y1 + ((y2 - y1) * u) / (ZN - zf) + v, ZN - u));
+    for (let x = xa + 0.4; x <= xb; x += (xb - xa - 0.8) / 6) { add(new THREE.CylinderGeometry(0.08, 0.1, y2 - 0.3, 8).translate(x, 0.3 + (y2 - 0.3) / 2, zf + 0.25), wallMat, anden, lineaA); add(new THREE.BoxGeometry(0.26, 0.5, 0.26).translate(x, 0.55, zf + 0.25), wallMat, anden, lineaA); }
     const cartel = add(new THREE.BoxGeometry(1.9, 0.5, 0.05).translate(-2.5, 2.05, zf + 0.25), wallMat, anden, lineaA); // «TRELEW», on two chains
     for (const dx of [-0.6, 0.6]) anden.add(polyline([V(-2.5 + dx, 2.3, zf + 0.25), V(-2.5 + dx, y2 - 0.05, zf + 0.25)], softLine));
     const r = rotulo('TRELEW', -2.5, zf + 0.12, 0.32); r.position.y = 2.05; void cartel;
   }
+  /** A wheel with spokes: axis along z unless `ejeX`. */
+  const ruedaRayos = (g: THREE.Group, ln: THREE.LineBasicMaterial, x: number, y: number, z: number, r: number, mat: THREE.Material, ejeX = false, n = 12) => {
+    const w = new THREE.Group();
+    w.add(outlined(new THREE.TorusGeometry(r, 0.04, 5, 22), mat, ln)); w.add(outlined(new THREE.CylinderGeometry(0.09, 0.09, 0.16, 8).rotateX(Math.PI / 2), mat, ln));
+    for (let i = 0; i < n; i++) { const a = (i * 2 * Math.PI) / n; w.add(polyline([V(0.09 * Math.cos(a), 0.09 * Math.sin(a), 0), V(r * Math.cos(a), r * Math.sin(a), 0)], ln)); }
+    w.position.set(x, y, z); if (ejeX) w.rotation.y = Math.PI / 2; g.add(w); return w;
+  };
+  const sub = (padre: THREE.Group, x: number, z: number, giro = 0, y = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = giro; padre.add(g); return g; };
+  const bancoListones = (padre: THREE.Group, ln: THREE.LineBasicMaterial, x: number, z: number, giro: number, y = 0) => { // a slatted wooden bench on iron legs
+    const g = sub(padre, x, z, giro, y);
+    add(new THREE.BoxGeometry(1.8, 0.06, 0.45).translate(0, 0.45, 0), madera, g, ln); add(new THREE.BoxGeometry(1.8, 0.4, 0.05).rotateX(-0.2).translate(0, 0.78, 0.24), madera, g, ln);
+    for (const dx of [-0.8, 0.8]) g.add(polyline([V(dx, 0, -0.2), V(dx, 0.45, -0.18), V(dx, 0.45, 0.2), V(dx, 0, 0.22)], ln));
+  };
+  for (const x of [-4.2, 6.2]) bancoListones(anden, lineaA, x, ZN - 0.4, 0, 0.3);
+  { // the station's own trolleys, on the platform: a flat one with a rack at each end, and a sack truck leaning beside it
+    const g = sub(anden, -0.8, ZN - 2.3, 0, 0.3), gris = new THREE.MeshLambertMaterial({ color: 0xcfd3d0 });
+    add(new THREE.BoxGeometry(1.9, 0.1, 1.0).translate(0, 0.5, 0), gris, g, lineaA);
+    for (const sx of [-1, 1]) { add(new THREE.BoxGeometry(0.06, 0.5, 1.0).translate(sx * 0.92, 0.8, 0), gris, g, lineaA); for (const dz of [-0.5, 0.5]) ruedaRayos(g, lineaA, sx * 0.6, 0.22, dz, 0.22, baseMat, false, 6); }
+    const t = sub(anden, 2.3, ZN - 2.6, 0.5, 0.3);
+    add(new THREE.BoxGeometry(1.7, 0.07, 0.5).rotateZ(0.42).translate(0, 0.45, 0), gris, t, lineaA);
+    for (const dz of [-0.3, 0.3]) ruedaRayos(t, lineaA, 0.62, 0.24, dz, 0.24, baseMat, false, 6);
+    for (let k = 0; k < 4; k++) t.add(polyline([V(-0.6 + 0.4 * k, 0.24 + 0.17 * (3 - k) + 0.02, -0.25), V(-0.6 + 0.4 * k, 0.24 + 0.17 * (3 - k) + 0.02, 0.25)], lineaA));
+  }
 
   /* ---------- the train bed: a short narrow-gauge track on gravel, beside the platform ---------- */
   const zv = ZN - 6.2; // track centre line, approximate
-  world.add(polyline([V(-20, 0.03, zv + 1.6), V(10, 0.03, zv + 1.6), V(10, 0.03, zv - 2.4), V(-20, 0.03, zv - 2.4)], softLine, true));
-  for (const dz of [-0.36, 0.36]) world.add(outlined(new THREE.BoxGeometry(13, 0.07, 0.05).translate(-11, 0.1, zv + dz), baseMat, softLine));
-  for (let x = -17.2; x <= -4.6; x += 0.7) world.add(outlined(new THREE.BoxGeometry(0.18, 0.06, 1.3).translate(x, 0.04, zv), baseMat, softLine));
+  const patio = new THREE.Group(), lineaY = c.linea(); world.add(patio);
+  const plano = (pts: [number, number][], color: number, y: number, ln: THREE.LineBasicMaterial | null = softLine) => { // a flat patch of ground, well clear of the paper so it does not flicker
+    const m = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(pts.map(([x, z]) => new THREE.Vector2(x, -z)))).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color })); m.position.y = y; patio.add(m);
+    if (ln) patio.add(polyline(pts.map(([x, z]) => V(x, y + 0.01, z)), ln, true));
+  };
+  const lecho: [number, number][] = [[-12.6, ZN - 4.15], [13.4, ZN - 4.15]]; // gravel between the platform and the curved walk
+  for (let i = 0; i <= 12; i++) { const x = 13.4 - (26 * i) / 12; lecho.push([x, ZN - 7.2 - 1.9 * Math.sin((i * Math.PI) / 12)]); }
+  plano(lecho, 0xebe8df, 0.05);
+  for (const dz of [-0.36, 0.36]) patio.add(outlined(new THREE.BoxGeometry(24.4, 0.07, 0.05).translate(0.3, 0.12, zv + dz), baseMat, softLine));
+  for (let x = -11.6; x <= 12.3; x += 0.7) patio.add(outlined(new THREE.BoxGeometry(0.18, 0.06, 1.3).translate(x, 0.07, zv), baseMat, softLine));
+  { // weeds between the sleepers (illustrative)
+    let q = 11; const al = () => { q = (q * 16807) % 2147483647; return q / 2147483647; }, hierba = new THREE.LineBasicMaterial({ color: 0x9fb08c });
+    for (let k = 0; k < 70; k++) { const x = -12 + al() * 18, z = ZN - 4.6 + al() * -3.4, h = 0.12 + al() * 0.2; patio.add(polyline([V(x - 0.08, 0.06, z), V(x, 0.06 + h, z), V(x + 0.09, 0.06, z)], hierba)); }
+  }
 
   /* ---------- the locomotive: Orenstein & Koppel 0-4-0T of 1936, black ---------- */
   const tren = new THREE.Group(), lineaT = new THREE.LineBasicMaterial({ color: 0x8c949a });
@@ -202,27 +263,9 @@ export default function construir(c: Contexto): Sitio {
       hueco(g.translate((x0 + x1) / 2 - 0.3, 1.0, s * (w / 2 + 0.01)));
     }
   }
-  const xt = -11; // where it stood, approximately
+  const xt = 9.3; // where it stood in 2021: by the east end of the platform, its smokebox to the east (photos; approximate)
   tren.position.set(xt, 0.13, zv);
   world.add(tren);
-
-  /* ---------- the settlers' farm tools and carts, on the gravel past the train ---------- */
-  const aperos = new THREE.Group(), lineaH = c.linea();
-  world.add(aperos);
-  const amarillo = new THREE.MeshLambertMaterial({ color: 0xd9b54a });
-  const rueda = (x: number, z: number, r: number, mat: THREE.Material = baseMat) => add(new THREE.CylinderGeometry(r, r, 0.07, 14).rotateX(Math.PI / 2).translate(x, r, z), mat, aperos, lineaH);
-  { // a rake on two tall yellow wheels
-    for (const dz of [-1.1, 1.1]) rueda(-0.5, zv + dz, 0.75, amarillo);
-    add(new THREE.BoxGeometry(0.1, 0.1, 2.3).translate(-0.5, 0.75, zv), baseMat, aperos, lineaH);
-    for (let dz = -0.9; dz <= 0.95; dz += 0.3) aperos.add(polyline([V(-0.5, 0.75, zv + dz), V(-0.15, 0.08, zv + dz)], softLine));
-  }
-  { // a flat wooden cart and a station hand truck
-    add(new THREE.BoxGeometry(1.8, 0.1, 1.1).translate(4, 0.55, zv - 0.4), wallMat, aperos, lineaH);
-    for (const s of [-1, 1]) add(new THREE.BoxGeometry(0.06, 0.45, 1.1).translate(4 + s * 0.87, 0.8, zv - 0.4), wallMat, aperos, lineaH);
-    for (const x of [3.4, 4.6]) for (const dz of [-0.55, 0.55]) rueda(x, zv - 0.4 + dz, 0.25);
-    add(new THREE.BoxGeometry(1.7, 0.08, 0.5).rotateZ(0.5).translate(7, 0.5, zv + 0.6), wallMat, aperos, lineaH);
-    for (const dz of [-0.3, 0.3]) rueda(7.7, zv + 0.6 + dz, 0.25);
-  }
 
   /* ---------- around it: the squares, the streets, the neighbours ---------- */
   const huella = (en: EN[], alto = 0, g?: THREE.Group, ln?: THREE.LineBasicMaterial) => {
@@ -330,7 +373,83 @@ export default function construir(c: Contexto): Sitio {
     }
   }
   huella([[7.0, 18.9], [4.2, 17.8], [1.4, 17.2], [-1.8, 17.6], [-4.1, 18.5], [-3.9, 22.4], [-4.3, 25.8], [-5.6, 29.9], [-8.7, 29.8], [-11.8, 29.2], [-10.9, 25.5], [-10.7, 24.3], [-10.6, 22.5], [-11.0, 20.7], [-12.6, 21.8], [-13.6, 23.0], [-14.3, 24.1], [-16.1, 27.6], [-18.7, 26.0], [-21.5, 23.2], [-19.4, 19.8], [-17.4, 17.2], [-15.1, 15.2], [-13.2, 14.1], [-14.2, 11.4], [-16.1, 8.9], [-18.5, 6.3], [-21.1, 4.5], [-25.1, 2.9], [-24.7, -1.1], [-24.1, -6.1], [-22.6, -11.5], [-20.4, -17.6], [-17.8, -23.5], [-15.2, -29.0], [-12.4, -34.0], [-8.0, -38.8], [-4.1, -42.6], [-0.9, -45.4], [2.1, -47.5], [4.6, -48.6], [6.4, -48.8], [8.5, -48.7], [20.9, -42.9], [22.0, -41.8], [22.9, -40.1], [23.0, -38.2], [22.9, -36.2], [21.2, -31.6], [19.4, -27.0], [18.5, -22.0], [18.5, -16.9], [19.2, -11.9], [19.7, -7.4], [19.7, -2.7], [15.5, -4.4], [15.7, -0.6], [15.2, 3.8], [13.5, 7.7], [11.5, 9.8], [9.7, 11.2], [14.9, 13.7], [13.0, 17.2], [10.4, 20.8]]); // the paved ground round the station, with the plaza (OSM)
-  for (const [e, n] of [[-34, -2], [14, 16], [20, -4], [-10, 27], [8, 27], [-26, 22]] as EN[]) { const [x, z] = L([e, n]); if (!(x > -24 && x < 12 && z > -17 && z < -6)) arbol(x, z, 10); } // trees, illustrative, kept off the train bed
+  /* ---------- the yard behind, where the rails were: lawns (OSM), a cobbled walk, benches, lamps, and the museum's open-air pieces ---------- */
+  const aperos = new THREE.Group(), lineaH = c.linea(); world.add(aperos);
+  {
+    const cesped = 0xe1e8d5;
+    plano([[-15.5, -16.5], [-13.8, -20.5], [-11.6, -24.8], [-9.4, -28.5], [-7.9, -30.4], [-5.9, -32.2], [-3.7, -33.4], [-3.2, -29.5], [-2.4, -26.2], [-1.2, -23.4], [-0.0, -21.6], [-2.0, -19.6], [-4.8, -18.1], [-8.0, -16.8], [-11.2, -16.3]], cesped, 0.06); // OSM way 821951812
+    plano([[3.1, -35.1], [7.7, -34.7], [7.0, -31.0], [6.6, -29.8], [5.9, -28.2], [4.8, -26.7], [3.9, -28.4], [3.5, -29.8], [3.3, -31.2]], cesped, 0.06); // 821951813
+    plano([[13.6, -32.7], [16.8, -30.7], [19.2, -28.5], [21.0, -26.3], [22.3, -23.9], [23.4, -20.8], [24.3, -17.7], [20.3, -17.4], [17.4, -17.6], [14.6, -18.3], [11.8, -20.0], [10.2, -21.8], [12.0, -25.2], [13.0, -28.4]], cesped, 0.06); // 821951814
+    plano([[25.3, -9.4], [25.3, -4.8], [25.0, -0.9], [24.1, 3.3], [22.7, 7.6], [18.2, 7.4], [20.0, 4.0], [21.4, -0.3], [21.5, -4.5], [20.6, -7.2], [19.5, -9.3]], cesped, 0.06); // 821951811
+    for (const r of [0, 1.1]) patio.add(polyline(Array.from({ length: 25 }, (_, i) => { const x = 14 - (27 * i) / 24; return V(x, 0.04, ZN - 8.0 - r - 2.1 * Math.sin((i * Math.PI) / 24)); }), softLine)); // the pale bands in the cobbles, following the bed
+    for (const [xa, za, xb, zb] of [[4.9, -17.5, 1.2, -32], [5.3, -17.5, 9.6, -31], [4.3, -17.3, -1.2, -21.2], [5.9, -17.3, 10.4, -20.6]]) patio.add(polyline([V(xa, 0.04, za), V(xb, 0.04, zb)], softLine)); // the walks that fan out between the lawns
+
+    const copa = new THREE.MeshLambertMaterial({ color: 0xc9d4bf }), copaRoja = new THREE.MeshLambertMaterial({ color: 0xdcc8bb });
+    const planta = (geo: THREE.BufferGeometry, mat: THREE.Material = copa) => world.add(outlined(geo, mat, softLine, 30));
+    // the big stone pine at the west end, a cypress, a red-leaved tree and a few shrubs (places from photos)
+    planta(new THREE.CylinderGeometry(0.3, 0.42, 6.5, 7).rotateZ(-0.12).translate(-13.6, 3.25, -19.5), wallMat);
+    planta(new THREE.SphereGeometry(7.6, 14, 8).scale(1, 0.4, 1).translate(-12.6, 9.2, -21));
+    planta(new THREE.ConeGeometry(1.2, 11, 8).translate(-6.2, 5.6, -29.5)); planta(new THREE.CylinderGeometry(0.14, 0.18, 0.5, 5).translate(-6.2, 0.25, -29.5), wallMat);
+    planta(new THREE.CylinderGeometry(0.16, 0.22, 2.6, 6).translate(19.6, 1.3, -28), wallMat); planta(new THREE.SphereGeometry(3.3, 10, 7).scale(1, 0.8, 1).translate(19.6, 4.6, -28), copaRoja);
+    planta(new THREE.SphereGeometry(1.0, 8, 6).translate(2.4, 0.9, ZN - 9.4)); planta(new THREE.ConeGeometry(1.1, 2.6, 7).translate(19.4, 1.3, -11.6)); planta(new THREE.SphereGeometry(0.7, 7, 5).scale(1, 0.7, 1).translate(13.2, 0.5, -21.5));
+
+    const farol = (x: number, z: number) => { // green iron lamps with two globes
+      add(new THREE.CylinderGeometry(0.06, 0.11, 4.2, 6).translate(x, 2.1, z), verde, patio, lineaY);
+      patio.add(polyline([V(x - 0.4, 4.25, z), V(x - 0.4, 3.9, z), V(x, 3.6, z), V(x + 0.4, 3.9, z), V(x + 0.4, 4.25, z)], lineaVerde));
+      for (const dx of [-0.4, 0.4]) patio.add(new THREE.Mesh(new THREE.SphereGeometry(0.24, 10, 8).scale(1, 1.25, 1).translate(x + dx, 4.55, z), wallMat));
+    };
+    farol(15.5, -19.6); farol(-5.5, ZN - 9.9); farol(-15.5, ZN - 7.5);
+    { // the clock on its post at the corner of the platform, and a notice board on the east lawn
+      const x = xb + 1.1, z = zf - 0.3;
+      add(new THREE.CylinderGeometry(0.06, 0.1, 3.0, 6).translate(x, 1.5, z), verde, anden, lineaA);
+      add(new THREE.CylinderGeometry(0.42, 0.42, 0.16, 20).rotateZ(Math.PI / 2).translate(x, 3.35, z), wallMat, anden, lineaA);
+      for (const sx of [-1, 1]) anden.add(polyline([V(x + sx * 0.09, 3.35, z), V(x + sx * 0.09, 3.62, z), V(x + sx * 0.09, 3.35, z), V(x + sx * 0.09, 3.35, z + 0.18)], lineaA));
+      for (const dx of [-0.5, 0.5]) add(new THREE.CylinderGeometry(0.04, 0.05, 1.5, 5).translate(18.6 + dx, 0.75, -9.6), verde, patio, lineaY);
+      add(new THREE.BoxGeometry(1.3, 0.9, 0.06).translate(18.6, 1.75, -9.6), wallMat, patio, lineaY);
+    }
+    for (const [x, z, giro] of [[5.2, -15.9, 0.05], [8.6, -19.3, -0.9]]) { const g = sub(patio, x, z, giro); add(new THREE.BoxGeometry(4.2, 0.42, 0.9), oscuro, g, lineaY).position.y = 0.21; } // long low benches of dark stone on the walk
+    bancoListones(patio, lineaY, -5.4, -17.3, Math.PI + 0.25); bancoListones(patio, lineaY, -9.2, -16.2, Math.PI + 0.12);
+    add(new THREE.CylinderGeometry(0.12, 0.16, 8, 6).translate(13.6, 4, -24.6), wallMat, patio, lineaY); // a street pole by the wagon
+    { // a rusty valve lying by the buffer
+      const g = sub(patio, 12.9, zv - 1.0, 0.4), oxido = new THREE.MeshLambertMaterial({ color: 0xb98a6c });
+      add(new THREE.CylinderGeometry(0.22, 0.22, 0.7, 10).rotateZ(Math.PI / 2).translate(0, 0.25, 0), oxido, g, lineaY); add(new THREE.CylinderGeometry(0.3, 0.3, 0.06, 10).rotateZ(Math.PI / 2).translate(0.38, 0.25, 0), oxido, g, lineaY);
+    }
+
+    // the settlers' pieces. The big farm wagon, at the edge of a lawn:
+    const negroM = new THREE.MeshLambertMaterial({ color: 0x4a4c4d }), rojo = new THREE.MeshLambertMaterial({ color: 0xb4513f }), amarillo = new THREE.MeshLambertMaterial({ color: 0xd9b54a }), hierro = new THREE.MeshLambertMaterial({ color: 0x8f979c });
+    {
+      const g = sub(aperos, 10.6, -27.2, 1.25);
+      add(new THREE.BoxGeometry(3.5, 0.1, 1.3).translate(0, 1.05, 0), negroM, g, lineaH);
+      for (const sz of [-1, 1]) { add(new THREE.BoxGeometry(3.5, 0.8, 0.06).translate(0, 1.5, sz * 0.65), negroM, g, lineaH); for (const y of [1.35, 1.62]) g.add(polyline([V(-1.75, y, sz * 0.69), V(1.75, y, sz * 0.69)], lineaH)); }
+      for (const sx of [-1, 1]) add(new THREE.BoxGeometry(0.06, 0.8, 1.3).translate(sx * 1.75, 1.5, 0), negroM, g, lineaH);
+      for (const sz of [-1, 1]) { ruedaRayos(g, lineaH, -1.1, 0.8, sz * 0.82, 0.8, madera, false, 14); ruedaRayos(g, lineaH, 1.2, 0.6, sz * 0.82, 0.6, madera, false, 12); }
+      for (const x of [-1.1, 1.2]) add(new THREE.CylinderGeometry(0.05, 0.05, 1.7, 6).rotateX(Math.PI / 2).translate(x, x < 0 ? 0.8 : 0.6, 0), hierro, g, lineaH);
+      g.add(polyline([V(1.2, 0.6, 0), V(3.9, 0.15, 0)], lineaH));
+      const h = sub(aperos, 9.4, -22.9, 1.25); // a hand barrow on red legs beside it
+      add(new THREE.BoxGeometry(2.3, 0.07, 0.75).translate(0, 0.72, 0), madera, h, lineaH);
+      for (const sx of [-0.7, 0.7]) for (const sz of [-0.32, 0.32]) add(new THREE.BoxGeometry(0.07, 0.72, 0.07).translate(sx, 0.36, sz), rojo, h, lineaH);
+      for (const sz of [-0.32, 0.32]) h.add(polyline([V(-1.6, 0.76, sz), V(1.6, 0.76, sz)], lineaH));
+    }
+    for (const [x, z, giro] of [[1.4, -25.2, 0.3], [-1.6, -28.6, -0.5]]) { // two light carts on red wheels, on the walk by the pine
+      const g = sub(aperos, x, z, giro);
+      for (const sz of [-1, 1]) ruedaRayos(g, lineaH, 0, 0.62, sz * 0.72, 0.62, rojo, false, 12);
+      add(new THREE.BoxGeometry(1.5, 0.3, 1.1).translate(0, 0.9, 0), negroM, g, lineaH); add(new THREE.BoxGeometry(0.5, 0.4, 1.0).translate(-0.4, 1.25, 0), negroM, g, lineaH);
+      for (const sz of [-0.45, 0.45]) g.add(polyline([V(0.7, 0.85, sz), V(2.6, 0.5, sz)], lineaH));
+    }
+    { // the field machines, on the east lawn: a hay rake on tall yellow wheels and a mower
+      const g = sub(aperos, 15.6, -26.2, 0.5);
+      for (const sx of [-1.1, 1.1]) ruedaRayos(g, lineaH, sx, 0.75, 0, 0.75, amarillo, true, 14);
+      add(new THREE.BoxGeometry(2.3, 0.1, 0.1).translate(0, 0.75, 0), hierro, g, lineaH);
+      for (let dx = -0.9; dx <= 0.95; dx += 0.2) g.add(polyline([V(dx, 0.75, 0), V(dx, 0.5, -0.5), V(dx, 0.08, -0.35)], lineaH));
+      g.add(polyline([V(0, 0.75, 0), V(0, 1.2, 0.3)], lineaH)); add(new THREE.BoxGeometry(0.4, 0.05, 0.35).translate(0, 1.22, 0.35), hierro, g, lineaH);
+      const m = sub(aperos, 19.2, -21.6, -0.4);
+      for (const sx of [-0.6, 0.6]) ruedaRayos(m, lineaH, sx, 0.42, 0, 0.42, hierro, true, 8);
+      add(new THREE.BoxGeometry(1.2, 0.3, 0.4).translate(0, 0.5, 0), hierro, m, lineaH); add(new THREE.BoxGeometry(1.7, 0.05, 0.12).translate(1.5, 0.12, -0.3), amarillo, m, lineaH);
+      m.add(polyline([V(0, 0.6, 0), V(-0.1, 1.1, 0.35)], lineaH)); add(new THREE.BoxGeometry(0.4, 0.05, 0.35).translate(-0.1, 1.12, 0.4), hierro, m, lineaH);
+      m.add(polyline([V(0, 0.5, -0.2), V(0, 0.4, -2.2)], lineaH));
+    }
+  }
+  for (const [e, n] of [[-34, -2], [14, 16], [20, -4], [8, 27]] as EN[]) { const [x, z] = L([e, n]); if (!(x > -24 && x < 12 && z > -17 && z < -6)) arbol(x, z, 10); } // trees, illustrative, kept off the train bed
 
   /* ---------- what can be touched, and its texts ---------- */
   objeto({
@@ -352,24 +471,37 @@ export default function construir(c: Contexto): Sitio {
     ficha: () => `<div class="kicker">Hoy, en restauración</div><h1>La locomotora</h1>
   <dl class="datos"><dt>Fábrica</dt><dd>Orenstein &amp; Koppel, Berlín-Drewitz</dd><dt>Año</dt><dd>1936</dd><dt>N.º de fábrica</dt><dd>12861 (placa)</dd>
   <dt>Tipo</dt><dd>0-4-0T: dos ejes acoplados, tanques al costado de la caldera, trocha angosta</dd><dt>Le dicen</dt><dd>«Rodolfo»</dd></dl>
-  <p>Una pequeña locomotora de vapor de contratista, que según Ferrocarriles en el Cono Sur trabajó en la obra del dique Florentino Ameghino. Estuvo muchos años detrás de la estación, junto al andén, frente al Museo Egidio Feruglio, con las herramientas de los colonos.</p>
+  <p>Una pequeña locomotora de vapor de contratista, que según Ferrocarriles en el Cono Sur trabajó en la obra del dique Florentino Ameghino. Estuvo muchos años detrás de la estación, junto al andén, frente al Museo Egidio Feruglio. Hacia 1990 y hasta 2015 las fotos la muestran a mitad del andén, mirando al oeste; en 2021 estaba junto al extremo este, mirando al este, y así se la dibuja.</p>
   <h2>Hoy</h2>
   <p>A mediados de 2026 la retiraron de allí para restaurarla. Hacen el trabajo alumnos de la Escuela 748 (la ex ENET) junto con el Centro de Maquinado Metalúrgico, que pidieron a los vecinos fotos y recuerdos del tren. Mientras tanto el lugar está vacío; aquí se la dibuja donde estaba, como volvería.</p>
   <p class="ph">El lugar exacto de la vía es aproximado, tomado de fotos.</p>
   ${FUENTE_TREN}`,
   });
   objeto({
-    id: 'anden', tipo: 'edificio', nombre: 'El andén', linea: lineaA, hits: mallas(anden), vuelo: { target: V(-2, 2, ZN - 2), pos: V(-14, 5, ZN - 12) },
+    id: 'anden', tipo: 'edificio', nombre: 'El andén', linea: lineaA, hits: mallas(anden), vuelo: { target: V(-1, 2, ZN - 2), pos: V(-12, 5, ZN - 15) },
     ficha: () => `<div class="kicker">Edificio</div><h1>El andén</h1>
-  <p>Del lado de las vías, el alero del andén se apoya en postes delgados y termina en un borde festoneado; de él cuelga, de dos cadenas, el cartel con el nombre de la estación. El encabezado de este sitio toma su aire de aquí: la pared clara, el alero festoneado y el cartel colgado.</p>
+  <p>Del lado de las vías, el alero del andén se apoya en postes delgados y termina en un borde festoneado; de él cuelga, de dos cadenas, el cartel con el nombre de la estación. Sobre el andén quedan dos bancos, una zorra y una carretilla de la estación, y en la esquina del este un reloj sobre su poste. El encabezado de este sitio toma su aire de aquí: la pared clara, el alero festoneado y el cartel colgado.</p>
   <p class="ph">Medidas aproximadas, a partir de fotos.</p>
   ${FUENTE}`,
   });
   objeto({
-    id: 'aperos', tipo: 'sector', nombre: 'Herramientas de los colonos', linea: lineaH, hits: mallas(aperos), vuelo: { target: V(3, 0.8, zv), pos: V(9, 5, zv - 9) },
-    ficha: () => `<div class="kicker">Exposición al aire libre</div><h1>Herramientas de los colonos</h1>
-  <p>Junto a la vía, el museo muestra al aire libre herramientas y máquinas que usaron los colonos agricultores del valle, y carros de la estación. Aquí se dibujan sólo unas pocas, a modo de ejemplo: un rastrillo de ruedas altas, un carro playo y una carretilla.</p>
-  ${FUENTE}`,
+    id: 'aperos', tipo: 'sector', nombre: 'Carros y herramientas de los colonos', linea: lineaH, hits: mallas(aperos), vuelo: { target: V(12, 1, -25), pos: V(22, 7, -38) },
+    ficha: () => `<div class="kicker">Exposición al aire libre</div><h1>Carros y herramientas de los colonos</h1>
+  <p>El museo muestra en el patio piezas que usaron los colonos agricultores del valle: un carro grande de cuatro ruedas, de caja oscura, con una angarilla de patas rojas al lado; dos carros livianos de ruedas rojas, y máquinas de campo, entre ellas un rastrillo de ruedas altas amarillas y una guadañadora.</p>
+  <p class="ph">Las piezas cambiaron de lugar con los años. Aquí van donde las muestran las fotos de 2015 y 2021, en forma aproximada, y se dibujan sólo algunas.</p>
+  ${FUENTE_PATIO}`,
+  });
+  objeto({
+    id: 'patio', tipo: 'sector', nombre: 'El patio de las vías', linea: lineaY, hits: mallas(patio), vuelo: { target: V(3, 0.5, -17), pos: V(24, 16, -44) },
+    ficha: () => `<div class="kicker">Patio</div><h1>El patio de las vías</h1>
+  <p>Detrás de la estación, del lado del andén, estaba la playa del ferrocarril. Una foto de hacia 1920 la muestra llena de vagones, materiales y gente. Hoy es un paseo de adoquines que se abre en abanico entre canteros, con bancos, faroles y un gran pino, y el museo lo usa de exposición al aire libre. Junto al andén queda un tramo de vía sobre piedra partida.</p>
+  <h2>Cómo fue cambiando</h2>
+  <dl class="datos"><dt>Hacia 1990</dt><dd>la locomotora a mitad del andén, mirando al oeste</dd>
+  <dt>2006 a 2015</dt><dd>igual, con la zorra y la carretilla de la estación delante y las herramientas de campo al lado, sobre la piedra</dd>
+  <dt>2021</dt><dd>la locomotora junto al extremo este del andén, mirando al este; las máquinas, en el cantero; los carros, en el paseo. Es lo que se dibuja aquí</dd>
+  <dt>2026</dt><dd>se llevan la locomotora a restaurar</dd></dl>
+  <p class="ph">Los canteros vienen de OpenStreetMap. El lugar de cada banco, farol, árbol y pieza se tomó de fotos: es aproximado. Las malezas son ilustrativas.</p>
+  ${FUENTE_PATIO}`,
   });
   objeto({
     id: 'plaza', tipo: 'monumento', nombre: 'Plaza de las Colectividades', linea: lineaP, hits: mallas(plaza), vuelo: { target: V(CX, 1.5, CZ), pos: V(CX + 17, 12, CZ + 26) },
@@ -381,11 +513,12 @@ export default function construir(c: Contexto): Sitio {
   });
 
   return {
-    toca: 'Tocá la estación, el andén, la locomotora o la plaza.',
+    toca: 'Tocá la estación, el andén, la locomotora, el patio, los carros o la plaza.',
     vistas: {
       frente: { nombre: 'Desde la plaza', target: V(-2.5, 1, 18), pos: V(-22, 16, 54) },
       acceso: { nombre: 'La entrada', target: V(-2.5, 2, 10), pos: V(1.5, 3.2, 31.5) },
-      anden: { nombre: 'El andén y el tren', target: V(-6, 1.5, ZN - 4), pos: V(-24, 7, ZN - 18) },
+      anden: { nombre: 'El andén y el tren', target: V(5, 1.5, ZN - 5), pos: V(23, 6.5, -16.5) },
+      patio: { nombre: 'El patio', target: V(3, 0.5, -18), pos: V(24, 16, -46) },
       planta: { nombre: 'Planta', ...desdeArriba([0, 0], 150, sur(25.1)) },
     },
     vistaInicial: 'anden',
@@ -395,7 +528,7 @@ export default function construir(c: Contexto): Sitio {
   <p>La vieja estación del Ferrocarril Central del Chubut, de 1889, en el centro de Trelew: la ciudad nació alrededor de esta punta de rieles y lleva el nombre de Lewis Jones. Desde 1968 es el museo regional de la ciudad, y es Monumento Histórico Nacional.</p>
   <p>La entrada da a la Plaza de las Colectividades, del lado opuesto a las vías. Detrás, junto al andén, estaba la locomotora de 1936; en 2026 se la llevaron a restaurar, y aquí se la dibuja en su lugar.</p>
   <h2>Cómo se lee</h2>
-  <p>Tocá la estación, el andén, la locomotora, las herramientas o la plaza. La planta, las calles y los edificios vecinos vienen de OpenStreetMap; las alturas, los techos, el tren y los detalles de la plaza, de fotos (aproximados). Los árboles son ilustrativos.</p>
+  <p>Tocá la estación, el andén, la locomotora, el patio, los carros y herramientas o la plaza. La planta, las calles y los edificios vecinos vienen de OpenStreetMap; las alturas, los techos, el tren y los detalles de la plaza, de fotos (aproximados). Los árboles son ilustrativos.</p>
   ${FUENTE}`,
   };
 }

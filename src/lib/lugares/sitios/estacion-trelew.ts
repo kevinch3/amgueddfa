@@ -7,13 +7,17 @@
  * The locomotive (Orenstein & Koppel, 1936) was taken away for restoration in 2026: it is drawn where it
  * stood until then (its card says so). The way in is on the side away from the rails: a porch between two
  * gables, a round terrace and, below it, the Plaza de las Colectividades, a sunk cobbled circle whose two
- * arcs of railing are in OSM; the flagpoles stand round it. Ground: Trelew is flat here, so no relieve; the
- * paper is cut open over the circle so that its floor can lie below the pavement.
+ * arcs of railing are in OSM; the flagpoles stand round it.
+ * Ground: the height grid (30 m) has the station on a slight rise: the land climbs to the north and the plaza
+ * lies almost a metre lower. The scene makes its own finer grid from it (`nivel`): level round the station and
+ * its yard, the plaza floor cut in at its own level, the real ground beyond. The plaza group is built at its
+ * own heights and handed to the ground as fixed.
  * The yard on the rail side is drawn as Commons photos show it in 2021 (lawns from OSM): the locomotive by the
  * east end of the platform, the settlers' wagon and carts on the cobbled walk, the field machines on a lawn.
  */
 import * as THREE from 'three';
-import { marco, desdeArriba, sur } from '../geo';
+import { marco, desdeArriba, sur, alturaEn, inside, distanciaA, type Punto } from '../geo';
+import terreno from '../terrenos/estacion-trelew.json';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
 
@@ -21,11 +25,11 @@ type EN = [number, number];
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
 
 export default function construir(c: Contexto): Sitio {
-  const { V, world, inkLine, softLine, wallMat, baseMat, glassMat, outlined, polyline, ext, house, chevron, parapet, opening, place, senda, rotulo, arbol, flagTex, mallas, objeto, FUENTES, FOTOS, papel } = c;
+  const { V, world, inkLine, softLine, wallMat, baseMat, glassMat, outlined, polyline, ext, house, chevron, parapet, opening, place, senda, rotulo, arbol, flagTex, mallas, objeto, FUENTES, FOTOS } = c;
   const L = marco(25.1, [6.0, -3.26]);
   const FUENTE = FUENTES([
     `Wikipedia en español, «${A('https://es.wikipedia.org/wiki/Museo_regional_Pueblo_de_Luis', 'Museo regional Pueblo de Luis')}» (CC BY-SA 4.0), resumido`,
-    `planta de la estación, calles, plazas y edificios vecinos: ${A('https://www.openstreetmap.org/way/187760864', 'OpenStreetMap')} (ODbL)`,
+    `planta de la estación, calles y plazas: ${A('https://www.openstreetmap.org/way/187760864', 'OpenStreetMap')} (ODbL)`,
     `forma del edificio, del andén y de la locomotora: fotos de ${A('https://commons.wikimedia.org/wiki/File:Ex_Estaci%C3%B3n_Ferroviaria_de_Trelew_(IV).JPG', 'Ivalú Henriquez')} (CC BY-SA 3.0), ${A('https://commons.wikimedia.org/wiki/File:Estacion_Trelew_y_Plaza_de_las_Colectividades.JPG', 'Gastón Cuello')} (CC BY-SA 3.0) y ${A('https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_ferroviaria_de_Trelew_locomotora.jpg', 'Rmolfino')} (CC BY-SA 3.0) en Wikimedia Commons`,
   ]);
   const CM = (archivo: string, txt: string) => A('https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(archivo.replace(/ /g, '_')), txt);
@@ -34,6 +38,7 @@ export default function construir(c: Contexto): Sitio {
     `el patio en 2021: ${CM('Area ferrocarrilera.jpg', 'foto de Berebassa')} (CC BY-SA 4.0); en 2015: ${CM('Carro, museo Pueblo de Luis 02.JPG', 'foto de Gastón Cuello')} (CC BY-SA 4.0); en 2013: ${CM('Estación Trelew 2.JPG', 'foto de Gastón Cuello')} (CC BY-SA 3.0); en 2006: ${CM('Estación ferroviaria de Trelew locomotora.jpg', 'foto de Rmolfino')} (CC BY-SA 3.0), en Wikimedia Commons`,
     `hacia 1990 y hacia 1920: ${CM('Orenstein & Koppel narrow gauge steam locomotive N° 12861 of 1936 in Museo Regional Pueblo de Luis at Trelew train station.jpg', 'foto de autor desconocido')} y ${CM('Estación Trelew 1920.jpg', 'foto de autor desconocido')} (dominio público), en Wikimedia Commons`,
   ]);
+  const FUENTE_RELIEVE = `<p class="fuente">Relieve: ${A('https://registry.opendata.aws/terrain-tiles/', 'Terrain Tiles')} (AWS Open Data; SRTM y otras fuentes públicas), unos 30 m de detalle.</p>`;
   const FUENTE_TREN = FUENTES([
     `placa de fábrica: ${A('https://commons.wikimedia.org/wiki/File:Locomotora_Orenstein_%26_Koppel,_ex_Estaci%C3%B3n_Trelew.JPG', 'foto de Gastón Cuello en Wikimedia Commons')} (CC BY-SA 4.0)`,
     `tipo, nombre y origen: ${A('http://www.ferrocarrilesenelconosur.co.uk/02Sgremainingrel.html', 'Ferrocarriles en el Cono Sur')}`,
@@ -275,9 +280,6 @@ export default function construir(c: Contexto): Sitio {
     g!.add(outlined(new THREE.ExtrudeGeometry(sh, { depth: alto, bevelEnabled: false }).rotateX(-Math.PI / 2), wallMat, ln!));
   };
   const vecinos = new THREE.Group(), lineaV = new THREE.LineBasicMaterial({ color: 0x8c949a }); world.add(vecinos);
-  huella([[-16.8, 80.1], [3.6, 88.7], [-5.5, 108.2], [3.2, 112.1], [5.4, 107.7], [12.3, 109.9], [18.4, 96.1], [28.4, 101.3], [48.0, 61.5], [24.0, 50.7], [12.3, 49.4], [5.8, 48.1], [-0.7, 50.7], [-11.6, 74.0], [-15.1, 72.7]], 9, vecinos, lineaV); // Museo Egidio Feruglio
-  { const [x, z] = L([16, 80]); const r = rotulo('Museo Egidio Feruglio', x, z, 2.2, true); r.position.y = 11; }
-  huella([[-46.8, -22.9], [-35.7, -17.6], [-25.2, -41.7], [-36.9, -46.4]], 4, vecinos, lineaV); // comedor universitario
   huella([[17.8, 24.8], [22.6, 19.2], [26.6, 9.1], [28.6, -5.2], [27.3, -15.8], [27.3, -20.7], [31.1, -28.0], [37.5, -32.0], [44.3, -32.9], [99.6, -10.4], [100.3, -8.4], [18.8, 25.7]]); // Plaza del Ferrocarril
   { const [x, z] = L([60, -12]); const r = rotulo('plaza Ferrocarril Central del Chubut', x, z, 1.6, true); r.position.y = 0.4; r.material.opacity = 0.7; }
   for (const [pts, w] of [
@@ -293,29 +295,39 @@ export default function construir(c: Contexto): Sitio {
   { const [x, z] = L([-50, -82]); const r = rotulo('Av. 9 de Julio', x, z, 2, true); r.position.y = 0.3; r.material.opacity = 0.7; }
 
   /* ---------- the Plaza de las Colectividades, at the door: a sunk cobbled circle, the terrace, the obelisk, the flags round it ---------- */
-  const plaza = new THREE.Group(), lineaP = c.linea(); world.add(plaza);
+  const plaza = new THREE.Group(), mastiles = new THREE.Group(), lineaP = c.linea(); world.add(plaza);
   const verde = new THREE.MeshLambertMaterial({ color: 0x3f7a5e }), granito = new THREE.MeshLambertMaterial({ color: 0x7d554c }), oscuro = new THREE.MeshLambertMaterial({ color: 0x4d5257 });
   const adoquin = new THREE.MeshLambertMaterial({ color: 0xdccfbf, side: THREE.DoubleSide }), muro = new THREE.MeshLambertMaterial({ color: 0xf6f3ec, side: THREE.DoubleSide }), ladrillo = new THREE.MeshLambertMaterial({ color: 0xc39a88 });
   const lineaVerde = new THREE.LineBasicMaterial({ color: 0x3f7a5e }), dorado = new THREE.LineBasicMaterial({ color: 0xc9a04a });
   // the circle: centre and radius fitted to the two railings in OSM (ways 821951815 and 821951816); the rest from photos
-  const CX = -2.9, CZ = 22.5, RP = 10.8, ZT = 12.6, ZC = 16, HON = 0.9, ZS = CZ + RP;
-  const suelo = (z: number) => -HON * Math.min(1, Math.max(0, (ZS - z) / (ZS - ZT))); // the floor: level with the pavement at the south, about 0.9 m below it under the terrace
+  const CX = -2.9, CZ = 22.5, RP = 10.8, ZT = 12.6, ZC = 16, HON = 1.1, ZS = CZ + RP, KB = 0.38 - HON;
+  const suelo = (_z: number) => 0.03 - HON; // the floor: level, about a metre below the station's ground (the street to the south is nearly as low)
+  const tope = (z: number) => (z <= ZT + 0.01 ? 0.12 : KB); // the wall round it: up to the station's level on the north side, a low kerb elsewhere
   const xe = CX + Math.sqrt(RP * RP - (ZC - CZ) ** 2), xw = 2 * CX - xe, a0 = Math.atan2(ZC - CZ, xe - CX);
   const borde: [number, number][] = [[xw, ZT], [xe, ZT]];
   for (let i = 0; i <= 48; i++) { const a = a0 + ((Math.PI - 2 * a0) * i) / 48; borde.push([CX + RP * Math.cos(a), CZ + RP * Math.sin(a)]); }
-  { // the paper is cut open over it
-    const hoja = new THREE.Shape([[-600, -600], [600, -600], [600, 600], [-600, 600]].map(([x, y]) => new THREE.Vector2(x, y)));
-    hoja.holes.push(new THREE.Path(borde.map(([x, z]) => new THREE.Vector2(x, -z))));
-    papel.geometry.dispose(); papel.geometry = new THREE.ShapeGeometry(hoja);
-  }
+  /* the ground: a finer grid made here from the 30 m heights. Inside the paved outline round the station (OSM) it is
+     level, easing down by the plaza's side to the street; the plaza floor is cut in, a little wider than its wall so the
+     slope falls outside it and under the landing; beyond the outline it eases into the real heights over 25 m */
+  const EXP: Punto[] = ([[7.0, 18.9], [4.2, 17.8], [1.4, 17.2], [-1.8, 17.6], [-4.1, 18.5], [-3.9, 22.4], [-4.3, 25.8], [-5.6, 29.9], [-8.7, 29.8], [-11.8, 29.2], [-10.9, 25.5], [-10.7, 24.3], [-10.6, 22.5], [-11.0, 20.7], [-12.6, 21.8], [-13.6, 23.0], [-14.3, 24.1], [-16.1, 27.6], [-18.7, 26.0], [-21.5, 23.2], [-19.4, 19.8], [-17.4, 17.2], [-15.1, 15.2], [-13.2, 14.1], [-14.2, 11.4], [-16.1, 8.9], [-18.5, 6.3], [-21.1, 4.5], [-25.1, 2.9], [-24.7, -1.1], [-24.1, -6.1], [-22.6, -11.5], [-20.4, -17.6], [-17.8, -23.5], [-15.2, -29.0], [-12.4, -34.0], [-8.0, -38.8], [-4.1, -42.6], [-0.9, -45.4], [2.1, -47.5], [4.6, -48.6], [6.4, -48.8], [8.5, -48.7], [20.9, -42.9], [22.0, -41.8], [22.9, -40.1], [23.0, -38.2], [22.9, -36.2], [21.2, -31.6], [19.4, -27.0], [18.5, -22.0], [18.5, -16.9], [19.2, -11.9], [19.7, -7.4], [19.7, -2.7], [15.5, -4.4], [15.7, -0.6], [15.2, 3.8], [13.5, 7.7], [11.5, 9.8], [9.7, 11.2], [14.9, 13.7], [13.0, 17.2], [10.4, 20.8]] as EN[]).map(L);
+  const suaviza = (t: number) => { const u = Math.min(1, Math.max(0, t)); return u * u * (3 - 2 * u); };
+  const real0 = alturaEn(terreno, 0, 0), CALLE = -0.85;
+  const nivel = (x: number, z: number, e: number, n: number) => {
+    const p: Punto = [x, z];
+    if (z > 10.2 && (inside(p, borde) || distanciaA(p, borde) < 3.2)) return -HON;
+    const base = CALLE * suaviza((z - 9) / 8);
+    return base + (alturaEn(terreno, e, n) - real0 - base) * suaviza(distanciaA(p, EXP) / 25);
+  };
+  const GL = 480, GP = 3, sintetico = { lado: GL, paso: GP, alturas: Array.from({ length: GL / GP + 1 }, (_, j) => Array.from({ length: GL / GP + 1 }, (_, i) => { const e = -GL / 2 + i * GP, n = GL / 2 - j * GP, [x, z] = L([e, n]); return nivel(x, z, e, n); })) };
   const tender = (g: THREE.BufferGeometry, dy: number) => { const q = g.attributes.position; for (let i = 0; i < q.count; i++) q.setY(i, suelo(q.getZ(i)) + dy); g.computeVertexNormals(); return g; };
   const aro = (r: number, mat: THREE.LineBasicMaterial, dy = 0.03) => plaza.add(polyline(Array.from({ length: 64 }, (_, i) => { const a = (i * Math.PI) / 32, z = CZ + r * Math.sin(a); return V(CX + r * Math.cos(a), suelo(z) + dy, z); }), mat, true));
   {
     plaza.add(new THREE.Mesh(tender(new THREE.ShapeGeometry(new THREE.Shape(borde.map(([x, z]) => new THREE.Vector2(x, -z)))).rotateX(-Math.PI / 2), 0), adoquin));
     const q: THREE.Vector3[] = []; // the white wall round it, from the floor up to a low kerb
-    for (let i = 0; i < borde.length; i++) { const [xa, za] = borde[i], [xb, zb] = borde[(i + 1) % borde.length]; q.push(V(xa, suelo(za), za), V(xb, suelo(zb), zb), V(xb, 0.12, zb), V(xa, suelo(za), za), V(xb, 0.12, zb), V(xa, 0.12, za)); }
+    for (let i = 0; i < borde.length; i++) { const [xa, za] = borde[i], [xb, zb] = borde[(i + 1) % borde.length]; q.push(V(xa, suelo(za), za), V(xb, suelo(zb), zb), V(xb, tope(zb), zb), V(xa, suelo(za), za), V(xb, tope(zb), zb), V(xa, tope(za), za)); }
     const g = new THREE.BufferGeometry().setFromPoints(q); g.computeVertexNormals(); plaza.add(new THREE.Mesh(g, muro));
-    plaza.add(polyline(borde.map(([x, z]) => V(x, 0.12, z)), lineaP, true));
+    plaza.add(polyline(borde.map(([x, z]) => V(x, tope(z), z)), lineaP, true));
+    add(new THREE.BoxGeometry(xe - xw + 7, 1.4, ZT - 7.0).translate((xw + xe) / 2, 0.03 - 0.7, (ZT + 7.0) / 2), adoquin, plaza, lineaP); // the paved landing between the door and the steps, at the station's level
     plaza.add(polyline(borde.map(([x, z]) => V(x, suelo(z) + 0.02, z)), softLine, true));
     for (const r of [6.3, 8.4]) aro(r, softLine); // the cobbles, laid in rings
     // the rosette in the floor: a dark disc with a star of the winds
@@ -328,20 +340,20 @@ export default function construir(c: Contexto): Sitio {
     for (const [x, z] of pts) { add(new THREE.CylinderGeometry(0.06, 0.07, 1.0, 6).translate(x, y + 0.5, z), verde, plaza, lineaP); add(new THREE.SphereGeometry(0.11, 8, 6).translate(x, y + 1.08, z), verde, plaza, lineaP); }
     for (const h of [0.45, 0.9]) plaza.add(polyline(pts.map(([x, z]) => V(x, y + h, z)), lineaVerde));
   };
-  baranda([[-10.6, 14.2], [-11.6, 15.7], [-12.5, 17.5], [-13.2, 19.1], [-13.6, 20.9], [-13.6, 22.5], [-13.5, 24.3], [-13.0, 25.8], [-12.2, 27.4], [-11.0, 28.9], [-9.7, 30.1]], 0.12); // OSM, west arc
-  baranda([[4.4, 14.5], [5.7, 16.0], [6.7, 17.6], [7.4, 19.3], [7.9, 21.1], [7.9, 23.3], [7.5, 25.5], [6.6, 27.7], [5.4, 30.0]], 0.12); // OSM, east arc
+  baranda([[-10.6, 14.2], [-11.6, 15.7], [-12.5, 17.5], [-13.2, 19.1], [-13.6, 20.9], [-13.6, 22.5], [-13.5, 24.3], [-13.0, 25.8], [-12.2, 27.4], [-11.0, 28.9], [-9.7, 30.1]], KB); // OSM, west arc
+  baranda([[4.4, 14.5], [5.7, 16.0], [6.7, 17.6], [7.4, 19.3], [7.9, 21.1], [7.9, 23.3], [7.5, 25.5], [6.6, 27.7], [5.4, 30.0]], KB); // OSM, east arc
   { // the terrace at the porch: a round white drum that stands out over the circle, its railing, and a flight of steps on each side
     const TX = -2.5, RT = 4.8;
     add(new THREE.CylinderGeometry(RT, RT, HON + 0.06, 40).translate(TX, (0.06 - HON) / 2, ZT), muro, plaza, lineaP);
     const tapa = new THREE.Mesh(new THREE.CircleGeometry(RT - 0.25, 40).rotateX(-Math.PI / 2).translate(TX, 0.066, ZT), adoquin); plaza.add(tapa);
     baranda(Array.from({ length: 11 }, (_, i) => { const a = (i * Math.PI) / 10; return [TX + (RT - 0.2) * Math.cos(a), ZT + (RT - 0.2) * Math.sin(a)] as [number, number]; }), 0.06);
     for (const [xa, xb] of [[xw + 0.1, TX - RT - 0.5], [TX + RT + 0.5, xe - 0.1]]) for (let k = 0; k < 6; k++) {
-      const top = -0.15 * k, pie = -HON - 0.02;
+      const top = (-HON / 6) * k, pie = -HON - 0.02;
       add(new THREE.BoxGeometry(xb - xa, top - pie, 0.36).translate((xa + xb) / 2, (top + pie) / 2, ZT + 0.18 + 0.36 * k), ladrillo, plaza, lineaP);
     }
     for (const dx of [-3.1, -1.2, 1.2, 3.1]) arbustoBajo(TX + dx, ZT + Math.sqrt(RT * RT - dx * dx) + 0.6);
   }
-  function arbustoBajo(x: number, z: number) { const m = outlined(new THREE.SphereGeometry(0.55, 7, 5).scale(1, 0.6, 1).translate(x, suelo(z) + 0.3, z), new THREE.MeshLambertMaterial({ color: 0xb9c7ae }), softLine); world.add(m); } // the plants at the foot of the terrace (illustrative)
+  function arbustoBajo(x: number, z: number) { const m = outlined(new THREE.SphereGeometry(0.55, 7, 5).scale(1, 0.6, 1).translate(x, suelo(z) + 0.3, z), new THREE.MeshLambertMaterial({ color: 0xb9c7ae }), softLine); plaza.add(m); } // the plants at the foot of the terrace (illustrative)
   const [OX, OZ] = L([5.2, -32.4]); // the Centenary obelisk, where OSM has it: south of the rosette, inside the circle
   {
     const y0 = suelo(OZ);
@@ -358,21 +370,23 @@ export default function construir(c: Contexto): Sitio {
   }
   { // the flagpoles of the communities: tall green poles on the pavement behind each arc of railing, round the circle (their places from photos)
     const tela = new THREE.MeshBasicMaterial({ color: 0xf1ede3, side: THREE.DoubleSide });
+    world.add(mastiles);
     for (const g of [140, 160, 180, 200, 220, -40, -20, 0, 20, 40]) {
       const a = (g * Math.PI) / 180, x = CX + (RP + 1.0) * Math.cos(a), z = CZ + (RP + 1.0) * Math.sin(a);
-      add(new THREE.CylinderGeometry(0.06, 0.1, 9, 6).translate(x, 4.5, z), verde, plaza, lineaP);
-      add(new THREE.SphereGeometry(0.1, 8, 6).translate(x, 9.05, z), verde, plaza, lineaP);
-      add(new THREE.PlaneGeometry(1.5, 0.95).translate(x + 0.8, 8.4, z), tela, plaza, softLine); // which flag flies on which pole is not drawn
+      add(new THREE.CylinderGeometry(0.06, 0.1, 9, 6).translate(x, 4.5, z), verde, mastiles, lineaP);
+      add(new THREE.SphereGeometry(0.1, 8, 6).translate(x, 9.05, z), verde, mastiles, lineaP);
+      add(new THREE.PlaneGeometry(1.5, 0.95).translate(x + 0.8, 8.4, z), tela, mastiles, softLine); // which flag flies on which pole is not drawn
     }
     const [x, z] = L([16.9, -39.3]), argentina = flagTex((k, w, h) => { k.fillStyle = '#74acdf'; k.fillRect(0, 0, w, h); k.fillStyle = '#fff'; k.fillRect(0, h / 3, w, h / 3); k.fillStyle = '#f6b40e'; k.beginPath(); k.arc(w / 2, h / 2, 17, 0, Math.PI * 2); k.fill(); });
-    add(new THREE.CylinderGeometry(0.09, 0.14, 15, 8).translate(x, 7.5, z), wallMat, plaza, lineaP); // the national flag (OSM)
-    const f = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 2.05), new THREE.MeshBasicMaterial({ map: argentina, side: THREE.DoubleSide })); f.position.set(x + 1.6, 13.8, z); plaza.add(f);
+    add(new THREE.CylinderGeometry(0.09, 0.14, 15, 8).translate(x, 7.5, z), wallMat, mastiles, lineaP); // the national flag (OSM)
+    const f = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.54), new THREE.MeshBasicMaterial({ map: argentina, side: THREE.DoubleSide })); f.position.set(x + 1.2, 14.0, z); mastiles.add(f); // kept narrow: a wide standing thing would be given a levelled pad
     for (const [fx, fz] of [[xw - 1.2, ZT - 1.2], [xe + 1.2, ZT - 1.2], [CX - 7.5, ZS + 1.5], [CX + 7.5, ZS + 1.5]]) { // street lamps with three globes (illustrative)
-      add(new THREE.CylinderGeometry(0.06, 0.1, 4, 6).translate(fx, 2, fz), verde, plaza, lineaP);
-      for (const [dx, dy] of [[-0.35, 4.0], [0, 4.35], [0.35, 4.0]]) plaza.add(new THREE.Mesh(new THREE.SphereGeometry(0.2, 10, 8).translate(fx + dx, dy, fz), wallMat));
+      const g = fz < ZT ? plaza : mastiles; // the two by the steps stand on the landing
+      add(new THREE.CylinderGeometry(0.06, 0.1, 4, 6).translate(fx, 2, fz), verde, g, lineaP);
+      for (const [dx, dy] of [[-0.35, 4.0], [0, 4.35], [0.35, 4.0]]) g.add(new THREE.Mesh(new THREE.SphereGeometry(0.2, 10, 8).translate(fx + dx, dy, fz), wallMat));
     }
   }
-  huella([[7.0, 18.9], [4.2, 17.8], [1.4, 17.2], [-1.8, 17.6], [-4.1, 18.5], [-3.9, 22.4], [-4.3, 25.8], [-5.6, 29.9], [-8.7, 29.8], [-11.8, 29.2], [-10.9, 25.5], [-10.7, 24.3], [-10.6, 22.5], [-11.0, 20.7], [-12.6, 21.8], [-13.6, 23.0], [-14.3, 24.1], [-16.1, 27.6], [-18.7, 26.0], [-21.5, 23.2], [-19.4, 19.8], [-17.4, 17.2], [-15.1, 15.2], [-13.2, 14.1], [-14.2, 11.4], [-16.1, 8.9], [-18.5, 6.3], [-21.1, 4.5], [-25.1, 2.9], [-24.7, -1.1], [-24.1, -6.1], [-22.6, -11.5], [-20.4, -17.6], [-17.8, -23.5], [-15.2, -29.0], [-12.4, -34.0], [-8.0, -38.8], [-4.1, -42.6], [-0.9, -45.4], [2.1, -47.5], [4.6, -48.6], [6.4, -48.8], [8.5, -48.7], [20.9, -42.9], [22.0, -41.8], [22.9, -40.1], [23.0, -38.2], [22.9, -36.2], [21.2, -31.6], [19.4, -27.0], [18.5, -22.0], [18.5, -16.9], [19.2, -11.9], [19.7, -7.4], [19.7, -2.7], [15.5, -4.4], [15.7, -0.6], [15.2, 3.8], [13.5, 7.7], [11.5, 9.8], [9.7, 11.2], [14.9, 13.7], [13.0, 17.2], [10.4, 20.8]]); // the paved ground round the station, with the plaza (OSM)
+  world.add(polyline(EXP.map(([x, z]) => V(x, 0.03, z)), softLine, true)); // the paved ground round the station, with the plaza (OSM)
   /* ---------- the yard behind, where the rails were: lawns (OSM), a cobbled walk, benches, lamps, and the museum's open-air pieces ---------- */
   const aperos = new THREE.Group(), lineaH = c.linea(); world.add(aperos);
   {
@@ -504,11 +518,11 @@ export default function construir(c: Contexto): Sitio {
   ${FUENTE_PATIO}`,
   });
   objeto({
-    id: 'plaza', tipo: 'monumento', nombre: 'Plaza de las Colectividades', linea: lineaP, hits: mallas(plaza), vuelo: { target: V(CX, 1.5, CZ), pos: V(CX + 17, 12, CZ + 26) },
+    id: 'plaza', tipo: 'monumento', nombre: 'Plaza de las Colectividades', linea: lineaP, hits: [...mallas(plaza), ...mallas(mastiles)], vuelo: { target: V(CX, 1.5, CZ), pos: V(CX + 17, 12, CZ + 26) },
     ficha: () => `<div class="kicker">Plaza</div><h1>Plaza de las Colectividades</h1>
   <p>Frente a la entrada del museo, del lado opuesto a las vías; inaugurada en 2010, con la bandera nacional y las de los países de las colectividades de la ciudad y la región.</p>
   <p>Es una plaza seca: un círculo de adoquines algo más bajo que la vereda, con un rosetón en el piso. Del pórtico se sale a una terraza redonda con baranda, y una escalera a cada lado baja al círculo. Al sur del rosetón está el obelisco del Centenario de la Colonización Galesa, con un tambor bajo delante. Los mástiles de las colectividades rodean el círculo, detrás de las barandas del este y del oeste; el mástil de la bandera nacional queda al sureste.</p>
-  <p class="ph">El obelisco, el mástil nacional y las dos barandas en arco están donde los ubica OpenStreetMap, y el círculo sale de esas barandas. La terraza, las escaleras, el rosetón, el desnivel (algo menos de un metro) y el lugar de cada mástil se dibujaron de fotos: son aproximados. No se dibuja qué bandera va en cada mástil; los faroles y las plantas son ilustrativos.</p>
+  <p class="ph">El obelisco, el mástil nacional y las dos barandas en arco están donde los ubica OpenStreetMap, y el círculo sale de esas barandas. La terraza, las escaleras, el rosetón, y el lugar de cada mástil se dibujaron de fotos: son aproximados. El desnivel, cerca de un metro, sale de las fotos y coincide con los datos abiertos de relieve, que ponen la plaza unos 0,8 m más abajo que la estación. No se dibuja qué bandera va en cada mástil; los faroles y las plantas son ilustrativos.</p>
   ${FUENTE}`,
   });
 
@@ -523,12 +537,14 @@ export default function construir(c: Contexto): Sitio {
     },
     vistaInicial: 'anden',
     intro: { target: V(-4, 2, -2), pos: V(-40, 30, -50) },
-    limites: { x: [-110, 110], z: [-120, 110] }, distancia: [6, 260], enfoque: { d: 18, h: 8 },
+    relieve: { datos: sintetico, eje: 25.1, d: [6.0, -3.26], lado: 330, margen: 2.5, curvas: 1, fijos: [plaza] },
+    limites: { x: [-110, 110], z: [-120, 110] }, distancia: [6, 420], enfoque: { d: 18, h: 8 },
     inicio: () => `<div class="kicker">Lugar · Trelew, Chubut</div><h1>Estación Trelew · Museo Pueblo de Luis</h1>
   <p>La vieja estación del Ferrocarril Central del Chubut, de 1889, en el centro de Trelew: la ciudad nació alrededor de esta punta de rieles y lleva el nombre de Lewis Jones. Desde 1968 es el museo regional de la ciudad, y es Monumento Histórico Nacional.</p>
   <p>La entrada da a la Plaza de las Colectividades, del lado opuesto a las vías. Detrás, junto al andén, estaba la locomotora de 1936; en 2026 se la llevaron a restaurar, y aquí se la dibuja en su lugar.</p>
   <h2>Cómo se lee</h2>
-  <p>Tocá la estación, el andén, la locomotora, el patio, los carros y herramientas o la plaza. La planta, las calles y los edificios vecinos vienen de OpenStreetMap; las alturas, los techos, el tren y los detalles de la plaza, de fotos (aproximados). Los árboles son ilustrativos.</p>
-  ${FUENTE}`,
+  <p>Tocá la estación, el andén, la locomotora, el patio, los carros y herramientas o la plaza. La planta, las calles y las plazas vienen de OpenStreetMap; las alturas, los techos, el tren y los detalles de la plaza, de fotos (aproximados). Los árboles son ilustrativos.</p>
+  <p>El terreno sube hacia el norte y baja cerca de un metro hacia la plaza: sale de datos abiertos de relieve, con una curva de nivel por metro. La explanada de la estación y el piso de la plaza se nivelaron a mano.</p>
+  ${FUENTE}${FUENTE_RELIEVE}`,
   };
 }

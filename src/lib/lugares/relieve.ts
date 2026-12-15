@@ -33,7 +33,7 @@ export function asentar(c: Contexto, r: Relieve, extra: Punto[][] = []) {
   world.updateMatrixWorld(true);
   const aLocal = new THREE.Matrix4().copy(world.matrixWorld).invert();
   const caja = (o: THREE.Object3D) => new THREE.Box3().setFromObject(o).applyMatrix4(aLocal);
-  const todo = piezas(world, new Set([papel]));
+  const todo = piezas(world, new Set([papel, ...((r.fijos ?? []) as THREE.Object3D[])]));
 
   /* ---------- pads: under every building and wall, and the cemetery ---------- */
   const pads: Punto[][] = [...extra];

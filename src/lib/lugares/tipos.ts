@@ -62,6 +62,8 @@ export interface Relieve {
   /** How far the pads under buildings blend back to the real ground (12 m), and the contour step. */
   margen?: number;
   curvas?: number;
+  /** Groups the place has already set at their own heights: they are left where they are, and make no pads. */
+  fijos?: object[];
 }
 
 export interface Sitio {

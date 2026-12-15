@@ -7,7 +7,7 @@
  * the view marks neither; the only marker is Wikipedia's coordinate for the valley. No cemetery.
  */
 import * as THREE from 'three';
-import { alturaEn, curvas, type Punto, type Terreno } from '../geo';
+import { alturaEn, curvas, type Punto, type Terreno, desdeArriba, sur } from '../geo';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
 import datos from '../terrenos/valle-de-los-martires.json';
@@ -109,7 +109,7 @@ export default function construir(c: Contexto): Sitio {
     vistas: {
       valle: { nombre: 'El valle', target: V(0, 20, -300), pos: V(500, 700, 2600) },
       rio: { nombre: 'Al ras del río', target: V(-300, 10, -650), pos: V(900, 160, 200) },
-      planta: { nombre: 'Planta', target: V(0, 0, 0), pos: V(0, 8200, 1) }, // from above, north up
+      planta: { nombre: 'Planta', ...desdeArriba([0, 0], 8200, sur()) },
     },
     vistaInicial: 'valle',
     intro: { target: V(0, 20, 0), pos: V(1800, 1800, 3600) },

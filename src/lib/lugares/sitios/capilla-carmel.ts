@@ -7,7 +7,7 @@
  * known from an open source, so no door or window is drawn. Canal, streets and old railway from OpenStreetMap.
  */
 import * as THREE from 'three';
-import { marco, type Punto } from '../geo';
+import { marco, type Punto, desdeArriba, sur } from '../geo';
 import { nave } from '../capilla';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
@@ -68,7 +68,7 @@ export default function construir(c: Contexto): Sitio {
     vistas: {
       canal: { nombre: 'Desde el canal', target: V(0, 3, -11), pos: V(-22, 9, 22) },
       pueblo: { nombre: 'En el pueblo', target: V(0, 0, 0), pos: V(-70, 60, 90) },
-      planta: { nombre: 'Planta', target: V(0, 0, 0), pos: V(-0.047, 200, 0.088) }, // from above, north up: the camera a hair south of the target
+      planta: { nombre: 'Planta', ...desdeArriba([0, 0], 200, sur(28.3)) },
     },
     vistaInicial: 'canal',
     intro: { target: V(0, 3, -8), pos: V(-35, 25, 40) },

@@ -6,7 +6,7 @@
  * approximate (front towards the road). No cemetery.
  */
 import * as THREE from 'three';
-import { marco, type Punto } from '../geo';
+import { marco, type Punto, desdeArriba, sur } from '../geo';
 import { nave } from '../capilla';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
@@ -65,7 +65,7 @@ export default function construir(c: Contexto): Sitio {
       frente: { nombre: 'Frente', target: V(x1, 2.3, 0), pos: V(x1 + 14, 3, 4) },
       costado: { nombre: 'Costado', target: V(0, 2, 0), pos: V(9, 6, 20) },
       ruta: { nombre: 'Desde la ruta', target: V(0, 2, 0), pos: V(70, 14, 25) },
-      planta: { nombre: 'Planta', target: V(26, 0, 0), pos: V(26 - 0.072, 170, -0.069) }, // from above, north up: the camera a hair south of the target
+      planta: { nombre: 'Planta', ...desdeArriba([26, 0], 170, sur(133.9)) },
     },
     vistaInicial: 'frente',
     intro: { target: V(0, 2, 0), pos: V(35, 20, 30) },

@@ -7,7 +7,7 @@
  * not map the norias: the wheel on the canal is illustrative. No cemetery.
  */
 import * as THREE from 'three';
-import { marco } from '../geo';
+import { marco, desdeArriba, sur } from '../geo';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
 
@@ -107,7 +107,7 @@ export default function construir(c: Contexto): Sitio {
     vistas: {
       frente: { nombre: 'Molino', target: V(0, 4, 14), pos: V(16, 7, -20) },
       conjunto: { nombre: 'Molino y canal', target: V(-34, 0, 32), pos: V(-20, 105, -70) },
-      planta: { nombre: 'Planta', target: V(-30, 0, 30), pos: V(-30 + 0.215, 230, 30 + 0.209) }, // from above, north up
+      planta: { nombre: 'Planta', ...desdeArriba([-30, 30], 230, sur(-45.7)) },
     },
     vistaInicial: 'frente',
     intro: { target: V(-20, 2, 15), pos: V(40, 40, -70) },

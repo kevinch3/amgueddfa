@@ -6,7 +6,7 @@
  * the windows estimated from photos (Wikimedia Commons, 2014 and about 1915). No cemetery.
  */
 import * as THREE from 'three';
-import { marco } from '../geo';
+import { marco, desdeArriba, sur } from '../geo';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
 
@@ -103,7 +103,7 @@ export default function construir(c: Contexto): Sitio {
     vistas: {
       frente: { nombre: 'Frente', target: V(0, 3.5, 0), pos: V(34, 5, 12) },
       lateral: { nombre: 'Lateral', target: V(0, 3, 0), pos: V(-4, 8, 34) },
-      planta: { nombre: 'Planta', target: V((pcx) / 2, 0, (pcz) / 2), pos: V(pcx / 2 - 0.3, 205, pcz / 2 + 0.26) }, // from above, north up, between the chapel and the plot's middle
+      planta: { nombre: 'Planta', ...desdeArriba([(pcx) / 2, (pcz) / 2], 205, sur(49.4)) },
     },
     vistaInicial: 'frente',
     intro: { target: V(0, 4, 0), pos: V(70, 18, 40) },

@@ -5,7 +5,7 @@
  * heights estimated from photos. Tombs are samples until real data arrives.
  */
 import * as THREE from 'three';
-import { marco } from '../geo';
+import { marco, desdeArriba } from '../geo';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
 
@@ -160,7 +160,7 @@ export default function construir(c: Contexto): Sitio {
     vistas: {
       fachada: { nombre: 'Fachada', target: V(2, 3, 0), pos: V(52, 5, 4) }, // at street level, across Rivadavia
       cementerio: { nombre: 'Cementerio', target: V(-18, 0, -22), pos: V(-62, 70, -70) },
-      planta: { nombre: 'Planta', target: V(-10, 0, -20), pos: V(-9, 150, -20) }, // from above, Rivadavia at the bottom
+      planta: { nombre: 'Planta', ...desdeArriba([-10, -20], 150, [1, 0]) }, // from above, Rivadavia at the bottom
     },
     vistaInicial: 'fachada',
     intro: { target: V(1, 3.5, 3), pos: V(78, 13, 34) },

@@ -10,6 +10,7 @@ import * as THREE from 'three';
 import type { Punto } from '../geo';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
+import { desdeArriba, sur } from '../geo';
 
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
 const L = ([e, n]: Punto): Punto => [e, -n];
@@ -103,7 +104,7 @@ export default function construir(c: Contexto): Sitio {
       frente: { nombre: 'Frente', target: V(1, 5, 0), pos: V(-20, 6, 40) },
       relieve: { nombre: 'El relieve', target: V(-0.5, 2.5, 1.5), pos: V(-2, 3.5, 18) },
       costanera: { nombre: 'La costanera', target: V(10, 2, 0), pos: V(-80, 45, 90) },
-      planta: { nombre: 'Planta', target: V(10, 0, 0), pos: V(10, 260, 0.1) },
+      planta: { nombre: 'Planta', ...desdeArriba([10, 0], 260, sur()) },
     },
     vistaInicial: 'frente',
     intro: { target: V(0, 4, 0), pos: V(-60, 40, 90) },

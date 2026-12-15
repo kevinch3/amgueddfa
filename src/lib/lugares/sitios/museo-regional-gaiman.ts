@@ -7,7 +7,7 @@
  * No cemetery.
  */
 import * as THREE from 'three';
-import { marco } from '../geo';
+import { marco, desdeArriba, sur } from '../geo';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
 
@@ -93,7 +93,7 @@ export default function construir(c: Contexto): Sitio {
     vistas: {
       frente: { nombre: 'Desde la calle', target: V(0, 2.2, -1), pos: V(15, 9, -30) },
       conjunto: { nombre: 'Con el galpón', target: V(-20, 1, 0), pos: V(25, 35, -60) },
-      planta: { nombre: 'Planta', target: V(-15, 0, 10), pos: V(-15 - 0.073, 160, 10 + 0.291) }, // from above, north up (north is (sin 14°, −cos 14°) here)
+      planta: { nombre: 'Planta', ...desdeArriba([-15, 10], 160, sur(14.1)) },
     },
     vistaInicial: 'frente',
     intro: { target: V(-10, 2, 0), pos: V(40, 35, -70) },

@@ -7,7 +7,7 @@
  * photo (approximate). The road, the school's plot and the lane come from OpenStreetMap. No cemetery.
  */
 import * as THREE from 'three';
-import { marco, type Punto } from '../geo';
+import { marco, type Punto, desdeArriba, sur } from '../geo';
 import { nave } from '../capilla';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
@@ -88,7 +88,7 @@ export default function construir(c: Contexto): Sitio {
     vistas: {
       ruta: { nombre: 'Desde la ruta', target: V(5, 2.5, -5), pos: V(-4, 6, 26) },
       costado: { nombre: 'Costado', target: V(0, 2, -5), pos: V(-30, 8, 9) },
-      planta: { nombre: 'Planta', target: V(5, 0, 0), pos: V(5 + 0.071, 140, 0.07) }, // from above, north up: the camera a hair south of the target
+      planta: { nombre: 'Planta', ...desdeArriba([5, 0], 140, sur(-45.5)) },
     },
     vistaInicial: 'ruta',
     intro: { target: V(5, 2, 0), pos: V(-30, 30, 60) },

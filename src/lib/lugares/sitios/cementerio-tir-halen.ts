@@ -6,7 +6,7 @@
  * approximately. There is no chapel beside the cemetery. Tombs are samples until real data arrives.
  */
 import * as THREE from 'three';
-import { marco } from '../geo';
+import { marco, desdeArriba } from '../geo';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
 
@@ -131,7 +131,7 @@ export default function construir(c: Contexto): Sitio {
     vistas: {
       entrada: { nombre: 'Entrada', target: V(86, 3, -2), pos: V(128, 5, -18) }, // standing on the road, facing the entrance
       cementerio: { nombre: 'Cementerio', target: V(-5, 0, -5), pos: V(-215, 150, -165) },
-      planta: { nombre: 'Planta', target: V(-3, 0, 0), pos: V(-2, 430, 0) }, // from above, the entrance at the bottom
+      planta: { nombre: 'Planta', ...desdeArriba([-3, 0], 430, [1, 0]) }, // from above, the entrance at the bottom
     },
     vistaInicial: 'entrada',
     intro: { target: V(88, 3, 6), pos: V(175, 14, 70) },

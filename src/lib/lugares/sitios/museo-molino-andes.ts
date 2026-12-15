@@ -8,6 +8,7 @@
 import * as THREE from 'three';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
+import { desdeArriba, sur } from '../geo';
 
 type EN = [number, number];
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
@@ -122,7 +123,7 @@ export default function construir(c: Contexto): Sitio {
     vistas: {
       frente: { nombre: 'Frente', target: V(6, 7, 9), pos: V(-42, 12, 24) },
       costado: { nombre: 'Costado', target: V(10, 6, 5), pos: V(48, 22, 40) },
-      planta: { nombre: 'Planta', target: V(0, 0, 0), pos: V(0, 190, 0.3) }, // from above, north up
+      planta: { nombre: 'Planta', ...desdeArriba([0, 0], 190, sur()) },
     },
     vistaInicial: 'frente',
     intro: { target: V(5, 6, 5), pos: V(-55, 40, 70) },

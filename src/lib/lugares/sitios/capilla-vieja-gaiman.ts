@@ -8,6 +8,7 @@
 import * as THREE from 'three';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
+import { desdeArriba } from '../geo';
 
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
 
@@ -136,7 +137,7 @@ export default function construir(c: Contexto): Sitio {
     vistas: {
       frente: { nombre: 'Frente', target: V(16, 3, 28), pos: V(88, 11, 54) }, // from the ENE: the new front, the old chapel behind on the right
       vieja: { nombre: 'Capilla Vieja', target: V(12, 2.5, 8), pos: V(54, 9, 18) }, // from the east: the arched door, the wing on the left
-      planta: { nombre: 'Planta', target: V(16, 0, 30), pos: V(15.7, 130, 30.4) }, // from above, north up
+      planta: { nombre: 'Planta', ...desdeArriba([16, 30], 130, [-0.3, 0.4]) }, // from above, north up
     },
     vistaInicial: 'frente',
     intro: { target: V(20, 5, 38), pos: V(110, 22, 70) },

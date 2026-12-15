@@ -6,7 +6,7 @@
  * benches and the streets come from OpenStreetMap. No cemetery.
  */
 import * as THREE from 'three';
-import { rng, type Punto } from '../geo';
+import { rng, type Punto, desdeArriba, sur } from '../geo';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
 
@@ -79,7 +79,7 @@ export default function construir(c: Contexto): Sitio {
       sendero: { nombre: 'Desde el sendero', target: V(0, 1, 0), pos: V(3, 4.5, -25) },
       circulo: { nombre: 'Desde el círculo', target: V(0, 1.2, 0), pos: V(20, 3.2, 17) },
       plaza: { nombre: 'La plaza', target: V(5, 0, -5), pos: V(70, 60, 95) },
-      planta: { nombre: 'Planta', target: V(5, 0, -5), pos: V(5, 210, -4.9) },
+      planta: { nombre: 'Planta', ...desdeArriba([5, -5], 210, sur()) },
     },
     vistaInicial: 'sendero',
     intro: { target: V(0, 1, 0), pos: V(60, 45, -90) },

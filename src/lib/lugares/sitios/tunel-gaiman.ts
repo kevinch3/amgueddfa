@@ -7,7 +7,7 @@
  * of the entrance (approximate). No cemetery.
  */
 import * as THREE from 'three';
-import { alturaEn, curvas, type Punto, type Terreno } from '../geo';
+import { alturaEn, curvas, type Punto, type Terreno, desdeArriba, sur } from '../geo';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
 import datos from '../terrenos/tunel-gaiman.json';
@@ -118,7 +118,7 @@ export default function construir(c: Contexto): Sitio {
       este: { nombre: 'Boca este', ...vista(este, 32, 8) },
       oeste: { nombre: 'Boca oeste', ...vista(oeste, 32, 8) },
       recorrido: { nombre: 'Recorrido', target: V(0, 12, 0), pos: V(-280, 380, 540) },
-      planta: { nombre: 'Planta', target: V(0, 0, 0), pos: V(0, 900, 1) },
+      planta: { nombre: 'Planta', ...desdeArriba([0, 0], 900, sur()) },
     },
     vistaInicial: 'este',
     intro: { target: V(0, 12, 0), pos: V(-220, 200, 380) },

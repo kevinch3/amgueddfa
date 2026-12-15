@@ -6,7 +6,7 @@
  * beside it; the entry porch is from the Wikipedia article on Dolavon. Size and facing approximate.
  */
 import * as THREE from 'three';
-import { marco, type Punto } from '../geo';
+import { marco, type Punto, desdeArriba, sur } from '../geo';
 import { nave } from '../capilla';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
@@ -85,7 +85,7 @@ export default function construir(c: Contexto): Sitio {
       costado: { nombre: 'Costado', target: V(-2, 2.5, 0), pos: V(-14, 8, 36) },
       frente: { nombre: 'Frente', target: V(x1, 2.5, 0), pos: V(x1 + 18, 4, 5) },
       conjunto: { nombre: 'Conjunto', target: V(-6, 2, 0), pos: V(30, 25, 45) },
-      planta: { nombre: 'Planta', target: V(18, 0, 0), pos: V(18 - 0.07, 150, 0.072) }, // from above, north up: the camera a hair south of the target
+      planta: { nombre: 'Planta', ...desdeArriba([18, 0], 150, sur(224.2)) },
     },
     vistaInicial: 'costado',
     intro: { target: V(-4, 2, 0), pos: V(25, 22, 40) },

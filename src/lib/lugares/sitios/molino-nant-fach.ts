@@ -96,7 +96,7 @@ export default function construir(c: Contexto): Sitio {
     limites: { x: [-120, 160], z: [-240, 120] }, distancia: [6, 300], enfoque: { d: 22, h: 10 },
     animar: () => { giro.rotation.z -= 0.008; },
     inicio: () => `<div class="kicker">Lugar · cerca de Trevelin, Chubut</div><h1>Molino Harinero Nant Fach</h1>
-  <p>Un museo en el km 56 de la ruta 259, a 22 km de Trevelin, dentro de una reproducción de los viejos molinos harineros de la zona, construida por Mervyn Evans. Trevelin —en galés Trefelin, «pueblo del molino»— toma su nombre del primer molino, «Los Andes», que John Daniel Evans levantó en 1891. La molienda decayó desde 1949, cuando el gobierno nacional declaró que la región no era apta para el trigo y las tierras pasaron a la cría de ganado.</p>
+  <p>Un museo en el km 56 de la ruta 259, a 22 km de Trevelin, dentro de una reproducción de los viejos molinos harineros de la zona, construida por Mervyn Evans. Trevelin —en galés Trefelin, «pueblo del molino»— toma su nombre del molino harinero de John Daniel Evans, el de la Compañía Andes (la Wikipedia en inglés fecha en 1891 su primer molino; la española, en 1918 el de la Compañía Andes). La molienda decayó desde 1949, cuando el gobierno nacional declaró que la región no era apta para el trigo y las tierras pasaron a la cría de ganado.</p>
   <h2>Cómo se lee</h2>
   <p>Tocá el molino. La ubicación, el camino de acceso y los senderos vienen de OpenStreetMap; la forma del molino y su rueda, de fotos (ubicación aproximada). Los árboles son ilustrativos.</p>
   ${FUENTE}`,

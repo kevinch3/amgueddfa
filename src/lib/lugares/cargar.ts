@@ -12,4 +12,5 @@ export const CARGAR: Record<string, () => Promise<{ default: Construir }>> = {
   'valle-de-los-martires': () => import('./sitios/valle-de-los-martires'),
   'tumba-malacara': () => import('./sitios/tumba-malacara'),
   'molino-nant-fach': () => import('./sitios/molino-nant-fach'),
+  'museo-molino-andes': () => import('./sitios/museo-molino-andes'),
 };

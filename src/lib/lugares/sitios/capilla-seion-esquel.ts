@@ -1,12 +1,16 @@
 /**
  * Capilla Seion (1915), Esquel.
  * Local frame: x = along the building (NE, 47° from East), z = 90° to its right (SE); the origin at the centre
- * of the OpenStreetMap outline (way 838259365, 16.1 × 8.9 m). calle Rivadavia runs along the NW side, where
- * the entrance is. Heights and openings approximate, from visitors' photos viewed for reference only.
+ * of the OpenStreetMap outline (way 838259365, 16.1 × 8.9 m). calle Rivadavia runs along the NW side. The
+ * entrance is in a gable end, drawn here as the NE one: a timber door between two windows, a brick pediment
+ * over each, rendered piers at the corners, a red iron roof; a flagged forecourt, lawn and roses before it.
+ * Heights, openings and colours approximate, from visitors' photos viewed for reference only. The block's
+ * other buildings are outlines on the ground.
  */
 import * as THREE from 'three';
 import { desdeArriba, marco, sur, type Punto } from '../geo';
 import { nave } from '../capilla';
+import { detalles } from '../detalle';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
 import terreno from '../terrenos/capilla-seion-esquel.json';
@@ -25,7 +29,8 @@ const VECINOS: Punto[][] = [
 ];
 
 export default function construir(c: Contexto): Sitio {
-  const { V, world, inkLine, wallMat, roofMat, outlined, polyline, opening, place, senda, rotulo, mallas, objeto, FUENTES, FOTOS } = c;
+  const { V, world, inkLine, softLine, outlined, polyline, senda, rotulo, mallas, objeto, FUENTES, FOTOS } = c;
+  const D = detalles(c), ladrillo = D.mat(0xe2a48f), revoque = D.mat(0xcfcbc2), madera = D.mat(0xc79a62), marron = new THREE.LineBasicMaterial({ color: 0x6b4a3a }), vidrio = D.mat(0xa9bcc6), junta = new THREE.LineBasicMaterial({ color: 0xb97f6c });
   const L = marco(47);
   const FUENTE = FUENTES([
     `relieve: ${A('https://registry.opendata.aws/terrain-tiles/', 'Terrain Tiles')} (AWS Open Data; SRTM y otras fuentes públicas), unos 30 m de detalle`,
@@ -37,26 +42,43 @@ export default function construir(c: Contexto): Sitio {
   const capilla = new THREE.Group(), linea = c.linea();
   world.add(capilla);
   const W = 8.9, ALERO = 3.8;
-  const { x0, x1 } = nave(c, capilla, linea, { largo: 16.1, ancho: W, alero: ALERO, cumbrera: 6.0, zocalo: 0.5 });
-  const ab = (spec: Parameters<typeof opening>[0]) => opening(spec, linea);
-  const calle = { axis: 'z', at: -W / 2, sign: -1 } as const;
-  const fronton = () => { const g = new THREE.Group(); g.add(polyline([new THREE.Vector2(-0.85, 0), new THREE.Vector2(0.85, 0), new THREE.Vector2(0, 0.6)], linea, true)); return g; };
-  place(capilla, ab({ w: 1.3, h: 2.6, kind: 'round', door: true }), calle, 0, 0);
-  for (const u of [-2.6, 2.6]) place(capilla, ab({ w: 0.9, h: 2.0, kind: 'round' }), calle, u, 0.8);
-  for (const u of [-2.6, 0, 2.6]) place(capilla, fronton(), calle, u, u ? 3.0 : 2.85);
-  for (const u of [-5.8, 5.8]) place(capilla, ab({ w: 0.9, h: 2.0, kind: 'round' }), calle, u, 0.8);
-  for (const u of [-5.8, -2.6, 0, 2.6, 5.8]) place(capilla, ab({ w: 0.9, h: 2.0, kind: 'round' }), { axis: 'z', at: W / 2, sign: 1 }, u, 0.8);
-  for (const x of [x0, x1]) for (const z of [-W / 2, W / 2]) {
-    const p = outlined(new THREE.BoxGeometry(0.5, ALERO, 0.5), wallMat, linea); p.position.set(x, ALERO / 2, z); capilla.add(p);
+  const CU = 6.0, { x0, x1 } = nave(c, capilla, linea, { largo: 16.1, ancho: W, alero: ALERO, cumbrera: CU, zocalo: 0.5, muro: ladrillo, techo: D.mat(0xd9958b), zocaloMat: D.mat(0xd79985) });
+  D.costillas(capilla, x0, x1, W, ALERO, CU, 0.3, 0.55);
+  const frente = { axis: 'x', at: x1, sign: 1 } as const;
+  D.panel(capilla, frente, 0, 1.3, 0.05, 2.3, madera, marron, 1, 2); D.panel(capilla, frente, 0, 1.3, 2.4, 0.5, vidrio, marron, 2, 0); // the timber double door and its fanlight
+  for (const u of [-2.6, 2.6]) { D.panel(capilla, frente, u, 0.95, 0.9, 1.6, vidrio, marron, 1, 2); D.panel(capilla, frente, u, 0.95, 2.5, 0.5, D.mat(0x7f8b94), marron, 0, 0); } // windows with a dark top light
+  { // over each opening: a flat arch of bricks on edge, then a pediment whose brick mouldings stand out round a rendered field
+    const moldura = D.mat(0xd08f7b), campo = D.mat(0xeadfd3), canto = D.mat(0xd99582);
+    const tri = (w: number, h: number, fondo: number) => new THREE.ExtrudeGeometry(new THREE.Shape([new THREE.Vector2(-w / 2, 0), new THREE.Vector2(w / 2, 0), new THREE.Vector2(0, h)]), { depth: fondo, bevelEnabled: false }).rotateY(Math.PI / 2);
+    for (const [u, w, tope] of [[-2.6, 0.95, 3.0], [0, 1.3, 2.9], [2.6, 0.95, 3.0]]) {
+      capilla.add(outlined(new THREE.BoxGeometry(0.07, 0.32, w + 0.5).translate(x1 + 0.04, tope + 0.2, u), canto, linea)); // the flat arch
+      for (let k = 1; k < 9; k++) capilla.add(polyline([V(x1 + 0.09, tope + 0.05, u - (w + 0.5) / 2 + ((w + 0.5) * k) / 9), V(x1 + 0.09, tope + 0.35, u - (w + 0.5) / 2 + ((w + 0.5) * k) / 9)], junta));
+      const y = tope + 0.62;
+      capilla.add(outlined(new THREE.BoxGeometry(0.24, 0.1, 2.1).translate(x1 + 0.12, y, u), moldura, linea)); // its sill
+      capilla.add(outlined(tri(2.0, 0.78, 0.18).translate(x1, y + 0.05, u), moldura, linea)); // the raised triangle
+      capilla.add(outlined(tri(1.45, 0.5, 0.2).translate(x1, y + 0.13, u), campo, linea)); // the paler field inside it
+    }
   }
+  for (const s of [1, -1] as const) {
+    const cara = { axis: 'z', at: (s * W) / 2, sign: s } as const;
+    for (const x of [-5, 0, 5]) { D.panel(capilla, cara, x, 0.7, 1.0, 1.9, vidrio, marron, 1, 2); }
+    D.hiladas(capilla, cara, x0 + 0.4, x1, 0.6, ALERO - 0.1, 170, junta, 6 + s, [[-5, 0.8, 1, 2.9], [0, 0.8, 1, 2.9], [5, 0.8, 1, 2.9]]);
+  }
+  D.hiladas(capilla, frente, -W / 2 + 0.5, W / 2, 0.6, CU, 200, junta, 3, [[0, 2.0, 0, 4.5], [-2.6, 2.0, 0.9, 4.2], [2.6, 2.0, 0.9, 4.2]], (u) => ALERO + (CU - ALERO) * (1 - Math.abs(u) / (W / 2)));
+  for (const x of [x0, x1]) for (const z of [-W / 2, W / 2]) { // rendered corner piers, standing a little above the eaves
+    const p = outlined(new THREE.BoxGeometry(0.55, ALERO + 0.45, 0.55), revoque, linea); p.position.set(x, (ALERO + 0.45) / 2, z); capilla.add(p);
+  }
+  for (const s of [-1, 1]) { const a = V(x1 + 0.05, ALERO - 0.08, s * (W / 2 + 0.2)), b = V(x1 + 0.05, CU + 0.05, 0), m = outlined(new THREE.BoxGeometry(0.4, 0.16, a.distanceTo(b)), revoque, linea); m.position.copy(a).add(b).multiplyScalar(0.5); m.lookAt(b); capilla.add(m); } // the rendered coping of the front gable
 
-  /* ---------- the block: neighbours (OpenStreetMap outlines, plain volumes) and streets ---------- */
-  const lineaV = c.linea();
-  for (const poly of VECINOS) {
-    const sh = new THREE.Shape(poly.map(L).map(([x, z]) => new THREE.Vector2(x, -z)));
-    world.add(outlined(new THREE.ExtrudeGeometry(sh, { depth: 3.4, bevelEnabled: false }).rotateX(-Math.PI / 2), wallMat, lineaV));
-    world.add(outlined(new THREE.ExtrudeGeometry(sh, { depth: 0.2, bevelEnabled: false }).rotateX(-Math.PI / 2).translate(0, 3.4, 0), roofMat, lineaV));
-  }
+  /* ---------- before the front: flagstones, lawn and rose bushes (photos; approximate) ---------- */
+  const predio = new THREE.Group(); world.add(predio);
+  D.paño(predio, x0, x1 + 9, W / 2, W / 2 + 7, D.plano(D.CESPED), 0.05); D.paño(predio, x1, x1 + 9, -W / 2 - 3, W / 2, D.plano(0xe5e1d8), 0.06);
+  { let q = 5; const al = () => { q = (q * 16807) % 2147483647; return q / 2147483647; }; for (let k = 0; k < 40; k++) { const x = x1 + 0.4 + al() * 8, z = -W / 2 - 2.6 + al() * (W + 2); predio.add(polyline([V(x, 0.08, z), V(x + 0.5 + al() * 0.6, 0.08, z + (al() - 0.5) * 0.8)], softLine)); } } // the joints of the flagstones
+  for (const [x, z, r] of [[x1 + 5.5, W / 2 + 1.5, 1.0], [x1 + 7, W / 2 + 2.6, 0.8], [x1 + 4.2, W / 2 + 2.8, 0.7]]) D.mata(predio, x, z, r, 0xecc3cb);
+  D.mata(predio, x1 + 0.8, 1.7, 0.4);
+
+  /* ---------- the block: neighbours (OpenStreetMap outlines, on the ground only) and streets ---------- */
+  for (const poly of VECINOS) world.add(polyline(poly.map(L).map(([x, z]) => V(x, 0.03, z)), softLine, true));
   const calles: [string, Punto[], Punto][] = [
     ['calle Rivadavia', [[-64.4, -17.6], [19.4, 67.9]], [-24, 4]],
     ['calle 25 de Mayo', [[17.2, -98.2], [-64.4, -17.6]], [-20, -48]],
@@ -69,7 +91,7 @@ export default function construir(c: Contexto): Sitio {
 
   /* ---------- what can be touched, and its texts ---------- */
   objeto({
-    id: 'capilla', tipo: 'edificio', nombre: 'Capilla Seion', linea, hits: mallas(capilla), vuelo: { target: V(0, 2.6, -W / 2), pos: V(3, 3.8, -W / 2 - 27) },
+    id: 'capilla', tipo: 'edificio', nombre: 'Capilla Seion', linea, hits: mallas(capilla), vuelo: { target: V(x1, 2.6, 0), pos: V(x1 + 18, 3.6, 7) },
     ficha: () => `<div class="kicker">Edificio</div><h1>Capilla Seion</h1>
   <dl class="datos"><dt>Congregación</dt><dd>desde 1904; antes del edificio se reunía en la chacra «Las Margaritas» de la familia Freeman, a unos 2 km</dd>
   <dt>Edificio</dt><dd>terminado en 1915 por los mismos inmigrantes galeses</dd>
@@ -77,26 +99,27 @@ export default function construir(c: Contexto): Sitio {
   <dt>Patrimonio</dt><dd>en el registro provincial de patrimonio del Chubut desde 1995</dd></dl>
   <h2>Por dentro</h2>
   <p>Una sola nave rectangular de una planta: bancos al centro con pasillos a los lados y, al frente, el sillón del predicador, una pequeña biblioteca y un armonio a pedal. Al lado, la sala para reuniones, el té y la escuela dominical, donde hoy funciona la Escuela de Gales de la Cordillera.</p>
-  <p class="ph">La planta es la de OpenStreetMap; alturas, puerta y ventanas son aproximadas, dibujadas a partir de fotos de visitantes, y la sala vecina no está en el mapa, así que no se dibujó.</p>
+  <p>El frente es un hastial de ladrillo con pilares revocados en las esquinas: una puerta de madera de dos hojas entre dos ventanas, con un frontón de ladrillo sobre cada abertura. El techo de chapa es rojo. Delante hay un patio de lajas, césped y rosales.</p>
+  <p class="ph">La planta es la de OpenStreetMap; alturas, aberturas, colores y jardín son aproximados, dibujados a partir de fotos de visitantes. En cuál de los dos hastiales está la entrada se tomó de una imagen aérea: se dibujó en el del noreste. La sala vecina no está en el mapa, así que no se dibujó.</p>
   ${FOTOS(2)}${FUENTE}`,
   });
 
   return {
     toca: 'Tocá la capilla.',
     vistas: {
-      calle: { nombre: 'Desde Rivadavia', target: V(0, 2.6, -W / 2), pos: V(3, 3.8, -W / 2 - 27) },
-      esquina: { nombre: 'En diagonal', target: V(0, 2.5, 0), pos: V(-22, 11, -24) },
+      frente: { nombre: 'Frente', target: V(x1, 2.6, 0), pos: V(x1 + 17, 3.4, 7) },
+      calle: { nombre: 'Desde Rivadavia', target: V(0, 2.6, 0), pos: V(8, 7, -W / 2 - 27) },
       manzana: { nombre: 'La manzana', target: V(0, 0, 0), pos: V(-45, 45, -55) },
       planta: { nombre: 'Planta', ...desdeArriba([0, 0], 150, sur(47)) },
     },
     relieve: { datos: terreno, eje: 47, lado: 6000 },
-    vistaInicial: 'calle',
+    vistaInicial: 'frente',
     intro: { target: V(0, 2.5, 0), pos: V(-25, 18, -30) },
     limites: { x: [-120, 120], z: [-120, 120] }, distancia: [4, 260], enfoque: { d: 18, h: 5 },
     inicio: () => `<div class="kicker">Lugar · Esquel, Chubut</div><h1>Capilla Seion</h1>
   <p>La capilla galesa de Esquel, en el centro de la ciudad. La congregación empezó en 1904 y el edificio se terminó en 1915.</p>
   <h2>Cómo se lee</h2>
-  <p>Tocá la capilla. La planta, las calles y los edificios vecinos vienen de OpenStreetMap; las alturas, la puerta y las ventanas son aproximadas. Los vecinos son volúmenes simples.</p>
+  <p>Tocá la capilla. La planta, las calles y los edificios vecinos vienen de OpenStreetMap; las alturas, las aberturas, los colores y el jardín son aproximados. Los edificios vecinos van solo como contorno en el suelo.</p>
   ${FUENTE}`,
   };
 }

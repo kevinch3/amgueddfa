@@ -8,13 +8,15 @@
 import * as THREE from 'three';
 import { desdeArriba, marco, sur, type Punto } from '../geo';
 import { nave } from '../capilla';
+import { detalles } from '../detalle';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
 
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
 
 export default function construir(c: Contexto): Sitio {
-  const { V, world, inkLine, wallMat, outlined, opening, place, senda, arbol, rotulo, mallas, objeto, FUENTES, FOTOS } = c;
+  const { V, world, inkLine, softLine, outlined, opening, place, senda, rotulo, mallas, objeto, FUENTES, FOTOS } = c;
+  const D = detalles(c), wallMat = D.mat(0xe3ab97), oscuro = D.mat(0x8a6557), junta = new THREE.LineBasicMaterial({ color: 0xba8573 }), mats = { muro: wallMat, techo: D.mat(D.CHAPA), zocaloMat: D.mat(0xd79c88) };
   const L = marco(-46.7);
   const FUENTE = FUENTES([
     `año (1896) y congregación: Wikipedia, «${A('https://es.wikipedia.org/wiki/Anexo:Capillas_galesas_en_el_valle_inferior_del_r%C3%ADo_Chubut', 'Anexo:Capillas galesas en el valle inferior del río Chubut')}»`,
@@ -26,7 +28,7 @@ export default function construir(c: Contexto): Sitio {
   const capilla = new THREE.Group(), linea = c.linea();
   world.add(capilla);
   const W = 7, ALERO = 3.6, TOPE = 6.3;
-  const { x1 } = nave(c, capilla, linea, { largo: 11, ancho: W, alero: ALERO, cumbrera: 5.2, zocalo: 0.4, vuelo: 0 });
+  const { x1 } = nave(c, capilla, linea, { largo: 11, ancho: W, alero: ALERO, cumbrera: 5.2, zocalo: 0.4, vuelo: 0, ...mats });
   { // the stepped parapet of the front: five steps a side up to a short flat top
     const n = 5, top = 0.6, dx = (W / 2 - top) / n, dy = (TOPE - ALERO) / n;
     const lado: [number, number][] = [];
@@ -41,19 +43,31 @@ export default function construir(c: Contexto): Sitio {
   }
   const ab = (spec: Parameters<typeof opening>[0]) => opening(spec, linea);
   const frente = { axis: 'x', at: x1 + 0.35, sign: 1 } as const;
-  for (const u of [-2.1, 2.1]) place(capilla, ab({ w: 1.0, h: 2.2, kind: 'rect', door: true }), frente, u, 0);
-  place(capilla, ab({ w: 0.7, h: 1.9, kind: 'rect' }), frente, 0, 1.2);
-  for (const s of [1, -1]) for (const x of [-3, 0, 3]) place(capilla, ab({ w: 0.8, h: 1.4, kind: 'rect' }), { axis: 'z', at: s * W / 2, sign: s }, s * x, 1.2);
+  for (const u of [-2.1, 2.1]) { D.panel(capilla, frente, u, 1.0, 0.05, 2.2, oscuro, linea, 0, 2); capilla.add(outlined(new THREE.BoxGeometry(0.06, 0.1, 0.3).translate(x1 + 0.4, 1.75, u * 0.45), D.mat(0x55595a), linea)); } // two dark timber doors; a small vent beside each
+  D.panel(capilla, frente, 0, 0.7, 1.4, 1.9, D.mat(0xa9bcc6), linea, 3, 4); // the tall window between them, behind its white grille
+  capilla.add(outlined(new THREE.BoxGeometry(0.05, 0.22, 0.34).translate(x1 + 0.38, 3.75, 0), c.wallMat, linea)); capilla.add(outlined(new THREE.BoxGeometry(0.05, 0.3, 0.6).translate(x1 + 0.38, 2.6, 1.6), D.mat(0xcfd0cc), linea)); // the plaques
+  D.hiladas(capilla, frente, -W / 2 + 0.3, W / 2, 0.3, ALERO + 0.4, 170, junta, 3, [[-2.1, 1.2, 0, 2.4], [2.1, 1.2, 0, 2.4], [0, 0.9, 1.3, 3.9]]);
+  for (const s of [1, -1] as const) {
+    const cara = { axis: 'z', at: (s * W) / 2, sign: s } as const;
+    for (const x of [-3, 0, 3]) D.panel(capilla, cara, x, 0.5, 1.3, 1.7, D.mat(0xa9bcc6), linea, 2, 3); // narrow barred windows down each side
+    D.hiladas(capilla, cara, -5.3, 5.5, 0.5, ALERO - 0.1, 130, junta, 5 + s, [[-3, 0.6, 1.3, 3], [0, 0.6, 1.3, 3], [3, 0.6, 1.3, 3]]);
+  }
   { // the lower wing at one side, with its own door
     const ala = new THREE.Group(); ala.position.set(x1 - 3.0, 0, -(W / 2 + 2.2)); capilla.add(ala);
-    const Q = nave(c, ala, linea, { largo: 5.4, ancho: 4.4, alero: 2.9, cumbrera: 4.0, zocalo: 0.4 });
-    place(ala, ab({ w: 0.9, h: 2.1, kind: 'rect', door: true }), { axis: 'x', at: Q.x1, sign: 1 }, 0, 0);
+    const Q = nave(c, ala, linea, { largo: 5.4, ancho: 4.4, alero: 2.9, cumbrera: 4.0, zocalo: 0.4, ...mats });
+    D.panel(ala, { axis: 'x', at: Q.x1, sign: 1 }, 0, 0.9, 0.05, 2.1, D.mat(0xcf7a70), linea, 0, 2); // its red door
   }
 
   /* ---------- around: the Treorky road (OpenStreetMap), illustrative trees ---------- */
   senda(([[179.5, 104.3], [84.3, 14.8], [-120.0, -177.9]] as Punto[]).map(L), 7, inkLine);
   { const [x, z] = L([10, -50]); const r = rotulo('camino Treorky', x, z, 2.6, true); r.position.y = 0.4; r.material.opacity = 0.7; }
-  for (let i = 0; i < 6; i++) arbol(-14 - (i % 2) * 3, -14 + i * 5.5, 6 + (i % 3));
+  const predio = new THREE.Group(); world.add(predio);
+  D.paño(predio, -16, x1 + 16, -18, 16, D.plano(0xece7dc), 0.04); // the gravel forecourt
+  D.paño(predio, -8, x1 + 0.35, 3.5, 12, D.plano(D.CESPED), 0.06);
+  D.paño(predio, x1 + 0.35, x1 + 2.3, -3.6, 3.6, D.plano(0xe6c3ae), 0.12); predio.add(outlined(new THREE.BoxGeometry(2.1, 0.12, 7.4).translate(x1 + 1.4, 0.05, 0), D.mat(0xe2dfd6), softLine)); // the tiled step before the doors
+  for (const [x, z, r] of [[x1 + 1.0, 4.4, 0.8], [x1 + 0.9, -4.3, 0.6], [x1 + 2.9, 1.2, 0.45]]) D.mata(predio, x, z, r);
+  for (let i = 0; i < 7; i++) D.copa(predio, -13 - (i % 2) * 2.5, -15 + i * 5, 1.2 + (i % 3) * 0.15, 0xbfd0b1); // tamarisks behind
+  for (const [x, z] of [[2, 13], [9, 14.5], [-5, 13.5], [x1 + 3, -13]]) D.copa(predio, x, z, 1.3, 0xbfd0b1);
 
   /* ---------- what can be touched, and its texts ---------- */
   objeto({

@@ -10,6 +10,7 @@ import * as THREE from 'three';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
 import { desdeArriba, sur } from '../geo';
+import { detalles } from '../detalle';
 import terreno from '../terrenos/molino-nant-fach.json';
 
 type EN = [number, number];
@@ -70,7 +71,7 @@ export default function construir(c: Contexto): Sitio {
   }
   // the waterwheel on the front, east of the door, under its own gable; the wooden flume feeds it from the east
   const RX = x1 - 2.35, RZ = M.W / 2 + 1.3, RY = 2.75, R = 2.4;
-  const rueda = new THREE.Group(), giro = new THREE.Group(), lineaR = c.linea();
+  const rueda = new THREE.Group(), giro = new THREE.Group(), lineaR = c.linea(), fluyen: (() => void)[] = [];
   const addR = (geo: THREE.BufferGeometry, mat: THREE.Material, g: THREE.Object3D = rueda) => { const o = outlined(geo, mat, lineaR); g.add(o); return o; };
   giro.position.set(RX, RY, RZ); rueda.add(giro); world.add(rueda);
   {
@@ -106,6 +107,10 @@ export default function construir(c: Contexto): Sitio {
     const cauce = (pts: [number, number][]) => { for (const d of [-0.5, 0.5]) world.add(polyline(pts.map(([x, z]) => V(x + d * 0.3, 0.05, z + d)), new THREE.LineBasicMaterial({ color: 0x7fa3ad }))); };
     cauce([[RX, RZ], [RX - 2, RZ + 5], [RX - 8, RZ + 11], [RX - 18, RZ + 16], [RX - 32, RZ + 19], [RX - 50, RZ + 26]]);
     cauce([[x1 + 15, RZ], [x1 + 24, RZ - 2], [x1 + 36, RZ - 8], [x1 + 52, RZ - 12], [x1 + 70, RZ - 20]]);
+    const DT = detalles(c), azul = { color: 0x7fa3ad, fuerza: 0.55, paso: 5 };
+    fluyen.push(DT.corriente(world, [[x1 + 70, RZ - 20], [x1 + 52, RZ - 12], [x1 + 36, RZ - 8], [x1 + 24, RZ - 2], [x1 + 15, RZ]], 0.7, azul)); // towards the flume
+    fluyen.push(DT.corriente(world, [[RX, RZ], [RX - 2, RZ + 5], [RX - 8, RZ + 11], [RX - 18, RZ + 16], [RX - 32, RZ + 19], [RX - 50, RZ + 26]], 0.7, azul)); // and away downhill
+    fluyen.push(DT.corriente(rueda, [[x1 + 15, RZ], [RX + 0.5, RZ]], 0.4, { y: RY + R + 0.56, paso: 3, largo: 0.5 })); // along the flume
   }
   { // lupins in front, purple in summer (illustrative)
     const lila = new THREE.LineBasicMaterial({ color: 0x8d7bb5 });
@@ -158,7 +163,7 @@ export default function construir(c: Contexto): Sitio {
     vistaInicial: 'frente',
     intro: { target: V(0, 3, 0), pos: V(35, 22, 45) },
     limites: { x: [-120, 160], z: [-240, 120] }, distancia: [6, 300], enfoque: { d: 22, h: 10 },
-    animar: () => { giro.rotation.z -= 0.0025; },
+    animar: () => { giro.rotation.z -= 0.0025; for (const f of fluyen) f(); },
     inicio: () => `<div class="kicker">Lugar · cerca de Trevelin, Chubut</div><h1>Molino Harinero Nant Fach</h1>
   <p>Un museo en el km 56 de la ruta 259, a 22 km de Trevelin, dentro de una reproducción de los viejos molinos harineros de la zona, construida por Mervyn Evans. Trevelin —en galés Trefelin, «pueblo del molino»— toma su nombre del molino harinero de John Daniel Evans, el de la Compañía Andes (la Wikipedia en inglés fecha en 1891 su primer molino; la española, en 1918 el de la Compañía Andes). La molienda decayó desde 1949, cuando el gobierno nacional declaró que la región no era apta para el trigo y las tierras pasaron a la cría de ganado.</p>
   <h2>Cómo se lee</h2>

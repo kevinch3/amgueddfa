@@ -17,6 +17,7 @@ export const CARGAR: Record<string, () => Promise<{ default: Construir }>> = {
   'capilla-salem-la-angostura': () => import('./sitios/capilla-salem-la-angostura'),
   'capilla-bethlehem': () => import('./sitios/capilla-bethlehem'),
   'capilla-ebenezer': () => import('./sitios/capilla-ebenezer'),
+  'cementerio-gaiman': () => import('./sitios/cementerio-gaiman'),
   'cementerio-tir-halen': () => import('./sitios/cementerio-tir-halen'),
   'capilla-vieja-gaiman': () => import('./sitios/capilla-vieja-gaiman'),
   'capilla-bethel-trevelin': () => import('./sitios/capilla-bethel-trevelin'),

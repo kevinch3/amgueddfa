@@ -9,6 +9,7 @@ import * as THREE from 'three';
 import { marco, desdeArriba, sur } from '../geo';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
+import terreno from '../terrenos/capilla-bethel-trevelin.json';
 
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
 
@@ -16,6 +17,7 @@ export default function construir(c: Contexto): Sitio {
   const { V, world, inkLine, softLine, wallMat, roofMat, baseMat, outlined, polyline, SL, ext, house, chevron, opening, plaque, place, senda, rotulo, arbol, mallas, objeto, FUENTES, FOTOS } = c;
   const aLocal = marco(49.4, [3.19, -2.73]);
   const FUENTE = FUENTES([
+    `relieve: ${A('https://registry.opendata.aws/terrain-tiles/', 'Terrain Tiles')} (AWS Open Data; SRTM y otras fuentes públicas), unos 30 m de detalle`,
     `Wikipedia en español, «${A('https://es.wikipedia.org/wiki/Capilla_Bethel_(Trevelin)', 'Capilla Bethel (Trevelin)')}» (CC BY-SA 4.0), resumido`,
     `planta y predio: ${A('https://www.openstreetmap.org/way/1194044943', 'OpenStreetMap')} (ODbL)`,
     `formas: fotos de Wikimedia Commons, ${A('https://commons.wikimedia.org/wiki/File:Capilla_galesa.jpg', '2014')} (CC BY-SA 3.0) y ${A('https://commons.wikimedia.org/wiki/File:Capel_Bethel_Trevelin_ca.1915.jpg', 'hacia 1915')} (dominio público)`,
@@ -105,6 +107,7 @@ export default function construir(c: Contexto): Sitio {
       lateral: { nombre: 'Lateral', target: V(0, 3, 0), pos: V(-4, 8, 34) },
       planta: { nombre: 'Planta', ...desdeArriba([(pcx) / 2, (pcz) / 2], 205, sur(49.4)) },
     },
+    relieve: { datos: terreno, eje: 49.4, d: [3.19, -2.73], lado: 8000 },
     vistaInicial: 'frente',
     intro: { target: V(0, 4, 0), pos: V(70, 18, 40) },
     limites: { x: [-90, 130], z: [-90, 110] }, distancia: [10, 210], enfoque: { d: 20, h: 18 },

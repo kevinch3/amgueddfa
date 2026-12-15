@@ -17,6 +17,12 @@ export function marco(eje: number, [dx, dz]: Punto = [0, 0]): (p: Punto) => Punt
   return ([E, N]) => [E * c + N * s + dx, E * s - N * c + dz];
 }
 
+/** The inverse of `marco(eje, d)`: a local point back to metres East and North. (The turn is its own inverse.) */
+export function aEN(eje: number, [dx, dz]: Punto = [0, 0]): (p: Punto) => Punto {
+  const a = (eje * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a);
+  return ([x, z]) => { const u = x - dx, v = z - dz; return [u * c + v * s, u * s - v * c]; };
+}
+
 /** South, as a unit direction in the local frame of `marco(eje)` (for a frame with x = East and z = South, eje = 0). */
 export function sur(eje = 0): Punto {
   const a = (eje * Math.PI) / 180;
@@ -123,4 +129,50 @@ export function curvas(t: Terreno, nivel: number): [Punto, Punto][] {
     }
   }
   return out;
+}
+
+/** Distance from `p` to the polygon: 0 inside, else to its nearest edge. */
+export function distanciaA(p: Punto, poly: readonly Punto[]): number {
+  if (inside(p, poly)) return 0;
+  let d = Infinity;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [ax, az] = poly[j], [bx, bz] = poly[i], dx = bx - ax, dz = bz - az;
+    const t = Math.max(0, Math.min(1, ((p[0] - ax) * dx + (p[1] - az) * dz) / (dx * dx + dz * dz || 1)));
+    d = Math.min(d, Math.hypot(p[0] - ax - t * dx, p[1] - az - t * dz));
+  }
+  return d;
+}
+
+/** A height `h` eased to 0 near a levelled pad: 0 at distance 0, `h` from `margen` on, smoothly in between. */
+export function mezcla(h: number, d: number, margen: number): number {
+  if (d <= 0) return 0;
+  if (d >= margen) return h;
+  const t = d / margen;
+  return h * t * t * (3 - 2 * t);
+}
+
+/** Where a site sits on a height grid, and the ground it levels. */
+export interface Asiento {
+  /** The site's frame, as given to `marco`. */
+  eje: number;
+  d?: Punto;
+  /** The grid's centre in metres East and North of the site's origin (when the grid was fetched elsewhere). */
+  centro?: Punto;
+  /** The levelled ground (buildings, a cemetery): polygons in the local frame, and how far it blends back to the real ground. */
+  plataformas?: readonly (readonly Punto[])[];
+  margen?: number;
+}
+
+/** Ground height at a local point, relative to the ground at the site's origin, levelled on the pad. */
+export function relieveLocal(t: Terreno, a: Asiento): (x: number, z: number) => number {
+  const aGrid = aEN(a.eje, a.d), [ce, cn] = a.centro ?? [0, 0];
+  const h0 = alturaEn(t, -ce, -cn), margen = a.margen ?? 15;
+  return (x, z) => {
+    const [e, n] = aGrid([x, z]);
+    const h = alturaEn(t, e - ce, n - cn) - h0;
+    if (!a.plataformas?.length) return h;
+    let d = Infinity;
+    for (const p of a.plataformas) d = Math.min(d, distanciaA([x, z], p));
+    return mezcla(h, d, margen);
+  };
 }

@@ -9,6 +9,7 @@ import * as THREE from 'three';
 import { marco, desdeArriba, sur } from '../geo';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
+import terreno from '../terrenos/primera-casa-gaiman.json';
 
 type EN = [number, number];
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
@@ -17,6 +18,7 @@ export default function construir(c: Contexto): Sitio {
   const { V, world, inkLine, softLine, wallMat, roofMat, baseMat, outlined, polyline, ext, house, chevron, opening, place, senda, rotulo, arbol, mallas, objeto, FUENTES, FOTOS } = c;
   const L = marco(17, [-1.88, 3.77]);
   const FUENTE = FUENTES([
+    `relieve: ${A('https://registry.opendata.aws/terrain-tiles/', 'Terrain Tiles')} (AWS Open Data; SRTM y otras fuentes públicas), unos 30 m de detalle`,
     `Wikipedia en español, «${A('https://es.wikipedia.org/wiki/Gaiman', 'Gaiman')}» (CC BY-SA 4.0), resumido`,
     `planta, entorno y uso como museo: ${A('https://www.openstreetmap.org/way/1080827243', 'OpenStreetMap')} (ODbL)`,
   ]);
@@ -89,6 +91,7 @@ export default function construir(c: Contexto): Sitio {
       costado: { nombre: 'Costado', target: V(0, 1.6, 0), pos: V(22, 6, 6) },
       planta: { nombre: 'Planta', ...desdeArriba([4, -4], 120, sur(17)) },
     },
+    relieve: { datos: terreno, eje: 17, d: [-1.88, 3.77], lado: 900 },
     vistaInicial: 'frente',
     intro: { target: V(0, 2, 0), pos: V(30, 12, 40) },
     limites: { x: [-60, 60], z: [-50, 70] }, distancia: [8, 150], enfoque: { d: 15, h: 12 },

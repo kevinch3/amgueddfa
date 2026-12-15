@@ -49,6 +49,21 @@ export interface Objeto {
   vuelo?: Toma;
 }
 
+/** Real ground under a place (relieve.ts): a grid from scripts/lugares_terreno.py and where the place sits on it. */
+export interface Relieve {
+  datos: { lado: number; paso: number; alturas: number[][] };
+  /** The place's frame, as given to `marco` (0 when x = East and z = South). */
+  eje: number;
+  d?: Punto;
+  /** The grid's centre in metres East and North of the place's origin, when they differ. */
+  centro?: Punto;
+  /** Width of the ground block, metres (the grid must reach its corners after the frame's turn). */
+  lado: number;
+  /** How far the pads under buildings blend back to the real ground (12 m), and the contour step. */
+  margen?: number;
+  curvas?: number;
+}
+
 export interface Sitio {
   vistas: Record<string, Vista>;
   vistaInicial: string;
@@ -65,6 +80,8 @@ export interface Sitio {
   cementerio?: Cementerio;
   /** The panel's HTML when nothing is chosen. */
   inicio: () => string;
+  /** Real ground; without it the place stands on flat paper. */
+  relieve?: Relieve;
   /** Called once a frame (the Moriah flags turn to face the camera). */
   animar?: () => void;
 }

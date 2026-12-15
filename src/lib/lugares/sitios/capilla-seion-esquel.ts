@@ -9,6 +9,7 @@ import { desdeArriba, marco, sur, type Punto } from '../geo';
 import { nave } from '../capilla';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
+import terreno from '../terrenos/capilla-seion-esquel.json';
 
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
 
@@ -27,6 +28,7 @@ export default function construir(c: Contexto): Sitio {
   const { V, world, inkLine, wallMat, roofMat, outlined, polyline, opening, place, senda, rotulo, mallas, objeto, FUENTES, FOTOS } = c;
   const L = marco(47);
   const FUENTE = FUENTES([
+    `relieve: ${A('https://registry.opendata.aws/terrain-tiles/', 'Terrain Tiles')} (AWS Open Data; SRTM y otras fuentes públicas), unos 30 m de detalle`,
     `historia, materiales e interior: ${A('https://www.infoturchubut.ar/capilla-seion-en-esquel/', 'Infotur Chubut, «Capilla Seion en Esquel»')} y ${A('https://www.red43.com.ar/nota/2026-7-28-12-25-35-28-de-julio-la-capilla-seion-un-simbolo-de-la-historia-galesa-que-permanece-en-esquel', 'Red43 (2026)')}, resumidos`,
     `planta, calles y edificios vecinos: ${A('https://www.openstreetmap.org/way/838259365', 'OpenStreetMap')} (ODbL)`,
   ]);
@@ -87,6 +89,7 @@ export default function construir(c: Contexto): Sitio {
       manzana: { nombre: 'La manzana', target: V(0, 0, 0), pos: V(-45, 45, -55) },
       planta: { nombre: 'Planta', ...desdeArriba([0, 0], 150, sur(47)) },
     },
+    relieve: { datos: terreno, eje: 47, lado: 6000 },
     vistaInicial: 'calle',
     intro: { target: V(0, 2.5, 0), pos: V(-25, 18, -30) },
     limites: { x: [-120, 120], z: [-120, 120] }, distancia: [4, 260], enfoque: { d: 18, h: 5 },

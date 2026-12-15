@@ -9,6 +9,7 @@ import * as THREE from 'three';
 import { marco, desdeArriba } from '../geo';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
+import terreno from '../terrenos/cementerio-tir-halen.json';
 
 const GATE_Z = -3, GATE_W = 3.6;
 
@@ -17,6 +18,7 @@ export default function construir(c: Contexto): Sitio {
   const aLocal = marco(109.45);
   const P = ([[-95.7, 66.6], [34.6, 108.4], [96.4, -66.6], [-32.5, -117.6]] as [number, number][]).map(aLocal);
   const FUENTE = FUENTES([
+    `relieve: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a> (AWS Open Data; SRTM y otras fuentes públicas), unos 30 m de detalle`,
     'Wikipedia en español, «<a href="https://es.wikipedia.org/wiki/Tyr_Halen" target="_blank" rel="noopener">Tyr Halen</a>» y «<a href="https://es.wikipedia.org/wiki/Veintiocho_de_Julio" target="_blank" rel="noopener">Veintiocho de Julio</a>» (CC BY-SA 4.0), resumidos',
     'contorno: <a href="https://www.openstreetmap.org/way/442751481" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL)',
     'M. Pelegrin y C. Forgione, «Patrimonio fúnebre vivencial de cementerios galeses del valle inferior del Chubut», <i>Anuario de Investigación USAL</i> 3 (2016)',
@@ -133,6 +135,7 @@ export default function construir(c: Contexto): Sitio {
       cementerio: { nombre: 'Cementerio', target: V(-5, 0, -5), pos: V(-215, 150, -165) },
       planta: { nombre: 'Planta', ...desdeArriba([-3, 0], 430, [1, 0]) }, // from above, the entrance at the bottom
     },
+    relieve: { datos: terreno, eje: 109.45, lado: 1000 },
     vistaInicial: 'entrada',
     intro: { target: V(88, 3, 6), pos: V(175, 14, 70) },
     limites: { x: [-110, 125], z: [-95, 95] }, distancia: [12, 480], enfoque: { d: 30, h: 34 },

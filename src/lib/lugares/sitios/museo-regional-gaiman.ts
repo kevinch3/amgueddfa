@@ -10,6 +10,7 @@ import * as THREE from 'three';
 import { marco, desdeArriba, sur } from '../geo';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
+import terreno from '../terrenos/museo-regional-gaiman.json';
 
 type EN = [number, number];
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
@@ -18,6 +19,7 @@ export default function construir(c: Contexto): Sitio {
   const { V, world, inkLine, softLine, wallMat, roofMat, baseMat, outlined, polyline, ext, house, chevron, opening, place, senda, rotulo, arbol, mallas, objeto, FUENTES, FOTOS } = c;
   const L = marco(14.1, [0, 0]);
   const FUENTE = FUENTES([
+    `relieve: ${A('https://registry.opendata.aws/terrain-tiles/', 'Terrain Tiles')} (AWS Open Data; SRTM y otras fuentes públicas), unos 30 m de detalle`,
     `Wikipedia en español, «${A('https://es.wikipedia.org/wiki/Museo_hist%C3%B3rico_regional_de_Gaiman', 'Museo histórico regional de Gaiman')}» (CC BY-SA 4.0), resumido`,
     `ubicación, calle y edificios vecinos: ${A('https://www.openstreetmap.org/node/2557858598', 'OpenStreetMap')} (ODbL)`,
     `forma del edificio: ${A('https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n-Gaiman-FCGR.jpg', 'foto de Gustavo9089 en Wikimedia Commons')} (CC BY-SA 3.0)`,
@@ -95,6 +97,7 @@ export default function construir(c: Contexto): Sitio {
       conjunto: { nombre: 'Con el galpón', target: V(-20, 1, 0), pos: V(25, 35, -60) },
       planta: { nombre: 'Planta', ...desdeArriba([-15, 10], 160, sur(14.1)) },
     },
+    relieve: { datos: terreno, eje: 14.1, lado: 900 },
     vistaInicial: 'frente',
     intro: { target: V(-10, 2, 0), pos: V(40, 35, -70) },
     limites: { x: [-120, 120], z: [-60, 140] }, distancia: [6, 300], enfoque: { d: 20, h: 9 },

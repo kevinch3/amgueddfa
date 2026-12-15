@@ -9,6 +9,7 @@ import * as THREE from 'three';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
 import { desdeArriba, sur } from '../geo';
+import terreno from '../terrenos/molino-nant-fach.json';
 
 type EN = [number, number];
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
@@ -19,6 +20,7 @@ export default function construir(c: Contexto): Sitio {
   const FUENTE = FUENTES([
     `Wikipedia en español, «${A('https://es.wikipedia.org/wiki/Molino_Harinero_Nant_Fach', 'Molino Harinero Nant Fach')}», y en inglés, «${A('https://en.wikipedia.org/wiki/Trevelin', 'Trevelin')}» (CC BY-SA 4.0), resumidos`,
     `ubicación, camino y senderos: ${A('https://www.openstreetmap.org/node/4079321498', 'OpenStreetMap')} (ODbL)`,
+    `relieve: ${A('https://registry.opendata.aws/terrain-tiles/', 'Terrain Tiles')} (AWS Open Data; SRTM y otras fuentes públicas), unos 30 m de detalle`,
   ]);
 
   /* ---------- the mill: log walls on a raised base, a steep roof, a front cross-gable ---------- */
@@ -92,6 +94,7 @@ export default function construir(c: Contexto): Sitio {
       rueda: { nombre: 'La rueda', target: V(x1 + 0.9, 2.6, 0.6), pos: V(x1 + 12, 4, 8) },
       planta: { nombre: 'Planta', ...desdeArriba([10, -10], 160, sur()) },
     },
+    relieve: { datos: terreno, eje: 0, lado: 1200 },
     vistaInicial: 'frente',
     intro: { target: V(0, 3, 0), pos: V(35, 22, 45) },
     limites: { x: [-120, 160], z: [-240, 120] }, distancia: [6, 300], enfoque: { d: 22, h: 10 },

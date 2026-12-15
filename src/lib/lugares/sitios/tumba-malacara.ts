@@ -8,6 +8,7 @@ import * as THREE from 'three';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
 import { desdeArriba, sur } from '../geo';
+import terreno from '../terrenos/tumba-malacara.json';
 
 type EN = [number, number];
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
@@ -16,6 +17,7 @@ const L = ([e, n]: EN): [number, number] => [e, -n];
 export default function construir(c: Contexto): Sitio {
   const { V, world, inkLine, softLine, wallMat, roofMat, baseMat, outlined, polyline, senda, rotulo, arbol, mallas, objeto, FUENTES, FOTOS } = c;
   const FUENTE = FUENTES([
+    `relieve: ${A('https://registry.opendata.aws/terrain-tiles/', 'Terrain Tiles')} (AWS Open Data; SRTM y otras fuentes públicas), unos 30 m de detalle`,
     `Wikipedia en español, «${A('https://es.wikipedia.org/wiki/Malacara_(caballo)', 'Malacara (caballo)')}» (CC BY-SA 4.0), resumido`,
     `ubicación, inscripción, museo y entorno: ${A('https://www.openstreetmap.org/node/1684103937', 'OpenStreetMap')} (ODbL)`,
   ]);
@@ -95,6 +97,7 @@ export default function construir(c: Contexto): Sitio {
       jardin: { nombre: 'El jardín', target: V(-18, 1, -6), pos: V(14, 18, 30) },
       planta: { nombre: 'Planta', ...desdeArriba([-20, -5], 150, sur()) },
     },
+    relieve: { datos: terreno, eje: 0, lado: 1000 },
     vistaInicial: 'tumba',
     intro: { target: V(-10, 1, -5), pos: V(25, 30, 45) },
     limites: { x: [-140, 120], z: [-140, 120] }, distancia: [3, 260], enfoque: { d: 8, h: 5 },

@@ -11,6 +11,7 @@ import { marco, type Punto, desdeArriba, sur } from '../geo';
 import { nave } from '../capilla';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
+import terreno from '../terrenos/capilla-carmel.json';
 
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
 
@@ -18,6 +19,7 @@ export default function construir(c: Contexto): Sitio {
   const { V, world, inkLine, softLine, polyline, senda, rotulo, mallas, objeto, FUENTES } = c;
   const L = marco(28.3);
   const FUENTE = FUENTES([
+    `relieve: ${A('https://registry.opendata.aws/terrain-tiles/', 'Terrain Tiles')} (AWS Open Data; SRTM y otras fuentes públicas), unos 30 m de detalle`,
     `Wikipedia en español, «${A('https://es.wikipedia.org/wiki/Dolavon', 'Dolavon')}», apartados de capillas y de norias (CC BY-SA 4.0), resumido`,
     `ubicación aproximada: Mapa Interactivo Cultural, cotejado con imagen aérea`,
     `canal, calles y vía: ${A('https://www.openstreetmap.org/way/836260825', 'OpenStreetMap')} (ODbL)`,
@@ -70,6 +72,7 @@ export default function construir(c: Contexto): Sitio {
       pueblo: { nombre: 'En el pueblo', target: V(0, 0, 0), pos: V(-70, 60, 90) },
       planta: { nombre: 'Planta', ...desdeArriba([0, 0], 200, sur(28.3)) },
     },
+    relieve: { datos: terreno, eje: 28.3, lado: 900 },
     vistaInicial: 'canal',
     intro: { target: V(0, 3, -8), pos: V(-35, 25, 40) },
     limites: { x: [-150, 150], z: [-150, 150] }, distancia: [5, 320], enfoque: { d: 22, h: 7 },

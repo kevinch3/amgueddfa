@@ -54,8 +54,8 @@ export interface Sitio {
   vistaInicial: string;
   /** Where the opening glide starts (it ends at the first view). */
   intro: Toma;
-  /** How far the camera's target may wander, and the zoom limits. */
-  limites: { x: [number, number]; z: [number, number] };
+  /** How far the camera's target may wander (y defaults to [0, 4]: raise it for places on high ground), and the zoom limits. */
+  limites: { x: [number, number]; z: [number, number]; y?: [number, number] };
   distancia: [number, number];
   /** Camera distance and height when it flies to a square. */
   enfoque: { d: number; h: number };

@@ -151,7 +151,7 @@ export function montar(stage: HTMLElement, panel: HTMLElement, construir: Constr
   });
   controls.addEventListener('change', () => {
     const t = controls.target;
-    t.x = THREE.MathUtils.clamp(t.x, ...LIM.x); t.z = THREE.MathUtils.clamp(t.z, ...LIM.z); t.y = THREE.MathUtils.clamp(t.y, 0, 4);
+    t.x = THREE.MathUtils.clamp(t.x, ...LIM.x); t.z = THREE.MathUtils.clamp(t.z, ...LIM.z); t.y = THREE.MathUtils.clamp(t.y, ...(LIM.y ?? [0, 4]));
   });
   type Vuelo = { curva?: (t: number) => number; t0: number; dur: number; fromT: THREE.Vector3; fromP: THREE.Vector3; toT: THREE.Vector3; toP: THREE.Vector3 };
   let vuelo: Vuelo | null = null, vistaActual = sitio.vistaInicial;

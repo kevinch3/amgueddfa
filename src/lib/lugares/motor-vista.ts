@@ -25,7 +25,7 @@ export function montar(stage: HTMLElement, panel: HTMLElement, construir: Constr
   const sitio = construir(ctx);
   if (sitio.relieve) { // a place with real ground gets a view of the whole block, and room to zoom out to it
     const L = sitio.relieve.lado;
-    sitio.vistas.relieve = { nombre: 'Relieve', target: V(0, 0, 0), pos: V(L * 0.42, L * 0.36, L * 0.56) };
+    if (!sitio.relieve.sinVista) sitio.vistas.relieve = { nombre: 'Relieve', target: V(0, 0, 0), pos: V(L * 0.42, L * 0.36, L * 0.56) };
     sitio.distancia = [sitio.distancia[0], Math.max(sitio.distancia[1], L * 1.1)];
     const lim = sitio.limites, m = L / 2;
     sitio.limites = { ...lim, x: [Math.min(lim.x[0], -m), Math.max(lim.x[1], m)], z: [Math.min(lim.z[0], -m), Math.max(lim.z[1], m)] };

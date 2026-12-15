@@ -11,6 +11,7 @@ import { desdeArriba, marco, sur, type Punto } from '../geo';
 import { nave } from '../capilla';
 import { detalles } from '../detalle';
 import type { Contexto } from '../motor-escena';
+import terreno from '../terrenos/capilla-berwyn.json';
 import type { Sitio } from '../tipos';
 
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
@@ -23,6 +24,7 @@ export default function construir(c: Contexto): Sitio {
     `año y congregación: Wikipedia, «${A('https://es.wikipedia.org/wiki/Anexo:Capillas_galesas_en_el_valle_inferior_del_r%C3%ADo_Chubut', 'Anexo:Capillas galesas en el valle inferior del río Chubut')}»`,
     `ubicación, calles y río: ${A('https://www.openstreetmap.org/node/4758901421', 'OpenStreetMap')} (ODbL)`,
     `forma: ${A('https://commons.wikimedia.org/wiki/File:Capel_Berwyn,_Rawson_(1895).jpg', 'foto de 1895')} y ${A('https://commons.wikimedia.org/wiki/File:Capel_Berwin,_Rawson.jpg', 'otra foto antigua')} en Wikimedia Commons (dominio público, autores desconocidos)`,
+    `relieve: ${A('https://registry.opendata.aws/terrain-tiles/', 'Terrain Tiles')} (AWS Open Data; SRTM y otras fuentes públicas), unos 30 m de detalle`,
   ]);
 
   /* ---------- the chapel: about 9 × 7 m, whitewashed, a green iron gable roof ---------- */
@@ -43,7 +45,7 @@ export default function construir(c: Contexto): Sitio {
   predio.add(outlined(new THREE.CylinderGeometry(0.06, 0.08, 6.5, 6).translate(x1 + 2.2, 3.25, 2.4), D.mat(0x6fa3a8), softLine)); // the flag mast
   predio.add(outlined(new THREE.BoxGeometry(6.5, 2.3, 0.2).translate(x1 + 1.5, 1.15, -W / 2 - 1.6), D.mat(0xa9c8e2), softLine)); // the wall painted with the sea and a ship
   for (const [x, z, r] of [[x1 + 1.2, -2.2, 0.8], [x1 + 1.6, 3.4, 0.6], [x1 + 3.5, -2.8, 0.55]]) D.mata(predio, x, z, r);
-  D.copa(predio, x1 + 4.5, 6.5, 1.5); D.copa(predio, x0 - 2, -7, 1.3);
+  D.copa(predio, x1 + 5, 7.5, 0.7); D.copa(predio, x0 - 2, -7, 0.8);
 
   /* ---------- around: the block's streets and the river (OpenStreetMap) ---------- */
   const calles: [string, Punto[], Punto | null][] = [
@@ -83,12 +85,13 @@ export default function construir(c: Contexto): Sitio {
       planta: { nombre: 'Planta', ...desdeArriba([-30, 0], 170, sur(180)) },
     },
     vistaInicial: 'frente',
+    relieve: { datos: terreno, eje: 180, lado: 900, curvas: 1, sinVista: true },
     intro: { target: V(0, 2, 0), pos: V(30, 18, 28) },
     limites: { x: [-150, 160], z: [-160, 140] }, distancia: [4, 320], enfoque: { d: 16, h: 5 },
     inicio: () => `<div class="kicker">Lugar · Rawson, Chubut</div><h1>Capilla Berwyn</h1>
   <p>Capilla galesa de Rawson, la primera población de la colonia, construida en 1881. La vista la muestra como está hoy: blanca, con techo y aberturas verdes.</p>
   <h2>Cómo se lee</h2>
-  <p>Tocá la capilla. El volumen sigue una foto de 1895 de Wikimedia Commons; los colores y lo que la rodea, fotos recientes; el punto, las calles y el río vienen de OpenStreetMap. Medidas y orientación aproximadas.</p>
+  <p>Tocá la capilla. El volumen sigue una foto de 1895 de Wikimedia Commons; los colores y lo que la rodea, fotos recientes; el punto, las calles y el río vienen de OpenStreetMap. El terreno sale de datos abiertos de relieve, con una curva de nivel por metro: la capilla está en la loma, sobre el río. Medidas y orientación aproximadas.</p>
   ${FUENTE}`,
   };
 }

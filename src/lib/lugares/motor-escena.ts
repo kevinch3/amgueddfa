@@ -10,7 +10,7 @@ import * as THREE from 'three';
 import type { Objeto } from './tipos';
 
 export const COLOR = {
-  INK: 0x22282b, PAPER: 0xf3efe6, FILL: 0xfdfcf8, ROOF: 0xebe6da, BASE: 0xe4dfd4, GLASS: 0xe6dfd1, DOOR: 0xb59c84,
+  INK: 0x22282b, PAPER: 0xf3efe6, FILL: 0xfdfcf8, ROOF: 0xebe6da, BASE: 0xe4dfd4, GLASS: 0xa9bcc6, DOOR: 0xb59c84,
   RULE: 0xcfc7b5, GOLD: 0xc9a04a, GOLD_DK: 0x9a7a2e, HI: 0xa14f33,
 } as const;
 

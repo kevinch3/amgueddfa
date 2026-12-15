@@ -21,10 +21,15 @@ export interface Nave {
   zocalo?: number;
   /** Roof overhang. */
   vuelo?: number;
+  /** Materials for the walls, the roof and the plinth; the engine's plain ones by default. */
+  muro?: THREE.Material;
+  techo?: THREE.Material;
+  zocaloMat?: THREE.Material;
 }
 
 export function nave(c: Contexto, grupo: THREE.Group, linea: THREE.LineBasicMaterial, n: Nave) {
-  const { V, wallMat, roofMat, baseMat, outlined, SL } = c;
+  const { V, outlined, SL } = c;
+  const wallMat = n.muro ?? c.wallMat, roofMat = n.techo ?? c.roofMat, baseMat = n.zocaloMat ?? c.baseMat;
   const { largo: L, ancho: W, alero } = n;
   const cumbrera = n.cumbrera ?? alero + (SL * W) / 2;
   const [e0, e1] = n.extremos ?? ['hastial', 'hastial'];

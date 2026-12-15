@@ -3,6 +3,7 @@ import type { Construir } from './motor-vista';
 
 export const CARGAR: Record<string, () => Promise<{ default: Construir }>> = {
   'capilla-moriah': () => import('./sitios/capilla-moriah'),
+  'capilla-seion-bryn-gwyn': () => import('./sitios/capilla-seion-bryn-gwyn'),
   'cementerio-tir-halen': () => import('./sitios/cementerio-tir-halen'),
   'capilla-vieja-gaiman': () => import('./sitios/capilla-vieja-gaiman'),
   'capilla-bethel-trevelin': () => import('./sitios/capilla-bethel-trevelin'),

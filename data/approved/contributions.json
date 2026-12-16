@@ -911,6 +911,19 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "15e480f2-3083-4578-b0ba-4ef46b98956e",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": 1954,
+    "item_id": "33852639b1be",
+    "payload": {
+      "year": 1954
+    },
+    "created_at": "2026-12-16T19:44:04.042569+00:00",
+    "reviewed_at": "2026-12-16T19:44:04.042569+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "15efb223-c11a-4a43-86b1-4129506eb527",
     "type": "fact",
     "coleccion": "chubut",

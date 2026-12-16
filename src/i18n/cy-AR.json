@@ -1153,7 +1153,8 @@
     },
     "corregida_por": "Cywirwyd gan {nombres}",
     "correcciones_de": "Cywiriadau gan {nombres}",
-    "como_se_produce": "Sut mae'r testun yma'n cael ei greu"
+    "como_se_produce": "Sut mae'r testun yma'n cael ei greu",
+    "abrir_video": "Agor y fideo"
   },
   "editor": {
     "editar": "Golygu'r trawsgrifiad",

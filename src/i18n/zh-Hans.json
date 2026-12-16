@@ -1153,7 +1153,8 @@
     },
     "corregida_por": "由 {nombres} 更正",
     "correcciones_de": "更正者：{nombres}",
-    "como_se_produce": "此文本是如何生成的"
+    "como_se_produce": "此文本是如何生成的",
+    "abrir_video": "打开视频"
   },
   "editor": {
     "editar": "编辑文字稿",

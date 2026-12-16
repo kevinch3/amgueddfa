@@ -94,4 +94,6 @@ public.
   transcriptions.
 - `video-lyrics` — adding the lyrics of a sung piece to a video transcript.
 - `video-visual` — what videos show (on-screen text, scenes), clip → competition links.
+- `lugares-models` — building or correcting a place's 3D view in Lugares (`/lugares/`), and keeping
+  `docs/lugares-modelos.md` current.
 - `youtube-eisteddfod-harvest` — finding Patagonian eisteddfod videos on YouTube.

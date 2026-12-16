@@ -61,6 +61,86 @@
 "formato": "video"
 },
 {
+"id": "10b42644d4ea",
+"coleccion": "chubut",
+"fecha": {
+"year": 2006,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Coro de la Escuela de Música de Gaiman, competencia coral (noche)",
+"channel": "Raúl Horacio Comes",
+"date": "2006-10-28",
+"tipo": "video",
+"formato": "video",
+"src": {
+"tipo": "propio",
+"duracion": 329
+},
+"derechos": "© Raúl Horacio Comes; reproducida con permiso del autor"
+},
+{
+"id": "1d5357afefe1",
+"coleccion": "chubut",
+"fecha": {
+"year": 2006,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Competencia 74, coro: Coro Universitario",
+"channel": "Raúl Horacio Comes",
+"date": "2006-10-28",
+"tipo": "video",
+"formato": "video",
+"src": {
+"tipo": "propio",
+"duracion": 117
+},
+"derechos": "© Raúl Horacio Comes; reproducida con permiso del autor"
+},
+{
+"id": "25936c21a2ee",
+"coleccion": "chubut",
+"fecha": {
+"year": 2006,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "«La que se queda», huayno de Chacho Echenique",
+"channel": "Raúl Horacio Comes",
+"date": "2006-10-28",
+"tipo": "video",
+"formato": "video",
+"src": {
+"tipo": "propio",
+"duracion": 233
+},
+"derechos": "© Raúl Horacio Comes; reproducida con permiso del autor"
+},
+{
+"id": "70e0de294835",
+"coleccion": "chubut",
+"fecha": {
+"year": 2006,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Coro mixto, competencia coral (noche), 6 de 6",
+"channel": "Raúl Horacio Comes",
+"date": "2006-10-28",
+"tipo": "video",
+"formato": "video",
+"src": {
+"tipo": "propio",
+"duracion": 190
+},
+"derechos": "© Raúl Horacio Comes; reproducida con permiso del autor"
+},
+{
 "id": "NT5jcxhOrSA",
 "coleccion": "chubut",
 "fecha": {
@@ -74,6 +154,86 @@
 "date": "2008-10-08",
 "tipo": "video",
 "formato": "video"
+},
+{
+"id": "a05e349dddf6",
+"coleccion": "chubut",
+"fecha": {
+"year": 2006,
+"inferred": false,
+"undated": false
+},
+"kind": "ceremonia",
+"title": "Cierre: entrega de premios",
+"channel": "Raúl Horacio Comes",
+"date": "2006-10-28",
+"tipo": "video",
+"formato": "video",
+"src": {
+"tipo": "propio",
+"duracion": 150
+},
+"derechos": "© Raúl Horacio Comes; reproducida con permiso del autor"
+},
+{
+"id": "a8c7cdb74698",
+"coleccion": "chubut",
+"fecha": {
+"year": 2006,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Coro mixto, competencia coral (noche), 5 de 6",
+"channel": "Raúl Horacio Comes",
+"date": "2006-10-28",
+"tipo": "video",
+"formato": "video",
+"src": {
+"tipo": "propio",
+"duracion": 196
+},
+"derechos": "© Raúl Horacio Comes; reproducida con permiso del autor"
+},
+{
+"id": "ad4d1bd101eb",
+"coleccion": "chubut",
+"fecha": {
+"year": 2006,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Coro mixto, competencia coral (noche), 3 de 6",
+"channel": "Raúl Horacio Comes",
+"date": "2006-10-28",
+"tipo": "video",
+"formato": "video",
+"src": {
+"tipo": "propio",
+"duracion": 302
+},
+"derechos": "© Raúl Horacio Comes; reproducida con permiso del autor"
+},
+{
+"id": "c45309b24481",
+"coleccion": "chubut",
+"fecha": {
+"year": 2006,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Coro mixto, competencia coral (noche), 2 de 6",
+"channel": "Raúl Horacio Comes",
+"date": "2006-10-28",
+"tipo": "video",
+"formato": "video",
+"src": {
+"tipo": "propio",
+"duracion": 176
+},
+"derechos": "© Raúl Horacio Comes; reproducida con permiso del autor"
 },
 {
 "id": "o8zQrLATVk4",

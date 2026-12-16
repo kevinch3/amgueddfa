@@ -59,6 +59,15 @@ def whisper_files(es: dict, cy: dict) -> dict[str, dict]:
     }
 
 
+TEXT_SUFFIXES = (".whisper.json", ".whisper-es.json", ".cy-techiaith.json")
+
+
+def no_text(row: dict) -> bool:
+    """Registry column `transcripcion` = no: Whisper's text for the clip is invented (choral singing heard as words),
+    so no transcription is kept for it and none is published."""
+    return (row.get("transcripcion") or "").strip().lower() == "no"
+
+
 def duration(path: Path) -> float:
     out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
                          capture_output=True, text=True, check=True).stdout.strip()
@@ -107,11 +116,15 @@ def run(registry: Path, archive: Path, whisper: Path, backup: Path, ids: set[str
                 upload(vid, [mp4, poster])
             read = lambda lang: json.loads((whisper / f"out-{lang}" / f"{orig.stem}.json").read_text(encoding="utf-8"))
             files = {".mp4": mp4, f".orig{orig.suffix}": orig, ".poster.webp": poster}
-            for suffix, data in whisper_files(read("es"), read("cy")).items():
+            texts = {} if no_text(r) else whisper_files(read("es"), read("cy"))
+            for suffix, data in texts.items():
                 p = Path(tmp) / f"t{suffix}"
                 p.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
                 files[suffix] = p
             stem = add(backup, vid, r["festival"], int(r["year"]), files)
+            if no_text(r):  # an earlier run's text files would still feed the export and the reconstruction
+                for suffix in TEXT_SUFFIXES:
+                    stem.with_name(stem.name + suffix).unlink(missing_ok=True)
         print(f"{vid} {r['title']} → {stem}")
     return 0
 

@@ -83,3 +83,24 @@ def test_the_url_check_names_itself():
     # Cloudflare answers 403 to Python's default user agent.
     r = vp.check_request("https://media.amgueddfa.org/video/x/video.mp4")
     assert r.get_header("User-agent", "").startswith("amgueddfa") and r.get_header("Range") == "bytes=0-0"
+
+
+@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="needs ffmpeg")
+def test_a_clip_marked_without_transcription_gets_no_text_files(tmp_path, monkeypatch):
+    # Whisper invents words over choral singing: such a clip is published with no transcription at all.
+    archive = tmp_path / "archive"
+    orig = archive / "Eisteddfod_del_Chubut/2006/Videos/raul_comes/MOV01282.MPG"
+    orig.parent.mkdir(parents=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc=size=160x120:rate=25", "-f", "lavfi",
+                    "-i", "sine=frequency=440", "-t", "1", "-c:v", "mpeg1video", "-c:a", "mp2", "-f", "mpeg", str(orig)], check=True)
+    vid = vp.video_id(orig)
+    reg = tmp_path / "VIDEOS_PROPIOS.tsv"
+    reg.write_text("id\tfestival\tyear\tkind\ttitle\tauthor\tdate\tfile\tduration\trights\tnotes\ttranscripcion\n"
+                   f"{vid}\tEisteddfod_del_Chubut\t2006\tactuacion\tCoro\tR\t2006-10-28\t"
+                   "Eisteddfod_del_Chubut/2006/Videos/raul_comes/MOV01282.MPG\t1\t©\t\tno\n", encoding="utf-8")
+    backup = tmp_path / "backup"
+    backup.mkdir()
+    assert vp.main(["run", "--registry", str(reg), "--archive", str(archive), "--whisper", str(tmp_path / "none"),
+                    "--backup", str(backup), "--no-upload"]) == 0
+    names = sorted(p.name for p in (backup / "propios" / vid).iterdir())
+    assert names == [f"{vid}.mp4", f"{vid}.orig.MPG", f"{vid}.poster.webp"]

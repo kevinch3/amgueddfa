@@ -314,8 +314,8 @@ def main() -> int:
     ap.add_argument("--backup", default=str(DEFAULT_BACKUP))
     a = ap.parse_args()
     backup = Path(a.backup)
-    if not (backup / "INDEX.tsv").exists():
-        sys.exit(f"{backup}: no INDEX.tsv (backup disk not mounted?)")
+    if not (backup / "INDEX.tsv").exists() and not (backup / "propios" / "INDEX.tsv").exists():
+        sys.exit(f"{backup}: no INDEX.tsv (backup not reachable?)")
     files = _backup_files(backup)
     stem_of = lambda v: files.get(v["id"])
     videos = [v for v in json.loads((REPO / "src/data/videos.json").read_text(encoding="utf-8"))["videos"]

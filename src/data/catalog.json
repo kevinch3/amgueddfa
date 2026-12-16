@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T11:17:22+00:00",
+ "generated": "2026-12-16T11:44:43+00:00",
  "items": [
   {
    "id": "84b01d326cbc",
@@ -1992,6 +1992,41 @@
    "table": null
   },
   {
+   "id": "06d648db71df",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 1937,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Aporte c112d353",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/1937/Varios/Aporte_c112d353.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Meirion Griffiths, 2026-11-14",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "06d648db71df/thumb.webp",
+   "page_paths": [
+    "06d648db71df/p01.webp"
+   ],
+   "page_size": [
+    675,
+    1200
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
    "id": "b32e2203a248",
    "coleccion": "chubut",
    "fecha": {
@@ -3877,6 +3912,76 @@
    "page_size": [
     720,
     960
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "1d7e6ce352d6",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 1991,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Aporte fa04573d",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/1991/Programa/Aporte_fa04573d.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Kevin Roberts, 2026-11-13",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "1d7e6ce352d6/thumb.webp",
+   "page_paths": [
+    "1d7e6ce352d6/p01.webp"
+   ],
+   "page_size": [
+    892,
+    1096
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "e0a24fc6dbe5",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 1992,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Aporte c57e230f",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/1992/Programa/Aporte_c57e230f.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Kevin Roberts, 2026-11-13",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "e0a24fc6dbe5/thumb.webp",
+   "page_paths": [
+    "e0a24fc6dbe5/p01.webp"
+   ],
+   "page_size": [
+    675,
+    1200
    ],
    "text_excerpt": null,
    "table": null
@@ -7195,6 +7300,986 @@
    "page_size": [
     960,
     720
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "f04b5050dc18",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Aporte 1e6f3861",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Varios/Aporte_1e6f3861.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes, 2026-12-16",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "f04b5050dc18/thumb.webp",
+   "page_paths": [
+    "f04b5050dc18/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "227896adedf9",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Aporte 2dd1626a",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Varios/Aporte_2dd1626a.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes, 2026-12-16",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "227896adedf9/thumb.webp",
+   "page_paths": [
+    "227896adedf9/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "ed2336047dd8",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Aporte 3b329b38",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Varios/Aporte_3b329b38.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes, 2026-12-16",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "ed2336047dd8/thumb.webp",
+   "page_paths": [
+    "ed2336047dd8/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "b7b9a7514d65",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Aporte 4b0231de",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Varios/Aporte_4b0231de.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes, 2026-12-16",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "b7b9a7514d65/thumb.webp",
+   "page_paths": [
+    "b7b9a7514d65/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "6cea261532bc",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Aporte 4edf1008",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Varios/Aporte_4edf1008.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes, 2026-12-16",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "6cea261532bc/thumb.webp",
+   "page_paths": [
+    "6cea261532bc/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "6ccfd76e4dfc",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Aporte 5bc464ff",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Varios/Aporte_5bc464ff.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes, 2026-12-16",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "6ccfd76e4dfc/thumb.webp",
+   "page_paths": [
+    "6ccfd76e4dfc/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "c0c09b017c61",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Aporte 8f3daec0",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Varios/Aporte_8f3daec0.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes, 2026-12-16",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "c0c09b017c61/thumb.webp",
+   "page_paths": [
+    "c0c09b017c61/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "95c36d6fd6d6",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Aporte 9a81650c",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Varios/Aporte_9a81650c.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes, 2026-12-16",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "95c36d6fd6d6/thumb.webp",
+   "page_paths": [
+    "95c36d6fd6d6/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "97087cd6aea9",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Aporte 28bdc390",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Varios/Aporte_28bdc390.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes, 2026-12-16",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "97087cd6aea9/thumb.webp",
+   "page_paths": [
+    "97087cd6aea9/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "bdd0c5f1ebd1",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Aporte 62f4966a",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Varios/Aporte_62f4966a.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes, 2026-12-16",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "bdd0c5f1ebd1/thumb.webp",
+   "page_paths": [
+    "bdd0c5f1ebd1/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "98ae6eb38fda",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Aporte 97a5aa10",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Varios/Aporte_97a5aa10.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes, 2026-12-16",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "98ae6eb38fda/thumb.webp",
+   "page_paths": [
+    "98ae6eb38fda/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "a783683d8a71",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Aporte 268c8675",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Varios/Aporte_268c8675.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes, 2026-12-16",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "a783683d8a71/thumb.webp",
+   "page_paths": [
+    "a783683d8a71/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "fa95e7a29477",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Aporte 662ca113",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Varios/Aporte_662ca113.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes, 2026-12-16",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "fa95e7a29477/thumb.webp",
+   "page_paths": [
+    "fa95e7a29477/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "ff0fb50d8c2c",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Aporte 969a6ab6",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Varios/Aporte_969a6ab6.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes, 2026-12-16",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "ff0fb50d8c2c/thumb.webp",
+   "page_paths": [
+    "ff0fb50d8c2c/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "009f9bf3ba8c",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Aporte 977f0a4a",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Varios/Aporte_977f0a4a.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes, 2026-12-16",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "009f9bf3ba8c/thumb.webp",
+   "page_paths": [
+    "009f9bf3ba8c/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "12e69a7993d0",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Aporte 999f2ffb",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Varios/Aporte_999f2ffb.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes, 2026-12-16",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "12e69a7993d0/thumb.webp",
+   "page_paths": [
+    "12e69a7993d0/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "14ff1b2da5bb",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Aporte 7579e7fc",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Varios/Aporte_7579e7fc.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes, 2026-12-16",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "14ff1b2da5bb/thumb.webp",
+   "page_paths": [
+    "14ff1b2da5bb/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "f785313c0e59",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Aporte 00590966",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Varios/Aporte_00590966.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes, 2026-12-16",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "f785313c0e59/thumb.webp",
+   "page_paths": [
+    "f785313c0e59/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "a3bbfe1950e6",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Aporte 18909016",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Varios/Aporte_18909016.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes, 2026-12-16",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "a3bbfe1950e6/thumb.webp",
+   "page_paths": [
+    "a3bbfe1950e6/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "031147836cd6",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Aporte b3b5744a",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Varios/Aporte_b3b5744a.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes, 2026-12-16",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "031147836cd6/thumb.webp",
+   "page_paths": [
+    "031147836cd6/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "d3bf75a37821",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Aporte b6535062",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Varios/Aporte_b6535062.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes, 2026-12-16",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "d3bf75a37821/thumb.webp",
+   "page_paths": [
+    "d3bf75a37821/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "e7da2dd8694b",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Aporte c7ec78a7",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Varios/Aporte_c7ec78a7.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes, 2026-12-16",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "e7da2dd8694b/thumb.webp",
+   "page_paths": [
+    "e7da2dd8694b/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "59bf2c17de0e",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Aporte c9d6ddab",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Varios/Aporte_c9d6ddab.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes, 2026-12-16",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "59bf2c17de0e/thumb.webp",
+   "page_paths": [
+    "59bf2c17de0e/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "80db25cec21a",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Aporte e4de1bd9",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Varios/Aporte_e4de1bd9.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes, 2026-12-16",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "80db25cec21a/thumb.webp",
+   "page_paths": [
+    "80db25cec21a/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "42fa50b82b40",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Aporte e68e977a",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Varios/Aporte_e68e977a.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes, 2026-12-16",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "42fa50b82b40/thumb.webp",
+   "page_paths": [
+    "42fa50b82b40/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "cea3ffe04c14",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Aporte e88670b9",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Varios/Aporte_e88670b9.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes, 2026-12-16",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "cea3ffe04c14/thumb.webp",
+   "page_paths": [
+    "cea3ffe04c14/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "b65e0d53a2d5",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Aporte edc80629",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Varios/Aporte_edc80629.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes, 2026-12-16",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "b65e0d53a2d5/thumb.webp",
+   "page_paths": [
+    "b65e0d53a2d5/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "121d3cd43a3d",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Aporte f6c6d3f7",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Varios/Aporte_f6c6d3f7.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes, 2026-12-16",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "121d3cd43a3d/thumb.webp",
+   "page_paths": [
+    "121d3cd43a3d/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
    ],
    "text_excerpt": null,
    "table": null

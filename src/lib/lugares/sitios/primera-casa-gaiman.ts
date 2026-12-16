@@ -177,7 +177,6 @@ export default function construir(c: Contexto): Sitio {
   <h2>La casa</h2>
   <p>Una sola planta de muros de piedra arenisca apenas labrada, con techo de chapa a dos aguas de poca pendiente; los hastiales de piedra asoman sobre el techo, con una chimenea de piedra en la cumbrera y otra, más alta, sobre el hastial del este. Las dos puertas y las tres ventanas del frente tienen dintel de madera.</p>
   <p>La casa quedó más baja que el terreno de hoy: del lado del oeste el césped llega casi a la altura de las ventanas.</p>
-  <p class="ph">Alturas, techo, chimeneas y aberturas estimados a partir de fotos.</p>
   ${FOTOS(3)}${FUENTE}`,
   });
 
@@ -187,7 +186,6 @@ export default function construir(c: Contexto): Sitio {
   <p>La casa está rodeada de césped, con una cerca de madera de cruces sobre la vereda de la calle John Caerenig Evans, faroles negros y los carteles con su nombre.</p>
   <p>Se entra desde la calle por una vereda de hormigón. Como la casa quedó más baja que el terreno, una rampa baja desde el este a un paseo de adoquines que corre pegado al frente; un murete contiene el césped, y en el muro del fondo, al oeste, hay una placa.</p>
   <p>Detrás sube la loma, con una escalera que la trepa.</p>
-  <p class="ph">Todo esto se dibujó a partir de fotos: medidas y lugares aproximados.</p>
   ${FUENTE}`,
   });
 
@@ -206,8 +204,6 @@ export default function construir(c: Contexto): Sitio {
     limites: { x: [-60, 60], z: [-60, 70], y: [0, 12] }, distancia: [8, 220], enfoque: { d: 15, h: 12 },
     inicio: () => `<div class="kicker">Lugar · Gaiman, Chubut</div><h1>Primera Casa</h1>
   <p>La primera casa de Gaiman, conocida como «Casa de Piedra», la construyó David D. Roberts en 1874. Hoy es un museo, a media cuadra de la plaza, al pie de la loma, que sube justo detrás.</p>
-  <h2>Cómo se lee</h2>
-  <p>Tocá la casa o el parque. La planta, las casas vecinas, las calles y la escalera de la loma vienen de OpenStreetMap; la loma, de datos abiertos de relieve, con una curva de nivel cada dos metros. El parque y la entrada se dibujaron a partir de fotos (aproximados); los edificios vecinos van solo como contorno en el suelo, para no distraer de la casa. Las matas y las piedras de la loma son ilustrativas.</p>
   ${FUENTE}`,
   };
 }

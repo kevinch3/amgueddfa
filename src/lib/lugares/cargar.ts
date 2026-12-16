@@ -34,4 +34,5 @@ export const CARGAR: Record<string, () => Promise<{ default: Construir }>> = {
   'estacion-trelew': () => import('./sitios/estacion-trelew'),
   'gorsedd-gaiman': () => import('./sitios/gorsedd-gaiman'),
   'tunel-gaiman': () => import('./sitios/tunel-gaiman'),
+  'salon-san-david': () => import('./sitios/salon-san-david'),
 };

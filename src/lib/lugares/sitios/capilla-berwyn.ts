@@ -72,7 +72,6 @@ export default function construir(c: Contexto): Sitio {
   <p>Una foto de 1895 la muestra como una capilla chica de ladrillo, sola en el campo pedregoso: frente de hastial con la puerta al centro y dos ventanas, y dos ventanas por costado. Otra foto antigua, sin fecha, la muestra con puerta y ventanas en arco y un pilar de piedra en la entrada.</p>
   <h2>Cómo es hoy</h2>
   <p>Conserva el mismo volumen, con los muros blanqueados y el techo de chapa pintado de verde. La puerta de dos hojas del frente tiene una reja verde, igual que los marcos de las ventanas; delante hay un mástil y, a un costado, un muro pintado con el mar y un velero.</p>
-  <p class="ph">El volumen sigue la foto de 1895; los colores, la reja, el mástil, el muro pintado y las plantas, fotos recientes (aproximados). OpenStreetMap marca solo un punto (y la etiqueta como católica, lo que no coincide con el anexo de capillas): medidas y orientación aproximadas, con el frente hacia la calle Uriburu.</p>
   ${FOTOS(2)}${FUENTE}`,
   });
 
@@ -90,8 +89,6 @@ export default function construir(c: Contexto): Sitio {
     limites: { x: [-150, 160], z: [-160, 140] }, distancia: [4, 320], enfoque: { d: 16, h: 5 },
     inicio: () => `<div class="kicker">Lugar · Rawson, Chubut</div><h1>Capilla Berwyn</h1>
   <p>Capilla galesa de Rawson, la primera población de la colonia, construida en 1881. La vista la muestra como está hoy: blanca, con techo y aberturas verdes.</p>
-  <h2>Cómo se lee</h2>
-  <p>Tocá la capilla. El volumen sigue una foto de 1895 de Wikimedia Commons; los colores y lo que la rodea, fotos recientes; el punto, las calles y el río vienen de OpenStreetMap. El terreno sale de datos abiertos de relieve, con una curva de nivel por metro: la capilla está en la loma, sobre el río. Medidas y orientación aproximadas.</p>
   ${FUENTE}`,
   };
 }

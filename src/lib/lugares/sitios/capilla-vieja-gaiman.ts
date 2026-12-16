@@ -167,8 +167,6 @@ export default function construir(c: Contexto): Sitio {
     limites: { x: [-30, 60], z: [-20, 75] }, distancia: [10, 180], enfoque: { d: 20, h: 18 },
     inicio: () => `<div class="kicker">Lugar · Gaiman, Chubut</div><h1>Capilla Vieja y Bethel Nueva</h1>
   <p>En el mismo predio de Gaiman están las dos capillas Bethel. La Vieja es de 1880; la Nueva se levantó a su lado entre 1912 y 1914 para reemplazarla y es la capilla más grande del valle inferior del Chubut.</p>
-  <h2>Cómo se lee</h2>
-  <p>Tocá una capilla para ver su historia. Las plantas vienen de OpenStreetMap; las alturas, puertas y ventanas se estimaron a partir de fotos. El ladrillo, los zócalos, los techos, las veredas y el césped siguen fotos de Wikimedia Commons. Los álamos, los otros árboles y el borde del predio son ilustrativos: su ubicación es aproximada.</p>
   ${FUENTE}`,
   };
 }

@@ -107,7 +107,6 @@ export default function construir(c: Contexto): Sitio {
   <h2>Por dentro</h2>
   <p>Un salón rectangular con el púlpito al fondo y bancos al centro y a los lados, con dos pasillos; detrás, el «vestry», un salón auxiliar para los niños, reuniones o el té. Pisos, cielorrasos, puertas, ventanas, púlpito y bancos son de pinotea sin pintar.</p>
   <p>Hoy el ladrillo está pintado de rojo sobre un zócalo blanco; la puerta de madera y las ventanas del frente van dentro de marcos ojivales blancos, con la bandera de Gales y dos placas entre ellas. Una reja entre pilares la separa de la vereda.</p>
-  <p class="ph">La planta viene de OpenStreetMap; las alturas, las aberturas, los colores, la reja y la vereda se tomaron de fotos (aproximados).</p>
   ${FOTOS(3)}${FUENTE}`,
   });
 
@@ -124,8 +123,6 @@ export default function construir(c: Contexto): Sitio {
     limites: { x: [-120, 120], z: [-120, 120] }, distancia: [5, 300], enfoque: { d: 24, h: 8 },
     inicio: () => `<div class="kicker">Lugar · Trelew, Chubut</div><h1>Capilla Tabernacl</h1>
   <p>La capilla galesa del centro de Trelew, en Belgrano 341: de ladrillo, con techo de chapa a dos aguas, abrió en 1889 y es el edificio más antiguo en pie de la ciudad.</p>
-  <h2>Cómo se lee</h2>
-  <p>Tocá la capilla. La planta, las calles y los edificios vecinos vienen de OpenStreetMap; las alturas, el frente, los colores y la reja de la vereda, de fotos de Wikimedia Commons (aproximados). Los edificios vecinos van solo como contorno.</p>
   ${FUENTE}`,
   };
 }

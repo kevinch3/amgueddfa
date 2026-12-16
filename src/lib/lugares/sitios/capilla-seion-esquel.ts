@@ -100,7 +100,6 @@ export default function construir(c: Contexto): Sitio {
   <h2>Por dentro</h2>
   <p>Una sola nave rectangular de una planta: bancos al centro con pasillos a los lados y, al frente, el sillón del predicador, una pequeña biblioteca y un armonio a pedal. Al lado, la sala para reuniones, el té y la escuela dominical, donde hoy funciona la Escuela de Gales de la Cordillera.</p>
   <p>El frente es un hastial de ladrillo con pilares revocados en las esquinas: una puerta de madera de dos hojas entre dos ventanas, con un frontón de ladrillo sobre cada abertura. El techo de chapa es rojo. Delante hay un patio de lajas, césped y rosales.</p>
-  <p class="ph">La planta es la de OpenStreetMap; alturas, aberturas, colores y jardín son aproximados, dibujados a partir de fotos de visitantes. En cuál de los dos hastiales está la entrada se tomó de una imagen aérea: se dibujó en el del noreste. La sala vecina no está en el mapa, así que no se dibujó.</p>
   ${FOTOS(2)}${FUENTE}`,
   });
 
@@ -118,8 +117,6 @@ export default function construir(c: Contexto): Sitio {
     limites: { x: [-120, 120], z: [-120, 120] }, distancia: [4, 260], enfoque: { d: 18, h: 5 },
     inicio: () => `<div class="kicker">Lugar · Esquel, Chubut</div><h1>Capilla Seion</h1>
   <p>La capilla galesa de Esquel, en el centro de la ciudad. La congregación empezó en 1904 y el edificio se terminó en 1915.</p>
-  <h2>Cómo se lee</h2>
-  <p>Tocá la capilla. La planta, las calles y los edificios vecinos vienen de OpenStreetMap; las alturas, las aberturas, los colores y el jardín son aproximados. Los edificios vecinos van solo como contorno en el suelo.</p>
   ${FUENTE}`,
   };
 }

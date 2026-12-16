@@ -90,7 +90,6 @@ export default function construir(c: Contexto): Sitio {
   <dt>Congregación</dt><dd>protestante independiente</dd></dl>
   <p>Según la nota de OpenStreetMap, es la única capilla del valle hecha toda de chapa de cinc. En el frente, sobre la puerta, un cartel dice «Salem».</p>
   <p>Paredes y techo de chapa acanalada gris; ventanas de guillotina blancas con marco marrón, dos en el frente y tres por costado; puerta marrón con paños de vidrio bajo un pequeño alero; una tabla festoneada bajo el borde del techo, y una vereda de hormigón alrededor.</p>
-  <p class="ph">OpenStreetMap marca solo un punto junto a la avenida: ubicación, medidas y orientación aproximadas, con el hastial hacia la avenida. La forma sigue una foto de 2017.</p>
   ${FOTOS(2)}${FUENTE}`,
   });
 
@@ -107,8 +106,6 @@ export default function construir(c: Contexto): Sitio {
     limites: { x: [-150, 150], z: [-150, 150] }, distancia: [4, 300], enfoque: { d: 18, h: 5 },
     inicio: () => `<div class="kicker">Lugar · La Angostura, Chubut</div><h1>Capilla Salem</h1>
   <p>Capilla rural de 1912 en La Angostura, al oeste de Gaiman, hecha toda de chapa de cinc.</p>
-  <h2>Cómo se lee</h2>
-  <p>Tocá la capilla. El punto, la avenida, el canal y la escuela vienen de OpenStreetMap; la forma, de una foto de Wikimedia Commons. Ubicación, medidas y orientación aproximadas.</p>
   ${FUENTE}`,
   };
 }

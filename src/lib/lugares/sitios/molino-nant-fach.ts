@@ -138,7 +138,6 @@ export default function construir(c: Contexto): Sitio {
     id: 'rueda', tipo: 'monumento', nombre: 'La rueda y la canaleta', linea: lineaR, hits: mallas(rueda), vuelo: { target: V(RX, RY, RZ), pos: V(RX + 5, 4.5, RZ + 13) },
     ficha: () => `<div class="kicker">Máquina</div><h1>La rueda y la canaleta</h1>
   <p>La rueda hidráulica está en el frente, bajo su propio techito a dos aguas. El agua le llega por arriba, por una canaleta de madera sobre caballetes que viene desde el este; el peso del agua en los cangilones la hace girar, y su eje entra al molino para mover las piedras.</p>
-  <p class="ph">Rueda, techito y canaleta se dibujaron a partir de una foto: medidas aproximadas. El canal que trae el agua y el desagüe son ilustrativos: el mapa abierto no los tiene.</p>
   ${FUENTE}`,
   });
   objeto({
@@ -148,7 +147,6 @@ export default function construir(c: Contexto): Sitio {
   <p>Mervyn Evans, bisnieto del colono Thomas Dalar Evans (que se estableció en la región en 1894), construyó esta reproducción de los molinos harineros que funcionaron en la zona desde fines del siglo XIX hasta mediados del XX. Según Wikipedia en inglés, reproduce el molino «Los Andes» de John Daniel Evans.</p>
   <p>El museo guarda objetos de la vida diaria de los primeros galeses: utensilios, ropa, escritos.</p>
   <p>Es una casa de troncos sobre una base elevada, con techo verde de chapa y, sobre la puerta, un hastial de entramado de madera a la vista.</p>
-  <p class="ph">El mapa abierto no tiene la planta del molino: tamaño, orientación, muros, techo y rueda se dibujaron a partir de una foto (ubicación aproximada).</p>
   ${FOTOS(3)}${FUENTE}`,
   });
 
@@ -166,8 +164,6 @@ export default function construir(c: Contexto): Sitio {
     animar: () => { giro.rotation.z -= 0.0025; for (const f of fluyen) f(); },
     inicio: () => `<div class="kicker">Lugar · cerca de Trevelin, Chubut</div><h1>Molino Harinero Nant Fach</h1>
   <p>Un museo en el km 56 de la ruta 259, a 22 km de Trevelin, dentro de una reproducción de los viejos molinos harineros de la zona, construida por Mervyn Evans. Trevelin —en galés Trefelin, «pueblo del molino»— toma su nombre del molino harinero de John Daniel Evans, el de la Compañía Andes (la Wikipedia en inglés fecha en 1891 su primer molino; la española, en 1918 el de la Compañía Andes). La molienda decayó desde 1949, cuando el gobierno nacional declaró que la región no era apta para el trigo y las tierras pasaron a la cría de ganado.</p>
-  <h2>Cómo se lee</h2>
-  <p>Tocá el molino o la rueda. La ubicación, el camino de acceso y los senderos vienen de OpenStreetMap; la forma del molino y su rueda, de una foto de Wikimedia Commons (ubicación aproximada). Los árboles, los lupinos y el curso del agua son ilustrativos.</p>
   ${FUENTE}`,
   };
 }

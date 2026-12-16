@@ -80,7 +80,6 @@ export default function construir(c: Contexto): Sitio {
   <h2>El museo</h2>
   <p>El museo se inauguró el 22 de octubre de 1960, por iniciativa del director de Cultura de la provincia, el profesor Virgilio Zampini, en el edificio del Colegio Camwy. Cuando el Ferrocarril Central del Chubut dejó de funcionar, en 1961, la estación pasó a la provincia, que la cedió a la municipalidad; ésta la prestó a la Asociación Galesa de Educación y Cultura Camwy, que mudó allí el museo a fines de 1966.</p>
   <p>Guarda fotografías de los primeros pobladores, los planos oficiales de la colonia de 1886 con sus proyectos de canales, títulos de la Compañía Mercantil del Chubut, muebles y restos de la casa de Lewis Jones destruida por la inundación de 1899, sillas y coronas bárdicas de los Eisteddfod, objetos de impresión del periódico Y Drafod, el libro de actas del Tribunal de Justicia de la colonia y cálices de las capillas del siglo XIX. Tiene hemeroteca y una biblioteca con libros en galés.</p>
-  <p class="ph">El mapa abierto no tiene la planta de la estación: tamaño y forma se tomaron de una foto (ubicación aproximada).</p>
   ${FOTOS(3)}${FUENTE}`,
   });
   objeto({
@@ -103,8 +102,6 @@ export default function construir(c: Contexto): Sitio {
     limites: { x: [-120, 120], z: [-60, 140] }, distancia: [6, 300], enfoque: { d: 20, h: 9 },
     inicio: () => `<div class="kicker">Lugar · Gaiman, Chubut</div><h1>Museo Histórico Regional</h1>
   <p>También llamado Museo Regional Galés: el museo de la municipalidad de Gaiman, sostenido también por la Asociación Galesa de Educación y Cultura Camwy, funciona desde 1966 en la vieja estación del Ferrocarril Central del Chubut. Reúne la historia de Gaiman y de la colonia galesa.</p>
-  <h2>Cómo se lee</h2>
-  <p>Tocá la estación o el galpón. La ubicación, la calle y los edificios vecinos vienen de OpenStreetMap; la forma de la estación, de una foto de Wikimedia Commons. Los árboles son ilustrativos.</p>
   ${FUENTE}`,
   };
 }

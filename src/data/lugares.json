@@ -973,5 +973,34 @@
       3.6,
       11.0
     ]
+  },
+  {
+    "slug": "salon-san-david",
+    "nombre": "Salón San David",
+    "donde": "Trelew",
+    "tipo": "sitio",
+    "destacado": false,
+    "lat": -43.2533,
+    "lon": -65.3066,
+    "precision": "osm",
+    "fuente_posicion": "w1553208790",
+    "zona": "valle",
+    "anio": 1913,
+    "resumen": "El salón de la Asociación San David, en la esquina de San Martín y Belgrano. Se terminó en 1913 y se inauguró en 1915, a los cincuenta años de la colonia; es sede de la comunidad galesa de Trelew y de varios Eisteddfod.",
+    "fuentes": [
+      {
+        "texto": "OpenStreetMap",
+        "url": "https://www.openstreetmap.org/way/1553208790"
+      },
+      {
+        "texto": "Wikipedia: Salón San David",
+        "url": "https://es.wikipedia.org/wiki/Sal%C3%B3n_San_David"
+      }
+    ],
+    "vista3d": "salon-san-david",
+    "desplazamiento": [
+      -11,
+      6
+    ]
   }
 ]

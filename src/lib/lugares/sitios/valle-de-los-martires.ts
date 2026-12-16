@@ -94,7 +94,6 @@ export default function construir(c: Contexto): Sitio {
     id: 'rio', tipo: 'sector', nombre: 'Río Chubut', linea: lineaRio, hits: mallas(rio), vuelo: { target: V(0, 5, -600), pos: V(-500, 220, -50) },
     ficha: () => `<div class="kicker">Río</div><h1>Río Chubut</h1>
   <p>Según la tradición recogida en Wikipedia, John Daniel Evans escapó saltando con su caballo Malacara desde la barranca hacia el río. Ninguna fuente abierta dice en qué punto del valle fue, así que la vista no lo marca.</p>
-  <p class="ph">Trazado del río: OpenStreetMap; el ancho dibujado es aproximado.</p>
   ${FUENTE}`,
   });
   objeto({
@@ -117,8 +116,6 @@ export default function construir(c: Contexto): Sitio {
     inicio: () => `<div class="kicker">Lugar · meseta del Chubut, cerca de Las Plumas</div><h1>Valle de los Mártires</h1>
   <p>En galés, Dyffryn y Merthyron. En noviembre de 1883 John Daniel Evans encabezó un grupo que salió del valle inferior del Chubut hacia la cordillera, a explorar y buscar oro. A fines de febrero de 1884, junto al río que hoy se llama Gualjaina, se encontraron con hombres del cacique mapuche Foyel; tras una disputa, los cuatro exploradores emprendieron el regreso, perseguidos.</p>
   <p>El 4 de marzo de 1884 los emboscaron en este valle: murieron Richard B. Davies, John Parry y John Hughes. Evans se salvó porque su caballo, Malacara, saltó una cuesta empinada sobre un cañón de unos 4 metros que nadie se animó a cruzar detrás de él. Del episodio toman su nombre el valle y el departamento Mártires.</p>
-  <h2>Cómo se lee</h2>
-  <p>El relieve es un cuadrado de 4 × 4 km a escala real, armado con datos abiertos de elevación; el río y las rutas vienen de OpenStreetMap. El punto rojo es la coordenada de Wikipedia para el valle (ubicación aproximada). El lugar exacto del ataque no está en ninguna fuente abierta y no se marca.</p>
   ${FUENTE}`,
   };
 }

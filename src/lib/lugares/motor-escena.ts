@@ -214,10 +214,10 @@ export function crearContexto(stage: HTMLElement) {
     world.add(sp);
     return sp;
   }
-  function flagTex(draw: (k: CanvasRenderingContext2D, w: number, h: number) => void) {
+  function flagTex(draw: (k: CanvasRenderingContext2D, w: number, h: number) => void, w = 300, h = 190) {
     const cv = document.createElement('canvas');
-    cv.width = 300; cv.height = 190;
-    draw(cv.getContext('2d')!, 300, 190);
+    cv.width = w; cv.height = h;
+    draw(cv.getContext('2d')!, w, h);
     const t = new THREE.CanvasTexture(cv);
     t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
     return t;

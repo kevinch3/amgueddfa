@@ -476,7 +476,6 @@ export default function construir(c: Contexto): Sitio {
   <p>Lo creó una ordenanza municipal en 1968; cerró en 1983 y volvió a abrir, con el edificio refaccionado, en diciembre de 1984. Tiene siete salas sobre tehuelches y mapuches, la colonia galesa, el ferrocarril, las otras colectividades de la ciudad y los viajeros que recorrieron la costa entre 1520 y 1865, unas 5442 piezas y un archivo de más de 15 000 fotografías.</p>
   <h2>La entrada</h2>
   <p>Se entra por el lado opuesto a las vías: un pórtico blanco de frente escalonado, entre dos hastiales, con ventanas anchas de arco rebajado y tres chimeneas blancas sobre el techo rojo de chapa.</p>
-  <p class="ph">Los techos, las alturas y las aberturas se dibujaron a partir de fotos: son aproximados.</p>
   ${FOTOS(3)}${FUENTE}`,
   });
   objeto({
@@ -487,21 +486,18 @@ export default function construir(c: Contexto): Sitio {
   <p>Una pequeña locomotora de vapor de contratista, que según Ferrocarriles en el Cono Sur trabajó en la obra del dique Florentino Ameghino. Estuvo muchos años detrás de la estación, junto al andén, frente al Museo Egidio Feruglio. Hacia 1990 y hasta 2015 las fotos la muestran a mitad del andén, mirando al oeste; en 2021 estaba junto al extremo este, mirando al este, y así se la dibuja.</p>
   <h2>Hoy</h2>
   <p>A mediados de 2026 la retiraron de allí para restaurarla. Hacen el trabajo alumnos de la Escuela 748 (la ex ENET) junto con el Centro de Maquinado Metalúrgico, que pidieron a los vecinos fotos y recuerdos del tren. Mientras tanto el lugar está vacío; aquí se la dibuja donde estaba, como volvería.</p>
-  <p class="ph">El lugar exacto de la vía es aproximado, tomado de fotos.</p>
   ${FUENTE_TREN}`,
   });
   objeto({
     id: 'anden', tipo: 'edificio', nombre: 'El andén', linea: lineaA, hits: mallas(anden), vuelo: { target: V(-1, 2, ZN - 2), pos: V(-12, 5, ZN - 15) },
     ficha: () => `<div class="kicker">Edificio</div><h1>El andén</h1>
   <p>Del lado de las vías, el alero del andén se apoya en postes delgados y termina en un borde festoneado; de él cuelga, de dos cadenas, el cartel con el nombre de la estación. Sobre el andén quedan dos bancos, una zorra y una carretilla de la estación, y en la esquina del este un reloj sobre su poste. El encabezado de este sitio toma su aire de aquí: la pared clara, el alero festoneado y el cartel colgado.</p>
-  <p class="ph">Medidas aproximadas, a partir de fotos.</p>
   ${FUENTE}`,
   });
   objeto({
     id: 'aperos', tipo: 'sector', nombre: 'Carros y herramientas de los colonos', linea: lineaH, hits: mallas(aperos), vuelo: { target: V(12, 1, -25), pos: V(22, 7, -38) },
     ficha: () => `<div class="kicker">Exposición al aire libre</div><h1>Carros y herramientas de los colonos</h1>
   <p>El museo muestra en el patio piezas que usaron los colonos agricultores del valle: un carro grande de cuatro ruedas, de caja oscura, con una angarilla de patas rojas al lado; dos carros livianos de ruedas rojas, y máquinas de campo, entre ellas un rastrillo de ruedas altas amarillas y una guadañadora.</p>
-  <p class="ph">Las piezas cambiaron de lugar con los años. Aquí van donde las muestran las fotos de 2015 y 2021, en forma aproximada, y se dibujan sólo algunas.</p>
   ${FUENTE_PATIO}`,
   });
   objeto({
@@ -513,7 +509,6 @@ export default function construir(c: Contexto): Sitio {
   <dt>2006 a 2015</dt><dd>igual, con la zorra y la carretilla de la estación delante y las herramientas de campo al lado, sobre la piedra</dd>
   <dt>2021</dt><dd>la locomotora junto al extremo este del andén, mirando al este; las máquinas, en el cantero; los carros, en el paseo. Es lo que se dibuja aquí</dd>
   <dt>2026</dt><dd>se llevan la locomotora a restaurar</dd></dl>
-  <p class="ph">Los canteros vienen de OpenStreetMap. El lugar de cada banco, farol, árbol y pieza se tomó de fotos: es aproximado. Las malezas son ilustrativas.</p>
   ${FUENTE_PATIO}`,
   });
   objeto({
@@ -521,7 +516,6 @@ export default function construir(c: Contexto): Sitio {
     ficha: () => `<div class="kicker">Plaza</div><h1>Plaza de las Colectividades</h1>
   <p>Frente a la entrada del museo, del lado opuesto a las vías; inaugurada en 2010, con la bandera nacional y las de los países de las colectividades de la ciudad y la región.</p>
   <p>Es una plaza seca: un círculo de adoquines algo más bajo que la vereda, con un rosetón en el piso. Del pórtico se sale a una terraza redonda con baranda, y una escalera a cada lado baja al círculo. Al sur del rosetón está el obelisco del Centenario de la Colonización Galesa, con un tambor bajo delante. Los mástiles de las colectividades rodean el círculo, detrás de las barandas del este y del oeste; el mástil de la bandera nacional queda al sureste.</p>
-  <p class="ph">El obelisco, el mástil nacional y las dos barandas en arco están donde los ubica OpenStreetMap, y el círculo sale de esas barandas. La terraza, las escaleras, el rosetón, y el lugar de cada mástil se dibujaron de fotos: son aproximados. El desnivel, cerca de un metro, sale de las fotos y coincide con los datos abiertos de relieve, que ponen la plaza unos 0,8 m más abajo que la estación. No se dibuja qué bandera va en cada mástil; los faroles y las plantas son ilustrativos.</p>
   ${FUENTE}`,
   });
 
@@ -541,9 +535,6 @@ export default function construir(c: Contexto): Sitio {
     inicio: () => `<div class="kicker">Lugar · Trelew, Chubut</div><h1>Estación Trelew · Museo Pueblo de Luis</h1>
   <p>La vieja estación del Ferrocarril Central del Chubut, de 1889, en el centro de Trelew: la ciudad nació alrededor de esta punta de rieles y lleva el nombre de Lewis Jones. Desde 1968 es el museo regional de la ciudad, y es Monumento Histórico Nacional.</p>
   <p>La entrada da a la Plaza de las Colectividades, del lado opuesto a las vías. Detrás, junto al andén, estaba la locomotora de 1936; en 2026 se la llevaron a restaurar, y aquí se la dibuja en su lugar.</p>
-  <h2>Cómo se lee</h2>
-  <p>Tocá la estación, el andén, la locomotora, el patio, los carros y herramientas o la plaza. La planta, las calles y las plazas vienen de OpenStreetMap; las alturas, los techos, el tren y los detalles de la plaza, de fotos (aproximados). Los árboles son ilustrativos.</p>
-  <p>El terreno sube hacia el norte y baja cerca de un metro hacia la plaza: sale de datos abiertos de relieve, con una curva de nivel por metro. La explanada de la estación y el piso de la plaza se nivelaron a mano.</p>
   ${FUENTE}${FUENTE_RELIEVE}`,
   };
 }

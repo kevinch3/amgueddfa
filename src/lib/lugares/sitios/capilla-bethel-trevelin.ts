@@ -162,7 +162,6 @@ export default function construir(c: Contexto): Sitio {
   <dt>Motivo</dt><dd>una de las diez esculturas emplazadas en Chubut por el sesquicentenario de la llegada de los colonos galeses</dd></dl>
   <p>La inauguró el gobernador de la provincia en un acto en la capilla, en el que también se reconoció a mujeres de la colectividad galesa.</p>
   <p>Es de metal: una hoja pulida con las cuerdas de un arpa en su hueco, una pieza oscura calada y un anillo de placas, sobre una base de lajas con dos placas.</p>
-  <p class="ph">La nota no describe la obra: que la escultura dibujada es esa se deduce del lugar. La forma se tomó de fotos y está simplificada; su ubicación en el campo es aproximada.</p>
   ${FUENTE}`,
   });
 
@@ -182,8 +181,6 @@ export default function construir(c: Contexto): Sitio {
     inicio: () => `<div class="kicker">Lugar · Trevelin, Chubut</div><h1>Capilla Bethel</h1>
   <p>La capilla galesa de Trevelin, en el valle 16 de Octubre, al pie de la cordillera. La primera, de 1897, era de madera y paja; el edificio de ladrillo actual se terminó en 1910.</p>
   <p>Con la de Esquel, es una de las capillas galesas fuera del valle inferior del Chubut.</p>
-  <h2>Cómo se lee</h2>
-  <p>Tocá la capilla para ver su historia. La planta, el predio y las calles vienen de OpenStreetMap; las alturas, el frente, las ventanas, los colores (ladrillo a la vista, techo de chapa roja) , los pinos, los álamos y la escultura «Latidos del Tiempo» del campo de enfrente se tomaron de fotos (ubicación aproximada). Las manchas de nieve del campo y de las alturas son ilustrativas. El árbol y el camino a la puerta tienen ubicación aproximada.</p>
   ${FUENTE}`,
   };
 }

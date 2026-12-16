@@ -649,6 +649,20 @@
       "reabrir": "Yn ôl i newydd",
       "nuevo": "Newydd",
       "listo": "Wedi'i gwneud"
+    },
+    "quitar_admin": "Tynnu gweinyddu",
+    "desactivar": "Dadactifadu",
+    "reactivar": "Ailactifadu",
+    "confirmar_desactivar": "Cadarnhau dadactifadu",
+    "confirmar_quitar": "Tynnu'r hawliau gweinyddu?",
+    "motivo_desactivar": "Rheswm (dewisol, dim ond gweinyddwyr sy'n ei weld)",
+    "propietario": "Perchennog",
+    "desactivada": "Wedi'i ddadactifadu",
+    "ultima_accion": {
+      "promote": "Gwnaed yn weinyddwr gan {actor} ar {fecha}",
+      "demote": "Tynnwyd gweinyddu gan {actor} ar {fecha}",
+      "deactivate": "Dadactifadwyd gan {actor} ar {fecha}",
+      "reactivate": "Ailactifadwyd gan {actor} ar {fecha}"
     }
   },
   "admin_item": {

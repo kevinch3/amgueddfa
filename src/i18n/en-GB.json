@@ -649,6 +649,20 @@
       "reabrir": "Back to new",
       "nuevo": "New",
       "listo": "Done"
+    },
+    "quitar_admin": "Remove admin",
+    "desactivar": "Deactivate",
+    "reactivar": "Reactivate",
+    "confirmar_desactivar": "Confirm deactivation",
+    "confirmar_quitar": "Remove admin rights?",
+    "motivo_desactivar": "Reason (optional, only admins see it)",
+    "propietario": "Owner",
+    "desactivada": "Deactivated",
+    "ultima_accion": {
+      "promote": "Made admin by {actor} on {fecha}",
+      "demote": "Admin removed by {actor} on {fecha}",
+      "deactivate": "Deactivated by {actor} on {fecha}",
+      "reactivate": "Reactivated by {actor} on {fecha}"
     }
   },
   "admin_item": {

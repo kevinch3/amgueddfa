@@ -137,6 +137,9 @@ const data = {
   .admin-card h2 { font-size: 1.1rem; margin: 0 0 0.4rem; display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
   .admin-card pre { white-space: pre-wrap; word-break: break-word; font-size: 0.9rem; background: var(--paper); padding: 0.6rem; border: 1px solid var(--rule); }
   .admin-card textarea { width: 100%; font-family: ui-monospace, monospace; }
+  .admin-actions, .admin-confirm { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.4rem; }
+  .admin-confirm > p, .admin-confirm > label, .admin-confirm > textarea { flex-basis: 100%; margin: 0; }
+  .admin-confirm > textarea { font-family: inherit; }
   .admin-card .mensaje-texto { margin: 0.6rem 0; padding-left: 0.9rem; border-left: 4px solid var(--rule); white-space: pre-wrap; overflow-wrap: anywhere; }
   .admin-card.mensaje-hecho { opacity: 0.7; }
   .admin-card .acciones { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }

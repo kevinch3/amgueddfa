@@ -649,6 +649,20 @@
       "reabrir": "改回未处理",
       "nuevo": "新",
       "listo": "已处理"
+    },
+    "quitar_admin": "取消管理员",
+    "desactivar": "停用",
+    "reactivar": "重新启用",
+    "confirmar_desactivar": "确认停用",
+    "confirmar_quitar": "要取消管理员权限吗？",
+    "motivo_desactivar": "原因（可选，仅管理员可见）",
+    "propietario": "所有者",
+    "desactivada": "已停用",
+    "ultima_accion": {
+      "promote": "由 {actor} 于 {fecha} 设为管理员",
+      "demote": "由 {actor} 于 {fecha} 取消管理员",
+      "deactivate": "由 {actor} 于 {fecha} 停用",
+      "reactivate": "由 {actor} 于 {fecha} 重新启用"
     }
   },
   "admin_item": {

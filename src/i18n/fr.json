@@ -649,6 +649,20 @@
       "reabrir": "Remettre en nouveau",
       "nuevo": "Nouveau",
       "listo": "Traité"
+    },
+    "quitar_admin": "Retirer l'admin",
+    "desactivar": "Désactiver",
+    "reactivar": "Réactiver",
+    "confirmar_desactivar": "Confirmer la désactivation",
+    "confirmar_quitar": "Retirer les droits d'administration ?",
+    "motivo_desactivar": "Motif (facultatif, visible seulement par les administrateurs)",
+    "propietario": "Propriétaire",
+    "desactivada": "Désactivé",
+    "ultima_accion": {
+      "promote": "Nommé admin par {actor} le {fecha}",
+      "demote": "Admin retiré par {actor} le {fecha}",
+      "deactivate": "Désactivé par {actor} le {fecha}",
+      "reactivate": "Réactivé par {actor} le {fecha}"
     }
   },
   "admin_item": {

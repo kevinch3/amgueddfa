@@ -16,6 +16,12 @@ import {
   loadQueue,
   loadReleased,
   makeAdmin,
+  adminMe,
+  demoteAdmin,
+  setActive,
+  MAX_REASON,
+  userActions,
+  type UserRow,
   orFallback,
   reanchor,
   recordApprovedUpload,
@@ -855,27 +861,57 @@ async function renderUsers(q: string): Promise<void> {
   const list = $('a-users');
   const msg = $('a-users-msg');
   show(msg, t('admin.cargando'));
-  const r = await searchUsers(q);
+  const [r, me] = await Promise.all([searchUsers(q), adminMe()]);
   list.replaceChildren();
-  if (r.offline) return show(msg, t('estado.sin_conexion'));
+  if (r.offline || !me) return show(msg, t('estado.sin_conexion'));
   show(msg, r.data.length ? '' : t('admin.sin_resultados'));
-  for (const u of r.data) {
-    const li = el('li', { class: 'admin-card' });
-    const h = el('h2', {}, u.display_name || t('admin.sin_nombre'));
-    if (u.role === 'admin') h.append(el('span', { class: 'badge' }, t('admin.es_admin')));
-    li.append(h, el('p', { class: 'muted small' }, t('admin.puntos', { n: u.points })));
-    const m = el('p', { class: 'contrib-msg', role: 'alert' });
-    m.hidden = true;
-    if (u.role !== 'admin') {
-      const btn = el('button', { type: 'button', class: 'btn btn-quiet' }, t('admin.hacer_admin'));
-      btn.addEventListener('click', async () => {
-        if (await run([btn], m, () => makeAdmin(u.id))) btn.replaceWith(el('p', { class: 'contrib-ok', role: 'status' }, t('admin.hecho_admin')));
-      });
-      li.append(btn);
-    }
-    li.append(m);
-    list.append(li);
+  for (const u of r.data) list.append(userCard(u, me, () => renderUsers(q)));
+}
+
+/** One account in the Usuarios tab: badges, the last account action, and what `me` may do to it. */
+function userCard(u: UserRow, me: { id: string; is_owner: boolean }, refresh: () => void): HTMLElement {
+  const li = el('li', { class: 'admin-card' });
+  const h = el('h2', {}, u.display_name || t('admin.sin_nombre'));
+  if (u.role === 'admin') h.append(' ', el('span', { class: 'badge' }, t('admin.es_admin')));
+  if (u.is_owner) h.append(' ', el('span', { class: 'badge' }, t('admin.propietario')));
+  if (!u.active) h.append(' ', el('span', { class: 'badge badge-restricted' }, t('admin.desactivada')));
+  li.append(h, el('p', { class: 'muted small' }, t('admin.puntos', { n: u.points })));
+  if (u.last_action && u.last_at) {
+    const line = t(`admin.ultima_accion.${u.last_action}`, { actor: u.last_actor || t('admin.sin_nombre'), fecha: fmtDate(u.last_at) });
+    li.append(el('p', { class: 'muted small' }, u.last_reason ? `${line}: ${u.last_reason}` : line));
   }
+  const m = el('p', { class: 'contrib-msg', role: 'alert' });
+  m.hidden = true;
+  const actions = el('div', { class: 'admin-actions' });
+  const act = async (btns: HTMLButtonElement[], fn: () => Promise<Result>) => {
+    if (await run(btns, m, fn)) refresh();
+  };
+  // A box that replaces the buttons until the admin confirms or cancels.
+  const confirmBox = (body: HTMLElement[], label: string, fn: () => Promise<Result>) => {
+    const box = el('div', { class: 'admin-confirm' });
+    const yes = el('button', { type: 'button', class: 'btn' }, label) as HTMLButtonElement;
+    const no = el('button', { type: 'button', class: 'btn btn-quiet' }, t('admin.cancelar')) as HTMLButtonElement;
+    no.addEventListener('click', () => { box.replaceWith(actions); show(m, ''); });
+    yes.addEventListener('click', () => act([yes, no], fn));
+    box.append(...body, yes, no);
+    actions.replaceWith(box);
+  };
+  for (const a of userActions(u, me)) {
+    const btn = el('button', { type: 'button', class: 'btn btn-quiet' }, t(`admin.${a}`)) as HTMLButtonElement;
+    if (a === 'hacer_admin') btn.addEventListener('click', () => act([btn], () => makeAdmin(u.id)));
+    if (a === 'reactivar') btn.addEventListener('click', () => act([btn], () => setActive(u.id, true, null)));
+    if (a === 'quitar_admin') btn.addEventListener('click', () =>
+      confirmBox([el('p', {}, t('admin.confirmar_quitar'))], t('admin.quitar_admin'), () => demoteAdmin(u.id)));
+    if (a === 'desactivar') btn.addEventListener('click', () => {
+      const id = `a-motivo-${u.id}`;
+      const reason = el('textarea', { id, maxlength: String(MAX_REASON), rows: '2' }) as HTMLTextAreaElement;
+      confirmBox([el('label', { for: id }, t('admin.motivo_desactivar')), reason], t('admin.confirmar_desactivar'),
+        () => setActive(u.id, false, reason.value));
+    });
+    actions.append(btn);
+  }
+  li.append(actions, m);
+  return li;
 }
 
 /** "Cargar datos": facts published straight away, credited to the chosen person. */

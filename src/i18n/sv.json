@@ -649,6 +649,20 @@
       "reabrir": "Tillbaka till nytt",
       "nuevo": "Nytt",
       "listo": "Klart"
+    },
+    "quitar_admin": "Ta bort admin",
+    "desactivar": "Inaktivera",
+    "reactivar": "Återaktivera",
+    "confirmar_desactivar": "Bekräfta inaktivering",
+    "confirmar_quitar": "Ta bort administratörsrättigheterna?",
+    "motivo_desactivar": "Orsak (valfri, syns bara för administratörer)",
+    "propietario": "Ägare",
+    "desactivada": "Inaktiverad",
+    "ultima_accion": {
+      "promote": "Gjord till admin av {actor} den {fecha}",
+      "demote": "Admin borttagen av {actor} den {fecha}",
+      "deactivate": "Inaktiverad av {actor} den {fecha}",
+      "reactivate": "Återaktiverad av {actor} den {fecha}"
     }
   },
   "admin_item": {

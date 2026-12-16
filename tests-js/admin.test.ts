@@ -6,6 +6,8 @@ import {
   demoteAdmin,
   mapRpcError,
   setActive,
+  adminMe,
+  userActions,
   enterSubmits,
   groupState,
   approveAll,
@@ -25,6 +27,7 @@ import {
   saidLine,
   searchUsers,
   type Pending,
+  type UserRow,
 } from '../src/lib/admin';
 import { DEFAULT_LOCALE, LOCALES, setLocale, t } from '../src/lib/i18n';
 
@@ -701,5 +704,48 @@ describe('reportAction', () => {
     expect(reportAction(rep({ objetivo: 'video', problema: 'otra_edicion', arreglo: { year: 2014 } })).texto).toBe('Mover a Eisteddfod del Chubut 2014');
     expect(reportAction(rep({ objetivo: 'documento', problema: 'otra_edicion', arreglo: { tipo: 'bases' } }, { item_id: 'abc' })).texto)
       .toBe('Mover a Eisteddfod del Chubut 2015, Bases y avisos');
+  });
+});
+
+describe('userActions (what the Usuarios card offers)', () => {
+  const row = (o: Partial<UserRow>): UserRow => ({
+    id: 'u', display_name: 'Iolo', role: 'user', points: 0, is_owner: false, active: true,
+    last_action: null, last_actor: null, last_at: null, last_reason: null, ...o,
+  });
+  const owner = { id: 'o', is_owner: true };
+  const admin = { id: 'a', is_owner: false };
+
+  it('nothing on your own card or the owner\'s', () => {
+    expect(userActions(row({ id: 'a', role: 'admin' }), admin)).toEqual([]);
+    expect(userActions(row({ id: 'o', role: 'admin', is_owner: true }), admin)).toEqual([]);
+    expect(userActions(row({ id: 'o', role: 'admin', is_owner: true }), owner)).toEqual([]);
+  });
+
+  it('a user can be made admin and deactivated or reactivated by any admin', () => {
+    expect(userActions(row({}), admin)).toEqual(['hacer_admin', 'desactivar']);
+    expect(userActions(row({ active: false }), admin)).toEqual(['hacer_admin', 'reactivar']);
+  });
+
+  it('only the owner acts on another admin', () => {
+    expect(userActions(row({ role: 'admin' }), owner)).toEqual(['quitar_admin', 'desactivar']);
+    expect(userActions(row({ role: 'admin', active: false }), owner)).toEqual(['quitar_admin', 'reactivar']);
+    expect(userActions(row({ role: 'admin' }), admin)).toEqual([]);
+  });
+});
+
+describe('adminMe', () => {
+  const client = (uid: string | null, owner: unknown) => ({
+    auth: { getSession: async () => ({ data: { session: uid ? { user: { id: uid } } : null }, error: null }) },
+    rpc: async (fn: string) => (fn === 'is_owner' ? { data: owner, error: null } : { data: null, error: { message: 'x' } }),
+  }) as any;
+
+  it('gives the signed-in id and whether it is the owner', async () => {
+    expect(await adminMe(client('o', true))).toEqual({ id: 'o', is_owner: true });
+    expect(await adminMe(client('a', false))).toEqual({ id: 'a', is_owner: false });
+  });
+
+  it('null when signed out or offline', async () => {
+    expect(await adminMe(client(null, false))).toBeNull();
+    expect(await adminMe(null)).toBeNull();
   });
 });

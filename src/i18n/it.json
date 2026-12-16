@@ -649,6 +649,20 @@
       "reabrir": "Riporta a nuovo",
       "nuevo": "Nuovo",
       "listo": "Fatto"
+    },
+    "quitar_admin": "Togli admin",
+    "desactivar": "Disattiva",
+    "reactivar": "Riattiva",
+    "confirmar_desactivar": "Conferma disattivazione",
+    "confirmar_quitar": "Togliere i permessi di amministrazione?",
+    "motivo_desactivar": "Motivo (facoltativo, lo vedono solo gli amministratori)",
+    "propietario": "Proprietario",
+    "desactivada": "Disattivato",
+    "ultima_accion": {
+      "promote": "Reso admin da {actor} il {fecha}",
+      "demote": "Admin tolto da {actor} il {fecha}",
+      "deactivate": "Disattivato da {actor} il {fecha}",
+      "reactivate": "Riattivato da {actor} il {fecha}"
     }
   },
   "admin_item": {

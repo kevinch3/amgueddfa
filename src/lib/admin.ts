@@ -603,6 +603,30 @@ export async function searchUsers(q: string, client: SupabaseClient | null = get
   return liveQuery<UserRow[]>((c) => c.rpc('admin_users', { q: (q ?? '').trim() }), [], 8000, client);
 }
 
+/** Who is looking at the Usuarios tab: their id and whether theirs is the owner account. Null signed out or offline. */
+export async function adminMe(client: SupabaseClient | null = getClient()): Promise<{ id: string; is_owner: boolean } | null> {
+  if (!client) return null;
+  try {
+    const { data } = await client.auth.getSession();
+    const id = data?.session?.user?.id;
+    if (!id) return null;
+    const { data: owner, error } = await client.rpc('is_owner');
+    return { id, is_owner: !error && owner === true };
+  } catch {
+    return null;
+  }
+}
+
+export type UserAction = 'hacer_admin' | 'quitar_admin' | 'desactivar' | 'reactivar';
+
+/** The buttons a Usuarios card offers `me`. Mirrors the database's rules (set_role, set_active), which
+ * still decide: never on your own card or the owner's; another admin only for the owner. */
+export function userActions(u: UserRow, me: { id: string; is_owner: boolean }): UserAction[] {
+  if (u.id === me.id || u.is_owner) return [];
+  if (u.role === 'admin' && !me.is_owner) return [];
+  return [u.role === 'admin' ? 'quitar_admin' : 'hacer_admin', u.active ? 'desactivar' : 'reactivar'];
+}
+
 /** Most facts an admin may publish in one go. */
 export const ADMIN_MAX_FACTS = 50;
 

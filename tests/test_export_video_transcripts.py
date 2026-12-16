@@ -602,3 +602,21 @@ def test_export_finds_self_hosted_videos_in_propios(tmp_path):
     r = export(b, [{"id": "0123456789ab", "coleccion": "chubut"}], out)
     assert r["written"] == 1 and r["removed"] == 0
     assert json.loads((out / "0123456789ab.json").read_text())["src"] == "whisper"
+
+
+def test_only_exports_the_given_ids_and_removes_nothing_else(tmp_path):
+    # A backup holding only some videos (a new self-hosted clip) must not delete the others' transcripts.
+    b = tmp_path / "backup"
+    d = b / "propios/0123456789ab"
+    d.mkdir(parents=True)
+    (d / "0123456789ab.whisper.json").write_text(json.dumps({"language": "es", "segments": WHISPER_SEGS}), encoding="utf-8")
+    (b / "propios/INDEX.tsv").write_text("id\tfile\tfestival\tyear\n0123456789ab\t0123456789ab/0123456789ab.mp4\tEisteddfod_del_Chubut\t2006\n",
+                                         encoding="utf-8")
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / ("A" * 11 + ".json")).write_text("{}")
+    videos = [{"id": "0123456789ab", "coleccion": "chubut"}, {"id": "A" * 11, "coleccion": "chubut"}]
+    r = export(b, videos, out, only={"0123456789ab"})
+    assert r["written"] == 1 and r["removed"] == 0
+    assert (out / ("A" * 11 + ".json")).read_text() == "{}"
+    assert (out / "0123456789ab.json").exists()

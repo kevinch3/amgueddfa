@@ -497,13 +497,14 @@ def write_if_changed(p: Path, t: dict) -> None:
 
 
 def export(backup: Path, videos: list[dict], out: Path = OUT, words: set[str] | None = None, recon: Path = RECON, letras: Path = LETRAS,
-           approved: Path = APPROVED) -> dict:
+           approved: Path = APPROVED, only: set[str] | None = None) -> dict:
+    """`only`: export just these ids and leave every other file alone (a backup that holds only some videos)."""
     warning = stale_approved(approved)
     if warning:
         print(warning)
     corrections = approved_corrections(approved)
     sin_anclar_total = 0
-    wanted = {v["id"] for v in videos if v["coleccion"] in FESTIVALS}
+    wanted = {v["id"] for v in videos if v["coleccion"] in FESTIVALS and (only is None or v["id"] in only)}
     stems = backup_stems(backup)  # YouTube videos (INDEX.tsv) and self-hosted ones (propios/INDEX.tsv)
     out.mkdir(parents=True, exist_ok=True)
     written = set()
@@ -561,15 +562,19 @@ def export(backup: Path, videos: list[dict], out: Path = OUT, words: set[str] | 
         counts[t["src"]] = counts.get(t["src"], 0) + 1
     removed = 0
     for p in out.glob("*.json"):
-        if p.stem not in written:
+        if p.stem not in written and (only is None or p.stem in only):
             p.unlink()
             removed += 1
     return {"written": len(written), "removed": removed, "sin_anclar": sin_anclar_total, **counts}
 
 
 if __name__ == "__main__":
-    backup = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_BACKUP
-    if not (backup / "INDEX.tsv").exists():
-        sys.exit(f"{backup}: no INDEX.tsv (backup disk not mounted?)")
+    # python3 -m scripts.export_video_transcripts [BACKUP] [--only ID ...]
+    args = sys.argv[1:]
+    only = set(args[args.index("--only") + 1:]) if "--only" in args else None
+    args = args[: args.index("--only")] if "--only" in args else args
+    backup = Path(args[0]) if args else DEFAULT_BACKUP
+    if only is None and not (backup / "INDEX.tsv").exists():
+        sys.exit(f"{backup}: no INDEX.tsv (backup not reachable?); a partial backup needs --only")
     videos = json.loads((REPO / "src" / "data" / "videos.json").read_text(encoding="utf-8"))["videos"]
-    print(export(backup, videos, words=spanish_words()))
+    print(export(backup, videos, words=spanish_words(), only=only))

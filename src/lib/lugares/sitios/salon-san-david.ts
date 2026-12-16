@@ -14,10 +14,13 @@
  *   tower band 7.65–8.68 · three niches 0.67 × 1.03, sill 8.72, 1.25 apart · top dentils from 10.25
  *   great window 3.9 × 3.32, sill 5.26 · wing windows 1.1 × 2.17, sill 5.32 · bay dentils 9.87–10.47, 3.5 wide
  *   middle doorway 3.75 wide, 3.35 to the crown, leaves 0.9 × 2.12 · side doorways 2.5 wide, 3.31 to the crown
- * Good to about ±0.15 m. Not measured: the hall's eave and ridge, the back, the side against the tower block (drawn
- * plain), the annex's depth and its door (seen in a reference photo only: approximate), the left doorway's width (behind a tree: taken as the right one's). The two office fronts are
+ * Good to about ±0.15 m. The hall's roof takes its pitch from the front gable's rake, which gives the eave (6.45) and
+ * the ridge (11.6, just under the centre bay's top); it runs to the front wall, between the towers. The side on
+ * Belgrano is drawn as it stands now, from reference views (not kept, not a source): plaster, pilasters, four high
+ * steel windows, a round vent, the recessed side entrance and the back door; which bay holds each is approximate, as
+ * are the paler sheets over the back 12 m. Not measured: the back, the side against the tower block (drawn plain), the annex's depth and its door (seen in a reference photo only: approximate), the left doorway's width (behind a tree: taken as the right one's). The two office fronts are
  * drawn from the Commons photos of each (2014 and 2015). The pavement falls about
- * 0.6 m towards the corner; it is drawn level. The 1915 photo on Commons gives the long side's eleven bays.
+ * 0.6 m towards the corner; it is drawn level. The 1915 photo on Commons gives the long side's eleven bays, then in bare brick with a tall window in each.
  */
 import * as THREE from 'three';
 import { desdeArriba, sur } from '../geo';
@@ -45,7 +48,7 @@ export default function construir(c: Contexto): Sitio {
   const HW = 10.35, TW = 4.35, TH = 10.66;   // half width of the front, tower side and wall top
   const R = HW - TW, B = 2.95;               // half width of the wall between the towers, and of its centre bay
   const ZOC = 1.3;                           // painted plinth
-  const HE = 7.6, HR = 10.0;                 // hall eave and ridge (not in the front photo: from the oblique ones)
+  const HE = 6.45, HR = 11.6;                // hall eave and ridge: the roof follows the front gable's rake (10.1 → 8.55 m)
   const XH = XF - TW;                        // where the hall meets the towers
   const muro = d.mat(0xcd6852), zocalo = d.mat(0xb5463c), moldura = d.mat(0xe2a48a), hueco = d.mat(0xbd5946), chapa = d.mat(0xa9b7c4);
   const blanco = new THREE.LineBasicMaterial({ color: 0xffffff }), hilada = new THREE.LineBasicMaterial({ color: 0xb5523f });
@@ -102,19 +105,43 @@ export default function construir(c: Contexto): Sitio {
     dentado(cara, u - TW / 2 + 0.2, u + TW / 2 - 0.2, 10.25, 0.3);
   };
 
-  /* ---------- the hall: 49 m of brick under an iron roof, its side windows bricked up in 1958 ---------- */
+  /* ---------- the hall: its roof runs from the back wall to the front gable; the side on Belgrano as it is today ---------- */
   {
-    const L = XH - XR, W = 2 * HW - 0.4, zs = -W / 2;
-    salon.add(outlined(ext(house(W, HE, HR), L).rotateY(Math.PI / 2).translate(XR, 0, 0), muro, linea));
-    salon.add(outlined(ext(chevron(W, HE, HR, 0.25), L + 0.3).rotateY(Math.PI / 2).translate(XR - 0.3, 0.03, 0), chapa, linea));
-    caja(XR - 0.05, XH, 0, ZOC, zs - 0.05, -zs + 0.05, zocalo);
-    for (let x = XR + 1; x < XH; x += 1) for (const s of [-1, 1]) salon.add(polyline([V(x, HE + 0.1, s * (W / 2 + 0.25)), V(x, HR + 0.2, 0)], softLine)); // the iron sheets
+    const XG = XF - 0.95, L = XG - XR, W = 2 * HW - 0.4, zs = -W / 2; // XG: the back of the front gable wall
+    const revoque = d.mat(0xdc917b), panel = d.mat(0xe3a68f), blancoM = d.mat(0xf1efe9), sombra = d.mat(0xb9705f), chapaClara = d.mat(0xd3d9dd);
+    const reja = new THREE.LineBasicMaterial({ color: 0x6f7a80 }), ZL = 1.6, XT = XR + 12; // plinth on this side; where the newer, paler sheets end
+    salon.add(outlined(ext(house(W, HE, HR), L).rotateY(Math.PI / 2).translate(XR, 0, 0), revoque, linea));
+    salon.add(outlined(ext(chevron(W, HE, HR, 0.15), XT - XR + 0.3).rotateY(Math.PI / 2).translate(XR - 0.3, 0.03, 0), chapaClara, linea));
+    salon.add(outlined(ext(chevron(W, HE, HR, 0.15), XG - XT).rotateY(Math.PI / 2).translate(XT, 0.03, 0), chapa, linea));
+    caja(XR - 0.05, XH, 0, ZL, zs - 0.05, -zs + 0.05, zocalo);
+    const sl = (HR - HE) / (W / 2);
+    for (let x = XR + 1; x < XG; x += 1) for (const s of [-1, 1]) { // the iron sheets, stopping at the towers and the centre bay
+      const z0 = x > XH ? R : W / 2 + 0.15, z1 = x > XF - 0.8 ? B : 0;
+      salon.add(polyline([V(x, HR - sl * z0 + 0.2, s * z0), V(x, HR - sl * z1 + 0.2, s * z1)], softLine));
+    }
     const lado: CaraMuro = { axis: 'z', at: zs, sign: -1 };
-    const N = 11, paso = (L - 0.5) / N, huecos: [number, number, number, number][] = [];
-    for (let i = 0; i <= N; i++) { const x = XR + 0.25 + i * paso; caja(x - 0.25, x + 0.25, ZOC, HE - 0.25, zs - 0.14, zs, muro); } // pilasters
-    for (let i = 0; i < N; i++) { const x = XR + 0.25 + (i + 0.5) * paso; ciego(lado, -x, 2.6, 1.5, 3.4); huecos.push([x, 1.5, 2.6, 6.0]); } // the bricked-up windows
-    caja(XR, XH, HE - 0.3, HE - 0.05, zs - 0.16, zs, moldura);
-    d.hiladas(salon, lado, XR + 0.5, XH, ZOC + 0.1, HE - 0.4, 260, hilada, 11, huecos);
+    const N = 11, paso = (XH - XR - 0.5) / N, cx = (i: number) => XR + 0.25 + (i + 0.5) * paso; // eleven bays, counted from the back
+    for (let i = 0; i <= N; i++) { const x = XR + 0.25 + i * paso; caja(x - 0.3, x + 0.3, ZL, HE - 0.35, zs - 0.14, zs, revoque); } // pilasters
+    caja(XR, XH, HE - 0.55, HE - 0.2, zs - 0.18, zs, revoque);                                 // the band under the eave
+    salon.add(new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, XH - XR, 6).rotateZ(Math.PI / 2).translate((XR + XH) / 2, HE - 0.08, zs - 0.22), blancoM)); // the gutter
+    for (const i of [2, 6]) salon.add(new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, HE - 0.4, 6).translate(XR + 0.25 + i * paso + 0.42, (HE - 0.4) / 2 + 0.2, zs - 0.2), blancoM)); // downpipes
+    /** A high steel window: small panes, under the band. */
+    const alta = (i: number, w = 2.9, h = 1.5, y = 4.25) => sobre(lado, -cx(i), y, lleno(recto(w, h), d.mat(0x8c9aa0), -0.01), borde(recto(w, h)), borde(recto(w + 0.24, h + 0.24)),
+      ...[1, 2, 3, 4].map((k) => polyline([{ x: -w / 2 + (w * k) / 5, y: 0 }, { x: -w / 2 + (w * k) / 5, y: h }], reja)), ...[1, 2].map((k) => polyline([{ x: -w / 2, y: (h * k) / 3 }, { x: w / 2, y: (h * k) / 3 }], reja)));
+    for (const i of [9, 7, 5, 3]) alta(i);
+    sobre(lado, -cx(2), 4.7, lleno(new THREE.Shape().absarc(0, 0.38, 0.38, 0, Math.PI * 2, false) as THREE.Shape, sombra), polyline(new THREE.Shape().absarc(0, 0.38, 0.38, 0, Math.PI * 2, false).getPoints(12), linea, true)); // the round vent
+    { // the side entrance: a recess with steps and a white door, a plain panel and a window above it
+      const x = cx(1);
+      alta(1, 2.6, 1.35, 4.35);
+      sobre(lado, -x, 2.95, lleno(recto(2.84, 1.3), panel), borde(recto(2.84, 1.3)));
+      sobre(lado, -x, 0.3, lleno(recto(2.3, 2.6), sombra), borde(recto(2.3, 2.6)));
+      sobre({ axis: 'z', at: zs - 0.02, sign: -1 }, -x - 0.45, 0.3, lleno(recto(1.0, 2.1), blancoM, -0.005), borde(recto(1.0, 2.1)), polyline([{ x: -0.36, y: 0.15 }, { x: 0.36, y: 0.15 }, { x: 0.36, y: 1.95 }, { x: -0.36, y: 1.95 }], softLine, true));
+      for (const [k, h] of [[0.5, 0.15], [0.25, 0.3]]) caja(x - 1.25, x + 1.25, 0, h, zs - k, zs, d.mat(0xd9d5cc), softLine);
+    }
+    { // the back door: two white boarded leaves under a flat arch
+      const pd = rebajado(1.7, 2.6, 0.18), g = sobre({ axis: 'z', at: zs - 0.02, sign: -1 }, -cx(0), 0, lleno(pd, blancoM, -0.005), borde(pd), polyline([{ x: 0, y: 0 }, { x: 0, y: 2.6 }], linea));
+      for (let u = -0.7; u < 0.8; u += 0.14) g.add(polyline([{ x: u, y: 0.05 }, { x: u, y: 2.38 }], softLine));
+    }
   }
 
   /* ---------- the two towers: three stages, blind arches above, a pyramid of iron ---------- */
@@ -355,7 +382,7 @@ export default function construir(c: Contexto): Sitio {
       eisteddfod: { nombre: 'Eisteddfod', target: V(XF, 1.9, Z0 + 4.5), pos: V(XF + 8, 2.1, Z0 + 5.2) },
       sanDavid: { nombre: 'San David', target: V(XF, 1.9, Z0 - 4.5), pos: V(XF + 8, 2.1, Z0 - 5.2) },
       esquina: { nombre: 'Esquina', target: V(XF - 8, 5, Z0 - 5), pos: V(XF + 25, 6, Z0 - 36) },
-      belgrano: { nombre: 'Sobre Belgrano', target: V(8, 3.5, Z0 - HW), pos: V(-6, 16, -78) },
+      belgrano: { nombre: 'Sobre Belgrano', target: V(5, 3.5, Z0 - HW), pos: V(-4, 13, -96) },
       entorno: { nombre: 'Entorno', target: V(22, 2, Z0 - 2), pos: V(86, 48, -62) },
       planta: { nombre: 'Planta', ...desdeArriba([14, Z0], 120, sur(EJE)) },
     },

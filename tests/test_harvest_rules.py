@@ -48,3 +48,12 @@ def test_eisteddfod_en_gales_dropped():
 def test_eisteddfod_genedlaethol_dropped():
     # Wales' National Eisteddfod, even when a Patagonian performs there (user 2026-11-19).
     assert fest("Patagonia 150 - Lucy Taylor @ Eisteddfod Genedlaethol 2015 (1/2)", "@YWladfa150") is None
+
+
+def test_hint_can_set_the_kind():
+    # "Eisteddfod 2006 - Parte 1" (Raúl Comes) is the Corona ceremony: only the burned-in caption says so.
+    d = {"id": "AAAAAAAAAAA", "title": "Eisteddfod 2006 - Parte 1", "description": "",
+         "uploader_id": "@Chubut-imagenes-patagonia", "duration": 396}
+    assert harvest.classify(d)["kind"] == "sesion"
+    r = harvest.classify(d, {"festival": "Eisteddfod_del_Chubut", "year": 2006, "kind": "ceremonia"})
+    assert (r["festival"], r["year"], r["kind"]) == ("Eisteddfod_del_Chubut", 2006, "ceremonia")

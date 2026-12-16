@@ -1,6 +1,7 @@
 """Classify YouTube metadata into the archive's Videos/ tree and VIDEOS.tsv.
 
   python3 harvest.py review [--hints H.json] META.jsonl... > review.tsv   # classify only
+                    # H.json: {"<id>": {"festival", "year", "found_via", "kind"?}}
   python3 harvest.py write  [--hints H.json] ARCHIVE META.jsonl...        # thumbnails + VIDEOS.tsv
 
 META.jsonl lines come from fetch.sh (one compact yt-dlp JSON object per video).
@@ -149,6 +150,8 @@ def classify(d, hint=None):
         kind = "sesion"
     else:
         kind = "actuacion"
+    if hint and hint.get("kind"):                      # what only the picture shows (a burned-in caption)
+        kind = hint["kind"]
     docs = sorted(set(re.findall(DOC_LINK, d.get("description") or "")))
     return {
         "video_id": d["id"], "url": f"https://www.youtube.com/watch?v={d['id']}",

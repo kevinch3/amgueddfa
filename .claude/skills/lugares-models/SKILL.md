@@ -81,7 +81,8 @@ Measure; do not estimate. The check is done when the table exists and the scene'
    plinth's top, a string course) and the wall top. Their distance in pixels at column `x`, over
    their real distance, is the scale there. The pavement is not a level line: it may slope.
 3. **One yardstick gives the metres**, stated in the header: a door leaf (2.0 to 2.1 m), a known
-   length from the article, or an OpenStreetMap width. A parked car or a person in front of the
+   length from the article, an OpenStreetMap width, or, on bare brick, a count of courses with the
+   course height stated. A parked car or a person in front of the
    wall is nearer the camera than the wall and reads too big: never the yardstick.
 4. **Correct the lean** of the verticals (a camera tilted up) before reading widths, and convert
    widths with the same per-column scale, not with one scale for the whole front.

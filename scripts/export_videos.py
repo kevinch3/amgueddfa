@@ -1,5 +1,8 @@
 """Export the archive's VIDEOS.tsv (YouTube links) to src/data/videos.json for the site.
 
+Self-hosted videos (on R2, docs/superpowers/specs/2026-12-16-videos-propios-design.md) come from the private
+VIDEOS_PROPIOS.tsv beside it, when it exists; their entries carry `src` and `derechos`.
+
   python3 -m scripts.export_videos            # reads ../VIDEOS.tsv
 
 Only the eisteddfodau the site has pages for, and only videos with a year. Thumbnails
@@ -31,7 +34,33 @@ def held_back(row: dict) -> bool:
     return row["festival"] == "Eisteddfod_de_Trevelin" and bool(CHILDREN.search(row["title"]))
 
 
-def export(tsv: Path, out: Path) -> int:
+OWN_ID = re.compile(r"^[0-9a-f]{12}$")
+KINDS = {"ceremonia", "sesion", "noticia", "actuacion"}
+
+
+def own_videos(reg: Path) -> list[dict]:
+    """The registry's rows as site entries. A bad row stops the export (it names the id)."""
+    if not reg.exists():
+        return []
+    with open(reg, newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f, delimiter="\t"))
+    out = []
+    for r in rows:
+        vid = (r.get("id") or "").strip()
+        slug = SLUGS.get(r.get("festival", ""))
+        year = (r.get("year") or "").strip()
+        if not OWN_ID.match(vid) or not slug or not year.isdigit() or r.get("kind") not in KINDS:
+            sys.exit(f"{reg.name}: bad row {vid or '(no id)'}: needs a 12-hex id, a known festival, a year and a kind")
+        out.append({
+            "id": vid, "coleccion": slug, "fecha": {"year": int(year), "inferred": False, "undated": False},
+            "kind": r["kind"], "title": r["title"], "channel": r["author"], "date": r.get("date") or "",
+            "tipo": "video", "formato": "video",
+            "src": {"tipo": "propio", "duracion": int(float(r.get("duration") or 0))}, "derechos": r["rights"],
+        })
+    return out
+
+
+def export(tsv: Path, out: Path, propios: Path | None = None) -> int:
     with open(tsv, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
     videos = []
@@ -48,6 +77,7 @@ def export(tsv: Path, out: Path) -> int:
             "date": f"{d[:4]}-{d[4:6]}-{d[6:8]}" if len(d) == 8 else "",
             "tipo": "video", "formato": "video",
         })
+    videos += own_videos(propios if propios is not None else tsv.parent / "VIDEOS_PROPIOS.tsv")
     videos.sort(key=lambda v: (v["coleccion"], v["fecha"]["year"], v["id"]))
     out.write_text(json.dumps({"videos": videos}, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
     return len(videos)

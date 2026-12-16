@@ -13,6 +13,26 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "00590966-42fd-4afc-b685-ccbbd2ce9568",
+    "type": "upload",
+    "coleccion": "chubut",
+    "year": 2006,
+    "item_id": null,
+    "payload": {
+      "description": "Eisteddfod del Chubut 2006, sábado 28 de octubre. Conjunto musical con batería y guitarra. Foto: Raúl Horacio Comes.",
+      "media": {
+        "pages": [
+          "uploads/00590966-42fd-4afc-b685-ccbbd2ce9568/p01.webp"
+        ],
+        "thumb": "uploads/00590966-42fd-4afc-b685-ccbbd2ce9568/thumb.webp"
+      },
+      "tipo": "foto"
+    },
+    "created_at": "2026-12-16T10:03:14.695894+00:00",
+    "reviewed_at": "2026-12-16T11:39:56.726865+00:00",
+    "display_name": "Raúl Horacio Comes"
+  },
+  {
     "id": "00b1ee3f-1c26-40b7-9c19-2e80cf92ffae",
     "type": "fact",
     "coleccion": "chubut",
@@ -998,6 +1018,26 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "18909016-4fe5-4ce4-bfd8-c66511f1ec29",
+    "type": "upload",
+    "coleccion": "chubut",
+    "year": 2006,
+    "item_id": null,
+    "payload": {
+      "description": "Eisteddfod del Chubut 2006, sábado 28 de octubre. Solista con guitarra. Foto: Raúl Horacio Comes.",
+      "media": {
+        "pages": [
+          "uploads/18909016-4fe5-4ce4-bfd8-c66511f1ec29/p01.webp"
+        ],
+        "thumb": "uploads/18909016-4fe5-4ce4-bfd8-c66511f1ec29/thumb.webp"
+      },
+      "tipo": "foto"
+    },
+    "created_at": "2026-12-16T10:03:14.695894+00:00",
+    "reviewed_at": "2026-12-16T11:40:01.18905+00:00",
+    "display_name": "Raúl Horacio Comes"
+  },
+  {
     "id": "18960fdc-5f27-446e-ae6f-6427dcab4780",
     "type": "fact",
     "coleccion": "chubut",
@@ -1292,6 +1332,26 @@
     "created_at": "2026-11-14T10:40:48.32992+00:00",
     "reviewed_at": "2026-11-14T10:41:27.299109+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "1e6f3861-4662-4c15-91cc-33a378ee6e33",
+    "type": "upload",
+    "coleccion": "chubut",
+    "year": 2006,
+    "item_id": null,
+    "payload": {
+      "description": "Eisteddfod del Chubut 2006, sábado 28 de octubre. El público de la sesión de la tarde. Foto: Raúl Horacio Comes.",
+      "media": {
+        "pages": [
+          "uploads/1e6f3861-4662-4c15-91cc-33a378ee6e33/p01.webp"
+        ],
+        "thumb": "uploads/1e6f3861-4662-4c15-91cc-33a378ee6e33/thumb.webp"
+      },
+      "tipo": "foto"
+    },
+    "created_at": "2026-12-16T10:03:14.695894+00:00",
+    "reviewed_at": "2026-12-16T11:38:57.932479+00:00",
+    "display_name": "Raúl Horacio Comes"
   },
   {
     "id": "1eca02dd-2d8b-4503-b9a7-062746b19851",
@@ -1669,6 +1729,26 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "268c8675-10d6-4399-8651-024df71e3a0c",
+    "type": "upload",
+    "coleccion": "chubut",
+    "year": 2006,
+    "item_id": null,
+    "payload": {
+      "description": "Eisteddfod del Chubut 2006, sábado 28 de octubre. Ceremonia del Sillón: la danza floral. Foto: Raúl Horacio Comes.",
+      "media": {
+        "pages": [
+          "uploads/268c8675-10d6-4399-8651-024df71e3a0c/p01.webp"
+        ],
+        "thumb": "uploads/268c8675-10d6-4399-8651-024df71e3a0c/thumb.webp"
+      },
+      "tipo": "foto"
+    },
+    "created_at": "2026-12-16T10:03:14.695894+00:00",
+    "reviewed_at": "2026-12-16T11:39:20.686855+00:00",
+    "display_name": "Raúl Horacio Comes"
+  },
+  {
     "id": "26dcf1d7-25fe-4c51-8866-ca5f86735f85",
     "type": "tag",
     "coleccion": "chubut",
@@ -1776,6 +1856,26 @@
     "created_at": "2026-11-17T20:15:16.839149+00:00",
     "reviewed_at": "2026-11-17T20:15:16.839149+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "28bdc390-4de0-4db6-a9a4-757ec3802884",
+    "type": "upload",
+    "coleccion": "chubut",
+    "year": 2006,
+    "item_id": null,
+    "payload": {
+      "description": "Eisteddfod del Chubut 2006, sábado 28 de octubre. La mesa del jurado. Foto: Raúl Horacio Comes.",
+      "media": {
+        "pages": [
+          "uploads/28bdc390-4de0-4db6-a9a4-757ec3802884/p01.webp"
+        ],
+        "thumb": "uploads/28bdc390-4de0-4db6-a9a4-757ec3802884/thumb.webp"
+      },
+      "tipo": "foto"
+    },
+    "created_at": "2026-12-16T10:03:14.695894+00:00",
+    "reviewed_at": "2026-12-16T11:38:24.844768+00:00",
+    "display_name": "Raúl Horacio Comes"
   },
   {
     "id": "2934b4e8-d722-4d86-b1d6-0fb6ccf7dda2",
@@ -2027,6 +2127,26 @@
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "2dd1626a-08a2-4485-9334-a968956eed83",
+    "type": "upload",
+    "coleccion": "chubut",
+    "year": 2006,
+    "item_id": null,
+    "payload": {
+      "description": "Eisteddfod del Chubut 2006, sábado 28 de octubre. Pareja de tango en competencia. Foto: Raúl Horacio Comes.",
+      "media": {
+        "pages": [
+          "uploads/2dd1626a-08a2-4485-9334-a968956eed83/p01.webp"
+        ],
+        "thumb": "uploads/2dd1626a-08a2-4485-9334-a968956eed83/thumb.webp"
+      },
+      "tipo": "foto"
+    },
+    "created_at": "2026-12-16T10:03:14.695894+00:00",
+    "reviewed_at": "2026-12-16T11:38:17.533378+00:00",
+    "display_name": "Raúl Horacio Comes"
   },
   {
     "id": "2de03bda-2045-40a5-812f-bc579f50f567",
@@ -2429,6 +2549,26 @@
     "created_at": "2026-11-20T10:11:33.301197+00:00",
     "reviewed_at": "2026-11-20T10:11:33.301197+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "3b329b38-4349-4403-a998-f8509cf4c174",
+    "type": "upload",
+    "coleccion": "chubut",
+    "year": 2006,
+    "item_id": null,
+    "payload": {
+      "description": "Eisteddfod del Chubut 2006, sábado 28 de octubre. El atril y el estandarte «Eisteddfod y Wladfa 2006» con el dragón galés. Foto: Raúl Horacio Comes.",
+      "media": {
+        "pages": [
+          "uploads/3b329b38-4349-4403-a998-f8509cf4c174/p01.webp"
+        ],
+        "thumb": "uploads/3b329b38-4349-4403-a998-f8509cf4c174/thumb.webp"
+      },
+      "tipo": "foto"
+    },
+    "created_at": "2026-12-16T10:03:14.695894+00:00",
+    "reviewed_at": "2026-12-16T11:38:21.198692+00:00",
+    "display_name": "Raúl Horacio Comes"
   },
   {
     "id": "3b8c3411-d780-44dd-b27c-ff09a372318d",
@@ -2999,6 +3139,26 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "4b0231de-534e-45b3-aa29-87848fd827c3",
+    "type": "upload",
+    "coleccion": "chubut",
+    "year": 2006,
+    "item_id": null,
+    "payload": {
+      "description": "Eisteddfod del Chubut 2006, sábado 28 de octubre. Ceremonia del Sillón: la Gorsedd en el escenario junto al Sillón. Foto: Raúl Horacio Comes.",
+      "media": {
+        "pages": [
+          "uploads/4b0231de-534e-45b3-aa29-87848fd827c3/p01.webp"
+        ],
+        "thumb": "uploads/4b0231de-534e-45b3-aa29-87848fd827c3/thumb.webp"
+      },
+      "tipo": "foto"
+    },
+    "created_at": "2026-12-16T10:03:14.695894+00:00",
+    "reviewed_at": "2026-12-16T11:39:09.108001+00:00",
+    "display_name": "Raúl Horacio Comes"
+  },
+  {
     "id": "4b2c66a0-d2e3-458f-962e-1681bfe31677",
     "type": "tag",
     "coleccion": "chubut",
@@ -3011,6 +3171,19 @@
     },
     "created_at": "2026-11-15T09:44:08.106259+00:00",
     "reviewed_at": "2026-11-15T09:44:08.106259+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "4b4ae27f-c479-471b-8649-65d64bb78805",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": 2006,
+    "item_id": "009f9bf3ba8c",
+    "payload": {
+      "year": 2006
+    },
+    "created_at": "2026-12-16T13:06:27.708127+00:00",
+    "reviewed_at": "2026-12-16T13:06:27.708127+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -3109,6 +3282,26 @@
     "created_at": "2026-12-04T10:05:24.058334+00:00",
     "reviewed_at": "2026-12-04T10:05:24.058334+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "4edf1008-b6f4-406f-8733-77346954e3ec",
+    "type": "upload",
+    "coleccion": "chubut",
+    "year": 2006,
+    "item_id": null,
+    "payload": {
+      "description": "Eisteddfod del Chubut 2006, sábado 28 de octubre. Coro femenino en competencia. Foto: Raúl Horacio Comes.",
+      "media": {
+        "pages": [
+          "uploads/4edf1008-b6f4-406f-8733-77346954e3ec/p01.webp"
+        ],
+        "thumb": "uploads/4edf1008-b6f4-406f-8733-77346954e3ec/thumb.webp"
+      },
+      "tipo": "foto"
+    },
+    "created_at": "2026-12-16T10:03:14.695894+00:00",
+    "reviewed_at": "2026-12-16T11:38:39.524122+00:00",
+    "display_name": "Raúl Horacio Comes"
   },
   {
     "id": "4fb7b47f-2683-4d47-a820-c2b80c24bd06",
@@ -3628,6 +3821,26 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "5bc464ff-a7f8-4b6f-87e0-5be4aa5e21ee",
+    "type": "upload",
+    "coleccion": "chubut",
+    "year": 2006,
+    "item_id": null,
+    "payload": {
+      "description": "Eisteddfod del Chubut 2006, sábado 28 de octubre. Coro masculino. Foto: Raúl Horacio Comes.",
+      "media": {
+        "pages": [
+          "uploads/5bc464ff-a7f8-4b6f-87e0-5be4aa5e21ee/p01.webp"
+        ],
+        "thumb": "uploads/5bc464ff-a7f8-4b6f-87e0-5be4aa5e21ee/thumb.webp"
+      },
+      "tipo": "foto"
+    },
+    "created_at": "2026-12-16T10:03:14.695894+00:00",
+    "reviewed_at": "2026-12-16T11:39:01.413296+00:00",
+    "display_name": "Raúl Horacio Comes"
+  },
+  {
     "id": "5bf5cc1c-72f0-4609-9ead-d979e0123221",
     "type": "fact",
     "coleccion": "chubut",
@@ -3945,6 +4158,26 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "62f4966a-9407-44c6-81fa-9a6e4973ba8c",
+    "type": "upload",
+    "coleccion": "chubut",
+    "year": 2006,
+    "item_id": null,
+    "payload": {
+      "description": "Eisteddfod del Chubut 2006, sábado 28 de octubre. Conjunto instrumental en la sesión de la noche. Foto: Raúl Horacio Comes.",
+      "media": {
+        "pages": [
+          "uploads/62f4966a-9407-44c6-81fa-9a6e4973ba8c/p01.webp"
+        ],
+        "thumb": "uploads/62f4966a-9407-44c6-81fa-9a6e4973ba8c/thumb.webp"
+      },
+      "tipo": "foto"
+    },
+    "created_at": "2026-12-16T10:03:14.695894+00:00",
+    "reviewed_at": "2026-12-16T11:39:24.460897+00:00",
+    "display_name": "Raúl Horacio Comes"
+  },
+  {
     "id": "63b67200-d14f-48cf-9634-b6d0a9d57c1d",
     "type": "fact",
     "coleccion": "chubut",
@@ -4091,6 +4324,26 @@
     "created_at": "2026-11-27T06:53:02.990338+00:00",
     "reviewed_at": "2026-11-27T06:53:02.990338+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "662ca113-36c9-48e2-bf97-c71aa7f64fa2",
+    "type": "upload",
+    "coleccion": "chubut",
+    "year": 2006,
+    "item_id": null,
+    "payload": {
+      "description": "Eisteddfod del Chubut 2006, sábado 28 de octubre. Apertura de la sesión de la tarde en el atril. Foto: Raúl Horacio Comes.",
+      "media": {
+        "pages": [
+          "uploads/662ca113-36c9-48e2-bf97-c71aa7f64fa2/p01.webp"
+        ],
+        "thumb": "uploads/662ca113-36c9-48e2-bf97-c71aa7f64fa2/thumb.webp"
+      },
+      "tipo": "foto"
+    },
+    "created_at": "2026-12-16T10:03:14.695894+00:00",
+    "reviewed_at": "2026-12-16T11:38:13.581932+00:00",
+    "display_name": "Raúl Horacio Comes"
   },
   {
     "id": "66451c92-e7e2-434c-9c09-5ed5d7436fae",
@@ -4922,6 +5175,26 @@
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "7579e7fc-308d-43c2-9ce8-0c3f42f75cbc",
+    "type": "upload",
+    "coleccion": "chubut",
+    "year": 2006,
+    "item_id": null,
+    "payload": {
+      "description": "Eisteddfod del Chubut 2006, sábado 28 de octubre. Coro mixto bajo el lema del Eisteddfod. Foto: Raúl Horacio Comes.",
+      "media": {
+        "pages": [
+          "uploads/7579e7fc-308d-43c2-9ce8-0c3f42f75cbc/p01.webp"
+        ],
+        "thumb": "uploads/7579e7fc-308d-43c2-9ce8-0c3f42f75cbc/thumb.webp"
+      },
+      "tipo": "foto"
+    },
+    "created_at": "2026-12-16T10:03:14.695894+00:00",
+    "reviewed_at": "2026-12-16T11:39:04.766834+00:00",
+    "display_name": "Raúl Horacio Comes"
   },
   {
     "id": "757fe8d8-870c-4d6a-9079-76096fa7d911",
@@ -5976,6 +6249,26 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "8f3daec0-81b5-4acd-9450-2925c8e93058",
+    "type": "upload",
+    "coleccion": "chubut",
+    "year": 2006,
+    "item_id": null,
+    "payload": {
+      "description": "Eisteddfod del Chubut 2006, sábado 28 de octubre. Trío instrumental. Foto: Raúl Horacio Comes.",
+      "media": {
+        "pages": [
+          "uploads/8f3daec0-81b5-4acd-9450-2925c8e93058/p01.webp"
+        ],
+        "thumb": "uploads/8f3daec0-81b5-4acd-9450-2925c8e93058/thumb.webp"
+      },
+      "tipo": "foto"
+    },
+    "created_at": "2026-12-16T10:03:14.695894+00:00",
+    "reviewed_at": "2026-12-16T11:38:48.608327+00:00",
+    "display_name": "Raúl Horacio Comes"
+  },
+  {
     "id": "8f6c4156-413a-4328-867b-a2d9136c3295",
     "type": "tag",
     "coleccion": "chubut",
@@ -6393,6 +6686,26 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "969a6ab6-dba3-434e-9451-5e62cde917f3",
+    "type": "upload",
+    "coleccion": "chubut",
+    "year": 2006,
+    "item_id": null,
+    "payload": {
+      "description": "Eisteddfod del Chubut 2006, sábado 28 de octubre. Ceremonia de la Corona: el Archidruida y una integrante de la ceremonia con capa roja. Foto: Raúl Horacio Comes.",
+      "media": {
+        "pages": [
+          "uploads/969a6ab6-dba3-434e-9451-5e62cde917f3/p01.webp"
+        ],
+        "thumb": "uploads/969a6ab6-dba3-434e-9451-5e62cde917f3/thumb.webp"
+      },
+      "tipo": "foto"
+    },
+    "created_at": "2026-12-16T10:03:14.695894+00:00",
+    "reviewed_at": "2026-12-16T11:39:34.55863+00:00",
+    "display_name": "Raúl Horacio Comes"
+  },
+  {
     "id": "969b42e7-c81e-4b07-8529-fcbd33f8fbdb",
     "type": "fact",
     "coleccion": "trevelin",
@@ -6421,6 +6734,46 @@
     "created_at": "2026-12-04T13:35:59.836561+00:00",
     "reviewed_at": "2026-12-04T13:35:59.836561+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "977f0a4a-8d30-4907-9e44-7ff07df44708",
+    "type": "upload",
+    "coleccion": "chubut",
+    "year": 2006,
+    "item_id": null,
+    "payload": {
+      "description": "Eisteddfod del Chubut 2006, sábado 28 de octubre. Ceremonia de la Corona: el poeta coronado. Foto: Raúl Horacio Comes.",
+      "media": {
+        "pages": [
+          "uploads/977f0a4a-8d30-4907-9e44-7ff07df44708/p01.webp"
+        ],
+        "thumb": "uploads/977f0a4a-8d30-4907-9e44-7ff07df44708/thumb.webp"
+      },
+      "tipo": "foto"
+    },
+    "created_at": "2026-12-16T10:03:14.695894+00:00",
+    "reviewed_at": "2026-12-16T11:39:44.834075+00:00",
+    "display_name": "Raúl Horacio Comes"
+  },
+  {
+    "id": "97a5aa10-981c-419b-ab15-4b071d3bd5cb",
+    "type": "upload",
+    "coleccion": "chubut",
+    "year": 2006,
+    "item_id": null,
+    "payload": {
+      "description": "Eisteddfod del Chubut 2006, sábado 28 de octubre. Coro mixto en la sesión de la noche. Foto: Raúl Horacio Comes.",
+      "media": {
+        "pages": [
+          "uploads/97a5aa10-981c-419b-ab15-4b071d3bd5cb/p01.webp"
+        ],
+        "thumb": "uploads/97a5aa10-981c-419b-ab15-4b071d3bd5cb/thumb.webp"
+      },
+      "tipo": "foto"
+    },
+    "created_at": "2026-12-16T10:03:14.695894+00:00",
+    "reviewed_at": "2026-12-16T11:39:27.955029+00:00",
+    "display_name": "Raúl Horacio Comes"
   },
   {
     "id": "98011ac5-18f0-4276-a35d-012aa8d4cdc2",
@@ -6530,6 +6883,46 @@
     "created_at": "2026-11-25T18:52:15.936013+00:00",
     "reviewed_at": "2026-11-25T18:52:15.936013+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "999f2ffb-d4c3-498a-8163-0af8658f4292",
+    "type": "upload",
+    "coleccion": "chubut",
+    "year": 2006,
+    "item_id": null,
+    "payload": {
+      "description": "Eisteddfod del Chubut 2006, sábado 28 de octubre. Danza folclórica galesa. Foto: Raúl Horacio Comes.",
+      "media": {
+        "pages": [
+          "uploads/999f2ffb-d4c3-498a-8163-0af8658f4292/p01.webp"
+        ],
+        "thumb": "uploads/999f2ffb-d4c3-498a-8163-0af8658f4292/thumb.webp"
+      },
+      "tipo": "foto"
+    },
+    "created_at": "2026-12-16T10:03:14.695894+00:00",
+    "reviewed_at": "2026-12-16T11:38:44.013059+00:00",
+    "display_name": "Raúl Horacio Comes"
+  },
+  {
+    "id": "9a81650c-71c1-4cce-b6cb-f5fbdb25374c",
+    "type": "upload",
+    "coleccion": "chubut",
+    "year": 2006,
+    "item_id": null,
+    "payload": {
+      "description": "Eisteddfod del Chubut 2006, sábado 28 de octubre. Ceremonia del Sillón: el rito de la espada. Foto: Raúl Horacio Comes.",
+      "media": {
+        "pages": [
+          "uploads/9a81650c-71c1-4cce-b6cb-f5fbdb25374c/p01.webp"
+        ],
+        "thumb": "uploads/9a81650c-71c1-4cce-b6cb-f5fbdb25374c/thumb.webp"
+      },
+      "tipo": "foto"
+    },
+    "created_at": "2026-12-16T10:03:14.695894+00:00",
+    "reviewed_at": "2026-12-16T11:39:13.188867+00:00",
+    "display_name": "Raúl Horacio Comes"
   },
   {
     "id": "9a8805b6-9c4c-4879-9499-7ed2f289c442",
@@ -7713,6 +8106,26 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "b3b5744a-0bcf-45d5-9a1c-cc86b50ec25d",
+    "type": "upload",
+    "coleccion": "chubut",
+    "year": 2006,
+    "item_id": null,
+    "payload": {
+      "description": "Eisteddfod del Chubut 2006, sábado 28 de octubre. Conjunto vocal en competencia. Foto: Raúl Horacio Comes.",
+      "media": {
+        "pages": [
+          "uploads/b3b5744a-0bcf-45d5-9a1c-cc86b50ec25d/p01.webp"
+        ],
+        "thumb": "uploads/b3b5744a-0bcf-45d5-9a1c-cc86b50ec25d/thumb.webp"
+      },
+      "tipo": "foto"
+    },
+    "created_at": "2026-12-16T10:03:14.695894+00:00",
+    "reviewed_at": "2026-12-16T11:38:31.864718+00:00",
+    "display_name": "Raúl Horacio Comes"
+  },
+  {
     "id": "b3fa18a3-6a2e-4dc4-a561-8ca473562919",
     "type": "upload",
     "coleccion": "trevelin",
@@ -7774,6 +8187,26 @@
     "created_at": "2026-11-20T07:03:13.676968+00:00",
     "reviewed_at": "2026-11-20T07:03:13.676968+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "b6535062-a15c-42ec-a5ad-17a149a4f2fc",
+    "type": "upload",
+    "coleccion": "chubut",
+    "year": 2006,
+    "item_id": null,
+    "payload": {
+      "description": "Eisteddfod del Chubut 2006, sábado 28 de octubre. Solista con acompañamiento de piano, bajo el lema «Y Gwir yn erbyn y Byd». Foto: Raúl Horacio Comes.",
+      "media": {
+        "pages": [
+          "uploads/b6535062-a15c-42ec-a5ad-17a149a4f2fc/p01.webp"
+        ],
+        "thumb": "uploads/b6535062-a15c-42ec-a5ad-17a149a4f2fc/thumb.webp"
+      },
+      "tipo": "foto"
+    },
+    "created_at": "2026-12-16T10:03:14.695894+00:00",
+    "reviewed_at": "2026-12-16T11:38:28.367849+00:00",
+    "display_name": "Raúl Horacio Comes"
   },
   {
     "id": "b6de5de0-40a8-497f-abe2-33d20b8d9a88",
@@ -8816,6 +9249,26 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "c7ec78a7-5f76-47fa-9007-e14efdcb01eb",
+    "type": "upload",
+    "coleccion": "chubut",
+    "year": 2006,
+    "item_id": null,
+    "payload": {
+      "description": "Eisteddfod del Chubut 2006, sábado 28 de octubre. Conjunto vocal en la sesión de la noche. Foto: Raúl Horacio Comes.",
+      "media": {
+        "pages": [
+          "uploads/c7ec78a7-5f76-47fa-9007-e14efdcb01eb/p01.webp"
+        ],
+        "thumb": "uploads/c7ec78a7-5f76-47fa-9007-e14efdcb01eb/thumb.webp"
+      },
+      "tipo": "foto"
+    },
+    "created_at": "2026-12-16T10:03:14.695894+00:00",
+    "reviewed_at": "2026-12-16T11:39:52.898521+00:00",
+    "display_name": "Raúl Horacio Comes"
+  },
+  {
     "id": "c820553e-76cf-49c2-9dfa-f7c234ce9571",
     "type": "tag",
     "coleccion": "chubut",
@@ -8903,6 +9356,26 @@
     "created_at": "2026-11-17T11:06:25.263276+00:00",
     "reviewed_at": "2026-11-17T11:06:25.263276+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "c9d6ddab-14fe-49b9-88fe-1fc853b5e818",
+    "type": "upload",
+    "coleccion": "chubut",
+    "year": 2006,
+    "item_id": null,
+    "payload": {
+      "description": "Eisteddfod del Chubut 2006, sábado 28 de octubre. Coro mixto bajo el lema del Eisteddfod, sesión de la noche. Foto: Raúl Horacio Comes.",
+      "media": {
+        "pages": [
+          "uploads/c9d6ddab-14fe-49b9-88fe-1fc853b5e818/p01.webp"
+        ],
+        "thumb": "uploads/c9d6ddab-14fe-49b9-88fe-1fc853b5e818/thumb.webp"
+      },
+      "tipo": "foto"
+    },
+    "created_at": "2026-12-16T10:03:14.695894+00:00",
+    "reviewed_at": "2026-12-16T11:39:30.848962+00:00",
+    "display_name": "Raúl Horacio Comes"
   },
   {
     "id": "ca00aa21-f652-4a6e-88cc-dcdfef0fc9e6",
@@ -9919,6 +10392,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "e1ec528e-eebd-49ab-bf3b-bac0d80788f6",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2009,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Video del archivo, «Raul Horacio Comes preside 1º sesión del Eisteddfod» (0:00): https://www.youtube.com/watch?v=Sj8_2uuLN9s&t=0s",
+      "lote": "8d6f3071-28b6-4cd2-a0ff-417eca7a3bfb",
+      "value": "Presidió la 1ª sesión: Raúl Horacio Comes."
+    },
+    "created_at": "2026-12-16T11:25:46.843068+00:00",
+    "reviewed_at": "2026-12-16T11:25:46.843068+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "e29cedae-4f3a-45ff-a6f2-f3f6b2d5a4c2",
     "type": "fact",
     "coleccion": "trevelin",
@@ -10056,6 +10545,26 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "e4de1bd9-a87f-43a1-83e3-1711a5409dd6",
+    "type": "upload",
+    "coleccion": "chubut",
+    "year": 2006,
+    "item_id": null,
+    "payload": {
+      "description": "Eisteddfod del Chubut 2006, sábado 28 de octubre. Ceremonia del Sillón: el bardo sentado en el Sillón. Foto: Raúl Horacio Comes.",
+      "media": {
+        "pages": [
+          "uploads/e4de1bd9-a87f-43a1-83e3-1711a5409dd6/p01.webp"
+        ],
+        "thumb": "uploads/e4de1bd9-a87f-43a1-83e3-1711a5409dd6/thumb.webp"
+      },
+      "tipo": "foto"
+    },
+    "created_at": "2026-12-16T10:03:14.695894+00:00",
+    "reviewed_at": "2026-12-16T11:39:17.271425+00:00",
+    "display_name": "Raúl Horacio Comes"
+  },
+  {
     "id": "e4ed3eb9-662b-4647-9d43-2a4a0f547e4a",
     "type": "fact",
     "coleccion": "chubut",
@@ -10098,6 +10607,26 @@
     "created_at": "2026-11-14T14:09:45.016313+00:00",
     "reviewed_at": "2026-11-14T14:09:45.016313+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "e68e977a-03cd-4537-a939-04beb52900ed",
+    "type": "upload",
+    "coleccion": "chubut",
+    "year": 2006,
+    "item_id": null,
+    "payload": {
+      "description": "Eisteddfod del Chubut 2006, sábado 28 de octubre. Coro femenino con trajes galeses. Foto: Raúl Horacio Comes.",
+      "media": {
+        "pages": [
+          "uploads/e68e977a-03cd-4537-a939-04beb52900ed/p01.webp"
+        ],
+        "thumb": "uploads/e68e977a-03cd-4537-a939-04beb52900ed/thumb.webp"
+      },
+      "tipo": "foto"
+    },
+    "created_at": "2026-12-16T10:03:14.695894+00:00",
+    "reviewed_at": "2026-12-16T11:38:35.834635+00:00",
+    "display_name": "Raúl Horacio Comes"
   },
   {
     "id": "e6ba91df-68fb-4047-8d47-6abe9d430720",
@@ -10188,6 +10717,26 @@
     "created_at": "2026-11-14T14:09:47.962255+00:00",
     "reviewed_at": "2026-11-14T14:09:47.962255+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "e88670b9-6457-4d18-8fce-f81e96d8a291",
+    "type": "upload",
+    "coleccion": "chubut",
+    "year": 2006,
+    "item_id": null,
+    "payload": {
+      "description": "Eisteddfod del Chubut 2006, sábado 28 de octubre. El escenario antes de la sesión de la tarde, con el lema del Eisteddfod. Foto: Raúl Horacio Comes.",
+      "media": {
+        "pages": [
+          "uploads/e88670b9-6457-4d18-8fce-f81e96d8a291/p01.webp"
+        ],
+        "thumb": "uploads/e88670b9-6457-4d18-8fce-f81e96d8a291/thumb.webp"
+      },
+      "tipo": "foto"
+    },
+    "created_at": "2026-12-16T10:03:14.695894+00:00",
+    "reviewed_at": "2026-12-16T11:37:50.685289+00:00",
+    "display_name": "Raúl Horacio Comes"
   },
   {
     "id": "e8cc8d57-901c-45b5-9bfb-b7a1bbdb2f8a",
@@ -10337,6 +10886,26 @@
     "created_at": "2026-11-17T20:15:16.839149+00:00",
     "reviewed_at": "2026-11-17T20:15:16.839149+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "edc80629-85b4-4786-9290-35570036dc9c",
+    "type": "upload",
+    "coleccion": "chubut",
+    "year": 2006,
+    "item_id": null,
+    "payload": {
+      "description": "Eisteddfod del Chubut 2006, sábado 28 de octubre. Solista con guitarra. Foto: Raúl Horacio Comes.",
+      "media": {
+        "pages": [
+          "uploads/edc80629-85b4-4786-9290-35570036dc9c/p01.webp"
+        ],
+        "thumb": "uploads/edc80629-85b4-4786-9290-35570036dc9c/thumb.webp"
+      },
+      "tipo": "foto"
+    },
+    "created_at": "2026-12-16T10:03:14.695894+00:00",
+    "reviewed_at": "2026-12-16T11:40:05.592116+00:00",
+    "display_name": "Raúl Horacio Comes"
   },
   {
     "id": "edd9aee4-f695-4f29-92f0-cabb39f3ecec",
@@ -10723,6 +11292,26 @@
     "created_at": "2026-11-14T14:09:05.475305+00:00",
     "reviewed_at": "2026-11-14T14:09:05.475305+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "f6c6d3f7-b8fd-4865-8e6e-600d9e3a612f",
+    "type": "upload",
+    "coleccion": "chubut",
+    "year": 2006,
+    "item_id": null,
+    "payload": {
+      "description": "Eisteddfod del Chubut 2006, sábado 28 de octubre. Ceremonia de la Corona: entrega de un premio al poeta coronado. Foto: Raúl Horacio Comes.",
+      "media": {
+        "pages": [
+          "uploads/f6c6d3f7-b8fd-4865-8e6e-600d9e3a612f/p01.webp"
+        ],
+        "thumb": "uploads/f6c6d3f7-b8fd-4865-8e6e-600d9e3a612f/thumb.webp"
+      },
+      "tipo": "foto"
+    },
+    "created_at": "2026-12-16T10:03:14.695894+00:00",
+    "reviewed_at": "2026-12-16T11:39:49.537882+00:00",
+    "display_name": "Raúl Horacio Comes"
   },
   {
     "id": "f7307608-8fc2-4626-8a0b-89d886c039c7",

@@ -59,3 +59,96 @@ describe('is_active and write checks', () => {
     await expect(send(u)).rejects.toThrow(/inactive/);
   });
 });
+
+describe('set_active / set_role / admin_users', () => {
+  const owner = async () => {
+    const id = await t.createAdmin();
+    await t.q('postgres', 'update public.profiles set is_owner = true where id = $1', [id]);
+    return id;
+  };
+  const named = (id: string, name: string) => t.q('postgres', 'update public.profiles set display_name = $2 where id = $1', [id, name]);
+  const setActive = (who: Who, uid: string, on: boolean, reason: string | null = null) =>
+    t.q(who, 'select public.set_active($1, $2, $3)', [uid, on, reason]);
+  const setRole = (who: Who, uid: string, role: string) => t.q(who, 'select public.set_role($1, $2)', [uid, role]);
+  const actions = (uid: string) =>
+    t.q<{ action: string; reason: string | null; target_name: string | null; actor: string | null }>(
+      'postgres', 'select action, reason, target_name, actor from public.admin_actions where target = $1 order by at, action', [uid]);
+  const role = async (id: string) => (await t.q<{ role: string }>('postgres', 'select role from public.profiles where id = $1', [id]))[0].role;
+
+  it('deactivating bans for about a century, ends sessions and records why', async () => {
+    const a = await t.createAdmin();
+    const u = await t.createUser();
+    await named(u, 'Iolo');
+    const [s] = await t.q<{ id: string }>('postgres', 'insert into auth.sessions (user_id) values ($1) returning id', [u]);
+    await t.q('postgres', 'insert into auth.refresh_tokens (user_id, session_id) values ($1, $2)', [u, s.id]);
+    await setActive(a, u, false, 'correo expuesto');
+    const [b] = await t.q<{ ok: boolean }>('postgres', "select banned_until > now() + interval '99 years' ok from auth.users where id = $1", [u]);
+    expect(b.ok).toBe(true);
+    expect(await t.q('postgres', 'select 1 from auth.sessions where user_id = $1', [u])).toEqual([]);
+    expect(await t.q('postgres', 'select 1 from auth.refresh_tokens where user_id = $1', [u])).toEqual([]);
+    expect(await actions(u)).toEqual([{ action: 'deactivate', reason: 'correo expuesto', target_name: 'Iolo', actor: a }]);
+  });
+
+  it('reactivating lifts the ban and the account can write again', async () => {
+    const a = await t.createAdmin();
+    const u = await t.createUser();
+    await setActive(a, u, false);
+    await setActive(a, u, true);
+    expect(await t.q('postgres', 'select banned_until from auth.users where id = $1', [u])).toEqual([{ banned_until: null }]);
+    await memory(u, u);
+    expect((await actions(u)).map((r) => r.action)).toEqual(['deactivate', 'reactivate']);
+  });
+
+  it('refuses self, the owner, admins unless the owner asks, non-admins and unknown ids', async () => {
+    const o = await owner();
+    const a = await t.createAdmin();
+    const b = await t.createAdmin();
+    const u = await t.createUser();
+    await expect(setActive(a, a, false)).rejects.toThrow(/self/);
+    await expect(setActive(a, o, false)).rejects.toThrow(/owner/);
+    await expect(setActive(a, b, false)).rejects.toThrow(/not_owner/);
+    await expect(setActive(u, a, false)).rejects.toThrow(/not_admin/);
+    await expect(setActive(a, '00000000-0000-0000-0000-000000000000', false)).rejects.toThrow(/not_found/);
+    await setActive(o, b, false);
+    await setActive(a, u, false);
+  });
+
+  it('set_role: no self-demotion, only the owner demotes admins, promotions are open, all recorded once', async () => {
+    const o = await owner();
+    const a = await t.createAdmin();
+    const b = await t.createAdmin();
+    const u = await t.createUser();
+    await expect(setRole(a, a, 'user')).rejects.toThrow(/self/);
+    await expect(setRole(a, b, 'user')).rejects.toThrow(/not_owner/);
+    await setRole(a, u, 'admin');
+    await setRole(a, u, 'admin');
+    expect((await actions(u)).map((r) => r.action)).toEqual(['promote']);
+    await setRole(o, b, 'user');
+    expect(await role(b)).toBe('user');
+    expect((await actions(b)).map((r) => r.action)).toEqual(['demote']);
+    await expect(setRole(b, u, 'user')).rejects.toThrow(/not_admin/);
+  });
+
+  it('admin_users lists state and the last action, without email, for admins only', async () => {
+    const a = await t.createAdmin();
+    await named(a, 'Kevin');
+    const u = await t.createUser();
+    await named(u, 'Iolo');
+    await setActive(a, u, false, 'correo expuesto');
+    await expect(t.q(u, `select * from public.admin_users('')`)).rejects.toThrow(/not_admin/);
+    const rows = await t.q<Record<string, unknown>>(a, `select * from public.admin_users('Iol')`);
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({ id: u, display_name: 'Iolo', role: 'user', active: false, is_owner: false,
+      last_action: 'deactivate', last_actor: 'Kevin', last_reason: 'correo expuesto' });
+    expect(Object.keys(rows[0])).not.toContain('email');
+  });
+
+  it('keeps the record when the account is deleted later', async () => {
+    const a = await t.createAdmin();
+    const u = await t.createUser();
+    await named(u, 'Iolo');
+    await setActive(a, u, false, 'baneado');
+    await t.q('postgres', 'delete from auth.users where id = $1', [u]);
+    expect(await t.q('postgres', "select target, target_name from public.admin_actions where action = 'deactivate'")).toEqual([{ target: null, target_name: 'Iolo' }]);
+  });
+});

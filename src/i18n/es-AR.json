@@ -311,7 +311,8 @@
     "pais_todos": "Todos los países",
     "zona_label": "Zona horaria",
     "zona_ayuda": "Solo la usamos para mostrarte las fechas y horas. Nadie más la ve.",
-    "zona_ninguna": "La de este dispositivo"
+    "zona_ninguna": "La de este dispositivo",
+    "desactivada": "Esta cuenta está desactivada. Si creés que es un error, escribinos desde la página de contacto."
   },
   "correo": {
     "intro_ingreso": "Para ingresar, tocá el botón:",
@@ -566,7 +567,13 @@
       "sin_archivos": "Faltan las imágenes o el texto en el depósito restringido. Corré scripts/push_restricted.py y probá de nuevo.",
       "sin_cambios": "Marcá al menos un cambio para aprobar.",
       "no_aprobada": "Esta corrección ya no está aprobada.",
-      "tarjeta": "No pudimos mostrar este aporte ({id}): sus datos no se pueden leer."
+      "tarjeta": "No pudimos mostrar este aporte ({id}): sus datos no se pueden leer.",
+      "propia": "No podés hacer esto con tu propia cuenta.",
+      "ultimo_admin": "Tiene que quedar al menos una cuenta de administración activa.",
+      "propietario": "La cuenta propietaria no se puede quitar ni desactivar.",
+      "no_propietario": "Solo la cuenta propietaria puede quitar o desactivar a otra cuenta de administración.",
+      "desactivada": "Esta cuenta está desactivada.",
+      "motivo_largo": "El motivo no puede pasar de 500 caracteres."
     },
     "ver_restringido": "Ver el documento antes de liberarlo",
     "restringido_alt": "{titulo}, página {n} (vista para admins)",

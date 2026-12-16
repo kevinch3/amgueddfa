@@ -38,7 +38,7 @@ import {
   type Result,
   type ReviewFlags,
 } from '../lib/admin';
-import { currentProfile } from '../lib/auth';
+import { currentProfile, salirSiDesactivada } from '../lib/auth';
 import { errorText, type Kind, type Vars } from '../lib/contrib';
 import { changeHeadText, isCambio, keptCambios, unreadable, videoCardRows, type VideoCardRow } from '../lib/admin-video-card';
 import { lineIdioma } from '../lib/transcript-draft';
@@ -93,7 +93,7 @@ async function run(btns: HTMLButtonElement[], msg: HTMLElement, fn: () => Promis
   show(msg, t('admin.procesando'));
   let r: Result;
   try {
-    r = await fn();
+    r = await salirSiDesactivada(await fn()); // a deactivated admin is signed out on their next action
   } catch {
     r = { ok: false, key: 'estado.sin_conexion' };
   }

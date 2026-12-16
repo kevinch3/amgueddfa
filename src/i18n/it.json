@@ -311,7 +311,8 @@
     "pais_todos": "Tutti i paesi",
     "zona_label": "Fuso orario",
     "zona_ayuda": "Lo usiamo solo per mostrarti date e orari. Nessun altro lo vede.",
-    "zona_ninguna": "Quello di questo dispositivo"
+    "zona_ninguna": "Quello di questo dispositivo",
+    "desactivada": "Questo account è stato disattivato. Se pensi che sia un errore, scrivici dalla pagina dei contatti."
   },
   "correo": {
     "intro_ingreso": "Per accedere, premi il pulsante:",
@@ -566,7 +567,13 @@
       "sin_archivos": "Mancano le immagini o il testo nell'archivio riservato. Esegui scripts/push_restricted.py e riprova.",
       "sin_cambios": "Seleziona almeno una modifica da approvare.",
       "no_aprobada": "Questa correzione non è più approvata.",
-      "tarjeta": "Impossibile mostrare questo contributo ({id}): i suoi dati non si possono leggere."
+      "tarjeta": "Impossibile mostrare questo contributo ({id}): i suoi dati non si possono leggere.",
+      "propia": "Non puoi farlo con il tuo account.",
+      "ultimo_admin": "Deve restare almeno un account di amministrazione attivo.",
+      "propietario": "L'account proprietario non può essere retrocesso né disattivato.",
+      "no_propietario": "Solo l'account proprietario può retrocedere o disattivare un altro amministratore.",
+      "desactivada": "Questo account è stato disattivato.",
+      "motivo_largo": "Il motivo non può superare i 500 caratteri."
     },
     "ver_restringido": "Vedi il documento prima di pubblicarlo",
     "restringido_alt": "{titulo}, pagina {n} (vista per amministratori)",

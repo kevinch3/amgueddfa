@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { formatDate, t } from './i18n';
 import { liveQuery } from './live';
+import { salirSiDesactivada } from './auth';
 import { getClient } from './supabase';
 import type { CategorySlug, FestivalSlug } from './types';
 import type { Cambio } from './video-corrections';
@@ -357,12 +358,14 @@ export async function submitFacts(
     user_id: uid, type: 'fact', coleccion, year, item_id: null, status: 'pending',
     payload: lote ? { ...payload, lote } : payload,
   }));
+  let res: Result;
   try {
     const { error } = await client.from('contributions').insert(rows);
-    return error ? mapInsertError(error as any) : { ok: true };
+    res = error ? mapInsertError(error as any) : { ok: true };
   } catch {
-    return OFFLINE;
+    res = OFFLINE;
   }
+  return salirSiDesactivada(res, client); // a deactivated account is signed out here
 }
 
 /**
@@ -426,7 +429,7 @@ export async function submit(
       /* ignore */
     }
   }
-  return res;
+  return salirSiDesactivada(res, client); // a deactivated account is signed out here
 }
 
 /** Static (exported) rows plus live rows, deduplicated by id with the live copy winning; oldest first. */

@@ -311,7 +311,8 @@
     "pais_todos": "所有国家和地区",
     "zona_label": "时区",
     "zona_ayuda": "仅用于向您显示日期和时间，其他人看不到。",
-    "zona_ninguna": "使用本设备的时区"
+    "zona_ninguna": "使用本设备的时区",
+    "desactivada": "此账户已被停用。如果你认为这是错误，请通过联系页面告诉我们。"
   },
   "correo": {
     "intro_ingreso": "请点击下面的按钮登录：",
@@ -566,7 +567,13 @@
       "sin_archivos": "受限存储中缺少图片或文本。请运行 scripts/push_restricted.py 后重试。",
       "sin_cambios": "请至少勾选一项修改再批准。",
       "no_aprobada": "这项更正已不再处于批准状态。",
-      "tarjeta": "无法显示此投稿（{id}）：其数据无法读取。"
+      "tarjeta": "无法显示此投稿（{id}）：其数据无法读取。",
+      "propia": "不能对你自己的账户执行此操作。",
+      "ultimo_admin": "必须至少保留一个启用的管理员账户。",
+      "propietario": "所有者账户不能被降级或停用。",
+      "no_propietario": "只有所有者账户可以降级或停用其他管理员。",
+      "desactivada": "此账户已被停用。",
+      "motivo_largo": "原因不能超过 500 个字符。"
     },
     "ver_restringido": "公开前查看文献",
     "restringido_alt": "{titulo}，第 {n} 页（管理员视图）",

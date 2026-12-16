@@ -35,8 +35,8 @@ programa, the announcement, the video title, what was heard), go and get its tex
 
 ## Steps
 
-All in a worktree (`../amgueddfa-wt-*`), never the main checkout. The backup disk must be mounted
-for the export (`/run/media/kevinch3/4eff8b2b-…/amgueddfa-backup`).
+All in a worktree (`../amgueddfa-wt-*`), never the main checkout. The backup (`~/amgueddfa-backup`) must be at hand
+for the export (`~/amgueddfa-backup`, docs/backup.md).
 
 1. **What's needed:** `python3 -m scripts.letras_pendientes` regenerates `docs/letras-pendientes.md`
    (pieces by priority, videos and times; "a elección" ones to identify; why each gap is open).

@@ -38,7 +38,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 
-DEFAULT_ROOT = Path(os.environ.get('AMG_BACKUP_ROOT', '/run/media/kevinch3/4eff8b2b-61f1-4df2-bb61-5f9ba0faa94d/amgueddfa-backup'))
+DEFAULT_ROOT = Path(os.environ.get('AMG_BACKUP_ROOT') or Path.home() / 'amgueddfa-backup')
 SITE_LIST = 'https://raw.githubusercontent.com/kevinch3/amgueddfa-eisteddfod/main/src/data/videos.json'
 # monthly.sh points these at a private, self-updated yt-dlp and deno (YouTube needs a JS runtime).
 YTDLP = os.environ.get('YTDLP', 'yt-dlp')

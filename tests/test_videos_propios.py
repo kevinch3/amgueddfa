@@ -77,3 +77,9 @@ def test_run_refuses_a_registry_id_that_is_not_the_files_hash(tmp_path):
     with pytest.raises(SystemExit, match="0123456789ab"):
         vp.main(["run", "--registry", str(reg), "--archive", str(archive), "--whisper", str(tmp_path),
                  "--backup", str(tmp_path / "backup"), "--no-upload"])
+
+
+def test_the_url_check_names_itself():
+    # Cloudflare answers 403 to Python's default user agent.
+    r = vp.check_request("https://media.amgueddfa.org/video/x/video.mp4")
+    assert r.get_header("User-agent", "").startswith("amgueddfa") and r.get_header("Range") == "bytes=0-0"

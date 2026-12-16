@@ -65,12 +65,17 @@ def duration(path: Path) -> float:
     return float(out or 0)
 
 
+def check_request(url: str) -> urllib.request.Request:
+    """One byte of the file (206), under a named user agent: Cloudflare refuses Python's default one (403)."""
+    return urllib.request.Request(url, headers={"Range": "bytes=0-0", "User-Agent": "amgueddfa-check/1"})
+
+
 def upload(vid: str, files: list[Path]) -> None:
     """Copy each file to R2 under video/<vid>/ and stop unless its public URL answers 200."""
     for f in files:
         subprocess.run(["rclone", "copyto", str(f), f"{REMOTE}/{vid}/{f.name}", "--header-upload", CACHE], check=True)
         url = f"{PUBLIC}/{vid}/{f.name}?x={random.randrange(10**9)}"  # Cloudflare may hold an earlier 404
-        with urllib.request.urlopen(urllib.request.Request(url, method="GET", headers={"Range": "bytes=0-0"})) as r:
+        with urllib.request.urlopen(check_request(url)) as r:
             if r.status not in (200, 206):
                 sys.exit(f"{url}: HTTP {r.status}")
         print(f"ok {PUBLIC}/{vid}/{f.name}")

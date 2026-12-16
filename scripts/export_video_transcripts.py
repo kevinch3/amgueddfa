@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 import re
 import sys
 import time
@@ -32,7 +33,7 @@ from scripts.video_corrections import apply_corrections
 
 REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / "public" / "transcripciones-video"
-DEFAULT_BACKUP = Path("/run/media/kevinch3/4eff8b2b-61f1-4df2-bb61-5f9ba0faa94d/amgueddfa-backup")
+DEFAULT_BACKUP = Path(os.environ.get("AMG_BACKUP_ROOT") or Path.home() / "amgueddfa-backup")  # docs/backup.md
 FESTIVALS = VIDEO_TEXT
 
 # Whisper over music without words: a whole 30 s window with a word or two, stock phrases

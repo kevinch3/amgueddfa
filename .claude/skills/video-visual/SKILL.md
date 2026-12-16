@@ -30,7 +30,7 @@ Code: `scripts/visual/` (`frames.py`, `ocr_frames.py`, `vlm.py`, `runs.py`, `cli
 
 | Step | Machine | Why |
 |---|---|---|
-| `frames.py` (ffmpeg, one at a time) | **Laptop** | The videos are on its backup disk. 277 h of video take about 1.5 h. |
+| `frames.py` (ffmpeg, one at a time) | **Laptop** | The videos are in its backup (`~/amgueddfa-backup`). 277 h of video take about 1.5 h. |
 | `ocr_frames.py <dir> 6` | **KPC CPU** (8 cores, plenty of RAM), plus the laptop with 2 workers | ~19 frames/s together. `OMP_THREAD_LIMIT=1` per Tesseract is built in (without it 6 workers ran at 3–4 s/frame). |
 | `vlm.py`, the 7B in 4-bit | **Colab** T4/L4/A100 (reliable), **Kaggle** T4 when its GPU queue moves | 2.5–3.7 s/frame on a T4. |
 | — | **Not KPC's GPU** | The P4000 (Pascal) took 27 s/frame in 4-bit: bitsandbytes has no fast path. |

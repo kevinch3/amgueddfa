@@ -457,6 +457,7 @@ describe('salirSiDesactivada (a deactivated account is signed out on its next wr
     return { went, loc: { assign: (u: string) => went.push(u) } };
   };
   const refused = { ok: false as const, key: 'admin.error.no_admin' };
+  const signedIn = () => ({ data: { session: { user: { id: 'u1' } } }, error: null });
 
   it('leaves an ok result and other refusals alone, without asking', async () => {
     const { client, calls } = fakeClient();
@@ -469,7 +470,7 @@ describe('salirSiDesactivada (a deactivated account is signed out on its next wr
 
   it('signs out and goes to the sign-in page when the account is inactive', async () => {
     for (const key of ['admin.error.no_admin', 'admin.error.desactivada', 'contrib.error.sesion']) {
-      const { client, calls } = fakeClient({ rpc: () => ({ data: false, error: null }) });
+      const { client, calls } = fakeClient({ rpc: () => ({ data: false, error: null }), getSession: signedIn });
       const l = loc();
       await salirSiDesactivada({ ok: false, key }, client, l.loc);
       expect(calls.rpc).toEqual([['is_active', undefined]]);
@@ -477,6 +478,14 @@ describe('salirSiDesactivada (a deactivated account is signed out on its next wr
       expect(l.went).toHaveLength(1);
       expect(l.went[0]).toMatch(/\/ingresar\/\?desactivada=1$/);
     }
+  });
+
+  it('a tab whose session is simply gone is not told it was deactivated', async () => {
+    const { client, calls } = fakeClient({ rpc: () => ({ data: false, error: null }) });
+    const l = loc();
+    expect(await salirSiDesactivada(refused, client, l.loc)).toEqual(refused);
+    expect(calls.signOut).toEqual([]);
+    expect(l.went).toEqual([]);
   });
 
   it('keeps the session when the account is active or the check fails', async () => {

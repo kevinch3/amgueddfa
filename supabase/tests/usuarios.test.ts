@@ -143,6 +143,26 @@ describe('set_active / set_role / admin_users', () => {
     expect(Object.keys(rows[0])).not.toContain('email');
   });
 
+  it('only the owner reactivates an admin', async () => {
+    const o = await owner();
+    const a = await t.createAdmin();
+    const b = await t.createAdmin();
+    await setActive(o, b, false, 'clave expuesta');
+    await expect(setActive(a, b, true)).rejects.toThrow(/not_owner/);
+    await setActive(o, b, true);
+  });
+
+  it('whether another account is active is for admins only', async () => {
+    const a = await t.createAdmin();
+    const u = await t.createUser();
+    const v = await t.createUser();
+    await ban(v);
+    await expect(t.q('anon', 'select public.is_active($1) x', [v])).rejects.toThrow();
+    expect(await t.q(u, 'select public.is_active($1) x', [v])).toEqual([{ x: null }]);
+    expect(await t.q(a, 'select public.is_active($1) x', [v])).toEqual([{ x: false }]);
+    expect(await t.q(u, 'select public.is_active() x')).toEqual([{ x: true }]);
+  });
+
   it('keeps the record when the account is deleted later', async () => {
     const a = await t.createAdmin();
     const u = await t.createUser();

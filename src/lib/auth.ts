@@ -293,6 +293,9 @@ export async function salirSiDesactivada<R extends { ok: boolean; key?: string }
 ): Promise<R> {
   if (r.ok || !r.key || !MAYBE_INACTIVE.has(r.key) || !client) return r;
   try {
+    // No session left (signed out in another tab, refresh failed): not a deactivation.
+    const { data: s } = await client.auth.getSession();
+    if (!s?.session?.user) return r;
     const { data, error } = await client.rpc('is_active');
     if (error || data !== false) return r;
   } catch {

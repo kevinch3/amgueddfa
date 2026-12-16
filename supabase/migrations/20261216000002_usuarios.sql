@@ -2,16 +2,20 @@
 -- A deactivated account carries Supabase's own ban (auth.users.banned_until): it can't sign in or
 -- renew a session, and every write below also checks is_active(), so a token still held is refused.
 
--- 1. Active = not banned now. A missing account is not active.
+-- 1. Active = not banned now. A missing account is not active. Whether *another* account is active
+-- is for admins only (null for anyone else): a deactivation is never shown to the public.
 create function public.is_active(uid uuid default auth.uid()) returns boolean
 language sql stable security definer
 set search_path = public, pg_temp
 as $$
-  select coalesce((select u.banned_until is null or u.banned_until <= now()
+  select case
+    when auth.uid() is not null and uid is distinct from auth.uid() and not public.is_admin() then null
+    else coalesce((select u.banned_until is null or u.banned_until <= now()
                      from auth.users u where u.id = uid), false)
+  end
 $$;
-revoke execute on function public.is_active(uuid) from public;
-grant execute on function public.is_active(uuid) to anon, authenticated;
+revoke execute on function public.is_active(uuid) from public, anon;
+grant execute on function public.is_active(uuid) to authenticated;
 
 -- 2. A deactivated admin is no admin: every admin function and admin storage policy goes through this.
 create or replace function public.is_admin() returns boolean
@@ -145,7 +149,8 @@ declare
   name text;
   why text := nullif(btrim(coalesce(set_active.reason, '')), '');
 begin
-  name := public.check_account_action(uid, not set_active.active);
+  -- Both ways touch admin rights: only the owner deactivates or reactivates an admin.
+  name := public.check_account_action(uid, true);
   if set_active.active then
     update auth.users set banned_until = null where id = uid;
   else

@@ -74,6 +74,19 @@ npm run build && npm test && python3 -m pytest -q tests
   - hovering a line names its source.
 - Commit `data/reconstruccion/`, the changed `public/transcripciones-video/*.json`, and a short note of the summary: `videos: reconstruction for <what>`. Do not add AI attribution lines. Squash-merge, which deploys.
 
+## Self-hosted videos (not on YouTube)
+
+Clips we host ourselves (12-hex ids, MP4 on R2) go through `python3 -m scripts.videos_propios run --whisper DIR`.
+It reads the private registry `VIDEOS_PROPIOS.tsv` beside `VIDEOS.tsv`, and the transcriptions come from trawsgrifio
+on KPC's GPU, in `DIR/out-es/` and `DIR/out-cy/`. It files everything under the backup's `propios/`. Then:
+
+1. `python3 -m scripts.export_videos` adds the registry's rows to `videos.json`.
+2. `python3 -m scripts.reconstruct_videos --ids …` runs as for any video.
+3. `python3 -m scripts.export_video_transcripts --only …`: `--only` touches just those ids and deletes nothing else.
+
+Read the result before publishing. Over choral singing, Whisper invents words (Welsh-looking lines, «Amén.» every
+30 s). Set such a clip's registry column `transcripcion` to `no` and rerun the tool: no text is kept or published for it.
+
 ## When to rerun
 
 | What changed | Rerun |

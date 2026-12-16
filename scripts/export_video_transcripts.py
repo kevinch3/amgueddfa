@@ -33,6 +33,7 @@ from scripts.video_corrections import apply_corrections
 
 REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / "public" / "transcripciones-video"
+OWN_ID = re.compile(r"^[0-9a-f]{12}$")  # a self-hosted video's id (scripts/videos_propios.py)
 DEFAULT_BACKUP = Path(os.environ.get("AMG_BACKUP_ROOT") or Path.home() / "amgueddfa-backup")  # docs/backup.md
 FESTIVALS = VIDEO_TEXT
 
@@ -562,10 +563,14 @@ def export(backup: Path, videos: list[dict], out: Path = OUT, words: set[str] | 
         written.add(vid)
         counts[t["src"]] = counts.get(t["src"], 0) + 1
     removed = 0
+    has_propios = (backup / "propios" / "INDEX.tsv").exists()
     for p in out.glob("*.json"):
-        if p.stem not in written and (only is None or p.stem in only):
-            p.unlink()
-            removed += 1
+        if p.stem in written or (only is not None and p.stem not in only):
+            continue
+        if OWN_ID.match(p.stem) and not has_propios:  # a backup without propios/ cannot speak for self-hosted clips
+            continue
+        p.unlink()
+        removed += 1
     return {"written": len(written), "removed": removed, "sin_anclar": sin_anclar_total, **counts}
 
 

@@ -620,3 +620,15 @@ def test_only_exports_the_given_ids_and_removes_nothing_else(tmp_path):
     assert r["written"] == 1 and r["removed"] == 0
     assert (out / ("A" * 11 + ".json")).read_text() == "{}"
     assert (out / "0123456789ab.json").exists()
+
+
+def test_a_backup_without_propios_leaves_self_hosted_transcripts_alone(tmp_path):
+    # A YouTube-only backup (an old copy, another machine) knows nothing of self-hosted clips: their files stay.
+    b = tmp_path / "backup"
+    _video(b, "C/2018/a_AAAAAAAAAAA.mp4", {"es-orig": YT_AUTO, "es": YT_AUTO})
+    (b / "INDEX.tsv").write_text("id\tfile\n" + f"{'A' * 11}\tC/2018/a_AAAAAAAAAAA.mp4\n", encoding="utf-8")
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / "0123456789ab.json").write_text("{}")
+    r = export(b, [{"id": "A" * 11, "coleccion": "chubut"}, {"id": "0123456789ab", "coleccion": "chubut"}], out)
+    assert r["removed"] == 0 and (out / "0123456789ab.json").read_text() == "{}"

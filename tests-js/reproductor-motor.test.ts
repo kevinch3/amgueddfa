@@ -43,6 +43,29 @@ describe('videoEngine', () => {
     expect(e.duration()).toBe(233.5);
   });
 
+  it('stopped before the metadata arrives (dialog closed on a slow link): it does not start playing', () => {
+    const v = fakeVideo();
+    const e = videoEngine(host(), events().ev, () => v);
+    e.load('0123456789ab', 0);
+    e.stop();
+    v.dispatchEvent(new Event('loadedmetadata'));
+    expect(v.plays).toBe(0);
+    e.load('0123456789ab', 0); // opened again: plays as usual
+    v.dispatchEvent(new Event('loadedmetadata'));
+    expect(v.plays).toBe(1);
+  });
+
+  it('a destroyed engine reports nothing more', () => {
+    const v = fakeVideo();
+    const { log, ev } = events();
+    const e = videoEngine(host(), ev, () => v);
+    e.load('0123456789ab', 0);
+    e.destroy();
+    v.dispatchEvent(new Event('error'));
+    v.dispatchEvent(new Event('loadedmetadata'));
+    expect(log).toEqual([]);
+  });
+
   it('a seek before the metadata is kept and applied when it arrives', () => {
     const v = fakeVideo();
     const e = videoEngine(host(), events().ev, () => v);

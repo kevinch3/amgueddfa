@@ -49,8 +49,9 @@ def own_videos(reg: Path) -> list[dict]:
         vid = (r.get("id") or "").strip()
         slug = SLUGS.get(r.get("festival", ""))
         year = (r.get("year") or "").strip()
-        if not OWN_ID.match(vid) or not slug or not year.isdigit() or r.get("kind") not in KINDS:
-            sys.exit(f"{reg.name}: bad row {vid or '(no id)'}: needs a 12-hex id, a known festival, a year and a kind")
+        if (not OWN_ID.match(vid) or not slug or not year.isdigit() or r.get("kind") not in KINDS
+                or not (r.get("rights") or "").strip()):
+            sys.exit(f"{reg.name}: bad row {vid or '(no id)'}: needs a 12-hex id, a known festival, a year, a kind and rights")
         out.append({
             "id": vid, "coleccion": slug, "fecha": {"year": int(year), "inferred": False, "undated": False},
             "kind": r["kind"], "title": r["title"], "channel": r["author"], "date": r.get("date") or "",

@@ -100,7 +100,7 @@ def test_bad_registry_rows_are_refused(tmp_path):
     tsv = tmp_path / "VIDEOS.tsv"
     tsv.write_text(HEADER, encoding="utf-8")
     for bad, vid in [(own(vid="0123456789AB"), "0123456789AB"), (own(festival="Eisteddfod_X"), "0123456789ab"),
-                     (own(year=""), "0123456789ab")]:
+                     (own(year=""), "0123456789ab"), (own().replace(RIGHTS, ""), "0123456789ab")]:
         reg = tmp_path / "VIDEOS_PROPIOS.tsv"
         reg.write_text(PROPIOS_HEADER + bad, encoding="utf-8")
         with pytest.raises(SystemExit, match=vid):

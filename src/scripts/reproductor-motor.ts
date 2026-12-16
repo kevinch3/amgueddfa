@@ -32,6 +32,8 @@ export function videoEngine(host: HTMLElement, ev: EngineEvents, make: () => HTM
   host.append(v);
   let ready = false;
   let wanted: number | null = null;
+  let stopped = false; // stop() before the metadata arrived (dialog closed on a slow link): don't start playing then
+  let gone = false; // destroyed: the element may still fire events while it unloads
   const play = () => {
     try {
       // Autoplay may be refused (Safari, phones): the visitor then presses play.
@@ -41,17 +43,19 @@ export function videoEngine(host: HTMLElement, ev: EngineEvents, make: () => HTM
     }
   };
   v.addEventListener('loadedmetadata', () => {
+    if (gone) return;
     ready = true;
     if (wanted !== null && wanted > 0) v.currentTime = wanted;
     wanted = null;
     ev.onReady();
-    play();
+    if (!stopped) play();
   });
-  v.addEventListener('playing', () => ev.onPlaying());
-  v.addEventListener('error', () => ev.onError());
+  v.addEventListener('playing', () => { if (!gone) ev.onPlaying(); });
+  v.addEventListener('error', () => { if (!gone) ev.onError(); });
   return {
     load(id, start) {
       ready = false;
+      stopped = false;
       wanted = start;
       v.poster = videoThumb(id);
       v.src = videoUrl(id);
@@ -61,11 +65,18 @@ export function videoEngine(host: HTMLElement, ev: EngineEvents, make: () => HTM
       if (ready) v.currentTime = s;
       else wanted = s;
     },
-    play,
-    stop: () => v.pause(),
+    play() {
+      stopped = false;
+      play();
+    },
+    stop() {
+      stopped = true;
+      v.pause();
+    },
     time: () => num(v.currentTime),
     duration: () => num(v.duration),
     destroy() {
+      gone = true;
       v.pause();
       v.removeAttribute('src');
       v.load?.();

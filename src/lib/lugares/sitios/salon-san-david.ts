@@ -332,7 +332,8 @@ export default function construir(c: Contexto): Sitio {
     { const r = rotulo('San Martín', KS + 4, 58, 2.4, true); r.position.y = 0.4; r.material.opacity = 0.45; }
     const traza = (pts: [number, number][], y = 0.04) => world.add(polyline(pts.map(([x, z]) => V(x, y, z)), tenue, true));
     // the tower block beside the hall (11 storeys in OpenStreetMap): a pale ghost, so the hall keeps the eye
-    const torre: [number, number][] = [[34.0, 35.2], [35.3, 10.7], [19.9, 9.9], [18.6, 34.4]], AT = 32;
+    // its near edge is moved 2 m back from OpenStreetMap's line, to where the annex ends: the measured front needs that room
+    const ZT = Z0 + HW + 2.8 + 0.05, torre: [number, number][] = [[34.0, 35.2], [35.2, ZT], [19.8, ZT], [18.6, 34.4]], AT = 32;
     const fantasma = new THREE.Mesh(new THREE.ExtrudeGeometry(new THREE.Shape(torre.map(([x, z]) => new THREE.Vector2(x, -z))), { depth: AT, bevelEnabled: false }).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xf4f1eb, transparent: true, opacity: 0.55, depthWrite: false }));
     world.add(fantasma);
     for (let i = 0; i <= 11; i++) traza(torre, (AT * i) / 11);
@@ -382,8 +383,6 @@ export default function construir(c: Contexto): Sitio {
       eisteddfod: { nombre: 'Eisteddfod', target: V(XF, 1.9, Z0 + 4.5), pos: V(XF + 8, 2.1, Z0 + 5.2) },
       sanDavid: { nombre: 'San David', target: V(XF, 1.9, Z0 - 4.5), pos: V(XF + 8, 2.1, Z0 - 5.2) },
       esquina: { nombre: 'Esquina', target: V(XF - 8, 5, Z0 - 5), pos: V(XF + 25, 6, Z0 - 36) },
-      belgrano: { nombre: 'Sobre Belgrano', target: V(5, 3.5, Z0 - HW), pos: V(-4, 13, -96) },
-      entorno: { nombre: 'Entorno', target: V(22, 2, Z0 - 2), pos: V(86, 48, -62) },
       planta: { nombre: 'Planta', ...desdeArriba([14, Z0], 120, sur(EJE)) },
     },
     vistaInicial: 'frente',

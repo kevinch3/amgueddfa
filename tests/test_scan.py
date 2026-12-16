@@ -239,3 +239,16 @@ def test_the_private_map_beside_the_archive_is_not_scanned(tmp_path):
     before = {i.id for i in scan(a, set())}
     (a / "CLAUDE.md").write_text("# Private map\n", encoding="utf-8")
     assert {i.id for i in scan(a, set())} == before
+
+
+def test_an_editions_videos_folder_is_not_scanned(tmp_path):
+    # Self-hosted videos' originals (<Festival>/<year>/Videos/, VIDEOS_PROPIOS.tsv) are published by
+    # scripts/videos_propios.py, not as catalog items: an .MPG there must not stop the scan.
+    a = tmp_path / "a"
+    shutil.copytree(FIX, a)
+    before = {i.id for i in scan(a, set())}
+    v = a / "Eisteddfod_del_Chubut/2006/Videos/raul_comes"
+    v.mkdir(parents=True)
+    (v / "MOV01266.MPG").write_bytes(b"mpeg")
+    (a / "VIDEOS_PROPIOS.tsv").write_text("id\tfestival\n", encoding="utf-8")  # the private registry, beside VIDEOS.tsv
+    assert {i.id for i in scan(a, set())} == before

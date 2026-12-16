@@ -38,7 +38,7 @@ PLATFORMS = {
 PRE_EXISTING = "(pre-existing in folder; origin not recorded)"
 # Videos/ + VIDEOS.tsv: YouTube thumbnails and links, catalogued separately (not items yet).
 # CLAUDE.md: the private working map beside the archive (not an archive file).
-IGNORED = {"INDEX.md", "SOURCES.tsv", "amgueddfa", "Videos", "VIDEOS.tsv", "CLAUDE.md"}
+IGNORED = {"INDEX.md", "SOURCES.tsv", "amgueddfa", "Videos", "VIDEOS.tsv", "VIDEOS_PROPIOS.tsv", "CLAUDE.md"}
 
 
 def _title(name: str) -> str:
@@ -235,6 +235,8 @@ def _walk(archive: Path):
         if not p.is_file() or any(part.startswith(".") for part in rel.parts):
             continue
         if rel.parts[0] in IGNORED or rel.parts[0].startswith("amgueddfa"):  # the repo and its git worktrees
+            continue
+        if len(rel.parts) > 3 and rel.parts[2] == "Videos":  # an edition's self-hosted video originals (scripts/videos_propios.py)
             continue
         yield p, rel
 

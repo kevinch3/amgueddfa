@@ -8,7 +8,7 @@ import editionsData from '../data/approved/editions.json';
 import { editionCover, numeros, referencias, undocumented, yearRange } from '../src/lib/catalog';
 import { splitFuente, type Contribution } from '../src/lib/contrib';
 import { decades } from '../src/lib/timeline';
-import { applyVideoReports, type Video } from '../src/lib/videos';
+import { applyVideoReports, videoUrl, type Video } from '../src/lib/videos';
 import { editionVideos } from '../src/lib/videos-data';
 import videosData from '../src/data/videos.json';
 import { transcribedIds, transcriptionDoc } from '../src/lib/transcripciones';
@@ -753,7 +753,7 @@ describe('static build', () => {
         expect(sec).toContain(`data-coleccion="${f}"`);
         expect(sec).toContain(`data-year="${y}"`);
         for (const v of own) {
-          expect(html).toContain(`watch?v=${v.id}`);
+          expect(html).toContain(videoUrl(v.id));
           expect(html).toContain(`data-video="${v.id}"`);
         }
       }

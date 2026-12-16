@@ -54,7 +54,7 @@ Design: `docs/superpowers/specs/2026-11-20-reconstruccion-videos-design.md`. Pil
 
 ## Steps
 
-Work in a worktree (`../amgueddfa-wt-*`), with the backup disk mounted (`/run/media/kevinch3/4eff8b2b-…/amgueddfa-backup`).
+Work in a worktree (`../amgueddfa-wt-*`), with the backup at hand (`~/amgueddfa-backup`, docs/backup.md).
 
 ```bash
 python3 -m scripts.reconstruct_videos --dry-run --ids <id> [<id> …]   # windows per video, how many to ask

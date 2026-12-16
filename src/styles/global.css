@@ -654,6 +654,9 @@ fieldset.campo { border: 0; padding: 0; }
 .rep-marco { aspect-ratio: 16 / 9; background: #14151c; }
 .rep-marco[hidden], .rep-error[hidden] { display: none; }
 .rep-marco iframe { width: 100%; height: 100%; border: 0; display: block; }
+/* The engine's element (YouTube's iframe or our <video>) sits inside [data-rep-player] (scripts/reproductor-motor.ts). */
+.rep-marco [data-rep-player] { width: 100%; height: 100%; }
+.rep-marco video { width: 100%; height: 100%; display: block; background: #000; object-fit: contain; }
 .rep-error { aspect-ratio: 16 / 9; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0.5rem; margin: 0; padding: 1rem; text-align: center; background: #14151c; color: #f8f2e4; font-family: var(--sans); }
 .rep-error a { color: #f1d98f; }
 .rep-acciones { display: flex; flex-wrap: wrap; align-items: center; margin: 0.35rem 0 0; font: 0.85rem/1.3 var(--sans); color: var(--ink-soft); }

@@ -1,9 +1,10 @@
 // Pure helpers only: browser scripts import this module, so it must not import the video list
 // or the approved export (those live in videos-data.ts, build time only).
 import { when, type TagLike } from './tags';
+import { MEDIA_BASE } from './paths';
 import type { Fecha, FestivalSlug } from './types';
 
-/** A YouTube video of an edition (exported from the archive's VIDEOS.tsv). */
+/** A video of an edition: on YouTube (the archive's VIDEOS.tsv), or self-hosted on R2 (VIDEOS_PROPIOS.tsv), which has `src`. */
 export type Video = {
   id: string;
   coleccion: FestivalSlug;
@@ -15,6 +16,10 @@ export type Video = {
   date: string;
   tipo: 'video';
   formato: 'video';
+  /** Self-hosted: its file is on R2 (see isOwnVideo). */
+  src?: { tipo: 'propio'; duracion: number };
+  /** Rights line shown with a self-hosted video. */
+  derechos?: string;
 };
 
 
@@ -34,9 +39,16 @@ export function splitVideos(list: Video[]): { highlights: Video[]; performances:
   };
 }
 
-export const videoUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;
-/** 320×180, exists for every video (maxres does not). */
-export const videoThumb = (id: string) => `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
+/** A self-hosted video's id: 12 lowercase hex digits (YouTube ids are always 11 characters). */
+export const isOwnVideo = (id: string): boolean => /^[0-9a-f]{12}$/.test(id);
+
+const ownBase = (id: string) => `${MEDIA_BASE}/video/${id}`;
+export const videoUrl = (id: string) => (isOwnVideo(id) ? `${ownBase(id)}/video.mp4` : `https://www.youtube.com/watch?v=${id}`);
+/** YouTube's 320×180 (exists for every video; maxres does not), or our poster frame. */
+export const videoThumb = (id: string) => (isOwnVideo(id) ? `${ownBase(id)}/poster.webp` : `https://i.ytimg.com/vi/${id}/mqdefault.jpg`);
+/** The video at second `t` outside the player (browsers honour #t= on a media file). */
+export const videoTimeLink = (id: string, t: number): string =>
+  isOwnVideo(id) ? `${videoUrl(id)}#t=${Math.floor(t)}` : `${videoUrl(id)}&t=${Math.floor(t)}s`;
 
 const KINDS: Video['kind'][] = ['ceremonia', 'sesion', 'noticia', 'actuacion'];
 /** An approved report about a video ("Informar un error"). */

@@ -27,7 +27,7 @@ const searchable = searchEditions().has(edicion);
   {searchable && <VideoSearch edicion={edicion} />}
   <ul class="videos" data-videos-lista="destacados" hidden={highlights.length === 0}>
     {highlights.map((v) => (
-      <li class="video" data-video={v.id} data-title={v.title} data-channel={v.channel} data-kind={v.kind}>
+      <li class="video" data-video={v.id} data-title={v.title} data-channel={v.channel} data-kind={v.kind} data-derechos={v.derechos}>
         <a href={videoUrl(v.id)} rel="noopener" target="_blank">
           <span class="vframe"><img src={videoThumb(v.id)} alt="" loading="lazy" decoding="async" width="320" height="180" /></span>
           <span class="badge">{t(`videos.tipos.${v.kind}`)}</span>
@@ -42,7 +42,7 @@ const searchable = searchEditions().has(edicion);
     <summary data-videos-actuaciones>{t('videos.actuaciones', { n: performances.length })}</summary>
     <ul class="videos" data-videos-lista="actuaciones">
       {performances.map((v) => (
-        <li class="video" data-video={v.id} data-title={v.title} data-channel={v.channel} data-kind={v.kind}>
+        <li class="video" data-video={v.id} data-title={v.title} data-channel={v.channel} data-kind={v.kind} data-derechos={v.derechos}>
           <a href={videoUrl(v.id)} rel="noopener" target="_blank">
             <span class="vframe"><img src={videoThumb(v.id)} alt="" loading="lazy" decoding="async" width="320" height="180" /></span>
             <span class="t" lang={lang}>{v.title}</span>

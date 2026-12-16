@@ -586,3 +586,49 @@ def test_export_reads_the_contributions_file_age_when_there_is_no_stamp(tmp_path
     assert f"data/approved is 30 h old: {STALE}" in capsys.readouterr().out
     export(b, vids, tmp_path / "out", recon=recon, approved=tmp_path / "missing.json")  # no data at all: nothing to say
     assert STALE not in capsys.readouterr().out
+
+
+def test_export_finds_self_hosted_videos_in_propios(tmp_path):
+    b = tmp_path / "backup"
+    (b / "videos").mkdir(parents=True)
+    (b / "INDEX.tsv").write_text("id\tfile\n", encoding="utf-8")
+    d = b / "propios/0123456789ab"
+    d.mkdir(parents=True)
+    (d / "0123456789ab.mp4").write_bytes(b"")
+    (d / "0123456789ab.whisper.json").write_text(json.dumps({"language": "es", "segments": WHISPER_SEGS}), encoding="utf-8")
+    (b / "propios/INDEX.tsv").write_text("id\tfile\tfestival\tyear\n0123456789ab\t0123456789ab/0123456789ab.mp4\tEisteddfod_del_Chubut\t2006\n",
+                                         encoding="utf-8")
+    out = tmp_path / "out"
+    r = export(b, [{"id": "0123456789ab", "coleccion": "chubut"}], out)
+    assert r["written"] == 1 and r["removed"] == 0
+    assert json.loads((out / "0123456789ab.json").read_text())["src"] == "whisper"
+
+
+def test_only_exports_the_given_ids_and_removes_nothing_else(tmp_path):
+    # A backup holding only some videos (a new self-hosted clip) must not delete the others' transcripts.
+    b = tmp_path / "backup"
+    d = b / "propios/0123456789ab"
+    d.mkdir(parents=True)
+    (d / "0123456789ab.whisper.json").write_text(json.dumps({"language": "es", "segments": WHISPER_SEGS}), encoding="utf-8")
+    (b / "propios/INDEX.tsv").write_text("id\tfile\tfestival\tyear\n0123456789ab\t0123456789ab/0123456789ab.mp4\tEisteddfod_del_Chubut\t2006\n",
+                                         encoding="utf-8")
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / ("A" * 11 + ".json")).write_text("{}")
+    videos = [{"id": "0123456789ab", "coleccion": "chubut"}, {"id": "A" * 11, "coleccion": "chubut"}]
+    r = export(b, videos, out, only={"0123456789ab"})
+    assert r["written"] == 1 and r["removed"] == 0
+    assert (out / ("A" * 11 + ".json")).read_text() == "{}"
+    assert (out / "0123456789ab.json").exists()
+
+
+def test_a_backup_without_propios_leaves_self_hosted_transcripts_alone(tmp_path):
+    # A YouTube-only backup (an old copy, another machine) knows nothing of self-hosted clips: their files stay.
+    b = tmp_path / "backup"
+    _video(b, "C/2018/a_AAAAAAAAAAA.mp4", {"es-orig": YT_AUTO, "es": YT_AUTO})
+    (b / "INDEX.tsv").write_text("id\tfile\n" + f"{'A' * 11}\tC/2018/a_AAAAAAAAAAA.mp4\n", encoding="utf-8")
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / "0123456789ab.json").write_text("{}")
+    r = export(b, [{"id": "A" * 11, "coleccion": "chubut"}, {"id": "0123456789ab", "coleccion": "chubut"}], out)
+    assert r["removed"] == 0 and (out / "0123456789ab.json").read_text() == "{}"

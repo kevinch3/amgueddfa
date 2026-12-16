@@ -37,6 +37,7 @@ describe('videoCardRows', () => {
     expect(videoCardRows('abcdef12345', [cambios[0]], null)[0].stale).toBe(false);
   });
   it('timeLink floors', () => expect(timeLink('abcdef12345', 61.9)).toContain('&t=61s'));
+  it('timeLink of a self-hosted video opens the MP4 at the second', () => expect(timeLink('0123456789ab', 61.9)).toBe('https://media.amgueddfa.org/video/0123456789ab/video.mp4#t=61'));
 });
 
 describe('the head of a change (after its time)', () => {

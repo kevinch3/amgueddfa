@@ -3,7 +3,8 @@ import { agrupar, lineasAntesDelCuerpo, shortcodesComoEnlaces, deAnio, parseShor
 
 const ctx: ArchivoCtx = {
   item: (id) => (id === 'aaaaaaaaaaaa' ? { title: 'Programa <1954>', href: '/eisteddfod/item/aaaaaaaaaaaa/', thumb: '/t.jpg', meta: 'Chubut · 1954' } : null),
-  video: (id) => (id === 'dQw4w9WgXcQ' ? { title: 'Video', meta: 'Canal', thumb: '/v.jpg', href: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' } : null),
+  video: (id) => (id === 'dQw4w9WgXcQ' ? { title: 'Video', meta: 'Canal', thumb: '/v.jpg', href: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' }
+    : id === '0123456789ab' ? { title: 'Propio', meta: 'R', thumb: '/p.webp', href: 'https://media.amgueddfa.org/video/0123456789ab/video.mp4' } : null),
   edicion: (c, y) => (c === 'chubut' && y === 1954 ? { href: '/eisteddfod/chubut/1954/', label: 'Eisteddfod del Chubut 1954' } : null),
   t: (key, vars) => key + (vars ? JSON.stringify(vars) : ''),
 };
@@ -19,6 +20,7 @@ describe('articulos: shortcodes and rendering', () => {
   it('parseShortcode shapes', () => {
     expect(parseShortcode('item:aaaaaaaaaaaa')).toEqual({ kind: 'item', id: 'aaaaaaaaaaaa' });
     expect(parseShortcode('video:dQw4w9WgXcQ@12:30')).toEqual({ kind: 'video', id: 'dQw4w9WgXcQ', start: 750 });
+    expect(parseShortcode('video:0123456789ab@1:35')).toEqual({ kind: 'video', id: '0123456789ab', start: 95 });
     expect(parseShortcode('fuente:https://bbc.co.uk/x | Documental BBC (1957)')).toEqual({ kind: 'fuente', url: 'https://bbc.co.uk/x', desc: 'Documental BBC (1957)' });
     expect(parseShortcode('edicion:chubut/1954')).toEqual({ kind: 'edicion', coleccion: 'chubut', year: 1954 });
     expect(parseShortcode('foto:x')).toBeNull();
@@ -147,5 +149,11 @@ describe('articulos: final review fixes', () => {
     const list = [A('a', { periodo: { desde: 1, hasta: 2 } }), A('a', { traducidoDe: 'es', borrador: true }, 'cy')];
     expect(agrupar(list, false)[0].translations.cy).toBeUndefined();
     expect(agrupar(list, true)[0].translations.cy?.lang).toBe('cy');
+  });
+
+  it('a self-hosted video card links to its time with #t=, not &t=', () => {
+    const html = renderArticulo('[[video:0123456789ab@1:35]]', 'a.md', ctx);
+    expect(html).toContain('href="https://media.amgueddfa.org/video/0123456789ab/video.mp4#t=95"');
+    expect(renderArticulo('[[video:dQw4w9WgXcQ@1:35]]', 'a.md', ctx)).toContain('watch?v=dQw4w9WgXcQ&amp;t=95s');
   });
 });

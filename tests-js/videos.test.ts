@@ -1,6 +1,6 @@
 import type { Fecha } from '../src/lib/types';
 import { describe, expect, it } from 'vitest';
-import { applyVideoReports, editionVideos, splitVideos, videoDiff, videoFromReport, videoThumb, videoUrl, type Video } from '../src/lib/videos';
+import { applyVideoReports, editionVideos, splitVideos, videoDiff, videoFromReport, isOwnVideo, videoThumb, videoTimeLink, videoUrl, type Video } from '../src/lib/videos';
 
 const v = (over: Omit<Partial<Video>, 'fecha'> & { fecha?: Partial<Fecha> }): Video => ({
   id: 'AAAAAAAAAAA', coleccion: 'chubut', kind: 'actuacion', title: 't',
@@ -85,5 +85,24 @@ describe('videos', () => {
     expect(d.add.map((x) => x.id)).toEqual(['ddddddddddd']);
     expect(d.add[0]).toMatchObject({ coleccion: 'chubut', fecha: { year: 2015 }, title: 'Patagonia 150', kind: 'sesion' });
     expect(videoDiff('chubut', 2015, ['ccccccccccc'], [])).toEqual({ remove: [], add: [] });
+  });
+});
+
+describe('self-hosted videos (12 hex digits)', () => {
+  it('isOwnVideo tells our ids from YouTube ids', () => {
+    expect(isOwnVideo('0123456789ab')).toBe(true);
+    for (const id of ['vlwe6KnhK7g', '0123456789AB', '0123456789abc', '0123456789a']) expect(isOwnVideo(id)).toBe(false);
+  });
+
+  it('links and thumbnails point at R2 for ours, YouTube for the rest', () => {
+    expect(videoUrl('0123456789ab')).toBe('https://media.amgueddfa.org/video/0123456789ab/video.mp4');
+    expect(videoThumb('0123456789ab')).toBe('https://media.amgueddfa.org/video/0123456789ab/poster.webp');
+    expect(videoUrl('vlwe6KnhK7g')).toBe('https://www.youtube.com/watch?v=vlwe6KnhK7g');
+    expect(videoThumb('vlwe6KnhK7g')).toBe('https://i.ytimg.com/vi/vlwe6KnhK7g/mqdefault.jpg');
+  });
+
+  it('videoTimeLink opens at the second, floored', () => {
+    expect(videoTimeLink('0123456789ab', 95.7)).toBe('https://media.amgueddfa.org/video/0123456789ab/video.mp4#t=95');
+    expect(videoTimeLink('vlwe6KnhK7g', 95.7)).toBe('https://www.youtube.com/watch?v=vlwe6KnhK7g&t=95s');
   });
 });

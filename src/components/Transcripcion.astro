@@ -6,7 +6,7 @@ import { textHash } from '../lib/docmd';
 import { contentLang, t } from '../lib/i18n';
 import type { PlayAt } from '../lib/markers';
 import { fmtTime } from '../lib/video-transcript';
-import { videoUrl } from '../lib/videos';
+import { videoTimeLink } from '../lib/videos';
 
 // `play`: competition number → where it starts in a session video (automatic markers); adds a link.
 const { text, doc, play } = Astro.props as { text: string; doc?: string; play?: Record<string, PlayAt> };
@@ -16,7 +16,7 @@ const runs = transcriptionRuns(text);
   {runs.map((r) =>
     r.kind === 'list' ? (
       <ul class="tr-lista">
-        {r.items.map((i) => <li>{i.n && <span class="tr-n">{i.n}.</span>} {i.text}{i.n && play?.[i.n] && <> <a class="tr-play" href={`${videoUrl(play[i.n].v)}&t=${play[i.n].t}s`} data-play-video={play[i.n].v} data-play-t={play[i.n].t} aria-label={t('reproductor.ver_en_video', { tiempo: fmtTime(play[i.n].t) })}>▶ {fmtTime(play[i.n].t)}</a></>}</li>)}
+        {r.items.map((i) => <li>{i.n && <span class="tr-n">{i.n}.</span>} {i.text}{i.n && play?.[i.n] && <> <a class="tr-play" href={videoTimeLink(play[i.n].v, play[i.n].t)} data-play-video={play[i.n].v} data-play-t={play[i.n].t} aria-label={t('reproductor.ver_en_video', { tiempo: fmtTime(play[i.n].t) })}>▶ {fmtTime(play[i.n].t)}</a></>}</li>)}
       </ul>
     ) : r.block.type === 'section' ? <h3>{r.block.text}</h3>
       : r.block.type === 'group' ? <h4>{r.block.text}</h4>

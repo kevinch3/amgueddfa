@@ -38,7 +38,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 
-DEFAULT_ROOT = Path(os.environ.get('AMG_BACKUP_ROOT', '/run/media/kevinch3/4eff8b2b-61f1-4df2-bb61-5f9ba0faa94d/amgueddfa-backup'))
+DEFAULT_ROOT = Path(os.environ.get('AMG_BACKUP_ROOT') or Path.home() / 'amgueddfa-backup')
 SITE_LIST = 'https://raw.githubusercontent.com/kevinch3/amgueddfa-eisteddfod/main/src/data/videos.json'
 # monthly.sh points these at a private, self-updated yt-dlp and deno (YouTube needs a JS runtime).
 YTDLP = os.environ.get('YTDLP', 'yt-dlp')
@@ -117,6 +117,8 @@ def merge(*lists: list[Video]) -> dict[str, Video]:
 def from_site(data: dict) -> list[Video]:
     out = []
     for x in data.get('videos', []):
+        if x.get('src'):
+            continue  # self-hosted (on R2, backed up under propios/): not a YouTube video
         out.append(Video(x['id'], FOLDERS.get(x.get('festival', ''), x.get('festival') or 'otros'), x.get('year'),
                          x.get('kind', ''), x.get('title', ''), x.get('channel', ''), {'site'}))
     return out

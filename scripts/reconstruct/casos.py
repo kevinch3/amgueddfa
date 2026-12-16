@@ -73,7 +73,7 @@ def load_lines(video_id: str, reconstruccion: bool) -> list[Row]:
         return lines_from_reconstruccion(json.loads((RECONSTRUCCION / f"{video_id}.json").read_text(encoding="utf-8")))
     from scripts.reconstruct_videos import _backup_files
     files = _backup_files(DEFAULT_BACKUP)
-    stem = (DEFAULT_BACKUP / "videos" / files[video_id]).with_suffix("")
+    stem = files[video_id]
     return lines_from_sources(load_sources(stem, video_id))
 
 

@@ -6,8 +6,8 @@ an admin, if it disappears from YouTube. Catalog media from R2 join it once
 issue #23 is set up. This file is copied into the backup root as `README.md` on
 every run.
 
-- **Where:** the laptop's second disk, `/run/media/kevinch3/4eff8b2b-61f1-4df2-bb61-5f9ba0faa94d/amgueddfa-backup/`
-  (220 GB ext4, shared with a Steam library). It is a single disk: YouTube keeps
+- **Where:** `~/amgueddfa-backup/` on the laptop's internal drive (since 2026-12-16; before that,
+  a second disk that has been retired for this project). It is a single disk: YouTube keeps
   the originals, so a lost disk loses the copies of videos YouTube has also lost.
   The tool runs the same on another machine (e.g. KPC's RAID, `/mnt/raid2/data`).
 - **When:** once a month. The systemd user timer `amgueddfa-backup.timer` fires
@@ -179,9 +179,8 @@ Settings live in `~/.config/amgueddfa-backup.env` (written by the installer).
 ## Install (once per machine)
 
 ```bash
-AMG_DISK=/run/media/kevinch3/4eff8b2b-61f1-4df2-bb61-5f9ba0faa94d \
-AMG_BACKUP_ROOT=/run/media/kevinch3/4eff8b2b-61f1-4df2-bb61-5f9ba0faa94d/amgueddfa-backup \
-scripts/backup/install.sh --tools
+AMG_BACKUP_ROOT=$HOME/amgueddfa-backup scripts/backup/install.sh --tools
+# On a removable disk, also set AMG_DISK=<its mount point>: the run is skipped while it is not mounted.
 ```
 
 It writes the settings, links the archive's `VIDEOS.tsv` into `lists/` (so the
@@ -218,7 +217,7 @@ The edition pages' video player (`src/scripts/reproductor.ts`) shows each video'
 transcription beside it. They are published from this backup, not fetched from YouTube:
 
 ```bash
-python3 -m scripts.export_video_transcripts     # backup disk mounted
+python3 -m scripts.export_video_transcripts     # needs the full backup; a partial one: --only ID ...
 ```
 
 writes `public/transcripciones-video/<id>.json` (uploaded subtitles, else YouTube's automatic
@@ -239,7 +238,7 @@ chunk, timestamps shifted. Final count: 2,159 videos, transcription from YouTube
 
 ## Competition markers (chapters in the player)
 
-`python3 -m scripts.video_markers` (backup disk mounted) reads the transcription of every
+`python3 -m scripts.video_markers` (with the backup) reads the transcription of every
 long Chubut session on the site (over 3 h) and finds where each competition of that year's
 programa starts and where the chair, crown, medal and Gorsedd ceremonies are. Upcoming calls,
 verdicts (they are not performances; not a privacy matter, decision 2026-11-20) and off-stage disciplines (literature, crafts, art...) are skipped. Decision

@@ -1,6 +1,6 @@
 /**
  * Video player on edition pages: a click on a video card opens it here, in YouTube's
- * no-cookie player, with its transcription beside it (synced, searchable, each line
+ * no-cookie player or, for a video we host, the browser's own (scripts/reproductor-motor.ts), with its transcription beside it (synced, searchable, each line
  * a jump to its moment). The card keeps its plain link to YouTube for no-JS, middle
  * click and modified clicks. YouTube's code loads only when a visitor opens a video.
  * The address carries the open video (#v=<id>&t=<seconds>, lib/video-hash.ts), so a moment can be linked.
@@ -13,53 +13,20 @@ import { lineCredit, loadTranscriptLive, type LiveTranscript } from '../lib/live
 import { url } from '../lib/paths';
 import { creditos, findLines, fmtTime, letraAt, lineAt, lineLang, type Transcript } from '../lib/video-transcript';
 import { parseVideoHash, videoHash } from '../lib/video-hash';
-import { videoUrl } from '../lib/videos';
+import { isOwnVideo, videoUrl } from '../lib/videos';
+import { engineFor, videoEngine, youtubeEngine, type Engine } from './reproductor-motor';
 import { ASENTADA_EVENT, EDITANDO, LINEAS_EVENT, wireEditor, type EditorVideo } from './editor-transcripcion';
-
-type YTPlayer = {
-  loadVideoById(id: string): void;
-  cueVideoById(id: string): void;
-  seekTo(s: number, allowSeekAhead: boolean): void;
-  playVideo(): void;
-  stopVideo(): void;
-  getCurrentTime(): number;
-  getDuration(): number;
-  getPlayerState(): number;
-};
-declare global {
-  interface Window {
-    YT?: { Player: new (el: HTMLElement, opts: Record<string, unknown>) => YTPlayer };
-    onYouTubeIframeAPIReady?: () => void;
-  }
-}
 
 const dialog = document.getElementById('reproductor') as HTMLDialogElement | null;
 const $ = <T extends HTMLElement>(sel: string) => dialog?.querySelector<T>(sel) ?? null;
-
-let api: Promise<void> | null = null;
-/** YouTube's IFrame API, loaded once, on the first open. */
-function loadApi(): Promise<void> {
-  if (window.YT?.Player) return Promise.resolve();
-  api ??= new Promise((resolve) => {
-    const prev = window.onYouTubeIframeAPIReady;
-    window.onYouTubeIframeAPIReady = () => {
-      prev?.();
-      resolve();
-    };
-    const s = document.createElement('script');
-    s.src = 'https://www.youtube.com/iframe_api';
-    s.async = true;
-    document.head.append(s);
-  });
-  return api;
-}
 
 const LANGS: Record<string, string> = { es: 'reproductor.idiomas.es', cy: 'reproductor.idiomas.cy', en: 'reproductor.idiomas.en' };
 
 if (dialog) {
   let list: HTMLLIElement[] = [];
   let index = 0;
-  let player: YTPlayer | null = null;
+  let engine: Engine | null = null;
+  let engineKind: 'video' | 'youtube' | null = null;
   let current: Transcript | null = null;
   let active = -1;
   let timer = 0;
@@ -76,11 +43,11 @@ if (dialog) {
 
   /** Put the video at its moment (when it is ready, and again when it first plays). */
   function honourStart(playing: boolean): void {
-    if (!player || pendingStart <= 0) return;
+    if (!engine || pendingStart <= 0) return;
     try {
-      if (Math.abs(player.getCurrentTime() - pendingStart) > 2) player.seekTo(pendingStart, true);
+      if (Math.abs(engine.time() - pendingStart) > 2) engine.seek(pendingStart);
       if (playing) pendingStart = 0;
-      else player.playVideo();
+      else engine.play();
     } catch {
       /* not ready yet: the next event tries again */
     }
@@ -122,9 +89,9 @@ if (dialog) {
   }
 
   function tick(): void {
-    if (!player || !dialog!.open) return;
+    if (!engine || !dialog!.open) return;
     try {
-      const now = player.getCurrentTime();
+      const now = engine.time();
       markChapter(lineAt(chapters.map((c) => [c[0], c[2]] as [number, string]), now));
       if (!current) return;
       setActive(lineAt(current.seg, now));
@@ -318,10 +285,14 @@ if (dialog) {
     const li = list[index];
     const id = li.dataset.video ?? '';
     $('[data-rep-titulo]')!.textContent = li.dataset.title ?? '';
-    $('[data-rep-meta]')!.textContent = [li.dataset.channel, list.length > 1 ? t('reproductor.de', { n: index + 1, total: list.length }) : '']
+    $('[data-rep-meta]')!.textContent = [li.dataset.channel, li.dataset.derechos, list.length > 1 ? t('reproductor.de', { n: index + 1, total: list.length }) : '']
       .filter(Boolean)
       .join(' · ');
+    const own = isOwnVideo(id);
     for (const a of dialog!.querySelectorAll<HTMLAnchorElement>('[data-rep-yt], [data-rep-yt-error]')) a.href = videoUrl(id);
+    // A self-hosted video: «Abrir el video» (the MP4) instead of «Ver en YouTube»; its error box has no such link.
+    $('[data-rep-yt]')!.textContent = t(own ? 'reproductor.abrir_video' : 'reproductor.ver_youtube');
+    $('[data-rep-yt-error]')!.hidden = own;
     ($('[data-rep-anterior]') as HTMLButtonElement).disabled = index === 0;
     ($('[data-rep-siguiente]') as HTMLButtonElement).disabled = index === list.length - 1;
     $('[data-rep-error]')!.hidden = true;
@@ -333,31 +304,27 @@ if (dialog) {
     void loadTranscript(id);
     void loadChapters(id);
     pendingStart = Math.floor(start);
-    await loadApi();
-    if (player) {
-      (player as unknown as { loadVideoById(o: { videoId: string; startSeconds: number }): void }).loadVideoById({ videoId: id, startSeconds: start });
-      return;
+    // The engine this video needs; switching stops and removes the other (no YouTube sound left behind).
+    const kind = engineFor(id);
+    if (engine && engineKind !== kind) {
+      engine.destroy();
+      engine = null;
     }
-    player = new window.YT!.Player($<HTMLElement>('[data-rep-player]')!, {
-      host: 'https://www.youtube-nocookie.com',
-      videoId: id,
-      width: '100%',
-      height: '100%',
-      playerVars: { playsinline: 1, rel: 0, autoplay: 1, start: Math.floor(start) },
-      events: {
+    if (!engine) {
+      const host = $<HTMLElement>('[data-rep-player]')!;
+      const events = {
         onReady: () => honourStart(false),
-        // 1: playing.
-        onStateChange: (ev: { data: number }) => {
-          if (ev.data === 1) honourStart(true);
-        },
-        // 2, 5, 100, 101, 150: bad id, HTML5 error, removed, embedding not allowed.
+        onPlaying: () => honourStart(true),
         onError: () => {
           failed = true;
           $('.rep-marco')!.hidden = true;
           $('[data-rep-error]')!.hidden = false;
         },
-      },
-    });
+      };
+      engine = kind === 'video' ? videoEngine(host, events) : youtubeEngine(host, events);
+      engineKind = kind;
+    }
+    engine.load(id, start);
   }
 
   function open(li: HTMLLIElement, start = 0): void {
@@ -412,22 +379,22 @@ if (dialog) {
 
   lines.addEventListener('click', (ev) => {
     const b = (ev.target as HTMLElement | null)?.closest<HTMLButtonElement>('button[data-i]');
-    if (!b || !current || !player) return;
+    if (!b || !current || !engine) return;
     const start = current.seg[Number(b.dataset.i)]?.[0] ?? 0;
     userScrolledAt = 0;
     pendingStart = 0; // the visitor chose another moment
-    player.seekTo(start, true);
-    player.playVideo();
+    engine.seek(start);
+    engine.play();
     setActive(Number(b.dataset.i));
   });
 
   $('[data-rep-cap-lista]')!.addEventListener('click', (ev) => {
     const b = (ev.target as HTMLElement | null)?.closest<HTMLButtonElement>('button[data-sec]');
-    if (!b || !player) return;
+    if (!b || !engine) return;
     userScrolledAt = 0;
     pendingStart = 0; // the visitor chose another moment
-    player.seekTo(Number(b.dataset.sec), true);
-    player.playVideo();
+    engine.seek(Number(b.dataset.sec));
+    engine.play();
   });
 
   /** Highlight the lines that match the search, and (`scroll`) bring the first one into view. */
@@ -453,7 +420,7 @@ if (dialog) {
     const id = list[index]?.dataset.video ?? '';
     let now = 0;
     try {
-      now = player?.getCurrentTime() ?? 0;
+      now = engine?.time() ?? 0;
     } catch {
       /* not ready yet: the start */
     }
@@ -482,10 +449,10 @@ if (dialog) {
     return { id: li.dataset.video ?? '', title: li.dataset.title ?? '', coleccion: sec?.dataset.coleccion ?? '', year: Number(sec?.dataset.year) || 0 };
   }
   /** A number the player gives, or null: no player, not ready yet, or a video that cannot play here (failed). */
-  const fromPlayer = (read: (p: YTPlayer) => number): number | null => {
-    if (!player || failed) return null;
+  const fromPlayer = (read: (e: Engine) => number): number | null => {
+    if (!engine || failed) return null;
     try {
-      const x = read(player);
+      const x = read(engine);
       return Number.isFinite(x) ? x : null;
     } catch {
       return null;
@@ -494,9 +461,9 @@ if (dialog) {
   wireEditor(dialog, () => ({
     tr: current,
     video: openVideo(),
-    currentTime: () => fromPlayer((p) => p.getCurrentTime()),
+    currentTime: () => fromPlayer((e) => e.time()),
     duration: () => {
-      const d = fromPlayer((p) => p.getDuration());
+      const d = fromPlayer((e) => e.duration());
       return d !== null && d > 0 ? d : null;
     },
   }));
@@ -505,7 +472,7 @@ if (dialog) {
     window.clearInterval(timer);
     if (parseVideoHash(location.hash)) history.replaceState(history.state, '', location.pathname + location.search);
     try {
-      player?.stopVideo();
+      engine?.stop();
     } catch {
       /* not ready yet */
     }

@@ -1153,7 +1153,8 @@
     },
     "corregida_por": "Corregida por {nombres}",
     "correcciones_de": "Correcciones de {nombres}",
-    "como_se_produce": "Cómo se produce este texto"
+    "como_se_produce": "Cómo se produce este texto",
+    "abrir_video": "Abrir el video"
   },
   "editor": {
     "editar": "Editar transcripción",

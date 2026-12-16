@@ -7,6 +7,7 @@
  * (GFM autolinking would mangle a `fuente` URL) as private-use-character placeholders, which Markdown
  * keeps inline (an HTML comment at a line start would open a raw HTML block), and put back as HTML.
  */
+import { videoTimeLink } from './videos';
 import { marked } from 'marked';
 
 export type Lang = 'es' | 'cy' | 'en';
@@ -61,7 +62,7 @@ export function parseShortcode(inner: string): Shortcode | null {
   const [, kind, rest] = m;
   if (kind === 'item') return /^[0-9a-f]{12}$/.test(rest) ? { kind, id: rest } : null;
   if (kind === 'video') {
-    const v = /^([A-Za-z0-9_-]{11})(?:@(.+))?$/.exec(rest);
+    const v = /^([A-Za-z0-9_-]{11}|[0-9a-f]{12})(?:@(.+))?$/.exec(rest); // YouTube, or self-hosted
     if (!v) return null;
     return { kind, id: v[1], start: v[2] === undefined ? 0 : parseTime(v[2]) };
   }
@@ -117,7 +118,7 @@ function cardHtml(sc: Shortcode, ctx: ArchivoCtx): string | string[] {
     if (Number.isNaN(sc.start)) return ['tiempo inválido'];
     const v = ctx.video(sc.id);
     if (!v) return [`video inexistente: ${sc.id}`];
-    const href = sc.start > 0 ? `${v.href}&t=${sc.start}s` : v.href;
+    const href = sc.start > 0 ? videoTimeLink(sc.id, sc.start) : v.href;
     const badge = sc.start > 0 ? `<span class="badge">${escapeHtml(ctx.t('articulos.desde', { tiempo: formatTime(sc.start) }))}</span>` : '';
     return `<div class="art-videos" data-videos><ul class="videos"><li class="video art-video" data-video="${escapeHtml(sc.id)}" data-title="${escapeHtml(v.title)}" data-start="${sc.start}"><a href="${escapeHtml(href)}" rel="noopener" target="_blank"><span class="vframe"><img src="${escapeHtml(v.thumb)}" alt="" loading="lazy" decoding="async" width="320" height="180"></span><span class="t"><span class="k">${escapeHtml(ctx.t('articulos.card_video'))}</span><span class="ti"${lang}>${escapeHtml(v.title)}</span><span class="m"><span${lang}>${escapeHtml(v.meta)}</span></span>${badge}</span></a></li></ul></div>`;
   }

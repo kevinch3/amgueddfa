@@ -3,6 +3,9 @@ import {
   adminAddFacts,
   approve,
   creditOptions,
+  demoteAdmin,
+  mapRpcError,
+  setActive,
   enterSubmits,
   groupState,
   approveAll,
@@ -441,28 +444,67 @@ describe('restrictedPreview', () => {
 });
 
 describe('searchUsers', () => {
-  function usersClient() {
-    const calls: string[] = [];
-    const q: any = {
-      ilike: (col: string, v: string) => (calls.push(`ilike:${col}:${v}`), q),
-      order: (col: string) => (calls.push(`order:${col}`), q),
-      limit: (n: number) => (calls.push(`limit:${n}`), q),
-      then: (ok: (v: unknown) => unknown) => Promise.resolve({ data: [{ id: 'a', display_name: null, role: 'user', points: 0 }], error: null }).then(ok),
+  function usersClient(error: unknown = null) {
+    const rpcs: { fn: string; args: any }[] = [];
+    const client: any = {
+      rpc: async (fn: string, args: unknown) => (rpcs.push({ fn, args }), { data: [{ id: 'a', display_name: null, role: 'user', points: 0, active: true }], error }),
     };
-    return { calls, client: { from: () => ({ select: () => q }) } as any };
+    return { rpcs, client };
   }
 
-  it('an empty search lists everyone, including people without a name yet', async () => {
-    const { calls, client } = usersClient();
+  it('asks admin_users, which lists everyone on an empty search', async () => {
+    const { rpcs, client } = usersClient();
     const r = await searchUsers('', client);
     expect(r.data).toHaveLength(1);
-    expect(calls.some((c) => c.startsWith('ilike'))).toBe(false);
+    expect(rpcs).toEqual([{ fn: 'admin_users', args: { q: '' } }]);
   });
 
-  it('a search term filters by name', async () => {
-    const { calls, client } = usersClient();
-    await searchUsers('  meir ', client);
-    expect(calls).toContain('ilike:display_name:%meir%');
+  it('sends the trimmed term; the database escapes LIKE wildcards', async () => {
+    const { rpcs, client } = usersClient();
+    await searchUsers('  meir_ ', client);
+    expect(rpcs[0].args).toEqual({ q: 'meir_' });
+  });
+
+  it('an error gives an empty list, offline', async () => {
+    const { client } = usersClient({ message: 'not_admin' });
+    expect(await searchUsers('', client)).toEqual({ data: [], offline: true });
+  });
+});
+
+describe('demote and deactivate', () => {
+  it('maps the new refusals to their messages', () => {
+    expect(mapRpcError({ message: 'self' })).toEqual({ ok: false, key: 'admin.error.propia' });
+    expect(mapRpcError({ message: 'last_admin' })).toEqual({ ok: false, key: 'admin.error.ultimo_admin' });
+    expect(mapRpcError({ message: 'owner' })).toEqual({ ok: false, key: 'admin.error.propietario' });
+    expect(mapRpcError({ message: 'not_owner' })).toEqual({ ok: false, key: 'admin.error.no_propietario' });
+    expect(mapRpcError({ message: 'inactive' })).toEqual({ ok: false, key: 'admin.error.desactivada' });
+  });
+
+  it('demoteAdmin sets the role to user', async () => {
+    const { client, rpcs } = fakeClient();
+    expect(await demoteAdmin('u1', client)).toEqual({ ok: true });
+    expect(rpcs).toEqual([{ fn: 'set_role', args: { uid: 'u1', role: 'user' } }]);
+  });
+
+  it('setActive sends the trimmed reason, empty as null', async () => {
+    const { client, rpcs } = fakeClient();
+    await setActive('u1', false, '  correo expuesto ', client);
+    await setActive('u1', true, '   ', client);
+    expect(rpcs).toEqual([
+      { fn: 'set_active', args: { uid: 'u1', active: false, reason: 'correo expuesto' } },
+      { fn: 'set_active', args: { uid: 'u1', active: true, reason: null } },
+    ]);
+  });
+
+  it('setActive maps a refusal', async () => {
+    const { client } = fakeClient({ rpcError: { message: 'not_owner' } });
+    expect(await setActive('u1', false, null, client)).toEqual({ ok: false, key: 'admin.error.no_propietario' });
+  });
+
+  it('a reason over 500 characters is refused before any call', async () => {
+    const { client, rpcs } = fakeClient();
+    expect(await setActive('u1', false, 'x'.repeat(501), client)).toEqual({ ok: false, key: 'admin.error.motivo_largo' });
+    expect(rpcs).toEqual([]);
   });
 });
 
@@ -626,6 +668,11 @@ describe('review fixes', () => {
     expect(none[0]).toEqual({ value: '', label: expect.any(String), selected: true });
     expect(none.slice(1).every((o) => !o.selected)).toBe(true);
     expect(creditOptions(users, 'zz')[0].value).toBe('');
+  });
+
+  it('creditOptions leaves out deactivated accounts', () => {
+    const users = [{ id: 'a', display_name: 'Aaron', role: 'user', points: 0, active: false }, { id: 'k', display_name: 'Kevin', role: 'admin', points: 0, active: true }] as any;
+    expect(creditOptions(users, 'k').map((o) => o.value)).toEqual(['k']);
   });
 
   it('editing away a fuente before approving removes it', async () => {

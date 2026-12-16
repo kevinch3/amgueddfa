@@ -32,6 +32,7 @@ the private map outside this repository. Data rules with tests live in `docs/reg
 | Date | Decision | Scope | Source |
 |---|---|---|---|
 | 2026-12-14 | Lugares (3D views of chapels and cemeteries, `/lugares/`) stays unlisted, shared by link only: noindex, outside the sitemap, llms.txt, site search and the navigation, until congregations supply data. Each cemetery labels its squares its own way (no rule shared by every place) | lugares | maintainer, `docs/superpowers/specs/2026-12-14-lugares-design.md` |
+| 2026-12-16 | Lugares panels carry no notes on how a view was drawn («ubicación aproximada», «a partir de fotos», «Cómo se lee», data requests): what is measured, estimated or placed by eye is recorded in each scene file's header comment. Cemeteries keep their «Cómo se lee» steps, which explain the squares and say the tombs are samples | lugares | maintainer, `docs/lugares-modelos.md` |
 | 2026-12-12 | The site's file budget: the build fails only past GitHub Pages' 1 GB; 20,000 files (Cloudflare Pages, the fallback host) and 700 MB only warn | build, hosting | maintainer, #260 |
 | 2026-12-12 | Items tagged «sin texto» (nothing to transcribe) don't show their embedded text excerpt; the Chubut 2007 and 2011 hosts' running scripts are admin-only (personal details further in) | visibility | maintainer, #179 |
 | 2026-12-12 | Recitations and sung works in automatic video transcripts are not cut, ceremony recitations of winning poems included; an author's takedown request is handled case by case | videos, rights | maintainer, #180 |

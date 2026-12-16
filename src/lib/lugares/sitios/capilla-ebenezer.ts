@@ -71,7 +71,6 @@ export default function construir(c: Contexto): Sitio {
   <dt>Congregación</dt><dd>protestante independiente</dd><dt>Edificio actual</dt><dd>totalmente renovado, inaugurado el 21 de abril de 2014</dd></dl>
   <h2>El edificio</h2>
   <p>Largo y bajo, de ladrillo a la vista sobre un cimiento de piedra, con techo de chapa gris a dos aguas y una chimenea en cada hastial. En el frente largo hay dos puertas verdes, una ventana angosta y dos ventanas de guillotina con marcos y dinteles verdes; una vereda de hormigón lo recorre. El fondo tiene tres ventanas angostas, y uno de los hastiales, una ventana.</p>
-  <p class="ph">Ubicación, medidas y orientación aproximadas: ni OpenStreetMap ni una foto abierta muestran el edificio. Se dibujó a partir de fotos; hacia dónde mira el frente no se sabe.</p>
   ${FUENTE}`,
   });
 
@@ -88,8 +87,6 @@ export default function construir(c: Contexto): Sitio {
     limites: { x: [-120, 220], z: [-160, 260] }, distancia: [4, 520], enfoque: { d: 22, h: 7 },
     inicio: () => `<div class="kicker">Lugar · Ebenezer, cerca de Dolavon</div><h1>Capilla Ebenezer</h1>
   <p>Construida en 1894 en la zona rural de Ebenezer, a unos 5 km de Dolavon camino a 28 de Julio, en un terreno donado. Su edificio, totalmente renovado, se inauguró en 2014.</p>
-  <h2>Cómo se lee</h2>
-  <p>Tocá la capilla. No hay una foto abierta del edificio: se dibujó a partir de fotos (ladrillo, cimiento de piedra, techo de chapa, chimeneas, puertas y ventanas verdes), en una ubicación aproximada y con una orientación supuesta. Los caminos vienen de OpenStreetMap; las matas son ilustrativas.</p>
   ${FUENTE}`,
   };
 }

@@ -75,7 +75,6 @@ export default function construir(c: Contexto): Sitio {
   <h2>Historia</h2>
   <p>La diseñó la esposa del reverendo David Williams, de la iglesia anglicana San Marcos de Trelew. Reemplazó a una primera iglesia de adobe y chapa, demolida en 1914, y se terminó en 1917.</p>
   <p>Después de 1950 se fue deteriorando y casi no se usó. Se reparó con donaciones de la Argentina y de Gales y con la colaboración de la Municipalidad de Dolavon, y se reinauguró en 1989.</p>
-  <p class="ph">La planta viene de OpenStreetMap; la división en nave, presbiterio, porche y torre, y las alturas, de una foto (aproximadas), lo mismo que el ladrillo rosado, el techo de chapa rojiza y la aguja de ladrillo de la torre.</p>
   ${FOTOS(3)}${FUENTE}`,
   });
 
@@ -92,8 +91,6 @@ export default function construir(c: Contexto): Sitio {
     limites: { x: [-80, 80], z: [-80, 80], y: [0, 8] }, distancia: [4, 220], enfoque: { d: 18, h: 5 },
     inicio: () => `<div class="kicker">Lugar · Maesteg, Chubut</div><h1>Capilla San David</h1>
   <p>La capilla anglicana del valle, cerca de Dolavon: de ladrillo, terminada en 1917, y la única con campanario en torre. La campana vino de Gales.</p>
-  <h2>Cómo se lee</h2>
-  <p>Tocá la capilla. La planta y la acequia vienen de OpenStreetMap; la forma y los colores, de una foto de Wikimedia Commons (aproximados). Los álamos y los sauces son ilustrativos.</p>
   ${FUENTE}`,
   };
 }

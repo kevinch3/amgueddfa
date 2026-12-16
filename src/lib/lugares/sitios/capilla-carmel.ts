@@ -150,7 +150,6 @@ export default function construir(c: Contexto): Sitio {
   <h2>Historia</h2>
   <p>El artículo fecha la capilla el 14 de noviembre de 1920. Como no tenían local propio, alquilaron una casa en el pueblo hasta que, en septiembre de 1925, compraron el edificio actual, a orillas del canal de riego de Dolavon. El anexo de capillas la registra en 1925.</p>
   <p>Una noria instalada a lo ancho del canal por John J. Williams, con el consejo del ingeniero Edward Owen, daba luz eléctrica a algunas casas y a la capilla Carmel.</p>
-  <p class="ph">Volumen con las medidas del artículo; fachadas, aberturas, anexo, carteles, veredas, barandas y sauces dibujados a partir de fotos. Todo es aproximado, también la ubicación.</p>
   ${FUENTE}`,
   });
 
@@ -170,8 +169,6 @@ export default function construir(c: Contexto): Sitio {
     limites: { x: [-150, 150], z: [-150, 150] }, distancia: [5, 320], enfoque: { d: 22, h: 7 },
     inicio: () => `<div class="kicker">Lugar · Dolavon, Chubut</div><h1>Capilla Carmel</h1>
   <p>La capilla de Dolavon a orillas del canal de riego: un antiguo depósito del molino de Bryn Gwyn, comprado por la congregación en 1925.</p>
-  <h2>Cómo se lee</h2>
-  <p>Tocá la capilla. El volumen sigue las medidas de Wikipedia (10 × 12 m, 6 m de alto); las fachadas, las veredas, los carteles, las barandas del canal y los sauces se dibujaron a partir de fotos (aproximados). Ubicación aproximada; el canal, las calles, el puente y la antigua vía vienen de OpenStreetMap.</p>
   ${FUENTE}`,
   };
 }

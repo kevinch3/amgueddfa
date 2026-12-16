@@ -6,6 +6,7 @@
  */
 import * as THREE from 'three';
 import { marco, desdeArriba } from '../geo';
+import { dibujarGales } from '../bandera-gales';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
 
@@ -71,17 +72,7 @@ export default function construir(c: Contexto): Sitio {
     k.strokeStyle = '#f6b40e'; k.lineWidth = 3;
     for (let i = 0; i < 16; i++) { const a = (i * Math.PI) / 8; k.beginPath(); k.moveTo(w / 2 + 20 * Math.cos(a), h / 2 + 20 * Math.sin(a)); k.lineTo(w / 2 + 27 * Math.cos(a), h / 2 + 27 * Math.sin(a)); k.stroke(); }
   });
-  const gales = flagTex((k, w, h) => {
-    k.fillStyle = '#fff'; k.fillRect(0, 0, w, h / 2); k.fillStyle = '#00a651'; k.fillRect(0, h / 2, w, h / 2);
-    k.fillStyle = '#d30731'; k.strokeStyle = '#d30731'; k.lineCap = 'round'; k.lineJoin = 'round';
-    k.beginPath(); k.ellipse(152, 100, 52, 20, -0.05, 0, Math.PI * 2); k.fill();
-    k.beginPath(); k.moveTo(112, 92); k.lineTo(88, 58); k.lineTo(66, 50); k.lineTo(56, 60); k.lineTo(74, 66); k.lineTo(84, 72); k.lineTo(100, 104); k.fill();
-    k.beginPath(); k.moveTo(130, 84); k.lineTo(150, 30); k.lineTo(170, 48); k.lineTo(186, 28); k.lineTo(200, 50); k.lineTo(214, 40); k.lineTo(192, 88); k.fill();
-    k.lineWidth = 9; k.beginPath(); k.moveTo(200, 104); k.quadraticCurveTo(250, 130, 240, 78); k.stroke();
-    k.beginPath(); k.moveTo(232, 74); k.lineTo(252, 66); k.lineTo(244, 88); k.fill();
-    k.lineWidth = 8;
-    for (const x of [118, 134, 176, 192]) { k.beginPath(); k.moveTo(x, 110); k.lineTo(x - 4, 140); k.lineTo(x - 14, 142); k.stroke(); }
-  });
+  const gales = flagTex(dibujarGales, 600, 360);
   const flagPivot = new THREE.Group();
   {
     const px = 11, pz = 10, H = 9.5;

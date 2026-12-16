@@ -61,7 +61,6 @@ export default function construir(c: Contexto): Sitio {
   <dt>Congregaciones</dt><dd>protestantes independientes y metodistas calvinistas</dd></dl>
   <h2>El lugar</h2>
   <p>Bryn Crwn quiere decir «cerro redondo» o «loma redonda». Es una zona rural entre Gaiman y Dolavon, sobre la ruta provincial 7, donde quedan restos de la parada del ferrocarril en el desvío del km 95. Una foto de diciembre de 1906 muestra el mismo frente que hoy.</p>
-  <p class="ph">OpenStreetMap marca solo un punto: las medidas y el ala lateral vienen de las fotos (aproximadas), y el frente se dibujó hacia la calle.</p>
   ${FOTOS(2)}${FUENTE}`,
   });
 
@@ -78,8 +77,6 @@ export default function construir(c: Contexto): Sitio {
     limites: { x: [-80, 120], z: [-100, 100], y: [0, 6] }, distancia: [4, 260], enfoque: { d: 20, h: 6 },
     inicio: () => `<div class="kicker">Lugar · Bryn Crwn, Chubut</div><h1>Capilla Bryn Crwn</h1>
   <p>Capilla de ladrillo levantada entre 1899 y 1900 por su congregación y los vecinos, entre Gaiman y Dolavon.</p>
-  <h2>Cómo se lee</h2>
-  <p>Tocá la capilla. El punto, la calle y la nota sobre su construcción vienen de OpenStreetMap; la forma, de dos fotos de Wikimedia Commons, una de 1906. Medidas y orientación aproximadas; los árboles son ilustrativos.</p>
   ${FUENTE}`,
   };
 }

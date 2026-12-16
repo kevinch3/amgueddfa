@@ -16,8 +16,9 @@ paper-coloured ground, so that nobody takes it for a photograph. Three things fo
 
 - **Every shape has a source, or says it has none.** Outlines and roads come from OpenStreetMap,
   heights of the ground from open elevation data, the look of a front from a credited open photo.
-  Whatever is placed by eye says «ubicación aproximada» in the place's own text; trees and shrubs
-  are called «ilustrativos».
+  Whatever is placed by eye, estimated or illustrative is said in the scene's header comment and in
+  the pull request. The panels a visitor reads carry the history and the sources, without notes on
+  how the drawing was made (`docs/decisiones.md`, 2026-12-16).
 - **A fact with no open source stays out.** No guessed dates, congregations or dimensions.
 - **Each place is its own file.** One engine, one data list, one scene file per place.
 
@@ -31,6 +32,7 @@ paper-coloured ground, so that nobody takes it for a photograph. Three things fo
 | Types (`Sitio`, `Vista`, `Objeto`, `Cementerio`, `Relieve`) | `src/lib/lugares/tipos.ts` |
 | Pure geometry (`marco`, `sur`, `desdeArriba`, `inside`, `cuadros`, `alturaEn`…) | `src/lib/lugares/geo.ts` |
 | A chapel's body: walls, plinth, gable roof (`nave`) | `src/lib/lugares/capilla.ts` |
+| The flag of Wales (`dibujarGales`), shared by every scene that flies it | `src/lib/lugares/bandera-gales.ts` |
 | Detail helpers, from `detalles(c)`: ground patches, tree crowns, shrubs, wall courses, fences, signs, panels, water flow | `src/lib/lugares/detalle.ts` |
 | Real ground under a place (`asentar`) | `src/lib/lugares/relieve.ts` |
 | One scene per place | `src/lib/lugares/sitios/<slug>.ts` |
@@ -72,8 +74,9 @@ complete example; read it before writing a new one.
    plan view (`desdeArriba`). Set `limites` and `distancia` so the camera cannot leave the scene.
 8. **Texts.** `inicio` (the panel at rest) and one `objeto` per thing that can be touched, each
    with its `ficha`. Every panel ends with its sources (`FUENTES`). `FOTOS(n)` draws empty photo
-   boxes: placeholders until real photos have a home, not a place to put one. The header comment and the
-   «Cómo se lee» paragraph both say what is measured, what is from a photo and what is approximate.
+   boxes: placeholders until real photos have a home, not a place to put one. The
+   header comment says what is measured, what is from a photo and what is approximate. A cemetery
+   also keeps its «Cómo se lee» steps: they explain the squares and say the tombs are samples.
 9. **Look at it** (next section), then show the maintainer before opening a pull request.
 
 ## Looking at a model
@@ -106,8 +109,12 @@ place. What has worked:
   remove the steps, not redesign the side.
 - **Find out which side the source shows** before drawing from it. A photo taken from the back,
   read as the front, cost a whole redraw once.
-- **Re-measure after adding detail.** Details added one by one drift: a pass that only checks
-  measures and proportions against the photo is worth doing at the end.
+- **Measure, do not estimate.** Sizes judged by eye come out wrong, and one bad yardstick shrinks
+  or swells the whole building (a parked car in front of a wall reads too big). Every building
+  drawn from a photo gets the proportion check of the skill before it is shown: a pixel grid over
+  the photo, the scale at each column from two level lines, one stated yardstick, a cross-check
+  between parts that must be equal, and a table of every opening in the scene's header comment.
+  `sitios/salon-san-david.ts` is the worked example.
 - **One place per preview.** Show the changed views, say what is still approximate, wait for an
   answer, then go on.
 - **Write down what is still wrong.** Known flaws go in the pull request and on issue #313, not
@@ -151,6 +158,9 @@ flattening a pad under each building.
   image.
 - **Photos lent for reference** (the maintainer's or anyone's) are never committed and never
   cited; the text says "from a photo" only when the photo is an open, credited one.
+- **Signs and marks:** a sign's words are drawn as an open, credited photo shows them. An
+  organisation's logo is not copied; at most a traditional element (the dragon, the three rays of
+  the Gorsedd) stands in for it, or the space stays plain.
 - **The section stays unlisted** (`docs/decisiones.md`, 2026-12-14): `noindex`, outside the
   sitemap, `llms.txt`, the site search and the navigation. `tests-js/build.test.ts` checks it,
   and that test runs only locally: run it before a push.
@@ -166,6 +176,8 @@ flattening a pad under each building.
 | A stroke or patch at the same height as the surface under it flickers or disappears | Lift it a few centimetres, or build it in short pieces that follow the ground |
 | Outlined spheres for trees look like lollipops at close range | Small, muted, without edge lines |
 | A hollow shape (tunnel, monument opening) drawn as a tube inside a solid reads as a tube | Model the inside surface only, seen from inside, and keep the outside solid |
+| A size taken from an object in front of the wall (a car, a person), or one scale used for a whole front seen at an angle | Do the proportion check: per-column scale, a yardstick on the wall itself |
+| The same flag drawn again in each scene | `flagTex(dibujarGales, 600, 360)` from `bandera-gales.ts` |
 | A view button whose camera sits behind a pole, a tree or the ground | Open every view after moving anything |
 | The scene's world x and z are not East and South unless `eje` is 0 | Go through `marco` for anything taken from a map |
 
@@ -201,7 +213,7 @@ the deploy runs on the push to `main`; check that the live page answers 200 and 
     what is known to be wrong now lives partly in header comments, partly in panel texts and
     partly in issue comments. A short fixed block at the top of each scene file (sources, measures
     and their origin, known flaws) would make a later improvement start from the facts, and could
-    feed the «Cómo se lee» paragraph.
+    be read by a later tool.
 
 [^ayudas]: **Share the window and door builders.** Five scenes already carry their own `ventana`
     function with five signatures, and others their own door (sash windows, shutters, glazed doors). Moving them into `detalle.ts` with one

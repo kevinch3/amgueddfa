@@ -92,8 +92,6 @@ export default function construir(c: Contexto): Sitio {
     limites: { x: [-80, 80], z: [-80, 80] }, distancia: [4, 220], enfoque: { d: 18, h: 5 },
     inicio: () => `<div class="kicker">Lugar · Bethesda, Chubut</div><h1>Capilla Bethesda</h1>
   <p>Capilla de ladrillo de 1904, entre Gaiman y Dolavon, con techo de chapa a dos aguas. Reemplazó a una primera capilla de adobe empezada en 1895.</p>
-  <h2>Cómo se lee</h2>
-  <p>Tocá la capilla o la casa vecina. El punto y los caminos vienen de OpenStreetMap; la forma, de una foto de Wikimedia Commons, y el porche, de Wikipedia. Medidas y orientación son aproximadas; los árboles son ilustrativos.</p>
   ${FUENTE}`,
   };
 }

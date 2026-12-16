@@ -109,14 +109,12 @@ export default function construir(c: Contexto): Sitio {
   <h2>Historia</h2>
   <p>John Daniel Evans inauguró el molino harinero de la Compañía Andes para moler el trigo de las buenas cosechas del valle 16 de Octubre. Fue el más grande e importante de la zona y le dio nombre al pueblo: Trevelin, en galés «pueblo del molino». La Wikipedia en español lo fecha en 1918; la inglesa fecha en 1891 el primer molino de Evans, «Los Andes».</p>
   <p>Tras la muerte de Evans, en 1943, la molienda decayó hasta que el molino cerró en 1953. El edificio fue refaccionado y en 1971 se inauguró allí el Museo Regional, que cuenta la historia del pueblo, ligada a la inmigración galesa y al trigo, con recursos multimedia e interactivos.</p>
-  <p class="ph">Las plantas y la cantidad de pisos vienen de OpenStreetMap; ventanas, cornisa y franja del nombre se dibujaron a partir de fotos (aproximadas).</p>
   ${FOTOS(3)}${FUENTE}`,
   });
   objeto({
     id: 'dragon', tipo: 'monumento', nombre: 'Dragón Rojo', linea: lineaD, hits: mallas(dragon), vuelo: { target: V(-3.7, 3, 12.6), pos: V(-14, 5, 18) },
     ficha: () => `<div class="kicker">Escultura</div><h1>Dragón Rojo</h1>
   <p>OpenStreetMap registra frente al molino una escultura, «Dragón Rojo». El dragón rojo es el emblema de la ${A('https://es.wikipedia.org/wiki/Bandera_de_Gales', 'bandera de Gales')}.</p>
-  <p class="ph">Dibujada de forma simplificada a partir de fotos.</p>
   ${FUENTE}`,
   });
 
@@ -133,8 +131,6 @@ export default function construir(c: Contexto): Sitio {
     limites: { x: [-120, 100], z: [-90, 130] }, distancia: [6, 300], enfoque: { d: 30, h: 16 },
     inicio: () => `<div class="kicker">Lugar · Trevelin, Chubut</div><h1>Museo Regional (Molino Andes)</h1>
   <p>El viejo molino harinero de la Compañía Andes, de John Daniel Evans, que le dio nombre a Trevelin («pueblo del molino»). Cerró en 1953 y desde 1971 es el Museo Regional, a pasos de la plaza Coronel Fontana.</p>
-  <h2>Cómo se lee</h2>
-  <p>Tocá el molino o el dragón. Las plantas de los edificios y su cantidad de pisos, la calle y la escultura vienen de OpenStreetMap; las ventanas, la cornisa y la franja con el nombre, de fotos. Los árboles son ilustrativos.</p>
   ${FUENTE}`,
   };
 }

@@ -122,7 +122,6 @@ export default function construir(c: Contexto): Sitio {
   <h2>Historia</h2>
   <p>El molino de Víctor Escribano, sobre la calle Maipú, empezó a moler en 1927 y lo hizo durante unos veinte años. Las normas nacionales de 1942 y 1945 sobre los molinos y el trigo hicieron que los molinos del valle dejaran de producir harina.</p>
   <p>Estuvo cerrado hasta 1985, cuando el ingeniero Jorge Gazaneo informó que era el único del país en perfectas condiciones de funcionar. Lo compraron la municipalidad de Dolavon y CORFO Chubut; entre 1987 y 1991 se volvió a poner en marcha la molienda, y después de 1999 hubo que restaurarlo otra vez.</p>
-  <p class="ph">El edificio de ladrillo se dibujó a partir de fotos; su planta y su altura son aproximadas (ubicación aproximada: el mapa abierto solo marca un punto).</p>
   ${FOTOS(3)}${FUENTE}`,
   });
   objeto({
@@ -130,7 +129,6 @@ export default function construir(c: Contexto): Sitio {
     ficha: () => `<div class="kicker">Sector</div><h1>Las norias del canal</h1>
   <p>A Dolavon se la conoce como «la localidad de las norias». Sobre el canal de riego, que los galeses construyeron a fines del siglo XIX, había varias: la corriente las hacía girar y sus latas subían el agua a las quintas de la orilla, más altas que el canal.</p>
   <p>John J. Williams instaló una a lo ancho del canal, con el consejo del ingeniero Edward Owen de Gaiman, que movía un mecanismo para dar luz eléctrica a algunas casas y a la capilla Carmel.</p>
-  <p class="ph">Las norias de la vista siguen una foto en su forma (rayos y paletas de madera, latas que vuelcan en una canaleta), pero su lugar es ilustrativo: el mapa abierto no registra dónde están, y el trazado del canal en este tramo es aproximado. Los sauces y el alambrado también son ilustrativos.</p>
   ${FUENTE}`,
   });
 
@@ -148,8 +146,6 @@ export default function construir(c: Contexto): Sitio {
     animar: () => { for (const r of ruedas) r.rotation.x -= 0.006; fluye(); },
     inicio: () => `<div class="kicker">Lugar · Dolavon, Chubut</div><h1>Molino harinero y norias</h1>
   <p>Dolavon tuvo el primer molino harinero de la zona, por el buen trigo que daba el valle. El molino de la calle Maipú, que empezó a moler en 1927, fue restaurado y hoy es un atractivo turístico. El pueblo lo atraviesa un canal de riego de los galeses, sobre el que giraban las norias.</p>
-  <h2>Cómo se lee</h2>
-  <p>Tocá el molino o la noria. Las calles, el canal y la ubicación del molino vienen de OpenStreetMap; la forma del edificio, de fotos, y su planta es aproximada. La forma de las norias sigue una foto de Wikimedia Commons; su lugar, los sauces y el alambrado son ilustrativos.</p>
   ${FUENTE}`,
   };
 }

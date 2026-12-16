@@ -91,7 +91,6 @@ export default function construir(c: Contexto): Sitio {
   <dl class="datos"><dt>Fundada</dt><dd>1901, por colonos galeses</dd><dt>Congregación</dt><dd>Protestantes Unidos del Valle</dd>
   <dt>Hoy</dt><dd>conserva su edificio original y sigue siendo un lugar de reunión para la comunidad</dd></dl>
   <p>En el frente se leen «1901» y «Capel Bethel Tir Halen». Está a unos 2,4 km del cementerio de Tir Halen, cerca de 28 de Julio.</p>
-  <p class="ph">Ni OpenStreetMap ni otra fuente abierta da su planta: ubicación aproximada (imagen aérea), y medidas y orientación aproximadas, con el frente dibujado hacia el camino más cercano. El frente y el costado vienen de dos fotos: ladrillo a la vista, postigos y puerta blancos, los dos carteles y el hastial con su remate escalonado.</p>
   ${FOTOS(2)}${FUENTE}`,
   });
 
@@ -108,8 +107,6 @@ export default function construir(c: Contexto): Sitio {
     limites: { x: [-80, 200], z: [-150, 150] }, distancia: [4, 380], enfoque: { d: 20, h: 6 },
     inicio: () => `<div class="kicker">Lugar · Tir Halen, 28 de Julio, Chubut</div><h1>Capilla Bethel</h1>
   <p>Capilla de ladrillo fundada en 1901 por colonos galeses en Tir Halen, cerca de 28 de Julio. Conserva su edificio original y sigue reuniendo a la comunidad.</p>
-  <h2>Cómo se lee</h2>
-  <p>Tocá la capilla. El frente y el costado, con sus colores y carteles, vienen de dos fotos de Wikimedia Commons; los pastos de alrededor son ilustrativos; ubicación aproximada, y medidas y orientación también aproximadas. El camino y el desagüe vienen de OpenStreetMap.</p>
   ${FUENTE}`,
   };
 }

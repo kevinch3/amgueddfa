@@ -104,14 +104,13 @@ export default function construir(c: Contexto): Sitio {
     id: 'casilla', tipo: 'edificio', nombre: 'Casilla de la entrada', linea: casLine, hits: mallas(casilla), vuelo: { target: V(88, 2, 6), pos: V(116, 9, 24) },
     ficha: () => `<div class="kicker">Edificio</div><h1>Casilla de la entrada</h1>
   <p>Construcción chica contra el cerco del frente, al lado del portón, con un cuerpo menor pegado.</p>
-  <dl class="datos"><dt>Medidas</dt><dd>unos 8 × 4,5 m, aproximadas</dd><dt>Uso</dt><dd class="ph">[a completar]</dd><dt>Año</dt><dd class="ph">[a completar]</dd></dl>
+  <dl class="datos"><dt>Medidas</dt><dd>unos 8 × 4,5 m, aproximadas</dd></dl>
   ${FOTOS(2)}${FUENTE}`,
   });
   objeto({
     id: 'recinto', tipo: 'sector', nombre: 'Recinto cercado', linea: recLine, hits: mallas(recinto), vuelo: { target: V(80, 1, -10), pos: V(104, 14, -24) },
     ficha: () => `<div class="kicker">Sector</div><h1>Recinto cercado</h1>
   <p>Un cuadrado cercado de unos 12 m de lado, a la izquierda de la entrada. Todavía no sabemos qué guarda.</p>
-  <p class="ph">[¿Sector antiguo, panteón familiar, osario? Dato a completar con la comunidad.]</p>
   ${FOTOS(1)}${FUENTE}`,
   });
   objeto({
@@ -119,7 +118,6 @@ export default function construir(c: Contexto): Sitio {
     ficha: () => `<div class="kicker">Capilla cercana · a 2,4 km</div><h1>Capilla Bethel (Tir Halen)</h1>
   <p>No hay capilla junto al cementerio. La capilla galesa más cercana es Bethel, en el valle, a unos 2,4 km al noroeste.</p>
   <dl class="datos"><dt>Construcción</dt><dd>1901</dd><dt>Congregación</dt><dd>Protestantes Unidos del Valle</dd></dl>
-  <p class="ph">[Cuando la capilla tenga su propia vista, este cartel lleva a ella.]</p>
   ${FOTOS(2)}${FUENTES(['Wikipedia en español, «<a href="https://es.wikipedia.org/wiki/Anexo:Capillas_galesas_en_el_valle_inferior_del_r%C3%ADo_Chubut" target="_blank" rel="noopener">Capillas galesas en el valle inferior del río Chubut</a>» (CC BY-SA 4.0)'])}`,
   });
 

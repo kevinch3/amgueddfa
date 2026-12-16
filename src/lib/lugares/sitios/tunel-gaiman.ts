@@ -231,7 +231,6 @@ export default function construir(c: Contexto): Sitio {
   <p>El plan original llevaba las vías por la falda de las lomas, a través del pueblo, que quedaba apretado entre el río y las bardas. Gaiman se opuso, y el Ferrocarril Central del Chubut cruzó la barda con este túnel para seguir hasta Dolavon. Para entrar, la traza se cambió desde antes de la estación, que quedó fuera de ruta: los trenes debían retroceder para llegar a ella.</p>
   <p>Lo empezaron mineros de las minas de carbón del sur de Gales, llegados con promesas de tierras que resultaron casi desiertas; muchos dejaron la obra y la siguieron obreros polacos. Los durmientes eran de quebracho. En 1960 los trenes debían cruzarlo a no más de 15 km/h. La línea se cerró en 1961.</p>
   <p>Conserva vías y once refugios donde los peatones se resguardaban al pasar el tren. Desde 2015 tiene once módulos audiovisuales en español, galés e inglés sobre la historia del ferrocarril.</p>
-  <p class="ph">El recorrido sigue OpenStreetMap; la altura del piso dentro del túnel y la forma de las bocas son aproximadas. El túnel está dibujado hueco, con la sección en arco de las bocas. Fuera de las bocas, la traza de la vía levantada se marca como una franja clara, sin rieles.</p>
   ${FOTOS(3)}${FUENTE}`,
   });
 
@@ -249,8 +248,6 @@ export default function construir(c: Contexto): Sitio {
     limites: { x: [-350, 350], z: [-350, 350], y: [0, 40] }, distancia: [2, 1200], enfoque: { d: 40, h: 14 },
     inicio: () => `<div class="kicker">Lugar · Gaiman, Chubut</div><h1>Túnel de Gaiman</h1>
   <p>Un túnel curvo de ladrillo, de 282 metros, que el Ferrocarril Central del Chubut abrió en 1914 para cruzar la barda y seguir hacia Dolavon. Lo empezaron mineros galeses del carbón. Hoy es un paseo con las viejas vías y paneles sobre la historia del ferrocarril.</p>
-  <h2>Cómo se lee</h2>
-  <p>Tocá el túnel. El recorrido sigue OpenStreetMap. El túnel atraviesa una lengua de la barda que baja hacia el pueblo: el relieve viene de datos abiertos de elevación, a escala real, con curvas de nivel cada 5 m (más marcadas cada 10 m). La barda es sólida y el túnel pasa por debajo: una línea punteada marca su recorrido en la superficie. Esos datos tienen una cuadrícula de unos 20 m, así que suavizan las formas. Las bocas se dibujaron a partir de una foto (aproximadas), con una abertura real: el túnel es hueco, con la misma sección en arco que las bocas. Junto a la boca este están la plazoleta y la Oficina de Informes Turísticos (el edificio y los senderos, de OpenStreetMap; el césped, los árboles y los bancos, ilustrativos). Alrededor, los edificios (en planta), la plaza y la traza de la vía levantada, una franja clara sin rieles, vienen de OpenStreetMap; las matas de la barda son ilustrativas.</p>
   ${FUENTE}`,
   };
 }

@@ -15,11 +15,18 @@ The explanation (what a model is, where each file lives, how real ground works) 
   summarised in our own Spanish), Terrain Tiles on AWS Open Data (heights).
 - **A map or photo service without an open licence may be looked at, nothing more.** No
   coordinates, text or image is copied, saved, committed or cited from it. If it is the only
-  evidence for a shape, the text calls the shape approximate and names no source for it.
+  evidence for a shape, the header comment calls the shape approximate and no source is named.
 - **A photo lent for reference is never committed and never cited.** The panel says "from a photo"
   only for an open, credited one.
-- **Placed by eye → the text says «ubicación aproximada».** Trees and shrubs are «ilustrativos».
+- **What is approximate is written in the scene's header comment, not in the panels.** The panels
+  carry the place's history and its sources, with no note on how the drawing was made (decided
+  2026-12-16). The header says what is measured, what comes from a photo, what is placed by eye.
+  A cemetery keeps its «Cómo se lee» steps, which explain the squares and say the tombs are samples.
   A fact with no open source stays out.
+- **Signs and marks.** A sign's words are drawn as read in an open, credited photo. The logo of a
+  living organisation is not copied: draw only a traditional element anyone may use (the red
+  dragon, the three rays of the Gorsedd, a flag), or leave the space plain. Never invent a mark, and
+  never repeat a name as filler where the photo shows none.
 - **The section stays unlisted**: never add `/lugares/` to the navigation, sitemap, `llms.txt` or
   the search index.
 - **Show before the pull request.** Send screenshots of the changed views, say what is still
@@ -49,25 +56,54 @@ The explanation (what a model is, where each file lives, how real ground works) 
    import the JSON, return `relieve`. `lat`/`lon` come from `src/data/lugares.json`. Use
    `sinVista: true` unless the place is about its landform. The data is about 30 m a pixel: a rise
    of a few metres will not show, and the text must not claim more than the data does.
-7. **Update the texts with the shapes**: header comment, «Cómo se lee», `FUENTES`.
+7. **Update the texts with the shapes**: the header comment (measures and what is approximate)
+   and `FUENTES`. No drawing notes in the panels.
 8. **Look**: `npm run build`, `npx astro preview --port <N>`, open `/lugares/<slug>/`.
    - every view button, not only the first;
    - the browser console (the build does not type-check; never run `npx astro check`);
    - a wide window and one about 390 px wide;
    - side by side with the source: door and window count, proportions, colours.
-9. **Re-measure** when several details were added: one pass only on sizes and proportions.
+9. **Proportion check**, before any preview, for every building drawn from a photo (below).
 10. **Preview to the maintainer**, then wait.
 11. **After the OK:** `python3 -m pytest -q`, `npx vitest run`, `npm run build`; pull request
     without attribution lines; squash merge; check the live page answers 200 with `noindex`; note
     the findings and known flaws on issue #313; `python3 -m scripts.limpiar_worktrees --borrar`;
     stop the preview with `pkill -f "[a]stro preview --port <N>"` as a command on its own.
 
+## Proportion check
+
+Sizes judged by eye come out wrong, and a wrong yardstick shrinks or swells the whole building.
+Measure; do not estimate. The check is done when the table exists and the scene's numbers match it.
+
+1. **Take the most frontal photo there is** and enlarge it with a pixel grid (lines every 10 px,
+   labelled every 50), one crop per tower, bay or wing. Read coordinates off the grid.
+2. **Two level lines give the scale at every column:** a line that is level on the building (the
+   plinth's top, a string course) and the wall top. Their distance in pixels at column `x`, over
+   their real distance, is the scale there. The pavement is not a level line: it may slope.
+3. **One yardstick gives the metres**, stated in the header: a door leaf (2.0 to 2.1 m), a known
+   length from the article, or an OpenStreetMap width. A parked car or a person in front of the
+   wall is nearer the camera than the wall and reads too big: never the yardstick.
+4. **Correct the lean** of the verticals (a camera tilted up) before reading widths, and convert
+   widths with the same per-column scale, not with one scale for the whole front.
+5. **Cross-check with something that must be equal:** two matching towers, a row of equal windows,
+   both halves of a symmetric front. If they differ by more than 5%, the reading is wrong: redo it.
+6. **Write the table**: every door, window, arch, band and cornice with its width, height and sill
+   height, and the overall width and heights. Put it in the scene's header comment, with the
+   yardstick, the tolerance, and what could not be measured (hidden by a tree, not in any photo).
+7. **Set the scene's numbers from the table** and compare the view with the photo once more. A
+   number that differs from the table by more than 0.15 m or 10% is a fault.
+8. **A second, independent yardstick** (the OpenStreetMap footprint) is compared with the result;
+   a disagreement over 1 m is said in the report, not hidden.
+
+A photo that is not openly licensed may be measured like any other reference, and is still never
+kept, committed or named as a source: the header says "a frontal reference photo".
+
 ## The report
 
 Every preview and every final report has these parts, in this order:
 
 1. What changed, per view.
-2. What is measured, what is estimated from a photo, what is approximate.
+2. What is measured (with the yardstick of the proportion check), what is estimated, what is approximate.
 3. What is still wrong or not drawn.
 4. Which views and widths were opened, and which were not.
 

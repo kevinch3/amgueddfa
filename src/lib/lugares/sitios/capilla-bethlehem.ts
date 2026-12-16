@@ -76,7 +76,6 @@ export default function construir(c: Contexto): Sitio {
   <dl class="datos"><dt>Año</dt><dd>1896 según el anexo de capillas; el artículo de Treorky dice que se construyó en 1908</dd>
   <dt>Congregación</dt><dd>metodista calvinista</dd><dt>Cerca</dt><dd>la Escuela Provincial N° 55 y, antes, la estación km 81 del Ferrocarril Central del Chubut</dd></dl>
   <p>Capilla chica de ladrillo. El frente termina en un parapeto escalonado que esconde el techo, con dos puertas y una ventana alta entre ellas; a un costado tiene un ala más baja con su propia puerta.</p>
-  <p class="ph">Las fuentes abiertas no dicen si 1896 y 1908 son la congregación y el edificio actual. OpenStreetMap marca solo un punto: medidas y orientación aproximadas, con el frente hacia el camino; la forma, de fotos de visitantes. Los árboles son ilustrativos.</p>
   ${FOTOS(2)}${FUENTE}`,
   });
 
@@ -93,8 +92,6 @@ export default function construir(c: Contexto): Sitio {
     limites: { x: [-120, 160], z: [-150, 150] }, distancia: [4, 300], enfoque: { d: 18, h: 5 },
     inicio: () => `<div class="kicker">Lugar · Treorky, Chubut</div><h1>Capilla Bethlehem</h1>
   <p>Capilla rural de ladrillo en Treorky, entre Trelew y Gaiman, con su frente de parapeto escalonado.</p>
-  <h2>Cómo se lee</h2>
-  <p>Tocá la capilla. El punto y el camino vienen de OpenStreetMap; la forma, de fotos de visitantes (no hay una foto abierta). Medidas y orientación aproximadas; los árboles son ilustrativos.</p>
   ${FUENTE}`,
   };
 }

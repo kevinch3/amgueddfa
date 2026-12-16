@@ -75,7 +75,6 @@ export default function construir(c: Contexto): Sitio {
   <p>Está en Drofa Dulog, zona de chacras sobre la ruta 7 (el río Chubut pasa a unos 200 m, según OpenStreetMap). En la zona también está la Escuela Provincial N.º 66 «John Carrog Jones», con más de cien años, y hacia el norte, en el límite con Treorky, está el puente San Cristóbal.</p>
   <h2>El edificio</h2>
   <p>De ladrillo rojo sobre un zócalo revocado en gris, con techo de chapa a dos aguas. El hastial del este tiene cuatro aberturas en arco apuntado: una puerta chica, dos ventanas y la puerta principal. El costado del norte tiene dos ventanas y una puerta con marcos revocados, y chimeneas de ladrillo sobre el alero.</p>
-  <p class="ph">La planta viene de OpenStreetMap; las alturas, las aberturas, las chimeneas, el alambrado, el sendero, los tamariscos y el cartel, de fotos (aproximados). El costado del sur y el hastial del oeste no se ven en ellas.</p>
   ${FOTOS(2)}${FUENTE}`,
   });
 
@@ -93,8 +92,6 @@ export default function construir(c: Contexto): Sitio {
     limites: { x: [-120, 120], z: [-120, 120] }, distancia: [4, 260], enfoque: { d: 20, h: 6 },
     inicio: () => `<div class="kicker">Lugar · Drofa Dulog, Chubut</div><h1>Capilla Nazareth</h1>
   <p>Capilla de ladrillo de 1891 sobre la ruta 7, en Drofa Dulog. Es la única del valle con el púlpito al frente.</p>
-  <h2>Cómo se lee</h2>
-  <p>Tocá la capilla. La planta y los caminos vienen de OpenStreetMap; las alturas, las aberturas, el alambrado, el sendero y el cartel, de fotos (aproximados). Los tamariscos que la rodean son ilustrativos.</p>
   ${FUENTE}`,
   };
 }

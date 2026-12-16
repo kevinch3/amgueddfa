@@ -55,7 +55,6 @@ export default function construir(c: Contexto): Sitio {
   <dt>Materiales</dt><dd>ladrillo cocido, techo a dos aguas; una puerta y ocho ventanas</dd></dl>
   <h2>Historia</h2>
   <p>El nombre quiere decir «orillas del Alaw», un río de Gales, y recuerda a Owen Jones, que donó el terreno y venía de Glan Alaw. Los vecinos pusieron el dinero, los materiales y el trabajo, y la capilla se inauguró el 15 de mayo de 1887.</p>
-  <p class="ph">OpenStreetMap marca solo un punto: las medidas vienen del artículo, el frente de una foto y la orientación es aproximada (ubicación aproximada del edificio).</p>
   ${FOTOS(2)}${FUENTE}`,
   });
 
@@ -72,8 +71,6 @@ export default function construir(c: Contexto): Sitio {
     limites: { x: [-60, 90], z: [-80, 80] }, distancia: [4, 220], enfoque: { d: 14, h: 4 },
     inicio: () => `<div class="kicker">Lugar · Glan Alaw, Chubut</div><h1>Capilla Glan Alaw</h1>
   <p>La capilla más chica del valle: de ladrillo, 5 por 10 metros, con techo a dos aguas. La levantaron los vecinos de Glan Alaw y se inauguró en 1887.</p>
-  <h2>Cómo se lee</h2>
-  <p>Tocá la capilla. El punto y la ruta vienen de OpenStreetMap; las medidas, de Wikipedia; el frente, de una foto de Wikimedia Commons. La orientación es aproximada y los árboles son ilustrativos.</p>
   ${FUENTE}`,
   };
 }

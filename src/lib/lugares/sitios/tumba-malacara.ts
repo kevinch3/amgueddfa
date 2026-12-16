@@ -80,7 +80,6 @@ export default function construir(c: Contexto): Sitio {
   <p>Malacara murió en 1909, con 31 años. John Daniel Evans lo enterró aquí, en Trevelin, y escribió sobre la piedra:</p>
   <blockquote>«Aquí yacen los restos de mi caballo Malacara, que me salvó la vida en el Ataque de los indios en el Valle de los Mártires 03/04/1884 al regresarme de la cordillera. RIP, John Daniel Evans»</blockquote>
   <p>Era el caballo con que Evans escapó en 1884, en el Valle de los Mártires, saltando una cuesta empinada sobre un cañón que sus perseguidores no se animaron a cruzar.</p>
-  <p class="ph">La piedra, la placa y el cartel se dibujaron a partir de fotos: tamaños y orientación aproximados.</p>
   ${FOTOS(3)}${FUENTE}`,
   });
   objeto({
@@ -103,8 +102,6 @@ export default function construir(c: Contexto): Sitio {
     limites: { x: [-140, 120], z: [-140, 120] }, distancia: [3, 260], enfoque: { d: 8, h: 5 },
     inicio: () => `<div class="kicker">Lugar · Trevelin, Chubut</div><h1>Tumba de Malacara</h1>
   <p>La tumba del caballo que salvó a John Daniel Evans en el Valle de los Mártires, en 1884. Evans lo enterró en Trevelin en 1909, bajo una piedra con una inscripción, que hoy es uno de los atractivos del pueblo.</p>
-  <h2>Cómo se lee</h2>
-  <p>Tocá la tumba o el museo. La ubicación de la tumba, el texto de la inscripción, el museo, el camino y los cercos vienen de OpenStreetMap. La piedra y el cartel se dibujaron a partir de fotos; los árboles son ilustrativos (ubicación aproximada).</p>
   ${FUENTE}`,
   };
 }

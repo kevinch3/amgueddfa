@@ -9,6 +9,7 @@
  */
 import * as THREE from 'three';
 import type { Punto } from '../geo';
+import { dibujarGales } from '../bandera-gales';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
 import { desdeArriba, sur } from '../geo';
@@ -121,7 +122,7 @@ export default function construir(c: Contexto): Sitio {
     world.add(polyline(paseo.map(L).map(([x, z]) => V(x, 0.03, z)), softLine, true));
   }
   const argentina = flagTex((k, w, h) => { k.fillStyle = '#74acdf'; k.fillRect(0, 0, w, h); k.fillStyle = '#fff'; k.fillRect(0, h / 3, w, h / 3); k.fillStyle = '#f6b40e'; k.beginPath(); k.arc(w / 2, h / 2, 17, 0, Math.PI * 2); k.fill(); });
-  const gales = flagTex((k, w, h) => { k.fillStyle = '#fff'; k.fillRect(0, 0, w, h / 2); k.fillStyle = '#00a651'; k.fillRect(0, h / 2, w, h / 2); k.fillStyle = '#d30731'; k.beginPath(); k.ellipse(w / 2, h / 2, 70, 34, 0, 0, Math.PI * 2); k.fill(); });
+  const gales = flagTex(dibujarGales, 600, 360);
   for (const [e, n, tex, alto] of [[-11.1, -0.3, argentina, 9], [-5.9, -9.5, gales, 11]] as [number, number, THREE.Texture, number][]) {
     const [x, z] = L([e, n]);
     world.add(outlined(new THREE.CylinderGeometry(0.05, 0.08, alto, 6).translate(x, alto / 2, z), new THREE.MeshLambertMaterial({ color: 0xdadcdc }), softLine));
@@ -156,7 +157,6 @@ export default function construir(c: Contexto): Sitio {
   <p>Es monumento municipal (ordenanza 2822/98) y, desde 2019, bien de interés artístico e histórico nacional (decreto 769/2019).</p>
   <h2>Cómo es</h2>
   <p>Una cuña blanca y hueca, abierta en su extremo alto y que baja hasta el suelo por detrás. Arriba, la mujer de bronce: de pie, con una túnica larga de pliegues, un brazo recogido sobre el pecho y el otro caído, el pelo recogido. En el costado inclinado, el relieve: un carro, un anciano sentado con un niño, un hombre con una pala, una mujer con un bebé y un niño, y frente a ellos una figura de manto con una lanza y otra sentada. Delante de la abertura hay un espejo de agua; el piso es de lajas y lo rodea una reja de hierro.</p>
-  <p class="ph">Las medidas vienen de Wikipedia; la forma, hacia dónde mira y lo que la rodea dentro de la reja se tomaron de fotos (aproximados). El relieve y la figura están simplificados.</p>
   ${FOTOS(3)}${FUENTE}`,
   });
 
@@ -174,8 +174,6 @@ export default function construir(c: Contexto): Sitio {
     limites: { x: [-150, 200], z: [-150, 150], y: [0, 11] }, distancia: [4, 400], enfoque: { d: 22, h: 8 },
     inicio: () => `<div class="kicker">Lugar · Puerto Madryn, Chubut</div><h1>Monumento a los Colonos Galeses</h1>
   <p>La «Galesa» de la costanera de Puerto Madryn: obra de Luis Perlotti inaugurada el 28 de julio de 1965, en el centenario del desembarco de los colonos galeses, con una mujer de bronce en lo alto y un relieve de los colonos.</p>
-  <h2>Cómo se lee</h2>
-  <p>Tocá el monumento. La ubicación, el cerco, las banderas, las calles y la costa vienen de OpenStreetMap; las medidas, de Wikipedia; la forma, de fotos de Wikimedia Commons (aproximada).</p>
   ${FUENTE}`,
   };
 }

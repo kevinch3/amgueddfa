@@ -71,7 +71,6 @@ export default function construir(c: Contexto): Sitio {
   <h2>Para qué es</h2>
   <p>Es el escenario del Círculo Bárdico de Gaiman, el Gorsedd y Wladfa. En el Eisteddfod del Chubut, el primer día se reciben los nuevos integrantes del Círculo Bárdico; en esa ceremonia se cantan el himno nacional argentino, la oración del Gorsedd y Hen Wlad Fy Nhadau, el himno de Gales.</p>
   <p>El Gorsedd de Gales reúne a poetas, escritores, músicos y otras personas que aportaron a la lengua galesa y a la vida pública de Gales; entre sus fines está mantener la relación con las otras naciones celtas y con Y Wladfa, la colonia galesa de la Patagonia.</p>
-  <p class="ph">Cada piedra del anillo está donde la marca OpenStreetMap; su forma y tamaño, y la piedra del centro, se tomaron de una foto (aproximados).</p>
   ${FOTOS(3)}${FUENTE}`,
   });
 
@@ -89,8 +88,6 @@ export default function construir(c: Contexto): Sitio {
     limites: { x: [-120, 120], z: [-120, 120] }, distancia: [4, 300], enfoque: { d: 22, h: 8 },
     inicio: () => `<div class="kicker">Lugar · Gaiman, Chubut</div><h1>Círculo del Gorsedd</h1>
   <p>Las piedras del Gorsedd (Meini'r Orsedd), en la Plaza de los Colonos Galeses de Gaiman: el escenario de las ceremonias del Círculo Bárdico, el Gorsedd y Wladfa, ligadas al Eisteddfod.</p>
-  <h2>Cómo se lee</h2>
-  <p>Tocá las piedras. Su ubicación, la plaza, las sendas, los bancos y las calles vienen de OpenStreetMap; la forma de las piedras, de una foto de Wikimedia Commons.</p>
   ${FUENTE}`,
   };
 }

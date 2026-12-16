@@ -9,6 +9,7 @@
  */
 import * as THREE from 'three';
 import { marco, desdeArriba, sur, inside, alturaEn, rng } from '../geo';
+import { dibujarGales } from '../bandera-gales';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
 import terreno from '../terrenos/punta-cuevas.json';
@@ -349,7 +350,7 @@ export default function construir(c: Contexto): Sitio {
   const banderas: THREE.Mesh[] = [];
   {
     const argentina = flagTex((k, w, h) => { k.fillStyle = '#74acdf'; k.fillRect(0, 0, w, h); k.fillStyle = '#fff'; k.fillRect(0, h / 3, w, h / 3); k.fillStyle = '#f6b40e'; k.beginPath(); k.arc(w / 2, h / 2, 17, 0, Math.PI * 2); k.fill(); });
-    const gales = flagTex((k, w, h) => { k.fillStyle = '#fff'; k.fillRect(0, 0, w, h / 2); k.fillStyle = '#00a651'; k.fillRect(0, h / 2, w, h / 2); k.fillStyle = '#d30731'; k.beginPath(); k.ellipse(w / 2, h / 2, 70, 34, 0, 0, Math.PI * 2); k.fill(); });
+    const gales = flagTex(dibujarGales, 600, 360);
     // the Mapuche-Tehuelche flag of Chubut: blue, white and yellow bands, a blue arrowhead on the white (Commons, public domain)
     const tehuelcheF = flagTex((k, w, h) => { k.fillStyle = '#0000cc'; k.fillRect(0, 0, w, h / 3); k.fillStyle = '#fff'; k.fillRect(0, h / 3, w, h / 3); k.fillStyle = '#ffcc00'; k.fillRect(0, (2 * h) / 3, w, h / 3); k.fillStyle = '#0000cc'; k.beginPath(); k.moveTo(w * 0.66, h / 2); k.lineTo(w * 0.41, h * 0.38); k.quadraticCurveTo(w * 0.45, h * 0.46, w * 0.35, h * 0.43); k.quadraticCurveTo(w * 0.39, h / 2, w * 0.35, h * 0.57); k.quadraticCurveTo(w * 0.45, h * 0.54, w * 0.41, h * 0.62); k.closePath(); k.fill(); });
     // OSM: Argentina, Wales, Aonikenk-Mapuche
@@ -405,7 +406,6 @@ export default function construir(c: Contexto): Sitio {
   <p>La punta debe su nombre a los huecos naturales que el mar abrió en la roca blanda y blanca de la barranca. En el extremo la pared es más alta, con grandes arcos al pie y bloques redondeados caídos sobre la restinga, la plataforma de roca que la marea baja deja al descubierto.</p>
   <p>Aquí estuvo el primer asentamiento galés de la Patagonia: tras desembarcar del velero <i>Mimosa</i> el 28 de julio de 1865, los 153 colonos vivieron en refugios improvisados y en cuevas antes de seguir hacia el valle del Chubut, donde fundaron Rawson el 15 de septiembre de ese año. Eran 56 adultos casados, 33 hombres solteros o viudos, 12 mujeres solteras y 52 niños.</p>
   <p>Una carta náutica británica de 1876, del H.M.S. <i>Volage</i>, llama «Cave Bluff» al alto de la punta y le anota 85 pies, unos 26 metros.</p>
-  <p class="ph">El pie de la barranca y la restinga vienen de OpenStreetMap. La altura de la pared (hasta unos 10 m en la punta) y el lugar de cada arco se estimaron de fotos: son aproximados. Los bloques y los matorrales son ilustrativos.</p>
   ${FOTOS(3)}${FUENTE}<p class="fuente">La carta de 1876: ${CM('British map of Punta Cuevas, ca.1876.jpg', 'Wikimedia Commons')} (dominio público).</p>`,
   });
   objeto({
@@ -413,7 +413,6 @@ export default function construir(c: Contexto): Sitio {
     ficha: () => `<div class="kicker">Parque Histórico Punta Cuevas</div><h1>Las cuevas de los galeses</h1>
   <p>Las cuevas naturales se inundan con la marea alta; por eso, según se cuenta, los colonos cavaron otras, donde vivieron unos días. Son huecos bajos y anchos en la banda de roca de la costa oeste, a la altura de la playa.</p>
   <p>Las que quedan están protegidas por el Parque Histórico: un cerco de hierros al pie, carteles, una pasarela con postes y cadena por arriba y una escalera de madera que baja a la playa. El mar las sigue desgastando.</p>
-  <p class="ph">Cantidad, tamaño y lugar de cada cueva, del cerco y de la escalera: aproximados, a partir de fotos.</p>
   ${FOTOS(3)}${FUENTE}`,
   });
   objeto({
@@ -421,7 +420,6 @@ export default function construir(c: Contexto): Sitio {
     ficha: () => `<div class="kicker">Edificio</div><h1>Museo del Desembarco</h1>
   <dl class="datos"><dt>Inauguración</dt><dd>25 de mayo de 2001</dd><dt>Dirección</dt><dd>Boulevard Brown 3777</dd></dl>
   <p>Cuenta la historia del desembarco de los 153 colonos galeses del <i>Mimosa</i>, sus antecedentes y el desarrollo posterior de la colonia. Está sobre la playa de la bahía Galeses, con un frente vidriado y redondeado que mira al mar, una terraza y un mástil.</p>
-  <p class="ph">La planta viene de OpenStreetMap; alturas, terraza y mástil, de fotos (aproximados).</p>
   ${FOTOS(2)}${FUENTE}`,
   });
   objeto({
@@ -429,7 +427,6 @@ export default function construir(c: Contexto): Sitio {
     ficha: () => `<div class="kicker">Monumento</div><h1>Monumento al desembarco galés</h1>
   <p>Una estela de granito rojizo sobre una losa. En una cara, una placa negra con los nombres de los 153 colonos, bajo la leyenda de que el 28 de julio de 1865 desembarcaron aquí, para quedarse; en otra, el dragón rojo de Gales.</p>
   <p>Al lado, un bloque más bajo lleva el comentario de Richard Jones Berwyn sobre la bandera de la colonia en Punta Cuevas. En el mismo conjunto, una placa del 28 de julio de 2001, de la Comunidad Mapuche-Tehuelche Pu Fotüm Mapu y la Municipalidad, recuerda a los antiguos pobladores tehuelches.</p>
-  <p class="ph">Lugar: OpenStreetMap («Monumento a los Galeses»). Forma y medidas: de fotos, aproximadas.</p>
   ${FOTOS(2)}${FUENTE}`,
   });
   objeto({
@@ -438,7 +435,6 @@ export default function construir(c: Contexto): Sitio {
   <dl class="datos"><dt>Nombre</dt><dd>Monumento al Indio Tehuelche</dd><dt>Escultor</dt><dd>Luis Perlotti</dd><dt>Año</dt><dd>1965</dd></dl>
   <p>En lo alto de la loma, dentro de la vuelta del boulevard: un tehuelche de pie con su arco, sobre un pilar de piedras apiladas. La piedra basal se puso el 28 de julio de 1965, en el Centenario del desembarco galés, y la estatua en noviembre de ese año. Recuerda a quienes ya vivían aquí y con quienes los colonos trataron desde el principio.</p>
   <p>Por él la punta también se llama Punta del Indio. Es monumento municipal (ordenanza 2822/98) y Bien de interés artístico e histórico nacional (decreto 769/2019). OpenStreetMap lo nombra «Monumento al Indio Aonikenk», por el nombre propio de ese pueblo.</p>
-  <p class="ph">Lugar y césped: OpenStreetMap. La figura y el pilar se dibujaron de una foto: alturas aproximadas (pilar de unos 4,5 m, figura de unos 3 m). Los datos abiertos de relieve, de unos 30 m de detalle, ponen la cima unos 30 m al oeste: aquí la loma se dibuja con su cima bajo el monumento.</p>
   ${FOTOS(2)}${FUENTE}`,
   });
   objeto({
@@ -446,7 +442,6 @@ export default function construir(c: Contexto): Sitio {
     ficha: () => `<div class="kicker">Sector</div><h1>El mirador y las banderas</h1>
   <p>En lo alto de la punta, sobre la barranca: donde los galeses izaron su bandera hoy flamea una argentina, en el mástil más alto. OpenStreetMap anota a sus lados la bandera de Gales y la bandera Aonikenk-Mapuche, y junto a ellas el mirador y el cartel con el nombre de la ciudad.</p>
   <p>La bandera mapuche-tehuelche, azul, blanca y amarilla con una punta de flecha, la creó Julio Antieco en 1987; las comunidades la adoptaron en Trevelin en 1991 y la provincia la reconoció por la ley 4072, en 1995, como símbolo de las comunidades aborígenes del Chubut.</p>
-  <p class="ph">Lugares: OpenStreetMap. Alturas de los mástiles: de fotos, aproximadas.</p>
   ${FUENTE}<p class="fuente">La bandera mapuche-tehuelche: ${A('https://es.wikipedia.org/wiki/Bandera_mapuche', 'Wikipedia en español, «Bandera mapuche»')} (CC BY-SA 4.0) y ${CM('Tehuelche flag.svg', 'Wikimedia Commons')} (dominio público).</p>`,
   });
 
@@ -467,8 +462,6 @@ export default function construir(c: Contexto): Sitio {
     inicio: () => `<div class="kicker">Lugar · Puerto Madryn, Chubut</div><h1>Punta Cuevas</h1>
   <p>Cabo del golfo Nuevo al sur de Puerto Madryn (en galés, Penrhyn yr Ogofâu). Aquí desembarcaron del velero <i>Mimosa</i> los colonos galeses el 28 de julio de 1865, y aquí estuvo su primer asentamiento, en chozas y en cuevas de la barranca. Hoy es el Parque Histórico Punta Cuevas, con el Museo del Desembarco.</p>
   <p>Al oeste queda la bahía Galeses; al este, El Golfito. En lo alto de la loma está «el Indio», el monumento al tehuelche de 1965.</p>
-  <h2>Cómo se lee</h2>
-  <p>Tocá la barranca, las cuevas, el museo, el mirador o los monumentos. La costa, la restinga, el pie de la barranca, el museo, los caminos y el lugar de cada monumento vienen de OpenStreetMap; las alturas tierra adentro, de datos abiertos de relieve. La altura de la barranca, las cuevas, los cercos y la forma de los monumentos salen de fotos de Wikimedia Commons: son aproximados.</p>
   ${FUENTE}`,
   };
 }

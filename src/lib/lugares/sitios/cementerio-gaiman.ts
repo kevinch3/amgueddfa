@@ -92,7 +92,6 @@ export default function construir(c: Contexto): Sitio {
     id: 'rulo', tipo: 'sector', nombre: 'Rotonda al final de la entrada', linea: lineaR, hits: mallas(rulo), vuelo: { target: V(-20, 0, 0), pos: V(25, 30, -30) },
     ficha: () => `<div class="kicker">Sector</div><h1>Rotonda al final de la entrada</h1>
   <p>El camino de entrada cruza el cementerio desde el portón, sobre la calle Rivadavia, y termina en una vuelta cerca del centro. Los dos vienen de OpenStreetMap.</p>
-  <p class="ph">[¿Qué hay en el centro de la vuelta? Dato a completar con la comunidad.]</p>
   ${FOTOS(1)}${FUENTE}`,
   });
 

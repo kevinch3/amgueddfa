@@ -73,14 +73,12 @@ export default function construir(c: Contexto): Sitio {
   <h2>Historia</h2>
   <p>La levantaron los colonos galeses del valle inferior del Chubut, donde el reverendo William Roberts hizo una labor religiosa y cultural. Hacia 1876–1877 los cultos empezaban en las casas de los vecinos. El primer edificio lo destruyó un temporal en 1888; ese mismo año se empezó la capilla actual, terminada en 1889.</p>
   <p>La Wikipedia la atribuye a los metodistas; el anexo de capillas la anota como Iglesia Protestante Independiente. Junto a ella hay una escuela primaria y una secundaria.</p>
-  <p class="ph">El mapa abierto tiene un punto, no la planta: el tamaño, hacia dónde mira y las aberturas se tomaron de una foto (ubicación aproximada).</p>
   ${FOTOS(3)}${FUENTE}`,
   });
   objeto({
     id: 'otro', tipo: 'edificio', nombre: 'Edificio de ladrillo de dos plantas', linea: lineaO, hits: mallas(otro), vuelo: { target: V(24, 3, -8), pos: V(30, 6, 13) },
     ficha: () => `<div class="kicker">Edificio</div><h1>Edificio de ladrillo de dos plantas</h1>
-  <p>Al lado de la capilla, en la foto, hay otro edificio de ladrillo, de dos plantas. Las fuentes abiertas no dicen qué es.</p>
-  <p class="ph">Dibujado a partir de una foto (ubicación aproximada).</p>${FUENTE}`,
+  <p>Al lado de la capilla, en la foto, hay otro edificio de ladrillo, de dos plantas. Las fuentes abiertas no dicen qué es.</p>${FUENTE}`,
   });
 
   return {
@@ -95,8 +93,6 @@ export default function construir(c: Contexto): Sitio {
     limites: { x: [-100, 100], z: [-80, 100] }, distancia: [5, 250], enfoque: { d: 22, h: 8 },
     inicio: () => `<div class="kicker">Lugar · Bryn Gwyn, Gaiman, Chubut</div><h1>Capilla Seion</h1>
   <p>Capilla galesa de ladrillo en Bryn Gwyn, a unos 10 km al sur de Gaiman, sobre la ruta provincial 7. La actual se levantó en 1888–1889, después de que un temporal destruyera la primera. Es Monumento Histórico Nacional desde 1990.</p>
-  <h2>Cómo se lee</h2>
-  <p>Tocá la capilla o el edificio vecino. La ubicación, la ruta y el predio de la escuela vienen de OpenStreetMap; la forma de los edificios y el cerco, de una foto de Wikimedia Commons (aproximada). Los árboles son ilustrativos.</p>
   ${FUENTE}`,
   };
 }

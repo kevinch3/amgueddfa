@@ -796,7 +796,7 @@
     "precision": "osm",
     "fuente_posicion": "n2557858598",
     "zona": "valle",
-    "resumen": "El museo regional galés de Gaiman, en la vieja estación del ferrocarril.",
+    "resumen": "El museo regional galés de Gaiman, en la vieja estación del ferrocarril, de 1909.",
     "fuentes": [
       {
         "texto": "OpenStreetMap",
@@ -805,13 +805,18 @@
       {
         "texto": "Wikipedia: Museo histórico regional de Gaiman",
         "url": "https://es.wikipedia.org/wiki/Museo_hist%C3%B3rico_regional_de_Gaiman"
+      },
+      {
+        "texto": "Wikipedia: Estación Gaiman",
+        "url": "https://es.wikipedia.org/wiki/Estaci%C3%B3n_Gaiman"
       }
     ],
     "vista3d": "museo-regional-gaiman",
     "desplazamiento": [
       12.5,
       -14.3
-    ]
+    ],
+    "anio": 1909
   },
   {
     "slug": "estacion-trelew",

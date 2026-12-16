@@ -179,6 +179,9 @@ flattening a pad under each building.
 | A size taken from an object in front of the wall (a car, a person), or one scale used for a whole front seen at an angle | Do the proportion check: per-column scale, a yardstick on the wall itself |
 | The same flag drawn again in each scene | `flagTex(dibujarGales, 600, 360)` from `bandera-gales.ts` |
 | A view button whose camera sits behind a pole, a tree or the ground | Open every view after moving anything |
+| A repeated ornament (eave fretwork, a picket fence) drawn stroke by stroke: thousands of lines, and it still reads as a zigzag | Draw one repeat on a canvas with the cut-outs left transparent, and lay it as a strip with `alphaTest` and a repeating texture (`tira` in `sitios/museo-regional-gaiman.ts`); keep the board's true width and drop |
+| No door or other known size on the measured wall | Count brick courses: state the course height taken (7.5 cm there) and cross-check against a second view |
+| A sign on posts (`cartel`) reads mirrored from the main view | It is two-sided with one texture: turn it half a turn (`rot + π`) so its front faces the view |
 | The scene's world x and z are not East and South unless `eje` is 0 | Go through `marco` for anything taken from a map |
 
 ## After a merge

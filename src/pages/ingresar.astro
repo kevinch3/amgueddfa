@@ -301,6 +301,13 @@ const base = import.meta.env.BASE_URL ?? '/';
   });
 
   async function start() {
+    // Sent here by salirSiDesactivada (lib/auth.ts): say why, and drop the flag from the URL.
+    const u = new URL(location.href);
+    if (u.searchParams.get('desactivada') === '1') {
+      u.searchParams.delete('desactivada');
+      history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+      say('auth.desactivada');
+    }
     if (!getClient()) {
       // Still strip a code or error from the URL so it is not left behind.
       const r = await handleLinkCallback(location.href, history, null);

@@ -109,6 +109,12 @@ export function mapRpcError(e: { message?: string; code?: string } | null | unde
   if (e?.code === '23503' || m.includes('foreign key')) return { ok: false, key: 'admin.error.no_existe' };
   if (m.includes('not_pending')) return { ok: false, key: 'admin.error.ya_revisado' };
   if (m.includes('not_approved')) return { ok: false, key: 'admin.error.no_aprobada' };
+  // Account actions (Usuarios tab). not_owner before owner: the one contains the other.
+  if (m.includes('not_owner')) return { ok: false, key: 'admin.error.no_propietario' };
+  if (m === 'owner') return { ok: false, key: 'admin.error.propietario' };
+  if (m === 'self') return { ok: false, key: 'admin.error.propia' };
+  if (m.includes('last_admin')) return { ok: false, key: 'admin.error.ultimo_admin' };
+  if (m.includes('inactive')) return { ok: false, key: 'admin.error.desactivada' };
   if (m.includes('not_admin') || m.includes('forbidden')) return { ok: false, key: 'admin.error.no_admin' };
   if (m.includes('not_found')) return { ok: false, key: 'admin.error.no_encontrado' };
   if (m.includes('note_required')) return { ok: false, key: 'admin.error.motivo_retiro' }; // a withdrawal without a reason
@@ -447,6 +453,7 @@ export type CreditOption = { value: string; label: string; selected: boolean };
  * nobody is credited by accident.
  */
 export function creditOptions(users: UserRow[], meId: string | null): CreditOption[] {
+  users = users.filter((u) => u.active !== false); // a deactivated account gets no new credit
   const found = users.some((u) => u.id === meId);
   const opts = users.map((u) => ({ value: u.id, label: u.display_name || t('admin.sin_nombre'), selected: found && u.id === meId }));
   return found ? opts : [{ value: '', label: t('contrib.elegir'), selected: true }, ...opts];
@@ -512,6 +519,23 @@ export async function makeAdmin(uid: string, client: SupabaseClient | null = get
   return rpc(client, 'set_role', { uid, role: 'admin' });
 }
 
+/** Only the owner may; the database refuses anyone else, oneself and the owner. */
+export async function demoteAdmin(uid: string, client: SupabaseClient | null = getClient()): Promise<Result> {
+  if (!client) return OFFLINE;
+  return rpc(client, 'set_role', { uid, role: 'user' });
+}
+
+/** Most characters of a deactivation's reason (the database's limit too). */
+export const MAX_REASON = 500;
+
+/** Deactivate (ban, end sessions) or reactivate an account; the reason is kept in admin_actions. */
+export async function setActive(uid: string, active: boolean, reason: string | null, client: SupabaseClient | null = getClient()): Promise<Result> {
+  const why = (reason ?? '').trim() || null;
+  if (why && why.length > MAX_REASON) return { ok: false, key: 'admin.error.motivo_largo' };
+  if (!client) return OFFLINE;
+  return rpc(client, 'set_active', { uid, active, reason: why });
+}
+
 /* ---------- reads ---------- */
 
 export async function loadQueue(type: Kind | '' = '', client: SupabaseClient | null = getClient()) {
@@ -560,22 +584,47 @@ export async function loadReleased(client: SupabaseClient | null = getClient()) 
   }, [], 8000, client);
 }
 
-export type UserRow = { id: string; display_name: string | null; role: 'user' | 'admin'; points: number };
+export type UserRow = {
+  id: string;
+  display_name: string | null;
+  role: 'user' | 'admin';
+  points: number;
+  is_owner: boolean;
+  active: boolean;
+  last_action: 'promote' | 'demote' | 'deactivate' | 'reactivate' | null;
+  last_actor: string | null;
+  last_at: string | null;
+  last_reason: string | null;
+};
 
-/** Profiles whose display name contains `q` (case-insensitive). LIKE wildcards in `q` match literally. */
-/** Users by name; an empty search lists everyone (also people who have not chosen a name yet). */
+/** Users by name, with their state and last account action; an empty search lists everyone (also people
+ * who have not chosen a name yet). The database escapes LIKE wildcards in `q`. */
 export async function searchUsers(q: string, client: SupabaseClient | null = getClient()) {
-  const term = (q ?? '').trim().replace(/[\\%_]/g, (m) => `\\${m}`);
-  return liveQuery<UserRow[]>(
-    (c) => {
-      const base = c.from('profiles').select('id, display_name, role, points');
-      const q2 = term ? base.ilike('display_name', `%${term}%`) : base;
-      return q2.order('display_name', { ascending: true }).limit(term ? 25 : 200);
-    },
-    [],
-    8000,
-    client,
-  );
+  return liveQuery<UserRow[]>((c) => c.rpc('admin_users', { q: (q ?? '').trim() }), [], 8000, client);
+}
+
+/** Who is looking at the Usuarios tab: their id and whether theirs is the owner account. Null signed out or offline. */
+export async function adminMe(client: SupabaseClient | null = getClient()): Promise<{ id: string; is_owner: boolean } | null> {
+  if (!client) return null;
+  try {
+    const { data } = await client.auth.getSession();
+    const id = data?.session?.user?.id;
+    if (!id) return null;
+    const { data: owner, error } = await client.rpc('is_owner');
+    return { id, is_owner: !error && owner === true };
+  } catch {
+    return null;
+  }
+}
+
+export type UserAction = 'hacer_admin' | 'quitar_admin' | 'desactivar' | 'reactivar';
+
+/** The buttons a Usuarios card offers `me`. Mirrors the database's rules (set_role, set_active), which
+ * still decide: never on your own card or the owner's; another admin only for the owner. */
+export function userActions(u: UserRow, me: { id: string; is_owner: boolean }): UserAction[] {
+  if (u.id === me.id || u.is_owner) return [];
+  if (u.role === 'admin' && !me.is_owner) return [];
+  return [u.role === 'admin' ? 'quitar_admin' : 'hacer_admin', u.active ? 'desactivar' : 'reactivar'];
 }
 
 /** Most facts an admin may publish in one go. */

@@ -311,7 +311,8 @@
     "pais_todos": "Pob gwlad",
     "zona_label": "Cylchfa amser",
     "zona_ayuda": "Dim ond i ddangos dyddiadau ac amseroedd i chi 'dan ni'n ei defnyddio. Does neb arall yn ei gweld.",
-    "zona_ninguna": "Un y ddyfais yma"
+    "zona_ninguna": "Un y ddyfais yma",
+    "desactivada": "Mae'r cyfrif hwn wedi'i ddadactifadu. Os ydych chi'n credu bod hyn yn gamgymeriad, ysgrifennwch atom o'r dudalen gyswllt."
   },
   "correo": {
     "intro_ingreso": "I fewngofnodi, pwyswch y botwm:",
@@ -566,7 +567,13 @@
       "sin_archivos": "Mae'r delweddau neu'r testun ar goll yn y storfa gyfyngedig. Rhedwch scripts/push_restricted.py a rhowch gynnig arall.",
       "sin_cambios": "Ticiwch o leiaf un newid i'w gymeradwyo.",
       "no_aprobada": "Dydy'r cywiriad yma ddim wedi'i gymeradwyo bellach.",
-      "tarjeta": "Methwyd dangos y cyfraniad hwn ({id}): ni ellir darllen ei ddata."
+      "tarjeta": "Methwyd dangos y cyfraniad hwn ({id}): ni ellir darllen ei ddata.",
+      "propia": "Allwch chi ddim gwneud hyn i'ch cyfrif eich hun.",
+      "ultimo_admin": "Rhaid i o leiaf un cyfrif gweinyddu gweithredol aros.",
+      "propietario": "Does dim modd israddio na dadactifadu cyfrif y perchennog.",
+      "no_propietario": "Dim ond cyfrif y perchennog all israddio neu ddadactifadu gweinyddwr arall.",
+      "desactivada": "Mae'r cyfrif hwn wedi'i ddadactifadu.",
+      "motivo_largo": "All y rheswm ddim bod yn hirach na 500 nod."
     },
     "ver_restringido": "Gweld y ddogfen cyn ei rhyddhau",
     "restringido_alt": "{titulo}, tudalen {n} (golwg gweinyddwyr)",
@@ -642,6 +649,20 @@
       "reabrir": "Yn ôl i newydd",
       "nuevo": "Newydd",
       "listo": "Wedi'i gwneud"
+    },
+    "quitar_admin": "Tynnu gweinyddu",
+    "desactivar": "Dadactifadu",
+    "reactivar": "Ailactifadu",
+    "confirmar_desactivar": "Cadarnhau dadactifadu",
+    "confirmar_quitar": "Tynnu'r hawliau gweinyddu?",
+    "motivo_desactivar": "Rheswm (dewisol, dim ond gweinyddwyr sy'n ei weld)",
+    "propietario": "Perchennog",
+    "desactivada": "Wedi'i ddadactifadu",
+    "ultima_accion": {
+      "promote": "Gwnaed yn weinyddwr gan {actor} ar {fecha}",
+      "demote": "Tynnwyd gweinyddu gan {actor} ar {fecha}",
+      "deactivate": "Dadactifadwyd gan {actor} ar {fecha}",
+      "reactivate": "Ailactifadwyd gan {actor} ar {fecha}"
     }
   },
   "admin_item": {

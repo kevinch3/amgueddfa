@@ -278,6 +278,34 @@ export async function currentProfile(client: SupabaseClient | null = getClient()
   return data;
 }
 
+/** Refusals a deactivated account gets on a write; only these are worth asking about. */
+const MAYBE_INACTIVE = new Set(['admin.error.no_admin', 'admin.error.desactivada', 'contrib.error.sesion']);
+
+/**
+ * A write was refused in a way a deactivated account would be: ask the database whether this
+ * account is still active. If it is not, sign this device out and go to the sign-in page, which
+ * says why. Any doubt (active, offline, an error) leaves the session and the result as they were.
+ */
+export async function salirSiDesactivada<R extends { ok: boolean; key?: string }>(
+  r: R,
+  client: SupabaseClient | null = getClient(),
+  loc: { assign(u: string): void } | undefined = (globalThis as { location?: { assign(u: string): void } }).location,
+): Promise<R> {
+  if (r.ok || !r.key || !MAYBE_INACTIVE.has(r.key) || !client) return r;
+  try {
+    // No session left (signed out in another tab, refresh failed): not a deactivation.
+    const { data: s } = await client.auth.getSession();
+    if (!s?.session?.user) return r;
+    const { data, error } = await client.rpc('is_active');
+    if (error || data !== false) return r;
+  } catch {
+    return r;
+  }
+  await signOut(client);
+  loc?.assign(`${url('ingresar/', locale())}?desactivada=1`);
+  return r;
+}
+
 /**
  * Sign this device out. Uses scope 'local' so auth-js removes the stored
  * session before any network request: a shared computer must not stay signed

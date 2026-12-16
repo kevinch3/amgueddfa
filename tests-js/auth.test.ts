@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { canResend, currentProfile, googleLocale, handleLinkCallback, linkCallback, makeNonce, rememberLanguage, sendCode, setDisplayName, setProfilePlace, signInWithGoogle, signInWithGoogleToken, signOut, suggestedName, verifyCode, _resetInflight } from '../src/lib/auth';
+import { canResend, currentProfile, googleLocale, handleLinkCallback, linkCallback, makeNonce, rememberLanguage, salirSiDesactivada, sendCode, setDisplayName, setProfilePlace, signInWithGoogle, signInWithGoogleToken, signOut, suggestedName, verifyCode, _resetInflight } from '../src/lib/auth';
 
 function apiErr(code: string | undefined, status: number, name = 'AuthApiError') {
   return Object.assign(new Error(code ?? 'err'), { __isAuthError: true, name, code, status });
@@ -448,5 +448,53 @@ describe('Google button on our page (signInWithIdToken)', () => {
     expect(await signInWithGoogleToken('t', 'n', client)).toEqual({ ok: false, key: 'auth.error.demasiados' });
     client.auth.signInWithIdToken = async () => { throw new TypeError('fetch failed'); };
     expect(await signInWithGoogleToken('t', 'n', client)).toEqual({ ok: false, key: 'estado.sin_conexion' });
+  });
+});
+
+describe('salirSiDesactivada (a deactivated account is signed out on its next write)', () => {
+  const loc = () => {
+    const went: string[] = [];
+    return { went, loc: { assign: (u: string) => went.push(u) } };
+  };
+  const refused = { ok: false as const, key: 'admin.error.no_admin' };
+  const signedIn = () => ({ data: { session: { user: { id: 'u1' } } }, error: null });
+
+  it('leaves an ok result and other refusals alone, without asking', async () => {
+    const { client, calls } = fakeClient();
+    const l = loc();
+    expect(await salirSiDesactivada({ ok: true }, client, l.loc)).toEqual({ ok: true });
+    expect(await salirSiDesactivada({ ok: false, key: 'admin.error.valor' }, client, l.loc)).toEqual({ ok: false, key: 'admin.error.valor' });
+    expect(calls.rpc).toEqual([]);
+    expect(l.went).toEqual([]);
+  });
+
+  it('signs out and goes to the sign-in page when the account is inactive', async () => {
+    for (const key of ['admin.error.no_admin', 'admin.error.desactivada', 'contrib.error.sesion']) {
+      const { client, calls } = fakeClient({ rpc: () => ({ data: false, error: null }), getSession: signedIn });
+      const l = loc();
+      await salirSiDesactivada({ ok: false, key }, client, l.loc);
+      expect(calls.rpc).toEqual([['is_active', undefined]]);
+      expect(calls.signOut).toHaveLength(1);
+      expect(l.went).toHaveLength(1);
+      expect(l.went[0]).toMatch(/\/ingresar\/\?desactivada=1$/);
+    }
+  });
+
+  it('a tab whose session is simply gone is not told it was deactivated', async () => {
+    const { client, calls } = fakeClient({ rpc: () => ({ data: false, error: null }) });
+    const l = loc();
+    expect(await salirSiDesactivada(refused, client, l.loc)).toEqual(refused);
+    expect(calls.signOut).toEqual([]);
+    expect(l.went).toEqual([]);
+  });
+
+  it('keeps the session when the account is active or the check fails', async () => {
+    for (const rpc of [() => ({ data: true, error: null }), () => ({ data: null, error: { message: 'offline' } }), () => { throw new Error('net'); }]) {
+      const { client, calls } = fakeClient({ rpc });
+      const l = loc();
+      expect(await salirSiDesactivada(refused, client, l.loc)).toEqual(refused);
+      expect(calls.signOut).toEqual([]);
+      expect(l.went).toEqual([]);
+    }
   });
 });

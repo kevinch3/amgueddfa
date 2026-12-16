@@ -3,6 +3,11 @@ import {
   adminAddFacts,
   approve,
   creditOptions,
+  demoteAdmin,
+  mapRpcError,
+  setActive,
+  adminMe,
+  userActions,
   enterSubmits,
   groupState,
   approveAll,
@@ -22,6 +27,7 @@ import {
   saidLine,
   searchUsers,
   type Pending,
+  type UserRow,
 } from '../src/lib/admin';
 import { DEFAULT_LOCALE, LOCALES, setLocale, t } from '../src/lib/i18n';
 
@@ -441,28 +447,67 @@ describe('restrictedPreview', () => {
 });
 
 describe('searchUsers', () => {
-  function usersClient() {
-    const calls: string[] = [];
-    const q: any = {
-      ilike: (col: string, v: string) => (calls.push(`ilike:${col}:${v}`), q),
-      order: (col: string) => (calls.push(`order:${col}`), q),
-      limit: (n: number) => (calls.push(`limit:${n}`), q),
-      then: (ok: (v: unknown) => unknown) => Promise.resolve({ data: [{ id: 'a', display_name: null, role: 'user', points: 0 }], error: null }).then(ok),
+  function usersClient(error: unknown = null) {
+    const rpcs: { fn: string; args: any }[] = [];
+    const client: any = {
+      rpc: async (fn: string, args: unknown) => (rpcs.push({ fn, args }), { data: [{ id: 'a', display_name: null, role: 'user', points: 0, active: true }], error }),
     };
-    return { calls, client: { from: () => ({ select: () => q }) } as any };
+    return { rpcs, client };
   }
 
-  it('an empty search lists everyone, including people without a name yet', async () => {
-    const { calls, client } = usersClient();
+  it('asks admin_users, which lists everyone on an empty search', async () => {
+    const { rpcs, client } = usersClient();
     const r = await searchUsers('', client);
     expect(r.data).toHaveLength(1);
-    expect(calls.some((c) => c.startsWith('ilike'))).toBe(false);
+    expect(rpcs).toEqual([{ fn: 'admin_users', args: { q: '' } }]);
   });
 
-  it('a search term filters by name', async () => {
-    const { calls, client } = usersClient();
-    await searchUsers('  meir ', client);
-    expect(calls).toContain('ilike:display_name:%meir%');
+  it('sends the trimmed term; the database escapes LIKE wildcards', async () => {
+    const { rpcs, client } = usersClient();
+    await searchUsers('  meir_ ', client);
+    expect(rpcs[0].args).toEqual({ q: 'meir_' });
+  });
+
+  it('an error gives an empty list, offline', async () => {
+    const { client } = usersClient({ message: 'not_admin' });
+    expect(await searchUsers('', client)).toEqual({ data: [], offline: true });
+  });
+});
+
+describe('demote and deactivate', () => {
+  it('maps the new refusals to their messages', () => {
+    expect(mapRpcError({ message: 'self' })).toEqual({ ok: false, key: 'admin.error.propia' });
+    expect(mapRpcError({ message: 'last_admin' })).toEqual({ ok: false, key: 'admin.error.ultimo_admin' });
+    expect(mapRpcError({ message: 'owner' })).toEqual({ ok: false, key: 'admin.error.propietario' });
+    expect(mapRpcError({ message: 'not_owner' })).toEqual({ ok: false, key: 'admin.error.no_propietario' });
+    expect(mapRpcError({ message: 'inactive' })).toEqual({ ok: false, key: 'admin.error.desactivada' });
+  });
+
+  it('demoteAdmin sets the role to user', async () => {
+    const { client, rpcs } = fakeClient();
+    expect(await demoteAdmin('u1', client)).toEqual({ ok: true });
+    expect(rpcs).toEqual([{ fn: 'set_role', args: { uid: 'u1', role: 'user' } }]);
+  });
+
+  it('setActive sends the trimmed reason, empty as null', async () => {
+    const { client, rpcs } = fakeClient();
+    await setActive('u1', false, '  correo expuesto ', client);
+    await setActive('u1', true, '   ', client);
+    expect(rpcs).toEqual([
+      { fn: 'set_active', args: { uid: 'u1', active: false, reason: 'correo expuesto' } },
+      { fn: 'set_active', args: { uid: 'u1', active: true, reason: null } },
+    ]);
+  });
+
+  it('setActive maps a refusal', async () => {
+    const { client } = fakeClient({ rpcError: { message: 'not_owner' } });
+    expect(await setActive('u1', false, null, client)).toEqual({ ok: false, key: 'admin.error.no_propietario' });
+  });
+
+  it('a reason over 500 characters is refused before any call', async () => {
+    const { client, rpcs } = fakeClient();
+    expect(await setActive('u1', false, 'x'.repeat(501), client)).toEqual({ ok: false, key: 'admin.error.motivo_largo' });
+    expect(rpcs).toEqual([]);
   });
 });
 
@@ -628,6 +673,11 @@ describe('review fixes', () => {
     expect(creditOptions(users, 'zz')[0].value).toBe('');
   });
 
+  it('creditOptions leaves out deactivated accounts', () => {
+    const users = [{ id: 'a', display_name: 'Aaron', role: 'user', points: 0, active: false }, { id: 'k', display_name: 'Kevin', role: 'admin', points: 0, active: true }] as any;
+    expect(creditOptions(users, 'k').map((o) => o.value)).toEqual(['k']);
+  });
+
   it('editing away a fuente before approving removes it', async () => {
     const calls: any[] = [];
     const client: any = { rpc: async (fn: string, args: any) => (calls.push(args), { data: 10, error: null }) };
@@ -654,5 +704,48 @@ describe('reportAction', () => {
     expect(reportAction(rep({ objetivo: 'video', problema: 'otra_edicion', arreglo: { year: 2014 } })).texto).toBe('Mover a Eisteddfod del Chubut 2014');
     expect(reportAction(rep({ objetivo: 'documento', problema: 'otra_edicion', arreglo: { tipo: 'bases' } }, { item_id: 'abc' })).texto)
       .toBe('Mover a Eisteddfod del Chubut 2015, Bases y avisos');
+  });
+});
+
+describe('userActions (what the Usuarios card offers)', () => {
+  const row = (o: Partial<UserRow>): UserRow => ({
+    id: 'u', display_name: 'Iolo', role: 'user', points: 0, is_owner: false, active: true,
+    last_action: null, last_actor: null, last_at: null, last_reason: null, ...o,
+  });
+  const owner = { id: 'o', is_owner: true };
+  const admin = { id: 'a', is_owner: false };
+
+  it('nothing on your own card or the owner\'s', () => {
+    expect(userActions(row({ id: 'a', role: 'admin' }), admin)).toEqual([]);
+    expect(userActions(row({ id: 'o', role: 'admin', is_owner: true }), admin)).toEqual([]);
+    expect(userActions(row({ id: 'o', role: 'admin', is_owner: true }), owner)).toEqual([]);
+  });
+
+  it('a user can be made admin and deactivated or reactivated by any admin', () => {
+    expect(userActions(row({}), admin)).toEqual(['hacer_admin', 'desactivar']);
+    expect(userActions(row({ active: false }), admin)).toEqual(['hacer_admin', 'reactivar']);
+  });
+
+  it('only the owner acts on another admin', () => {
+    expect(userActions(row({ role: 'admin' }), owner)).toEqual(['quitar_admin', 'desactivar']);
+    expect(userActions(row({ role: 'admin', active: false }), owner)).toEqual(['quitar_admin', 'reactivar']);
+    expect(userActions(row({ role: 'admin' }), admin)).toEqual([]);
+  });
+});
+
+describe('adminMe', () => {
+  const client = (uid: string | null, owner: unknown) => ({
+    auth: { getSession: async () => ({ data: { session: uid ? { user: { id: uid } } : null }, error: null }) },
+    rpc: async (fn: string) => (fn === 'is_owner' ? { data: owner, error: null } : { data: null, error: { message: 'x' } }),
+  }) as any;
+
+  it('gives the signed-in id and whether it is the owner', async () => {
+    expect(await adminMe(client('o', true))).toEqual({ id: 'o', is_owner: true });
+    expect(await adminMe(client('a', false))).toEqual({ id: 'a', is_owner: false });
+  });
+
+  it('null when signed out or offline', async () => {
+    expect(await adminMe(client(null, false))).toBeNull();
+    expect(await adminMe(null)).toBeNull();
   });
 });

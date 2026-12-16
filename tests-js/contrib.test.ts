@@ -461,3 +461,21 @@ describe('video_text', () => {
     expect(await submit('video_text', 'chubut', 2001, null, { video, cambios: [ok] }, client)).toEqual({ ok: false, key: 'contrib.error.video_cambios' });
   });
 });
+
+describe('a deactivated account', () => {
+  for (const send of ['submit', 'submitFacts'] as const) {
+    it(`${send}: a refused write asks whether the account is active and signs out when not`, async () => {
+      const { client } = fakeClient({ insertError: { code: '42501', message: 'new row violates row-level security policy' } });
+      const asked: string[] = [];
+      let signedOut = 0;
+      client.rpc = async (fn: string) => (asked.push(fn), { data: false, error: null });
+      client.auth.signOut = async () => (signedOut++, { error: null });
+      const r = send === 'submit'
+        ? await submit('memory', 'chubut', 1990, null, { text: 'Me acuerdo bien de aquel año' }, client)
+        : await submitFacts('chubut', 1937, [{ field: 'venue', value: 'Salón San David' }], 'Libro', client);
+      expect(r).toEqual({ ok: false, key: 'contrib.error.sesion' });
+      expect(asked).toEqual(['is_active']);
+      expect(signedOut).toBe(1);
+    });
+  }
+});

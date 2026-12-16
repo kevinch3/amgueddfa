@@ -311,7 +311,8 @@
     "pais_todos": "Tous les pays",
     "zona_label": "Fuseau horaire",
     "zona_ayuda": "Nous ne l'utilisons que pour vous afficher les dates et les heures. Personne d'autre ne le voit.",
-    "zona_ninguna": "Celui de cet appareil"
+    "zona_ninguna": "Celui de cet appareil",
+    "desactivada": "Ce compte a été désactivé. Si vous pensez qu'il s'agit d'une erreur, écrivez-nous depuis la page de contact."
   },
   "correo": {
     "intro_ingreso": "Pour vous connecter, appuyez sur le bouton :",
@@ -566,7 +567,13 @@
       "sin_archivos": "Les images ou le texte manquent dans l'espace de stockage restreint. Lancez scripts/push_restricted.py et réessayez.",
       "sin_cambios": "Cochez au moins une modification à approuver.",
       "no_aprobada": "Cette correction n'est plus approuvée.",
-      "tarjeta": "Impossible d'afficher cette contribution ({id}) : ses données sont illisibles."
+      "tarjeta": "Impossible d'afficher cette contribution ({id}) : ses données sont illisibles.",
+      "propia": "Vous ne pouvez pas faire cela avec votre propre compte.",
+      "ultimo_admin": "Il doit rester au moins un compte d'administration actif.",
+      "propietario": "Le compte propriétaire ne peut être ni rétrogradé ni désactivé.",
+      "no_propietario": "Seul le compte propriétaire peut rétrograder ou désactiver un autre administrateur.",
+      "desactivada": "Ce compte a été désactivé.",
+      "motivo_largo": "Le motif ne peut pas dépasser 500 caractères."
     },
     "ver_restringido": "Voir le document avant de le publier",
     "restringido_alt": "{titulo}, page {n} (vue administrateur)",
@@ -642,6 +649,20 @@
       "reabrir": "Remettre en nouveau",
       "nuevo": "Nouveau",
       "listo": "Traité"
+    },
+    "quitar_admin": "Retirer l'admin",
+    "desactivar": "Désactiver",
+    "reactivar": "Réactiver",
+    "confirmar_desactivar": "Confirmer la désactivation",
+    "confirmar_quitar": "Retirer les droits d'administration ?",
+    "motivo_desactivar": "Motif (facultatif, visible seulement par les administrateurs)",
+    "propietario": "Propriétaire",
+    "desactivada": "Désactivé",
+    "ultima_accion": {
+      "promote": "Nommé admin par {actor} le {fecha}",
+      "demote": "Admin retiré par {actor} le {fecha}",
+      "deactivate": "Désactivé par {actor} le {fecha}",
+      "reactivate": "Réactivé par {actor} le {fecha}"
     }
   },
   "admin_item": {

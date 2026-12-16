@@ -311,7 +311,8 @@
     "pais_todos": "Alla länder",
     "zona_label": "Tidszon",
     "zona_ayuda": "Vi använder den bara för att visa datum och tider för dig. Ingen annan ser den.",
-    "zona_ninguna": "Den här enhetens"
+    "zona_ninguna": "Den här enhetens",
+    "desactivada": "Det här kontot har inaktiverats. Om du tror att det är ett misstag, skriv till oss via kontaktsidan."
   },
   "correo": {
     "intro_ingreso": "Tryck på knappen för att logga in:",
@@ -566,7 +567,13 @@
       "sin_archivos": "Bilderna eller texten saknas i det begränsade lagret. Kör scripts/push_restricted.py och försök igen.",
       "sin_cambios": "Markera minst en ändring att godkänna.",
       "no_aprobada": "Den här rättelsen är inte längre godkänd.",
-      "tarjeta": "Bidraget kunde inte visas ({id}): dess data går inte att läsa."
+      "tarjeta": "Bidraget kunde inte visas ({id}): dess data går inte att läsa.",
+      "propia": "Du kan inte göra detta med ditt eget konto.",
+      "ultimo_admin": "Minst ett aktivt administratörskonto måste finnas kvar.",
+      "propietario": "Ägarkontot kan inte degraderas eller inaktiveras.",
+      "no_propietario": "Bara ägarkontot kan degradera eller inaktivera en annan administratör.",
+      "desactivada": "Det här kontot har inaktiverats.",
+      "motivo_largo": "Orsaken får inte vara längre än 500 tecken."
     },
     "ver_restringido": "Se dokumentet innan du publicerar det",
     "restringido_alt": "{titulo}, sida {n} (vy för administratörer)",
@@ -642,6 +649,20 @@
       "reabrir": "Tillbaka till nytt",
       "nuevo": "Nytt",
       "listo": "Klart"
+    },
+    "quitar_admin": "Ta bort admin",
+    "desactivar": "Inaktivera",
+    "reactivar": "Återaktivera",
+    "confirmar_desactivar": "Bekräfta inaktivering",
+    "confirmar_quitar": "Ta bort administratörsrättigheterna?",
+    "motivo_desactivar": "Orsak (valfri, syns bara för administratörer)",
+    "propietario": "Ägare",
+    "desactivada": "Inaktiverad",
+    "ultima_accion": {
+      "promote": "Gjord till admin av {actor} den {fecha}",
+      "demote": "Admin borttagen av {actor} den {fecha}",
+      "deactivate": "Inaktiverad av {actor} den {fecha}",
+      "reactivate": "Återaktiverad av {actor} den {fecha}"
     }
   },
   "admin_item": {

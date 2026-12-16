@@ -46,6 +46,66 @@
 "formato": "video"
 },
 {
+"id": "-hHs9jmQtlY",
+"coleccion": "chubut",
+"fecha": {
+"year": 2006,
+"inferred": false,
+"undated": false
+},
+"kind": "ceremonia",
+"title": "Eisteddfod 2006 - Parte 1",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2008-10-08",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "NT5jcxhOrSA",
+"coleccion": "chubut",
+"fecha": {
+"year": 2006,
+"inferred": false,
+"undated": false
+},
+"kind": "ceremonia",
+"title": "Eisteddfod 2006 - Parte 2",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2008-10-08",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "o8zQrLATVk4",
+"coleccion": "chubut",
+"fecha": {
+"year": 2006,
+"inferred": false,
+"undated": false
+},
+"kind": "ceremonia",
+"title": "Eisteddfod del Chubut 2006 - Ceremonia del Sillón Bardico Parte 2",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2008-10-09",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "vU52g89vAEY",
+"coleccion": "chubut",
+"fecha": {
+"year": 2006,
+"inferred": false,
+"undated": false
+},
+"kind": "ceremonia",
+"title": "Eisteddfod del Chubut 2006 - Ceremonia del Sillon Bardico Parte 1",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2008-10-08",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "wXZrHs7QMr0",
 "coleccion": "chubut",
 "fecha": {
@@ -1441,6 +1501,21 @@
 "formato": "video"
 },
 {
+"id": "-HUMGe1DkVc",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Juan Davies Recitacion Comp Nº 27",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-05",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "-ci20aHK1TQ",
 "coleccion": "chubut",
 "fecha": {
@@ -1512,6 +1587,21 @@
 "title": "Cor Caphel Bethel",
 "channel": "Raul Horacio Comes Cutillo",
 "date": "2009-11-02",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "2A47tRxRYT8",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Sara Borda Green Comp Nº 27",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-05",
 "tipo": "video",
 "formato": "video"
 },
@@ -1591,6 +1681,36 @@
 "formato": "video"
 },
 {
+"id": "5WudXrLWZJE",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Côr Seion Comp Nº 67",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-05",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "5ZkiVzltt8k",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Escuela de Musica Gaiman Comp Nº 101",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-10",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "5_XSy4dtk1w",
 "coleccion": "chubut",
 "fecha": {
@@ -1621,6 +1741,21 @@
 "formato": "video"
 },
 {
+"id": "6VNTOmU_1no",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Côr Seion Comp Nº 68",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-07",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "6xkpLmqaoLs",
 "coleccion": "chubut",
 "fecha": {
@@ -1632,6 +1767,36 @@
 "title": "Ysgol Gerdd Comp Nº 103",
 "channel": "Raul Horacio Comes Cutillo",
 "date": "2009-11-04",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "701WvmHTZ3o",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Gabriela Capdeboscq y Osvaldo Labastié Comp Nº 105",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-07",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "74K26RJYhC0",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Cassie Wyn Comp Nº 51",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-07",
 "tipo": "video",
 "formato": "video"
 },
@@ -1666,6 +1831,21 @@
 "formato": "video"
 },
 {
+"id": "8S-A__FPuh8",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Adriana Roberts Comp Nº 34",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-10",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "8piFmnZQa6I",
 "coleccion": "chubut",
 "fecha": {
@@ -1696,6 +1876,126 @@
 "formato": "video"
 },
 {
+"id": "A6NvFXNdKl4",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Lisa Arwen Green Comp Nº 27",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-05",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "AVCi62LdT5Q",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Nanny Davies Comp Nº 34",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-10",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "BfZY7Fr55yg",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Coro Universitario de Trelew Comp Nº 93",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-07",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "BswUqBZbMmg",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "sesion",
+"title": "Himno Nacional de Gales Cierre 1º sesion",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-07",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "CSjE9_Lyqew",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Judith Jones Comp Nº 51",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-07",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "E1BfvttKm90",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Antueque & Sosa Comp Nº 99",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-05",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "EJfEApSK1OI",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Sonia Baliente Comp Nº 56",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-05",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "EufW1WX2j4M",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Coro Escuela de Musica de Gaiman Comp Nº 68",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-07",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "GDOX73U2EEw",
 "coleccion": "chubut",
 "fecha": {
@@ -1711,6 +2011,36 @@
 "formato": "video"
 },
 {
+"id": "GjHiQFatpmE",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Vocal Tehuerlia Comp Nº 92",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-06",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "HFALqQ9_X3w",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Maria Eugenia Gimenez Comp Nº 94",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-10",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "HRG106YXyk4",
 "coleccion": "chubut",
 "fecha": {
@@ -1722,6 +2052,36 @@
 "title": "Cor Seion - Competencia Nº 58",
 "channel": "Raul Horacio Comes Cutillo",
 "date": "2009-11-03",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "HbdUJ30Lipk",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Coro Masculino Universitario Comp Nº 93",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-07",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "IfcUGjkRUhg",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Escuela de Música de Gaiman Comp 86",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-05",
 "tipo": "video",
 "formato": "video"
 },
@@ -1756,6 +2116,21 @@
 "formato": "video"
 },
 {
+"id": "JL4XNRDpqTs",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Coro Municipal de Trelew Comp Nº 92",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-09",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "JRs8nJVkAtY",
 "coleccion": "chubut",
 "fecha": {
@@ -1782,6 +2157,21 @@
 "title": "Berti - Recitado",
 "channel": "Raul Horacio Comes Cutillo",
 "date": "2009-11-02",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "Jxw8DIm46xQ",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Vocal Surazul Comp Nº 93",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-07",
 "tipo": "video",
 "formato": "video"
 },
@@ -1831,6 +2221,81 @@
 "formato": "video"
 },
 {
+"id": "Lqx9lhjaSvU",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Coro Familia Mary a Daniel Evans Comp Nº 71",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-05",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "LuMZFbFAmlc",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Astrid Rhys Mildred Rhys Comp Nº 50",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-05",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "MGMsWSIZL5U",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Alwen Green Comp Nº 28",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-09",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "MY82BzcaYJA",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Coro Municipal de Trelew Comp Nº 93",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-07",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "N3J7J7IATQ0",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Tân Bach Comp Nº 102",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-05",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "NX54baoy-IY",
 "coleccion": "chubut",
 "fecha": {
@@ -1842,6 +2307,21 @@
 "title": "danzas Galesas 31 10 09 eisteddfod mayor 043",
 "channel": "Daniel",
 "date": "2009-11-03",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "NXePOf18kPs",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Judith Jones Comp Nº 28",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-09",
 "tipo": "video",
 "formato": "video"
 },
@@ -1861,6 +2341,36 @@
 "formato": "video"
 },
 {
+"id": "O4rCFftVITA",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Tân Bach Comp Nº 100",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-07",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "O_sleEX9zGE",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Grupo de Danzas Kume weni Comp Nº 106",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-05",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "PHIrZiffk2w",
 "coleccion": "chubut",
 "fecha": {
@@ -1872,6 +2382,21 @@
 "title": "La Trifulca",
 "channel": "Raul Horacio Comes Cutillo",
 "date": "2009-11-02",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "Q2r-vhGQLa8",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Coro Universitario de Trelew Comp Nº 92",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-09",
 "tipo": "video",
 "formato": "video"
 },
@@ -1891,6 +2416,81 @@
 "formato": "video"
 },
 {
+"id": "R-QKeC-zGAg",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Vocal Surazul Comp Nº 92",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-10",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "SS8bIeH7jNA",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Maxi Adrian Juan y Fer Comp Nº 99",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-05",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "Sj8_2uuLN9s",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "sesion",
+"title": "Raul Horacio Comes preside 1º sesión del Eisteddfod",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-07",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "Sr7sIqBkPgw",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Côr Seion Comp",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-10",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "TVpr5L4_dAw",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Daniel Boonstra Comp Nº 47",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-09",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "TWg0GJYcbZA",
 "coleccion": "chubut",
 "fecha": {
@@ -1906,6 +2506,21 @@
 "formato": "video"
 },
 {
+"id": "TYQQnqFjrkA",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Ysgol Gerdd Comp Nº 102",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-05",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "ThC4oGGyWRI",
 "coleccion": "chubut",
 "fecha": {
@@ -1917,6 +2532,21 @@
 "title": "Daniel Lizama Comp Nº 52",
 "channel": "Raul Horacio Comes Cutillo",
 "date": "2009-11-03",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "VDPJRy0fJy0",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Jorge Benbasi Comp Nº 38",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-07",
 "tipo": "video",
 "formato": "video"
 },
@@ -1951,6 +2581,36 @@
 "formato": "video"
 },
 {
+"id": "XEGK0FGHwIg",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Danza Folklorica 2 Comp Nº 105",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-07",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "Y7C_npkrMi0",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Ensamble Inst ISFDA 805 Comp Nº 98",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-05",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "YEKyUY1DH4E",
 "coleccion": "chubut",
 "fecha": {
@@ -1981,6 +2641,36 @@
 "formato": "video"
 },
 {
+"id": "YaXPhHRr3T4",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Alejandro Jones Comp Nº 47",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-09",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "_TlNpnyog6k",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Jose Ferrer Comp N 56",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-05",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "aKjO1DL4B7g",
 "coleccion": "chubut",
 "fecha": {
@@ -1992,6 +2682,51 @@
 "title": "Cassie Wyn Comp Nº 52",
 "channel": "Raul Horacio Comes Cutillo",
 "date": "2009-11-03",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "aSKUjnMGRp8",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Vocal Tehuelia Comp Nº 93",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-07",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "aecLYPDJ13g",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Mildred Rhys Comp Nº 94",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-10",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "b2A91EtrB6w",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Coro Universitario de Trelew Comp Nº 92",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-06",
 "tipo": "video",
 "formato": "video"
 },
@@ -2131,6 +2866,21 @@
 "formato": "video"
 },
 {
+"id": "e6Au5_uslbM",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Conj Instr ISFDA 805 Comp Nº 99",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-05",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "fOqtClglh4Y",
 "coleccion": "chubut",
 "fecha": {
@@ -2161,6 +2911,36 @@
 "formato": "video"
 },
 {
+"id": "fUCyf8H7kJw",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Natalia Lavena Comp Nº 56",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-05",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "gZTMYlb4kBw",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Coro Universitario de Trelew Comp N° 87",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-10",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "ib55JFckAWI",
 "coleccion": "chubut",
 "fecha": {
@@ -2172,6 +2952,66 @@
 "title": "Billy Hughes",
 "channel": "Raul Horacio Comes Cutillo",
 "date": "2009-11-03",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "isQ7ykbViYI",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Michael Comp Nº 47",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-09",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "iuQ9EY0qHoY",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Patricia Olguin y Axel Sanchez Comp Nº 99",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-05",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "jJ7nodCTU1M",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Berti Comp Nº 38",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-07",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "jmMD1GmocFo",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Danza Folklorica Comp Nº 105",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-07",
 "tipo": "video",
 "formato": "video"
 },
@@ -2202,6 +3042,21 @@
 "title": "danzas Galesas 31 10 09 eisteddfod mayor 169",
 "channel": "Daniel",
 "date": "2009-11-03",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "maKfJiq0x58",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Meirion Griffiths Comp Nº 51",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-07",
 "tipo": "video",
 "formato": "video"
 },
@@ -2247,6 +3102,66 @@
 "title": "Teulu Gwanwyn Comp Nº 103",
 "channel": "Raul Horacio Comes Cutillo",
 "date": "2009-11-04",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "nJmTlWl4QLI",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Vocal Tehuelia Comp Nº 92",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-09",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "ncTm6YTNKDA",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Mildred Rhys Comp Nº 97",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-10",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "o4MnOynty6k",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Gwanwyn Porffor Comp Nº 101",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-10",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "oD_Lb98Fcl4",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Mariela Ledesma Comp Nº 47",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-09",
 "tipo": "video",
 "formato": "video"
 },
@@ -2326,6 +3241,51 @@
 "formato": "video"
 },
 {
+"id": "qs0vyqOZZCk",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Gabriela Capdeboscq Comp Nº 56",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-05",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "r4y8pBdKnqI",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Hortensia Ana Simms Comp Nº 38",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-07",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "raWVA75ZcGw",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Coro Femenino Universitario Comp Nº 93",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-07",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "s-eVxB-tOIo",
 "coleccion": "chubut",
 "fecha": {
@@ -2337,6 +3297,21 @@
 "title": "Caren Jones Marcelo Griffiths Comp Nº 60",
 "channel": "Raul Horacio Comes Cutillo",
 "date": "2009-11-04",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "sNtlbHyQJS8",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Gabriela Capdeboscq Comp Nº 34",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-10",
 "tipo": "video",
 "formato": "video"
 },
@@ -2416,6 +3391,576 @@
 "formato": "video"
 },
 {
+"id": "zEqzEmPyElM",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Nanny Davies Comp Nº 37",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-05",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "0QiHrwW9TzE",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 75 - Coro Escuela Musica de Gaiman.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-26",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "0v13LGPwfu4",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 92 Dawns werin Gymreig Tan Gwanwyn",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-27",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "0wZmLigyh2M",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 69 - Coro Universitario de Trelew.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-26",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "0y_dUqmuoHA",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 71 - Grupo Vocal El rejunte.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-26",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "16KzqezkqeE",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 84 Coro de formacion libre - Coro Universitario de Trelew.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-28",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "1zv5C6xALPE",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 55 - Mariela.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-30",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "29AMoQbJUBw",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 55 - Michael.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-31",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "2j3g35drjlc",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 87 Solo guitarra Dante Gonzalez",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-26",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "3pbT2CywwtI",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 52 Solo a eleccion con acompañamiento - Meirian.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-26",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "4G_z8Zy28-o",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 35 Recitacion en castellano voz femenina Nanny",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-27",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "4g348NG_78A",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 77 Lo que queda Coro del Terciario del Colegio Normal",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-31",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "4udkOrtlRDM",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 69 - Cor Cymraeg Trelew.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-26",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "5ZZ6kedFBkM",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 77 Lux Aeterna Quimey Tripanto Coro Universitario de Trelew",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-31",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "5_5p5p3SqHc",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 81 - Coro Municipal de Trelew.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-29",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "5rkGt4SKakk",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Coro Sporting Nations.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-26",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "5v9O6r3Gfpo",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "ceremonia",
+"title": "Ceremonia del Sillon Bardico 5º parte.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-28",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "5yU3_O3kvdA",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 45 Solo Soprano - Silvia Paoloni.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-28",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "6yzX6rj_2vg",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 27 Prif Adroddiad Juan",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-11-02",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "7Brys4mKd3Q",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 48 - Billy.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-26",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "7ZAJzphYdH8",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 32 - Recitacion - Adriana.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-29",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "80WLwyyLZz8",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 49 - meirion.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-28",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "8rV7RC9_rvQ",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 32 - Recitacion - Jorge.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-29",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "8tLVsmO5ef0",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 45 Solo Soprano - Sylvia Baldor.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-28",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "9nb8iP8XP7U",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 93 Dawns werin Gymraig Ysgol Gerdd Gaiman",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-30",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "AvuGLXqpIx0",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 73 - Escuela de Musica de Gaiman.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-28",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "BkhoBhTC4L8",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 49 - andres.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-28",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "CQN4crwCfes",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 3 Libre Soneto en la heladera - Natalia.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-29",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "CldKVb_hEnc",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 67 Coro Familiar - Cor Teulu Davies.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-29",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "DddanxaCjZg",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 32 - Recitacion - Julieta.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-29",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "GD0LMZPbZLI",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 80 Coro femenino - Sur Azul.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-28",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "HV3BbJY0JEI",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 33 Recitacion Libre Nanny Davies",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-26",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "Hb50PQOgqx4",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "ceremonia",
+"title": "Ceremonia de la Medalla de Plata Asociacion San David.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-26",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "HulMyNjPp38",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 78 Coro de familia Flia Mary a Daniel Evans",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-28",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "Ig5V1Mqc5BA",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 74 Coro Seion.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-29",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "J7xDNWD6XpU",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 32 - Recitacion - Nanny.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-29",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "Jg9zqpAgfhg",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 53 Solo femenino Silvia Paoloni",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-27",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "KtaR25DSBFU",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 48 - Meirion.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-26",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "LIuJemGisiw",
 "coleccion": "chubut",
 "fecha": {
@@ -2427,6 +3972,171 @@
 "title": "Eisteddfod del Chubut 2010 - Comp. Nº 91 Dawns Lawr y Canol - Gwanwyn Dimp Profiad.wmv",
 "channel": "Raul Horacio Comes Cutillo",
 "date": "2010-10-25",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "LWr2DL4IELw",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 51 Andres",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-31",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "MvmIGAhG3S4",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 86 Solo instrumento de viento Marcelo Raimundi",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-27",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "NlId1v3wBZk",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 56 Deuawd - Judith y Roberto.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-26",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "O3vvy9SwpGc",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 68 Coro de Capilla Capilla Tabernacl.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-28",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "OIVKLcpV91k",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 51 Catrin",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-31",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "OfVTZzR3Qyw",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 30 Recitacion en conjunto Genythodd Gaiman",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-27",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "P8hiURHVGHk",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 69 b Parti neo Gôr Cor Cymraeg Trelew",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-27",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "QDdWD71EMUw",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 93 Dawns werin Gymraig - Gwanwyn.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-30",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "QcAGizbWJrc",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 59 Caren y Sonia",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-26",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "R9nBWCMLvmY",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 34 Cuchara de madera Sion",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-30",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "REg_G0jfp4Q",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 49 - Roberto.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-28",
 "tipo": "video",
 "formato": "video"
 },
@@ -2446,6 +4156,276 @@
 "formato": "video"
 },
 {
+"id": "RjCX6fFmOAE",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 76 Coro Municipal de Trelew",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-31",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "Rkc4JAtQ3Po",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 29 Recitacion en conjunto.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-28",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "V1WAI7sBFGk",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 92 Dawns werin Gymreig Ysgol Gerdd Gaiman",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-27",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "VX9ZOIz3EIQ",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 56 Deuawd - Meiran ag Elgan.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-25",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "W6R8bOIhQzw",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 48 - Andres.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-26",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "WTK5uocHPqM",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 86 Jose Osvaldo",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-26",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "X92sdNrP4Hc",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 53 Solo femenino Silvia Baldor",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-27",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "Y7lps_-08kI",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 47 Solo Tenor Roberto",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-31",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "YBxyBuxdtM0",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 72 Conjunto hasta 20 integrantes - Coro Universitario de Trelew.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-28",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "YS_ROSq60wo",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 76 Coro Estable Municipal de Puerto Madrym",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-31",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "YX28FFZrcy8",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 74 Competencia Principal - Haleliwia - Ecuela de Musica de Gaiman.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-29",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "Yict6aWVndw",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 89 - Conjunto Instrumental - Orquesta de cuerdas Norberto Garcia.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-29",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "Z_GRBYKqeNw",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 67 Teulu Mery a Daniel Evans",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-30",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "Zm41g0IG7o8",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 65 Conjunto femenino Escuela de Musica de Gaiman",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-27",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "_rg76O7YFJQ",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 68 Coro de Capilla Capilla Bethel.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-28",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "a9nvkWxGDak",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 91 Dawns Lawr y Canol - Los Novatos.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-28",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "aXVzurA3Ack",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "ceremonia",
+"title": "Ceremonia del Sillon Bardico 1º parte.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-28",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "aqiVowhIDEM",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 52 Solo a eleccion con acompañamiento - Georgina.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-26",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "bITGVr2x12M",
 "coleccion": "chubut",
 "fecha": {
@@ -2457,6 +4437,606 @@
 "title": "Eisteddfod Chubut 2010 - APERTURA 1/3 - Gwanwyn & Esporádica Orchestra",
 "channel": "KBZAJAZZ",
 "date": "2010-10-24",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "cBduC2x4fQE",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 52 Solo a eleccion con acompañamiento Andres",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-26",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "cNg6q3ukKWA",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 80 Coro femenino - Coro del Terciario del Colegio Normal.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-28",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "clBYC-LBpQc",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 84 Coro de formacion libre - Blue Angels.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-28",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "cumdgt0ADRg",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 55 - Daniel Boonstra.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-30",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "dJpwJbw41JY",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "ceremonia",
+"title": "Ceremonia del Sillon Bardico 4º parte.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-29",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "dp4kKVC1Aac",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 60 Cuarteto Gaiman.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-29",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "e5vkRjuCYr0",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 72 Conjunto hasta 20 integrantes Coro del Terciario de la Escuela Normal",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-27",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "eptcViEVkFI",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 58 Cuarteto Gaiman.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-28",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "fVteuPWMbB4",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 79 Capilla Bethel",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-30",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "fWyJeqinkS8",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 76 Coro del Terciario del Colegio Normal",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-31",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "gE5Nl_q9X_M",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 89 - Conjunto Instrumental - Terciario del Colegio Normal de Mendoza.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-29",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "gaUnc-5PV0Y",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 27 Prif Adroddiad Gladys",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-11-02",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "iinN9eLUAr8",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 83 Coro Estable Municipal Puerto Madryn",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-31",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "j1uOhMIuyEg",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 84 Coro de formacion libre - Coro Municipal de Trelew.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-28",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "jbvfXVRLfJU",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 69 b Parti neo Gôr Parti Menter Bro Ogwr",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-27",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "jtuZ-wW6Zy4",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 93 Dawns werin Gymraig Valientes de la Esc Musica Gaiman",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-30",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "jy1VYARdw9g",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 79 Capilla Tabernacl",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-30",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "k6-v6sSMz40",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 36 Recitacion Wanda",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-31",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "kbSZ67h1V2k",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 69 b Parti neo Gôr Parti Urdd",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-27",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "kyyp11hW55k",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 69 Cân Actol - Cor Cymraeg ac Ysgol Yr Hendre.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-30",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "mWAzlkpLBDM",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "apertura Eisteddfod del Chubut 2010 - 2º parte.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-25",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "nIVWMOjV5bE",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 69 Coro Seion",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-26",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "o7IZ11AsKOI",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 91 Dawns Lawr y Canol - Los Balientes.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-28",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "okEY2whDZW0",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 76 Coro Seion",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-31",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "orLFiEzD4x8",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 76 Coro Universitario de Trelew",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-31",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "osKrL4X5HZo",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 28 Recitacion en gales Gladys",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-27",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "pNy29YHLTII",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 55 - Sonia.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-31",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "pV_KUquyZo4",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 93 Dawns werin Gymraig Tan Bach",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-30",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "qIynSof3U28",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 36 Recitacion Jorge",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-31",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "qfrEuOrtCvk",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 62 Dechreuwn oll - Cor Seion.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-31",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "rvHP7FzlSPc",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 30 Recitacion en conjunto Trevelin",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-27",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "s4DUExzVI6U",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 28 Recitacion en gales Judith",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-27",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "szicLkWob8U",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "ceremonia",
+"title": "Ceremonia del Sillon Bardico 3º parte.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-29",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "tsVsn06MSfc",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 90 Cuarteto Medina.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-29",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "uGSAMKzNyqw",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 83 Blue Angels",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-31",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "uN_r7Vy6lsY",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 35 Recitacion en castellano voz femenina Wanda",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-27",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "unTY21rjBWk",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 29 Recitacion en conjunto - Parti Trelew.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-28",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "v4PLpWlDxlQ",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Cierre Eisteddfod 2010",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-31",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "vpiVU_XQeUk",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 55 - Ramiro.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-30",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "vv8_DJbV5js",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 76 Coro Universitario Trelew",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-31",
 "tipo": "video",
 "formato": "video"
 },
@@ -2476,6 +5056,261 @@
 "formato": "video"
 },
 {
+"id": "vzyPGxdv1O4",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 53 Solo femenino Natalia Lavena",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-27",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "wEBHHdgsnuo",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 32 - Recitacion - Wanda.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-29",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "wXlib7KjwF4",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 50 Unawd Cerdd Dant - Billy.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-29",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "wqZDSYZgCCQ",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 91 Dawns Lawr y Canol - Valientes de la Escuela de Musica de Gaiman.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-28",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "wqx5c_J70Fs",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 57 Coro del Terciario de la Escuela Normal",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-27",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "wyvvuL_oT1M",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 69 - Criw yr Urdd.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-26",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "x-dodGEK8eI",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "fuera de competencia Coros de familia Evans Hughes",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-30",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "xx1-nE5PrkY",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 53 Solo femenino Marcia",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-27",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "yK5N44wJiMw",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 83 Coro del Terciario del Colegio Normal",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-31",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "yNDOWBCwL2A",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 69 - Escuela de Musica de Gaiman.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-26",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "yXGqimWlzug",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 28 Recitacion en gales Alwen",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-27",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "yvfgCIdBMEU",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "ceremonia",
+"title": "Ceremonia del Sillon Bardico 2º parte.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-29",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "zMJelGrNleg",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 35 Recitacion en castellano voz femenina Adriana",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-27",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "zW0i9ZMFe9c",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 34 Cuchara de madera Jorge",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-30",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "zaxlEZ630ys",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 84 Coro de formacion libre - Coro Terciario de la Escuela Normal de Mendoza.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-28",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "zfV3JAN4x-4",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 85 - Solo piano - Carlos Paredes.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-31",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "zq3pKwykidk",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 70 Conjunto vocal formacion libro - El rejunte.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-26",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "6TS4mAUxS0M",
 "coleccion": "chubut",
 "fecha": {
@@ -2487,6 +5322,66 @@
 "title": "[CH2011067] Cân Ysgafn: Escuela de Música de Gaiman II",
 "channel": "Eisteddfod del Chubut",
 "date": "2012-05-11",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "7SrwH6e4NSs",
+"coleccion": "chubut",
+"fecha": {
+"year": 2011,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp 46 Billy Hughes",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2011-11-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "7TWR8PbdSp0",
+"coleccion": "chubut",
+"fecha": {
+"year": 2011,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "comp 51 Pascualich",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2011-11-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "8SXD4-3i8nM",
+"coleccion": "chubut",
+"fecha": {
+"year": 2011,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Roberto Jones",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2011-11-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "8xzhSRhnLCY",
+"coleccion": "chubut",
+"fecha": {
+"year": 2011,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "comp 51 zampini",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2011-11-17",
 "tipo": "video",
 "formato": "video"
 },
@@ -2532,6 +5427,21 @@
 "title": "ECH2011 DVD5 3 COMP50 BILLYHUGHES",
 "channel": "Eisteddfod del Chubut",
 "date": "2012-05-24",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "Er_rLf7IrqE",
+"coleccion": "chubut",
+"fecha": {
+"year": 2011,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Caren Jones",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2011-11-17",
 "tipo": "video",
 "formato": "video"
 },
@@ -2671,6 +5581,21 @@
 "formato": "video"
 },
 {
+"id": "VyDc03lbrIA",
+"coleccion": "chubut",
+"fecha": {
+"year": 2011,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "comp 51 Roberto Jones",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2011-11-17",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "Yu4XUFWbJvY",
 "coleccion": "chubut",
 "fecha": {
@@ -2682,6 +5607,21 @@
 "title": "GORSEDD Y WLADFA 2011, 27 DE OCTUBRE 2.011, GAIMAN-CHUBUT",
 "channel": "PATAGONIALAND7W",
 "date": "2013-04-29",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "aexPJxZEd_k",
+"coleccion": "chubut",
+"fecha": {
+"year": 2011,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "comp 29 1",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2011-11-17",
 "tipo": "video",
 "formato": "video"
 },
@@ -2836,6 +5776,21 @@
 "formato": "video"
 },
 {
+"id": "q9YJ1aUgvxk",
+"coleccion": "chubut",
+"fecha": {
+"year": 2011,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "comp 29 2",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2011-11-17",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "s0EdT2sMV58",
 "coleccion": "chubut",
 "fecha": {
@@ -2892,6 +5847,36 @@
 "title": "ECH2011 DVD5 2 COMP28 CriwYrCwm",
 "channel": "Eisteddfod del Chubut",
 "date": "2012-05-11",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "v7KEeSNAqFQ",
+"coleccion": "chubut",
+"fecha": {
+"year": 2011,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "comp 48 Steffan Rhys Hughes",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2011-11-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "xLqXT-CAKK0",
+"coleccion": "chubut",
+"fecha": {
+"year": 2011,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "comp 48 Bethany Celyn",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2011-11-17",
 "tipo": "video",
 "formato": "video"
 },
@@ -20401,6 +23386,261 @@
 "formato": "video"
 },
 {
+"id": "-lcO6w5wy_8",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 243 - Gee Geffyl Bach - Abril.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "0OFw9h0eKzM",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 247 - Cyffyrddaist Yn Fy Nghalon - Julieta.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "0jgt2v5XO2M",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.215 Adrodd \"Ydy O'n Wir - Naara.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "0q9WAePVHYw",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.250 Solo de 2 a 3 años - 02.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "13VI7I66BPM",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 255 Guitarra de pan 03",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "1CrGy0n98js",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.275 Conjunto hasta 12 años - Canta el sol en los Mallines - Ysgol Yr Hendre.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-18",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "1E4TSyr4Few",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 249 Unawd - Cinthia.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-16",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "1O8uTq7m1s0",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. 251 Solo - Juanita la lombriz - Mateo.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-18",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "1Rw9ScvIuV4",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.286 Coro Mixto La palomita - Coro Juvenil de la Esc. de Comercio de Maipú.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-16",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "25Poi8ebcB4",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 292 - Guitarra libre - Gabriel.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "31ga9exIyRI",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.275 Conjunto hasta 12 años - Canta el sol en los Mallines - Colegio Camwy.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-18",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "3Z0R9nWqyOk",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. 248 Unawd - Cinthia.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-22",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "3c8UgmT9r5Q",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 247 - Cyffyrddaist Yn Fy Nghalon - Cinthia.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "3kbQHXON4bw",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. 298 \"A\" Parti Dawns Werin. Danza Galesa Primaria de 6 a 8 años Cyfri Saith - 02.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "3nlzPu8kIrw",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Recitacion - Hay un niño en la calle - Jeronimo.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-14",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "4aiGGZX73Cc",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. 251 Solo - Juanita la lombriz - Helen.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-18",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "4jGCSRMbZnU",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.242 Unawd - 03.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "55cN1yXbQ_w",
 "coleccion": "juventud",
 "fecha": {
@@ -20412,6 +23652,36 @@
 "title": "eisteddfod de la juventud 2010 viernes 282",
 "channel": "Daniel",
 "date": "2010-09-13",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "5MV-Tis8V7w",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.257 Solo - July.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-22",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "6K6_N9J_sdw",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.269 Parti hyd 10 oed - Symudiadau - Esc. De Musica de Trevelin.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
 "tipo": "video",
 "formato": "video"
 },
@@ -20431,6 +23701,111 @@
 "formato": "video"
 },
 {
+"id": "7Pi71AN9Jnk",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 285 - Coro Mixto Duerme negrito - Coro Juvenil de la Esc. de Comercio de Maipú.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-16",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "7tOwx_cZQgY",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 244 - Llinwiau'r R hydref - Martin.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "8IdMFoS6Pnw",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.217 Adrodd - Dynion Luwgar - Gareth.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "8rnoeaeWBmg",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.300 - Dawns Werin Agored --Danza Galesa Libre - Colegio Camwy.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-22",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "97Fqli8cYzg",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.258 - Rock Pop en castellano - Dario.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-16",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "9MTo-JAttHI",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.215 Adrodd \"Ydy O'n Wir - Bianca.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "9QIjucShUhQ",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.240 Unawd -Curo ar Y draws - Angela.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-18",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "9RGEoRRiLgQ",
 "coleccion": "juventud",
 "fecha": {
@@ -20442,6 +23817,51 @@
 "title": "2 coro escuela n 139 28 de julio",
 "channel": "Raul Horacio Comes Cutillo",
 "date": "2010-09-13",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "9t24ScYOHNE",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.242 Unawd - 01.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "AXRfzJ-aEog",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 255 - Guitarra de pan - 02.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "AaBTCI0prm4",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 218 - Y Baban - Martin.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
 "tipo": "video",
 "formato": "video"
 },
@@ -20476,6 +23896,201 @@
 "formato": "video"
 },
 {
+"id": "B8117dqFnDU",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.240 Unawd -Curo ar Y draws - Helen.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-18",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "BFR_OVrptr4",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.250 Solo de 2 a 3 años - 03.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "BUxIE2i3jZE",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.250 Solo de 2 a 3 años - 04.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "CCuVT5AGHio",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.230 Recitación - La cápsula del fusil - Gonzalo.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-16",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "CFjiF94_1AU",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 221 - Paid a Deud - Gonzalo.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "CJjnyLU4XgQ",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Recitacion - Hay un niño en la calle - Florencia.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-14",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "Ch0-1Ke9Gn8",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. 268 Ysgol Feithrin Dawns Sgwar - 03.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-18",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "DDl8OzjmynA",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. 252 Solo - Cinco ratoncitos - Helen.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-18",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "DVlEr_vpz1k",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.230 Recitación - La cápsula del fusil - Florencia.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-16",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "D_fo_Kdy3tw",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.241 Unawd - Hwyl wrth hwylio - Elin.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-18",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "DkcgBKItf9U",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 284 - El Aire - Escuela de Musica de Gaiman.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "DqdoRs54CwU",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. 252 Solo - Cinco ratoncitos - Irupe.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-18",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "DxZLxP5yUgA",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.233 Recitación - Dayana.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-22",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "ECOXTRATt_o",
 "coleccion": "juventud",
 "fecha": {
@@ -20491,6 +24106,111 @@
 "formato": "video"
 },
 {
+"id": "EaO1kP0BSbA",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.241 Unawd - Hwyl wrth hwylio - Marco.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-18",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "F-Q_7TAF5uw",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 232 - Como Tú - Dayana.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "FvnEI4OJMbk",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 292 - Guitarra libre - Florencia.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "GN8lgmjjOyg",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. 251 Solo - Juanita la lombriz - Capsiopea.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-18",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "GSq6vkVl1qk",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 260 - 02.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "H9TYcyNp9i0",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 289 - Piano - Axa.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "HJW2swbut_w",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "comp. Nº 266 Octeto - Escuela Musica de Gaiman.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-16",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "HSp9svi6nvo",
 "coleccion": "juventud",
 "fecha": {
@@ -20502,6 +24222,36 @@
 "title": "Ceremonia medalla de oro Eisteddfod de la Juventud 2010 01",
 "channel": "Raul Horacio Comes Cutillo",
 "date": "2010-09-20",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "HpBlww-Ym1k",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 273 Y Trydydd Dydd Escuela de Musica Femenino",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "IPtMrV1mxCg",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.250 Solo de 2 a 3 años - 01.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
 "tipo": "video",
 "formato": "video"
 },
@@ -20530,6 +24280,171 @@
 },
 "kind": "actuacion",
 "title": "Recitacion-Trinidad.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-14",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "IqQwuoDYOk8",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 218 - Y Baban - Maria.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "IuxylUbBXDs",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 273 Y Trydydd Dydd Escuela de Musica Masculino",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "JElZdWqBjKw",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 249 Unawd - Gonzalo.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-16",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "JhlTxzOpLBI",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 304 danza folklorica tradicional - A la huella-01.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-15",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "JpIut_Ja-Bk",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.275 Conjunto hasta 12 años - Canta el sol en los Mallines - 01.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-18",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "K2WKcNMttk4",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.225 Recitación Para 6 y 7 años - Barcos - Irupe.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "Kga2J3JDGP4",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.214 Adrodd - Enw - Helen.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "Ks5VjIptuHw",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 260 - 01.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "LRcx35V-MWc",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Recitacion-03.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-14",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "LS5zexsHz8Q",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 280 - Conjunto familiar - Los Primos.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "Lh2693yXE_g",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Recitacion - Hay un niño en la calle - Juliana.wmv",
 "channel": "Raul Horacio Comes Cutillo",
 "date": "2010-09-14",
 "tipo": "video",
@@ -20566,6 +24481,66 @@
 "formato": "video"
 },
 {
+"id": "Mfo_Iy6WKiE",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp 307 Danza Folclórica Argentina para conjunto Chacarera Taller Municipal de Danzas de Gaiman",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-22",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "NBH3rsJ_Fk8",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.239 Unawd - Yn Y Glaw - Melery Ap Iwan.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "NxaQPVbFfa8",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Coro Mixto Duerme negrito - Escuela de Musica de Gaiman.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-16",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "O-VOJTlAuAo",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 277 Dona Ubenza Coro Juvenil Esc Comercio de Maipu",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "OpxIkLTQt24",
 "coleccion": "juventud",
 "fecha": {
@@ -20596,6 +24571,21 @@
 "formato": "video"
 },
 {
+"id": "P9cnoEdfKTI",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. 274 Conjunto hasta 9 años - Taracataratata - Ysgol Yr Hendre.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "PW94rZPsHNE",
 "coleccion": "juventud",
 "fecha": {
@@ -20611,6 +24601,21 @@
 "formato": "video"
 },
 {
+"id": "PbkPFt7YvNk",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. 226 - Si no existieran los gatos -01.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-18",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "PmB5gOiIAL0",
 "coleccion": "juventud",
 "fecha": {
@@ -20622,6 +24627,21 @@
 "title": "Escuela Nº 100 de Gaiman.wmv",
 "channel": "Raul Horacio Comes Cutillo",
 "date": "2010-09-14",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "QLdRIHGDwto",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 244 - Llinwiau'r R hydref - Rocio.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
 "tipo": "video",
 "formato": "video"
 },
@@ -20656,6 +24676,51 @@
 "formato": "video"
 },
 {
+"id": "Rzs-lXcSfmY",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.214 Adrodd - Enw - Santino.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "SdmYkdH5t0k",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 249 Unawd - Lisa.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-16",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "T-L6NteIOIA",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.215 Adrodd \"Ydy O'n Wir - Lola.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "T1UQC6_YWB4",
 "coleccion": "juventud",
 "fecha": {
@@ -20686,6 +24751,21 @@
 "formato": "video"
 },
 {
+"id": "TAkPuhgI218",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. 252 Solo - Cinco ratoncitos - Sofia.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-18",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "TIPIg4Kpj5U",
 "coleccion": "juventud",
 "fecha": {
@@ -20697,6 +24777,21 @@
 "title": "eisteddfod de la juventud 2010 viernes 297",
 "channel": "Daniel",
 "date": "2010-09-13",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "T_4Toq57IpI",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. 226 - Si no existieran los gatos - Mayra.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-18",
 "tipo": "video",
 "formato": "video"
 },
@@ -20716,6 +24811,96 @@
 "formato": "video"
 },
 {
+"id": "Tdep7GGQGK0",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. 226 - Si no existieran los gatos - Gina.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-18",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "TxY0xuQYIm4",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.239 Unawd - Yn Y Glaw - Meleri.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "TxjLB1QamjY",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. 268 Ysgol Feithrin Dawns Sgwar - 02.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-18",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "U7aI5rng-8M",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.225 Recitación Para 6 y 7 años - Barcos - Hanna.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "U7yyeHXxvgY",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 303 - Danza Folclórica Argentina Tradicional - Escuela 55 de Treorcky.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "UHqjJvQ-nXU",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 287 - La Novicia Rebelde - Escuela de Musica de Gaiman.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "UR1TAfZxE80",
 "coleccion": "juventud",
 "fecha": {
@@ -20727,6 +24912,66 @@
 "title": "grupo hasta 6 integrantes - 04.wmv",
 "channel": "Raul Horacio Comes Cutillo",
 "date": "2010-09-14",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "US9ZKb9Oe0s",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. 296 Conj. Instrumental Mínimo 4 integrantes - Escuela Nº166 de Trevelin.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-16",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "UfeN-kX5ris",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 218 - Y Baban - Rocio.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "UgB2gK2S16g",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.300 - Dawns Werin Agored --Danza Galesa Libre - Tan Bach.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-22",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "UluoFwHUq-A",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 260 - 03.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
 "tipo": "video",
 "formato": "video"
 },
@@ -20757,6 +25002,111 @@
 "title": "solo intrumento de viento - Gonzalo Lizama.wmv",
 "channel": "Raul Horacio Comes Cutillo",
 "date": "2010-09-14",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "VOaJkvOjG74",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Danzas galesas - Comp 299 - Tan Bach.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-16",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "VcNcVqpLmK0",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 278 - Shosoloza - 01.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "VgdfYbPDjnk",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 244 - Llinwiau'r R hydref - Maria.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "Wrn0IkZnKuQ",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.297 Parti Dawns Werin Cymraeg hyd at 6 oed -.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "X09RGJQ1tjc",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.225 Recitación Para 6 y 7 años - Barcos - Lola.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "XGhBxP-V1RI",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. 226 - Si no existieran los gatos -02.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-18",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "Xe4v9dGbapU",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.223 - Cyd-adrodd - Grwp Un.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-22",
 "tipo": "video",
 "formato": "video"
 },
@@ -20806,6 +25156,96 @@
 "formato": "video"
 },
 {
+"id": "ZS97YABYAwY",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.223 - Cyd-adrodd - 02.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-22",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "ZcTIsixLxaE",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Danzas galesas - Comp 299 - Tan Bach 2.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-16",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "ZdyuYaAciS8",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.302 Danza Folclórica Argentina - Lara y Ezquierl.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-18",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "_5UU7fJp4ek",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. 274 Conjunto hasta 9 años TARACATARATATÁ.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-18",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "_9m7bQGY5MA",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 243 - Gee Geffyl Bach - Imanol.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "_JYYqFNmg8Y",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 259 - Solo libre - Juan Emilio.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-16",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "_ow5GYAoenI",
 "coleccion": "juventud",
 "fecha": {
@@ -20817,6 +25257,111 @@
 "title": "Recitacion-01.wmv",
 "channel": "Raul Horacio Comes Cutillo",
 "date": "2010-09-14",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "aKfP33tV8Ag",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.275 Conjunto hasta 12 años - Canta el sol en los Mallines - Taller del Inst. 805 de Tw.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "acknn7MQ5a8",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.239 Unawd - Yn Y Glaw - Jeremias.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "acsRxRN80Mg",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 304 danza folklorica tradicional - A la huella-02.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-15",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "anAoH3vuuPs",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.267 Doceto - Cancion con todos - Escuela de Musica de Gaiman.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-22",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "anoXdiLihvk",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.225 Recitación Para 6 y 7 años - Barcos - Ana Paula.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "aoUcfplgjLM",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.257 Solo - 01.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-22",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "b7OQY45-UWc",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.250 Solo hasta 4 años - 03.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
 "tipo": "video",
 "formato": "video"
 },
@@ -20836,6 +25381,81 @@
 "formato": "video"
 },
 {
+"id": "bmxAKgdHT8w",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.275 Conjunto hasta 12 años - Canta el sol en los Mallines - Escuela de musica de Gaiman.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "bqAKTAUPT1c",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 249 Unawd - Soraya.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-16",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "c28ggtf901A",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp 239 Unawd Yn Y Glaw Santino",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "cTWbd3_OIwM",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. 251 Solo - Juanita la lombriz - Ivan.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-18",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "cUvOejjDmBc",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "comp. Nº 301 Danza folklorica extranjera.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-16",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "cvOTZJUb9Ss",
 "coleccion": "juventud",
 "fecha": {
@@ -20847,6 +25467,21 @@
 "title": "eisteddfod de la juventud 2010 viernes 298",
 "channel": "Daniel",
 "date": "2010-09-13",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "d6tOuYYZrOI",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 303 - Danza Folclórica Argentina Tradicional - Taller Municipal de Gaiman.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
 "tipo": "video",
 "formato": "video"
 },
@@ -20866,6 +25501,51 @@
 "formato": "video"
 },
 {
+"id": "dSxbwhDJKNQ",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.215 Adrodd \"Ydy O'n Wir - Maite.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "ddglM1Mgnkw",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.257 Solo - Juan Emilio.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-22",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "dz59c883Ffc",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.241 Unawd - Hwyl wrth hwylio - Sofia.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-18",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "eAbcaLo68Vo",
 "coleccion": "juventud",
 "fecha": {
@@ -20877,6 +25557,36 @@
 "title": "eisteddfod de la juventud 2010 viernes 284",
 "channel": "Daniel",
 "date": "2010-09-13",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "eT7eaeJjc3I",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.214 Adrodd - Enw - Elias.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "eq2gy9TBN5U",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.242 Unawd - 02.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
 "tipo": "video",
 "formato": "video"
 },
@@ -20896,6 +25606,96 @@
 "formato": "video"
 },
 {
+"id": "ezzASQSDR6w",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.250 Solo hasta 4 años - 04.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "fb_o2p1lYwI",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 231 - Palma Sola - Dayana.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "fd8v58oW2fI",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. 283 Prif Gystadleuaeth - Escuela de Musica de Gaiman.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-22",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "fenDHkWdarY",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.250 Solo hasta 4 años - 02.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "fymXommypuk",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 221 - Paid a Deud - Virginia.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "gCtuQyYAoUA",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.217 Adrodd - Dynion Luwgar - Francis.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "gVGm7ivZbxc",
 "coleccion": "juventud",
 "fecha": {
@@ -20907,6 +25707,111 @@
 "title": "eisteddfod de la juventud 2010 viernes 293",
 "channel": "Daniel",
 "date": "2010-09-13",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "gqPOcopnwvs",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. 252 Solo - Cinco ratoncitos - Gaspar.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-18",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "guOccyykRhc",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.240 Unawd -Curo ar Y draws - Mateo.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-18",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "h5FbyEnczkE",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 232 - Como Tú - Camila.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "htW8PwHMqmk",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. 252 Solo - Cinco ratoncitos - Bianca.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-18",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "i-Cx1A1IUnc",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. 224 Recitación hasta 5 años - Saben - Tais.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "iF0LF5vQTMk",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.225 Recitación Para 6 y 7 años - Barcos - Cinthia.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "igISUjeg0jY",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 255 Guitarra de pan 05",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
 "tipo": "video",
 "formato": "video"
 },
@@ -20941,6 +25846,51 @@
 "formato": "video"
 },
 {
+"id": "j5z0rkxYeBI",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. 226 - Si no existieran los gatos -.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-18",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "jHQpY6FVkZg",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. 224 Recitación hasta 5 años - Saben - Jeremias.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "jN7Xfn8mc2s",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 249 Unawd - Ana Lyn.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-16",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "jNXFE-562HU",
 "coleccion": "juventud",
 "fecha": {
@@ -20952,6 +25902,111 @@
 "title": "Ceremonia medalla de oro Eisteddfod de la Juventud 2010 - 04.wmv",
 "channel": "Raul Horacio Comes Cutillo",
 "date": "2010-09-20",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "jYfGCd-NN94",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.258 - Rock Pop en castellano - Soraya.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-16",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "jec4vkipkXQ",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. 274 Conjunto hasta 9 años - Taracataratata - Esc. Música de Gaiman.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "jpM7uURVB9E",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. 248 Unawd - Soraya.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-22",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "k5ttokOinX0",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.269 Parti hyd 10 oed - Symudiadau - Ysgol yr Hendre.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "kJ9wpaOgHXk",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 259 - Solo libre - Cinthia.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-16",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "kKgKTp84vwk",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.214 Adrodd - Enw - Joaquin.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "kU9SiKOACxA",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 278 - Shosoloza - Escuela de Musica de Gaiman.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
 "tipo": "video",
 "formato": "video"
 },
@@ -21001,6 +26056,81 @@
 "formato": "video"
 },
 {
+"id": "l8fzdvZH_wk",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.286 Coro Mixto La palomita - Escuela de Música de Gaiman.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-16",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "m1hS-sBKOHw",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 243 - Gee Geffyl Bach - Agustina.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "mRfYIhv0QVM",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 284 - El Aire - Rawsonando.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "ma2QjLGAcUs",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 231 - Palma Sola - Cinthia.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "mqo9yGmmYgA",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 281 - Cymru'r Plant - Escuela de Musica de Gaiman.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "n51SMC1wtkA",
 "coleccion": "juventud",
 "fecha": {
@@ -21012,6 +26142,111 @@
 "title": "eisteddfod de la juventud 2010 viernes 292",
 "channel": "Daniel",
 "date": "2010-09-13",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "nla5uHlAOXI",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. 296 Conj. Instrumental Mínimo 4 integrantes - Escuela de Música de Gaiman.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-16",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "npmPpRL07qM",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.302 Danza Folclórica Argentina - Cinthia y Ezquierl.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "oWiSknwC_Qc",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.214 Adrodd - Enw - Ari.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "osfNJtlpFxQ",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.217 Adrodd - Dynion Luwgar - Eric.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "p9MEYIWsxrU",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. 224 Recitación hasta 5 años - Saben - María Paz.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "ppZRBpPPQzM",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 243 - Gee Geffyl Bach - Mrecedes.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "ppth3C5aEME",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.241 Unawd - Hwyl wrth hwylio - Maite.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-18",
 "tipo": "video",
 "formato": "video"
 },
@@ -21031,6 +26266,81 @@
 "formato": "video"
 },
 {
+"id": "qEfnfFlH0cU",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp 299 - Ysgol Gerdd Gaiman.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-16",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "qkgPQMVA6ZY",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.241 Unawd - Hwyl wrth hwylio - Maira.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-18",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "rCI1nXUmeiQ",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.239 Unawd - Yn Y Glaw - Kiara.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "rd04Cn9ZnyY",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.250 Solo hasta 4 años - 01.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "rkj504b5Tgo",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.217 Adrodd - Dynion Luwgar - Abril.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "rsf_BKSvBTg",
 "coleccion": "juventud",
 "fecha": {
@@ -21042,6 +26352,186 @@
 "title": "1-competencia-ysgol yr hendre.wmv",
 "channel": "Raul Horacio Comes Cutillo",
 "date": "2010-09-13",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "sQtKkC9YAI4",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. 222 Adrodd - Gonzalo.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-22",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "sVd1Pb5_88E",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. 224 Recitación hasta 5 años - Saben - Melery Ap Iwan.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "scQZnQErjaw",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 278 - Shosoloza - Rawsonando.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "smJjLdSHJCI",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 255 Guitarra de pan 04",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "sp_eXOwY93Q",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. 252 Solo - Cinco ratoncitos - Giuliana.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-18",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "v2Cu8xSg9y4",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.297 Parti Dawns Werin Cymraeg hyd at 6 oed - 02.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "v8ciip1HzFg",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.239 Unawd - Yn Y Glaw - Elias.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "vBbyKcY9ayU",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.288 Especial del Bicentenario para Coro de Nivel Inicial - Jardin Municipal Rawson.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "vkaqgjU-1j4",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 243 - Gee Geffyl Bach - Hevin.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "vm5Q0HOPS5A",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.269 Parti hyd 10 oed - Symudiadau - Ysgol Gerdd Gaiman.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "vxULYWDLTvY",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.276 Conjunto de voces iguales - Escuela de Musica de Gaiman",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-16",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "wB26fkDlX1E",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. 224 Recitación hasta 5 años - Saben - Kiara.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
 "tipo": "video",
 "formato": "video"
 },
@@ -21061,6 +26551,36 @@
 "formato": "video"
 },
 {
+"id": "wb3iew6V0Yk",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 278 - Shosoloza - Coro Juvenil de Mendoza.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "x0hNeYLZtuE",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 231 - Palma Sola - Juan Emilio.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "xElsvi9TGTU",
 "coleccion": "juventud",
 "fecha": {
@@ -21072,6 +26592,141 @@
 "title": "2 Recitados",
 "channel": "Raul Horacio Comes Cutillo",
 "date": "2010-09-14",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "xHvmMlpKZ9I",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Recitacion - Hay un niño en la calle - lisa.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-14",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "xJmhypAz79k",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.257 Solo - Cinthia.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-22",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "xbnNGCuP810",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 255 - Guitarra de pan - 01.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "xd0lxiFb3As",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 277 Dona Ubenza Colegio Camwy",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "xl_kqffID2U",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 221 - Paid a Deud - Bruno.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "yyF5vV3Ks-M",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.230 Recitación - La cápsula del fusil - Camila.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-16",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "z5RLa1K02RU",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. 298 \"A\" Parti Dawns Werin. Danza Galesa Primaria de 6 a 8 años \"Cyfri Saith - 01.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-17",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "zHDfjcWv2Y0",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp.276 Conjunto de voces iguales - Coro Juvenil de la Escuela de Comercio de Maipú",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-16",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "zMxTXNszVgQ",
+"coleccion": "juventud",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp Nº 277 Dona Ubenza Conjunto Trevelin",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-09-21",
 "tipo": "video",
 "formato": "video"
 },
@@ -25306,6 +30961,66 @@
 "formato": "video"
 },
 {
+"id": "4CNnMGGqBMo",
+"coleccion": "mimosa",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Coro Municipal de Pto Madryn Comp Nº 87",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-10",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "6BwW7DoSWa0",
+"coleccion": "mimosa",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Coro Municipal de Puerto Madryn Comp Nº 92",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-09",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "7vy9ui4SS9Q",
+"coleccion": "mimosa",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Inst 805 Puerto Madryn Comp Nº 98",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-05",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "GJJtJVbssWw",
+"coleccion": "mimosa",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Coro Municipal de Puerto Madryn Comp",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-10",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "UKkGWRChlMY",
 "coleccion": "mimosa",
 "fecha": {
@@ -25317,6 +31032,21 @@
 "title": "eisteddfod 09 coro masculino de madryn",
 "channel": "Daniel",
 "date": "2009-11-03",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "kfRbjYuryvk",
+"coleccion": "mimosa",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Coro mixto Pto Madryn Comp Nº 91",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-05",
 "tipo": "video",
 "formato": "video"
 },
@@ -25351,6 +31081,21 @@
 "formato": "video"
 },
 {
+"id": "0ojTRpg-DVY",
+"coleccion": "mimosa",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 77 - Lux Aeterna - Coro Estable P. Madryn.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-31",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "1d7tV50pE1E",
 "coleccion": "mimosa",
 "fecha": {
@@ -25377,6 +31122,21 @@
 "title": "Eisteddfod Puerto Madryn 2010 327",
 "channel": "Daniel",
 "date": "2010-08-20",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "5vFoGtJArlc",
+"coleccion": "mimosa",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 77 - Madre del Maiz - Coro Estable P. Madryn.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-31",
 "tipo": "video",
 "formato": "video"
 },
@@ -25617,6 +31377,21 @@
 "title": "Eisteddfod Puerto Madryn 2010 323",
 "channel": "Daniel",
 "date": "2010-08-20",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "nFoQa_Ts4b0",
+"coleccion": "mimosa",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 82 - Coro Estable Municipal de PUerto Madryn.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-31",
 "tipo": "video",
 "formato": "video"
 },
@@ -28321,6 +34096,51 @@
 "formato": "video"
 },
 {
+"id": "7R6Fi3JrX_Q",
+"coleccion": "trevelin",
+"fecha": {
+"year": 2011,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Gwanwyn Bach - Danza Aberdagledau.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2011-05-05",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "BR34kOKS9Tw",
+"coleccion": "trevelin",
+"fecha": {
+"year": 2011,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Danzas galesas infantiles.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2011-05-05",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "SmeAO6NnifU",
+"coleccion": "trevelin",
+"fecha": {
+"year": 2011,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Ysgol yr hendre - danzas 2.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2011-05-05",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "hDhIJBURt7Q",
 "coleccion": "trevelin",
 "fecha": {
@@ -28362,6 +34182,51 @@
 "title": "eisteddfod trevelin 2011 878",
 "channel": "Daniel",
 "date": "2011-05-02",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "r46IdGVyc9Y",
+"coleccion": "trevelin",
+"fecha": {
+"year": 2011,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Gwanwyn (danza Melin Crawia).wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2011-05-05",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "t2Tz4NXAOuY",
+"coleccion": "trevelin",
+"fecha": {
+"year": 2011,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Ysgol yr hendre - danzas.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2011-05-05",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "uubs9xz3DyM",
+"coleccion": "trevelin",
+"fecha": {
+"year": 2011,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Danzas.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2011-05-05",
 "tipo": "video",
 "formato": "video"
 },

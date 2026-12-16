@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T16:04:37+00:00",
+ "generated": "2026-12-16T11:17:22+00:00",
  "items": [
   {
    "id": "84b01d326cbc",
@@ -7195,6 +7195,3401 @@
    "page_size": [
     960,
     720
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "5e5343f1a88d",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01156",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01156.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "5e5343f1a88d/thumb.webp",
+   "page_paths": [
+    "5e5343f1a88d/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "a957b90e9858",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01158",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01158.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "a957b90e9858/thumb.webp",
+   "page_paths": [
+    "a957b90e9858/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "1b893754e087",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01160",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01160.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "1b893754e087/thumb.webp",
+   "page_paths": [
+    "1b893754e087/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "b8856bba50f1",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01162",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01162.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "b8856bba50f1/thumb.webp",
+   "page_paths": [
+    "b8856bba50f1/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "526f622f772e",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01163",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01163.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "526f622f772e/thumb.webp",
+   "page_paths": [
+    "526f622f772e/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "ccae5934b31e",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01165",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01165.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "ccae5934b31e/thumb.webp",
+   "page_paths": [
+    "ccae5934b31e/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "c2616c047620",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01166",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01166.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "c2616c047620/thumb.webp",
+   "page_paths": [
+    "c2616c047620/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "f6e22cfad052",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01167",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01167.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "f6e22cfad052/thumb.webp",
+   "page_paths": [
+    "f6e22cfad052/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "626768f8ab74",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01168",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01168.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "626768f8ab74/thumb.webp",
+   "page_paths": [
+    "626768f8ab74/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "49b749915bea",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01169",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01169.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "49b749915bea/thumb.webp",
+   "page_paths": [
+    "49b749915bea/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "2db8da203842",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01170",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01170.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "2db8da203842/thumb.webp",
+   "page_paths": [
+    "2db8da203842/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "0b3569335ede",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01171",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01171.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "0b3569335ede/thumb.webp",
+   "page_paths": [
+    "0b3569335ede/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "0abbf2b21ee4",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01172",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01172.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "0abbf2b21ee4/thumb.webp",
+   "page_paths": [
+    "0abbf2b21ee4/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "a4c21229d561",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01173",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01173.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "a4c21229d561/thumb.webp",
+   "page_paths": [
+    "a4c21229d561/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "95ed1c960a55",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01174",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01174.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "95ed1c960a55/thumb.webp",
+   "page_paths": [
+    "95ed1c960a55/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "6a42a18bf7b1",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01175",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01175.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "6a42a18bf7b1/thumb.webp",
+   "page_paths": [
+    "6a42a18bf7b1/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "66482dc12515",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01176",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01176.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "66482dc12515/thumb.webp",
+   "page_paths": [
+    "66482dc12515/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "9731cb55ed6c",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01178",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01178.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "9731cb55ed6c/thumb.webp",
+   "page_paths": [
+    "9731cb55ed6c/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "0995149e0373",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01179",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01179.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "0995149e0373/thumb.webp",
+   "page_paths": [
+    "0995149e0373/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "61afb6037c9a",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01181",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01181.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "61afb6037c9a/thumb.webp",
+   "page_paths": [
+    "61afb6037c9a/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "386e9d3c5ea2",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01182",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01182.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "386e9d3c5ea2/thumb.webp",
+   "page_paths": [
+    "386e9d3c5ea2/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "a6824005a5f7",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01183",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01183.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "a6824005a5f7/thumb.webp",
+   "page_paths": [
+    "a6824005a5f7/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "a47d34b7df16",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01184",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01184.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "a47d34b7df16/thumb.webp",
+   "page_paths": [
+    "a47d34b7df16/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "2a009d6911b8",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01185",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01185.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "2a009d6911b8/thumb.webp",
+   "page_paths": [
+    "2a009d6911b8/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "aade5b64dc02",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01187",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01187.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "aade5b64dc02/thumb.webp",
+   "page_paths": [
+    "aade5b64dc02/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "4b8d2735ea6d",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01189",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01189.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "4b8d2735ea6d/thumb.webp",
+   "page_paths": [
+    "4b8d2735ea6d/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "9c5889021cd8",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01190",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01190.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "9c5889021cd8/thumb.webp",
+   "page_paths": [
+    "9c5889021cd8/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "d5cd02d4b312",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01194",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01194.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "d5cd02d4b312/thumb.webp",
+   "page_paths": [
+    "d5cd02d4b312/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "987eddeae7a7",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01196",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01196.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "987eddeae7a7/thumb.webp",
+   "page_paths": [
+    "987eddeae7a7/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "c002fb79853e",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01197",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01197.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "c002fb79853e/thumb.webp",
+   "page_paths": [
+    "c002fb79853e/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "d7edcf72078d",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01198",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01198.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "d7edcf72078d/thumb.webp",
+   "page_paths": [
+    "d7edcf72078d/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "7dc3f149f3fb",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01199",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01199.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "7dc3f149f3fb/thumb.webp",
+   "page_paths": [
+    "7dc3f149f3fb/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "f158da737112",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01200",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01200.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "f158da737112/thumb.webp",
+   "page_paths": [
+    "f158da737112/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "91f9cf5b8ba2",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01202",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01202.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "91f9cf5b8ba2/thumb.webp",
+   "page_paths": [
+    "91f9cf5b8ba2/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "4e0edfcae0b2",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01203",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01203.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "4e0edfcae0b2/thumb.webp",
+   "page_paths": [
+    "4e0edfcae0b2/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "a2eeec4f7d95",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01204",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01204.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "a2eeec4f7d95/thumb.webp",
+   "page_paths": [
+    "a2eeec4f7d95/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "db2ef5a16812",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01205",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01205.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "db2ef5a16812/thumb.webp",
+   "page_paths": [
+    "db2ef5a16812/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "6b8f5fa7e5ea",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01206",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01206.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "6b8f5fa7e5ea/thumb.webp",
+   "page_paths": [
+    "6b8f5fa7e5ea/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "56cddaffe415",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01207",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01207.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "56cddaffe415/thumb.webp",
+   "page_paths": [
+    "56cddaffe415/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "49f099a3c5ff",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01209",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01209.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "49f099a3c5ff/thumb.webp",
+   "page_paths": [
+    "49f099a3c5ff/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "143ff8e5637a",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01210",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01210.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "143ff8e5637a/thumb.webp",
+   "page_paths": [
+    "143ff8e5637a/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "c13ca44eb267",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01211",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01211.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "c13ca44eb267/thumb.webp",
+   "page_paths": [
+    "c13ca44eb267/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "11e1680c656a",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01214",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01214.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "11e1680c656a/thumb.webp",
+   "page_paths": [
+    "11e1680c656a/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "f7f20dab3299",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01215",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01215.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "f7f20dab3299/thumb.webp",
+   "page_paths": [
+    "f7f20dab3299/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "43b76c69e4a4",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01216",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01216.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "43b76c69e4a4/thumb.webp",
+   "page_paths": [
+    "43b76c69e4a4/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "888d1ba09a9f",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01218",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01218.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "888d1ba09a9f/thumb.webp",
+   "page_paths": [
+    "888d1ba09a9f/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "0ee87f0e86d2",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01219",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01219.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "0ee87f0e86d2/thumb.webp",
+   "page_paths": [
+    "0ee87f0e86d2/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "212f83c33914",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01220",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01220.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "212f83c33914/thumb.webp",
+   "page_paths": [
+    "212f83c33914/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "051d94ebdacc",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01221",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01221.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "051d94ebdacc/thumb.webp",
+   "page_paths": [
+    "051d94ebdacc/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "8995a0df3c1c",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01222",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01222.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "8995a0df3c1c/thumb.webp",
+   "page_paths": [
+    "8995a0df3c1c/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "ab1ff355aaff",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01224",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01224.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "ab1ff355aaff/thumb.webp",
+   "page_paths": [
+    "ab1ff355aaff/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "2618dbe32d45",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01225",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01225.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "2618dbe32d45/thumb.webp",
+   "page_paths": [
+    "2618dbe32d45/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "e9cc588bdcfd",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01226",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01226.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "e9cc588bdcfd/thumb.webp",
+   "page_paths": [
+    "e9cc588bdcfd/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "9bb39206a253",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01227",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01227.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "9bb39206a253/thumb.webp",
+   "page_paths": [
+    "9bb39206a253/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "ef272ca13b3d",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01228",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01228.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "ef272ca13b3d/thumb.webp",
+   "page_paths": [
+    "ef272ca13b3d/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "82c4caabab10",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01230",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01230.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "82c4caabab10/thumb.webp",
+   "page_paths": [
+    "82c4caabab10/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "d64b7b3c2f18",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01231",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01231.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "d64b7b3c2f18/thumb.webp",
+   "page_paths": [
+    "d64b7b3c2f18/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "b575e82f0945",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01232",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01232.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "b575e82f0945/thumb.webp",
+   "page_paths": [
+    "b575e82f0945/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "9519d2f9aa79",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01233",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01233.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "9519d2f9aa79/thumb.webp",
+   "page_paths": [
+    "9519d2f9aa79/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "14bd435c094d",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01235",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01235.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "14bd435c094d/thumb.webp",
+   "page_paths": [
+    "14bd435c094d/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "eea1b5a4c88d",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01236",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01236.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "eea1b5a4c88d/thumb.webp",
+   "page_paths": [
+    "eea1b5a4c88d/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "2c13a7043655",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01237",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01237.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "2c13a7043655/thumb.webp",
+   "page_paths": [
+    "2c13a7043655/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "d108a8c2eb7e",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01238",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01238.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "d108a8c2eb7e/thumb.webp",
+   "page_paths": [
+    "d108a8c2eb7e/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "1f0100780ca3",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01239",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01239.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "1f0100780ca3/thumb.webp",
+   "page_paths": [
+    "1f0100780ca3/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "2a2451ce9e2b",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01240",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01240.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "2a2451ce9e2b/thumb.webp",
+   "page_paths": [
+    "2a2451ce9e2b/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "bebdc5547560",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01241",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01241.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "bebdc5547560/thumb.webp",
+   "page_paths": [
+    "bebdc5547560/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "3ccd261bca1a",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01242",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01242.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "3ccd261bca1a/thumb.webp",
+   "page_paths": [
+    "3ccd261bca1a/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "f32c18250fa9",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01243",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01243.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "f32c18250fa9/thumb.webp",
+   "page_paths": [
+    "f32c18250fa9/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "8db76faaf04d",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01244",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01244.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "8db76faaf04d/thumb.webp",
+   "page_paths": [
+    "8db76faaf04d/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "8336d7cbf5ca",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01246",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01246.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "8336d7cbf5ca/thumb.webp",
+   "page_paths": [
+    "8336d7cbf5ca/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "0147778d9d19",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01247",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01247.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "0147778d9d19/thumb.webp",
+   "page_paths": [
+    "0147778d9d19/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "96dcdd3cd7cf",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01249",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01249.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "96dcdd3cd7cf/thumb.webp",
+   "page_paths": [
+    "96dcdd3cd7cf/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "4a9974ec9d48",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01250",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01250.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "4a9974ec9d48/thumb.webp",
+   "page_paths": [
+    "4a9974ec9d48/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "f5021fab1344",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01251",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01251.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "f5021fab1344/thumb.webp",
+   "page_paths": [
+    "f5021fab1344/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "731afe13da26",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01253",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01253.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "731afe13da26/thumb.webp",
+   "page_paths": [
+    "731afe13da26/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "549f72367b8d",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01255",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01255.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "549f72367b8d/thumb.webp",
+   "page_paths": [
+    "549f72367b8d/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "24b120d2aebe",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01256",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01256.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "24b120d2aebe/thumb.webp",
+   "page_paths": [
+    "24b120d2aebe/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "494c1c693804",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01257",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01257.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "494c1c693804/thumb.webp",
+   "page_paths": [
+    "494c1c693804/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "736aa3a52480",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01258",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01258.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "736aa3a52480/thumb.webp",
+   "page_paths": [
+    "736aa3a52480/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "bd39d715ec84",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01259",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01259.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "bd39d715ec84/thumb.webp",
+   "page_paths": [
+    "bd39d715ec84/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "2f4d9b23d88b",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01260",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01260.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "2f4d9b23d88b/thumb.webp",
+   "page_paths": [
+    "2f4d9b23d88b/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "3c1e5bb636ac",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01261",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01261.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "3c1e5bb636ac/thumb.webp",
+   "page_paths": [
+    "3c1e5bb636ac/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "db6bf5cd322b",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01262",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01262.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "db6bf5cd322b/thumb.webp",
+   "page_paths": [
+    "db6bf5cd322b/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "231431f5f0b8",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01263",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01263.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "231431f5f0b8/thumb.webp",
+   "page_paths": [
+    "231431f5f0b8/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "b2640882e2c7",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01267",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01267.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "b2640882e2c7/thumb.webp",
+   "page_paths": [
+    "b2640882e2c7/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "62e84f68444a",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01268",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01268.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "62e84f68444a/thumb.webp",
+   "page_paths": [
+    "62e84f68444a/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "41681792b654",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01269",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01269.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "41681792b654/thumb.webp",
+   "page_paths": [
+    "41681792b654/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "831de4b125c9",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01271",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01271.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "831de4b125c9/thumb.webp",
+   "page_paths": [
+    "831de4b125c9/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "51ea0eed7c9f",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01272",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01272.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "51ea0eed7c9f/thumb.webp",
+   "page_paths": [
+    "51ea0eed7c9f/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "9c5b7d6754cb",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01273",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01273.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "9c5b7d6754cb/thumb.webp",
+   "page_paths": [
+    "9c5b7d6754cb/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "bf3a0fc54906",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01274",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01274.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "bf3a0fc54906/thumb.webp",
+   "page_paths": [
+    "bf3a0fc54906/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "3600d9e65883",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01275",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01275.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "3600d9e65883/thumb.webp",
+   "page_paths": [
+    "3600d9e65883/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "dded39f7f16a",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01276",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01276.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "dded39f7f16a/thumb.webp",
+   "page_paths": [
+    "dded39f7f16a/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "e82981e5907b",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01277",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01277.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "e82981e5907b/thumb.webp",
+   "page_paths": [
+    "e82981e5907b/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "5cb0f03e93c9",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01278",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01278.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "5cb0f03e93c9/thumb.webp",
+   "page_paths": [
+    "5cb0f03e93c9/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "637c0e3127c0",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01279",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01279.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "637c0e3127c0/thumb.webp",
+   "page_paths": [
+    "637c0e3127c0/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "04e190a98706",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 2006,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "DSC01280",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/2006/Fotos/raul_comes/DSC01280.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Aporte de Raúl Horacio Comes (carpeta de Google Drive «Kevin+Raul», compartida con el mantenedor)",
+   "retrieved": "2026-12-16",
+   "note_public": "",
+   "rights": "© Raúl Horacio Comes; reproducida con permiso del autor",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "04e190a98706/thumb.webp",
+   "page_paths": [
+    "04e190a98706/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    900
    ],
    "text_excerpt": null,
    "table": null

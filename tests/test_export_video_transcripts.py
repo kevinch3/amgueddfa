@@ -586,3 +586,19 @@ def test_export_reads_the_contributions_file_age_when_there_is_no_stamp(tmp_path
     assert f"data/approved is 30 h old: {STALE}" in capsys.readouterr().out
     export(b, vids, tmp_path / "out", recon=recon, approved=tmp_path / "missing.json")  # no data at all: nothing to say
     assert STALE not in capsys.readouterr().out
+
+
+def test_export_finds_self_hosted_videos_in_propios(tmp_path):
+    b = tmp_path / "backup"
+    (b / "videos").mkdir(parents=True)
+    (b / "INDEX.tsv").write_text("id\tfile\n", encoding="utf-8")
+    d = b / "propios/0123456789ab"
+    d.mkdir(parents=True)
+    (d / "0123456789ab.mp4").write_bytes(b"")
+    (d / "0123456789ab.whisper.json").write_text(json.dumps({"language": "es", "segments": WHISPER_SEGS}), encoding="utf-8")
+    (b / "propios/INDEX.tsv").write_text("id\tfile\tfestival\tyear\n0123456789ab\t0123456789ab/0123456789ab.mp4\tEisteddfod_del_Chubut\t2006\n",
+                                         encoding="utf-8")
+    out = tmp_path / "out"
+    r = export(b, [{"id": "0123456789ab", "coleccion": "chubut"}], out)
+    assert r["written"] == 1 and r["removed"] == 0
+    assert json.loads((out / "0123456789ab.json").read_text())["src"] == "whisper"

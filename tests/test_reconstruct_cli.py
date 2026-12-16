@@ -312,3 +312,16 @@ def test_dry_run_counts_unsafe_legacy_replies_as_to_ask(tmp_path):
     assert not would_reuse(cache, w)
     (cache / f"{w.legacy}.json").write_text('{"lines": []}', encoding="utf-8")
     assert would_reuse(cache, w) and not (cache / f"{w.hash}.json").exists()
+
+
+def test_a_self_hosted_video_is_found_in_propios(tmp_path):
+    repo, backup, video = _setup(tmp_path)
+    # Move the clip from videos/ to propios/<id>/, listed in propios/INDEX.tsv only.
+    (backup / "INDEX.tsv").write_text("id\tfile\n", encoding="utf-8")
+    d = backup / "propios/vid"
+    d.mkdir(parents=True)
+    for suffix in (".es-orig.vtt", ".info.json"):
+        (d / f"vid{suffix}").write_bytes((backup / f"videos/x/clip_vid{suffix}").read_bytes())
+    (backup / "propios/INDEX.tsv").write_text("id\tfile\tfestival\tyear\nvid\tvid/vid.mp4\tEisteddfod_del_Chubut\t2025\n", encoding="utf-8")
+    out = reconstruct_video(repo, backup, video, ask=echo_model([]), replies=tmp_path / "replies")
+    assert out is not None and out["src"] == "reconstruida"

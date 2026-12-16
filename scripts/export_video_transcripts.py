@@ -25,6 +25,7 @@ import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 
+from scripts.backup.propios import backup_stems
 from scripts.align_lyrics import LETRAS, apply as apply_lyrics, credit, spans_for
 from scripts.colecciones import VIDEO_TEXT
 from scripts.video_corrections import apply_corrections
@@ -503,13 +504,12 @@ def export(backup: Path, videos: list[dict], out: Path = OUT, words: set[str] | 
     corrections = approved_corrections(approved)
     sin_anclar_total = 0
     wanted = {v["id"] for v in videos if v["coleccion"] in FESTIVALS}
-    with (backup / "INDEX.tsv").open(newline="", encoding="utf-8") as f:
-        files = {r["id"]: r["file"] for r in csv.DictReader(f, delimiter="\t") if r.get("file")}
+    stems = backup_stems(backup)  # YouTube videos (INDEX.tsv) and self-hosted ones (propios/INDEX.tsv)
     out.mkdir(parents=True, exist_ok=True)
     written = set()
     counts = {"subida": 0, "youtube": 0, "whisper": 0}
     for vid in sorted(wanted):
-        if vid not in files:
+        if vid not in stems:
             continue
         rec = recon / f"{vid}.json"
         if rec.exists():
@@ -546,7 +546,7 @@ def export(backup: Path, videos: list[dict], out: Path = OUT, words: set[str] | 
             written.add(vid)
             counts["reconstruida"] = counts.get("reconstruida", 0) + 1
             continue
-        t = pick((backup / "videos" / files[vid]).with_suffix(""))
+        t = pick(stems[vid])
         if not t or not t["seg"] or (words is not None and not useful(t, words)):
             continue
         if words is not None:

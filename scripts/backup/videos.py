@@ -117,6 +117,8 @@ def merge(*lists: list[Video]) -> dict[str, Video]:
 def from_site(data: dict) -> list[Video]:
     out = []
     for x in data.get('videos', []):
+        if x.get('src'):
+            continue  # self-hosted (on R2, backed up under propios/): not a YouTube video
         out.append(Video(x['id'], FOLDERS.get(x.get('festival', ''), x.get('festival') or 'otros'), x.get('year'),
                          x.get('kind', ''), x.get('title', ''), x.get('channel', ''), {'site'}))
     return out

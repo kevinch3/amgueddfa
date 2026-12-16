@@ -25,6 +25,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Callable
 
+from scripts.backup.propios import backup_stems
 from scripts.align_lyrics import lyric_info, parse_letra, spans_for
 from scripts.export_video_transcripts import DEFAULT_BACKUP, FESTIVALS, fix_eisteddfod, spanish_words
 from scripts.reconstruct.checker import check_window
@@ -43,9 +44,9 @@ class TooManyErrors(Exception):
     """Claude failed this many windows in a row (usage limit, outage): stop instead of burning the run."""
 
 
-def _backup_files(backup: Path) -> dict[str, str]:
-    with (backup / "INDEX.tsv").open(newline="", encoding="utf-8") as f:
-        return {r["id"]: r["file"] for r in csv.DictReader(f, delimiter="\t") if r.get("file")}
+def _backup_files(backup: Path) -> dict[str, Path]:
+    """Each backed-up video's stem (path without suffix), YouTube and self-hosted (scripts/backup/propios.py)."""
+    return backup_stems(backup)
 
 
 def _fallback(w, fix_text: Callable[[str], str], mezcla: bool = False) -> list:
@@ -216,7 +217,7 @@ def reconstruct_video(repo: Path, backup: Path, video: dict, ask=ask_claude, rep
     files = files if files is not None else _backup_files(backup)
     if video["id"] not in files:
         return None
-    stem = (backup / "videos" / files[video["id"]]).with_suffix("")
+    stem = files[video["id"]]
     if not in_scope(repo, video, stem):
         return None
     letras = repo / "data" / "letras"
@@ -316,7 +317,7 @@ def main() -> int:
     if not (backup / "INDEX.tsv").exists():
         sys.exit(f"{backup}: no INDEX.tsv (backup disk not mounted?)")
     files = _backup_files(backup)
-    stem_of = lambda v: (backup / "videos" / files[v["id"]]).with_suffix("") if v["id"] in files else None
+    stem_of = lambda v: files.get(v["id"])
     videos = [v for v in json.loads((REPO / "src/data/videos.json").read_text(encoding="utf-8"))["videos"]
               if in_scope(REPO, v, stem_of(v))]
     wanted = set(a.ids or []) | (set(Path(a.ids_file).read_text().split()) if a.ids_file else set())
@@ -329,7 +330,7 @@ def main() -> int:
         for v in videos:
             if v["id"] not in files:
                 continue
-            stem = (backup / "videos" / files[v["id"]]).with_suffix("")
+            stem = files[v["id"]]
             lines = load_sources(stem, v["id"], REPO / "data" / "letras")
             if not lines:
                 continue
@@ -346,7 +347,7 @@ def main() -> int:
         for v in videos:
             if v["id"] not in files:
                 continue
-            stem = (backup / "videos" / files[v["id"]]).with_suffix("")
+            stem = files[v["id"]]
             lines = load_sources(stem, v["id"], REPO / "data" / "letras")
             if not lines:
                 continue

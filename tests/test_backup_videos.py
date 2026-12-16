@@ -259,3 +259,11 @@ def test_import_mezcla_skips_incomplete_ids(tmp_path, capsys):
     assert cmd_import_mezcla(root, src) == 0
     assert "imported 0 " in capsys.readouterr().out
     assert not list((root / "videos/C/2025").glob("*.cy-palabras.json"))
+
+
+def test_from_site_leaves_out_self_hosted_videos():
+    # They are not on YouTube: the backup must never ask YouTube about them or mark them gone.
+    vids = from_site({'videos': [{'id': 'AAAAAAAAAAA', 'kind': 'actuacion', 'title': 't', 'channel': 'c'},
+                                 {'id': '0123456789ab', 'kind': 'actuacion', 'title': 'o', 'channel': 'R',
+                                  'src': {'tipo': 'propio', 'duracion': 60}}]})
+    assert [v.id for v in vids] == ['AAAAAAAAAAA']

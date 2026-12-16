@@ -64,7 +64,7 @@ import type { Cambio } from '../lib/video-corrections';
 import type { DiffPart } from '../lib/word-diff';
 import { listMensajes, marcarMensaje, paginaSegura, type Mensaje } from '../lib/mensajes';
 import { getClient } from '../lib/supabase';
-import { videoThumb, videoUrl } from '../lib/videos';
+import { videoThumb, videoTimeLink, videoUrl } from '../lib/videos';
 import { el, gate, loginHref } from './ui';
 
 type Restricted = { id: string; title: string; coleccion: string; year: number | null; tipo: string; thumb: string | null; page_paths: string[] };
@@ -219,7 +219,7 @@ function videoChanges(c: Pending, onChange: () => void): { box: HTMLElement; kep
   const first = cambios.find(isCambio);
   const head = el('p');
   const title = String(v.title || id);
-  head.append(id && first ? el('a', { href: videoUrl(id) + `&t=${Math.floor(first.t)}s`, target: '_blank', rel: 'noopener noreferrer' }, title) : title);
+  head.append(id && first ? el('a', { href: videoTimeLink(id, first.t), target: '_blank', rel: 'noopener noreferrer' }, title) : title);
   box.append(head, el('p', { class: 'muted small' }, t('admin.video.cambios', { n: cambios.length - unreadable(cambios) })));
   const note = unreadableNote(cambios);
   if (note) box.append(note);

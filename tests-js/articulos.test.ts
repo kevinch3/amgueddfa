@@ -19,6 +19,7 @@ describe('articulos: shortcodes and rendering', () => {
   it('parseShortcode shapes', () => {
     expect(parseShortcode('item:aaaaaaaaaaaa')).toEqual({ kind: 'item', id: 'aaaaaaaaaaaa' });
     expect(parseShortcode('video:dQw4w9WgXcQ@12:30')).toEqual({ kind: 'video', id: 'dQw4w9WgXcQ', start: 750 });
+    expect(parseShortcode('video:0123456789ab@1:35')).toEqual({ kind: 'video', id: '0123456789ab', start: 95 });
     expect(parseShortcode('fuente:https://bbc.co.uk/x | Documental BBC (1957)')).toEqual({ kind: 'fuente', url: 'https://bbc.co.uk/x', desc: 'Documental BBC (1957)' });
     expect(parseShortcode('edicion:chubut/1954')).toEqual({ kind: 'edicion', coleccion: 'chubut', year: 1954 });
     expect(parseShortcode('foto:x')).toBeNull();

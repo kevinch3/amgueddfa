@@ -61,7 +61,7 @@ export function parseShortcode(inner: string): Shortcode | null {
   const [, kind, rest] = m;
   if (kind === 'item') return /^[0-9a-f]{12}$/.test(rest) ? { kind, id: rest } : null;
   if (kind === 'video') {
-    const v = /^([A-Za-z0-9_-]{11})(?:@(.+))?$/.exec(rest);
+    const v = /^([A-Za-z0-9_-]{11}|[0-9a-f]{12})(?:@(.+))?$/.exec(rest); // YouTube, or self-hosted
     if (!v) return null;
     return { kind, id: v[1], start: v[2] === undefined ? 0 : parseTime(v[2]) };
   }

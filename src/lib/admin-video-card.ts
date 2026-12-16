@@ -1,3 +1,4 @@
+import { videoTimeLink } from './videos';
 // The review card of a video_text contribution as plain data: the DOM layer only draws it.
 import { t } from './i18n';
 import { idiomaCambio, type Idioma } from './transcript-draft';
@@ -22,7 +23,7 @@ export type VideoCardRow = {
   stale: boolean;
 };
 
-export const timeLink = (id: string, t: number): string => `https://www.youtube.com/watch?v=${id}&t=${Math.floor(t)}s`;
+export const timeLink = (id: string, t: number): string => videoTimeLink(id, t);
 
 const optional = (v: unknown, ok: (v: unknown) => boolean) => v === undefined || ok(v);
 const isString = (v: unknown) => typeof v === 'string';

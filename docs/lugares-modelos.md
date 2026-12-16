@@ -1,0 +1,225 @@
+# Lugares: how the 3D models are built and improved
+
+The Lugares section (`/lugares/`) shows each chapel, cemetery and well-known site of the Welsh
+circuit as a small 3D view. This page says how a model is made, how one is improved, and what
+the work has taught so far. Why the section exists and what it must not become are in the two
+designs: `docs/superpowers/specs/2026-12-14-lugares-design.md` and
+`docs/superpowers/specs/2026-12-14-lugares-mapa-design.md`. The procedure to follow while working
+is the skill `.claude/skills/lugares-models/`; this page is the explanation behind it.
+
+The footnote marks point to the recommendations at the foot of the page.
+
+## What a model is
+
+A model is a drawing, not a survey. It is built in code from simple shapes with ink outlines on a
+paper-coloured ground, so that nobody takes it for a photograph. Three things follow:
+
+- **Every shape has a source, or says it has none.** Outlines and roads come from OpenStreetMap,
+  heights of the ground from open elevation data, the look of a front from a credited open photo.
+  Whatever is placed by eye says «ubicación aproximada» in the place's own text; trees and shrubs
+  are called «ilustrativos».
+- **A fact with no open source stays out.** No guessed dates, congregations or dimensions.
+- **Each place is its own file.** One engine, one data list, one scene file per place.
+
+## Where things are
+
+| What | Where |
+|---|---|
+| The list of places (name, position, summary, sources, `vista3d`) | `src/data/lugares.json`, checked by `validar` in `src/lib/lugares/index.ts` |
+| The engine: scene, materials and the basic helpers every scene gets as `c` (`outlined`, `opening`, `place`, `plaque`, `casita`, `arbol`, `senda`, `rotulo`, `objeto`, `FUENTES`, `FOTOS`) | `src/lib/lugares/motor-escena.ts` (`crearContexto`) |
+| The engine: camera, view buttons, panel, touch | `src/lib/lugares/motor-vista.ts` |
+| Types (`Sitio`, `Vista`, `Objeto`, `Cementerio`, `Relieve`) | `src/lib/lugares/tipos.ts` |
+| Pure geometry (`marco`, `sur`, `desdeArriba`, `inside`, `cuadros`, `alturaEn`…) | `src/lib/lugares/geo.ts` |
+| A chapel's body: walls, plinth, gable roof (`nave`) | `src/lib/lugares/capilla.ts` |
+| Detail helpers, from `detalles(c)`: ground patches, tree crowns, shrubs, wall courses, fences, signs, panels, water flow | `src/lib/lugares/detalle.ts` |
+| Real ground under a place (`asentar`) | `src/lib/lugares/relieve.ts` |
+| One scene per place | `src/lib/lugares/sitios/<slug>.ts` |
+| Height grids (and a place's own OSM extract) | `src/lib/lugares/terrenos/<slug>.json` |
+| The loader, one line per scene | `src/lib/lugares/cargar.ts` |
+| The page | `src/pages/lugares/[lugar].astro` |
+| Fetch scripts, run by hand | `scripts/lugares_terreno.py`, `scripts/lugares_base.py` |
+| Tests | `tests-js/lugares*.test.ts`, `tests/test_lugares_*.py`, and the Lugares block of `tests-js/build.test.ts` |
+
+A scene file exports one function, `construir(c)`, which adds shapes to `c.world` and returns a
+`Sitio`: the view buttons, the opening glide, the camera limits, the panel's opening text and,
+when the place stands on real ground, a `relieve`. `sitios/capilla-glan-alaw.ts` is the shortest
+complete example; read it before writing a new one.
+
+## Building a new model
+
+1. **The place first.** It must be in `src/data/lugares.json` with a position and its source
+   (`precision`: `osm`, `wikidata` or `aproximada`). Add `"vista3d": "<slug>"` there and one line
+   in `cargar.ts`; a test fails if either is missing.
+2. **Collect open sources.**
+   - OpenStreetMap for the building outline, roads, paths, water, fences
+     (`https://api.openstreetmap.org/api/0.6/map.json?bbox=…`; ODbL, credited with a link to the
+     object).[^scripts]
+   - Wikimedia Commons for what the building looks like (credited by author and licence).
+   - Wikipedia or another open text for dates and measures (summarised in our own Spanish).
+3. **Choose the local frame.** `marco(eje, offset)` turns metres East/North of the place's origin
+   into the scene's x and z. Pick `eje` so the building's long side lies along x: then the helpers
+   (`nave`, `place`, `hiladas`) work without rotations. Write the frame and the origin in the
+   file's header comment.
+4. **Block out the building** with `nave` (chapels) or extruded outlines, at its real size. When
+   the size is unknown, measure it from the OSM outline; when only a photo exists, estimate from
+   door height (about 2 m) and say so.
+5. **Add what makes it recognisable**, and stop there: the door, the right number of windows, the
+   roof colour, a porch, a chimney, the sign. Then the nearest surroundings: the road, the fence,
+   the path, a few trees.
+6. **Ground**, only where the landform is part of the place (a hill, a river bank, a cutting):
+   see "Real ground" below.
+7. **Views.** Three to five buttons; the first is the one a visitor would photograph. End with a
+   plan view (`desdeArriba`). Set `limites` and `distancia` so the camera cannot leave the scene.
+8. **Texts.** `inicio` (the panel at rest) and one `objeto` per thing that can be touched, each
+   with its `ficha`. Every panel ends with its sources (`FUENTES`). `FOTOS(n)` draws empty photo
+   boxes: placeholders until real photos have a home, not a place to put one. The header comment and the
+   «Cómo se lee» paragraph both say what is measured, what is from a photo and what is approximate.
+9. **Look at it** (next section), then show the maintainer before opening a pull request.
+
+## Looking at a model
+
+The tests cannot tell whether a chapel looks like the chapel. Someone has to look.
+
+```bash
+npm run build                      # does not type-check: see the note below
+npx astro preview --port <N>       # a port no other worktree is using; then open /lugares/<slug>/
+```
+
+- Open **every view button**, not only the first. A change to a wall often breaks the plan view
+  or a side nobody was looking at.
+- Check the browser console: a scene that throws shows an empty stage.
+- Check a narrow window (about 390 px wide) as well as a wide one.[^movil]
+- Compare with the source photo side by side: door and window count, roof shape, proportions
+  (width to eave height to ridge height), colours.
+- Stop the preview server when done: `pkill -f "[a]stro preview --port <N>"`, as a command on
+  its own.
+
+The build does not type-check and `npx astro check` hangs here, so a wrong helper argument shows
+up only as a wrong picture or a console error.[^tipos]
+
+## Improving an existing model
+
+Most work is improvement, and most improvements start from a correction by someone who knows the
+place. What has worked:
+
+- **Take the correction literally and fix that first.** "The small door is on the ground" means
+  remove the steps, not redesign the side.
+- **Find out which side the source shows** before drawing from it. A photo taken from the back,
+  read as the front, cost a whole redraw once.
+- **Re-measure after adding detail.** Details added one by one drift: a pass that only checks
+  measures and proportions against the photo is worth doing at the end.
+- **One place per preview.** Show the changed views, say what is still approximate, wait for an
+  answer, then go on.
+- **Write down what is still wrong.** Known flaws go in the pull request and on issue #313, not
+  only in the conversation.[^fallas]
+- **Move a helper to `detalle.ts` the second time it is needed**, and use the shared one in both
+  places.[^ayudas]
+
+## Real ground
+
+`python3 -m scripts.lugares_terreno <slug> <lat> <lon> --lado <m> --paso <m> --zoom 14 --solo-alturas`
+writes `src/lib/lugares/terrenos/<slug>.json`: a square grid of heights from Terrain Tiles on AWS
+Open Data. The file is committed; the build never calls the service. The scene imports it and
+returns `relieve: { datos, eje, lado, … }`; `asentar` then drapes the scene's groups on the ground,
+flattening a pad under each building.
+
+- **Size.** For a building on its ground, `--lado` about 1000 and `--paso` 10 to 30; for a
+  landscape, `--lado` 3000 or more with `--paso` 30. The grid must reach the corners of the block
+  the scene draws (`relieve.lado`) after the frame's turn.
+- **Resolution.** `--zoom 14` reads tiles of about 7 m a pixel (the default, 13, about 14 m), but
+  the data under the tiles is about 30 m a pixel whatever the zoom. A rise of a couple of metres over a chapel yard
+  will not show; a hill, a river terrace or a mountain front will. Say so in the text when the
+  ground looks gentler than it is on site.
+- `sinVista: true` keeps the ground but drops the automatic «Relieve» button, for places that are
+  not about their landform.
+- `nieve: <m>` pales the block above that height over the place: a hint, described as
+  illustrative.
+- `fijos` lists groups the scene has already set at their own heights. `curvas` sets the contour
+  step; `d`, `centro` and `margen` are for a scene whose origin is off the grid's centre or whose
+  pads need a wider blend (`tipos.ts` describes each).
+- Returning `relieve` is enough: the engine calls `asentar` itself.
+- A place whose ground must be cut or heaped (a tunnel, a quarry) builds its own ground mesh, as
+  `sitios/tunel-gaiman.ts` does.
+
+## Sources and what stays out
+
+- **Credited in the view:** OpenStreetMap (ODbL), Wikimedia Commons photos (author and licence),
+  Wikipedia (CC BY-SA, summarised), Terrain Tiles on AWS Open Data, and any open article a fact
+  comes from.
+- **Looked at, never used as data:** a photo or map service without an open licence may help
+  understand a shape. Nothing is copied, saved or cited from it: no coordinates, no text, no
+  image.
+- **Photos lent for reference** (the maintainer's or anyone's) are never committed and never
+  cited; the text says "from a photo" only when the photo is an open, credited one.
+- **The section stays unlisted** (`docs/decisiones.md`, 2026-12-14): `noindex`, outside the
+  sitemap, `llms.txt`, the site search and the navigation. `tests-js/build.test.ts` checks it,
+  and that test runs only locally: run it before a push.
+
+## Traps met so far
+
+| Trap | What to do |
+|---|---|
+| `copa(g, x, z, k, color, alto)`: `alto` is the crown's height **ratio** (default 0.85), not metres; the size is `k` | Scale trees with `k` |
+| `place(grupo, obj, cara, u, y)`: on a `+x` face `u` runs towards `−z`, on a `−z` face towards `−x` | Check each face in the view after placing |
+| `panel(g, cara, u, …)`: `u` is the world coordinate along the wall, not an offset from its centre | — |
+| White or pale strokes on pale water or paper do not show | Use a muted colour a step darker than the ground |
+| A stroke or patch at the same height as the surface under it flickers or disappears | Lift it a few centimetres, or build it in short pieces that follow the ground |
+| Outlined spheres for trees look like lollipops at close range | Small, muted, without edge lines |
+| A hollow shape (tunnel, monument opening) drawn as a tube inside a solid reads as a tube | Model the inside surface only, seen from inside, and keep the outside solid |
+| A view button whose camera sits behind a pole, a tree or the ground | Open every view after moving anything |
+| The scene's world x and z are not East and South unless `eje` is 0 | Go through `marco` for anything taken from a map |
+
+## After a merge
+
+Once the maintainer has seen the preview, a tested pull request is squash-merged (merging a
+tested code PR needs no further question: `docs/decisiones.md`). Then:
+the deploy runs on the push to `main`; check that the live page answers 200 and still carries
+`noindex`; add a note of what was found to issue #313; run
+`python3 -m scripts.limpiar_worktrees --borrar`.
+
+---
+
+## Recommendations
+
+[^tipos]: **Type-check the Lugares code.** Neither the build nor the tests check types, and
+    `astro check` cannot be run here. A `tsc --noEmit` limited to `src/lib/lugares/`, run by a
+    vitest test or an npm script, would catch a wrong helper argument (the `copa` mistake) before
+    anyone opens a browser. Worth trying first, because it is the cheapest of these.
+
+[^scripts]: **Commit the fetch helpers.** The OpenStreetMap extract (bounding box → local frame)
+    and the Commons photo lookup have been rewritten as throwaway scripts in each working session.
+    A `scripts/lugares_osm.py` beside `lugares_terreno.py`, with a test, would make every outline
+    reproducible and would record how each `terrenos/*-entorno.json` was made.
+
+[^movil]: **Render every view automatically.** A script that opens each place in a headless
+    browser, clicks every view button at two widths, fails on a console error and saves the
+    pictures would replace the part of the check that is skipped most often (plan views, narrow
+    screens, the live page). The saved pictures would also let a change to the engine be compared
+    across all 32 scenes, which nobody can do by hand.
+
+[^fallas]: **Keep each model's state with the model.** What is measured, what is estimated and
+    what is known to be wrong now lives partly in header comments, partly in panel texts and
+    partly in issue comments. A short fixed block at the top of each scene file (sources, measures
+    and their origin, known flaws) would make a later improvement start from the facts, and could
+    feed the «Cómo se lee» paragraph.
+
+[^ayudas]: **Share the window and door builders.** Five scenes already carry their own `ventana`
+    function with five signatures, and others their own door (sash windows, shutters, glazed doors). Moving them into `detalle.ts` with one
+    signature would shorten the scenes and make a look agreed for one chapel available to all.
+    The same goes for the conifer and poplar shapes.
+
+Other recommendations, without a place in the text above:
+
+- **Rename or wrap the helpers that have misled.** `copa`'s `alto` could become `proporcion`, and
+  `place` could take a named side; a trap removed is better than a trap documented.
+- **Set a size budget for a scene.** The tunnel's ground has a vertex every 2.5 m, and the two
+  largest scenes are four to five times the usual length. A stated limit (triangles, file length)
+  and a split into parts beyond it would keep phones in mind.
+- **Ask for the photo's direction with the photo.** Most redraws came from not knowing which side
+  a picture showed. One question at the start ("which side is this, and where were you
+  standing?") costs less than a wrong front.
+- **Decide what "done" means for a place** before the section is listed: for example, outline from
+  OSM, front from a credited photo, measures stated, all views opened at two widths. Until then,
+  each place is as finished as its last correction.
+- **Before listing the section:** translate the view's labels (#312) and settle the data model
+  with the congregations (#313). Neither is model work, but both gate it.

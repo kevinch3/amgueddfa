@@ -6,7 +6,9 @@
     "silla": "Chaise : {nombre}.",
     "corona": "Couronne : {nombre}.",
     "documentos": "{docs} dans les archives ({estado}).",
-    "sin_documentos": "Il n'y a pas encore de documents de cette année dans les archives : si vous avez le programme, des photos ou des informations, vous pouvez les ajouter."
+    "sin_documentos": "Il n'y a pas encore de documents de cette année dans les archives : si vous avez le programme, des photos ou des informations, vous pouvez les ajouter.",
+    "festival_desde": "Année par année depuis {year} : {n} éditions confirmées.",
+    "festival_documentos": "{docs} dans les archives."
   },
   "sitio": {
     "nombre": "Amgueddfa",
@@ -142,7 +144,20 @@
     "decada_vacia": "{from}–{to} · aucun document",
     "antes": "Vous avez des documents d'avant {year} ?",
     "antes_link": "Contribuez",
-    "antes_link_aria": "Contribuer à l'{festival}"
+    "antes_link_aria": "Contribuer à l'{festival}",
+    "numeros": "En chiffres",
+    "numeros_ayuda": "Seulement ce que les archives ont confirmé : d'autres éditions ont eu lieu, pas encore documentées.",
+    "n_primera": "Première édition confirmée",
+    "n_realizadas": "Éditions confirmées",
+    "n_no_realizadas": "Années sans eisteddfod",
+    "n_ultima": "Dernière édition",
+    "n_documentos": "Documents dans les archives",
+    "honor": "Chaise et Couronne",
+    "honor_ayuda": "Lauréats confirmés par les archives ; la source de chacun figure sur la page de son année. Beaucoup d'années manquent.",
+    "honor_ano": "Année",
+    "honor_silla": "Chaise",
+    "honor_corona": "Couronne",
+    "intro_sin_traducir": "Ce texte n'est pas encore traduit : il est affiché en espagnol."
   },
   "edicion": {
     "tapa_alt": "Couverture du programme de l'{festival} {year}",
@@ -1284,7 +1299,8 @@
     "eisteddfod_titulo": "Eisteddfod",
     "entrar": "Entrer dans la collection de l'Eisteddfod",
     "pronto": "D'autres collections suivront : la presse galloise sur Y Wladfa, Gorsedd, des personnes et des lieux.",
-    "pie": "Amgueddfa : toutes les collections"
+    "pie": "Amgueddfa : toutes les collections",
+    "titulo_seo": "Amgueddfa : musée numérique de la colonie galloise en Patagonie"
   },
   "mensaje": {
     "titulo": "Contact",

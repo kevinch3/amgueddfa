@@ -2,7 +2,15 @@
 import Base from '../../../layouts/Base.astro';
 import TimelineRow from '../../../components/TimelineRow.astro';
 import { editionCover, editionItems, editionState, festivalPath, festivals, grupoDe, firstMaterialYear, items, thumbUrl, undocumented, yearRange } from '../../../lib/catalog';
-import { t } from '../../../lib/i18n';
+import { longDate, type Contribution } from '../../../lib/contrib';
+import { festivalSummary, rollOfHonour, type EditionRow } from '../../../lib/festival';
+import { festivalIntro } from '../../../lib/festival-intro';
+import { PUBLIC_WINNERS } from '../../../lib/ganadores';
+import { contentLang, DEFAULT_LOCALE, formatList, formatNumber, locale, LOCALE_INFO, t, type Locale } from '../../../lib/i18n';
+import { absUrl, breadcrumbJsonLd, festivalDescription, festivalJsonLd, ldGraph } from '../../../lib/seo';
+import { isPublic } from '../../../lib/visibilidad';
+import approvedRaw from '../../../../data/approved/contributions.json';
+import editionsStatic from '../../../../data/approved/editions.json';
 import { url } from '../../../lib/paths';
 import { CATEGORY_ORDER, docCount } from '../../../lib/site';
 import { decades } from '../../../lib/timeline';
@@ -37,8 +45,26 @@ const groups = decades(first, last, (y) => undocumented(slug, y))
   .map((d) => ({ ...d, rows: [...d.years].reverse().map(row) }));
 const since = firstMaterialYear(slug);
 const general = items().filter((i) => i.coleccion === slug && i.fecha.year === null).length;
+// What the archive knows about the festival as a whole: approved facts and the editions table only.
+const approved = approvedRaw as Contribution[];
+const summary = festivalSummary(approved, editionsStatic as EditionRow[], slug);
+const honour = rollOfHonour(approved, slug, PUBLIC_WINNERS.includes(slug));
+const docs = items().filter((i) => i.coleccion === slug && isPublic(i)).length;
+const intro = await festivalIntro(slug);
+// Names, venues and winners are data: they stay in the language they were written in (WCAG 3.1.2).
+const lang = contentLang();
+// Both names in the Spanish page's title, so it answers a search for either (the Welsh page has the
+// Welsh name already; elsewhere a second name in the title would be untranslated interface text).
+const title = locale() === DEFAULT_LOCALE && fest.nameCy !== fest.name ? `${fest.name} · ${fest.nameCy}` : fest.name;
+const description = festivalDescription(fest.name, summary, docs);
+const here = absUrl(url(`${slug}/`));
+const jsonLd = ldGraph(
+  festivalJsonLd({ name: fest.name, alternateName: fest.nameCy, url: here, description, first: summary.first, eventUrls: summary.eventYears.map((y) => absUrl(url(`${slug}/${y}/`))) }),
+  // The same crumbs as the visible <nav class="crumbs"> (a large festival has none: home, then itself).
+  breadcrumbJsonLd([{ name: t('nav.inicio'), url: absUrl(url('/')) }, ...(grupo ? [{ name: grupo.name, url: absUrl(url(grupo.path)) }] : []), { name: fest.name }]),
+);
 ---
-<Base title={fest.name} coleccion={slug} description={since !== null ? `${fest.name}. ${t('festival.desde', { year: since })} ${t('inicio.lema')}` : t('inicio.lema')}>
+<Base title={title} coleccion={slug} description={description} jsonLd={jsonLd}>
   {grupo && (
     <nav class="crumbs" aria-label={t('comun.miga')} data-pagefind-ignore="all">
       <ol>
@@ -55,6 +81,53 @@ const general = items().filter((i) => i.coleccion === slug && i.fecha.year === n
     <p class="antes small">{t('festival.antes', { year: first })} <a href={url(`contribuir?f=${slug}`)} aria-label={t('festival.antes_link_aria', { festival: fest.name })}>{t('festival.antes_link')}</a></p>
     {general > 0 && <p><a href={url(`general/${slug}/`)}>{t('festival.ver_general')}</a> ({docCount(general)})</p>}
   </header>
+
+  {intro && (
+    <section class="measure festival-intro" data-festival-intro>
+      {!intro.traducida && locale() !== intro.lang && <p class="small muted">{t('festival.intro_sin_traducir')}</p>}
+      <div class="art-body" lang={intro.traducida ? undefined : LOCALE_INFO[intro.lang as Locale].tag} set:html={intro.html} />
+    </section>
+  )}
+
+  {summary.held > 0 && (
+    <section class="measure" aria-labelledby="numeros-t" data-festival-numeros>
+      <h2 class="marca" id="numeros-t">{t('festival.numeros')}</h2>
+      <p class="small muted">{t('festival.numeros_ayuda')}</p>
+      <dl class="hechos">
+        <div><dt>{t('festival.n_primera')}</dt><dd><a href={url(`${slug}/${summary.first}/`)}>{summary.first}</a></dd></div>
+        <div><dt>{t('festival.n_realizadas')}</dt><dd>{formatNumber(summary.held)}</dd></div>
+        {summary.notHeld.length > 0 && <div><dt>{t('festival.n_no_realizadas')}</dt><dd>{formatList(summary.notHeld.map(String))}</dd></div>}
+        {summary.latest && (
+          <div>
+            <dt>{t('festival.n_ultima')}</dt>
+            <dd><a href={url(`${slug}/${summary.latest.year}/`)}>{summary.latest.year}</a>{summary.latest.startDate && <> · {longDate(summary.latest.startDate)}</>}{summary.latest.venue && <> · <span lang={lang}>{summary.latest.venue}</span></>}</dd>
+          </div>
+        )}
+        {docs > 0 && <div><dt>{t('festival.n_documentos')}</dt><dd>{formatNumber(docs)}</dd></div>}
+      </dl>
+    </section>
+  )}
+
+  {honour.length > 0 && (
+    <section aria-labelledby="honor-t" data-festival-honor>
+      <h2 class="marca" id="honor-t">{t('festival.honor')}</h2>
+      <p class="small muted measure">{t('festival.honor_ayuda')} <a href={url(`contribuir?f=${slug}`)} aria-label={t('festival.antes_link_aria', { festival: fest.name })}>{t('festival.antes_link')}</a></p>
+      <div class="tablewrap honor-tabla" tabindex="0" role="region" aria-labelledby="honor-t">
+        <table class="honor">
+          <thead><tr><th scope="col">{t('festival.honor_ano')}</th><th scope="col">{t('festival.honor_silla')}</th><th scope="col">{t('festival.honor_corona')}</th></tr></thead>
+          <tbody>
+            {honour.map((r) => (
+              <tr data-honor={r.year}>
+                <th scope="row"><a href={url(`${slug}/${r.year}/`)}>{r.year}</a></th>
+                <td lang={lang}>{r.silla ?? ''}</td>
+                <td lang={lang}>{r.corona ?? ''}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
 
   <h2 class="marca">{t('festival.linea_tiempo')}</h2>
   <ul class="legend" aria-label={t('inicio.mapa_leyenda')}>

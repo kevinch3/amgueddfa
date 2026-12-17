@@ -6,7 +6,9 @@
     "silla": "Sedia: {nombre}.",
     "corona": "Corona: {nombre}.",
     "documentos": "{docs} nell'archivio ({estado}).",
-    "sin_documentos": "Nell'archivio non ci sono ancora documenti di quest'anno: se hai il programma, delle foto o delle informazioni, puoi aggiungerli."
+    "sin_documentos": "Nell'archivio non ci sono ancora documenti di quest'anno: se hai il programma, delle foto o delle informazioni, puoi aggiungerli.",
+    "festival_desde": "Anno per anno dal {year}: {n} edizioni confermate.",
+    "festival_documentos": "{docs} nell'archivio."
   },
   "sitio": {
     "nombre": "Amgueddfa",
@@ -142,7 +144,20 @@
     "decada_vacia": "{from}–{to} · nessun materiale",
     "antes": "Hai materiale di prima del {year}?",
     "antes_link": "Contribuisci",
-    "antes_link_aria": "Contribuisci all'{festival}"
+    "antes_link_aria": "Contribuisci all'{festival}",
+    "numeros": "In numeri",
+    "numeros_ayuda": "Solo ciò che l'archivio ha confermato: ci sono state altre edizioni, non ancora documentate.",
+    "n_primera": "Prima edizione confermata",
+    "n_realizadas": "Edizioni confermate",
+    "n_no_realizadas": "Anni in cui non si è tenuto",
+    "n_ultima": "Ultima edizione",
+    "n_documentos": "Documenti nell'archivio",
+    "honor": "Sedia e Corona",
+    "honor_ayuda": "Vincitori confermati dall'archivio; la fonte di ciascuno è nella pagina del suo anno. Mancano molti anni.",
+    "honor_ano": "Anno",
+    "honor_silla": "Sedia",
+    "honor_corona": "Corona",
+    "intro_sin_traducir": "Questo testo non è ancora tradotto: è mostrato in spagnolo."
   },
   "edicion": {
     "tapa_alt": "Copertina del programma dell'{festival} {year}",
@@ -1284,7 +1299,8 @@
     "eisteddfod_titulo": "Eisteddfod",
     "entrar": "Vai alla collezione dell'Eisteddfod",
     "pronto": "Seguiranno altre collezioni: la stampa gallese su Y Wladfa, Gorsedd, persone e luoghi.",
-    "pie": "Amgueddfa: tutte le collezioni"
+    "pie": "Amgueddfa: tutte le collezioni",
+    "titulo_seo": "Amgueddfa: museo digitale della colonia gallese in Patagonia"
   },
   "mensaje": {
     "titulo": "Contatti",

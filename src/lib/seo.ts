@@ -7,6 +7,7 @@ import { localeTag, t } from './i18n';
 import { rootUrl, url } from './paths';
 import { docCount } from './site';
 import type { EditionState } from './types';
+import type { FestivalSummary } from './festival';
 
 /** The site's origin, from `site` in astro.config.mjs (the fallback is for unit tests). */
 export const SITE = String(import.meta.env.SITE ?? 'https://amgueddfa.org').replace(/\/+$/, '');
@@ -169,6 +170,35 @@ export function itemJsonLd(o: { name: string; url: string; image: string | null;
     if (o.editionEvent) ld.about = { '@id': `${o.editionUrl}#evento` };
     else ld.isPartOf = { '@type': 'CollectionPage', name: o.editionName, url: o.editionUrl };
   }
+  return ld;
+}
+
+/**
+ * The line a search engine shows under a festival page's link (about 155 characters):
+ * what the page is, from what the archive knows.
+ */
+export function festivalDescription(name: string, s: FestivalSummary, docs: number): string {
+  // TODO(maintainer): choose which facts lead and in what order (see the PR). Until then:
+  // the name, how far back the archive goes and how much it holds.
+  const parts = [`${name}.`];
+  if (s.first !== null) parts.push(t('seo.festival_desde', { year: s.first, n: s.held }));
+  if (docs > 0) parts.push(t('seo.festival_documentos', { docs: docCount(docs) }));
+  return parts.join(' ');
+}
+
+/**
+ * schema.org for a festival's page: the archive's collection about that festival. The earliest
+ * edition on record is where the archive's coverage starts, not when the festival began, so it
+ * is `temporalCoverage` and never an Event's `startDate` (an Event also needs a date and a
+ * place Google accepts: #16). `hasPart` points at the year pages that are full Events, by @id.
+ */
+export function festivalJsonLd(o: { name: string; alternateName?: string; url: string; description?: string; first: number | null; eventUrls: string[]; idiomas?: string[] }): Ld {
+  const about: Ld = { '@type': 'Thing', name: o.name };
+  if (o.alternateName && o.alternateName !== o.name) about.alternateName = o.alternateName;
+  const ld: Ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: o.name, url: o.url, isAccessibleForFree: true, about, inLanguage: localeTag() };
+  if (o.description) ld.description = o.description;
+  if (o.first !== null) ld.temporalCoverage = `${o.first}/..`;
+  if (o.eventUrls.length) ld.hasPart = o.eventUrls.map((u) => ({ '@id': `${u}#evento` }));
   return ld;
 }
 

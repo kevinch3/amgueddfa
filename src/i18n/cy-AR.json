@@ -6,7 +6,9 @@
     "silla": "Y Gadair: {nombre}.",
     "corona": "Y Goron: {nombre}.",
     "documentos": "{docs} yn yr archif ({estado}).",
-    "sin_documentos": "Does dim dogfennau o'r flwyddyn hon yn yr archif eto: os oes gynnoch chi'r rhaglen, lluniau neu wybodaeth, mi fedrwch chi eu hychwanegu."
+    "sin_documentos": "Does dim dogfennau o'r flwyddyn hon yn yr archif eto: os oes gynnoch chi'r rhaglen, lluniau neu wybodaeth, mi fedrwch chi eu hychwanegu.",
+    "festival_desde": "Fesul blwyddyn ers {year}: {n} o eisteddfodau wedi'u cadarnhau.",
+    "festival_documentos": "{docs} yn yr archif."
   },
   "sitio": {
     "nombre": "Amgueddfa",
@@ -142,7 +144,20 @@
     "decada_vacia": "{from}–{to} · dim deunydd",
     "antes": "Oes gynnoch chi ddeunydd o'r blynyddoedd cyn {year}?",
     "antes_link": "Cyfrannwch",
-    "antes_link_aria": "Cyfrannwch at {festival}"
+    "antes_link_aria": "Cyfrannwch at {festival}",
+    "numeros": "Mewn rhifau",
+    "numeros_ayuda": "Dim ond yr hyn mae'r archif wedi'i gadarnhau: bu rhagor o eisteddfodau, sydd heb eu dogfennu eto.",
+    "n_primera": "Yr eisteddfod gyntaf sydd wedi'i chadarnhau",
+    "n_realizadas": "Eisteddfodau wedi'u cadarnhau",
+    "n_no_realizadas": "Blynyddoedd heb eisteddfod",
+    "n_ultima": "Yr eisteddfod ddiweddaraf",
+    "n_documentos": "Dogfennau yn yr archif",
+    "honor": "Y Gadair a'r Goron",
+    "honor_ayuda": "Enillwyr mae'r archif wedi'u cadarnhau; mae ffynhonnell pob un ar dudalen ei flwyddyn. Mae llawer o flynyddoedd ar goll.",
+    "honor_ano": "Blwyddyn",
+    "honor_silla": "Y Gadair",
+    "honor_corona": "Y Goron",
+    "intro_sin_traducir": "Dydy'r testun yma ddim wedi'i gyfieithu eto: mae'n ymddangos yn Sbaeneg."
   },
   "edicion": {
     "tapa_alt": "Clawr rhaglen {festival} {year}",
@@ -1284,7 +1299,8 @@
     "eisteddfod_titulo": "Eisteddfod",
     "entrar": "Mynd i gasgliad yr Eisteddfod",
     "pronto": "Bydd rhagor o gasgliadau'n dilyn: y wasg Gymraeg am y Wladfa, yr Orsedd, pobl a lleoedd.",
-    "pie": "Amgueddfa: pob casgliad"
+    "pie": "Amgueddfa: pob casgliad",
+    "titulo_seo": "Amgueddfa: amgueddfa ddigidol y Wladfa Gymreig ym Mhatagonia"
   },
   "mensaje": {
     "titulo": "Cysylltu",

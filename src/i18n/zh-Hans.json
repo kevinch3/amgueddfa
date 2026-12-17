@@ -6,7 +6,9 @@
     "silla": "诗人椅：{nombre}。",
     "corona": "诗人冠：{nombre}。",
     "documentos": "档案中有 {docs}（{estado}）。",
-    "sin_documentos": "档案中还没有这一年的文献：如果您有节目单、照片或相关资料，欢迎补充。"
+    "sin_documentos": "档案中还没有这一年的文献：如果您有节目单、照片或相关资料，欢迎补充。",
+    "festival_desde": "自{year}年起逐年记录：已确认{n}届。",
+    "festival_documentos": "档案中有{docs}。"
   },
   "sitio": {
     "nombre": "Amgueddfa",
@@ -142,7 +144,20 @@
     "decada_vacia": "{from}–{to} · 暂无资料",
     "antes": "您有 {year} 年以前的资料吗？",
     "antes_link": "参与贡献",
-    "antes_link_aria": "为{festival}贡献资料"
+    "antes_link_aria": "为{festival}贡献资料",
+    "numeros": "数据概览",
+    "numeros_ayuda": "仅列出档案已确认的内容：还有更多届次尚未有文献记录。",
+    "n_primera": "最早确认的一届",
+    "n_realizadas": "已确认举办的届数",
+    "n_no_realizadas": "未举办的年份",
+    "n_ultima": "最近一届",
+    "n_documentos": "档案中的文献",
+    "honor": "诗人椅与诗人冠",
+    "honor_ayuda": "档案已确认的获奖者；每位的来源见其年份页面。许多年份尚缺。",
+    "honor_ano": "年份",
+    "honor_silla": "诗人椅",
+    "honor_corona": "诗人冠",
+    "intro_sin_traducir": "此文本尚未翻译：以西班牙语显示。"
   },
   "edicion": {
     "tapa_alt": "{festival} {year} 年节目单封面",
@@ -1284,7 +1299,8 @@
     "eisteddfod_titulo": "Eisteddfod",
     "entrar": "进入 Eisteddfod 收藏",
     "pronto": "更多收藏即将推出：关于 Y Wladfa 的威尔士报刊、Gorsedd、人物和地点。",
-    "pie": "Amgueddfa：全部收藏"
+    "pie": "Amgueddfa：全部收藏",
+    "titulo_seo": "Amgueddfa：巴塔哥尼亚威尔士移民区数字博物馆"
   },
   "mensaje": {
     "titulo": "联系我们",

@@ -6,7 +6,9 @@
     "silla": "Stolen: {nombre}.",
     "corona": "Kronan: {nombre}.",
     "documentos": "{docs} i arkivet ({estado}).",
-    "sin_documentos": "Arkivet har ännu inga dokument från det här året: om du har programmet, foton eller uppgifter kan du lägga till dem."
+    "sin_documentos": "Arkivet har ännu inga dokument från det här året: om du har programmet, foton eller uppgifter kan du lägga till dem.",
+    "festival_desde": "År för år sedan {year}: {n} bekräftade eisteddfodau.",
+    "festival_documentos": "{docs} i arkivet."
   },
   "sitio": {
     "nombre": "Amgueddfa",
@@ -142,7 +144,20 @@
     "decada_vacia": "{from}–{to} · inget material",
     "antes": "Har du material från före {year}?",
     "antes_link": "Bidra",
-    "antes_link_aria": "Bidra till {festival}"
+    "antes_link_aria": "Bidra till {festival}",
+    "numeros": "I siffror",
+    "numeros_ayuda": "Bara det som arkivet har bekräftat: fler eisteddfodau har hållits som ännu inte är dokumenterade.",
+    "n_primera": "Första bekräftade eisteddfod",
+    "n_realizadas": "Bekräftade eisteddfodau",
+    "n_no_realizadas": "År utan eisteddfod",
+    "n_ultima": "Senaste eisteddfod",
+    "n_documentos": "Dokument i arkivet",
+    "honor": "Stolen och Kronan",
+    "honor_ayuda": "Vinnare som arkivet har bekräftat; källan för var och en finns på årets sida. Många år saknas.",
+    "honor_ano": "År",
+    "honor_silla": "Stolen",
+    "honor_corona": "Kronan",
+    "intro_sin_traducir": "Den här texten är inte översatt än: den visas på spanska."
   },
   "edicion": {
     "tapa_alt": "Omslaget till programmet för {festival} {year}",
@@ -1284,7 +1299,8 @@
     "eisteddfod_titulo": "Eisteddfod",
     "entrar": "Gå till Eisteddfod-samlingen",
     "pronto": "Fler samlingar kommer: den walesiska pressen om Y Wladfa, Gorsedd, personer och platser.",
-    "pie": "Amgueddfa: alla samlingar"
+    "pie": "Amgueddfa: alla samlingar",
+    "titulo_seo": "Amgueddfa: digitalt museum över den walesiska kolonin i Patagonien"
   },
   "mensaje": {
     "titulo": "Kontakt",

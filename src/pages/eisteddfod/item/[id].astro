@@ -11,6 +11,7 @@ import { itemSourceKey, sourceSlug } from '../../../lib/fuentes';
 import { contributionSourceSlugs, sourceSlugs } from '../../../lib/fuentes-site';
 import { transcriptionDoc } from '../../../lib/transcripciones';
 import { ocrFor } from '../../../lib/ocr';
+import { coleccion as coleccionDe } from '../../../lib/colecciones';
 import { allItems, grupoDe, pageUrls, textExcerpt, thumbUrl } from '../../../lib/catalog';
 import { documentPages } from '../../../lib/documento';
 import { articuloDe } from '../../../lib/prensa';
@@ -91,7 +92,8 @@ const retrieved = item.retrieved
 const numeroDe = articuloDe(item);
 ---
 <Base title={item.title} coleccion={item.coleccion} year={item.fecha.year} item={item.id} description={description} image={image} jsonLd={item.hidden ? null : jsonLd} markdown={item.hidden || !isPublic(item) ? null : `item/${item.id}.md`} searchable={!item.hidden && isPublic(item)} noindex={Boolean(item.hidden)}>
-  <meta data-pagefind-filter="eisteddfod[content]" content={fest} />
+  {/* «Eisteddfod» names the festival; a press clipping has none (its section filter says Prensa: layouts/Base.astro). */}
+  {coleccionDe(item.coleccion)?.grupo === 'eisteddfod' && <meta data-pagefind-filter="eisteddfod[content]" content={fest} />}
   {item.fecha.year !== null && <meta data-pagefind-filter="decada[content]" content={`${Math.floor(item.fecha.year / 10) * 10}`} />}
   <meta data-pagefind-filter="categoria[content]" content={t(`categorias.${item.tipo}`)} />
   <nav class="crumbs" aria-label={t('comun.miga')} data-pagefind-ignore="all">

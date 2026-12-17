@@ -1209,8 +1209,8 @@
     "descartados": "Dydy rhai newidiadau a gadwyd ddim yn cyfateb i'r trawsgrifiad bellach, felly maen nhw wedi'u taflu: {n}."
   },
   "buscar": {
-    "titulo": "Chwilio'r archif",
-    "ayuda": "Chwiliwch yn y teitlau, y trawsgrifiadau, data pob eisteddfod a thestun awtomatig y dogfennau. Mae enwau Cymraeg i'w cael hefyd heb acenion.",
+    "titulo": "Chwilio'r amgueddfa",
+    "ayuda": "Chwiliwch yn nogfennau'r Eisteddfod, y toriadau papur newydd a'r lleoedd: teitlau, trawsgrifiadau, data pob eisteddfod a thestun awtomatig y dogfennau. Mae'r tabiau Fideos a Y wasg yn chwilio'r hyn a ddywedir yn y fideos a thestun y papurau. Mae enwau Cymraeg i'w cael hefyd heb acenion.",
     "placeholder": "Er enghraifft: Cadair, Trelew, 1937, adrodd",
     "borrar": "Clirio",
     "mas": "Rhagor o ganlyniadau",
@@ -1310,7 +1310,9 @@
     "ver_3d": "Gweld mewn 3D",
     "ver_lugares": "Gweld pob un o'r {n} lle",
     "ayudar_titulo": "Ychwanegwch yr hyn a wyddoch",
-    "ayudar_texto": "Oes gennych chi raglen, llun neu doriad papur newydd? Ydych chi'n adnabod rhywun? Helpwch ni i gwblhau'r amgueddfa."
+    "ayudar_texto": "Oes gennych chi raglen, llun neu doriad papur newydd? Ydych chi'n adnabod rhywun? Helpwch ni i gwblhau'r amgueddfa.",
+    "buscar_etiqueta": "Chwilio'r amgueddfa",
+    "buscar_boton": "Chwilio"
   },
   "mensaje": {
     "titulo": "Cysylltu",

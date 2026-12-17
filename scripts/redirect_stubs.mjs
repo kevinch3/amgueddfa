@@ -130,4 +130,17 @@ for (const [from, to] of Object.entries(ALIASES)) {
     stubs++;
   }
 }
+// Archive pages that became the whole museum's and moved back to the root (search, 2026-12-17):
+// /eisteddfod/buscar/ → /buscar/, in every language. Their pre-#189 root address is now the real page.
+const A_LA_RAIZ = ['buscar'];
+for (const page of A_LA_RAIZ) {
+  for (const l of ['', ...LOCALES]) {
+    if (!existsSync(join(DIST, l, page, 'index.html'))) continue;
+    const dest = join(DIST, l, COLLECTION, page, 'index.html');
+    if (existsSync(dest)) continue;
+    mkdirSync(dirname(dest), { recursive: true });
+    writeFileSync(dest, stub(`${l ? `/${l}` : ''}/${page}/`, l === 'zh' ? 'zh-Hans' : l || 'es'));
+    stubs++;
+  }
+}
 console.log(`redirect_stubs: ${stubs} forwarding pages, ${copies} files copied to their old address`);

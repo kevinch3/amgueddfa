@@ -1209,8 +1209,8 @@
     "descartados": "Some saved changes no longer match the transcript and were discarded: {n}."
   },
   "buscar": {
-    "titulo": "Search the archive",
-    "ayuda": "Search titles, transcriptions, each edition's details and the documents' automatic text. Welsh names are found without accents too.",
+    "titulo": "Search the museum",
+    "ayuda": "Search the Eisteddfod documents, the press clippings and the places: titles, transcriptions, each edition's details and the documents' automatic text. The Videos and Press tabs search what is said in the videos and the text of the newspapers. Welsh names are found without accents too.",
     "placeholder": "For example: Cadair, Trelew, 1937, recitation",
     "borrar": "Clear",
     "mas": "More results",
@@ -1310,7 +1310,9 @@
     "ver_3d": "View in 3D",
     "ver_lugares": "See all {n} places",
     "ayudar_titulo": "Add what you know",
-    "ayudar_texto": "Do you have a programme, a photo or a clipping? Do you recognise someone? Help us complete the museum."
+    "ayudar_texto": "Do you have a programme, a photo or a clipping? Do you recognise someone? Help us complete the museum.",
+    "buscar_etiqueta": "Search the museum",
+    "buscar_boton": "Search"
   },
   "mensaje": {
     "titulo": "Contact",

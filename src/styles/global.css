@@ -88,6 +88,14 @@ p { margin: 0 0 1em; }
 .site-nav a:hover, .site-nav a[aria-current='page'] { border-bottom-color: var(--highlight); }
 /* the section the page is in (Eisteddfod: every /eisteddfod/ page), and that section's own links */
 .site-nav a.seccion { border-bottom-color: var(--highlight); }
+.site-nav a.nav-buscar { display: inline-flex; align-items: center; gap: 0.35rem; }
+.site-nav a.nav-buscar svg { flex: none; }
+/* On a phone the four sections fill the row: search keeps its icon, and its word for screen readers. */
+@media (max-width: 30rem) {
+  .site-nav a.nav-buscar { padding-inline: 0.35rem; min-width: 32px; justify-content: center; }
+  .site-nav a.nav-buscar svg { width: 18px; height: 18px; }
+  .site-nav .nav-buscar-texto { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+}
 /* inside the header, above the eave (its negative margin would cover a row placed under it) */
 .sub-nav { border-top: 1px solid var(--rule); }
 .sub-nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0 auto; padding-top: 0.3rem; padding-bottom: 0.4rem; font-family: var(--sans); font-size: 0.92rem; }

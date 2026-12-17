@@ -1209,8 +1209,8 @@
     "descartados": "Algunos cambios guardados ya no coinciden con la transcripción y se descartaron: {n}."
   },
   "buscar": {
-    "titulo": "Buscar en el archivo",
-    "ayuda": "Buscá en los títulos, las transcripciones, los datos de cada edición y el texto automático de los documentos. Los nombres en galés se encuentran también sin acentos.",
+    "titulo": "Buscar en el museo",
+    "ayuda": "Buscá en los documentos del Eisteddfod, los recortes de prensa y los lugares: títulos, transcripciones, datos de cada edición y el texto automático de los documentos. Las pestañas Videos y Prensa buscan en lo que se dice en los videos y en el texto de los diarios. Los nombres en galés se encuentran también sin acentos.",
     "placeholder": "Por ejemplo: Cadair, Trelew, 1937, recitación",
     "borrar": "Borrar",
     "mas": "Ver más resultados",
@@ -1310,7 +1310,9 @@
     "ver_3d": "Ver en 3D",
     "ver_lugares": "Ver los {n} lugares",
     "ayudar_titulo": "Sumá lo que sabés",
-    "ayudar_texto": "¿Tenés un programa, una foto o un recorte? ¿Reconocés a alguien? Ayudanos a completar el museo."
+    "ayudar_texto": "¿Tenés un programa, una foto o un recorte? ¿Reconocés a alguien? Ayudanos a completar el museo.",
+    "buscar_etiqueta": "Buscar en el museo",
+    "buscar_boton": "Buscar"
   },
   "mensaje": {
     "titulo": "Contacto",

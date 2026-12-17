@@ -12,7 +12,7 @@
   },
   "sitio": {
     "nombre": "Amgueddfa",
-    "descripcion": "Digitalt museum över den walesiska kolonins historia, med början i Patagoniens eisteddfodau.",
+    "descripcion": "Digitalt museum över den walesiska bosättningens historia i Patagonien: eisteddfodau, press och platser.",
     "subtitulo": "Den walesiska kolonins historia"
   },
   "nav": {
@@ -1294,13 +1294,23 @@
   },
   "hub": {
     "titulo": "Amgueddfa",
-    "lema": "Ett digitalt museum över den walesiska kolonins historia, med början i dess eisteddfodau.",
-    "colecciones": "Samlingar",
+    "lema": "Ett digitalt museum över den walesiska bosättningens historia i Patagonien: dess eisteddfodau, dess press och dess platser.",
     "eisteddfod_titulo": "Eisteddfod",
     "entrar": "Gå till Eisteddfod-samlingen",
-    "pronto": "Fler samlingar kommer: den walesiska pressen om Y Wladfa, Gorsedd, personer och platser.",
-    "pie": "Amgueddfa: alla samlingar",
-    "titulo_seo": "Amgueddfa: digitalt museum över den walesiska kolonin i Patagonien"
+    "pronto": "Mer kommer: Gorsedd och bosättningens människor.",
+    "pie": "Amgueddfa: museets startsida",
+    "titulo_seo": "Amgueddfa: digitalt museum över den walesiska kolonin i Patagonien",
+    "documentos": "Dokument och papper",
+    "entrar_prensa": "Läs pressen",
+    "n_recortes": "{n} urklipp",
+    "lugares_lema": "Bosättningens kapell, kyrkogårdar och platser på kartan. Var och en kan utforskas i 3D.",
+    "lugares_contador": "{n} platser · {capillas} kapell · {cementerios} kyrkogårdar · {sitios} platser av intresse",
+    "lugares_idioma": "Beskrivningarna av platserna är på spanska tills vidare.",
+    "para_empezar": "Att börja med",
+    "ver_3d": "Visa i 3D",
+    "ver_lugares": "Se alla {n} platser",
+    "ayudar_titulo": "Bidra med det du vet",
+    "ayudar_texto": "Har du ett program, ett foto eller ett urklipp? Känner du igen någon? Hjälp oss att komplettera museet."
   },
   "mensaje": {
     "titulo": "Kontakt",

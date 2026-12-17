@@ -12,7 +12,7 @@
   },
   "sitio": {
     "nombre": "Amgueddfa",
-    "descripcion": "关于威尔士移民定居地历史的数字博物馆，从巴塔哥尼亚的艺术节（Eisteddfod）开始。",
+    "descripcion": "巴塔哥尼亚威尔士移民定居地历史数字博物馆：艺术节（Eisteddfod）、报刊与地点。",
     "subtitulo": "威尔士移民定居地的历史"
   },
   "nav": {
@@ -1294,13 +1294,23 @@
   },
   "hub": {
     "titulo": "Amgueddfa",
-    "lema": "一座关于威尔士移民定居地历史的数字博物馆，从其艺术节（Eisteddfod）开始。",
-    "colecciones": "收藏",
+    "lema": "巴塔哥尼亚威尔士移民定居地历史的数字博物馆：艺术节（Eisteddfod）、报刊与地点。",
     "eisteddfod_titulo": "Eisteddfod",
     "entrar": "进入 Eisteddfod 收藏",
-    "pronto": "更多收藏即将推出：关于 Y Wladfa 的威尔士报刊、Gorsedd、人物和地点。",
-    "pie": "Amgueddfa：全部收藏",
-    "titulo_seo": "Amgueddfa：巴塔哥尼亚威尔士移民区数字博物馆"
+    "pronto": "更多内容即将推出：Gorsedd 以及移民定居地的人物。",
+    "pie": "Amgueddfa：博物馆首页",
+    "titulo_seo": "Amgueddfa：巴塔哥尼亚威尔士移民区数字博物馆",
+    "documentos": "文献与纸本",
+    "entrar_prensa": "阅读报刊",
+    "n_recortes": "{n} 份剪报",
+    "lugares_lema": "移民定居地的礼拜堂、墓地和遗址都在地图上，每一处都可以 3D 浏览。",
+    "lugares_contador": "{n} 个地点 · {capillas} 座礼拜堂 · {cementerios} 处墓地 · {sitios} 处遗址",
+    "lugares_idioma": "地点介绍目前仅有西班牙语版本。",
+    "para_empezar": "从这里开始",
+    "ver_3d": "3D 浏览",
+    "ver_lugares": "查看全部 {n} 个地点",
+    "ayudar_titulo": "分享你所知道的",
+    "ayudar_texto": "你有节目单、照片或剪报吗？认出了照片里的人吗？帮助我们充实博物馆。"
   },
   "mensaje": {
     "titulo": "联系我们",

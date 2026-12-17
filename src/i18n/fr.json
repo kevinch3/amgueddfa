@@ -12,7 +12,7 @@
   },
   "sitio": {
     "nombre": "Amgueddfa",
-    "descripcion": "Musée numérique de l'histoire de la colonie galloise, à commencer par les Eisteddfodau de Patagonie.",
+    "descripcion": "Musée numérique de l'histoire de la colonie galloise de Patagonie : eisteddfodau, presse et lieux.",
     "subtitulo": "Histoire de la colonie galloise"
   },
   "nav": {
@@ -1294,13 +1294,23 @@
   },
   "hub": {
     "titulo": "Amgueddfa",
-    "lema": "Un musée numérique de l'histoire de la colonie galloise, à commencer par ses Eisteddfodau.",
-    "colecciones": "Collections",
+    "lema": "Un musée numérique de l'histoire de la colonie galloise de Patagonie : ses eisteddfodau, sa presse et ses lieux.",
     "eisteddfod_titulo": "Eisteddfod",
     "entrar": "Entrer dans la collection de l'Eisteddfod",
-    "pronto": "D'autres collections suivront : la presse galloise sur Y Wladfa, Gorsedd, des personnes et des lieux.",
-    "pie": "Amgueddfa : toutes les collections",
-    "titulo_seo": "Amgueddfa : musée numérique de la colonie galloise en Patagonie"
+    "pronto": "D'autres suivront : le Gorsedd et les personnes de la colonie.",
+    "pie": "Amgueddfa : accueil du musée",
+    "titulo_seo": "Amgueddfa : musée numérique de la colonie galloise en Patagonie",
+    "documentos": "Documents et papiers",
+    "entrar_prensa": "Lire la presse",
+    "n_recortes": "{n} coupures",
+    "lugares_lema": "Les chapelles, les cimetières et les sites de la colonie, sur la carte. Chacun se visite en 3D.",
+    "lugares_contador": "{n} lieux · {capillas} chapelles · {cementerios} cimetières · {sitios} sites",
+    "lugares_idioma": "Les descriptions des lieux sont en espagnol pour l'instant.",
+    "para_empezar": "Pour commencer",
+    "ver_3d": "Voir en 3D",
+    "ver_lugares": "Voir les {n} lieux",
+    "ayudar_titulo": "Partagez ce que vous savez",
+    "ayudar_texto": "Vous avez un programme, une photo ou une coupure de presse ? Vous reconnaissez quelqu'un ? Aidez-nous à compléter le musée."
   },
   "mensaje": {
     "titulo": "Contact",

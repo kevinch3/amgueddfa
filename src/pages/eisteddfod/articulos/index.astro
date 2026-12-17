@@ -3,7 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import { readingMinutes, version } from '../../../lib/articulos';
 import { articulos } from '../../../lib/articulos-data';
 import { formatDate, locale, t } from '../../../lib/i18n';
-import { url } from '../../../lib/paths';
+import { url, rootUrl } from '../../../lib/paths';
 
 // Always built: with nothing published it says so (the nav item stays hidden until then).
 const groups = (await articulos()).map((g) => ({ g, ...version(g, locale()) }));
@@ -11,7 +11,8 @@ const groups = (await articulos()).map((g) => ({ g, ...version(g, locale()) }));
 <Base title={t('articulos.titulo')} description={t('articulos.intro')} current="articulos">
   <nav class="crumbs" aria-label={t('comun.miga')}>
     <ol>
-      <li><a href={url('/')}>{t('nav.inicio')}</a></li>
+      <li><a href={rootUrl()}>{t('sitio.nombre')}</a></li>
+      <li><a href={url('/')}>{t('hub.eisteddfod_titulo')}</a></li>
       <li aria-current="page">{t('articulos.titulo')}</li>
     </ol>
   </nav>

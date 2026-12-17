@@ -17,7 +17,7 @@ import type { DocText } from '../../../lib/docmd';
 import { editionCatalogState, editionCover, editionItems, editionState, festivalPath, festivals, grupoDe, yearRange } from '../../../lib/catalog';
 import { coleccion } from '../../../lib/colecciones';
 import { contentLang, formatList, intlLocales, locale, t, tAround } from '../../../lib/i18n';
-import { url } from '../../../lib/paths';
+import { url, rootUrl } from '../../../lib/paths';
 import { itemHref } from '../../../lib/enlace';
 import { byTitle, CATEGORY_ORDER, docCount, stateLabel } from '../../../lib/site';
 import type { FestivalSlug } from '../../../lib/types';
@@ -105,7 +105,7 @@ const seoDescription = editionDescription(fest.name, year, state, known, list.fi
 const seoLd = ldGraph(
   editionJsonLd({ name: fest.name, year, url: absUrl(url(`${slug}/${year}/`)), image: cover ? absUrl(cover.page) : null, facts: known, description: seoDescription, lugar: col ? { pais: col.pais, region: col.region } : undefined, idiomas: col ? [...col.idiomas].sort() : undefined }),
   // The same crumbs as the visible <nav class="crumbs"> below.
-  breadcrumbJsonLd([{ name: t('nav.inicio'), url: absUrl(url('/')) }, ...(grupo ? [{ name: grupo.name, url: absUrl(url(grupo.path)) }] : []), { name: fest.name, url: absUrl(url(`${slug}/`)) }, { name: String(year) }]),
+  breadcrumbJsonLd([{ name: t('sitio.nombre'), url: absUrl(rootUrl()) }, { name: t('hub.eisteddfod_titulo'), url: absUrl(url('/')) }, ...(grupo ? [{ name: grupo.name, url: absUrl(url(grupo.path)) }] : []), { name: fest.name, url: absUrl(url(`${slug}/`)) }, { name: String(year) }]),
 );
 // Standardized transcriptions, folded under their own section (programa, programa del día),
 // and approved contributor transcriptions under Programa (edicion.ts merges live rows).
@@ -134,7 +134,8 @@ const missingList = formatList(missing.map((m) => m.toLocaleLowerCase(intlLocale
   {sections.filter((s) => s.items.length > 0).map(({ c }) => <meta data-pagefind-filter="categoria[content]" content={t(`categorias.${c}`)} />)}
   <nav class="crumbs" aria-label={t('comun.miga')} data-pagefind-ignore="all">
     <ol>
-      <li><a href={url('/')}>{t('nav.inicio')}</a></li>
+      <li><a href={rootUrl()}>{t('sitio.nombre')}</a></li>
+      <li><a href={url('/')}>{t('hub.eisteddfod_titulo')}</a></li>
       {grupo && <li><a href={url(grupo.path)}>{grupo.name}</a></li>}
       <li><a href={url(`${slug}/`)}>{fest.name}</a></li>
       <li aria-current="page">{year}</li>

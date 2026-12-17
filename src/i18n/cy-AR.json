@@ -12,7 +12,7 @@
   },
   "sitio": {
     "nombre": "Amgueddfa",
-    "descripcion": "Amgueddfa ddigidol o hanes y Wladfa Gymreig, gan ddechrau gyda'i heisteddfodau.",
+    "descripcion": "Amgueddfa ddigidol o hanes y Wladfa Gymreig ym Mhatagonia: eisteddfodau, gwasg a lleoedd.",
     "subtitulo": "Hanes y Wladfa Gymreig"
   },
   "nav": {
@@ -1294,13 +1294,23 @@
   },
   "hub": {
     "titulo": "Amgueddfa",
-    "lema": "Amgueddfa ddigidol o hanes y Wladfa Gymreig, gan ddechrau gyda'i heisteddfodau.",
-    "colecciones": "Casgliadau",
+    "lema": "Amgueddfa ddigidol o hanes y Wladfa Gymreig ym Mhatagonia: ei heisteddfodau, ei gwasg a'i lleoedd.",
     "eisteddfod_titulo": "Eisteddfod",
     "entrar": "Mynd i gasgliad yr Eisteddfod",
-    "pronto": "Bydd rhagor o gasgliadau'n dilyn: y wasg Gymraeg am y Wladfa, yr Orsedd, pobl a lleoedd.",
-    "pie": "Amgueddfa: pob casgliad",
-    "titulo_seo": "Amgueddfa: amgueddfa ddigidol y Wladfa Gymreig ym Mhatagonia"
+    "pronto": "Bydd rhagor yn dilyn: yr Orsedd a phobl y Wladfa.",
+    "pie": "Amgueddfa: hafan yr amgueddfa",
+    "titulo_seo": "Amgueddfa: amgueddfa ddigidol y Wladfa Gymreig ym Mhatagonia",
+    "documentos": "Dogfennau a phapurau",
+    "entrar_prensa": "Darllen y wasg",
+    "n_recortes": "{n} toriad",
+    "lugares_lema": "Capeli, mynwentydd a safleoedd y Wladfa, ar y map. Gellir crwydro pob un mewn 3D.",
+    "lugares_contador": "{n} lle · {capillas} capel · {cementerios} mynwent · {sitios} safle",
+    "lugares_idioma": "Mae disgrifiadau'r lleoedd yn Sbaeneg am y tro.",
+    "para_empezar": "I ddechrau",
+    "ver_3d": "Gweld mewn 3D",
+    "ver_lugares": "Gweld pob un o'r {n} lle",
+    "ayudar_titulo": "Ychwanegwch yr hyn a wyddoch",
+    "ayudar_texto": "Oes gennych chi raglen, llun neu doriad papur newydd? Ydych chi'n adnabod rhywun? Helpwch ni i gwblhau'r amgueddfa."
   },
   "mensaje": {
     "titulo": "Cysylltu",

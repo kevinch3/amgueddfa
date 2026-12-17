@@ -11,7 +11,7 @@ import { absUrl, breadcrumbJsonLd, festivalDescription, festivalJsonLd, ldGraph 
 import { isPublic } from '../../../lib/visibilidad';
 import approvedRaw from '../../../../data/approved/contributions.json';
 import editionsStatic from '../../../../data/approved/editions.json';
-import { url } from '../../../lib/paths';
+import { url, rootUrl } from '../../../lib/paths';
 import { CATEGORY_ORDER, docCount } from '../../../lib/site';
 import { decades } from '../../../lib/timeline';
 import type { FestivalSlug } from '../../../lib/types';
@@ -61,14 +61,15 @@ const here = absUrl(url(`${slug}/`));
 const jsonLd = ldGraph(
   festivalJsonLd({ name: fest.name, alternateName: fest.nameCy, url: here, description, first: summary.first, eventUrls: summary.eventYears.map((y) => absUrl(url(`${slug}/${y}/`))) }),
   // The same crumbs as the visible <nav class="crumbs"> (a large festival has none: home, then itself).
-  breadcrumbJsonLd([{ name: t('nav.inicio'), url: absUrl(url('/')) }, ...(grupo ? [{ name: grupo.name, url: absUrl(url(grupo.path)) }] : []), { name: fest.name }]),
+  breadcrumbJsonLd([{ name: t('sitio.nombre'), url: absUrl(rootUrl()) }, { name: t('hub.eisteddfod_titulo'), url: absUrl(url('/')) }, ...(grupo ? [{ name: grupo.name, url: absUrl(url(grupo.path)) }] : []), { name: fest.name }]),
 );
 ---
 <Base title={title} coleccion={slug} description={description} jsonLd={jsonLd}>
   {grupo && (
     <nav class="crumbs" aria-label={t('comun.miga')} data-pagefind-ignore="all">
       <ol>
-        <li><a href={url('/')}>{t('nav.inicio')}</a></li>
+        <li><a href={rootUrl()}>{t('sitio.nombre')}</a></li>
+        <li><a href={url('/')}>{t('hub.eisteddfod_titulo')}</a></li>
         <li><a href={url(grupo.path)}>{grupo.name}</a></li>
         <li aria-current="page">{fest.name}</li>
       </ol>

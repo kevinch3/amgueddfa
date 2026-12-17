@@ -12,7 +12,7 @@
   },
   "sitio": {
     "nombre": "Amgueddfa",
-    "descripcion": "Museo digital de la historia de la colonia galesa, empezando por los Eisteddfodau de la Patagonia.",
+    "descripcion": "Museo digital de la historia de la colonia galesa en la Patagonia: eisteddfodau, prensa y lugares.",
     "subtitulo": "Historia de la colonia galesa"
   },
   "nav": {
@@ -1294,13 +1294,23 @@
   },
   "hub": {
     "titulo": "Amgueddfa",
-    "lema": "Un museo digital de la historia de la colonia galesa, empezando por sus Eisteddfodau.",
-    "colecciones": "Colecciones",
+    "lema": "Un museo digital de la historia de la colonia galesa en la Patagonia: sus eisteddfodau, su prensa y sus lugares.",
     "eisteddfod_titulo": "Eisteddfod",
     "entrar": "Entrar a la colección del Eisteddfod",
-    "pronto": "Vendrán más colecciones: la prensa galesa sobre Y Wladfa, Gorsedd, personas y lugares.",
-    "pie": "Amgueddfa: todas las colecciones",
-    "titulo_seo": "Amgueddfa: museo digital de la colonia galesa en la Patagonia"
+    "pronto": "Vendrán más: el Gorsedd y las personas de la colonia.",
+    "pie": "Amgueddfa: inicio del museo",
+    "titulo_seo": "Amgueddfa: museo digital de la colonia galesa en la Patagonia",
+    "documentos": "Documentos y papeles",
+    "entrar_prensa": "Leer la prensa",
+    "n_recortes": "{n} recortes",
+    "lugares_lema": "Las capillas, los cementerios y los sitios de la colonia, en el mapa. Cada uno se puede recorrer en 3D.",
+    "lugares_contador": "{n} lugares · {capillas} capillas · {cementerios} cementerios · {sitios} sitios",
+    "lugares_idioma": "Los textos de los lugares están en castellano.",
+    "para_empezar": "Para empezar",
+    "ver_3d": "Ver en 3D",
+    "ver_lugares": "Ver los {n} lugares",
+    "ayudar_titulo": "Sumá lo que sabés",
+    "ayudar_texto": "¿Tenés un programa, una foto o un recorte? ¿Reconocés a alguien? Ayudanos a completar el museo."
   },
   "mensaje": {
     "titulo": "Contacto",

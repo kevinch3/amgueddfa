@@ -596,16 +596,21 @@ describe('static build', () => {
     expect(llms).toContain('https://amgueddfa.org/eisteddfod/datos/documentos.json');
   });
 
-  it('Lugares stays unlisted: noindex, no canonical, outside the sitemap, llms.txt and search', () => {
+  it('Lugares is listed: indexable, in the sitemap, llms.txt, search and the navigation; the leaderboard is not in the navigation', () => {
+    const sitemap = read('sitemap.xml');
     for (const p of ['lugares/', ...VISTAS.map((s) => `lugares/${s}/`)]) {
       const html = read(`${p}index.html`);
-      expect(html, p).toContain('<meta name="robots" content="noindex"');
-      expect(html, p).not.toContain('rel="canonical"');
-      expect(html, p).not.toContain('data-pagefind-body');
+      expect(html, p).not.toContain('<meta name="robots" content="noindex"');
+      expect(html, p).toContain('rel="canonical"');
+      expect(html, p).toContain('data-pagefind-body');
+      expect(html, p).not.toContain('Vista previa');
+      expect(sitemap, p).toContain(`/${p}</loc>`);
     }
-    expect(read('sitemap.xml')).not.toContain('/lugares/');
-    expect(read('llms.txt')).not.toContain('/lugares/');
-    expect(read('index.html')).not.toContain('/lugares/');
+    expect(read('llms.txt')).toContain('/lugares/');
+    const nav = read('index.html').split('class="site-nav"')[1].split('</nav>')[0];
+    expect(nav).toContain('/lugares');
+    expect(nav).not.toContain('/ranking');
+    expect(existsSync(distPath('ranking', 'index.html'))).toBe(true);
   });
 
   it('a Lugares 3D view shows the squares legend and the sample-tombs notice only when one of its places is a cemetery', () => {
@@ -613,7 +618,7 @@ describe('static build', () => {
       const html = read(`lugares/${v}/index.html`);
       const conCementerio = LUGARES.some((l) => l.vista3d === v && l.tipo === 'cementerio');
       expect(html.includes('Cuadro con tumbas'), v).toBe(conCementerio);
-      expect(html.includes('tumbas de ejemplo'), v).toBe(conCementerio);
+      expect(html.includes('Tumbas de ejemplo'), v).toBe(conCementerio);
     }
   });
 
@@ -1222,7 +1227,7 @@ describe('static build', () => {
     it('the interface is translated, and Spanish chrome does not leak into other languages', () => {
       for (const l of OTHERS) {
         const home = read(`${l}/index.html`);
-        for (const k of ['nav.tareas', 'nav.ranking', 'inicio.mapa_titulo', 'pie.enlaces.privacidad']) expect(home, `${l} ${k}`).toContain(tIn(l, k));
+        for (const k of ['nav.tareas', 'nav.lugares', 'inicio.mapa_titulo', 'pie.enlaces.privacidad']) expect(home, `${l} ${k}`).toContain(tIn(l, k));
         expect(home, l).not.toContain('>Tareas rápidas<');
         expect(home, l).not.toContain('Saltar al contenido');
         const year = read(`${l}/chubut/1937/index.html`);

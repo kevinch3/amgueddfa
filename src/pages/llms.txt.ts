@@ -33,6 +33,10 @@ ${arts}
 
 ${fests.join('\n')}
 ${prensaText}
+## Lugares
+
+- [Lugares](${absUrl(url('lugares/', 'es'))}): las capillas galesas, los cementerios y los sitios del circuito galés del Chubut, en un mapa y una lista; algunos con una vista en 3D para recorrer.
+
 ## Datos abiertos
 
 - [Ediciones](${absUrl(url('datos/ediciones.json', 'es'))}): todas las ediciones con estado del archivo, tapa y datos aprobados (con fuente y quién los aportó). Dos campos distintos: \`realizada\` dice si la edición se hizo (\`true\`, \`false\`, o \`null\` cuando no se sabe: no es lo mismo que «no se hizo»); \`estado\` dice cuánto material se conserva en el archivo (\`full\` programa completo confirmado, \`some\` algo de material, \`none\` nada todavía). Que falte material no significa que la edición no se haya hecho. \`tiene_transcripcion\` indica si algún documento de la edición está transcrito.

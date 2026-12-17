@@ -1,7 +1,7 @@
 ---
 /**
- * A place's 3D view (chapel, cemetery). Unlisted: noindex, outside the sitemap, llms.txt, site
- * search and the navigation, shared by link until real data arrives (docs/decisiones.md).
+ * A place's 3D view (chapel, cemetery). Listed (sitemap, llms.txt, site search) since 2026-12-17
+ * (docs/decisiones.md); the tombs of a cemetery are still samples until real data arrives.
  * The engine is src/lib/lugares/; each place's model and texts are in src/lib/lugares/sitios/.
  */
 import Base from '../../layouts/Base.astro';
@@ -19,12 +19,12 @@ export function getStaticPaths() {
 }
 const { lugar, conCementerio } = Astro.props as { lugar: Lugar; conCementerio: boolean };
 ---
-<Base title={`${lugar.nombre} · ${lugar.donde}`} description={lugar.resumen} noindex>
+<Base title={`${lugar.nombre} · ${lugar.donde}`} description={lugar.resumen} current="lugares" searchable>
   {/* The place texts are Spanish until the section is translated (an open issue): marked as such. */}
   <div lang="es">
   <nav class="lugar-miga" aria-label="Lugares">
     <a href={url('lugares')}>Lugares</a> › <b>{lugar.nombre}</b> · {lugar.donde}
-    <span class="lugar-aviso">{conCementerio ? 'Vista previa · tumbas de ejemplo' : 'Vista previa'}</span>
+    {conCementerio && <span class="lugar-aviso">Tumbas de ejemplo</span>}
   </nav>
   <div class="lugar" data-lugar={lugar.slug}>
     <div class="lugar-stage" data-stage>

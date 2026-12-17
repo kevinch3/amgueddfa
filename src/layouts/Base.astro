@@ -26,7 +26,7 @@ interface Props {
   coleccion?: string;
   year?: number | null;
   item?: string;
-  current?: 'inicio' | 'faltantes' | 'tareas' | 'ranking' | 'buscar' | 'articulos' | 'prensa';
+  current?: 'inicio' | 'faltantes' | 'tareas' | 'lugares' | 'buscar' | 'articulos' | 'prensa';
   /** Absolute or site path of the page's preview image (cover, thumbnail). */
   image?: string | null;
   /** Keep the page out of search results (private or utility pages). */
@@ -141,7 +141,7 @@ const webmcpToken = (import.meta.env.PUBLIC_WEBMCP_OT_TOKEN ?? '').trim();
             {hayArticulos && <li><a href={url('articulos/')} aria-current={current === 'articulos' ? 'page' : undefined}>{t('nav.articulos')}</a></li>}
             {hayPrensa && <li><a href={url('prensa/')} aria-current={current === 'prensa' ? 'page' : undefined}>{t('nav.prensa')}</a></li>}
             <li><a href={url('tareas')} aria-current={current === 'tareas' ? 'page' : undefined}>{t('nav.tareas')}</a></li>
-            <li><a href={url('ranking')} aria-current={current === 'ranking' ? 'page' : undefined}>{t('nav.ranking')}</a></li>
+            <li><a href={url('lugares')} aria-current={current === 'lugares' ? 'page' : undefined}>{t('nav.lugares')}</a></li>
           </ul>
         </nav>
         {/* The signed-out state is in the HTML, as session.ts renders it, so filling #sesion on load does not

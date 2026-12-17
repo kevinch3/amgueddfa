@@ -613,12 +613,12 @@ describe('static build', () => {
     expect(existsSync(distPath('ranking', 'index.html'))).toBe(true);
   });
 
-  it('a Lugares 3D view shows the squares legend and the sample-tombs notice only when one of its places is a cemetery', () => {
+  it('a Lugares 3D view shows the chosen-square legend only for a cemetery, and no mock data anywhere', () => {
     for (const v of VISTAS) {
       const html = read(`lugares/${v}/index.html`);
       const conCementerio = LUGARES.some((l) => l.vista3d === v && l.tipo === 'cementerio');
-      expect(html.includes('Cuadro con tumbas'), v).toBe(conCementerio);
-      expect(html.includes('Tumbas de ejemplo'), v).toBe(conCementerio);
+      expect(html.includes('Cuadro elegido'), v).toBe(conCementerio);
+      expect(html, v).not.toMatch(/de ejemplo|Cuadro con tumbas|class="foto"/i);
     }
   });
 

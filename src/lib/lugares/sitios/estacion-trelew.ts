@@ -25,7 +25,7 @@ type EN = [number, number];
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
 
 export default function construir(c: Contexto): Sitio {
-  const { V, world, inkLine, softLine, wallMat, baseMat, glassMat, outlined, polyline, ext, house, chevron, parapet, opening, place, senda, rotulo, arbol, flagTex, mallas, objeto, FUENTES, FOTOS } = c;
+  const { V, world, inkLine, softLine, wallMat, baseMat, glassMat, outlined, polyline, ext, house, chevron, parapet, opening, place, senda, rotulo, arbol, flagTex, mallas, objeto, FUENTES } = c;
   const L = marco(25.1, [6.0, -3.26]);
   const FUENTE = FUENTES([
     `Wikipedia en español, «${A('https://es.wikipedia.org/wiki/Museo_regional_Pueblo_de_Luis', 'Museo regional Pueblo de Luis')}» (CC BY-SA 4.0), resumido`,
@@ -476,7 +476,7 @@ export default function construir(c: Contexto): Sitio {
   <p>Lo creó una ordenanza municipal en 1968; cerró en 1983 y volvió a abrir, con el edificio refaccionado, en diciembre de 1984. Tiene siete salas sobre tehuelches y mapuches, la colonia galesa, el ferrocarril, las otras colectividades de la ciudad y los viajeros que recorrieron la costa entre 1520 y 1865, unas 5442 piezas y un archivo de más de 15 000 fotografías.</p>
   <h2>La entrada</h2>
   <p>Se entra por el lado opuesto a las vías: un pórtico blanco de frente escalonado, entre dos hastiales, con ventanas anchas de arco rebajado y tres chimeneas blancas sobre el techo rojo de chapa.</p>
-  ${FOTOS(3)}${FUENTE}`,
+  ${FUENTE}`,
   });
   objeto({
     id: 'tren', tipo: 'monumento', nombre: 'La locomotora', linea: lineaT, hits: mallas(tren), vuelo: { target: V(xt, 1.4, zv), pos: V(xt + 7, 4.5, zv - 8) },

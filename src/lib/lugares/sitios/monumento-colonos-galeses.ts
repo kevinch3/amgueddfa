@@ -18,7 +18,7 @@ const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel=
 const L = ([e, n]: Punto): Punto => [e, -n];
 
 export default function construir(c: Contexto): Sitio {
-  const { V, world, inkLine, softLine, outlined, polyline, senda, rotulo, flagTex, mallas, objeto, FUENTES, FOTOS } = c;
+  const { V, world, inkLine, softLine, outlined, polyline, senda, rotulo, flagTex, mallas, objeto, FUENTES } = c;
   const FUENTE = FUENTES([
     `Wikipedia en español, «${A('https://es.wikipedia.org/wiki/Puerto_Madryn', 'Puerto Madryn')}» y «${A('https://es.wikipedia.org/wiki/Luis_Perlotti', 'Luis Perlotti')}» (CC BY-SA 4.0), resumidos`,
     `ubicación, cerco, banderas, calles y costa: ${A('https://www.openstreetmap.org/node/4110055084', 'OpenStreetMap')} (ODbL)`,
@@ -157,7 +157,7 @@ export default function construir(c: Contexto): Sitio {
   <p>Es monumento municipal (ordenanza 2822/98) y, desde 2019, bien de interés artístico e histórico nacional (decreto 769/2019).</p>
   <h2>Cómo es</h2>
   <p>Una cuña blanca y hueca, abierta en su extremo alto y que baja hasta el suelo por detrás. Arriba, la mujer de bronce: de pie, con una túnica larga de pliegues, un brazo recogido sobre el pecho y el otro caído, el pelo recogido. En el costado inclinado, el relieve: un carro, un anciano sentado con un niño, un hombre con una pala, una mujer con un bebé y un niño, y frente a ellos una figura de manto con una lanza y otra sentada. Delante de la abertura hay un espejo de agua; el piso es de lajas y lo rodea una reja de hierro.</p>
-  ${FOTOS(3)}${FUENTE}`,
+  ${FUENTE}`,
   });
 
   return {

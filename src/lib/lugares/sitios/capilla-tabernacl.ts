@@ -17,7 +17,7 @@ import type { Sitio } from '../tipos';
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
 
 export default function construir(c: Contexto): Sitio {
-  const { V, world, inkLine, softLine, wallMat, roofMat, baseMat, outlined, polyline, pointedArch, opening, plaque, place, senda, rotulo, mallas, objeto, FUENTES, FOTOS } = c;
+  const { V, world, inkLine, softLine, wallMat, roofMat, baseMat, outlined, polyline, pointedArch, opening, plaque, place, senda, rotulo, mallas, objeto, FUENTES } = c;
   const D = detalles(c), rojo = D.mat(0xdc9383), blanco = D.mat(0xf7f5ef), junta = new THREE.LineBasicMaterial({ color: 0xb87565 });
   const L = marco(23.8, [-6.66, 0.05]);
   const FUENTE = FUENTES([
@@ -107,7 +107,7 @@ export default function construir(c: Contexto): Sitio {
   <h2>Por dentro</h2>
   <p>Un salón rectangular con el púlpito al fondo y bancos al centro y a los lados, con dos pasillos; detrás, el «vestry», un salón auxiliar para los niños, reuniones o el té. Pisos, cielorrasos, puertas, ventanas, púlpito y bancos son de pinotea sin pintar.</p>
   <p>Hoy el ladrillo está pintado de rojo sobre un zócalo blanco; la puerta de madera y las ventanas del frente van dentro de marcos ojivales blancos, con la bandera de Gales y dos placas entre ellas. Una reja entre pilares la separa de la vereda.</p>
-  ${FOTOS(3)}${FUENTE}`,
+  ${FUENTE}`,
   });
 
   return {

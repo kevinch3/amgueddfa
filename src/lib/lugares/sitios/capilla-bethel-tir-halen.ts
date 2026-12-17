@@ -15,7 +15,7 @@ import type { Sitio } from '../tipos';
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
 
 export default function construir(c: Contexto): Sitio {
-  const { V, world, inkLine, softLine, wallMat, baseMat, outlined, opening, plaque, place, senda, rotulo, mallas, objeto, FUENTES, FOTOS } = c;
+  const { V, world, inkLine, softLine, wallMat, baseMat, outlined, opening, plaque, place, senda, rotulo, mallas, objeto, FUENTES } = c;
   const L = marco(46);
   const D = detalles(c), ladrillo = D.mat(0xe6a98c), ladrilloB = D.mat(0xdb9c80), blanco = D.mat(0xf7f5ef), junta = new THREE.LineBasicMaterial({ color: 0xbd8266 });
   const FUENTE = FUENTES([
@@ -91,7 +91,7 @@ export default function construir(c: Contexto): Sitio {
   <dl class="datos"><dt>Fundada</dt><dd>1901, por colonos galeses</dd><dt>Congregación</dt><dd>Protestantes Unidos del Valle</dd>
   <dt>Hoy</dt><dd>conserva su edificio original y sigue siendo un lugar de reunión para la comunidad</dd></dl>
   <p>En el frente se leen «1901» y «Capel Bethel Tir Halen». Está a unos 2,4 km del cementerio de Tir Halen, cerca de 28 de Julio.</p>
-  ${FOTOS(2)}${FUENTE}`,
+  ${FUENTE}`,
   });
 
   return {

@@ -3,7 +3,7 @@
  * Local frame: x = towards Avenida San Martín (SW, -136° from East), z = 90° to its right (NW); the origin
  * at the centre of the OpenStreetMap outline (way 260225082, about 163 × 213 m). The streets on three sides
  * are from OpenStreetMap. Neither the entrance nor inner paths are mapped, so the boundary is drawn as a
- * plain wall all round. Tombs are samples until real data arrives.
+ * plain wall all round. No tombs are drawn until real data arrives.
  */
 import * as THREE from 'three';
 import { desdeArriba, marco, sur, type Punto } from '../geo';
@@ -49,7 +49,6 @@ export default function construir(c: Contexto): Sitio {
     toca: 'Tocá un cuadro.',
     cementerio: {
       poligono: P, celda: 15, filas: 'ABCDEFGHIJKLMNO', x1: 81.1, z0: -104.9, ncol: 11, nrow: 15, grilla: 'provisoria', rotulo: 5,
-      semilla: 1919, densidad: () => 0.35, maxTumbas: 9,
     },
     vistas: {
       avenida: { nombre: 'Desde la avenida', target: V(70, 2, 0), pos: V(125, 9, -20) },
@@ -64,8 +63,7 @@ export default function construir(c: Contexto): Sitio {
   <p>El cementerio municipal de Dolavon, entre la avenida San Martín y la calle Williams Brunt. Es uno de los cementerios del valle cuyas lápidas y epitafios galeses relevó un equipo de la Universidad del Salvador, junto con los de Moriah y Tir Halen.</p>
   <h2>Cómo se lee</h2>
   <p><b>1.</b> El cementerio está dividido en cuadros de 15 × 15 m: una letra por fila y un número por columna, desde la avenida. Es una grilla provisoria, hasta conocer el plano del cementerio si lo hay.</p>
-  <p><b>2.</b> Los cuadros dorados tienen tumbas registradas. Por ahora son tumbas de ejemplo.</p>
-  <p><b>3.</b> Tocá un cuadro para acercarte. El contorno y las calles vienen de OpenStreetMap; la entrada y los senderos no están en el mapa, así que el cerco se dibuja entero.</p>
+  <p><b>2.</b> Tocá un cuadro para acercarte. El contorno y las calles vienen de OpenStreetMap; la entrada y los senderos no están en el mapa, así que el cerco se dibuja entero.</p>
   ${FUENTE}`,
   };
 }

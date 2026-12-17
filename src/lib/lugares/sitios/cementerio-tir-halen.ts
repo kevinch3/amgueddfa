@@ -3,7 +3,7 @@
  * Local frame: x = the cemetery's long axis towards the entrance (NNW, towards the road),
  * z = towards the NE. Outline from OpenStreetMap (way 442751481, «Cementerio Tyr Halen»); the
  * entrance, the small building, the fenced square, the path and the trees are placed
- * approximately. There is no chapel beside the cemetery. Tombs are samples until real data arrives.
+ * approximately. There is no chapel beside the cemetery. No tombs are drawn until real data arrives.
  */
 import * as THREE from 'three';
 import { marco, desdeArriba } from '../geo';
@@ -14,7 +14,7 @@ import terreno from '../terrenos/cementerio-tir-halen.json';
 const GATE_Z = -3, GATE_W = 3.6;
 
 export default function construir(c: Contexto): Sitio {
-  const { V, world, inkLine, softLine, wallMat, outlined, polyline, opening, casita, arbol, senda, rotulo, mallas, objeto, FUENTES, FOTOS } = c;
+  const { V, world, inkLine, softLine, wallMat, outlined, polyline, opening, casita, arbol, senda, rotulo, mallas, objeto, FUENTES } = c;
   const aLocal = marco(109.45);
   const P = ([[-95.7, 66.6], [34.6, 108.4], [96.4, -66.6], [-32.5, -117.6]] as [number, number][]).map(aLocal);
   const FUENTE = FUENTES([
@@ -105,28 +105,26 @@ export default function construir(c: Contexto): Sitio {
     ficha: () => `<div class="kicker">Edificio</div><h1>Casilla de la entrada</h1>
   <p>Construcción chica contra el cerco del frente, al lado del portón, con un cuerpo menor pegado.</p>
   <dl class="datos"><dt>Medidas</dt><dd>unos 8 × 4,5 m, aproximadas</dd></dl>
-  ${FOTOS(2)}${FUENTE}`,
+  ${FUENTE}`,
   });
   objeto({
     id: 'recinto', tipo: 'sector', nombre: 'Recinto cercado', linea: recLine, hits: mallas(recinto), vuelo: { target: V(80, 1, -10), pos: V(104, 14, -24) },
     ficha: () => `<div class="kicker">Sector</div><h1>Recinto cercado</h1>
   <p>Un cuadrado cercado de unos 12 m de lado, a la izquierda de la entrada. Todavía no sabemos qué guarda.</p>
-  ${FOTOS(1)}${FUENTE}`,
+  ${FUENTE}`,
   });
   objeto({
     id: 'bethel', tipo: 'cartel', nombre: 'Capilla Bethel (Tir Halen) · a 2,4 km', linea: betLine, hits: [...mallas(cartel), ...cartel.children.filter((o) => (o as THREE.Sprite).isSprite)], vuelo: { target: V(96, 2, -12), pos: V(113, 5, -5) },
     ficha: () => `<div class="kicker">Capilla cercana · a 2,4 km</div><h1>Capilla Bethel (Tir Halen)</h1>
   <p>No hay capilla junto al cementerio. La capilla galesa más cercana es Bethel, en el valle, a unos 2,4 km al noroeste.</p>
   <dl class="datos"><dt>Construcción</dt><dd>1901</dd><dt>Congregación</dt><dd>Protestantes Unidos del Valle</dd></dl>
-  ${FOTOS(2)}${FUENTES(['Wikipedia en español, «<a href="https://es.wikipedia.org/wiki/Anexo:Capillas_galesas_en_el_valle_inferior_del_r%C3%ADo_Chubut" target="_blank" rel="noopener">Capillas galesas en el valle inferior del río Chubut</a>» (CC BY-SA 4.0)'])}`,
+  ${FUENTES(['Wikipedia en español, «<a href="https://es.wikipedia.org/wiki/Anexo:Capillas_galesas_en_el_valle_inferior_del_r%C3%ADo_Chubut" target="_blank" rel="noopener">Capillas galesas en el valle inferior del río Chubut</a>» (CC BY-SA 4.0)'])}`,
   });
 
   return {
     toca: 'Tocá un cuadro, la entrada o el cartel.',
     cementerio: {
       poligono: P, celda: 12.5, filas: 'ABCDEFGHIJK', x1: 93, z0: -69.4, ncol: 15, nrow: 11, grilla: 'provisoria', rotulo: 4.5,
-      semilla: 1901, densidad: (_cx, cz) => (cz < -3 ? 0.8 : 0.12), maxTumbas: 9, // most graves south-west of the path
-      libre: (x, z) => Math.abs(z - GATE_Z) > 2.8 && !(x > 72 && x < 88 && z > -18.5 && z < -3) && !(x > 85 && z > 3 && z < 16), // path, fenced square, building
     },
     vistas: {
       entrada: { nombre: 'Entrada', target: V(86, 3, -2), pos: V(128, 5, -18) }, // standing on the road, facing the entrance
@@ -143,8 +141,7 @@ export default function construir(c: Contexto): Sitio {
   <p>No tiene capilla al lado: la más cercana es Bethel (Tir Halen), en el valle, a unos 2,4 km.</p>
   <h2>Cómo se lee</h2>
   <p><b>1.</b> El cementerio está dividido en cuadros de 12,5 × 12,5 m: una letra por fila (la A contra el cerco del suroeste) y un número por columna, desde la entrada. Es una grilla provisoria, hasta conocer el plano del cementerio si lo hay.</p>
-  <p><b>2.</b> Los cuadros dorados tienen tumbas registradas. Por ahora son tumbas de ejemplo.</p>
-  <p><b>3.</b> Tocá un cuadro para acercarte y ver quiénes están ahí, sus fotos y su historia. La casilla, el recinto cercado y el cartel a la capilla Bethel también se pueden tocar.</p>
+  <p><b>2.</b> Tocá un cuadro para acercarte y ver quiénes están ahí, sus fotos y su historia. La casilla, el recinto cercado y el cartel a la capilla Bethel también se pueden tocar.</p>
   ${FUENTE}`,
   };
 }

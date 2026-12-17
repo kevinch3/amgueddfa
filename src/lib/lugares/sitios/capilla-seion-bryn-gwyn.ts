@@ -15,7 +15,7 @@ import type { Sitio } from '../tipos';
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
 
 export default function construir(c: Contexto): Sitio {
-  const { V, world, inkLine, softLine, baseMat, outlined, polyline, opening, plaque, place, casita, senda, rotulo, arbol, mallas, objeto, FUENTES, FOTOS } = c;
+  const { V, world, inkLine, softLine, baseMat, outlined, polyline, opening, plaque, place, casita, senda, rotulo, arbol, mallas, objeto, FUENTES } = c;
   const L = marco(-45.5);
   const FUENTE = FUENTES([
     `Wikipedia en español, «${A('https://es.wikipedia.org/wiki/Capilla_Seion', 'Capilla Seion')}» y «${A('https://es.wikipedia.org/wiki/Anexo:Capillas_galesas_en_el_valle_inferior_del_r%C3%ADo_Chubut', 'Anexo: Capillas galesas en el valle inferior del río Chubut')}» (CC BY-SA 4.0), resumidos`,
@@ -73,7 +73,7 @@ export default function construir(c: Contexto): Sitio {
   <h2>Historia</h2>
   <p>La levantaron los colonos galeses del valle inferior del Chubut, donde el reverendo William Roberts hizo una labor religiosa y cultural. Hacia 1876–1877 los cultos empezaban en las casas de los vecinos. El primer edificio lo destruyó un temporal en 1888; ese mismo año se empezó la capilla actual, terminada en 1889.</p>
   <p>La Wikipedia la atribuye a los metodistas; el anexo de capillas la anota como Iglesia Protestante Independiente. Junto a ella hay una escuela primaria y una secundaria.</p>
-  ${FOTOS(3)}${FUENTE}`,
+  ${FUENTE}`,
   });
   objeto({
     id: 'otro', tipo: 'edificio', nombre: 'Edificio de ladrillo de dos plantas', linea: lineaO, hits: mallas(otro), vuelo: { target: V(24, 3, -8), pos: V(30, 6, 13) },

@@ -19,7 +19,7 @@ type EN = [number, number];
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
 
 export default function construir(c: Contexto): Sitio {
-  const { V, world, inkLine, softLine, baseMat, outlined, polyline, opening, place, senda, rotulo, mallas, objeto, FUENTES, FOTOS } = c;
+  const { V, world, inkLine, softLine, baseMat, outlined, polyline, opening, place, senda, rotulo, mallas, objeto, FUENTES } = c;
   const DT = detalles(c), wallMat = DT.mat(0xe0a892), junta = new THREE.LineBasicMaterial({ color: 0xb98471 }); // the mill's brick
   const L = marco(-45.7, [6.38, 8.89]);
   const FUENTE = FUENTES([
@@ -122,7 +122,7 @@ export default function construir(c: Contexto): Sitio {
   <h2>Historia</h2>
   <p>El molino de Víctor Escribano, sobre la calle Maipú, empezó a moler en 1927 y lo hizo durante unos veinte años. Las normas nacionales de 1942 y 1945 sobre los molinos y el trigo hicieron que los molinos del valle dejaran de producir harina.</p>
   <p>Estuvo cerrado hasta 1985, cuando el ingeniero Jorge Gazaneo informó que era el único del país en perfectas condiciones de funcionar. Lo compraron la municipalidad de Dolavon y CORFO Chubut; entre 1987 y 1991 se volvió a poner en marcha la molienda, y después de 1999 hubo que restaurarlo otra vez.</p>
-  ${FOTOS(3)}${FUENTE}`,
+  ${FUENTE}`,
   });
   objeto({
     id: 'noria', tipo: 'sector', nombre: 'Las norias del canal', linea: lineaN, hits: mallas(noria), vuelo: { target: V(XN, EJE + 0.3, ZN), pos: V(XN - 12.5, 4.2, ZN - 6) },

@@ -4,7 +4,7 @@
  * z = 90° to its right (WSW); the origin at the centre of the OpenStreetMap outline (way 125111283,
  * about 221 × 214 m). The entrance drive and the loop at its end (ways 328689522, 328689523) and the
  * streets around are from OpenStreetMap; the boundary wall and gate are drawn as a plain wall.
- * Tombs are samples until real data arrives.
+ * No tombs are drawn until real data arrives.
  */
 import * as THREE from 'three';
 import { desdeArriba, marco, sur, type Punto } from '../geo';
@@ -19,19 +19,8 @@ const EJE = -75.7;
 const ENTRADA: Punto[] = [[116.2, 1.1], [-7.0, -0.3]];
 const RULO: Punto[] = [[-7.0, -0.3], [-19.1, -8.8], [-24.4, -9.9], [-29.1, -7.1], [-32.6, -3.0], [-33.1, 2.2], [-30.8, 7.5], [-25.0, 9.9], [-18.4, 9.4], [-7.0, -0.3]];
 
-/** Distance from (x, z) to the polyline `pl`. */
-function aLinea(x: number, z: number, pl: Punto[]) {
-  let d = Infinity;
-  for (let i = 0; i < pl.length - 1; i++) {
-    const [ax, az] = pl[i], [bx, bz] = pl[i + 1], dx = bx - ax, dz = bz - az;
-    const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1)));
-    d = Math.min(d, Math.hypot(x - ax - t * dx, z - az - t * dz));
-  }
-  return d;
-}
-
 export default function construir(c: Contexto): Sitio {
-  const { V, world, inkLine, wallMat, outlined, polyline, senda, rotulo, mallas, objeto, FUENTES, FOTOS } = c;
+  const { V, world, inkLine, wallMat, outlined, polyline, senda, rotulo, mallas, objeto, FUENTES } = c;
   const L = marco(EJE);
   const P = ([[-129.8, 82.0], [-76.7, -133.3], [126.2, -81.5], [129.8, -76.8], [76.2, 133.3]] as Punto[]).map(L);
   const FUENTE = FUENTES([
@@ -92,15 +81,13 @@ export default function construir(c: Contexto): Sitio {
     id: 'rulo', tipo: 'sector', nombre: 'Rotonda al final de la entrada', linea: lineaR, hits: mallas(rulo), vuelo: { target: V(-20, 0, 0), pos: V(25, 30, -30) },
     ficha: () => `<div class="kicker">Sector</div><h1>Rotonda al final de la entrada</h1>
   <p>El camino de entrada cruza el cementerio desde el portón, sobre la calle Rivadavia, y termina en una vuelta cerca del centro. Los dos vienen de OpenStreetMap.</p>
-  ${FOTOS(1)}${FUENTE}`,
+  ${FUENTE}`,
   });
 
   return {
     toca: 'Tocá un cuadro o la rotonda.',
     cementerio: {
       poligono: P, celda: 15, filas: 'ABCDEFGHIJKLMNO', x1: 110.2, z0: -106.8, ncol: 15, nrow: 15, grilla: 'provisoria', rotulo: 5,
-      semilla: 1874, densidad: () => 0.35, maxTumbas: 9,
-      libre: (x, z) => aLinea(x, z, ENTRADA) > 3 && aLinea(x, z, RULO) > 3,
     },
     vistas: {
       entrada: { nombre: 'Entrada', target: V(104, 2.5, 0.8), pos: V(150, 6, -14) },
@@ -115,8 +102,7 @@ export default function construir(c: Contexto): Sitio {
   <p>El cementerio municipal de Gaiman. La mayoría de quienes descansan aquí fueron colonos galeses o sus descendientes, y muchas lápidas llevan inscripciones en galés. Reúne también tumbas trasladadas desde cementerios más antiguos del pueblo.</p>
   <h2>Cómo se lee</h2>
   <p><b>1.</b> El cementerio está dividido en cuadros de 15 × 15 m: una letra por fila y un número por columna, desde la entrada. Es una grilla provisoria, hasta conocer el plano del cementerio si lo hay.</p>
-  <p><b>2.</b> Los cuadros dorados tienen tumbas registradas. Por ahora son tumbas de ejemplo.</p>
-  <p><b>3.</b> Tocá un cuadro para acercarte. El contorno, la entrada y las calles vienen de OpenStreetMap; el cerco se dibuja como un muro simple.</p>
+  <p><b>2.</b> Tocá un cuadro para acercarte. El contorno, la entrada y las calles vienen de OpenStreetMap; el cerco se dibuja como un muro simple.</p>
   ${FUENTE}`,
   };
 }

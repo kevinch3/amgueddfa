@@ -14,14 +14,14 @@ function isFile(path: string): boolean {
 /**
  * The site is a museum of collections; the Eisteddfod archive is the first (#189).
  * Its pages live under /eisteddfod/: the home ('' or '#…'), festivals, years, items,
- * undated documents, search, quick tasks, ranking, contribute and the open data.
- * Site-wide pages (sign-in, profile, admin, legal, sources at /fuente/, sitemap,
- * llms.txt) and static files stay at the root. Callers keep writing collection
+ * undated documents, quick tasks, ranking, contribute and the open data.
+ * Site-wide pages (search at /buscar/, sign-in, profile, admin, legal, sources at /fuente/,
+ * sitemap, llms.txt) and static files stay at the root. Callers keep writing collection
  * paths ("chubut/1937/"); url() adds the collection.
  */
 export const EISTEDDFOD = 'eisteddfod';
 /** The archive's own pages besides its festivals. */
-const EISTEDDFOD_PAGES = ['', 'item', 'general', 'buscar', 'tareas', 'ranking', 'contribuir', 'datos', 'articulos', 'mundo'];
+const EISTEDDFOD_PAGES = ['', 'item', 'general', 'tareas', 'ranking', 'contribuir', 'datos', 'articulos', 'mundo'];
 /** A group's own pages besides its collections. Another group (the press) has none: its hub is the group address itself. */
 const GROUP_PAGES: Record<string, readonly string[]> = { [EISTEDDFOD]: EISTEDDFOD_PAGES };
 

@@ -1209,8 +1209,8 @@
     "descartados": "Alcune modifiche salvate non corrispondono più alla trascrizione e sono state scartate: {n}."
   },
   "buscar": {
-    "titulo": "Cerca nell'archivio",
-    "ayuda": "Cerca nei titoli, nelle trascrizioni, nei dati di ogni edizione e nel testo automatico dei documenti. I nomi gallesi si trovano anche senza accenti.",
+    "titulo": "Cerca nel museo",
+    "ayuda": "Cerca nei documenti dell'Eisteddfod, nei ritagli di stampa e nei luoghi: titoli, trascrizioni, dati di ogni edizione e testo automatico dei documenti. Le schede Video e Stampa cercano in ciò che si dice nei video e nel testo dei giornali. I nomi gallesi si trovano anche senza accenti.",
     "placeholder": "Per esempio: Cadair, Trelew, 1937, recitazione",
     "borrar": "Cancella",
     "mas": "Altri risultati",
@@ -1310,7 +1310,9 @@
     "ver_3d": "Vedi in 3D",
     "ver_lugares": "Vedi tutti i {n} luoghi",
     "ayudar_titulo": "Aggiungi ciò che sai",
-    "ayudar_texto": "Hai un programma, una foto o un ritaglio? Riconosci qualcuno? Aiutaci a completare il museo."
+    "ayudar_texto": "Hai un programma, una foto o un ritaglio? Riconosci qualcuno? Aiutaci a completare il museo.",
+    "buscar_etiqueta": "Cerca nel museo",
+    "buscar_boton": "Cerca"
   },
   "mensaje": {
     "titulo": "Contatti",

@@ -21,7 +21,7 @@ import { isDeep } from '../src/lib/pagina-unica';
 import { legibles, paginasPendientes, textoDe } from '../src/lib/prensa';
 import { itemHref } from '../src/lib/enlace';
 import { deepPages, readDict, translateHtml } from '../scripts/paginas_unicas.mjs';
-import { FESTIVAL_IDS, familiaDe } from '../src/lib/colecciones';
+import { FESTIVAL_IDS, coleccion, familiaDe } from '../src/lib/colecciones';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_INFO, setLocale, t } from '../src/lib/i18n';
 import { CLAIM, EVALUATED, WCAG } from '../src/lib/accesibilidad';
 import { AJUSTES, OPCIONES } from '../src/lib/lectura';
@@ -116,7 +116,7 @@ describe('static build', () => {
     // menus to a second row and the page down 49 px (CLS 0.62 on a desktop screen, 0.08 on a phone).
     const script = `<script>${dibujarCabecera()}</script>`;
     // The museum hub, the archive home, a few other pages and languages, as built.
-    const pages = ['index.html', 'eisteddfod/index.html', 'eisteddfod/buscar/index.html', 'cookies/index.html', 'cy/index.html', 'en/eisteddfod/index.html'];
+    const pages = ['index.html', 'eisteddfod/index.html', 'buscar/index.html', 'cookies/index.html', 'cy/index.html', 'en/eisteddfod/index.html'];
     for (const p of pages) {
       const html = readFileSync(join(DIST, p), 'utf8');
       const head = html.slice(0, html.indexOf('</head>'));
@@ -129,7 +129,7 @@ describe('static build', () => {
 
   it('the footer keeps the line of its "Último cambio" from the first paint, out of sight until it is written (#173)', () => {
     // Added after the first paint, it made the footer taller; on a short page the footer sits at the bottom, so it moved.
-    for (const p of ['index.html', 'eisteddfod/buscar/index.html', 'cy/index.html']) {
+    for (const p of ['index.html', 'buscar/index.html', 'cy/index.html']) {
       const html = readFileSync(join(DIST, p), 'utf8');
       expect(html, p).toMatch(/<p id="ultimo-cambio"[^>]* hidden>(&nbsp;|\u00a0)<\/p>/);
       expect(html.slice(0, html.indexOf('</head>')), p).toContain('<noscript><style>.site-foot #ultimo-cambio[hidden] { display: none; }</style></noscript>');
@@ -191,7 +191,7 @@ describe('static build', () => {
     expect(raw('datos/ediciones.json')).toBe(raw('eisteddfod/datos/ediciones.json'));
     expect(raw('chubut/1937.md')).toBe(raw('eisteddfod/chubut/1937.md'));
     // Pages link straight to the new addresses, never through a forwarding page.
-    const OLD = /href="\/(?:[a-z]{2}\/)?(?:chubut|juventud|mimosa|trevelin|item|general|buscar|tareas|ranking|contribuir|datos)[/"?#]/;
+    const OLD = /href="\/(?:[a-z]{2}\/)?(?:chubut|juventud|mimosa|trevelin|item|general|tareas|ranking|contribuir|datos)[/"?#]/;
     for (const p of ['eisteddfod/index.html', 'eisteddfod/chubut/1937/index.html', 'cy/eisteddfod/chubut/index.html', 'ingresar/index.html', 'objetivos/index.html', 'index.html']) {
       expect(raw(p), p).not.toMatch(OLD);
     }
@@ -527,7 +527,37 @@ describe('static build', () => {
     for (const page of ['index.html', 'tareas/index.html', 'ranking/index.html']) expect(read(page), page).not.toContain('data-pagefind-body');
     expect(read('buscar/index.html')).toContain('id="buscador"');
     expect(read('cy/buscar/index.html')).toContain('data-prefix="/cy/"');
-    expect(read('index.html')).toContain('href="/eisteddfod/buscar"');
+    expect(readFileSync(join(DIST, 'index.html'), 'utf8')).toContain('href="/buscar"');
+  });
+
+  it('search is the whole museum\'s: /buscar/ at the root, old addresses forward, a section filter on every indexed page', () => {
+    const raw = (p: string) => readFileSync(join(DIST, p), 'utf8');
+    expect(raw('buscar/index.html')).toContain('id="buscador"');
+    expect(raw('en/buscar/index.html')).toContain('data-prefix="/en/"');
+    expect(raw('buscar/index.html')).toContain("openFilters: ['sección']");
+    // The archive's old search address forwards, keeping ?q=, in every language.
+    expect(raw('eisteddfod/buscar/index.html')).toContain('location.replace("/buscar/" + location.search + location.hash)');
+    expect(raw('en/eisteddfod/buscar/index.html')).toContain('location.replace("/en/buscar/"');
+    // The front page searches without scripts: a plain GET form to /buscar/.
+    const museo = raw('index.html');
+    expect(museo).toMatch(/<form[^>]*role="search"[^>]*action="\/buscar"/);
+    expect(museo).toMatch(/<input[^>]*type="search"[^>]*name="q"/);
+    const seccion = (html: string) => [...html.matchAll(/data-pagefind-filter="sección\[content\]" content="([^"]+)"/g)].map((m) => m[1]);
+    expect(seccion(read('chubut/1937/index.html'))).toEqual(['Eisteddfod']);
+    const vista = LUGARES.find((l) => l.vista3d)!.vista3d!;
+    expect(seccion(raw('lugares/index.html'))).toEqual(['Lugares']);
+    expect(seccion(raw(`lugares/${vista}/index.html`))).toEqual(['Lugares']);
+    expect(seccion(museo)).toEqual([]); // not indexed, so no filter
+    // A press clipping is Prensa, and names no festival.
+    const recorte = catalog.find((i) => !i.restricted && !i.hidden && coleccion(i.coleccion)?.grupo === 'prensa' && existsSync(distPath('item', i.id, 'index.html')) && !read(`item/${i.id}/index.html`).includes('location.replace('));
+    if (recorte) {
+      const html = read(`item/${recorte.id}/index.html`);
+      expect(seccion(html), recorte.id).toEqual(['Prensa']);
+      expect(html, recorte.id).not.toContain('data-pagefind-filter="eisteddfod[content]"');
+    }
+    const doc = catalog.find((i) => !i.restricted && !i.hidden && coleccion(i.coleccion)?.grupo === 'eisteddfod')!;
+    expect(seccion(read(`item/${doc.id}/index.html`))).toEqual(['Eisteddfod']);
+    expect(read(`item/${doc.id}/index.html`)).toContain('data-pagefind-filter="eisteddfod[content]"');
   });
 
   it('Markdown twins: one per year page and public document, never a restricted one', () => {
@@ -650,11 +680,13 @@ describe('static build', () => {
       expect(html, page).toContain('<a class="brand" href="/"');
       const nav = navOf(html);
       expect(nav, page).toContain('href="/eisteddfod/"');
-      expect(nav, page).not.toContain('/eisteddfod/buscar');
+      expect(nav, page).toContain('href="/buscar"'); // search is the whole museum's
       expect(nav, page).not.toContain('/eisteddfod/tareas');
     }
-    // search and quick tasks show only inside the Eisteddfod section
-    expect(read('index.html')).toMatch(/class="sub-nav"[\s\S]*\/eisteddfod\/buscar[\s\S]*\/eisteddfod\/tareas/);
+    // quick tasks show only inside the Eisteddfod section
+    const sub = read('index.html').split('class="sub-nav"')[1].split('</nav>')[0];
+    expect(sub).toContain('/eisteddfod/tareas');
+    expect(sub).not.toContain('buscar');
     expect(read('lugares/index.html')).not.toContain('class="sub-nav"');
     const root = museo;
     expect(root).toMatch(/<figure[^>]*lm-mapa/);
@@ -1071,7 +1103,7 @@ describe('static build', () => {
       expect(home).not.toContain('href="/prensa/"');
       expect(raw('sitemap.xml')).not.toContain('/prensa/');
       expect(raw('llms.txt')).not.toContain('## Prensa');
-      expect(raw('eisteddfod/buscar/index.html')).not.toContain('btab-prensa');
+      expect(raw('buscar/index.html')).not.toContain('btab-prensa');
       return;
     }
     const first = issues.map((i) => i).sort((a, b) => a.numero!.localeCompare(b.numero!))[0];
@@ -1127,7 +1159,7 @@ describe('static build', () => {
     const file = JSON.parse(raw(`prensa/datos/texto/${col}-${year}.json`));
     // machine text is searched but carries no headline, and a mark
     for (const a of file.numeros[0].arts) expect(a.length === 5 || (a.length === 6 && a[2] === '' && a[5] === 1)).toBe(true);
-    expect(raw('eisteddfod/buscar/index.html')).toContain('btab-prensa');
+    expect(raw('buscar/index.html')).toContain('btab-prensa');
     const sitemap = raw('sitemap.xml');
     for (const p of ['prensa/', `prensa/${col}/`, `prensa/${col}/${year}/`, `prensa/${col}/${first.numero}/`]) expect(sitemap, p).toContain(`https://amgueddfa.org/${p}<`);
     expect(raw('llms.txt')).toContain('## Prensa');

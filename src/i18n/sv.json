@@ -1209,8 +1209,8 @@
     "descartados": "Några sparade ändringar stämmer inte längre med transkriptionen och har kastats: {n}."
   },
   "buscar": {
-    "titulo": "Sök i arkivet",
-    "ayuda": "Sök i titlar, transkriptioner, uppgifter om varje eisteddfod och dokumentens automatiska text. Walesiska namn hittas även utan accenter.",
+    "titulo": "Sök i museet",
+    "ayuda": "Sök i Eisteddfod-dokumenten, pressklippen och platserna: titlar, transkriptioner, uppgifter om varje eisteddfod och dokumentens automatiska text. Flikarna Videor och Press söker i det som sägs i videorna och i tidningarnas text. Walesiska namn hittas även utan accenter.",
     "placeholder": "Till exempel: Cadair, Trelew, 1937, recitation",
     "borrar": "Rensa",
     "mas": "Fler resultat",
@@ -1310,7 +1310,9 @@
     "ver_3d": "Visa i 3D",
     "ver_lugares": "Se alla {n} platser",
     "ayudar_titulo": "Bidra med det du vet",
-    "ayudar_texto": "Har du ett program, ett foto eller ett urklipp? Känner du igen någon? Hjälp oss att komplettera museet."
+    "ayudar_texto": "Har du ett program, ett foto eller ett urklipp? Känner du igen någon? Hjälp oss att komplettera museet.",
+    "buscar_etiqueta": "Sök i museet",
+    "buscar_boton": "Sök"
   },
   "mensaje": {
     "titulo": "Kontakt",

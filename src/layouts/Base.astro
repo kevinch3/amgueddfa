@@ -18,6 +18,7 @@ import { BUILD_CHANGED_AT } from '../lib/actividad';
 import { HOME_EXTRAS } from '../lib/features';
 import { articulos } from '../lib/articulos-data';
 import { prensaAbierta } from '../lib/prensa';
+import { coleccion as coleccionDe } from '../lib/colecciones';
 import { dibujarCabecera } from '../lib/cabecera';
 
 interface Props {
@@ -58,6 +59,13 @@ const ogImage = image ? absUrl(image) : null;
 const hayArticulos = (await articulos()).length > 0;
 // The press item shows once a press collection is open.
 const hayPrensa = prensaAbierta().length > 0;
+// The museum section a searchable page belongs to: the first filter of /buscar/ (Pagefind, Spanish values like the index).
+const SECCIONES = { eisteddfod: 'Eisteddfod', prensa: 'Prensa', lugares: 'Lugares' } as const;
+const primerTramo = Astro.url.pathname.replace(/^\/+/, '').split('/')[0];
+const seccion = !searchable ? null
+  : primerTramo === 'lugares' ? SECCIONES.lugares
+  : primerTramo === 'prensa' || (coleccion && coleccionDe(coleccion)?.grupo === 'prensa') ? SECCIONES.prensa
+  : SECCIONES.eisteddfod;
 // Whether the page is in the Eisteddfod archive (/eisteddfod/…, any language): its own links (search,
 // quick tasks, articles) show in a second row, under the museum's sections.
 const enEisteddfod = Astro.url.pathname.replace(/^\/+/, '').split('/').slice(0, 2).includes(EISTEDDFOD);
@@ -142,6 +150,7 @@ const webmcpToken = (import.meta.env.PUBLIC_WEBMCP_OT_TOKEN ?? '').trim();
             <li><a href={url('/')} aria-current={current === 'eisteddfod' ? 'page' : undefined} class:list={{ seccion: enEisteddfod }}>{t('hub.eisteddfod_titulo')}</a></li>
             {hayPrensa && <li><a href={url('prensa/')} aria-current={current === 'prensa' ? 'page' : undefined}>{t('nav.prensa')}</a></li>}
             <li><a href={url('lugares')} aria-current={current === 'lugares' ? 'page' : undefined}>{t('nav.lugares')}</a></li>
+            <li><a class="nav-buscar" href={url('buscar')} aria-current={current === 'buscar' ? 'page' : undefined}><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4" /><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg><span class="nav-buscar-texto">{t('nav.buscar')}</span></a></li>
           </ul>
         </nav>
         {/* The signed-out state is in the HTML, as session.ts renders it, so filling #sesion on load does not
@@ -158,7 +167,6 @@ const webmcpToken = (import.meta.env.PUBLIC_WEBMCP_OT_TOKEN ?? '').trim();
       {enEisteddfod && (
         <nav class="sub-nav" aria-label={t('hub.eisteddfod_titulo')}>
           <ul class="wrap">
-            <li><a href={url('buscar')} aria-current={current === 'buscar' ? 'page' : undefined}>{t('nav.buscar')}</a></li>
             {HOME_EXTRAS && <li><a href={url('/#buscados')}>{t('nav.faltantes')}</a></li>}
             {hayArticulos && <li><a href={url('articulos/')} aria-current={current === 'articulos' ? 'page' : undefined}>{t('nav.articulos')}</a></li>}
             <li><a href={url('tareas')} aria-current={current === 'tareas' ? 'page' : undefined}>{t('nav.tareas')}</a></li>
@@ -168,6 +176,7 @@ const webmcpToken = (import.meta.env.PUBLIC_WEBMCP_OT_TOKEN ?? '').trim();
     </header>
     <div class="alero" aria-hidden="true"></div>
     <main id="contenido" tabindex="-1" data-pagefind-body={searchable && here === DEFAULT_LOCALE ? '' : undefined}>
+      {seccion && <meta data-pagefind-filter="sección[content]" content={seccion} />}
       <div class="wrap">
         <slot />
       </div>

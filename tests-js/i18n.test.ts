@@ -172,8 +172,8 @@ describe('language helpers', () => {
   });
 
   it('the Eisteddfod archive lives under /eisteddfod/; site-wide pages stay at the root (#189)', () => {
-    for (const p of ['ingresar', 'perfil?u=x', 'admin', 'objetivos#licencias', 'derechos', 'fuente/0123456789abcd/', 'privacidad']) expect(url(p, 'es'), p).toBe(`/${p}`);
-    for (const p of ['chubut/1937/', 'general/mimosa/', 'buscar', 'tareas', 'ranking', 'contribuir?f=x', 'item/abc/']) expect(url(p, 'es'), p).toBe(`/eisteddfod/${p}`);
+    for (const p of ['buscar', 'buscar/?q=Moriah', 'ingresar', 'perfil?u=x', 'admin', 'objetivos#licencias', 'derechos', 'fuente/0123456789abcd/', 'privacidad']) expect(url(p, 'es'), p).toBe(`/${p}`);
+    for (const p of ['chubut/1937/', 'general/mimosa/', 'tareas', 'ranking', 'contribuir?f=x', 'item/abc/']) expect(url(p, 'es'), p).toBe(`/eisteddfod/${p}`);
     expect(url('eisteddfod/chubut/', 'es')).toBe('/eisteddfod/chubut/'); // never twice
     expect(rootUrl('es')).toBe('/');
     expect(rootUrl('cy')).toBe('/cy/');

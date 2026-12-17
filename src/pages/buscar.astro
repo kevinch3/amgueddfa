@@ -1,11 +1,12 @@
 ---
-import Base from '../../layouts/Base.astro';
-import PrensaSearch from '../../components/PrensaSearch.astro';
-import VideoSearch from '../../components/VideoSearch.astro';
-import { prensaAbierta } from '../../lib/prensa';
-import { t } from '../../lib/i18n';
-import { rootUrl, url } from '../../lib/paths';
+import Base from '../layouts/Base.astro';
+import PrensaSearch from '../components/PrensaSearch.astro';
+import VideoSearch from '../components/VideoSearch.astro';
+import { prensaAbierta } from '../lib/prensa';
+import { t } from '../lib/i18n';
+import { rootUrl, url } from '../lib/paths';
 
+// The whole museum's search (Eisteddfod, Prensa, Lugares), at the root since 2026-12-17.
 // Pagefind builds one Spanish index at build time (package.json "build"); every
 // language's /buscar/ reads it and rewrites result links to its own pages.
 // A second tab searches what is said in the videos of every edition (?en=videos;
@@ -69,10 +70,16 @@ const prefix = rootUrl();
         element: '#buscador',
         showSubResults: true,
         showImages: false,
+        // The museum's sections first: Eisteddfod, Prensa, Lugares (layouts/Base.astro).
+        openFilters: ['sección'],
         resetStyles: false,
         translations: JSON.parse(el.dataset.strings || '{}'),
         processResult: function (r) {
           r.url = local(r.url);
+          // Each result names its section: «Lugares · Capilla Moriah».
+          var sec = ((r.filters || {})['sección'] || [])[0];
+          if (r.meta && r.meta.title) r.meta.title = r.meta.title.replace(/\s+\|\s+Amgueddfa$/, ''); // a page titled by its <title>
+          if (sec && r.meta && r.meta.title) r.meta.title = sec + ' · ' + r.meta.title;
           (r.sub_results || []).forEach(function (s) { s.url = local(s.url); });
           return r;
         },
@@ -121,8 +128,8 @@ const prefix = rootUrl();
     })();
   </script>
   <script>
-    import '../../scripts/buscar-videos.ts';
-    import '../../scripts/buscar-prensa.ts';
+    import '../scripts/buscar-videos.ts';
+    import '../scripts/buscar-prensa.ts';
   </script>
 </Base>
 

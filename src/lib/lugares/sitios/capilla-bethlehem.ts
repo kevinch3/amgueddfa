@@ -15,7 +15,7 @@ import type { Sitio } from '../tipos';
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
 
 export default function construir(c: Contexto): Sitio {
-  const { V, world, inkLine, softLine, outlined, opening, place, senda, rotulo, mallas, objeto, FUENTES, FOTOS } = c;
+  const { V, world, inkLine, softLine, outlined, opening, place, senda, rotulo, mallas, objeto, FUENTES } = c;
   const D = detalles(c), wallMat = D.mat(0xe3ab97), oscuro = D.mat(0x8a6557), junta = new THREE.LineBasicMaterial({ color: 0xba8573 }), mats = { muro: wallMat, techo: D.mat(D.CHAPA), zocaloMat: D.mat(0xd79c88) };
   const L = marco(-46.7);
   const FUENTE = FUENTES([
@@ -76,7 +76,7 @@ export default function construir(c: Contexto): Sitio {
   <dl class="datos"><dt>Año</dt><dd>1896 según el anexo de capillas; el artículo de Treorky dice que se construyó en 1908</dd>
   <dt>Congregación</dt><dd>metodista calvinista</dd><dt>Cerca</dt><dd>la Escuela Provincial N° 55 y, antes, la estación km 81 del Ferrocarril Central del Chubut</dd></dl>
   <p>Capilla chica de ladrillo. El frente termina en un parapeto escalonado que esconde el techo, con dos puertas y una ventana alta entre ellas; a un costado tiene un ala más baja con su propia puerta.</p>
-  ${FOTOS(2)}${FUENTE}`,
+  ${FUENTE}`,
   });
 
   return {

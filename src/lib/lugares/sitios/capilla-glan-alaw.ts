@@ -14,7 +14,7 @@ import type { Sitio } from '../tipos';
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
 
 export default function construir(c: Contexto): Sitio {
-  const { V, world, inkLine, baseMat, outlined, opening, plaque, place, senda, arbol, rotulo, mallas, objeto, FUENTES, FOTOS } = c;
+  const { V, world, inkLine, baseMat, outlined, opening, plaque, place, senda, arbol, rotulo, mallas, objeto, FUENTES } = c;
   const L = marco(133.9);
   const FUENTE = FUENTES([
     `Wikipedia en español, «${A('https://es.wikipedia.org/wiki/Dolavon', 'Dolavon')}», apartado de capillas (CC BY-SA 4.0), resumido`,
@@ -55,7 +55,7 @@ export default function construir(c: Contexto): Sitio {
   <dt>Materiales</dt><dd>ladrillo cocido, techo a dos aguas; una puerta y ocho ventanas</dd></dl>
   <h2>Historia</h2>
   <p>El nombre quiere decir «orillas del Alaw», un río de Gales, y recuerda a Owen Jones, que donó el terreno y venía de Glan Alaw. Los vecinos pusieron el dinero, los materiales y el trabajo, y la capilla se inauguró el 15 de mayo de 1887.</p>
-  ${FOTOS(2)}${FUENTE}`,
+  ${FUENTE}`,
   });
 
   return {

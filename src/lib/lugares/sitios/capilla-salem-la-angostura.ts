@@ -15,7 +15,7 @@ import type { Sitio } from '../tipos';
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
 
 export default function construir(c: Contexto): Sitio {
-  const { V, world, inkLine, softLine, polyline, outlined, senda, rotulo, mallas, objeto, FUENTES, FOTOS } = c;
+  const { V, world, inkLine, softLine, polyline, outlined, senda, rotulo, mallas, objeto, FUENTES } = c;
   const D = detalles(c);
   const L = marco(134.8);
   const FUENTE = FUENTES([
@@ -90,7 +90,7 @@ export default function construir(c: Contexto): Sitio {
   <dt>Congregación</dt><dd>protestante independiente</dd></dl>
   <p>Según la nota de OpenStreetMap, es la única capilla del valle hecha toda de chapa de cinc. En el frente, sobre la puerta, un cartel dice «Salem».</p>
   <p>Paredes y techo de chapa acanalada gris; ventanas de guillotina blancas con marco marrón, dos en el frente y tres por costado; puerta marrón con paños de vidrio bajo un pequeño alero; una tabla festoneada bajo el borde del techo, y una vereda de hormigón alrededor.</p>
-  ${FOTOS(2)}${FUENTE}`,
+  ${FUENTE}`,
   });
 
   return {

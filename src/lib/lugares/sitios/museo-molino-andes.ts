@@ -17,7 +17,7 @@ const L = ([e, n]: EN): [number, number] => [e, -n];
 const PISO = 3.3;
 
 export default function construir(c: Contexto): Sitio {
-  const { V, world, softLine, inkLine, wallMat, roofMat, baseMat, outlined, polyline, senda, rotulo, arbol, mallas, objeto, FUENTES, FOTOS } = c;
+  const { V, world, softLine, inkLine, wallMat, roofMat, baseMat, outlined, polyline, senda, rotulo, arbol, mallas, objeto, FUENTES } = c;
   const FUENTE = FUENTES([
     `relieve: ${A('https://registry.opendata.aws/terrain-tiles/', 'Terrain Tiles')} (AWS Open Data; SRTM y otras fuentes públicas), unos 30 m de detalle`,
     `Wikipedia en español, «${A('https://es.wikipedia.org/wiki/Trevelin', 'Trevelin')}», y en inglés, «${A('https://en.wikipedia.org/wiki/Trevelin', 'Trevelin')}» (CC BY-SA 4.0), resumidos`,
@@ -109,7 +109,7 @@ export default function construir(c: Contexto): Sitio {
   <h2>Historia</h2>
   <p>John Daniel Evans inauguró el molino harinero de la Compañía Andes para moler el trigo de las buenas cosechas del valle 16 de Octubre. Fue el más grande e importante de la zona y le dio nombre al pueblo: Trevelin, en galés «pueblo del molino». La Wikipedia en español lo fecha en 1918; la inglesa fecha en 1891 el primer molino de Evans, «Los Andes».</p>
   <p>Tras la muerte de Evans, en 1943, la molienda decayó hasta que el molino cerró en 1953. El edificio fue refaccionado y en 1971 se inauguró allí el Museo Regional, que cuenta la historia del pueblo, ligada a la inmigración galesa y al trigo, con recursos multimedia e interactivos.</p>
-  ${FOTOS(3)}${FUENTE}`,
+  ${FUENTE}`,
   });
   objeto({
     id: 'dragon', tipo: 'monumento', nombre: 'Dragón Rojo', linea: lineaD, hits: mallas(dragon), vuelo: { target: V(-3.7, 3, 12.6), pos: V(-14, 5, 18) },

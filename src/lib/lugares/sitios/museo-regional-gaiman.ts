@@ -33,7 +33,7 @@ type P = [number, number];
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
 
 export default function construir(c: Contexto): Sitio {
-  const { V, world, softLine, wallMat, glassMat, outlined, polyline, ext, house, chevron, place, senda, rotulo, mallas, objeto, FUENTES, FOTOS } = c;
+  const { V, world, softLine, wallMat, glassMat, outlined, polyline, ext, house, chevron, place, senda, rotulo, mallas, objeto, FUENTES } = c;
   const d = detalles(c);
   const COMMONS = 'https://commons.wikimedia.org/wiki/File:';
   const FUENTE = FUENTES([
@@ -273,7 +273,7 @@ export default function construir(c: Contexto): Sitio {
   <h2>El museo</h2>
   <p>El museo se inauguró el 22 de octubre de 1960, por iniciativa del director de Cultura de la provincia, el profesor Virgilio Zampini, en el edificio del Colegio Camwy. Cuando el Ferrocarril Central del Chubut dejó de funcionar, en 1961, la estación pasó a la provincia, que la cedió a la municipalidad; ésta la prestó a la Asociación Galesa de Educación y Cultura Camwy, que mudó allí el museo a fines de 1966.</p>
   <p>Guarda fotografías de los primeros pobladores, los planos oficiales de la colonia de 1886 con sus proyectos de canales, títulos de la Compañía Mercantil del Chubut, muebles y restos de la casa de Lewis Jones destruida por la inundación de 1899, sillas y coronas bárdicas de los Eisteddfod, objetos de impresión del periódico Y Drafod, el libro de actas del Tribunal de Justicia de la colonia y cálices de las capillas del siglo XIX. Tiene hemeroteca y una biblioteca con libros en galés.</p>
-  ${FOTOS(3)}${FUENTE}`,
+  ${FUENTE}`,
   });
   objeto({
     id: 'galeria', tipo: 'sector', nombre: 'La galería y su cenefa', linea: lineaG, hits: mallas(gal), vuelo: { target: V(BX + 5.5, 2.3, BZ + zF + 1), pos: V(BX + 13, 2.6, BZ + zF - 6.5) },

@@ -13,7 +13,7 @@ import type { Sitio } from '../tipos';
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
 
 export default function construir(c: Contexto): Sitio {
-  const { V, world, inkLine, wallMat, outlined, opening, place, senda, arbol, rotulo, mallas, objeto, FUENTES, FOTOS } = c;
+  const { V, world, inkLine, wallMat, outlined, opening, place, senda, arbol, rotulo, mallas, objeto, FUENTES } = c;
   const L = marco(43.4);
   const FUENTE = FUENTES([
     `construcción y materiales: nota del punto en ${A('https://www.openstreetmap.org/node/2531703636', 'OpenStreetMap')} (ODbL)`,
@@ -61,7 +61,7 @@ export default function construir(c: Contexto): Sitio {
   <dt>Congregaciones</dt><dd>protestantes independientes y metodistas calvinistas</dd></dl>
   <h2>El lugar</h2>
   <p>Bryn Crwn quiere decir «cerro redondo» o «loma redonda». Es una zona rural entre Gaiman y Dolavon, sobre la ruta provincial 7, donde quedan restos de la parada del ferrocarril en el desvío del km 95. Una foto de diciembre de 1906 muestra el mismo frente que hoy.</p>
-  ${FOTOS(2)}${FUENTE}`,
+  ${FUENTE}`,
   });
 
   return {

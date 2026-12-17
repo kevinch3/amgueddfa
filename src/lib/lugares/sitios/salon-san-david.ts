@@ -32,7 +32,7 @@ import type { Sitio } from '../tipos';
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
 
 export default function construir(c: Contexto): Sitio {
-  const { V, world, inkLine, softLine, glassMat, outlined, polyline, ext, house, chevron, roundArch, plaque, place, senda, rotulo, flagTex, mallas, objeto, FUENTES, FOTOS } = c;
+  const { V, world, inkLine, softLine, glassMat, outlined, polyline, ext, house, chevron, roundArch, plaque, place, senda, rotulo, flagTex, mallas, objeto, FUENTES } = c;
   const d = detalles(c);
   const EJE = 114.7;
   const FUENTE = FUENTES([
@@ -360,7 +360,7 @@ export default function construir(c: Contexto): Sitio {
   <p>En 1958 se cerraron los ventanales de los costados, se cambió el piso de madera por mosaico, se agregaron palcos y se hizo la sede de la institución en la planta alta.</p>
   <h2>Hoy</h2>
   <p>Es el lugar de reunión de la comunidad galesa de Trelew y sede de la Asociación del Eisteddfod del Chubut; aquí se hicieron varios Eisteddfod, entre ellos el del centenario, en 1965, y se dan clases de galés.</p>
-  ${FOTOS(2)}${FUENTE}`,
+  ${FUENTE}`,
   });
 
   objeto({

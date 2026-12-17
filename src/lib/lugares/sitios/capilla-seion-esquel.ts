@@ -29,7 +29,7 @@ const VECINOS: Punto[][] = [
 ];
 
 export default function construir(c: Contexto): Sitio {
-  const { V, world, inkLine, softLine, outlined, polyline, senda, rotulo, mallas, objeto, FUENTES, FOTOS } = c;
+  const { V, world, inkLine, softLine, outlined, polyline, senda, rotulo, mallas, objeto, FUENTES } = c;
   const D = detalles(c), ladrillo = D.mat(0xe2a48f), revoque = D.mat(0xcfcbc2), madera = D.mat(0xc79a62), marron = new THREE.LineBasicMaterial({ color: 0x6b4a3a }), vidrio = D.mat(0xa9bcc6), junta = new THREE.LineBasicMaterial({ color: 0xb97f6c });
   const L = marco(47);
   const FUENTE = FUENTES([
@@ -100,7 +100,7 @@ export default function construir(c: Contexto): Sitio {
   <h2>Por dentro</h2>
   <p>Una sola nave rectangular de una planta: bancos al centro con pasillos a los lados y, al frente, el sillón del predicador, una pequeña biblioteca y un armonio a pedal. Al lado, la sala para reuniones, el té y la escuela dominical, donde hoy funciona la Escuela de Gales de la Cordillera.</p>
   <p>El frente es un hastial de ladrillo con pilares revocados en las esquinas: una puerta de madera de dos hojas entre dos ventanas, con un frontón de ladrillo sobre cada abertura. El techo de chapa es rojo. Delante hay un patio de lajas, césped y rosales.</p>
-  ${FOTOS(2)}${FUENTE}`,
+  ${FUENTE}`,
   });
 
   return {

@@ -29,12 +29,6 @@ export interface Cementerio {
   grilla: 'oficial' | 'provisoria';
   /** Size of the row and column labels. */
   rotulo: number;
-  /** Sample tombs (until real data arrives): seed, chance a square has some, how many at most. */
-  semilla: number;
-  densidad: (cx: number, cz: number) => number;
-  maxTumbas: number;
-  /** False where a grave never goes (paths, fenced areas, buildings). */
-  libre?: (x: number, z: number) => boolean;
 }
 
 /** Something in the view that can be touched: a building, a monument, a sector, a sign. */
@@ -82,7 +76,7 @@ export interface Sitio {
   enfoque: { d: number; h: number };
   /** The hint's first sentence ("Tocá un cuadro o la capilla."). */
   toca: string;
-  /** The cemetery's squares and sample tombs; a place without a cemetery (Bethel in Gaiman) has none. */
+  /** The cemetery's squares; a place without a cemetery (Bethel in Gaiman) has none. */
   cementerio?: Cementerio;
   /** The panel's HTML when nothing is chosen. */
   inicio: () => string;

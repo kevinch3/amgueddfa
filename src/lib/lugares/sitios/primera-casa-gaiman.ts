@@ -21,7 +21,7 @@ const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel=
 const suaviza = (t: number) => { const u = Math.min(1, Math.max(0, t)); return u * u * (3 - 2 * u); };
 
 export default function construir(c: Contexto): Sitio {
-  const { V, world, inkLine, softLine, wallMat, baseMat, outlined, polyline, ext, house, chevron, opening, place, senda, rotulo, mallas, objeto, FUENTES, FOTOS } = c;
+  const { V, world, inkLine, softLine, wallMat, baseMat, outlined, polyline, ext, house, chevron, opening, place, senda, rotulo, mallas, objeto, FUENTES } = c;
   const L = marco(17, [-1.88, 3.77]), aGrilla = aEN(17, [-1.88, 3.77]);
   const FUENTE = FUENTES([
     `relieve: ${A('https://registry.opendata.aws/terrain-tiles/', 'Terrain Tiles')} (AWS Open Data; SRTM y otras fuentes públicas), unos 30 m de detalle`,
@@ -177,7 +177,7 @@ export default function construir(c: Contexto): Sitio {
   <h2>La casa</h2>
   <p>Una sola planta de muros de piedra arenisca apenas labrada, con techo de chapa a dos aguas de poca pendiente; los hastiales de piedra asoman sobre el techo, con una chimenea de piedra en la cumbrera y otra, más alta, sobre el hastial del este. Las dos puertas y las tres ventanas del frente tienen dintel de madera.</p>
   <p>La casa quedó más baja que el terreno de hoy: del lado del oeste el césped llega casi a la altura de las ventanas.</p>
-  ${FOTOS(3)}${FUENTE}`,
+  ${FUENTE}`,
   });
 
   objeto({

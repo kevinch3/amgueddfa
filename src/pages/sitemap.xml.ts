@@ -1,4 +1,5 @@
 import { FAMILIAS } from '../lib/colecciones';
+import { VISTAS } from '../lib/lugares';
 import { isPublic } from '../lib/visibilidad';
 import approvedRaw from '../../data/approved/contributions.json';
 import { editionItems, festivals, items, yearRange } from '../lib/catalog';
@@ -48,6 +49,8 @@ export async function GET(): Promise<Response> {
   const urls = [
     ...LOCALES.flatMap((l) => [absUrl(rootUrl(l)), ...pages.filter((p) => !deep(p)).map((p) => absUrl(url(p, l)))]),
     ...pages.filter(deep).map((p) => absUrl(url(p, 'es'))),
+    // Lugares: its texts are Spanish only until it is translated (#312), so only its Spanish addresses.
+    ...['lugares/', ...VISTAS.map((v) => `lugares/${v}/`)].map((p) => absUrl(url(p, 'es'))),
   ];
   return new Response(sitemapXml(urls), { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });
 }

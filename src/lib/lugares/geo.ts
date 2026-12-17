@@ -1,6 +1,6 @@
 /**
  * Plain geometry for the Lugares views (no Three.js, so it can be tested): the local frame of a
- * place, the point-in-outline test, the seeded random numbers of the sample tombs, and the
+ * place, the point-in-outline test, seeded random numbers (scattered stones, trees), and the
  * squares a cemetery is divided into.
  */
 import type { Cementerio, Toma } from './tipos';
@@ -49,7 +49,7 @@ export function inside([x, z]: Punto, poly: readonly Punto[]): boolean {
   return c;
 }
 
-/** A small seeded random generator (mulberry32): the sample tombs come out the same every visit. */
+/** A small seeded random generator (mulberry32): a scene comes out the same every visit. */
 export function rng(seed: number): () => number {
   return () => {
     seed |= 0; seed = (seed + 0x6d2b79f5) | 0;

@@ -21,7 +21,7 @@ const TRAZA: Punto[] = [[0, 0], [12.9, -26.3], [35.3, -59.1], [60.7, -83.0], [10
   .map(([e, n]) => [e - 112.7, n + 82.7] as Punto);
 
 export default function construir(c: Contexto): Sitio {
-  const { V, world, inkLine, softLine, baseMat, outlined, polyline, roundArch, rotulo, mallas, objeto, FUENTES, FOTOS } = c;
+  const { V, world, inkLine, softLine, baseMat, outlined, polyline, roundArch, rotulo, mallas, objeto, FUENTES } = c;
   const T = datos as unknown as Terreno & { caminos: Punto[][] };
   const h = (e: number, n: number) => alturaEn(T, e, n);
   const FUENTE = FUENTES([
@@ -231,7 +231,7 @@ export default function construir(c: Contexto): Sitio {
   <p>El plan original llevaba las vías por la falda de las lomas, a través del pueblo, que quedaba apretado entre el río y las bardas. Gaiman se opuso, y el Ferrocarril Central del Chubut cruzó la barda con este túnel para seguir hasta Dolavon. Para entrar, la traza se cambió desde antes de la estación, que quedó fuera de ruta: los trenes debían retroceder para llegar a ella.</p>
   <p>Lo empezaron mineros de las minas de carbón del sur de Gales, llegados con promesas de tierras que resultaron casi desiertas; muchos dejaron la obra y la siguieron obreros polacos. Los durmientes eran de quebracho. En 1960 los trenes debían cruzarlo a no más de 15 km/h. La línea se cerró en 1961.</p>
   <p>Conserva vías y once refugios donde los peatones se resguardaban al pasar el tren. Desde 2015 tiene once módulos audiovisuales en español, galés e inglés sobre la historia del ferrocarril.</p>
-  ${FOTOS(3)}${FUENTE}`,
+  ${FUENTE}`,
   });
 
   return {

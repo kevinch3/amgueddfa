@@ -15,7 +15,7 @@ import type { Sitio } from '../tipos';
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
 
 export default function construir(c: Contexto): Sitio {
-  const { V, world, softLine, outlined, polyline, opening, place, senda, rotulo, mallas, objeto, FUENTES, FOTOS } = c;
+  const { V, world, softLine, outlined, polyline, opening, place, senda, rotulo, mallas, objeto, FUENTES } = c;
   const D = detalles(c), wallMat = D.mat(0xecc6ba), roofMat = D.mat(0xd9aaa6), piedra = D.mat(D.PIEDRA), gris = D.mat(0xcfd3d3), junta = new THREE.LineBasicMaterial({ color: 0xc79a8d }); // pink brick, rust-red iron
   const mats = { muro: wallMat, techo: roofMat, zocaloMat: piedra, zocalo: 0.25 };
   const L = marco(170.1);
@@ -75,7 +75,7 @@ export default function construir(c: Contexto): Sitio {
   <h2>Historia</h2>
   <p>La diseñó la esposa del reverendo David Williams, de la iglesia anglicana San Marcos de Trelew. Reemplazó a una primera iglesia de adobe y chapa, demolida en 1914, y se terminó en 1917.</p>
   <p>Después de 1950 se fue deteriorando y casi no se usó. Se reparó con donaciones de la Argentina y de Gales y con la colaboración de la Municipalidad de Dolavon, y se reinauguró en 1989.</p>
-  ${FOTOS(3)}${FUENTE}`,
+  ${FUENTE}`,
   });
 
   return {

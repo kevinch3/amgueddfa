@@ -18,7 +18,7 @@ const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel=
 const L = ([e, n]: EN): [number, number] => [e, -n];
 
 export default function construir(c: Contexto): Sitio {
-  const { V, world, inkLine, softLine, wallMat, roofMat, baseMat, outlined, polyline, ext, house, chevron, opening, place, senda, arbol, mallas, objeto, FUENTES, FOTOS } = c;
+  const { V, world, inkLine, softLine, wallMat, roofMat, baseMat, outlined, polyline, ext, house, chevron, opening, place, senda, arbol, mallas, objeto, FUENTES } = c;
   const FUENTE = FUENTES([
     `Wikipedia en español, «${A('https://es.wikipedia.org/wiki/Molino_Harinero_Nant_Fach', 'Molino Harinero Nant Fach')}», y en inglés, «${A('https://en.wikipedia.org/wiki/Trevelin', 'Trevelin')}» (CC BY-SA 4.0), resumidos`,
     `ubicación, camino y senderos: ${A('https://www.openstreetmap.org/node/4079321498', 'OpenStreetMap')} (ODbL)`,
@@ -147,7 +147,7 @@ export default function construir(c: Contexto): Sitio {
   <p>Mervyn Evans, bisnieto del colono Thomas Dalar Evans (que se estableció en la región en 1894), construyó esta reproducción de los molinos harineros que funcionaron en la zona desde fines del siglo XIX hasta mediados del XX. Según Wikipedia en inglés, reproduce el molino «Los Andes» de John Daniel Evans.</p>
   <p>El museo guarda objetos de la vida diaria de los primeros galeses: utensilios, ropa, escritos.</p>
   <p>Es una casa de troncos sobre una base elevada, con techo verde de chapa y, sobre la puerta, un hastial de entramado de madera a la vista.</p>
-  ${FOTOS(3)}${FUENTE}`,
+  ${FUENTE}`,
   });
 
   return {

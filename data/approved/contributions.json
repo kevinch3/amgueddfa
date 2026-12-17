@@ -2391,6 +2391,19 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "362ed5c8-f44d-466e-8775-6f6982c3f884",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": null,
+    "item_id": "c05e3eeb2d84",
+    "payload": {
+      "year": 1881
+    },
+    "created_at": "2026-12-17T09:40:14.148066+00:00",
+    "reviewed_at": "2026-12-17T09:40:14.148066+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "37227883-6e02-4919-8dc1-4591a7139b7d",
     "type": "tag",
     "coleccion": "juventud",
@@ -5730,6 +5743,19 @@
     },
     "created_at": "2026-11-26T14:12:11.636074+00:00",
     "reviewed_at": "2026-11-26T14:12:11.636074+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "81f905fc-2aaf-4cb1-b007-f68e3ae5c088",
+    "type": "tag",
+    "coleccion": "mimosa",
+    "year": null,
+    "item_id": "369c5f3bfd50",
+    "payload": {
+      "year": 2006
+    },
+    "created_at": "2026-12-17T09:42:29.256094+00:00",
+    "reviewed_at": "2026-12-17T09:42:29.256094+00:00",
     "display_name": "Kevin Roberts"
   },
   {

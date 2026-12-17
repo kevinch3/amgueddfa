@@ -16,7 +16,7 @@ import type { Sitio } from '../tipos';
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
 
 export default function construir(c: Contexto): Sitio {
-  const { V, world, inkLine, outlined, opening, place, senda, rotulo, mallas, objeto, FUENTES, FOTOS } = c;
+  const { V, world, inkLine, outlined, opening, place, senda, rotulo, mallas, objeto, FUENTES } = c;
   const D = detalles(c);
   const L = marco(-22);
   const FUENTE = FUENTES([
@@ -75,7 +75,7 @@ export default function construir(c: Contexto): Sitio {
   <p>Está en Drofa Dulog, zona de chacras sobre la ruta 7 (el río Chubut pasa a unos 200 m, según OpenStreetMap). En la zona también está la Escuela Provincial N.º 66 «John Carrog Jones», con más de cien años, y hacia el norte, en el límite con Treorky, está el puente San Cristóbal.</p>
   <h2>El edificio</h2>
   <p>De ladrillo rojo sobre un zócalo revocado en gris, con techo de chapa a dos aguas. El hastial del este tiene cuatro aberturas en arco apuntado: una puerta chica, dos ventanas y la puerta principal. El costado del norte tiene dos ventanas y una puerta con marcos revocados, y chimeneas de ladrillo sobre el alero.</p>
-  ${FOTOS(2)}${FUENTE}`,
+  ${FUENTE}`,
   });
 
   return {

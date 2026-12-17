@@ -15,7 +15,7 @@ const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel=
 const L = ([e, n]: EN): [number, number] => [e, -n];
 
 export default function construir(c: Contexto): Sitio {
-  const { V, world, inkLine, softLine, wallMat, roofMat, baseMat, outlined, polyline, senda, rotulo, arbol, mallas, objeto, FUENTES, FOTOS } = c;
+  const { V, world, inkLine, softLine, wallMat, roofMat, baseMat, outlined, polyline, senda, rotulo, arbol, mallas, objeto, FUENTES } = c;
   const FUENTE = FUENTES([
     `relieve: ${A('https://registry.opendata.aws/terrain-tiles/', 'Terrain Tiles')} (AWS Open Data; SRTM y otras fuentes públicas), unos 30 m de detalle`,
     `Wikipedia en español, «${A('https://es.wikipedia.org/wiki/Malacara_(caballo)', 'Malacara (caballo)')}» (CC BY-SA 4.0), resumido`,
@@ -80,7 +80,7 @@ export default function construir(c: Contexto): Sitio {
   <p>Malacara murió en 1909, con 31 años. John Daniel Evans lo enterró aquí, en Trevelin, y escribió sobre la piedra:</p>
   <blockquote>«Aquí yacen los restos de mi caballo Malacara, que me salvó la vida en el Ataque de los indios en el Valle de los Mártires 03/04/1884 al regresarme de la cordillera. RIP, John Daniel Evans»</blockquote>
   <p>Era el caballo con que Evans escapó en 1884, en el Valle de los Mártires, saltando una cuesta empinada sobre un cañón que sus perseguidores no se animaron a cruzar.</p>
-  ${FOTOS(3)}${FUENTE}`,
+  ${FUENTE}`,
   });
   objeto({
     id: 'museo', tipo: 'edificio', nombre: 'Museo Cartref Taid', linea: lineaM, hits: mallas(museo), vuelo: { target: V(-44, 2, -12), pos: V(-20, 14, 10) },

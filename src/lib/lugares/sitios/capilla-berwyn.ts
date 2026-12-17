@@ -17,7 +17,7 @@ import type { Sitio } from '../tipos';
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
 
 export default function construir(c: Contexto): Sitio {
-  const { V, world, inkLine, softLine, outlined, senda, rotulo, mallas, objeto, FUENTES, FOTOS } = c;
+  const { V, world, inkLine, softLine, outlined, senda, rotulo, mallas, objeto, FUENTES } = c;
   const D = detalles(c);
   const L = marco(180);
   const FUENTE = FUENTES([
@@ -72,7 +72,7 @@ export default function construir(c: Contexto): Sitio {
   <p>Una foto de 1895 la muestra como una capilla chica de ladrillo, sola en el campo pedregoso: frente de hastial con la puerta al centro y dos ventanas, y dos ventanas por costado. Otra foto antigua, sin fecha, la muestra con puerta y ventanas en arco y un pilar de piedra en la entrada.</p>
   <h2>Cómo es hoy</h2>
   <p>Conserva el mismo volumen, con los muros blanqueados y el techo de chapa pintado de verde. La puerta de dos hojas del frente tiene una reja verde, igual que los marcos de las ventanas; delante hay un mástil y, a un costado, un muro pintado con el mar y un velero.</p>
-  ${FOTOS(2)}${FUENTE}`,
+  ${FUENTE}`,
   });
 
   return {

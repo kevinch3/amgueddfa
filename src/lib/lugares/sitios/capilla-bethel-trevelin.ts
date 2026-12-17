@@ -15,7 +15,7 @@ import terreno from '../terrenos/capilla-bethel-trevelin.json';
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
 
 export default function construir(c: Contexto): Sitio {
-  const { V, world, inkLine, softLine, baseMat, outlined, polyline, ext, house, chevron, opening, place, senda, rotulo, arbol, mallas, objeto, FUENTES, FOTOS } = c;
+  const { V, world, inkLine, softLine, baseMat, outlined, polyline, ext, house, chevron, opening, place, senda, rotulo, arbol, mallas, objeto, FUENTES } = c;
   const D = detalles(c);
   const aLocal = marco(49.4, [3.19, -2.73]);
   const FUENTE = FUENTES([
@@ -152,7 +152,7 @@ export default function construir(c: Contexto): Sitio {
   <h2>Historia</h2>
   <p>Fue la primera capilla que levantaron los galeses en el valle 16 de Octubre. La de 1897 era una construcción sencilla de madera y paja junto al río Percy; el edificio de ladrillo que sigue en pie se levantó enfrente y se terminó en 1910.</p>
   <p>En Wikimedia Commons hay fotos antiguas de dominio público: la primera capilla ${A('https://commons.wikimedia.org/wiki/File:Capel_Bethel_Trevelin_ca.1897.jpg', 'hacia 1897')} y el edificio de ladrillo ${A('https://commons.wikimedia.org/wiki/File:Capel_Bethel,_Trevelin_ca.1910.jpg', 'hacia 1910')} y ${A('https://commons.wikimedia.org/wiki/File:Capel_Bethel_Trevelin_ca.1915.jpg', 'hacia 1915')}.</p>
-  ${FOTOS(3)}${FUENTE}`,
+  ${FUENTE}`,
   });
 
   objeto({

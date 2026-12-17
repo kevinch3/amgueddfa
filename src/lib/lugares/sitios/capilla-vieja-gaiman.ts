@@ -16,7 +16,7 @@ import terreno from '../terrenos/capilla-vieja-gaiman.json';
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
 
 export default function construir(c: Contexto): Sitio {
-  const { V, world, inkLine, softLine, outlined, polyline, SL, ext, house, chevron, opening, plaque, place, senda, rotulo, mallas, objeto, FUENTES, FOTOS } = c;
+  const { V, world, inkLine, softLine, outlined, polyline, SL, ext, house, chevron, opening, plaque, place, senda, rotulo, mallas, objeto, FUENTES } = c;
   const D = detalles(c), wallMat = D.mat(0xe2b49d), roofMat = D.mat(D.CHAPA), baseMat = D.mat(0xead6c8), gris = D.mat(0xb7bdbf), junta = new THREE.LineBasicMaterial({ color: 0xbf907a }); // brick, iron, the rendered plinth
   const FUENTE = FUENTES([
     `relieve: ${A('https://registry.opendata.aws/terrain-tiles/', 'Terrain Tiles')} (AWS Open Data; SRTM y otras fuentes públicas), unos 30 m de detalle`,
@@ -138,7 +138,7 @@ export default function construir(c: Contexto): Sitio {
   <h2>Historia</h2>
   <p>Fue la primera capilla Bethel de Gaiman. Según Interpatagonia, se levantó en un terreno donado por Elisa Evans de Williams.</p>
   <p>Tras el renacimiento religioso de 1906 la congregación construyó a su lado una capilla más grande, la Bethel Nueva, que la reemplazó. La vieja sigue en pie junto a ella.</p>
-  ${FOTOS(2)}${FUENTE}`,
+  ${FUENTE}`,
   });
   objeto({
     id: 'nueva', tipo: 'edificio', nombre: 'Capilla Bethel Nueva', linea: nuevaLine, hits: mallas(nueva),
@@ -151,7 +151,7 @@ export default function construir(c: Contexto): Sitio {
   <h2>Historia</h2>
   <p>Nació del renacimiento religioso de 1906 y se levantó junto a la Capilla Vieja, en un terreno donado por Elisa Evans de Williams, para reemplazarla. Es la capilla más grande del valle inferior del Chubut.</p>
   <p>Su aire es neogótico: el arco ojival se repite en la puerta, en las ventanas del frente y en las molduras de ladrillo. Es de ladrillo a la vista sobre un zócalo revocado, con pilastras entre las ventanas, caños de bajada y techo de chapa con una torrecilla de ventilación; los marcos de las ventanas son rojos y la puerta, blanca. La rodean grandes álamos.</p>
-  ${FOTOS(3)}${FUENTE}`,
+  ${FUENTE}`,
   });
 
   return {

@@ -57,7 +57,7 @@ export function alturaPuntaCuevas(e: number, n: number): number {
 }
 
 export default function construir(c: Contexto): Sitio {
-  const { V, world, inkLine, softLine, wallMat, baseMat, glassMat, outlined, polyline, rotulo, flagTex, mallas, objeto, FUENTES, FOTOS, camera } = c;
+  const { V, world, inkLine, softLine, wallMat, baseMat, glassMat, outlined, polyline, rotulo, flagTex, mallas, objeto, FUENTES, camera } = c;
   const L = marco(0, [-80, -25]);
   const Y = alturaPuntaCuevas;
   const P = (e: number, n: number, dy = 0) => { const [x, z] = L([e, n]); return V(x, Y(e, n) + dy, z); };
@@ -406,28 +406,28 @@ export default function construir(c: Contexto): Sitio {
   <p>La punta debe su nombre a los huecos naturales que el mar abrió en la roca blanda y blanca de la barranca. En el extremo la pared es más alta, con grandes arcos al pie y bloques redondeados caídos sobre la restinga, la plataforma de roca que la marea baja deja al descubierto.</p>
   <p>Aquí estuvo el primer asentamiento galés de la Patagonia: tras desembarcar del velero <i>Mimosa</i> el 28 de julio de 1865, los 153 colonos vivieron en refugios improvisados y en cuevas antes de seguir hacia el valle del Chubut, donde fundaron Rawson el 15 de septiembre de ese año. Eran 56 adultos casados, 33 hombres solteros o viudos, 12 mujeres solteras y 52 niños.</p>
   <p>Una carta náutica británica de 1876, del H.M.S. <i>Volage</i>, llama «Cave Bluff» al alto de la punta y le anota 85 pies, unos 26 metros.</p>
-  ${FOTOS(3)}${FUENTE}<p class="fuente">La carta de 1876: ${CM('British map of Punta Cuevas, ca.1876.jpg', 'Wikimedia Commons')} (dominio público).</p>`,
+  ${FUENTE}<p class="fuente">La carta de 1876: ${CM('British map of Punta Cuevas, ca.1876.jpg', 'Wikimedia Commons')} (dominio público).</p>`,
   });
   objeto({
     id: 'cuevas', tipo: 'sector', nombre: 'Las cuevas de los galeses', linea: cuevasLine, hits: mallas(cuevas), vuelo: { target: pt(6, -32, 1.5), pos: pt(-32, -40, 7) },
     ficha: () => `<div class="kicker">Parque Histórico Punta Cuevas</div><h1>Las cuevas de los galeses</h1>
   <p>Las cuevas naturales se inundan con la marea alta; por eso, según se cuenta, los colonos cavaron otras, donde vivieron unos días. Son huecos bajos y anchos en la banda de roca de la costa oeste, a la altura de la playa.</p>
   <p>Las que quedan están protegidas por el Parque Histórico: un cerco de hierros al pie, carteles, una pasarela con postes y cadena por arriba y una escalera de madera que baja a la playa. El mar las sigue desgastando.</p>
-  ${FOTOS(3)}${FUENTE}`,
+  ${FUENTE}`,
   });
   objeto({
     id: 'museo', tipo: 'edificio', nombre: 'Museo del Desembarco', linea: museoLine, hits: mallas(museo), vuelo: { target: pt(11, -86, 5), pos: pt(-35, -70, 14) },
     ficha: () => `<div class="kicker">Edificio</div><h1>Museo del Desembarco</h1>
   <dl class="datos"><dt>Inauguración</dt><dd>25 de mayo de 2001</dd><dt>Dirección</dt><dd>Boulevard Brown 3777</dd></dl>
   <p>Cuenta la historia del desembarco de los 153 colonos galeses del <i>Mimosa</i>, sus antecedentes y el desarrollo posterior de la colonia. Está sobre la playa de la bahía Galeses, con un frente vidriado y redondeado que mira al mar, una terraza y un mástil.</p>
-  ${FOTOS(2)}${FUENTE}`,
+  ${FUENTE}`,
   });
   objeto({
     id: 'monumento-galeses', tipo: 'monumento', nombre: 'Monumento al desembarco', linea: monLine, hits: mallas(monumentos), vuelo: { target: pt(45.3, -28.3, Y(45.3, -28.3) + 1), pos: pt(52, -44, Y(45.3, -28.3) + 5) },
     ficha: () => `<div class="kicker">Monumento</div><h1>Monumento al desembarco galés</h1>
   <p>Una estela de granito rojizo sobre una losa. En una cara, una placa negra con los nombres de los 153 colonos, bajo la leyenda de que el 28 de julio de 1865 desembarcaron aquí, para quedarse; en otra, el dragón rojo de Gales.</p>
   <p>Al lado, un bloque más bajo lleva el comentario de Richard Jones Berwyn sobre la bandera de la colonia en Punta Cuevas. En el mismo conjunto, una placa del 28 de julio de 2001, de la Comunidad Mapuche-Tehuelche Pu Fotüm Mapu y la Municipalidad, recuerda a los antiguos pobladores tehuelches.</p>
-  ${FOTOS(2)}${FUENTE}`,
+  ${FUENTE}`,
   });
   objeto({
     id: 'tehuelche', tipo: 'monumento', nombre: 'El Indio (Monumento al Indio Tehuelche)', linea: tehLine, hits: mallas(tehuelche), vuelo: { target: pt(TE[0], TE[1], Y(...TE) + 5), pos: pt(TE[0] + 8, TE[1] + 22, Y(...TE) + 9) },
@@ -435,7 +435,7 @@ export default function construir(c: Contexto): Sitio {
   <dl class="datos"><dt>Nombre</dt><dd>Monumento al Indio Tehuelche</dd><dt>Escultor</dt><dd>Luis Perlotti</dd><dt>Año</dt><dd>1965</dd></dl>
   <p>En lo alto de la loma, dentro de la vuelta del boulevard: un tehuelche de pie con su arco, sobre un pilar de piedras apiladas. La piedra basal se puso el 28 de julio de 1965, en el Centenario del desembarco galés, y la estatua en noviembre de ese año. Recuerda a quienes ya vivían aquí y con quienes los colonos trataron desde el principio.</p>
   <p>Por él la punta también se llama Punta del Indio. Es monumento municipal (ordenanza 2822/98) y Bien de interés artístico e histórico nacional (decreto 769/2019). OpenStreetMap lo nombra «Monumento al Indio Aonikenk», por el nombre propio de ese pueblo.</p>
-  ${FOTOS(2)}${FUENTE}`,
+  ${FUENTE}`,
   });
   objeto({
     id: 'mirador', tipo: 'sector', nombre: 'El mirador y las banderas', linea: mirLine, hits: mallas(mirador), vuelo: { target: pt(93, 18, Y(93, 18) + 5), pos: pt(120, -8, Y(93, 18) + 12) },

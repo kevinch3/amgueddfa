@@ -14,7 +14,7 @@ import type { Sitio } from '../tipos';
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
 
 export default function construir(c: Contexto): Sitio {
-  const { V, world, inkLine, wallMat, baseMat, outlined, opening, place, casita, senda, arbol, rotulo, mallas, objeto, FUENTES, FOTOS } = c;
+  const { V, world, inkLine, wallMat, baseMat, outlined, opening, place, casita, senda, arbol, rotulo, mallas, objeto, FUENTES } = c;
   const L = marco(224.2);
   const FUENTE = FUENTES([
     `Wikipedia en español, «${A('https://es.wikipedia.org/wiki/Dolavon', 'Dolavon')}», apartado de capillas (CC BY-SA 4.0), resumido`,
@@ -71,7 +71,7 @@ export default function construir(c: Contexto): Sitio {
   <h2>Historia</h2>
   <p>En 1895 se empezó una primera capilla, después llamada «Capilla Vieja», en la chacra 260: un edificio chico de adobe, con techo de juncos y barro y piso de tierra; los bancos eran troncos labrados con hachuela y el púlpito, una mesita. Más tarde se demolió, y en 1904 se levantó la actual en la chacra 259, de Griffiths Pugh.</p>
   <p>Tiene un pequeño porche de entrada al frente. El porche sale del artículo; el resto de la forma, de una foto (aproximada). La ubicación del edificio y su orientación también son aproximadas: OpenStreetMap marca solo un punto.</p>
-  ${FOTOS(2)}${FUENTE}`,
+  ${FUENTE}`,
   });
   objeto({
     id: 'casa', tipo: 'edificio', nombre: 'Casa vecina', linea: lineaC, hits: mallas(casa), vuelo: { target: V(x0 - 11, 2, -1.5), pos: V(x0 - 11, 6, 18) },

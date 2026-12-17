@@ -16,7 +16,7 @@ const L = ([e, n]: Punto): Punto => [e, -n];
 const PIEDRAS: Punto[] = [[8.3, -9.1], [11.3, 5.6], [5.2, 12.1], [-5.0, -12.7], [-13.9, 3.9], [-14.1, -2.8], [-3.9, 12.9], [-10.0, 9.3], [12.2, -2.4], [2.4, -12.7], [-10.9, -8.6]];
 
 export default function construir(c: Contexto): Sitio {
-  const { V, world, inkLine, softLine, outlined, polyline, senda, rotulo, mallas, objeto, FUENTES, FOTOS } = c;
+  const { V, world, inkLine, softLine, outlined, polyline, senda, rotulo, mallas, objeto, FUENTES } = c;
   const FUENTE = FUENTES([
     `relieve: ${A('https://registry.opendata.aws/terrain-tiles/', 'Terrain Tiles')} (AWS Open Data; SRTM y otras fuentes públicas), unos 30 m de detalle`,
     `Wikipedia en español, «${A('https://es.wikipedia.org/wiki/Eisteddfod_del_Chubut', 'Eisteddfod del Chubut')}», y en inglés, «${A('https://en.wikipedia.org/wiki/Gorsedd_Cymru', 'Gorsedd Cymru')}» (CC BY-SA 4.0), resumidos`,
@@ -71,7 +71,7 @@ export default function construir(c: Contexto): Sitio {
   <h2>Para qué es</h2>
   <p>Es el escenario del Círculo Bárdico de Gaiman, el Gorsedd y Wladfa. En el Eisteddfod del Chubut, el primer día se reciben los nuevos integrantes del Círculo Bárdico; en esa ceremonia se cantan el himno nacional argentino, la oración del Gorsedd y Hen Wlad Fy Nhadau, el himno de Gales.</p>
   <p>El Gorsedd de Gales reúne a poetas, escritores, músicos y otras personas que aportaron a la lengua galesa y a la vida pública de Gales; entre sus fines está mantener la relación con las otras naciones celtas y con Y Wladfa, la colonia galesa de la Patagonia.</p>
-  ${FOTOS(3)}${FUENTE}`,
+  ${FUENTE}`,
   });
 
   return {

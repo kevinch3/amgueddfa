@@ -71,7 +71,7 @@ describe('rng', () => {
 describe('cuadros', () => {
   const base: Cementerio = {
     poligono: [[0, 0], [20, 0], [20, 10], [0, 10]], celda: 5, filas: 'AB', x1: 20, z0: 0, ncol: 4, nrow: 2,
-    grilla: 'provisoria', rotulo: 3, semilla: 1, densidad: () => 0, maxTumbas: 1,
+    grilla: 'provisoria', rotulo: 3,
   };
 
   it('numbers columns from x1 backwards and letters rows from z0', () => {

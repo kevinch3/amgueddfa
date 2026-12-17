@@ -2,7 +2,7 @@
  * Capilla Moriah · Trelew.
  * Local frame: x = the nave's axis towards the front (NE, towards calle Rivadavia), z = towards the
  * annex (SE). Footprints from OpenStreetMap (chapel: way 459834387; cemetery: way 459834498);
- * heights estimated from photos. Tombs are samples until real data arrives.
+ * heights estimated from photos. No tombs are drawn until real data arrives.
  */
 import * as THREE from 'three';
 import { marco, desdeArriba } from '../geo';
@@ -11,7 +11,7 @@ import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
 
 export default function construir(c: Contexto): Sitio {
-  const { V, world, inkLine, softLine, wallMat, roofMat, baseMat, outlined, polyline, SL, T, ext, house, parapet, chevron, opening, anchor, plaque, place, senda, rotulo, flagTex, mallas, objeto, FUENTES, FOTOS, camera } = c;
+  const { V, world, inkLine, softLine, wallMat, roofMat, baseMat, outlined, polyline, SL, T, ext, house, parapet, chevron, opening, anchor, plaque, place, senda, rotulo, flagTex, mallas, objeto, FUENTES, camera } = c;
   const aLocal = marco(48);
   const FUENTE = FUENTES([
     'Wikipedia en español, «<a href="https://es.wikipedia.org/wiki/Capilla_Moriah" target="_blank" rel="noopener">Capilla Moriah</a>» (CC BY-SA 4.0), resumido',
@@ -132,21 +132,20 @@ export default function construir(c: Contexto): Sitio {
   <p>Es la tercera de las primeras capillas galesas del valle inferior del Chubut y sigue en pie: las dos anteriores, levantadas en otros lugares con materiales precarios, no resistieron la gran inundación de 1899.</p>
   <p>Surgió porque los colonos de la zona querían tener culto cerca de sus casas; hasta entonces iban a Rawson. Fue la primera capilla protestante independiente del lugar y, en sus primeros años, también escuela primaria y salón de reuniones de la comunidad.</p>
   <p>La zona rural se llamaba Glyn Du, «valle negro» en galés; con el tiempo tomó el nombre de la capilla. Para el Centenario de la Colonización, en 1965, la Asociación San David le llevó la luz eléctrica y levantó el cerco de mampostería con rejas.</p>
-  ${FOTOS(4)}${FUENTE}`,
+  ${FUENTE}`,
   });
   objeto({
     id: 'monolito', tipo: 'monumento', nombre: 'Monolito a Abraham Matthews', linea: monoLine, hits: mallas(mono), vuelo: { target: V(13, 2, -4.4), pos: V(25, 7, -2) },
     ficha: () => `<div class="kicker">Monumento</div><h1>Monolito a Abraham Matthews</h1>
   <p>Monolito de mármol frente a la capilla, pagado por colecta pública en memoria del reverendo Abraham Matthews, primer pastor de Moriah.</p>
   <p>Estaba pensado para la Plaza Independencia, en el centro de Trelew; quedó aquí por pedido expreso de su esposa.</p>
-  ${FOTOS(2)}${FUENTE}`,
+  ${FUENTE}`,
   });
 
   return {
     toca: 'Tocá un cuadro o la capilla.',
     cementerio: {
       poligono, celda: 8, filas: 'ABCDEFGHIJ', x1: 24, z0: -56, ncol: 8, nrow: 10, grilla: 'provisoria', rotulo: 3,
-      semilla: 1880, densidad: (cx) => (cx < 8 ? 0.6 : 0.2), maxTumbas: 6,
     },
     vistas: {
       fachada: { nombre: 'Fachada', target: V(2, 3, 0), pos: V(52, 5, 4) }, // at street level, across Rivadavia
@@ -162,8 +161,7 @@ export default function construir(c: Contexto): Sitio {
   <p>En el predio, donado por Rhydderch Hughes, está el cementerio donde descansan 38 de los colonos llegados en el <i>Mimosa</i>, entre ellos Abraham Matthews y Lewis Jones. Capilla y cementerio son Monumento Histórico Provincial desde 1965.</p>
   <h2>Cómo se lee</h2>
   <p><b>1.</b> El cementerio está dividido en cuadros de 8 × 8 m: una letra por fila (A, B, C…) y un número por columna, desde la calle Rivadavia. Es una grilla provisoria, hasta conocer el plano del cementerio si lo hay.</p>
-  <p><b>2.</b> Los cuadros dorados tienen tumbas registradas. Por ahora son tumbas de ejemplo.</p>
-  <p><b>3.</b> Tocá un cuadro para acercarte y ver quiénes están ahí, sus fotos y su historia. La capilla y el monolito también se pueden tocar.</p>
+  <p><b>2.</b> Tocá un cuadro para acercarte y ver quiénes están ahí, sus fotos y su historia. La capilla y el monolito también se pueden tocar.</p>
   ${FUENTE}`,
   };
 }

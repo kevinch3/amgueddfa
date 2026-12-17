@@ -27,7 +27,7 @@ paper-coloured ground, so that nobody takes it for a photograph. Three things fo
 | What | Where |
 |---|---|
 | The list of places (name, position, summary, sources, `vista3d`) | `src/data/lugares.json`, checked by `validar` in `src/lib/lugares/index.ts` |
-| The engine: scene, materials and the basic helpers every scene gets as `c` (`outlined`, `opening`, `place`, `plaque`, `casita`, `arbol`, `senda`, `rotulo`, `objeto`, `FUENTES`, `FOTOS`) | `src/lib/lugares/motor-escena.ts` (`crearContexto`) |
+| The engine: scene, materials and the basic helpers every scene gets as `c` (`outlined`, `opening`, `place`, `plaque`, `casita`, `arbol`, `senda`, `rotulo`, `objeto`, `FUENTES`) | `src/lib/lugares/motor-escena.ts` (`crearContexto`) |
 | The engine: camera, view buttons, panel, touch | `src/lib/lugares/motor-vista.ts` |
 | Types (`Sitio`, `Vista`, `Objeto`, `Cementerio`, `Relieve`) | `src/lib/lugares/tipos.ts` |
 | Pure geometry (`marco`, `sur`, `desdeArriba`, `inside`, `cuadros`, `alturaEn`…) | `src/lib/lugares/geo.ts` |
@@ -73,10 +73,10 @@ complete example; read it before writing a new one.
 7. **Views.** Three to five buttons; the first is the one a visitor would photograph. End with a
    plan view (`desdeArriba`). Set `limites` and `distancia` so the camera cannot leave the scene.
 8. **Texts.** `inicio` (the panel at rest) and one `objeto` per thing that can be touched, each
-   with its `ficha`. Every panel ends with its sources (`FUENTES`). `FOTOS(n)` draws empty photo
-   boxes: placeholders until real photos have a home, not a place to put one. The
+   with its `ficha`. Every panel ends with its sources (`FUENTES`). No mock data: no
+   empty photo boxes, sample tombs or bracketed placeholder text (removed 2026-12-17). The
    header comment says what is measured, what is from a photo and what is approximate. A cemetery
-   also keeps its «Cómo se lee» steps: they explain the squares and say the tombs are samples.
+   also keeps its «Cómo se lee» steps: they explain the squares.
 9. **Look at it** (next section), then show the maintainer before opening a pull request.
 
 ## Looking at a model

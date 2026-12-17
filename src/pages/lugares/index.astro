@@ -1,8 +1,8 @@
 ---
 /**
  * Lugares: every Welsh chapel, cemetery and well-known site of the circuit, on a map and in a list,
- * with a card per place and a link to its 3D view when it has one. Unlisted (noindex, outside the
- * sitemap, llms.txt, search and the navigation) until real data arrives.
+ * with a card per place and a link to its 3D view when it has one. Listed in the navigation, the
+ * sitemap, llms.txt and site search since 2026-12-17 (docs/decisiones.md); its texts are Spanish (#312).
  * Design: docs/superpowers/specs/2026-12-14-lugares-mapa-design.md.
  */
 import Base from '../../layouts/Base.astro';
@@ -29,9 +29,8 @@ const FILTROS = [
   ['destacado', '★ Destacados'],
 ] as const;
 ---
-<Base title="Lugares" description="Las capillas galesas, los cementerios y los sitios del circuito galés del Chubut, en un mapa." noindex>
+<Base title="Lugares" description="Las capillas galesas, los cementerios y los sitios del circuito galés del Chubut, en un mapa." current="lugares" searchable>
   <article class="lugares-hub" lang="es">
-    <p class="lugar-aviso-hub">Vista previa</p>
     <h1>Lugares</h1>
     <p class="lead">Las capillas, los cementerios y los sitios del circuito galés del Chubut. Algunos ya tienen una vista en 3D para recorrer; los demás la tendrán a medida que lleguen los datos de las congregaciones y de quienes quieran aportar.</p>
     <div class="lugares-mapa" data-hub>
@@ -77,7 +76,6 @@ const FILTROS = [
 
 <style is:global>
   .lugares-hub { max-width: 78rem; }
-  .lugar-aviso-hub { display: inline-block; margin: 0.5rem 0 0; font-size: 0.75rem; padding: 0.15rem 0.5rem; border: 1px dashed var(--highlight); color: var(--highlight); border-radius: 3px; }
   .lugares-hub .lead { max-width: var(--measure); }
   .lugares-mapa { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(16rem, 1fr); gap: 1.25rem; align-items: start; margin: 1.25rem 0 2rem; }
   .lugares-columna { display: flex; flex-direction: column; min-height: 0; }

@@ -16,7 +16,7 @@ const prensa = prensaAbierta();
 const prensaN = prensa.reduce((n, c) => n + numeros(c.id).length, 0);
 const prensaAnos = prensa.flatMap((c) => anosDe(c.id).map((a) => a.year));
 ---
-<Base title={t('hub.titulo')} description={t('hub.lema')} jsonLd={siteJsonLd()}>
+<Base title={t('hub.titulo_seo')} description={t('hub.lema')} jsonLd={siteJsonLd()}>
   <section class="intro measure">
     <h1 class="cartel">{t('hub.titulo')}</h1>
     <p class="lead">{t('hub.lema')}</p>

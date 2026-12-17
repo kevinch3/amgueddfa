@@ -13,6 +13,7 @@ import { editionVideos } from '../src/lib/videos-data';
 import videosData from '../src/data/videos.json';
 import { transcribedIds, transcriptionDoc } from '../src/lib/transcripciones';
 import { PUBLIC_WINNERS, winnerIds, winnersDoc } from '../src/lib/ganadores';
+import { festivalSummary, rollOfHonour, type EditionRow } from '../src/lib/festival';
 import { applyTags } from '../src/lib/tags';
 import type { FestivalSlug, Item } from '../src/lib/types';
 import { MEDIA_BASE, collectionPrefix } from '../src/lib/paths';
@@ -288,6 +289,35 @@ describe('static build', () => {
     expect(html).not.toContain('#buscados');
     // The footer no longer carries the "correct or remove" line (#186).
     expect(html).not.toContain('Si sos de una de las asociaciones');
+  });
+
+  it('a festival page says what the archive knows: numbers, roll of honour, structured data', () => {
+    const editions = editionsData as EditionRow[];
+    for (const f of FESTIVALS) {
+      const page = read(`${f}/index.html`);
+      const s = festivalSummary(approved as any[], editions, f);
+      const honour = rollOfHonour(approved as any[], f, PUBLIC_WINNERS.includes(f));
+      // One row per year with an approved winner; none where winners are not public (#29).
+      expect((page.match(/<tr data-honor=/g) ?? []).length, f).toBe(honour.length);
+      if (!PUBLIC_WINNERS.includes(f)) expect(page, f).not.toContain('data-festival-honor');
+      expect(page.includes('data-festival-numeros'), f).toBe(s.held > 0);
+      // The archive's collection about the festival; it lists the year pages that are Events.
+      const ld = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]);
+      const types = ld['@graph'].map((n: any) => n['@type']);
+      expect(types, f).toEqual(['CollectionPage', 'BreadcrumbList']);
+      expect((ld['@graph'][0].hasPart ?? []).length, f).toBe(s.eventYears.length);
+      const desc = page.match(/<meta name="description" content="([^"]*)"/)![1];
+      expect(desc.length, f).toBeLessThanOrEqual(160);
+    }
+    // A written introduction shows on every language's page, each of its references resolved.
+    for (const file of readdirSync(join(__dirname, '..', 'src', 'content', 'festivales')).filter((n) => /^[a-z]+\.md$/.test(n))) {
+      const f = file.replace(/\.md$/, '');
+      for (const l of ['', ...OTHER_LANGS]) {
+        const page = readFileSync(distPath(l, f, 'index.html'), 'utf8');
+        expect(page, `${l}/${f}`).toContain('data-festival-intro');
+        expect(page.match(/data-festival-intro[\s\S]*?<\/section>/)![0], `${l}/${f}`).not.toContain('[[');
+      }
+    }
   });
 
   it('every coleccion has a timeline and a general page; edition pages carry mount points', () => {
@@ -969,7 +999,7 @@ describe('static build', () => {
       expect(n, e.url).toBe(e.documentos);
     }
     // Festival pages: a full stop after the name, not a colon before a capital.
-    expect(desc('chubut/index.html')).toMatch(/^Eisteddfod del Chubut\. Material desde \d{4}\./);
+    expect(desc('chubut/index.html')).toMatch(/^Eisteddfod del Chubut\.( [A-ZÁÉÍÓÚ0-9]|$)/);
     // Item pages: "Title · Festival Year · Category." with no stray full stop inside.
     const docs = JSON.parse(read('datos/documentos.json')).documentos as { id: string }[];
     for (const d of docs.slice(0, 50)) expect(desc(`item/${d.id}/index.html`), d.id).not.toMatch(/\. ·/);

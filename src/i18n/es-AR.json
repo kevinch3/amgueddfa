@@ -6,7 +6,9 @@
     "silla": "Silla: {nombre}.",
     "corona": "Corona: {nombre}.",
     "documentos": "{docs} en el archivo ({estado}).",
-    "sin_documentos": "Todavía no hay documentos de este año en el archivo: si tenés el programa, fotos o datos, podés sumarlos."
+    "sin_documentos": "Todavía no hay documentos de este año en el archivo: si tenés el programa, fotos o datos, podés sumarlos.",
+    "festival_desde": "Año por año desde {year}: {n} ediciones confirmadas.",
+    "festival_documentos": "{docs} en el archivo."
   },
   "sitio": {
     "nombre": "Amgueddfa",
@@ -142,7 +144,20 @@
     "decada_vacia": "{from}–{to} · sin material",
     "antes": "¿Tenés material de antes de {year}?",
     "antes_link": "Contribuí",
-    "antes_link_aria": "Contribuí al {festival}"
+    "antes_link_aria": "Contribuí al {festival}",
+    "numeros": "En números",
+    "numeros_ayuda": "Solo lo que el archivo tiene confirmado: hubo más ediciones, que todavía no están documentadas.",
+    "n_primera": "Primera edición confirmada",
+    "n_realizadas": "Ediciones confirmadas",
+    "n_no_realizadas": "Años en que no se hizo",
+    "n_ultima": "Última edición",
+    "n_documentos": "Documentos en el archivo",
+    "honor": "Sillón Bárdico y Corona",
+    "honor_ayuda": "Ganadores que el archivo tiene confirmados; la fuente de cada uno está en la página de su año. Faltan muchos años.",
+    "honor_ano": "Año",
+    "honor_silla": "Sillón",
+    "honor_corona": "Corona",
+    "intro_sin_traducir": "Este texto todavía no está traducido: se muestra en castellano."
   },
   "edicion": {
     "tapa_alt": "Tapa del programa de {festival} {year}",
@@ -1284,7 +1299,8 @@
     "eisteddfod_titulo": "Eisteddfod",
     "entrar": "Entrar a la colección del Eisteddfod",
     "pronto": "Vendrán más colecciones: la prensa galesa sobre Y Wladfa, Gorsedd, personas y lugares.",
-    "pie": "Amgueddfa: todas las colecciones"
+    "pie": "Amgueddfa: todas las colecciones",
+    "titulo_seo": "Amgueddfa: museo digital de la colonia galesa en la Patagonia"
   },
   "mensaje": {
     "titulo": "Contacto",

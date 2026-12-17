@@ -5,13 +5,19 @@ import { absUrl } from '../lib/seo';
 import { articulos } from '../lib/articulos-data';
 import { numeros } from '../lib/catalog';
 import { prensaAbierta } from '../lib/prensa';
+import { festivalSummary, type EditionRow } from '../lib/festival';
+import type { Contribution } from '../lib/contrib';
+import approvedRaw from '../../data/approved/contributions.json';
+import editionsStatic from '../../data/approved/editions.json';
 import { DOCUMENTOS, MODELO_RECONSTRUCCION, SITIO, VIDEOS } from '../lib/creditos';
 
 /** A plain-text guide to the site for language models and other bots (llms.txt). */
 export async function GET(): Promise<Response> {
   const fests = festivals().map((f) => {
     const since = firstMaterialYear(f.slug);
-    return `- [${f.name}](${absUrl(url(`${f.slug}/`, 'es'))})${since ? `: material desde ${since}` : ''}`;
+    const s = festivalSummary(approvedRaw as Contribution[], editionsStatic as EditionRow[], f.slug);
+    const known = s.first !== null ? `; ${s.held} ediciones confirmadas desde ${s.first}` : '';
+    return `- [${f.name}](${absUrl(url(`${f.slug}/`, 'es'))})${since ? `: material desde ${since}` : ''}${known}`;
   });
   const versions = LOCALES.filter((l) => l !== DEFAULT_LOCALE)
     .map((l) => `${LOCALE_INFO[l].name} (${LOCALE_INFO[l].tag}): ${absUrl(rootUrl(l))}`)

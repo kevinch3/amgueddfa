@@ -28,4 +28,13 @@ const articulos = defineCollection({
     .refine((d) => d.periodo || (d.ediciones && d.ediciones.length > 0), { message: 'hace falta periodo o ediciones' }),
 });
 
-export const collections = { articulos };
+// A festival page's written introduction (src/lib/festival-intro.ts): <slug>.md, translations <slug>.<lang>.md.
+const festivales = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/festivales' }),
+  schema: z.object({
+    lang: z.enum(['es', 'cy', 'en', 'zh', 'it', 'fr', 'sv']).default('es'),
+    traducidoDe: z.enum(['es', 'cy', 'en']).optional(),
+  }),
+});
+
+export const collections = { articulos, festivales };

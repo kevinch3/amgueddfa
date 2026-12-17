@@ -880,6 +880,13 @@ dialog, .lb-stage, .rep-cuerpo, .informar { overscroll-behavior: contain; }
 .coleccion h3 { margin: 0 0 0.4rem; font-size: 1.3rem; }
 .coleccion p { margin: 0 0 0.6rem; }
 
+/* Festival page: written introduction, numbers and roll of honour ------------------------- */
+.festival-intro { margin: 1.25rem 0 0.5rem; }
+.festival-intro .art-fuente { margin: 0.5rem 0; font-size: 0.9rem; }
+[data-festival-numeros], [data-festival-honor] { margin-top: 2rem; }
+.honor-tabla { max-width: 52rem; }
+.honor-tabla tbody th { font-weight: 600; white-space: nowrap; position: static; background: none; border-bottom: 1px solid var(--rule); }
+
 /* Artículos (src/lib/articulos.ts renders the body's cards) ------------------------------- */
 .art-head { margin: 0 0 1.5rem; }
 .art-kicker, .art-card .k, .art-embed .k, .art-fuente .k { font: 0.75rem/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; }

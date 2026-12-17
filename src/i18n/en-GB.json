@@ -6,7 +6,9 @@
     "silla": "Chair: {nombre}.",
     "corona": "Crown: {nombre}.",
     "documentos": "{docs} in the archive ({estado}).",
-    "sin_documentos": "There are no documents from this year in the archive yet: if you have the programme, photos or details, you can add them."
+    "sin_documentos": "There are no documents from this year in the archive yet: if you have the programme, photos or details, you can add them.",
+    "festival_desde": "Year by year since {year}: {n} confirmed eisteddfodau.",
+    "festival_documentos": "{docs} in the archive."
   },
   "sitio": {
     "nombre": "Amgueddfa",
@@ -142,7 +144,20 @@
     "decada_vacia": "{from}–{to} · no material",
     "antes": "Do you have material from before {year}?",
     "antes_link": "Contribute",
-    "antes_link_aria": "Contribute to the {festival}"
+    "antes_link_aria": "Contribute to the {festival}",
+    "numeros": "In numbers",
+    "numeros_ayuda": "Only what the archive has confirmed: more eisteddfodau were held that are not documented yet.",
+    "n_primera": "First confirmed eisteddfod",
+    "n_realizadas": "Confirmed eisteddfodau",
+    "n_no_realizadas": "Years with no eisteddfod",
+    "n_ultima": "Latest eisteddfod",
+    "n_documentos": "Documents in the archive",
+    "honor": "Chair and Crown",
+    "honor_ayuda": "Winners the archive has confirmed; the source for each is on its year's page. Many years are missing.",
+    "honor_ano": "Year",
+    "honor_silla": "Chair",
+    "honor_corona": "Crown",
+    "intro_sin_traducir": "This text has not been translated yet: it is shown in Spanish."
   },
   "edicion": {
     "tapa_alt": "Cover of the {festival} {year} programme",
@@ -1284,7 +1299,8 @@
     "eisteddfod_titulo": "Eisteddfod",
     "entrar": "Go to the Eisteddfod collection",
     "pronto": "More collections will follow: the Welsh press about Y Wladfa, the Gorsedd, people and places.",
-    "pie": "Amgueddfa: all collections"
+    "pie": "Amgueddfa: all collections",
+    "titulo_seo": "Amgueddfa: digital museum of the Welsh settlement in Patagonia"
   },
   "mensaje": {
     "titulo": "Contact",

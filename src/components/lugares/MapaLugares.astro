@@ -10,8 +10,12 @@ import { ALTO, ANCHO, TITULO, cajaDibujada, dibujar } from '../../lib/lugares/ma
 
 interface Props {
   lugares: Lugar[];
+  /** Where a marker leads: its list row on the Lugares page by default; elsewhere (the museum's front page) its 3D view. */
+  enlace?: (l: Lugar) => string;
+  /** Show the sources caption (the Lugares page); a preview elsewhere leaves it to that page. */
+  pie?: boolean;
 }
-const { lugares } = Astro.props;
+const { lugares, enlace = (l: Lugar) => `#l-${l.slug}`, pie = true } = Astro.props;
 
 type Punto = [number, number];
 
@@ -78,7 +82,7 @@ const alto = Math.ceil(ALTO);
     {marcas.map(({ l, x, y, r, izquierda }) => (
       <a
         class:list={['lm', `lm-${l.tipo}`, { 'lm-dest': l.destacado, 'lm-recuadrado': l.zona !== 'valle' }]}
-        href={`#l-${l.slug}`}
+        href={enlace(l)}
         data-slug={l.slug}
         data-tipo={l.tipo}
         data-destacado={String(l.destacado)}
@@ -92,7 +96,7 @@ const alto = Math.ceil(ALTO);
       </a>
     ))}
   </svg>
-  <figcaption>Mapa: {base.fuente}. Posiciones de OpenStreetMap y Wikipedia; las marcadas como aproximadas, ubicadas a mano. Los puntos de un mismo pueblo se separan un poco para poder elegirlos.</figcaption>
+  {pie && <figcaption>Mapa: {base.fuente}. Posiciones de OpenStreetMap y Wikipedia; las marcadas como aproximadas, ubicadas a mano. Los puntos de un mismo pueblo se separan un poco para poder elegirlos.</figcaption>}
 </figure>
 
 <style is:global>

@@ -6,7 +6,7 @@ import Base from '../../../layouts/Base.astro';
 import { editionItems, festivals, firstMaterialYear, items, thumbUrl, yearRange } from '../../../lib/catalog';
 import { FAMILIA_LIST, miembros, paises, type Familia } from '../../../lib/colecciones';
 import { t } from '../../../lib/i18n';
-import { url } from '../../../lib/paths';
+import { url, rootUrl } from '../../../lib/paths';
 import { docCount } from '../../../lib/site';
 
 export function getStaticPaths() {
@@ -44,7 +44,8 @@ const mundo = esPais;
 <Base title={name} description={intro}>
   <nav class="crumbs" aria-label={t('comun.miga')} data-pagefind-ignore="all">
     <ol>
-      <li><a href={url('/')}>{t('nav.inicio')}</a></li>
+      <li><a href={rootUrl()}>{t('sitio.nombre')}</a></li>
+      <li><a href={url('/')}>{t('hub.eisteddfod_titulo')}</a></li>
       {mundo && <li><a href={url('mundo/')}>{t('festivales.mundo')}</a></li>}
       <li aria-current="page">{name}</li>
     </ol>

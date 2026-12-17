@@ -3,7 +3,7 @@ import { guardarCabecera, olvidarCabecera } from '../lib/cabecera';
 import { setUserTimeZone } from '../lib/dates';
 import { t } from '../lib/i18n';
 import { liveQuery } from '../lib/live';
-import { url } from '../lib/paths';
+import { rootUrl, url } from '../lib/paths';
 import { getClient } from '../lib/supabase';
 
 function link(href: string, text: string, cls = 'sesion-link'): HTMLAnchorElement {
@@ -27,7 +27,7 @@ function salir(): HTMLButtonElement {
   b.addEventListener('click', async () => {
     b.disabled = true;
     await signOut(); // local scope: always clears this browser's session
-    window.location.href = url('/');
+    window.location.href = rootUrl();
   });
   return b;
 }

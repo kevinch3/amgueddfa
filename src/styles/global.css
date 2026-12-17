@@ -86,6 +86,14 @@ p { margin: 0 0 1em; }
 .site-nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 0; padding: 0; font-family: var(--sans); font-size: 1rem; }
 .site-nav a { display: inline-block; padding: 0.4rem 0; color: var(--ink); text-decoration: none; border-bottom: 2px solid transparent; }
 .site-nav a:hover, .site-nav a[aria-current='page'] { border-bottom-color: var(--highlight); }
+/* the section the page is in (Eisteddfod: every /eisteddfod/ page), and that section's own links */
+.site-nav a.seccion { border-bottom-color: var(--highlight); }
+/* inside the header, above the eave (its negative margin would cover a row placed under it) */
+.sub-nav { border-top: 1px solid var(--rule); }
+.sub-nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0 auto; padding-top: 0.3rem; padding-bottom: 0.4rem; font-family: var(--sans); font-size: 0.92rem; }
+.sub-nav a { display: inline-block; padding: 0.2rem 0; color: var(--ink-soft); text-decoration: none; border-bottom: 2px solid transparent; }
+.sub-nav a:hover, .sub-nav a[aria-current='page'] { color: var(--ink); border-bottom-color: var(--highlight); }
+@media print { .sub-nav { display: none; } }
 #sesion:empty { display: none; }
 
 /* The eave: scalloped fascia boards, each with a drilled hole, as on the station's verandah.

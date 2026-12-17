@@ -3,7 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import ItemCard from '../../../components/ItemCard.astro';
 import { festivals, items, referencias } from '../../../lib/catalog';
 import { t } from '../../../lib/i18n';
-import { url } from '../../../lib/paths';
+import { url, rootUrl } from '../../../lib/paths';
 import { byTitle } from '../../../lib/site';
 import type { FestivalSlug } from '../../../lib/types';
 
@@ -22,7 +22,8 @@ const groups = [
 <Base title={t('general.titulo', { festival: fest.name })} coleccion={slug}>
   <nav class="crumbs" aria-label={t('comun.miga')}>
     <ol>
-      <li><a href={url('/')}>{t('nav.inicio')}</a></li>
+      <li><a href={rootUrl()}>{t('sitio.nombre')}</a></li>
+      <li><a href={url('/')}>{t('hub.eisteddfod_titulo')}</a></li>
       <li><a href={url(`${slug}/`)}>{fest.name}</a></li>
       <li aria-current="page">{t('festival.general_titulo')}</li>
     </ol>

@@ -643,6 +643,25 @@ describe('static build', () => {
     expect(existsSync(distPath('ranking', 'index.html'))).toBe(true);
   });
 
+  it('the museum is the home: logo and Inicio lead to /, Eisteddfod is a section with its own links, the front page shows the places', () => {
+    const navOf = (html: string) => html.split('class="site-nav"')[1].split('</nav>')[0];
+    const museo = readFileSync(join(DIST, 'index.html'), 'utf8'); // read() takes index.html to the archive home
+    for (const [page, html] of [['/', museo], ['eisteddfod/', read('index.html')], ['lugares/', read('lugares/index.html')]] as const) {
+      expect(html, page).toContain('<a class="brand" href="/"');
+      const nav = navOf(html);
+      expect(nav, page).toContain('href="/eisteddfod/"');
+      expect(nav, page).not.toContain('/eisteddfod/buscar');
+      expect(nav, page).not.toContain('/eisteddfod/tareas');
+    }
+    // search and quick tasks show only inside the Eisteddfod section
+    expect(read('index.html')).toMatch(/class="sub-nav"[\s\S]*\/eisteddfod\/buscar[\s\S]*\/eisteddfod\/tareas/);
+    expect(read('lugares/index.html')).not.toContain('class="sub-nav"');
+    const root = museo;
+    expect(root).toMatch(/<figure[^>]*lm-mapa/);
+    for (const l of LUGARES.filter((x) => x.vista3d)) expect(root, l.slug).toContain(`href="/lugares/${l.vista3d}"`);
+    expect(root.split('Entrar a la colección del Eisteddfod').length - 1).toBe(1); // the press card has its own button
+  });
+
   it('a Lugares 3D view shows the chosen-square legend only for a cemetery, and no mock data anywhere', () => {
     for (const v of VISTAS) {
       const html = read(`lugares/${v}/index.html`);

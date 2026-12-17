@@ -5,7 +5,7 @@ import { readingMinutes, version, type Grupo, type Lang } from '../../../lib/art
 import { articulos, cuerpoHtml, nombreColeccion } from '../../../lib/articulos-data';
 import { editionItems, festivals, yearRange } from '../../../lib/catalog';
 import { formatDate, LOCALE_INFO, locale, t, tAround } from '../../../lib/i18n';
-import { url } from '../../../lib/paths';
+import { url, rootUrl } from '../../../lib/paths';
 import { breadcrumbJsonLd, absUrl } from '../../../lib/seo';
 
 export async function getStaticPaths() {
@@ -41,14 +41,15 @@ const ld = {
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'Article', headline: d.title, author: { '@type': 'Person', name: d.autor }, datePublished: d.fecha.toISOString().slice(0, 10), inLanguage: a.lang, description: d.resumen, url: absUrl(url(`articulos/${g.slug}/`)) },
-    breadcrumbJsonLd([{ name: t('nav.inicio'), url: absUrl(url('/')) }, { name: t('articulos.titulo'), url: absUrl(url('articulos/')) }, { name: d.title }]),
+    breadcrumbJsonLd([{ name: t('sitio.nombre'), url: absUrl(rootUrl()) }, { name: t('hub.eisteddfod_titulo'), url: absUrl(url('/')) }, { name: t('articulos.titulo'), url: absUrl(url('articulos/')) }, { name: d.title }]),
   ],
 };
 ---
 <Base title={d.title} description={d.resumen} current="articulos" image={d.portada?.src ?? null} jsonLd={ld} markdown={`articulos/${g.slug}.md`} searchable>
   <nav class="crumbs" aria-label={t('comun.miga')}>
     <ol>
-      <li><a href={url('/')}>{t('nav.inicio')}</a></li>
+      <li><a href={rootUrl()}>{t('sitio.nombre')}</a></li>
+      <li><a href={url('/')}>{t('hub.eisteddfod_titulo')}</a></li>
       <li><a href={url('articulos/')}>{t('articulos.titulo')}</a></li>
       <li aria-current="page" lang={a.lang}>{d.title}</li>
     </ol>

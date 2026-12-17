@@ -12,7 +12,7 @@
   },
   "sitio": {
     "nombre": "Amgueddfa",
-    "descripcion": "Digital museum of the history of the Welsh settlement, starting with the eisteddfodau of Patagonia.",
+    "descripcion": "Digital museum of the history of the Welsh settlement in Patagonia: eisteddfodau, press and places.",
     "subtitulo": "History of the Welsh settlement"
   },
   "nav": {
@@ -1294,13 +1294,23 @@
   },
   "hub": {
     "titulo": "Amgueddfa",
-    "lema": "A digital museum of the history of the Welsh settlement, starting with its eisteddfodau.",
-    "colecciones": "Collections",
+    "lema": "A digital museum of the history of the Welsh settlement in Patagonia: its eisteddfodau, its press and its places.",
     "eisteddfod_titulo": "Eisteddfod",
     "entrar": "Go to the Eisteddfod collection",
-    "pronto": "More collections will follow: the Welsh press about Y Wladfa, the Gorsedd, people and places.",
-    "pie": "Amgueddfa: all collections",
-    "titulo_seo": "Amgueddfa: digital museum of the Welsh settlement in Patagonia"
+    "pronto": "More will follow: the Gorsedd and the people of the settlement.",
+    "pie": "Amgueddfa: museum home",
+    "titulo_seo": "Amgueddfa: digital museum of the Welsh settlement in Patagonia",
+    "documentos": "Documents and papers",
+    "entrar_prensa": "Read the press",
+    "n_recortes": "{n} clippings",
+    "lugares_lema": "The chapels, cemeteries and sites of the settlement, on the map. Each one can be explored in 3D.",
+    "lugares_contador": "{n} places · {capillas} chapels · {cementerios} cemeteries · {sitios} sites",
+    "lugares_idioma": "The place descriptions are in Spanish for now.",
+    "para_empezar": "Where to start",
+    "ver_3d": "View in 3D",
+    "ver_lugares": "See all {n} places",
+    "ayudar_titulo": "Add what you know",
+    "ayudar_texto": "Do you have a programme, a photo or a clipping? Do you recognise someone? Help us complete the museum."
   },
   "mensaje": {
     "titulo": "Contact",

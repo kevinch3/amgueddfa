@@ -2323,6 +2323,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "333f17f3-c41c-4777-90af-48c947ab2365",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1892,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Julia Chaktoura, «La verdad frente al mundo. Historia del Eisteddfod en el Chubut» (2015)",
+      "lote": "0e2531c2-7527-4954-ab42-8c4c5e3e59a2",
+      "value": "Se celebró de noche, junto con la 1.ª Exposición Agrícola del Chubut; por eso lo llamaron «el eisteddfod de los repollos»."
+    },
+    "created_at": "2026-12-19T10:56:40.39815+00:00",
+    "reviewed_at": "2026-12-19T10:56:40.39815+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "33689ed0-4825-4d55-a983-72883f4d8232",
     "type": "fact",
     "coleccion": "chubut",
@@ -5842,6 +5858,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "850fcc38-c18e-4c46-ba13-5714e37608d0",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1893,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Julia Chaktoura, «La verdad frente al mundo. Historia del Eisteddfod en el Chubut» (2015)",
+      "lote": "0e2531c2-7527-4954-ab42-8c4c5e3e59a2",
+      "value": "Lo bautizaron «Eisteddfod y Pitch» (eisteddfod de la tonalidad): el jurado de música no se ponía de acuerdo sobre la tonalidad en que se había cantado en la competencia principal de coros."
+    },
+    "created_at": "2026-12-19T10:56:40.39815+00:00",
+    "reviewed_at": "2026-12-19T10:56:40.39815+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "851e83c5-1d25-4af2-b53d-0fc2d741b5b2",
     "type": "fact",
     "coleccion": "chubut",
@@ -7837,6 +7869,22 @@
     "created_at": "2026-11-27T09:29:00.930073+00:00",
     "reviewed_at": "2026-11-27T09:29:00.930073+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "a9ed2836-af08-4c05-bb13-9b480aca9bd8",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1893,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Julia Chaktoura, «La verdad frente al mundo. Historia del Eisteddfod en el Chubut» (2015)",
+      "lote": "0e2531c2-7527-4954-ab42-8c4c5e3e59a2",
+      "value": "Tema del Sillón: «Libertad» (pryddest)."
+    },
+    "created_at": "2026-12-19T10:56:40.39815+00:00",
+    "reviewed_at": "2026-12-19T10:56:40.39815+00:00",
+    "display_name": "Meirion Griffiths"
   },
   {
     "id": "a9f1cb8f-ddb7-4342-b1c8-ed8dbe6e34b4",
@@ -10792,6 +10840,21 @@
     "created_at": "2026-11-19T22:56:16.125403+00:00",
     "reviewed_at": "2026-11-19T22:56:16.125403+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "e9a46c30-cc20-4c14-bfae-7e251b6d58c8",
+    "type": "upload",
+    "coleccion": "chubut",
+    "year": 1893,
+    "item_id": "4d4546a673cd",
+    "payload": {
+      "archivo": true,
+      "description": "Programa del Eistedvod de 1893 (competencias 1 a 14), reproducido en el libro de Julia Chaktoura «La verdad frente al mundo» (2015); ya publicado en el archivo.",
+      "tipo": "programa"
+    },
+    "created_at": "2026-12-19T11:01:48.860701+00:00",
+    "reviewed_at": "2026-12-19T11:01:48.860701+00:00",
+    "display_name": "Meirion Griffiths"
   },
   {
     "id": "e9d49fd6-7016-468d-a535-20445503f196",

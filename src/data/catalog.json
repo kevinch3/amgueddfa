@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T11:44:43+00:00",
+ "generated": "2026-12-19T10:55:47+00:00",
  "items": [
   {
    "id": "84b01d326cbc",
@@ -915,7 +915,7 @@
    "id": "c05e3eeb2d84",
    "coleccion": "chubut",
    "fecha": {
-    "year": null,
+    "year": 1881,
     "inferred": false,
     "undated": false
    },
@@ -1112,6 +1112,76 @@
    "page_size": [
     499,
     750
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "4d4546a673cd",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 1893,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Programa Eistedvod 1893 libro Chaktoura p1",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/1893/Programa/Programa_Eistedvod_1893_libro_Chaktoura_p1.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Julia Chaktoura, «La verdad frente al mundo» (2015)",
+   "retrieved": "2026-12-19",
+   "note_public": "Programa del Eistedvod de 1893 (competencias 1 a 10), reproducido en castellano en el libro de Julia Chaktoura «La verdad frente al mundo. Historia del Eisteddfod en el Chubut» (2015).",
+   "rights": "© Julia Chaktoura, «La verdad frente al mundo» (2015); copia facilitada por Meirion Griffiths",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "4d4546a673cd/thumb.webp",
+   "page_paths": [
+    "4d4546a673cd/p01.webp"
+   ],
+   "page_size": [
+    838,
+    1200
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "c338ee24bef9",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 1893,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Programa Eistedvod 1893 libro Chaktoura p2",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/1893/Programa/Programa_Eistedvod_1893_libro_Chaktoura_p2.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Julia Chaktoura, «La verdad frente al mundo» (2015)",
+   "retrieved": "2026-12-19",
+   "note_public": "Programa del Eistedvod de 1893 (competencias 11 a 14), reproducido en castellano en el libro de Julia Chaktoura «La verdad frente al mundo. Historia del Eisteddfod en el Chubut» (2015).",
+   "rights": "© Julia Chaktoura, «La verdad frente al mundo» (2015); copia facilitada por Meirion Griffiths",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "c338ee24bef9/thumb.webp",
+   "page_paths": [
+    "c338ee24bef9/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    1001
    ],
    "text_excerpt": null,
    "table": null
@@ -51463,7 +51533,7 @@
    "id": "369c5f3bfd50",
    "coleccion": "mimosa",
    "fecha": {
-    "year": null,
+    "year": 2006,
     "inferred": false,
     "undated": false
    },

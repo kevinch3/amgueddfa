@@ -5,6 +5,7 @@
  *
  *   node scripts/lugares_capturas.mjs <out-dir> [slug …]     take the pictures (all places by default)
  *   node scripts/lugares_capturas.mjs --comparar <a> <b>     compare two runs, picture by picture
+ *   … --sombras                                              photograph with the «Sombras» box ticked
  *   … --miniaturas                                           also write each place's thumbnail and share image
  *                                                            (public/lugares/miniaturas/) from its Frente view
  *
@@ -21,8 +22,8 @@ const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), r
 const ANCHOS = [[1200, 720], [390, 520]];
 
 if (process.argv[2] === '--comparar') process.exit(await comparar(process.argv[3], process.argv[4]));
-const miniaturas = process.argv.includes('--miniaturas');
-const [salida, ...pedidos] = process.argv.slice(2).filter((a) => a !== '--miniaturas');
+const miniaturas = process.argv.includes('--miniaturas'), conSombras = process.argv.includes('--sombras');
+const [salida, ...pedidos] = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 if (!salida) { console.error('uso: node scripts/lugares_capturas.mjs <out-dir> [slug …]'); process.exit(2); }
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'lugares-'));
@@ -39,7 +40,7 @@ for (const slug of slugs) {
     const pg = await nav.newPage({ viewport: { width: w, height: h }, reducedMotion: 'reduce' });
     pg.on('pageerror', (e) => fallas.push(`${slug} ${w}: ${e.message}`));
     pg.on('console', (m) => { if (m.type() === 'error') fallas.push(`${slug} ${w}: ${m.text()}`); });
-    await pg.goto(`file://${tmp}/index.html?lugar=${slug}`);
+    await pg.goto(`file://${tmp}/index.html?lugar=${slug}${conSombras ? '&sombras=1' : ''}`);
     try { await pg.waitForFunction('window.__lugar', null, { timeout: 60000 }); } catch { fallas.push(`${slug} ${w}: no cargó`); await pg.close(); continue; }
     const { vistas, listo } = await pg.evaluate('({ vistas: __lugar.vistas, listo: __lugar.listo })');
     fs.mkdirSync(path.join(salida, slug), { recursive: true });

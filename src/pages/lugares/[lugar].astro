@@ -34,6 +34,7 @@ const { lugar, conCementerio } = Astro.props as { lugar: Lugar; conCementerio: b
       </div>
       <div class="lugar-controles">
         {conCementerio && <span class="ley"><span class="sw sel"></span> Cuadro elegido</span>}
+        <label class="sombras"><input type="checkbox" data-sombras /> Sombras</label>
         <span class="pista"><span data-toca></span> <span class="pista-mas">Arrastrá para girar · rueda o pellizco para acercar · clic derecho o dos dedos para mover.</span></span>
       </div>
       {/* Shown from the first paint until the view has drawn its first frame; the mark turns with a transform, so it keeps turning while the scene is built. */}
@@ -89,6 +90,8 @@ const { lugar, conCementerio } = Astro.props as { lugar: Lugar; conCementerio: b
   .lugar .sw { width: 14px; height: 14px; border: 1px solid var(--ink); display: inline-block; }
   .lugar .sw.sel { background: color-mix(in srgb, var(--highlight) 55%, var(--paper)); }
   .lugar .pista { color: var(--ink-soft); font-style: italic; }
+  .lugar .sombras { display: flex; align-items: center; gap: 0.4rem; color: var(--ink); cursor: pointer; }
+  .lugar .sombras input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--ink); }
   .lugar-carga { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8rem; padding: 1rem; text-align: center; color: var(--ink-soft); font-size: 0.9rem; pointer-events: none; transition: opacity 0.4s ease-out; }
   .lugar-carga.lista { opacity: 0; }
   .lugar-carga-marca { width: 2.2rem; height: 2.2rem; border: 2px solid var(--rule); border-top-color: var(--ink); border-radius: 50%; animation: lugar-girar 0.9s linear infinite; }

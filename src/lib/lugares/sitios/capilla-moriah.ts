@@ -155,7 +155,7 @@ export default function construir(c: Contexto): Sitio {
     vistaInicial: 'fachada',
     intro: { target: V(1, 3.5, 3), pos: V(78, 13, 34) },
     limites: { x: [-65, 35], z: [-100, 30] }, distancia: [12, 190], enfoque: { d: 20, h: 24 },
-    animar: () => { flagPivot.rotation.y = Math.atan2(camera.position.x - flagPivot.position.x, camera.position.z - flagPivot.position.z); },
+    animar: () => { flagPivot.rotation.y = Math.atan2(camera.position.x - flagPivot.position.x, camera.position.z - flagPivot.position.z); }, vivos: [flagPivot],
     inicio: () => `<div class="kicker">Lugar · Trelew, Chubut</div><h1>Capilla Moriah</h1>
   <p>Capilla galesa inaugurada el 4 de enero de 1880 en Glyn Du, al sur de Trelew y cerca del río Chubut. Su primer pastor fue el reverendo Abraham Matthews.</p>
   <p>En el predio, donado por Rhydderch Hughes, está el cementerio donde descansan 38 de los colonos llegados en el <i>Mimosa</i>, entre ellos Abraham Matthews y Lewis Jones. Capilla y cementerio son Monumento Histórico Provincial desde 1965.</p>

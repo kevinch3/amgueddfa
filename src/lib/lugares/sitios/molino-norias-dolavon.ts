@@ -143,7 +143,7 @@ export default function construir(c: Contexto): Sitio {
     vistaInicial: 'frente',
     intro: { target: V(-20, 2, 15), pos: V(40, 40, -70) },
     limites: { x: [-130, 150], z: [-80, 150] }, distancia: [8, 260], enfoque: { d: 18, h: 14 },
-    animar: () => { for (const r of ruedas) r.rotation.x -= 0.006; fluye(); },
+    animar: () => { for (const r of ruedas) r.rotation.x -= 0.006; fluye(); }, vivos: ruedas,
     inicio: () => `<div class="kicker">Lugar · Dolavon, Chubut</div><h1>Molino harinero y norias</h1>
   <p>Dolavon tuvo el primer molino harinero de la zona, por el buen trigo que daba el valle. El molino de la calle Maipú, que empezó a moler en 1927, fue restaurado y hoy es un atractivo turístico. El pueblo lo atraviesa un canal de riego de los galeses, sobre el que giraban las norias.</p>
   ${FUENTE}`,

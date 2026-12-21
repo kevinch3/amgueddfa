@@ -6,6 +6,7 @@
  */
 import * as THREE from 'three';
 import { asentar } from './relieve';
+import { fundir } from './fundir';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { cuadros, type Punto } from './geo';
 import { COLOR, crearContexto, type Contexto, type ObjetoEscena } from './motor-escena';
@@ -67,6 +68,8 @@ export function montar(stage: HTMLElement, panel: HTMLElement, construir: Constr
   for (const sp of [...Object.values(rotFila), ...Object.values(rotCol)]) sp.material.opacity = 0;
   // real ground, when the place names a height grid: laid last, under everything built so far
   if (sitio.relieve) asentar(ctx, sitio.relieve, CM ? [CM.poligono.map(([x, z]) => [x, z] as Punto)] : []);
+  // everything still is joined by material: the same picture in a few dozen draws (fundir.ts)
+  fundir(world, { objetos, vivos: (sitio.vivos ?? []) as THREE.Object3D[], fuera: [ctx.papel] });
 
   /* ---------- overlays and the panel ---------- */
   let hoverSq: Sq | null = null, hoverObj: ObjetoEscena | null = null, selSq: Sq | null = null, selObj: ObjetoEscena | null = null;

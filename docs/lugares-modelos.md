@@ -29,6 +29,7 @@ paper-coloured ground, so that nobody takes it for a photograph. Three things fo
 | The list of places (name, position, summary, sources, `vista3d`) | `src/data/lugares.json`, checked by `validar` in `src/lib/lugares/index.ts` |
 | The engine: scene, materials and the basic helpers every scene gets as `c` (`outlined`, `opening`, `place`, `plaque`, `casita`, `arbol`, `senda`, `rotulo`, `objeto`, `FUENTES`) | `src/lib/lugares/motor-escena.ts` (`crearContexto`) |
 | The engine: camera, view buttons, panel, touch | `src/lib/lugares/motor-vista.ts` |
+| The engine: joining a built scene by material, so hundreds of shapes cost a few dozen draws | `src/lib/lugares/fundir.ts` |
 | Types (`Sitio`, `Vista`, `Objeto`, `Cementerio`, `Relieve`) | `src/lib/lugares/tipos.ts` |
 | Pure geometry (`marco`, `sur`, `desdeArriba`, `inside`, `cuadros`, `alturaEn`…) | `src/lib/lugares/geo.ts` |
 | A chapel's body: walls, plinth, gable roof (`nave`) | `src/lib/lugares/capilla.ts` |
@@ -40,11 +41,14 @@ paper-coloured ground, so that nobody takes it for a photograph. Three things fo
 | The loader, one line per scene | `src/lib/lugares/cargar.ts` |
 | The page | `src/pages/lugares/[lugar].astro` |
 | Fetch scripts, run by hand | `scripts/lugares_terreno.py`, `scripts/lugares_base.py` |
+| Pictures of every view of every place, and what each costs to draw | `scripts/lugares_capturas.mjs` |
 | Tests | `tests-js/lugares*.test.ts`, `tests/test_lugares_*.py`, and the Lugares block of `tests-js/build.test.ts` |
 
 A scene file exports one function, `construir(c)`, which adds shapes to `c.world` and returns a
 `Sitio`: the view buttons, the opening glide, the camera limits, the panel's opening text and,
-when the place stands on real ground, a `relieve`. `sitios/capilla-glan-alaw.ts` is the shortest
+when the place stands on real ground, a `relieve`. Once the scene is built the engine joins it by
+material (`fundir.ts`): a scene that turns or moves something in `animar` lists those groups in
+`vivos`, or they stop moving. `sitios/capilla-glan-alaw.ts` is the shortest
 complete example; read it before writing a new one.
 
 ## Building a new model
@@ -91,11 +95,19 @@ npx astro preview --port <N>       # a port no other worktree is using; then ope
 - Open **every view button**, not only the first. A change to a wall often breaks the plan view
   or a side nobody was looking at.
 - Check the browser console: a scene that throws shows an empty stage.
-- Check a narrow window (about 390 px wide) as well as a wide one.[^movil]
+- Check a narrow window (about 390 px wide) as well as a wide one.
 - Compare with the source photo side by side: door and window count, roof shape, proportions
   (width to eave height to ridge height), colours.
 - Stop the preview server when done: `pkill -f "[a]stro preview --port <N>"`, as a command on
   its own.
+
+`node scripts/lugares_capturas.mjs <folder> [slug …]` does the mechanical part for every place at
+once: it opens each view at 1200 and 390 px in Chrome, fails on a console error or on a touchable
+thing with nothing to touch, saves the pictures and writes the draws, triangles and start-up time
+to `resumen.json`. Before a change to the engine or to a shared helper, run it on `origin/main` and
+again on the change, then `node scripts/lugares_capturas.mjs --comparar <before> <after>` lists
+every picture that differs. It does not replace looking: it cannot tell whether a chapel looks
+like the chapel.
 
 The build does not type-check and `npx astro check` hangs here, so a wrong helper argument shows
 up only as a wrong picture or a console error.[^tipos]
@@ -183,6 +195,8 @@ flattening a pad under each building.
 | No door or other known size on the measured wall | Count brick courses: state the course height taken (7.5 cm there) and cross-check against a second view |
 | A sign on posts (`cartel`) reads mirrored from the main view | It is two-sided with one texture: turn it half a turn (`rot + π`) so its front faces the view |
 | The scene's world x and z are not East and South unless `eje` is 0 | Go through `marco` for anything taken from a map |
+| A wheel or a flag that `animar` moves stands still | List its group in the `Sitio`'s `vivos`: the engine joins everything else by material |
+| A see-through or hidden shape is expected to be joined, or a joined one to be found by name later | `fundir` leaves see-through, hidden, dashed and instanced things alone, and replaces the rest: keep no reference to a still shape for later use |
 
 ## After a merge
 
@@ -205,12 +219,6 @@ the deploy runs on the push to `main`; check that the live page answers 200 and 
     and the Commons photo lookup have been rewritten as throwaway scripts in each working session.
     A `scripts/lugares_osm.py` beside `lugares_terreno.py`, with a test, would make every outline
     reproducible and would record how each `terrenos/*-entorno.json` was made.
-
-[^movil]: **Render every view automatically.** A script that opens each place in a headless
-    browser, clicks every view button at two widths, fails on a console error and saves the
-    pictures would replace the part of the check that is skipped most often (plan views, narrow
-    screens, the live page). The saved pictures would also let a change to the engine be compared
-    across all 32 scenes, which nobody can do by hand.
 
 [^fallas]: **Keep each model's state with the model.** What is measured, what is estimated and
     what is known to be wrong now lives partly in header comments, partly in panel texts and

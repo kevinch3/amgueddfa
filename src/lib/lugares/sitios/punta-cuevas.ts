@@ -458,7 +458,7 @@ export default function construir(c: Contexto): Sitio {
     vistaInicial: 'punta',
     intro: { target: pt(70, 10, 6), pos: pt(-180, 200, 90) },
     limites: { x: [-150, 280], z: [-140, 290], y: [0, 26] }, distancia: [8, 620], enfoque: { d: 25, h: 14 },
-    animar: () => { for (const f of banderas) f.lookAt(camera.position.x, f.position.y, camera.position.z); },
+    animar: () => { for (const f of banderas) f.lookAt(camera.position.x, f.position.y, camera.position.z); }, vivos: banderas,
     inicio: () => `<div class="kicker">Lugar · Puerto Madryn, Chubut</div><h1>Punta Cuevas</h1>
   <p>Cabo del golfo Nuevo al sur de Puerto Madryn (en galés, Penrhyn yr Ogofâu). Aquí desembarcaron del velero <i>Mimosa</i> los colonos galeses el 28 de julio de 1865, y aquí estuvo su primer asentamiento, en chozas y en cuevas de la barranca. Hoy es el Parque Histórico Punta Cuevas, con el Museo del Desembarco.</p>
   <p>Al oeste queda la bahía Galeses; al este, El Golfito. En lo alto de la loma está «el Indio», el monumento al tehuelche de 1965.</p>

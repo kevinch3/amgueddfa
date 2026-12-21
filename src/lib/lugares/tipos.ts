@@ -84,4 +84,6 @@ export interface Sitio {
   relieve?: Relieve;
   /** Called once a frame (the Moriah flags turn to face the camera). */
   animar?: () => void;
+  /** The groups `animar` turns or moves: the engine joins everything else by material (fundir.ts) and must leave these whole. */
+  vivos?: unknown[];
 }

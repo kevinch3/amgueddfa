@@ -39,6 +39,19 @@ export function desdeArriba([x, z]: Punto, alto: number, abajo: Punto): Toma {
   return { target: { x, y: 0, z }, pos: { x: x + (abajo[0] / l) * d, y: alto, z: z + (abajo[1] / l) * d } };
 }
 
+/**
+ * The «Conjunto» view of a place that gives none: what the front view looks at, seen from above and to one
+ * side, from as far as the plan is high (so it takes in about the ground the plan shows). The camera stays on
+ * the side the front view is taken from, turned 35° so two faces of a building show.
+ */
+export function conjuntoDe(frente: Toma, planta: Toma): Toma {
+  const c = frente.target, alto = planta.pos.y - planta.target.y, g = (35 * Math.PI) / 180;
+  let dx = frente.pos.x - c.x, dz = frente.pos.z - c.z;
+  if (Math.hypot(dx, dz) < 1e-6) { dx = 1; dz = 1; }
+  const k = 1 / Math.hypot(dx, dz), x = (dx * Math.cos(g) - dz * Math.sin(g)) * k, z = (dx * Math.sin(g) + dz * Math.cos(g)) * k;
+  return { target: { x: c.x, y: 2, z: c.z }, pos: { x: c.x + x * alto * 0.5, y: alto * 0.3, z: c.z + z * alto * 0.5 } };
+}
+
 /** Whether a point is inside a polygon (ray casting). */
 export function inside([x, z]: Punto, poly: readonly Punto[]): boolean {
   let c = false;

@@ -135,12 +135,11 @@ export default function construir(c: Contexto): Sitio {
   return {
     toca: 'Tocá el molino o la noria.',
     vistas: {
-      frente: { nombre: 'Molino', target: V(0, 4, 14), pos: V(16, 7, -20) },
-      noria: { nombre: 'Noria', target: V(XN, EJE + 0.3, ZN), pos: V(XN - 12.5, 4.2, ZN - 6) },
-      planta: { nombre: 'Planta', ...desdeArriba([-30, 30], 230, sur(-45.7)) },
+      frente: { target: V(0, 4, 14), pos: V(16, 7, -20) },
+      conjunto: { target: V(-20, 0, 22), pos: V(55, 70, -60) }, // the mill in front, the canal and its wheel behind
+      planta: desdeArriba([-30, 30], 230, sur(-45.7)),
     },
     relieve: { datos: terreno, eje: -45.7, d: [6.38, 8.89], lado: 900 },
-    vistaInicial: 'frente',
     intro: { target: V(-20, 2, 15), pos: V(40, 40, -70) },
     limites: { x: [-130, 150], z: [-80, 150] }, distancia: [8, 260], enfoque: { d: 18, h: 14 },
     animar: () => { for (const r of ruedas) r.rotation.x -= 0.006; fluye(); }, vivos: ruedas,

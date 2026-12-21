@@ -157,14 +157,11 @@ export default function construir(c: Contexto): Sitio {
     animar: fluye,
     toca: 'Tocá la capilla.',
     vistas: {
-      frente: { nombre: 'Frente', target: V(CX, 2.6, CZ - 3), pos: V(CX + 10, 4.5, CZ - 29) },
-      costado: { nombre: 'Costado', target: V(CX, 2.4, CZ), pos: V(CX + 27, 5, CZ - 9) },
-      canal: { nombre: 'Desde el canal', target: V(CX, 2.5, CZ), pos: V(CX + 1.5, 2.4, 15) },
-      pueblo: { nombre: 'En el pueblo', target: V(CX, 0, 0), pos: V(-60, 60, 90) },
-      planta: { nombre: 'Planta', ...desdeArriba([0, 0], 200, sur(28.3)) },
+      frente: { target: V(CX, 2.6, CZ - 3), pos: V(CX + 10, 4.5, CZ - 29) },
+      conjunto: { target: V(CX, 0, 0), pos: V(-60, 60, 90) },
+      planta: desdeArriba([0, 0], 200, sur(28.3)),
     },
     relieve: { datos: terreno, eje: 28.3, lado: 900 },
-    vistaInicial: 'frente',
     intro: { target: V(CX, 3, CZ), pos: V(CX + 30, 22, CZ - 45) },
     limites: { x: [-150, 150], z: [-150, 150] }, distancia: [5, 320], enfoque: { d: 22, h: 7 },
     inicio: () => `<div class="kicker">Lugar · Dolavon, Chubut</div><h1>Capilla Carmel</h1>

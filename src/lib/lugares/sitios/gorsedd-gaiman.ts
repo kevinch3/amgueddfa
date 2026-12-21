@@ -77,13 +77,11 @@ export default function construir(c: Contexto): Sitio {
   return {
     toca: 'Tocá las piedras.',
     vistas: {
-      sendero: { nombre: 'Desde el sendero', target: V(0, 1, 0), pos: V(3, 4.5, -25) },
-      circulo: { nombre: 'Desde el círculo', target: V(0, 1.2, 0), pos: V(20, 3.2, 17) },
-      plaza: { nombre: 'La plaza', target: V(5, 0, -5), pos: V(70, 60, 95) },
-      planta: { nombre: 'Planta', ...desdeArriba([5, -5], 210, sur()) },
+      frente: { target: V(0, 1, 0), pos: V(3, 4.5, -25) },
+      conjunto: { target: V(5, 0, -5), pos: V(70, 60, 95) },
+      planta: desdeArriba([5, -5], 210, sur()),
     },
     relieve: { datos: terreno, eje: 0, lado: 900 },
-    vistaInicial: 'sendero',
     intro: { target: V(0, 1, 0), pos: V(60, 45, -90) },
     limites: { x: [-120, 120], z: [-120, 120] }, distancia: [4, 300], enfoque: { d: 22, h: 8 },
     inicio: () => `<div class="kicker">Lugar · Gaiman, Chubut</div><h1>Círculo del Gorsedd</h1>

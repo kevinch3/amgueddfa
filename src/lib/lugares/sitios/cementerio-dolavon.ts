@@ -51,12 +51,11 @@ export default function construir(c: Contexto): Sitio {
       poligono: P, celda: 15, filas: 'ABCDEFGHIJKLMNO', x1: 81.1, z0: -104.9, ncol: 11, nrow: 15, grilla: 'provisoria', rotulo: 5,
     },
     vistas: {
-      avenida: { nombre: 'Desde la avenida', target: V(70, 2, 0), pos: V(125, 9, -20) },
-      cementerio: { nombre: 'Cementerio', target: V(0, 0, 0), pos: V(210, 150, 170) },
-      planta: { nombre: 'Planta', ...desdeArriba([0, 0], 470, sur(EJE)) },
+      frente: { target: V(70, 2, 0), pos: V(125, 9, -20) },
+      conjunto: { target: V(0, 0, 0), pos: V(210, 150, 170) },
+      planta: desdeArriba([0, 0], 470, sur(EJE)),
     },
     relieve: { datos: terreno, eje: -136, lado: 900 },
-    vistaInicial: 'avenida',
     intro: { target: V(60, 3, 0), pos: V(200, 30, 60) },
     limites: { x: [-150, 160], z: [-160, 160] }, distancia: [12, 540], enfoque: { d: 34, h: 38 },
     inicio: () => `<div class="kicker">Lugar · Dolavon, Chubut</div><h1>Cementerio de Dolavon</h1>

@@ -30,7 +30,7 @@ paper-coloured ground, so that nobody takes it for a photograph. Three things fo
 | The engine: scene, materials and the basic helpers every scene gets as `c` (`outlined`, `opening`, `place`, `plaque`, `casita`, `arbol`, `senda`, `rotulo`, `objeto`, `FUENTES`) | `src/lib/lugares/motor-escena.ts` (`crearContexto`) |
 | The engine: camera, view buttons, panel, touch | `src/lib/lugares/motor-vista.ts` |
 | The engine: joining a built scene by material, so hundreds of shapes cost a few dozen draws | `src/lib/lugares/fundir.ts` |
-| Types (`Sitio`, `Vista`, `Objeto`, `Cementerio`, `Relieve`) | `src/lib/lugares/tipos.ts` |
+| Types (`Sitio`, `Objeto`, `Cementerio`, `Relieve`) and the three views' names (`VISTAS`) | `src/lib/lugares/tipos.ts` |
 | Pure geometry (`marco`, `sur`, `desdeArriba`, `inside`, `cuadros`, `alturaEn`…) | `src/lib/lugares/geo.ts` |
 | A chapel's body: walls, plinth, gable roof (`nave`) | `src/lib/lugares/capilla.ts` |
 | The flag of Wales (`dibujarGales`), shared by every scene that flies it | `src/lib/lugares/bandera-gales.ts` |
@@ -74,8 +74,14 @@ complete example; read it before writing a new one.
    the path, a few trees.
 6. **Ground**, only where the landform is part of the place (a hill, a river bank, a cutting):
    see "Real ground" below.
-7. **Views.** Three to five buttons; the first is the one a visitor would photograph. End with a
-   plan view (`desdeArriba`). Set `limites` and `distancia` so the camera cannot leave the scene.
+7. **Views.** Every place has the same three, in the same order, and opens on the first:
+   `frente` (at eye level, the side a visitor would photograph), `conjunto` (from above and to one
+   side, the whole place with what surrounds it) and `planta` (`desdeArriba`). The engine names the
+   buttons; a scene only gives the cameras. Leave `conjunto` out and the engine frames it from the
+   other two (`conjuntoDe` in `geo.ts`); give it when the place is more than one building, or when
+   its landform is part of it and the view must be wide enough to show it. A detail (a sculpture,
+   a wheel, a platform) gets no view of its own: it is an `objeto` with a `vuelo`, reached by
+   touching it. Set `limites` and `distancia` so the camera cannot leave the scene.
 8. **Texts.** `inicio` (the panel at rest) and one `objeto` per thing that can be touched, each
    with its `ficha`. Every panel ends with its sources (`FUENTES`). No mock data: no
    empty photo boxes, sample tombs or bracketed placeholder text (removed 2026-12-17). The
@@ -149,8 +155,8 @@ flattening a pad under each building.
   the data under the tiles is about 30 m a pixel whatever the zoom. A rise of a couple of metres over a chapel yard
   will not show; a hill, a river terrace or a mountain front will. Say so in the text when the
   ground looks gentler than it is on site.
-- `sinVista: true` keeps the ground but drops the automatic «Relieve» button, for places that are
-  not about their landform.
+- There is no view of the ground alone. A place whose landform matters frames its `conjunto` wide
+  enough to show it; in any place on real ground the visitor can zoom out to the whole block.
 - `nieve: <m>` pales the block above that height over the place: a hint, described as
   illustrative.
 - `fijos` lists groups the scene has already set at their own heights. `curvas` sets the contour

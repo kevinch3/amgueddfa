@@ -97,12 +97,9 @@ export default function construir(c: Contexto): Sitio {
   return {
     toca: 'Tocá la capilla.',
     vistas: {
-      frente: { nombre: 'Frente', target: V(x1, 2.8, 0), pos: V(x1 + 17, 3.5, 9) },
-      costado: { nombre: 'Costado', target: V(0, 2.8, 0), pos: V(10, 7, 42) },
-      camino: { nombre: 'Hacia el camino', target: V(25, 0, 0), pos: V(-55, 50, 60) },
-      planta: { nombre: 'Planta', ...desdeArriba([40, 0], 230, sur(46)) },
+      frente: { target: V(x1, 2.8, 0), pos: V(x1 + 17, 3.5, 9) },
+      planta: desdeArriba([40, 0], 230, sur(46)),
     },
-    vistaInicial: 'frente',
     intro: { target: V(0, 2.5, 0), pos: V(35, 20, 35) },
     limites: { x: [-80, 200], z: [-150, 150] }, distancia: [4, 380], enfoque: { d: 20, h: 6 },
     inicio: () => `<div class="kicker">Lugar · Tir Halen, 28 de Julio, Chubut</div><h1>Capilla Bethel</h1>

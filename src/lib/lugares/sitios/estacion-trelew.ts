@@ -522,13 +522,9 @@ export default function construir(c: Contexto): Sitio {
   return {
     toca: 'Tocá la estación, el andén, la locomotora, el patio, los carros o la plaza.',
     vistas: {
-      frente: { nombre: 'Desde la plaza', target: V(-2.5, 1, 18), pos: V(-22, 16, 54) },
-      acceso: { nombre: 'La entrada', target: V(-2.5, 2, 10), pos: V(1.5, 3.2, 31.5) },
-      anden: { nombre: 'El andén y el tren', target: V(5, 1.5, ZN - 5), pos: V(23, 6.5, -16.5) },
-      patio: { nombre: 'El patio', target: V(3, 0.5, -18), pos: V(24, 16, -46) },
-      planta: { nombre: 'Planta', ...desdeArriba([0, 0], 150, sur(25.1)) },
+      frente: { target: V(-2.5, 1, 18), pos: V(-22, 16, 54) },
+      planta: desdeArriba([0, 0], 150, sur(25.1)),
     },
-    vistaInicial: 'anden',
     intro: { target: V(-4, 2, -2), pos: V(-40, 30, -50) },
     relieve: { datos: sintetico, eje: 25.1, d: [6.0, -3.26], lado: 330, margen: 2.5, curvas: 1, fijos: [plaza] },
     limites: { x: [-110, 110], z: [-120, 110] }, distancia: [6, 420], enfoque: { d: 18, h: 8 },

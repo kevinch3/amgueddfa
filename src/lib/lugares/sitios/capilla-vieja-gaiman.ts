@@ -157,12 +157,10 @@ export default function construir(c: Contexto): Sitio {
   return {
     toca: 'Tocá una de las dos capillas.',
     vistas: {
-      frente: { nombre: 'Frente', target: V(16, 3, 28), pos: V(88, 11, 54) }, // from the ENE: the new front, the old chapel behind on the right
-      vieja: { nombre: 'Capilla Vieja', target: V(12, 2.5, 8), pos: V(54, 9, 18) }, // from the east: the arched door, the wing on the left
-      planta: { nombre: 'Planta', ...desdeArriba([16, 30], 130, [-0.3, 0.4]) }, // from above, north up
+      frente: { target: V(16, 3, 28), pos: V(88, 11, 54) }, // from the ENE: the new front, the old chapel behind on the right
+      planta: desdeArriba([16, 30], 130, [-0.3, 0.4]), // from above, north up
     },
     relieve: { datos: terreno, eje: 35.6, lado: 900 },
-    vistaInicial: 'frente',
     intro: { target: V(20, 5, 38), pos: V(110, 22, 70) },
     limites: { x: [-30, 60], z: [-20, 75] }, distancia: [10, 180], enfoque: { d: 20, h: 18 },
     inicio: () => `<div class="kicker">Lugar · Gaiman, Chubut</div><h1>Capilla Vieja y Bethel Nueva</h1>

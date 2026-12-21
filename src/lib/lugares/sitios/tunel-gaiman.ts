@@ -237,13 +237,10 @@ export default function construir(c: Contexto): Sitio {
   return {
     toca: 'Tocá el túnel.',
     vistas: {
-      este: { nombre: 'Boca este', ...vista(este, 32, 8) },
-      oeste: { nombre: 'Boca oeste', ...vista(oeste, 32, 8) },
-      plazoleta: { nombre: 'Plazoleta', target: V(138, h(138, -95) + 2, 95), pos: V(214, h(138, -95) + 48, 176) },
-      recorrido: { nombre: 'Recorrido', target: V(0, 12, 0), pos: V(-280, 380, 540) },
-      planta: { nombre: 'Planta', ...desdeArriba([0, 0], 900, sur()) },
+      frente: { ...vista(este, 32, 8) },
+      conjunto: { target: V(0, 12, 0), pos: V(-280, 380, 540) },
+      planta: desdeArriba([0, 0], 900, sur()),
     },
-    vistaInicial: 'este',
     intro: { target: V(0, 12, 0), pos: V(-220, 200, 380) },
     limites: { x: [-350, 350], z: [-350, 350], y: [0, 40] }, distancia: [2, 1200], enfoque: { d: 40, h: 14 },
     inicio: () => `<div class="kicker">Lugar · Gaiman, Chubut</div><h1>Túnel de Gaiman</h1>

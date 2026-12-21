@@ -121,12 +121,10 @@ export default function construir(c: Contexto): Sitio {
   return {
     toca: 'Tocá el molino o el dragón.',
     vistas: {
-      frente: { nombre: 'Frente', target: V(6, 7, 9), pos: V(-42, 12, 24) },
-      costado: { nombre: 'Costado', target: V(10, 6, 5), pos: V(48, 22, 40) },
-      planta: { nombre: 'Planta', ...desdeArriba([0, 0], 190, sur()) },
+      frente: { target: V(6, 7, 9), pos: V(-42, 12, 24) },
+      planta: desdeArriba([0, 0], 190, sur()),
     },
     relieve: { datos: terreno, eje: 0, lado: 1000 },
-    vistaInicial: 'frente',
     intro: { target: V(5, 6, 5), pos: V(-55, 40, 70) },
     limites: { x: [-120, 100], z: [-90, 130] }, distancia: [6, 300], enfoque: { d: 30, h: 16 },
     inicio: () => `<div class="kicker">Lugar · Trevelin, Chubut</div><h1>Museo Regional (Molino Andes)</h1>

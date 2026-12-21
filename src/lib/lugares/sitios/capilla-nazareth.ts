@@ -81,13 +81,10 @@ export default function construir(c: Contexto): Sitio {
   return {
     toca: 'Tocá la capilla.',
     vistas: {
-      frente: { nombre: 'Frente', target: V(x1, 2.4, 0), pos: V(x1 + 15, 3.5, -9) },
-      costado: { nombre: 'Costado', target: V(0, 2.2, -W / 2), pos: V(4, 4.5, -13.5) },
-      ruta: { nombre: 'Desde la ruta', target: V(0, 2, 0), pos: V(-22, 9, 40) },
-      conjunto: { nombre: 'Conjunto', target: V(0, 0, 15), pos: V(-50, 45, 80) },
-      planta: { nombre: 'Planta', ...desdeArriba([0, 15], 170, sur(-22)) },
+      frente: { target: V(x1, 2.4, 0), pos: V(x1 + 15, 3.5, -9) },
+      conjunto: { target: V(0, 0, 15), pos: V(-50, 45, 80) },
+      planta: desdeArriba([0, 15], 170, sur(-22)),
     },
-    vistaInicial: 'frente',
     intro: { target: V(0, 2, 0), pos: V(30, 22, 40) },
     limites: { x: [-120, 120], z: [-120, 120] }, distancia: [4, 260], enfoque: { d: 20, h: 6 },
     inicio: () => `<div class="kicker">Lugar · Drofa Dulog, Chubut</div><h1>Capilla Nazareth</h1>

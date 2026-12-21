@@ -106,13 +106,11 @@ export default function construir(c: Contexto): Sitio {
   return {
     toca: 'Tocá la capilla.',
     vistas: {
-      frente: { nombre: 'Frente', target: V(x1, 2.6, 0), pos: V(x1 + 17, 3.4, 7) },
-      calle: { nombre: 'Desde Rivadavia', target: V(0, 2.6, 0), pos: V(8, 7, -W / 2 - 27) },
-      manzana: { nombre: 'La manzana', target: V(0, 0, 0), pos: V(-45, 45, -55) },
-      planta: { nombre: 'Planta', ...desdeArriba([0, 0], 150, sur(47)) },
+      frente: { target: V(x1, 2.6, 0), pos: V(x1 + 17, 3.4, 7) },
+      conjunto: { target: V(0, 0, 0), pos: V(-45, 45, -55) },
+      planta: desdeArriba([0, 0], 150, sur(47)),
     },
     relieve: { datos: terreno, eje: 47, lado: 6000 },
-    vistaInicial: 'frente',
     intro: { target: V(0, 2.5, 0), pos: V(-25, 18, -30) },
     limites: { x: [-120, 120], z: [-120, 120] }, distancia: [4, 260], enfoque: { d: 18, h: 5 },
     inicio: () => `<div class="kicker">Lugar · Esquel, Chubut</div><h1>Capilla Seion</h1>

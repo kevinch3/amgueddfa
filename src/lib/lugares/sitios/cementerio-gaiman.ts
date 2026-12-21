@@ -90,12 +90,11 @@ export default function construir(c: Contexto): Sitio {
       poligono: P, celda: 15, filas: 'ABCDEFGHIJKLMNO', x1: 110.2, z0: -106.8, ncol: 15, nrow: 15, grilla: 'provisoria', rotulo: 5,
     },
     vistas: {
-      entrada: { nombre: 'Entrada', target: V(104, 2.5, 0.8), pos: V(150, 6, -14) },
-      cementerio: { nombre: 'Cementerio', target: V(0, 0, 0), pos: V(250, 170, 190) },
-      planta: { nombre: 'Planta', ...desdeArriba([0, 0], 500, sur(EJE)) },
+      frente: { target: V(104, 2.5, 0.8), pos: V(150, 6, -14) },
+      conjunto: { target: V(0, 0, 0), pos: V(250, 170, 190) },
+      planta: desdeArriba([0, 0], 500, sur(EJE)),
     },
     relieve: { datos: terreno, eje: -75.7, lado: 1000 },
-    vistaInicial: 'entrada',
     intro: { target: V(100, 3, 0), pos: V(220, 30, 60) },
     limites: { x: [-160, 170], z: [-160, 160] }, distancia: [12, 560], enfoque: { d: 34, h: 38 },
     inicio: () => `<div class="kicker">Lugar · Gaiman, Chubut</div><h1>Cementerio de Gaiman</h1>

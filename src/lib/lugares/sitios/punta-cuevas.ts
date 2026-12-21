@@ -449,13 +449,10 @@ export default function construir(c: Contexto): Sitio {
   return {
     toca: 'Tocá la barranca, las cuevas, el museo, el Indio o un monumento.',
     vistas: {
-      punta: { nombre: 'La punta', target: pt(88, 30, 6), pos: pt(60, 135, 16) },
-      mar: { nombre: 'Las cuevas', target: pt(8, -30, 2), pos: pt(-62, -12, 11) },
-      indio: { nombre: 'El Indio', target: pt(TE[0], TE[1], Y(...TE) + 4), pos: pt(TE[0] + 30, TE[1] + 55, Y(...TE) + 16) },
-      conjunto: { nombre: 'Conjunto', target: pt(95, -20, yM), pos: pt(-70, 190, 150) },
-      planta: { nombre: 'Planta', ...desdeArriba(L([95, -30]), 520, sur()) },
+      frente: { target: pt(88, 30, 6), pos: pt(60, 135, 16) },
+      conjunto: { target: pt(95, -20, yM), pos: pt(-70, 190, 150) },
+      planta: desdeArriba(L([95, -30]), 520, sur()),
     },
-    vistaInicial: 'punta',
     intro: { target: pt(70, 10, 6), pos: pt(-180, 200, 90) },
     limites: { x: [-150, 280], z: [-140, 290], y: [0, 26] }, distancia: [8, 620], enfoque: { d: 25, h: 14 },
     animar: () => { for (const f of banderas) f.lookAt(camera.position.x, f.position.y, camera.position.z); }, vivos: banderas,

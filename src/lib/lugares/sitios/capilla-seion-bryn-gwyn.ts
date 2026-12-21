@@ -84,11 +84,9 @@ export default function construir(c: Contexto): Sitio {
   return {
     toca: 'Tocá la capilla o el edificio vecino.',
     vistas: {
-      ruta: { nombre: 'Desde la ruta', target: V(5, 2.5, -5), pos: V(-4, 6, 26) },
-      costado: { nombre: 'Costado', target: V(0, 2, -5), pos: V(-30, 8, 9) },
-      planta: { nombre: 'Planta', ...desdeArriba([5, 0], 140, sur(-45.5)) },
+      frente: { target: V(5, 2.5, -5), pos: V(-4, 6, 26) },
+      planta: desdeArriba([5, 0], 140, sur(-45.5)),
     },
-    vistaInicial: 'ruta',
     intro: { target: V(5, 2, 0), pos: V(-30, 30, 60) },
     limites: { x: [-100, 100], z: [-80, 100] }, distancia: [5, 250], enfoque: { d: 22, h: 8 },
     inicio: () => `<div class="kicker">Lugar · Bryn Gwyn, Gaiman, Chubut</div><h1>Capilla Seion</h1>

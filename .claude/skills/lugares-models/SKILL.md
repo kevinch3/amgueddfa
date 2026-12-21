@@ -54,8 +54,8 @@ The explanation (what a model is, where each file lives, how real ground works) 
    moves goes in the `Sitio`'s `vivos`: the engine joins everything else by material.
 6. **Ground only where the landform matters:**
    `python3 -m scripts.lugares_terreno <slug> <lat> <lon> --lado <m> --paso <m> --zoom 14 --solo-alturas`,
-   import the JSON, return `relieve`. `lat`/`lon` come from `src/data/lugares.json`. Use
-   `sinVista: true` unless the place is about its landform. The data is about 30 m a pixel: a rise
+   import the JSON, return `relieve`. `lat`/`lon` come from `src/data/lugares.json`. When the place is
+   about its landform, frame `conjunto` wide enough to show it. The data is about 30 m a pixel: a rise
    of a few metres will not show, and the text must not claim more than the data does.
 7. **Update the texts with the shapes**: the header comment (measures and what is approximate)
    and `FUENTES`. No drawing notes in the panels.

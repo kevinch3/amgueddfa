@@ -67,12 +67,9 @@ export default function construir(c: Contexto): Sitio {
   return {
     toca: 'Tocá la capilla.',
     vistas: {
-      frente: { nombre: 'Frente', target: V(x1, 3, 0), pos: V(x1 + 22, 4, 8) },
-      costado: { nombre: 'Costado', target: V(0, 3, 0), pos: V(6, 7, -34) },
-      calle: { nombre: 'Desde la calle', target: V(5, 2, 0), pos: V(45, 18, -25) },
-      planta: { nombre: 'Planta', ...desdeArriba([8, 0], 140, sur(43.4)) },
+      frente: { target: V(x1, 3, 0), pos: V(x1 + 22, 4, 8) },
+      planta: desdeArriba([8, 0], 140, sur(43.4)),
     },
-    vistaInicial: 'frente',
     intro: { target: V(0, 3, 0), pos: V(35, 22, 35) },
     limites: { x: [-80, 120], z: [-100, 100], y: [0, 6] }, distancia: [4, 260], enfoque: { d: 20, h: 6 },
     inicio: () => `<div class="kicker">Lugar · Bryn Crwn, Chubut</div><h1>Capilla Bryn Crwn</h1>

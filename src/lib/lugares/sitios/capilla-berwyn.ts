@@ -78,13 +78,11 @@ export default function construir(c: Contexto): Sitio {
   return {
     toca: 'Tocá la capilla.',
     vistas: {
-      frente: { nombre: 'Frente', target: V(x1, 2.2, 0), pos: V(x1 + 15, 3.5, 7) },
-      costado: { nombre: 'Costado', target: V(0, 2, 0), pos: V(6, 5, 22) },
-      manzana: { nombre: 'La manzana', target: V(-30, 0, 0), pos: V(70, 70, 80) },
-      planta: { nombre: 'Planta', ...desdeArriba([-30, 0], 170, sur(180)) },
+      frente: { target: V(x1, 2.2, 0), pos: V(x1 + 15, 3.5, 7) },
+      conjunto: { target: V(-30, 0, 0), pos: V(70, 70, 80) },
+      planta: desdeArriba([-30, 0], 170, sur(180)),
     },
-    vistaInicial: 'frente',
-    relieve: { datos: terreno, eje: 180, lado: 900, curvas: 1, sinVista: true },
+    relieve: { datos: terreno, eje: 180, lado: 900, curvas: 1, },
     intro: { target: V(0, 2, 0), pos: V(30, 18, 28) },
     limites: { x: [-150, 160], z: [-160, 140] }, distancia: [4, 320], enfoque: { d: 16, h: 5 },
     inicio: () => `<div class="kicker">Lugar · Rawson, Chubut</div><h1>Capilla Berwyn</h1>

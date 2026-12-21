@@ -113,12 +113,10 @@ export default function construir(c: Contexto): Sitio {
   return {
     toca: 'Tocá la capilla.',
     vistas: {
-      frente: { nombre: 'Frente', target: V(x1, 3.2, 0), pos: V(x1 + 24, 4, 7) },
-      costado: { nombre: 'Costado', target: V(0, 3, 0), pos: V(18, 11, 44) },
-      cuadra: { nombre: 'La cuadra', target: V(0, 0, 0), pos: V(70, 70, 90) },
-      planta: { nombre: 'Planta', ...desdeArriba([0, 0], 180, sur(23.8)) },
+      frente: { target: V(x1, 3.2, 0), pos: V(x1 + 24, 4, 7) },
+      conjunto: { target: V(0, 0, 0), pos: V(70, 70, 90) },
+      planta: desdeArriba([0, 0], 180, sur(23.8)),
     },
-    vistaInicial: 'frente',
     intro: { target: V(0, 3, 0), pos: V(60, 35, 60) },
     limites: { x: [-120, 120], z: [-120, 120] }, distancia: [5, 300], enfoque: { d: 24, h: 8 },
     inicio: () => `<div class="kicker">Lugar · Trelew, Chubut</div><h1>Capilla Tabernacl</h1>

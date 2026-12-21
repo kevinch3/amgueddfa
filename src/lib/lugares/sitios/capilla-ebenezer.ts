@@ -77,12 +77,10 @@ export default function construir(c: Contexto): Sitio {
   return {
     toca: 'Tocá la capilla.',
     vistas: {
-      frente: { nombre: 'Frente', target: V(0, 1.8, CZ), pos: V(36, 6, CZ + 9) },
-      fondo: { nombre: 'Fondo', target: V(0, 1.8, CZ), pos: V(-33, 6, CZ - 14) },
-      entorno: { nombre: 'Desde lo alto', target: V(0, 0, CZ), pos: V(55, 50, CZ + 60) },
-      planta: { nombre: 'Planta', ...desdeArriba([0, CZ], 200, sur(-45.3)) },
+      frente: { target: V(0, 1.8, CZ), pos: V(36, 6, CZ + 9) },
+      conjunto: { target: V(0, 0, CZ), pos: V(55, 50, CZ + 60) },
+      planta: desdeArriba([0, CZ], 200, sur(-45.3)),
     },
-    vistaInicial: 'frente',
     intro: { target: V(0, 2.5, CZ), pos: V(40, 25, CZ + 40) },
     limites: { x: [-120, 220], z: [-160, 260] }, distancia: [4, 520], enfoque: { d: 22, h: 7 },
     inicio: () => `<div class="kicker">Lugar · Ebenezer, cerca de Dolavon</div><h1>Capilla Ebenezer</h1>

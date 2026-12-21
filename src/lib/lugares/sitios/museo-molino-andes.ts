@@ -13,6 +13,9 @@
  *                 six windows to a row) · a painted cream band with the firm's name under the top row
  *   south wing    two storeys, about 5.2 m to the eave, under a red iron roof that rises to the east
  *   also          a timber porch at the north end of the west front · dark window frames · a pale plinth
+ *   north end     the new part: a glass body the full height of the mill, a narrow white tower beside it with
+ *                 a glazed strip, and a low glazed front. OpenStreetMap does not outline it: placed by eye
+ *                 against the mill's north wall, a little lower than the cornice
  *
  * Not measured: the other three sides (drawn with the same rows), the roofs' pitch, the sheds behind. The
  * lawn, the benches and the trees are illustrative. The dragon is a stand-in on its mapped point.
@@ -79,7 +82,8 @@ export default function construir(c: Contexto): Sitio {
     molino.add(outlined(g, new THREE.MeshLambertMaterial({ color: 0xd58f84, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }), linea, 20));
   }
   extruir([[10.1, -34.8], [10.6, -37.7], [6.5, -38.4], [8.2, -48.5], [20.9, -46.4], [19.1, -35.8], [16.0, -36.3], [15.6, -33.9]], PISO + 0.6, molino, linea, crema); // 1 storey
-  extruir([[1.3, 5.1], [-5.6, 3.9], [-4.7, -1.8], [2.2, -0.6]], PISO + 0.6, molino, linea, crema); // 1 storey: the entrance
+  extruir([[1.3, 5.1], [-5.6, 3.9], [-4.7, -1.8], [2.2, -0.6]], PISO + 0.6, molino, linea, crema); // 1 storey: the low front
+  { const [ax, az] = L([-5.6, 3.9]), [bx, bz] = L([-4.7, -1.8]); const v = outlined(new THREE.BoxGeometry(0.08, 2.1, Math.hypot(bx - ax, bz - az) * 0.86), new THREE.MeshLambertMaterial({ color: 0xbfd3dc }), linea); v.position.set((ax + bx) / 2 - 0.05, 1.45, (az + bz) / 2); v.rotation.y = Math.atan2(bx - ax, bz - az); molino.add(v); } // its glazed street side
   { // the corbelled brick cornice and the low roof behind it
     const sh = new THREE.Shape(MAIN.map(L).map(([x, z]) => new THREE.Vector2(x, -z))), [cx, cz] = L([11.6, -6.2]);
     for (const [k, y, d] of [[1.012, HM - 0.75, 0.2], [1.025, HM - 0.5, 0.5]] as const) {
@@ -102,6 +106,22 @@ export default function construir(c: Contexto): Sitio {
     const g = cv.getContext('2d')!; g.fillStyle = '#f1ead8'; g.fillRect(0, 0, 1024, 40); g.fillStyle = '#8f8a7d'; g.font = 'bold 30px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('M O L I N O   A N D E S   Y   C I A', 512, 21);
     const ux = (bx - ax) / len, uz = (bz - az) / len, letras = new THREE.Mesh(new THREE.PlaneGeometry(len * 0.84, 0.66), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cv) }));
     letras.position.set((ax + bx) / 2 + uz * 0.11, 3 * PISO + 0.3, (az + bz) / 2 - ux * 0.11); letras.rotation.y = Math.atan2(uz, -ux); molino.add(letras);
+  }
+  { // the new part at the north end: a glass body, a white tower, a low glazed front (placed by eye)
+    const vidrio = new THREE.MeshLambertMaterial({ color: 0xbfd3dc, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }), blanco = P.M.blanco, HV = HM - 0.9;
+    const [ax, az] = L([1.3, 5.1]), [bx, bz] = L([16.9, 7.7]), len = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / len, uz = (bz - az) / len, nx = uz, nz = -ux; // along the mill's north wall, and out from it
+    const cuerpo = (desde: number, hasta: number, fondo: number, alto: number, mat: THREE.Material) => {
+      const o = outlined(new THREE.BoxGeometry(hasta - desde, alto, fondo).translate((desde + hasta) / 2, alto / 2, -fondo / 2), mat, linea);
+      o.position.set(ax, 0, az); o.rotation.y = Math.atan2(-uz, ux); molino.add(o); return o;
+    };
+    cuerpo(0.2, 5.4, 3.2, HV, vidrio); // the glass body against the brick
+    cuerpo(0.2, 4.6, 4.6, HV + 0.4, blanco).position.set(ax + nx * 3.2, 0, az + nz * 3.2); // the white tower beyond it
+    // the curtain wall's bars on the glass body's street side, and the tower's glazed strip
+    const cara = (d: number, y: number) => V(ax + ux * 0.2 + nx * d - ux * 0.02, y, az + uz * 0.2 + nz * d - uz * 0.02);
+    for (let y = 1.4; y < HV; y += 1.4) molino.add(polyline([cara(0, y), cara(3.2, y)], softLine));
+    for (const d of [1.07, 2.13]) molino.add(polyline([cara(d, 0), cara(d, HV)], softLine));
+    const franja = outlined(new THREE.BoxGeometry(0.06, HV - 2.2, 0.9), vidrio, linea); franja.position.copy(cara(5.5, (HV - 2.2) / 2 + 2.2)); franja.rotation.y = Math.atan2(-uz, ux); molino.add(franja);
+    for (let y = 3.2; y < HV; y += 1.2) molino.add(polyline([cara(5.05, y).add(V(-ux * 0.05, 0, -uz * 0.05)), cara(5.95, y).add(V(-ux * 0.05, 0, -uz * 0.05))], softLine));
   }
   { // the timber porch at the north end of the west front
     const porche = new THREE.Group(); porche.position.set(0.6, 0, 2.6); molino.add(porche);
@@ -152,7 +172,8 @@ export default function construir(c: Contexto): Sitio {
     id: 'molino', tipo: 'edificio', nombre: 'Molino Andes', linea, hits: mallas(molino), vuelo: { target: V(5, 7, 10), pos: V(-38, 14, 22) },
     ficha: () => `<div class="kicker">Edificio</div><h1>Molino Andes</h1>
   <dl class="datos"><dt>Molino</dt><dd>de la Compañía Andes, de John Daniel Evans</dd><dt>Cerró</dt><dd>1953</dd><dt>Museo desde</dt><dd>1971</dd>
-  <dt>Pisos</dt><dd>4 en el cuerpo principal (OpenStreetMap), de ladrillo a la vista, con cornisa y una franja pintada con el nombre de la firma</dd></dl>
+  <dt>Pisos</dt><dd>4 en el cuerpo principal (OpenStreetMap), de ladrillo a la vista, con cornisa y una franja pintada con el nombre de la firma</dd>
+  <dt>Cuerpo nuevo</dt><dd>en el extremo norte, un cuerpo de vidrio de toda la altura y una torre blanca, junto al ladrillo del molino</dd></dl>
   <h2>Historia</h2>
   <p>John Daniel Evans inauguró el molino harinero de la Compañía Andes para moler el trigo de las buenas cosechas del valle 16 de Octubre. Fue el más grande e importante de la zona y le dio nombre al pueblo: Trevelin, en galés «pueblo del molino». La Wikipedia en español lo fecha en 1918; la inglesa fecha en 1891 el primer molino de Evans, «Los Andes».</p>
   <p>Tras la muerte de Evans, en 1943, la molienda decayó hasta que el molino cerró en 1953. El edificio fue refaccionado y en 1971 se inauguró allí el Museo Regional, que cuenta la historia del pueblo, ligada a la inmigración galesa y al trigo, con recursos multimedia e interactivos.</p>

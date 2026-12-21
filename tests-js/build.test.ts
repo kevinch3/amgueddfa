@@ -703,6 +703,14 @@ describe('static build', () => {
     }
   });
 
+  it('a Lugares 3D view says it is loading until it has drawn, and not at all without JavaScript', () => {
+    for (const v of VISTAS) {
+      const html = read(`lugares/${v}/index.html`);
+      expect(html, v).toMatch(/<div class="lugar-carga" data-carga role="status">.*Cargando la vista en 3D/s);
+      expect(html, v).toMatch(/<noscript><style>\.lugar-carga\s*\{\s*display:\s*none;?\s*\}<\/style>/);
+    }
+  });
+
   it('Lugares hub lists every place, on the map and in the list, readable without JavaScript', () => {
     const html = read('lugares/index.html');
     for (const l of LUGARES) {

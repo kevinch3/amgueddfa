@@ -36,7 +36,9 @@ const { lugar, conCementerio } = Astro.props as { lugar: Lugar; conCementerio: b
         {conCementerio && <span class="ley"><span class="sw sel"></span> Cuadro elegido</span>}
         <span class="pista"><span data-toca></span> <span class="pista-mas">Arrastrá para girar · rueda o pellizco para acercar · clic derecho o dos dedos para mover.</span></span>
       </div>
-      <noscript><p class="lugar-sin-js">La vista en 3D necesita JavaScript.</p></noscript>
+      {/* Shown from the first paint until the view has drawn its first frame; the mark turns with a transform, so it keeps turning while the scene is built. */}
+      <div class="lugar-carga" data-carga role="status"><span class="lugar-carga-marca" aria-hidden="true"></span><span data-carga-txt>Cargando la vista en 3D…</span></div>
+      <noscript><style>.lugar-carga { display: none; }</style><p class="lugar-sin-js">La vista en 3D necesita JavaScript.</p></noscript>
     </div>
     <aside class="lugar-panel" data-panel aria-live="polite"></aside>
   </div>
@@ -50,8 +52,17 @@ const { lugar, conCementerio } = Astro.props as { lugar: Lugar; conCementerio: b
   const raiz = document.querySelector<HTMLElement>('[data-lugar]');
   const cargar = raiz && CARGAR[raiz.dataset.lugar!];
   if (raiz && cargar) {
-    const { default: construir } = await cargar();
-    montar(raiz.querySelector<HTMLElement>('[data-stage]')!, raiz.querySelector<HTMLElement>('[data-panel]')!, construir);
+    const carga = raiz.querySelector<HTMLElement>('[data-carga]')!;
+    try {
+      const { default: construir } = await cargar();
+      montar(raiz.querySelector<HTMLElement>('[data-stage]')!, raiz.querySelector<HTMLElement>('[data-panel]')!, construir);
+      // the first frame is drawn on the next animation frame: the notice fades as the view fades in
+      requestAnimationFrame(() => { carga.classList.add('lista'); setTimeout(() => carga.remove(), 500); });
+    } catch (e) {
+      console.error(e);
+      carga.classList.add('falla');
+      carga.querySelector('[data-carga-txt]')!.textContent = 'No se pudo cargar la vista en 3D. Probá recargar la página.';
+    }
   }
 </script>
 
@@ -78,6 +89,13 @@ const { lugar, conCementerio } = Astro.props as { lugar: Lugar; conCementerio: b
   .lugar .sw { width: 14px; height: 14px; border: 1px solid var(--ink); display: inline-block; }
   .lugar .sw.sel { background: color-mix(in srgb, var(--highlight) 55%, var(--paper)); }
   .lugar .pista { color: var(--ink-soft); font-style: italic; }
+  .lugar-carga { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.8rem; padding: 1rem; text-align: center; color: var(--ink-soft); font-size: 0.9rem; pointer-events: none; transition: opacity 0.4s ease-out; }
+  .lugar-carga.lista { opacity: 0; }
+  .lugar-carga-marca { width: 2.2rem; height: 2.2rem; border: 2px solid var(--rule); border-top-color: var(--ink); border-radius: 50%; animation: lugar-girar 0.9s linear infinite; }
+  .lugar-carga.falla .lugar-carga-marca { display: none; }
+  .lugar-carga.falla { color: var(--ink); }
+  @keyframes lugar-girar { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .lugar-carga-marca { animation: none; } .lugar-carga { transition: none; } }
   .lugar-sin-js { position: absolute; inset: 40% 1rem auto; text-align: center; color: var(--ink-soft); }
   .lugar-panel { border-left: 1px solid var(--rule); background: var(--paper-hi); overflow: auto; padding: 1.3rem 1.4rem 2rem; }
   .lugar-panel h1 { font-family: var(--serif); font-weight: 600; font-size: 1.6rem; margin: 0.1rem 0 0.2rem; }

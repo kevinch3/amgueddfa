@@ -144,8 +144,8 @@ p { margin: 0 0 1em; }
 .cartel + * { margin-top: 1rem; }
 /* Under a breadcrumb the board has no eave to hang from (its chains would cross the trail):
    there the title stands on the page, like the titles of the pages below it. */
-.crumbs ~ .cartel, .crumbs ~ .cover .cartel, .crumbs ~ * .cover .cartel { margin-top: 0; padding: 0; background: none; box-shadow: none; }
-.crumbs ~ .cartel::before, .crumbs ~ .cartel::after, .crumbs ~ .cover .cartel::before, .crumbs ~ .cover .cartel::after, .crumbs ~ * .cover .cartel::before, .crumbs ~ * .cover .cartel::after { display: none; }
+.crumbs ~ .cartel, .crumbs ~ * .cartel, .crumbs ~ .cover .cartel, .crumbs ~ * .cover .cartel { margin-top: 0; padding: 0; background: none; box-shadow: none; }
+.crumbs ~ .cartel::before, .crumbs ~ .cartel::after, .crumbs ~ * .cartel::before, .crumbs ~ * .cartel::after, .crumbs ~ .cover .cartel::before, .crumbs ~ .cover .cartel::after, .crumbs ~ * .cover .cartel::before, .crumbs ~ * .cover .cartel::after { display: none; }
 /* On a collection page the title sits in .cover, which has its own 1rem of top padding. */
 @media (forced-colors: active) { .cartel { border: 1px solid CanvasText; } .cartel::before, .cartel::after { background: CanvasText; } }
 @media print { .cartel { margin-top: 0; border: 0; box-shadow: none; padding: 0; } .cartel::before, .cartel::after { display: none; } }

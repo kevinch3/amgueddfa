@@ -211,6 +211,12 @@
   },
   {
     "coleccion": "chubut",
+    "year": 1932,
+    "status": "not_held",
+    "note": null
+  },
+  {
+    "coleccion": "chubut",
     "year": 1933,
     "status": "held",
     "note": null
@@ -218,6 +224,12 @@
   {
     "coleccion": "chubut",
     "year": 1934,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "chubut",
+    "year": 1936,
     "status": "held",
     "note": null
   },

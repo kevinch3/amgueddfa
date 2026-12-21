@@ -1532,6 +1532,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "21bcc3cb-e27c-4b85-99fa-a70e3577b3df",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1932,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Julia Chaktoura, «La verdad frente al mundo» (2015), página enviada por Meirion Griffiths",
+      "lote": "6044e287-ea28-490b-8255-8859d230f0d2",
+      "value": "no"
+    },
+    "created_at": "2026-12-21T14:14:29.034269+00:00",
+    "reviewed_at": "2026-12-21T14:14:29.034269+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "22082a4c-7701-4522-a8c1-c86dbc541f7f",
     "type": "fact",
     "coleccion": "mimosa",
@@ -2593,6 +2609,38 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "3a581584-8ce2-4a97-a726-cd44ced80315",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1937,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Julia Chaktoura, «La verdad frente al mundo» (2015), página enviada por Meirion Griffiths",
+      "lote": "6044e287-ea28-490b-8255-8859d230f0d2",
+      "value": "Poema ganador: «Troeon yr Yrfa» (Vaivenes de la Vida), de Edward Morgan Roberts."
+    },
+    "created_at": "2026-12-21T14:14:29.034269+00:00",
+    "reviewed_at": "2026-12-21T14:14:29.034269+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "3a76fc7b-c3dc-46d1-abc3-3028d2294b07",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1927,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Julia Chaktoura, «La verdad frente al mundo» (2015), página enviada por Meirion Griffiths",
+      "lote": "6044e287-ea28-490b-8255-8859d230f0d2",
+      "value": "Jurado: Arthur Hughes."
+    },
+    "created_at": "2026-12-21T14:14:29.034269+00:00",
+    "reviewed_at": "2026-12-21T14:14:29.034269+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "3a7c1dfb-3cc1-4309-ab5a-410e582433d2",
     "type": "fact",
     "coleccion": "chubut",
@@ -3567,6 +3615,22 @@
     "created_at": "2026-11-14T14:08:59.601738+00:00",
     "reviewed_at": "2026-11-14T14:08:59.601738+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "5477bf87-4ca6-4066-82d2-5f56b232c783",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1927,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_silla",
+      "fuente": "Julia Chaktoura, «La verdad frente al mundo» (2015), página enviada por Meirion Griffiths",
+      "lote": "6044e287-ea28-490b-8255-8859d230f0d2",
+      "value": "Cynan Jones"
+    },
+    "created_at": "2026-12-21T14:14:29.034269+00:00",
+    "reviewed_at": "2026-12-21T14:14:29.034269+00:00",
+    "display_name": "Meirion Griffiths"
   },
   {
     "id": "5493bd2b-5b43-450b-a5e0-e709e89f135c",
@@ -4928,6 +4992,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "7026c42f-b282-40fb-847f-fa32c82c66e9",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1928,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Julia Chaktoura, «La verdad frente al mundo» (2015), página enviada por Meirion Griffiths",
+      "lote": "6044e287-ea28-490b-8255-8859d230f0d2",
+      "value": "El sillón que ganó el pastor Tudur Evans fue donado al Museo de Gaiman; en 1993 estaba en exposición en el Museo de Trevelin."
+    },
+    "created_at": "2026-12-21T14:14:29.034269+00:00",
+    "reviewed_at": "2026-12-21T14:14:29.034269+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "70d456df-74d2-4e23-aceb-7790c5305c3c",
     "type": "tag",
     "coleccion": "chubut",
@@ -5652,6 +5732,22 @@
     },
     "created_at": "2026-11-16T18:39:27.894079+00:00",
     "reviewed_at": "2026-11-16T18:39:27.894079+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "7e6d945f-3a33-4ab3-8609-d089a627c8bf",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1936,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "Julia Chaktoura, «La verdad frente al mundo» (2015), página enviada por Meirion Griffiths",
+      "lote": "6044e287-ea28-490b-8255-8859d230f0d2",
+      "value": "Gaiman"
+    },
+    "created_at": "2026-12-21T14:14:29.034269+00:00",
+    "reviewed_at": "2026-12-21T14:14:29.034269+00:00",
     "display_name": "Meirion Griffiths"
   },
   {
@@ -7405,6 +7501,22 @@
     },
     "created_at": "2026-12-04T15:57:15.900639+00:00",
     "reviewed_at": "2026-12-04T15:57:15.900639+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "a0b77414-45dd-4902-91d5-fd4ebae7eea9",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1936,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Julia Chaktoura, «La verdad frente al mundo» (2015), página enviada por Meirion Griffiths",
+      "lote": "6044e287-ea28-490b-8255-8859d230f0d2",
+      "value": "si"
+    },
+    "created_at": "2026-12-21T14:14:29.034269+00:00",
+    "reviewed_at": "2026-12-21T14:14:29.034269+00:00",
     "display_name": "Meirion Griffiths"
   },
   {
@@ -9440,9 +9552,10 @@
     "year": 1929,
     "item_id": null,
     "payload": {
-      "field": "other",
+      "field": "start_date",
+      "fuente": "Julia Chaktoura, «La verdad frente al mundo» (2015), página enviada por Meirion Griffiths",
       "lote": "3980b665-1456-46a2-952a-97dd921eab86",
-      "value": "Se hizo en enero."
+      "value": "1929-01-10"
     },
     "created_at": "2026-11-16T18:31:17.630618+00:00",
     "reviewed_at": "2026-11-16T18:31:17.630618+00:00",
@@ -10025,6 +10138,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "d90e4c81-27bb-4add-b889-9f85352a459c",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1927,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Julia Chaktoura, «La verdad frente al mundo» (2015), página enviada por Meirion Griffiths",
+      "lote": "6044e287-ea28-490b-8255-8859d230f0d2",
+      "value": "Poema ganador: «Trysorau Cudd» (Los tesoros ocultos), de Cynan Jones."
+    },
+    "created_at": "2026-12-21T14:14:29.034269+00:00",
+    "reviewed_at": "2026-12-21T14:14:29.034269+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "d93e8360-ecba-4ae0-b32f-8831848c297d",
     "type": "fact",
     "coleccion": "chubut",
@@ -10498,6 +10627,22 @@
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "e14d8464-1221-44e7-a533-4a4c7c7053fa",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1932,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Julia Chaktoura, «La verdad frente al mundo» (2015), página enviada por Meirion Griffiths",
+      "lote": "6044e287-ea28-490b-8255-8859d230f0d2",
+      "value": "No se realizó: una gran inundación obligó a postergarlo hasta el año siguiente."
+    },
+    "created_at": "2026-12-21T14:14:29.034269+00:00",
+    "reviewed_at": "2026-12-21T14:14:29.034269+00:00",
+    "display_name": "Meirion Griffiths"
   },
   {
     "id": "e15e99f4-604d-407a-b82b-27fc941756c2",

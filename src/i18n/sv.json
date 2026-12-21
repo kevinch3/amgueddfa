@@ -1423,6 +1423,10 @@
     "intro_pais": "Eisteddfodau i {pais}. Varje festival har sina egna år och dokument."
   },
   "articulos": {
+    "ganadores": "Vinnare",
+    "fecha": "Datum",
+    "ediciones_nombradas": "Upplagor som nämns i artikeln",
+    "ganadores_de": "Hämtat från artikeln",
     "titulo": "Artiklar",
     "intro": "Texter skrivna i dag om eisteddfodaus historia och om dem som var med.",
     "vacio": "Inga artiklar har publicerats ännu.",

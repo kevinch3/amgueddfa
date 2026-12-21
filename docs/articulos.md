@@ -66,6 +66,33 @@ Esto pasó en la [[edicion:chubut/1954]], dentro de una oración.
 
 Si una cita está mal (un id que no existe, un documento restringido, un tiempo inválido), el sitio **no se publica** y el error dice el archivo y la línea. Así nadie encuentra un enlace roto.
 
+Un libro o un diario en papel no tiene dirección: `[[fuente:Autor, «Título», págs. 65 y 66]]`, sin `|`.
+
+## Datos y ganadores de una edición
+
+Un artículo que cuenta una edición (una **crónica**, que puede ser corta: 200 palabras alcanzan) escribe sus datos una sola vez, en el encabezado:
+
+```yaml
+datos:
+  - coleccion: chubut
+    year: 1904
+    fuente: "Autor, «Libro», págs. 65 y 66"
+    hechos:
+      - { campo: start_date, valor: "1904-12-23" }
+      - { campo: venue, valor: "Lugar, Ciudad" }
+      - { campo: other, etiqueta: "Presidieron", valor: "…" }
+    ganadores:
+      - grupo: "Canto"
+        premios:
+          - { premio: "Soprano", ganador: "…" }
+```
+
+`campo` es `start_date`, `end_date`, `venue`, `ganador_silla`, `ganador_corona` u `other` (con su `etiqueta`). En el texto, `[[datos:chubut/1904]]` y `[[ganadores:chubut/1904]]`, solas en su línea, muestran las tarjetas.
+
+- **Los ganadores** aparecen también en la página de la edición en cuanto el artículo se publica.
+- **Los hechos** se cargan aparte, a nombre de quien los aportó: `node scripts/articulo_hechos.mjs <slug> <uuid>` arma el lote y el skill `app-data-update` lo carga, con el visto bueno del responsable.
+- Si después se corrige un hecho en la edición, la tarjeta muestra la corrección. El texto del artículo se corrige a mano.
+
 ## Imágenes
 
 Van en `public/articulos/<slug>/`, pocas y buenas. Se insertan con Markdown: `![Descripción](/articulos/<slug>/foto.webp)`. **Nunca una foto donde aparezca un menor de edad.**

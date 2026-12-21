@@ -1423,6 +1423,10 @@
     "intro_pais": "{pais}的艾斯特福德。每个节庆都有自己的年份和文献。"
   },
   "articulos": {
+    "ganadores": "获奖者",
+    "fecha": "日期",
+    "ediciones_nombradas": "本文提到的各届",
+    "ganadores_de": "摘自文章",
     "titulo": "文章",
     "intro": "今天撰写的关于艺术节（eisteddfodau）历史及亲历者的文章。",
     "vacio": "尚未发布任何文章。",

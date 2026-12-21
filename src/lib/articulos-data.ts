@@ -2,7 +2,9 @@
 // Pages call articulos() and cuerpoHtml(); the pure logic lives in ./articulos.ts.
 import { readFileSync } from 'node:fs';
 import { getCollection } from 'astro:content';
-import { agrupar, ArticuloError, lineasAntesDelCuerpo, renderArticulo, type ArchivoCtx, type Articulo, type ArticuloData, type Grupo, type Lang } from './articulos';
+import approvedRaw from '../../data/approved/contributions.json';
+import { agrupar, ArticuloError, hechosVigentes, lineasAntesDelCuerpo, renderArticulo, type ArchivoCtx, type Articulo, type ArticuloData, type Grupo, type Lang } from './articulos';
+import { forEdition, longDate, type Contribution } from './contrib';
 import { festivals, items, referencias, thumbUrl, yearRange } from './catalog';
 import { itemHref } from './enlace';
 import { contentLang, t } from './i18n';
@@ -34,7 +36,7 @@ export function articulos(): Promise<Grupo[]> {
       const base = file.split('/').pop()!.replace(/\.md$/, '');
       const data = e.data as ArticuloData;
       const m = LANG_SUFFIX.exec(base);
-      for (const ed of data.ediciones ?? []) {
+      for (const ed of [...(data.ediciones ?? []), ...(data.datos ?? [])]) {
         if (!edicionExiste(ed.coleccion, ed.year)) problems.push(`${file}: ediciones: edición inexistente: ${ed.coleccion}/${ed.year}`);
       }
       return { slug: m ? base.slice(0, -m[0].length) : base, lang: (m?.[1] as Lang) ?? data.lang, file, body: e.body ?? '', data };
@@ -46,7 +48,7 @@ export function articulos(): Promise<Grupo[]> {
 }
 
 /** The archive lookups shortcodes resolve against, in the current page's language. */
-export function archivoCtx(): ArchivoCtx {
+export function archivoCtx(a?: Articulo): ArchivoCtx {
   const names = new Map(festivals().map((f) => [f.slug as string, f.name]));
   return {
     item(id) {
@@ -63,6 +65,23 @@ export function archivoCtx(): ArchivoCtx {
     edicion(coleccion, year) {
       return edicionExiste(coleccion, year) ? { href: url(`${coleccion}/${year}/`), label: `${names.get(coleccion)} ${year}` } : null;
     },
+    datos(coleccion, year) {
+      const d = a?.data.datos?.find((x) => x.coleccion === coleccion && x.year === year);
+      const e = this.edicion(coleccion, year);
+      if (!d || !e) return null;
+      const aprobados = forEdition(approvedRaw as Contribution[], coleccion, year, 'fact')
+        .sort((x, y) => (x.created_at ?? '').localeCompare(y.created_at ?? ''))
+        .map((c) => ({ field: String(c.payload?.field ?? ''), value: String(c.payload?.value ?? '') }));
+      const unDia = !d.hechos.some((h) => h.campo === 'end_date');
+      return {
+        ...e,
+        hechos: hechosVigentes(d.hechos, aprobados).map((h) => ({
+          label: h.etiqueta ?? (h.campo === 'start_date' && unDia ? t('articulos.fecha') : t(`contrib.campos.${h.campo}`)),
+          value: h.campo.endsWith('_date') ? longDate(h.valor) : h.valor,
+        })),
+        ganadores: d.ganadores.map((g) => ({ grupo: g.grupo, filas: g.premios.map((p) => ({ label: p.premio, value: p.ganador })) })),
+      };
+    },
     t,
     contentLang: contentLang(),
   };
@@ -76,7 +95,7 @@ export function cuerpoHtml(a: Articulo): string {
   } catch {
     // Unreadable source: lines are counted from the body.
   }
-  return renderArticulo(a.body, a.file, archivoCtx(), lineasAntesDelCuerpo(raw, a.body));
+  return renderArticulo(a.body, a.file, archivoCtx(a), lineasAntesDelCuerpo(raw, a.body));
 }
 
 /** A colección's display name, for chips. */

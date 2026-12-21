@@ -30,7 +30,7 @@ import { mediaUrl, uploadMedia } from '../../../lib/uploads';
 import { absUrl, breadcrumbJsonLd, editionDescription, editionFacts, editionJsonLd, ldGraph } from '../../../lib/seo';
 import { editionVideos } from '../../../lib/videos-data';
 import { deAnio, readingMinutes, version } from '../../../lib/articulos';
-import { articulos } from '../../../lib/articulos-data';
+import { archivoCtx, articulos } from '../../../lib/articulos-data';
 
 export function getStaticPaths() {
   return festivals().flatMap((f) => {
@@ -45,6 +45,12 @@ const year = Number(Astro.params.year);
 const fest = festivals().find((f) => f.slug === slug)!;
 // Articles whose periodo covers this year (empty years too) or whose ediciones name this one.
 const arts = deAnio(await articulos(), slug, year).map((g) => ({ g, ...version(g, locale()) }));
+// Winners an article states for this edition (its header's `datos`), in the article's own language.
+const artGanadores = arts.flatMap(({ g, a }) => {
+  const grupos = archivoCtx(a).datos?.(slug, year)?.ganadores ?? [];
+  const fuente = a.data.datos?.find((d) => d.coleccion === slug && d.year === year)?.fuente;
+  return grupos.length ? [{ slug: g.slug, title: a.data.title, lang: a.lang, grupos, fuente }] : [];
+});
 const grupo = grupoDe(slug);
 const [first, last] = yearRange(slug);
 const list = editionItems(slug, year);
@@ -184,6 +190,21 @@ const missingList = formatList(missing.map((m) => m.toLocaleLowerCase(intlLocale
       </dl>
     )}</Mount>
   </section>
+
+  {artGanadores.map((w) => (
+    <section class="section" aria-labelledby={`ganadores-${w.slug}`}>
+      <h2 id={`ganadores-${w.slug}`}>{t('articulos.ganadores')}</h2>
+      <div lang={w.lang}>
+        {w.grupos.map((gr) => (
+          <>
+            <h3 class="ganadores-grupo">{gr.grupo}</h3>
+            <dl class="hechos">{gr.filas.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+          </>
+        ))}
+      </div>
+      <p class="muted small measure ganadores-fuente">{t('articulos.ganadores_de')} <a href={url(`articulos/${w.slug}/`)} lang={w.lang}>{w.title}</a>. <span lang={w.lang}>{w.fuente}</span></p>
+    </section>
+  ))}
 
   {sections.map(({ c, items }) => (
     <section class="section" aria-labelledby={`cat-${c}`} data-cat-section={c} hidden={c !== 'programa' && items.length === 0}>

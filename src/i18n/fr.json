@@ -1423,6 +1423,10 @@
     "intro_pais": "Les eisteddfodau de {pais}. Chaque festival a ses propres années et documents."
   },
   "articulos": {
+    "ganadores": "Lauréats",
+    "fecha": "Date",
+    "ediciones_nombradas": "Éditions citées dans cet article",
+    "ganadores_de": "Tirés de l’article",
     "titulo": "Articles",
     "intro": "Textes écrits aujourd’hui sur l’histoire des eisteddfodau et de celles et ceux qui les ont vécus.",
     "vacio": "Aucun article n’a encore été publié.",

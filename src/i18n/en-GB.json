@@ -1423,6 +1423,10 @@
     "intro_pais": "The eisteddfodau of {pais}. Each festival has its own years and documents."
   },
   "articulos": {
+    "ganadores": "Winners",
+    "fecha": "Date",
+    "ediciones_nombradas": "Eisteddfodau this article mentions",
+    "ganadores_de": "Taken from the article",
     "titulo": "Articles",
     "intro": "Texts written today about the history of the eisteddfodau and the people who lived them.",
     "vacio": "No articles have been published yet.",

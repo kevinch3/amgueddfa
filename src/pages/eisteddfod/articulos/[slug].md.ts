@@ -13,7 +13,7 @@ export async function getStaticPaths() {
 
 export const GET: APIRoute = ({ props }) => {
   const { original: a, slug } = (props as { g: Grupo }).g;
-  const base = archivoCtx();
+  const base = archivoCtx(a);
   // Links in the twin are absolute: it is read outside the site.
   const ctx = {
     ...base,

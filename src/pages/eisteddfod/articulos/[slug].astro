@@ -17,7 +17,7 @@ const { a, traducida } = version(g, locale());
 const d = a.data;
 const html = cuerpoHtml(a);
 const [porAntes, porDespues] = tAround('articulos.por', 'autor');
-const periodo = d.periodo ? t('articulos.periodo', { desde: d.periodo.desde, hasta: d.periodo.hasta }) : null;
+const periodo = d.periodo ? t('articulos.periodo', { desde: d.periodo.desde, hasta: d.periodo.hasta }) : d.datos?.length === 1 ? String(d.datos[0].year) : null;
 
 // Editions in the archive the article touches: every year of its periodo with documents, plus its ediciones.
 const chips = new Map<string, { href: string; label: string; year: number }>();
@@ -29,7 +29,7 @@ if (d.periodo) {
     }
   }
 }
-for (const e of d.ediciones ?? []) chips.set(`${e.coleccion}/${e.year}`, { href: url(`${e.coleccion}/${e.year}/`), label: `${nombreColeccion(e.coleccion)} ${e.year}`, year: e.year });
+for (const e of [...(d.ediciones ?? []), ...(d.datos ?? [])]) chips.set(`${e.coleccion}/${e.year}`, { href: url(`${e.coleccion}/${e.year}/`), label: `${nombreColeccion(e.coleccion)} ${e.year}`, year: e.year });
 const ediciones = [...chips.values()].sort((x, y) => x.year - y.year || x.label.localeCompare(y.label));
 
 // The other versions: the original and each translation, at the address of the language they are written in.
@@ -68,7 +68,7 @@ const ld = {
     <aside class="art-side">
       {ediciones.length > 0 && (
         <>
-          <h2>{t('articulos.ediciones_periodo')}</h2>
+          <h2>{t(d.periodo ? 'articulos.ediciones_periodo' : 'articulos.ediciones_nombradas')}</h2>
           <ul class="chips">{ediciones.map((e) => <li><a href={e.href}>{e.label}</a></li>)}</ul>
         </>
       )}

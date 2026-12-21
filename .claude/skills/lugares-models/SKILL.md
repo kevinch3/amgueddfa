@@ -50,7 +50,8 @@ The explanation (what a model is, where each file lives, how real ground works) 
    drawing from it.
 5. **Draw** with the shared helpers (the context `c` from `motor-escena.ts`, `nave` in
    `capilla.ts`, `detalles(c)` in `detalle.ts`). Check
-   the traps table in the doc before using `copa`, `place` or `panel`.
+   the traps table in the doc before using `copa`, `place` or `panel`. Whatever `animar` turns or
+   moves goes in the `Sitio`'s `vivos`: the engine joins everything else by material.
 6. **Ground only where the landform matters:**
    `python3 -m scripts.lugares_terreno <slug> <lat> <lon> --lado <m> --paso <m> --zoom 14 --solo-alturas`,
    import the JSON, return `relieve`. `lat`/`lon` come from `src/data/lugares.json`. Use
@@ -63,6 +64,9 @@ The explanation (what a model is, where each file lives, how real ground works) 
    - the browser console (the build does not type-check; never run `npx astro check`);
    - a wide window and one about 390 px wide;
    - side by side with the source: door and window count, proportions, colours.
+   `node scripts/lugares_capturas.mjs <folder> <slug>` opens every view at both widths, fails on a
+   console error and saves the pictures; after a change to the engine or a shared helper, run it for
+   every place before and after and compare the two runs with `--comparar`.
 9. **Proportion check**, before any preview, for every building drawn from a photo (below).
 10. **Preview to the maintainer**, then wait.
 11. **After the OK:** `python3 -m pytest -q`, `npx vitest run`, `npm run build`; pull request

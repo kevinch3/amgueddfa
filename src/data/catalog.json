@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T12:57:35+00:00",
+ "generated": "2026-12-21T14:04:31+00:00",
  "items": [
   {
    "id": "84b01d326cbc",
@@ -1637,6 +1637,41 @@
    "page_size": [
     480,
     784
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "a8cbeeda1628",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 1925,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Coro del Valle Superior (Tir Halen) 1925",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/1925/Fotos/Coro_del_Valle_Superior_(Tir_Halen)_1925.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Reproducción impresa, publicación sin identificar (copia aportada por el responsable del archivo)",
+   "retrieved": "2026-12-21",
+   "note_public": "Coro del Valle Superior (Tir Halen), dirigido por Tom Rowlands. Noviembre de 1925.",
+   "rights": "Fotografía de autor no identificado, anterior a 1946; tomada de una reproducción impresa",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "a8cbeeda1628/thumb.webp",
+   "page_paths": [
+    "a8cbeeda1628/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    753
    ],
    "text_excerpt": null,
    "table": null
@@ -55987,6 +56022,41 @@
    "page_size": [
     720,
     439
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "231d2d0e5965",
+   "coleccion": "trevelin",
+   "fecha": {
+    "year": 1930,
+    "inferred": true,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Eisteddfod de Trevelin hacia 1930",
+   "formato": "image",
+   "src_path": "Eisteddfod_de_Trevelin/1930/Fotos/Eisteddfod_de_Trevelin_hacia_1930.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Reproducción impresa, publicación sin identificar (copia aportada por el responsable del archivo)",
+   "retrieved": "2026-12-21",
+   "note_public": "Eisteddfod de Trevelin, hacia 1930.",
+   "rights": "Fotografía de autor no identificado, anterior a 1946; tomada de una reproducción impresa",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "231d2d0e5965/thumb.webp",
+   "page_paths": [
+    "231d2d0e5965/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    694
    ],
    "text_excerpt": null,
    "table": null

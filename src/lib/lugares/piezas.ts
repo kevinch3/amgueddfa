@@ -172,9 +172,9 @@ export function piezas(c: Contexto) {
     for (const y of [medio / 2, medio + (hs - medio) / 2]) if (y > 0.2 && y < hs) t.solido(new THREE.BoxGeometry(w, 0.03, 0.035).translate(0, y, 0.035), M.blanco);
     if (arco !== 'recto' && hs > medio + 0.05) t.solido(new THREE.BoxGeometry(w, 0.035, 0.04).translate(0, hs, 0.035), M.blanco);
   });
-  /** A panelled door of one or two leaves under a fanlight, with its frame and a step. Faces +z, threshold at y = 0. */
-  const puerta = (o: { w: number; h: number; arco?: Arco; color?: THREE.Material }) => una(`p${o.w}/${o.h}/${o.arco}/${o.color?.uuid}`, (t) => {
-    const { w, h, arco = 'ojival', color = M.madera } = o, hs = arranque(arco, w, h), doble = w >= 1.3, alto = arco === 'recto' ? h : hs, r = w / 2;
+  /** A door of one or two leaves, panelled or boarded (`tablas`), under a fanlight, with its frame and a step. Faces +z, threshold at y = 0. */
+  const puerta = (o: { w: number; h: number; arco?: Arco; color?: THREE.Material; tablas?: boolean }) => una(`p${o.w}/${o.h}/${o.arco}/${o.color?.uuid}/${o.tablas}`, (t) => {
+    const { w, h, arco = 'ojival', color = M.madera, tablas = false } = o, hs = arranque(arco, w, h), doble = w >= 1.3, alto = arco === 'recto' ? h : hs, r = w / 2;
     t.solido(aro(arco, w, h, 0.09, 0.09), M.blanco, inkLine);
     if (arco !== 'recto') {
       t.solido(new THREE.ShapeGeometry(forma(arco, w, h), 8).translate(0, 0, 0.012), M.vidrio);
@@ -185,6 +185,7 @@ export function piezas(c: Contexto) {
       const cx = (xa + xb) / 2, an = xb - xa;
       t.solido(new THREE.BoxGeometry(an, alto, 0.045).translate(cx, alto / 2, 0.035), color, inkLine);
       const m = 0.1, corte = alto * 0.42;
+      if (tablas) { for (let x = xa + 0.14; x < xb - 0.05; x += 0.14) t.trazo([V(x, 0.02, 0.06), V(x, alto - 0.02, 0.06)], softLine); continue; } // a boarded door: upright planks
       for (const [y0, y1] of [[m, corte - m / 2], [corte + m / 2, alto - m]]) t.solido(new THREE.BoxGeometry(an - 2 * m, y1 - y0, 0.02).translate(cx, (y0 + y1) / 2, 0.066), M.maderaO, inkLine);
     }
     for (const sx of doble ? [-1, 1] : [1]) t.solido(new THREE.SphereGeometry(0.03, 6, 5).translate(doble ? sx * 0.08 : r - 0.1, 1.0, 0.09), M.hierro);

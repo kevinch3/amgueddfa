@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { agrupar, lineasAntesDelCuerpo, shortcodesComoEnlaces, deAnio, parseShortcode, parseTime, readingMinutes, renderArticulo, version, type ArchivoCtx, type Articulo, type ArticuloData, type Lang } from '../src/lib/articulos';
+import { agrupar, hechosVigentes, lineasAntesDelCuerpo, shortcodesComoEnlaces, deAnio, parseShortcode, parseTime, readingMinutes, renderArticulo, version, type ArchivoCtx, type Articulo, type ArticuloData, type Lang } from '../src/lib/articulos';
+// @ts-expect-error plain JS script
+import { lotes } from '../scripts/articulo_hechos.mjs';
 
 const ctx: ArchivoCtx = {
   item: (id) => (id === 'aaaaaaaaaaaa' ? { title: 'Programa <1954>', href: '/eisteddfod/item/aaaaaaaaaaaa/', thumb: '/t.jpg', meta: 'Chubut · 1954' } : null),
@@ -155,5 +157,49 @@ describe('articulos: final review fixes', () => {
     const html = renderArticulo('[[video:0123456789ab@1:35]]', 'a.md', ctx);
     expect(html).toContain('href="https://media.amgueddfa.org/video/0123456789ab/video.mp4#t=95"');
     expect(renderArticulo('[[video:dQw4w9WgXcQ@1:35]]', 'a.md', ctx)).toContain('watch?v=dQw4w9WgXcQ&amp;t=95s');
+  });
+});
+
+describe('articulos: facts and winners from the header', () => {
+  const con: ArchivoCtx = {
+    ...ctx,
+    datos: (c, y) => (c === 'chubut' && y === 1954 ? {
+      href: '/eisteddfod/chubut/1954/', label: 'Eisteddfod del Chubut 1954',
+      hechos: [{ label: 'Lugar', value: 'Salón <A>' }],
+      ganadores: [{ grupo: 'Canto', filas: [{ label: 'Soprano', value: 'Ana' }] }, { grupo: 'Coros', filas: [{ label: 'Mixto', value: 'B' }] }],
+    } : null),
+  };
+  it('renders each card where the text asks for it, escaped', () => {
+    const html = renderArticulo('Uno.\n\n[[datos:chubut/1954]]\n\nDos.\n\n[[ganadores:chubut/1954]]', 'x.md', con);
+    expect(html).toContain('<dt>Lugar</dt><dd>Salón &lt;A&gt;</dd>');
+    expect(html).toContain('<dt>Soprano</dt><dd>Ana</dd></div><div><dt>Mixto</dt>');
+    expect(html).not.toMatch(/<p>\s*<section/);
+  });
+  it('a card the header does not back fails, naming the line', () => {
+    expect(() => renderArticulo('[[datos:chubut/1999]]', 'x.md', con)).toThrow(/x\.md:1: el encabezado no trae datos de chubut\/1999/);
+    expect(() => renderArticulo('[[ganadores:chubut/1954]]', 'x.md', ctx)).toThrow(/no trae ganadores/);
+    expect(() => renderArticulo('ver [[datos:chubut/1954]] acá', 'x.md', con)).toThrow(/solo en su línea/);
+  });
+  it('the markdown twin lists them', () => {
+    expect(shortcodesComoEnlaces('[[ganadores:chubut/1954]]', con)).toBe('- Soprano: Ana\n- Mixto: B');
+  });
+  it('a printed source needs no address', () => {
+    expect(parseShortcode('fuente:Un libro, pág. 3')).toEqual({ kind: 'fuente', url: null, desc: 'Un libro, pág. 3' });
+    expect(parseShortcode('fuente:https://x.org')).toBeNull();
+    expect(renderArticulo('[[fuente:Un libro]]', 'x.md', ctx)).not.toContain('href');
+  });
+  it('a later approved fact corrects the card; `other` keeps the header text', () => {
+    const h = [{ campo: 'venue' as const, valor: 'A' }, { campo: 'other' as const, etiqueta: 'X', valor: 'B' }];
+    expect(hechosVigentes(h, [{ field: 'venue', value: 'viejo' }, { field: 'venue', value: 'nuevo' }, { field: 'other', value: 'Z' }]).map((x) => x.valor)).toEqual(['nuevo', 'B']);
+    expect(hechosVigentes(h, []).map((x) => x.valor)).toEqual(['A', 'B']);
+  });
+  it('deAnio: an edition named only in datos lists the article', () => {
+    const g = agrupar([A('d', { datos: [{ coleccion: 'chubut', year: 1904, fuente: 'L', hechos: [], ganadores: [] }] })], true);
+    expect(deAnio(g, 'chubut', 1904)).toHaveLength(1);
+    expect(deAnio(g, 'chubut', 1905)).toHaveLength(0);
+  });
+  it('the facts batch carries the source, the label and that the edition was held', () => {
+    expect(lotes([{ coleccion: 'chubut', year: 1904, fuente: 'L', hechos: [{ campo: 'other', etiqueta: 'Presidieron', valor: 'N' }] }], 'u')).toEqual([
+      { contributor: 'u', coleccion: 'chubut', years: { 1904: [['edicion_realizada', 'si', 'L'], ['other', 'Presidieron: N', 'L']] } }]);
   });
 });

@@ -1423,6 +1423,10 @@
     "intro_pais": "Eisteddfodau {pais}. Mae gan bob gŵyl ei blynyddoedd a'i dogfennau ei hun."
   },
   "articulos": {
+    "ganadores": "Enillwyr",
+    "fecha": "Dyddiad",
+    "ediciones_nombradas": "Eisteddfodau y mae'r erthygl hon yn eu henwi",
+    "ganadores_de": "O'r erthygl",
     "titulo": "Erthyglau",
     "intro": "Testunau a ysgrifennwyd heddiw am hanes yr eisteddfodau a’r bobl a’u profodd.",
     "vacio": "Does dim erthyglau wedi’u cyhoeddi eto.",

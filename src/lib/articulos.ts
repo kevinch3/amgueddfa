@@ -15,16 +15,40 @@ export type Lang = 'es' | 'cy' | 'en';
 export type Shortcode =
   | { kind: 'item'; id: string }
   | { kind: 'video'; id: string; start: number }
-  | { kind: 'fuente'; url: string; desc: string }
+  | { kind: 'fuente'; url: string | null; desc: string }
+  | { kind: 'datos' | 'ganadores'; coleccion: string; year: number }
   | { kind: 'edicion'; coleccion: string; year: number };
 
 export interface ArchivoCtx {
   item(id: string): { title: string; href: string; thumb: string | null; meta: string } | null;
   video(id: string): { title: string; meta: string; thumb: string; href: string } | null;
   edicion(coleccion: string, year: number): { href: string; label: string } | null;
+  /** The article's `datos` for one edition, as label and value rows (null: the article declares none). */
+  datos?(coleccion: string, year: number): DatosCard | null;
   t(key: string, vars?: Record<string, string | number>): string;
   /** The archive's content language, for lang= on catalog/video titles (WCAG 3.1.2). */
   contentLang?: string;
+}
+
+export interface Fila { label: string; value: string }
+export interface DatosCard { href: string; label: string; hechos: Fila[]; ganadores: { grupo: string; filas: Fila[] }[] }
+
+/** Fields an article may state: those of contrib.ts FACT_FIELDS with one plain value. `other` needs its own label. */
+export const CAMPOS_ARTICULO = ['start_date', 'end_date', 'venue', 'ganador_silla', 'ganador_corona', 'other'] as const;
+export interface HechoArticulo { campo: (typeof CAMPOS_ARTICULO)[number]; valor: string; etiqueta?: string }
+export interface GrupoGanadores { grupo: string; premios: { premio: string; ganador: string }[] }
+/** What an article states about one edition, written once in its header. */
+export interface DatosArticulo { coleccion: string; year: number; fuente: string; hechos: HechoArticulo[]; ganadores: GrupoGanadores[] }
+
+/**
+ * The header's facts with later corrections applied: for a field an edition holds once, the newest
+ * approved fact wins over what the article's header says. `other` facts stay as the header has them.
+ */
+export function hechosVigentes(hechos: HechoArticulo[], aprobados: { field: string; value: string }[]): HechoArticulo[] {
+  return hechos.map((h) => {
+    const last = h.campo === 'other' ? undefined : aprobados.filter((a) => a.field === h.campo).at(-1);
+    return last?.value ? { ...h, valor: last.value } : h;
+  });
 }
 
 export class ArticuloError extends Error {
@@ -68,12 +92,13 @@ export function parseShortcode(inner: string): Shortcode | null {
   }
   if (kind === 'fuente') {
     const i = rest.indexOf('|');
-    if (i < 0) return null;
+    // Without an address (a printed book): only its description.
+    if (i < 0) return rest.trim() && !/^\s*https?:/.test(rest) ? { kind, url: null, desc: rest.trim() } : null;
     const url = rest.slice(0, i).trim();
     const desc = rest.slice(i + 1).trim();
     return /^https?:\/\/\S+$/.test(url) && desc ? { kind, url, desc } : null;
   }
-  if (kind === 'edicion') {
+  if (kind === 'edicion' || kind === 'datos' || kind === 'ganadores') {
     const e = /^([a-z0-9-]+)\/(\d{4})$/.exec(rest);
     return e ? { kind, coleccion: e[1], year: Number(e[2]) } : null;
   }
@@ -123,7 +148,15 @@ function cardHtml(sc: Shortcode, ctx: ArchivoCtx): string | string[] {
     return `<div class="art-videos" data-videos><ul class="videos"><li class="video art-video" data-video="${escapeHtml(sc.id)}" data-title="${escapeHtml(v.title)}" data-start="${sc.start}"><a href="${escapeHtml(href)}" rel="noopener" target="_blank"><span class="vframe"><img src="${escapeHtml(v.thumb)}" alt="" loading="lazy" decoding="async" width="320" height="180"></span><span class="t"><span class="k">${escapeHtml(ctx.t('articulos.card_video'))}</span><span class="ti"${lang}>${escapeHtml(v.title)}</span><span class="m"><span${lang}>${escapeHtml(v.meta)}</span></span>${badge}</span></a></li></ul></div>`;
   }
   if (sc.kind === 'fuente') {
+    if (!sc.url) return `<div class="art-fuente"><p class="k">${escapeHtml(ctx.t('articulos.card_fuente'))}</p><p>${escapeHtml(sc.desc)}</p></div>`;
     return `<div class="art-fuente"><p class="k">${escapeHtml(ctx.t('articulos.card_fuente'))}</p><p>${escapeHtml(sc.desc)} <a href="${escapeHtml(sc.url)}" rel="noopener" target="_blank">${escapeHtml(ctx.t('articulos.ver_fuente'))}</a></p></div>`;
+  }
+  if (sc.kind === 'datos' || sc.kind === 'ganadores') {
+    const d = ctx.datos?.(sc.coleccion, sc.year);
+    const filas = sc.kind === 'datos' ? d?.hechos : d?.ganadores.flatMap((g) => g.filas);
+    if (!d || !filas?.length) return [`el encabezado no trae ${sc.kind} de ${sc.coleccion}/${sc.year}`];
+    const kicker = ctx.t(sc.kind === 'datos' ? 'edicion.hechos_titulo' : 'articulos.ganadores');
+    return `<section class="art-datos"><p class="k">${escapeHtml(kicker)}</p><p class="ti"><a href="${escapeHtml(d.href)}">${escapeHtml(d.label)}</a></p><dl>${filas.map((f) => `<div><dt>${escapeHtml(f.label)}</dt><dd>${escapeHtml(f.value)}</dd></div>`).join('')}</dl></section>`;
   }
   const e = ctx.edicion(sc.coleccion, sc.year);
   if (!e) return [`edición inexistente: ${sc.coleccion}/${sc.year}`];
@@ -187,6 +220,7 @@ export interface ArticuloData {
   portada?: { src: string; alt: string };
   periodo?: { desde: number; hasta: number };
   ediciones?: { coleccion: string; year: number }[];
+  datos?: DatosArticulo[];
   tags?: string[];
   borrador: boolean;
   traducidoDe?: Lang;
@@ -237,7 +271,7 @@ export function version(g: Grupo, locale: string): { a: Articulo; traducida: boo
 export function deAnio(groups: Grupo[], coleccion: string, year: number): Grupo[] {
   return groups.filter(({ original: { data } }) =>
     (data.periodo && data.periodo.desde <= year && year <= data.periodo.hasta) ||
-    (data.ediciones ?? []).some((e) => e.coleccion === coleccion && e.year === year),
+    [...(data.ediciones ?? []), ...(data.datos ?? [])].some((e) => e.coleccion === coleccion && e.year === year),
   );
 }
 
@@ -260,7 +294,12 @@ export function shortcodesComoEnlaces(body: string, ctx: ArchivoCtx): string {
             const v = ctx.video(sc.id);
             return v && !Number.isNaN(sc.start) ? `[${v.title}](${sc.start > 0 ? `${v.href}&t=${sc.start}s` : v.href})` : raw;
           }
-          if (sc.kind === 'fuente') return `${sc.desc} (${sc.url})`;
+          if (sc.kind === 'fuente') return sc.url ? `${sc.desc} (${sc.url})` : sc.desc;
+          if (sc.kind === 'datos' || sc.kind === 'ganadores') {
+            const d = ctx.datos?.(sc.coleccion, sc.year);
+            const filas = sc.kind === 'datos' ? d?.hechos : d?.ganadores.flatMap((g) => g.filas);
+            return filas?.length ? filas.map((f) => `- ${f.label}: ${f.value}`).join('\n') : raw;
+          }
           const e = ctx.edicion(sc.coleccion, sc.year);
           return e ? `[${e.label}](${e.href})` : raw;
         }),

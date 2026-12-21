@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T10:55:47+00:00",
+ "generated": "2026-12-21T12:57:35+00:00",
  "items": [
   {
    "id": "84b01d326cbc",
@@ -2477,6 +2477,76 @@
    "page_size": [
     900,
     1200
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "ed8b6ffce659",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 1951,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Coro galés de Clydwyn ap Aeron Jones 1951",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/1951/Fotos/Coro_galés_de_Clydwyn_ap_Aeron_Jones_1951.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Reproducción impresa, publicación sin identificar (copia aportada por el responsable del archivo)",
+   "retrieved": "2026-12-21",
+   "note_public": "Coro galés de Clydwyn ap Aeron Jones, 1951.",
+   "rights": "© sus autores o propietarios (fotógrafo no identificado, 1951); foto de la página impresa",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "ed8b6ffce659/thumb.webp",
+   "page_paths": [
+    "ed8b6ffce659/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    755
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "d90ade73b08d",
+   "coleccion": "chubut",
+   "fecha": {
+    "year": 1951,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Coro Mixto Gaiman, Semana de Trelew 1951",
+   "formato": "image",
+   "src_path": "Eisteddfod_del_Chubut/1951/Fotos/Coro_Mixto_Gaiman,_Semana_de_Trelew_1951.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Reproducción impresa, publicación sin identificar (copia aportada por el responsable del archivo)",
+   "retrieved": "2026-12-21",
+   "note_public": "Coro Mixto Gaiman, dirigido por Nanws May Jones. Semana de Trelew, noviembre de 1951.",
+   "rights": "© sus autores o propietarios (fotógrafo no identificado, 1951); foto de la página impresa",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "d90ade73b08d/thumb.webp",
+   "page_paths": [
+    "d90ade73b08d/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    702
    ],
    "text_excerpt": null,
    "table": null

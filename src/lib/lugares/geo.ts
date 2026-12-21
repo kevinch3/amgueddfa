@@ -167,12 +167,21 @@ export interface Asiento {
 export function relieveLocal(t: Terreno, a: Asiento): (x: number, z: number) => number {
   const aGrid = aEN(a.eje, a.d), [ce, cn] = a.centro ?? [0, 0];
   const h0 = alturaEn(t, -ce, -cn), margen = a.margen ?? 15;
+  // each pad with the box beyond which it cannot matter: a block has hundreds of thousands of ground points
+  // and most are far from every pad, so the distance is worked out only inside a pad's box
+  const pads = [...new Map((a.plataformas ?? []).map((p) => [p.join(';'), p])).values()].map((p) => {
+    const xs = p.map((q) => q[0]), zs = p.map((q) => q[1]);
+    return { p, x0: Math.min(...xs) - margen, x1: Math.max(...xs) + margen, z0: Math.min(...zs) - margen, z1: Math.max(...zs) + margen };
+  });
   return (x, z) => {
     const [e, n] = aGrid([x, z]);
     const h = alturaEn(t, e - ce, n - cn) - h0;
-    if (!a.plataformas?.length) return h;
     let d = Infinity;
-    for (const p of a.plataformas) d = Math.min(d, distanciaA([x, z], p));
+    for (const q of pads) {
+      if (x < q.x0 || x > q.x1 || z < q.z0 || z > q.z1) continue;
+      d = Math.min(d, distanciaA([x, z], q.p));
+      if (d === 0) return 0;
+    }
     return mezcla(h, d, margen);
   };
 }

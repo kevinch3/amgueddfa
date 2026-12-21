@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { aEN, alturaEn, cuadros, curvas, desdeArriba, distanciaA, inside, marco, mezcla, relieveLocal, rng, sur } from '../src/lib/lugares/geo';
 import type { Cementerio } from '../src/lib/lugares/tipos';
+import type { Punto } from '../src/lib/lugares/geo';
 
 const cerca = (a: number, b: number) => expect(a).toBeCloseTo(b, 6);
 
@@ -183,5 +184,17 @@ describe('relieveLocal', () => {
     const h = relieveLocal(T, { eje: 0, plataformas: [a, b], margen: 10 });
     expect(h(30, 0)).toBe(0); // on the second pad
     expect(h(15, 0)).toBeCloseTo(1.5, 9); // 10 m from both pads: the real ground again
+  });
+
+  it('gives the same ground with many pads as the distance to every pad would', () => {
+    const r = rng(3), lado = 400, paso = 20, k = lado / paso + 1;
+    const t = { lado, paso, alturas: Array.from({ length: k }, () => Array.from({ length: k }, () => r() * 40)) };
+    const pads: Punto[][] = Array.from({ length: 60 }, () => { const x = r() * 300 - 150, z = r() * 300 - 150, w = 1 + r() * 20, d = 1 + r() * 20; return [[x, z], [x + w, z], [x + w, z + d], [x, z + d]] as Punto[]; });
+    pads.push(pads[0]); // the same pad twice changes nothing
+    const margen = 12, h = relieveLocal(t, { eje: 30, plataformas: pads, margen }), llano = relieveLocal(t, { eje: 30 });
+    for (let i = 0; i < 3000; i++) {
+      const p: Punto = [r() * 380 - 190, r() * 380 - 190];
+      expect(h(...p)).toBeCloseTo(mezcla(llano(...p), Math.min(...pads.map((q) => distanciaA(p, q))), margen), 9);
+    }
   });
 });

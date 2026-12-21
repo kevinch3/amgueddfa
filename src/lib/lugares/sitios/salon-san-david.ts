@@ -379,13 +379,10 @@ export default function construir(c: Contexto): Sitio {
   return {
     toca: 'Tocá el salón o una de las dos oficinas.',
     vistas: {
-      frente: { nombre: 'Frente', target: V(XF, 5.6, Z0 + 1), pos: V(XF + 36, 3.6, Z0 + 1.5) },
-      eisteddfod: { nombre: 'Eisteddfod', target: V(XF, 1.9, Z0 + 4.5), pos: V(XF + 8, 2.1, Z0 + 5.2) },
-      sanDavid: { nombre: 'San David', target: V(XF, 1.9, Z0 - 4.5), pos: V(XF + 8, 2.1, Z0 - 5.2) },
-      esquina: { nombre: 'Esquina', target: V(XF - 8, 5, Z0 - 5), pos: V(XF + 25, 6, Z0 - 36) },
-      planta: { nombre: 'Planta', ...desdeArriba([14, Z0], 120, sur(EJE)) },
+      frente: { target: V(XF, 5.6, Z0 + 1), pos: V(XF + 36, 3.6, Z0 + 1.5) },
+      conjunto: { target: V(XF - 8, 5, Z0 - 5), pos: V(XF + 25, 6, Z0 - 36) },
+      planta: desdeArriba([14, Z0], 120, sur(EJE)),
     },
-    vistaInicial: 'frente',
     intro: { target: V(XF - 6, 4, Z0 - 2), pos: V(XF + 48, 24, -40) },
     limites: { x: [-80, 130], z: [-110, 95], y: [0, 12] }, distancia: [5, 240], enfoque: { d: 26, h: 7 },
     inicio: () => `<div class="kicker">Lugar · Trelew, Chubut</div><h1>Salón San David</h1>

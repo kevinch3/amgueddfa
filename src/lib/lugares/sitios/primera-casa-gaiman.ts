@@ -192,14 +192,11 @@ export default function construir(c: Contexto): Sitio {
   return {
     toca: 'Tocá la casa o el parque.',
     vistas: {
-      frente: { nombre: 'Frente', target: V(0, 1.6, 0), pos: V(11, 3.6, 22) },
-      calle: { nombre: 'Desde la calle', target: V(0, 2, 0), pos: V(34, 4, 23) },
-      entrada: { nombre: 'La entrada', target: V(1, 0.6, 5), pos: V(15, 4.5, 11) },
-      loma: { nombre: 'La loma', target: V(-5, 6, -30), pos: V(26, 16, 52) },
-      planta: { nombre: 'Planta', ...desdeArriba([4, -4], 120, sur(17)) },
+      frente: { target: V(0, 1.6, 0), pos: V(11, 3.6, 22) },
+      conjunto: { target: V(-5, 6, -30), pos: V(26, 16, 52) },
+      planta: desdeArriba([4, -4], 120, sur(17)),
     },
     relieve: { datos: sintetico, eje: 17, d: [-1.88, 3.77], lado: 600, curvas: 2, fijos: [casa, parque, monte] },
-    vistaInicial: 'frente',
     intro: { target: V(0, 2, 0), pos: V(30, 12, 40) },
     limites: { x: [-60, 60], z: [-60, 70], y: [0, 12] }, distancia: [8, 220], enfoque: { d: 15, h: 12 },
     inicio: () => `<div class="kicker">Lugar · Gaiman, Chubut</div><h1>Primera Casa</h1>

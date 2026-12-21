@@ -82,12 +82,9 @@ export default function construir(c: Contexto): Sitio {
   return {
     toca: 'Tocá la capilla.',
     vistas: {
-      frente: { nombre: 'Frente', target: V(x1, 2.6, -1), pos: V(x1 + 18, 3.5, -6) },
-      costado: { nombre: 'Costado', target: V(0, 2.5, 0), pos: V(8, 5, 24) },
-      camino: { nombre: 'Hacia el camino', target: V(22, 0, 0), pos: V(-40, 40, 45) },
-      planta: { nombre: 'Planta', ...desdeArriba([20, 0], 170, sur(-46.7)) },
+      frente: { target: V(x1, 2.6, -1), pos: V(x1 + 18, 3.5, -6) },
+      planta: desdeArriba([20, 0], 170, sur(-46.7)),
     },
-    vistaInicial: 'frente',
     intro: { target: V(0, 2.5, 0), pos: V(28, 18, -26) },
     limites: { x: [-120, 160], z: [-150, 150] }, distancia: [4, 300], enfoque: { d: 18, h: 5 },
     inicio: () => `<div class="kicker">Lugar · Treorky, Chubut</div><h1>Capilla Bethlehem</h1>

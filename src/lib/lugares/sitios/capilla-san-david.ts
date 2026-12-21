@@ -81,12 +81,10 @@ export default function construir(c: Contexto): Sitio {
   return {
     toca: 'Tocá la capilla.',
     vistas: {
-      costado: { nombre: 'Costado', target: V(0.5, 4, 0), pos: V(-3, 7, 36) },
-      torre: { nombre: 'La torre', target: V(3, 5, 0), pos: V(30, 8, 20) },
-      conjunto: { nombre: 'Conjunto', target: V(0, 2, -10), pos: V(-35, 28, 40) },
-      planta: { nombre: 'Planta', ...desdeArriba([0, -10], 140, sur(170.1)) },
+      frente: { target: V(0.5, 4, 0), pos: V(-3, 7, 36) },
+      conjunto: { target: V(0, 2, -10), pos: V(-35, 28, 40) },
+      planta: desdeArriba([0, -10], 140, sur(170.1)),
     },
-    vistaInicial: 'costado',
     intro: { target: V(0, 3, 0), pos: V(-25, 20, 35) },
     limites: { x: [-80, 80], z: [-80, 80], y: [0, 8] }, distancia: [4, 220], enfoque: { d: 18, h: 5 },
     inicio: () => `<div class="kicker">Lugar · Maesteg, Chubut</div><h1>Capilla San David</h1>

@@ -148,11 +148,10 @@ export default function construir(c: Contexto): Sitio {
       poligono, celda: 8, filas: 'ABCDEFGHIJ', x1: 24, z0: -56, ncol: 8, nrow: 10, grilla: 'provisoria', rotulo: 3,
     },
     vistas: {
-      fachada: { nombre: 'Fachada', target: V(2, 3, 0), pos: V(52, 5, 4) }, // at street level, across Rivadavia
-      cementerio: { nombre: 'Cementerio', target: V(-18, 0, -22), pos: V(-62, 70, -70) },
-      planta: { nombre: 'Planta', ...desdeArriba([-10, -20], 150, [1, 0]) }, // from above, Rivadavia at the bottom
+      frente: { target: V(2, 3, 0), pos: V(52, 5, 4) }, // at street level, across Rivadavia
+      conjunto: { target: V(-18, 0, -22), pos: V(-62, 70, -70) },
+      planta: desdeArriba([-10, -20], 150, [1, 0]), // from above, Rivadavia at the bottom
     },
-    vistaInicial: 'fachada',
     intro: { target: V(1, 3.5, 3), pos: V(78, 13, 34) },
     limites: { x: [-65, 35], z: [-100, 30] }, distancia: [12, 190], enfoque: { d: 20, h: 24 },
     animar: () => { flagPivot.rotation.y = Math.atan2(camera.position.x - flagPivot.position.x, camera.position.z - flagPivot.position.z); }, vivos: [flagPivot],

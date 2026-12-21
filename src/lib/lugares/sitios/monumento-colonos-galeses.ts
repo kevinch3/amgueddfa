@@ -163,13 +163,10 @@ export default function construir(c: Contexto): Sitio {
   return {
     toca: 'Tocá el monumento.',
     vistas: {
-      frente: { nombre: 'Frente', target: V(1.5, 4.5, 0), pos: V(-23, 5, 17) },
-      figura: { nombre: 'La galesa', target: V(X0 + 0.75, ALTO + 1.6, 0), pos: V(X0 - 5.2, ALTO + 2.2, 3.4) },
-      relieve: { nombre: 'El relieve', target: V(1, 2.4, 2.2), pos: V(0.2, 3.2, 13.5) },
-      costanera: { nombre: 'La costanera', target: V(10, 2, 0), pos: V(-80, 45, 90) },
-      planta: { nombre: 'Planta', ...desdeArriba([10, 0], 260, sur()) },
+      frente: { target: V(1.5, 4.5, 0), pos: V(-23, 5, 17) },
+      conjunto: { target: V(10, 2, 0), pos: V(-80, 45, 90) },
+      planta: desdeArriba([10, 0], 260, sur()),
     },
-    vistaInicial: 'frente',
     intro: { target: V(0, 4, 0), pos: V(-60, 40, 90) },
     limites: { x: [-150, 200], z: [-150, 150], y: [0, 11] }, distancia: [4, 400], enfoque: { d: 22, h: 8 },
     inicio: () => `<div class="kicker">Lugar · Puerto Madryn, Chubut</div><h1>Monumento a los Colonos Galeses</h1>

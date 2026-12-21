@@ -61,12 +61,9 @@ export default function construir(c: Contexto): Sitio {
   return {
     toca: 'Tocá la capilla.',
     vistas: {
-      frente: { nombre: 'Frente', target: V(x1, 2.3, 0), pos: V(x1 + 14, 3, 4) },
-      costado: { nombre: 'Costado', target: V(0, 2, 0), pos: V(9, 6, 20) },
-      ruta: { nombre: 'Desde la ruta', target: V(0, 2, 0), pos: V(70, 14, 25) },
-      planta: { nombre: 'Planta', ...desdeArriba([26, 0], 170, sur(133.9)) },
+      frente: { target: V(x1, 2.3, 0), pos: V(x1 + 14, 3, 4) },
+      planta: desdeArriba([26, 0], 170, sur(133.9)),
     },
-    vistaInicial: 'frente',
     intro: { target: V(0, 2, 0), pos: V(35, 20, 30) },
     limites: { x: [-60, 90], z: [-80, 80] }, distancia: [4, 220], enfoque: { d: 14, h: 4 },
     inicio: () => `<div class="kicker">Lugar · Glan Alaw, Chubut</div><h1>Capilla Glan Alaw</h1>

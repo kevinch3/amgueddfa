@@ -8,9 +8,9 @@ import * as THREE from 'three';
 import { asentar } from './relieve';
 import { fundir } from './fundir';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { cuadros, type Punto } from './geo';
+import { conjuntoDe, cuadros, type Punto } from './geo';
 import { COLOR, crearContexto, type Contexto, type ObjetoEscena } from './motor-escena';
-import type { Sitio } from './tipos';
+import { VISTAS as NOMBRES, type NombreVista, type Sitio, type Toma } from './tipos';
 
 export type Construir = (c: Contexto) => Sitio;
 
@@ -22,9 +22,8 @@ export function montar(stage: HTMLElement, panel: HTMLElement, construir: Constr
   const ctx = crearContexto(stage);
   const { renderer, scene, camera, world, V, ruleLine, polyline, rotulo, objetos } = ctx;
   const sitio = construir(ctx);
-  if (sitio.relieve) { // a place with real ground gets a view of the whole block, and room to zoom out to it
+  if (sitio.relieve) { // a place with real ground gets room to zoom out to the whole block
     const L = sitio.relieve.lado;
-    if (!sitio.relieve.sinVista) sitio.vistas.relieve = { nombre: 'Relieve', target: V(0, 0, 0), pos: V(L * 0.42, L * 0.36, L * 0.56) };
     sitio.distancia = [sitio.distancia[0], Math.max(sitio.distancia[1], L * 1.1)];
     const lim = sitio.limites, m = L / 2;
     sitio.limites = { ...lim, x: [Math.min(lim.x[0], -m), Math.max(lim.x[1], m)], z: [Math.min(lim.z[0], -m), Math.max(lim.z[1], m)] };
@@ -32,8 +31,11 @@ export function montar(stage: HTMLElement, panel: HTMLElement, construir: Constr
   const $ = <T extends HTMLElement>(sel: string) => stage.querySelector(sel) as T;
   const tip = $<HTMLElement>('[data-tip]'), volverBtn = $<HTMLButtonElement>('[data-volver]');
   $<HTMLElement>('[data-toca]').textContent = sitio.toca;
-  $<HTMLElement>('[data-vistas]').innerHTML = Object.entries(sitio.vistas)
-    .map(([k, v]) => `<button type="button" data-vista="${k}" aria-pressed="${k === sitio.vistaInicial}">${v.nombre}</button>`).join('');
+  // the same three views everywhere, in the same order; a place opens on the first
+  const VISTAS: Record<NombreVista, Toma> = { frente: sitio.vistas.frente, conjunto: sitio.vistas.conjunto ?? conjuntoDe(sitio.vistas.frente, sitio.vistas.planta), planta: sitio.vistas.planta };
+  const INICIAL: NombreVista = 'frente';
+  $<HTMLElement>('[data-vistas]').innerHTML = (Object.keys(NOMBRES) as NombreVista[])
+    .map((k) => `<button type="button" data-vista="${k}" aria-pressed="${k === INICIAL}">${NOMBRES[k]}</button>`).join('');
 
   /* ---------- squares ---------- */
   // A place without a cemetery (two chapels, say) has no squares or row labels. No tombs are drawn
@@ -100,7 +102,7 @@ export function montar(stage: HTMLElement, panel: HTMLElement, construir: Constr
   }
 
   /* ---------- navigation ---------- */
-  const VISTAS = sitio.vistas, LIM = sitio.limites;
+  const LIM = sitio.limites;
   if (sitio.distancia[1] * 1.5 > camera.far) { camera.far = sitio.distancia[1] * 1.5; camera.near = Math.max(camera.near, camera.far / 4000); camera.updateProjectionMatrix(); } // landscapes kilometres wide
   const controls = new OrbitControls(camera, renderer.domElement);
   Object.assign(controls, {
@@ -112,7 +114,7 @@ export function montar(stage: HTMLElement, panel: HTMLElement, construir: Constr
     t.x = THREE.MathUtils.clamp(t.x, ...LIM.x); t.z = THREE.MathUtils.clamp(t.z, ...LIM.z); t.y = THREE.MathUtils.clamp(t.y, ...(LIM.y ?? [0, 4]));
   });
   type Vuelo = { curva?: (t: number) => number; t0: number; dur: number; fromT: THREE.Vector3; fromP: THREE.Vector3; toT: THREE.Vector3; toP: THREE.Vector3 };
-  let vuelo: Vuelo | null = null, vistaActual = sitio.vistaInicial;
+  let vuelo: Vuelo | null = null, vistaActual: NombreVista = INICIAL;
   const v3 = (p: { x: number; y: number; z: number }) => V(p.x, p.y, p.z);
   const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
   const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -120,7 +122,7 @@ export function montar(stage: HTMLElement, panel: HTMLElement, construir: Constr
     vuelo = { curva, t0: performance.now(), dur: dur * 1000, fromT: controls.target.clone(), fromP: camera.position.clone(), toT: target.clone(), toP: pos.clone() };
   }
   controls.addEventListener('start', () => { vuelo = null; }); // when the visitor takes over, the glide stops
-  function irVista(nombre: string, dur?: number, curva?: (t: number) => number) {
+  function irVista(nombre: NombreVista, dur?: number, curva?: (t: number) => number) {
     vistaActual = nombre;
     const v = VISTAS[nombre];
     volarA(v3(v.target), v3(v.pos), dur, curva);
@@ -134,7 +136,7 @@ export function montar(stage: HTMLElement, panel: HTMLElement, construir: Constr
     volarA(t, t.clone().add(d).setY(sitio.enfoque.h));
   }
   function volver() { elegir(null); irVista(vistaActual); }
-  stage.querySelectorAll<HTMLElement>('[data-vista]').forEach((b) => { b.onclick = () => irVista(b.dataset.vista!); });
+  stage.querySelectorAll<HTMLElement>('[data-vista]').forEach((b) => { b.onclick = () => irVista(b.dataset.vista as NombreVista); });
   volverBtn.onclick = volver;
 
   /* ---------- choosing with a click (not a drag) ---------- */
@@ -199,11 +201,11 @@ export function montar(stage: HTMLElement, panel: HTMLElement, construir: Constr
   new ResizeObserver(resize).observe(stage);
   resize();
   // opening: a short glide that slows down gently (none if the visitor asked for less motion)
-  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches, V0 = VISTAS[sitio.vistaInicial];
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches, V0 = VISTAS[INICIAL];
   camera.position.copy(v3(quieto ? V0.pos : sitio.intro.pos));
   controls.target.copy(v3(quieto ? V0.target : sitio.intro.target));
   controls.update();
-  if (!quieto) irVista(sitio.vistaInicial, 1.8, easeOut);
+  if (!quieto) irVista(INICIAL, 1.8, easeOut);
   renderer.setAnimationLoop(() => {
     if (vuelo) {
       const u = Math.min(1, (performance.now() - vuelo.t0) / vuelo.dur), k = (vuelo.curva ?? ease)(u);

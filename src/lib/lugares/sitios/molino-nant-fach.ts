@@ -153,12 +153,10 @@ export default function construir(c: Contexto): Sitio {
   return {
     toca: 'Tocá el molino o la rueda.',
     vistas: {
-      frente: { nombre: 'Frente', target: V(0.5, 3.4, 2), pos: V(-7, 6, 30) },
-      rueda: { nombre: 'La rueda', target: V(RX, RY, RZ), pos: V(RX + 6, 4.5, RZ + 14) },
-      planta: { nombre: 'Planta', ...desdeArriba([10, -10], 160, sur()) },
+      frente: { target: V(0.5, 3.4, 2), pos: V(-7, 6, 30) },
+      planta: desdeArriba([10, -10], 160, sur()),
     },
     relieve: { datos: terreno, eje: 0, lado: 1200 },
-    vistaInicial: 'frente',
     intro: { target: V(0, 3, 0), pos: V(35, 22, 45) },
     limites: { x: [-120, 160], z: [-240, 120] }, distancia: [6, 300], enfoque: { d: 22, h: 10 },
     animar: () => { giro.rotation.z -= 0.0025; for (const f of fluyen) f(); }, vivos: [giro],

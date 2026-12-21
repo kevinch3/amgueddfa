@@ -293,14 +293,11 @@ export default function construir(c: Contexto): Sitio {
   return {
     toca: 'Tocá la estación, la galería o el galpón.',
     vistas: {
-      frente: { nombre: 'Desde la calle', target: V(BX, 2.6, BZ - 1), pos: V(BX + 1, 5, BZ - 36) },
-      esquina: { nombre: 'Esquina', target: V(BX - 1, 2.6, BZ - 1), pos: V(BX - 21, 6.5, BZ - 23) },
-      cenefa: { nombre: 'Cenefa', target: V(BX + 5.5, 2.3, BZ + zF + 1), pos: V(BX + 13, 2.6, BZ + zF - 6.5) },
-      conjunto: { nombre: 'Con el galpón', target: V(-20, 1, 0), pos: V(25, 35, -60) },
-      planta: { nombre: 'Planta', ...desdeArriba([-12, 4], 105, sur(14.1)) },
+      frente: { target: V(BX, 2.6, BZ - 1), pos: V(BX + 1, 5, BZ - 36) },
+      conjunto: { target: V(-20, 1, 0), pos: V(25, 35, -60) },
+      planta: desdeArriba([-12, 4], 105, sur(14.1)),
     },
     relieve: { datos: terreno, eje: 14.1, lado: 900 },
-    vistaInicial: 'frente',
     intro: { target: V(-10, 2, 0), pos: V(40, 35, -70) },
     limites: { x: [-120, 120], z: [-60, 140] }, distancia: [4, 300], enfoque: { d: 20, h: 9 },
     inicio: () => `<div class="kicker">Lugar · Gaiman, Chubut</div><h1>Museo Histórico Regional</h1>

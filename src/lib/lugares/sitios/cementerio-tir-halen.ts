@@ -127,12 +127,11 @@ export default function construir(c: Contexto): Sitio {
       poligono: P, celda: 12.5, filas: 'ABCDEFGHIJK', x1: 93, z0: -69.4, ncol: 15, nrow: 11, grilla: 'provisoria', rotulo: 4.5,
     },
     vistas: {
-      entrada: { nombre: 'Entrada', target: V(86, 3, -2), pos: V(128, 5, -18) }, // standing on the road, facing the entrance
-      cementerio: { nombre: 'Cementerio', target: V(-5, 0, -5), pos: V(-215, 150, -165) },
-      planta: { nombre: 'Planta', ...desdeArriba([-3, 0], 430, [1, 0]) }, // from above, the entrance at the bottom
+      frente: { target: V(86, 3, -2), pos: V(128, 5, -18) }, // standing on the road, facing the entrance
+      conjunto: { target: V(-5, 0, -5), pos: V(-215, 150, -165) },
+      planta: desdeArriba([-3, 0], 430, [1, 0]), // from above, the entrance at the bottom
     },
     relieve: { datos: terreno, eje: 109.45, lado: 1000 },
-    vistaInicial: 'entrada',
     intro: { target: V(88, 3, 6), pos: V(175, 14, 70) },
     limites: { x: [-110, 125], z: [-95, 95] }, distancia: [12, 480], enfoque: { d: 30, h: 34 },
     inicio: () => `<div class="kicker">Lugar · 28 de Julio, Chubut</div><h1>Cementerio de Tir Halen</h1>

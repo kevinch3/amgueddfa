@@ -169,13 +169,10 @@ export default function construir(c: Contexto): Sitio {
   return {
     toca: 'Tocá la capilla o la escultura.',
     vistas: {
-      frente: { nombre: 'Frente', target: V(0, 3.5, 0), pos: V(34, 5, 12) },
-      escultura: { nombre: 'La escultura', target: V(x1 + 50, 1.9, -21), pos: V(x1 + 62, 2.8, -27) },
-      lateral: { nombre: 'Lateral', target: V(0, 3, 0), pos: V(-4, 8, 34) },
-      planta: { nombre: 'Planta', ...desdeArriba([(pcx) / 2, (pcz) / 2], 205, sur(49.4)) },
+      frente: { target: V(0, 3.5, 0), pos: V(34, 5, 12) },
+      planta: desdeArriba([(pcx) / 2, (pcz) / 2], 205, sur(49.4)),
     },
-    relieve: { datos: terreno, eje: 49.4, d: [3.19, -2.73], lado: 8000, nieve: 65, sinVista: true },
-    vistaInicial: 'frente',
+    relieve: { datos: terreno, eje: 49.4, d: [3.19, -2.73], lado: 8000, nieve: 65, },
     intro: { target: V(0, 4, 0), pos: V(70, 18, 40) },
     limites: { x: [-90, 130], z: [-90, 110] }, distancia: [10, 210], enfoque: { d: 20, h: 18 },
     inicio: () => `<div class="kicker">Lugar · Trevelin, Chubut</div><h1>Capilla Bethel</h1>

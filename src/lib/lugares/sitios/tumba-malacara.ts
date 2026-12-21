@@ -92,12 +92,10 @@ export default function construir(c: Contexto): Sitio {
   return {
     toca: 'Tocá la tumba o el museo.',
     vistas: {
-      tumba: { nombre: 'La tumba', target: V(0, 0.8, 0), pos: V(-6.5, 2.6, 2.5) },
-      jardin: { nombre: 'El jardín', target: V(-18, 1, -6), pos: V(14, 18, 30) },
-      planta: { nombre: 'Planta', ...desdeArriba([-20, -5], 150, sur()) },
+      frente: { target: V(0, 0.8, 0), pos: V(-6.5, 2.6, 2.5) },
+      planta: desdeArriba([-20, -5], 150, sur()),
     },
     relieve: { datos: terreno, eje: 0, lado: 1000 },
-    vistaInicial: 'tumba',
     intro: { target: V(-10, 1, -5), pos: V(25, 30, 45) },
     limites: { x: [-140, 120], z: [-140, 120] }, distancia: [3, 260], enfoque: { d: 8, h: 5 },
     inicio: () => `<div class="kicker">Lugar · Trevelin, Chubut</div><h1>Tumba de Malacara</h1>

@@ -96,12 +96,10 @@ export default function construir(c: Contexto): Sitio {
   return {
     toca: 'Tocá la capilla.',
     vistas: {
-      frente: { nombre: 'Frente', target: V(fx, 2.5, 0), pos: V(fx + 17, 3.5, 7) },
-      costado: { nombre: 'Costado', target: V(-12, 2.5, 0), pos: V(-4, 5, 26) },
-      entorno: { nombre: 'La escuela y el canal', target: V(-20, 0, -10), pos: V(70, 70, 60) },
-      planta: { nombre: 'Planta', ...desdeArriba([-20, -10], 210, sur(134.8)) },
+      frente: { target: V(fx, 2.5, 0), pos: V(fx + 17, 3.5, 7) },
+      conjunto: { target: V(-20, 0, -10), pos: V(70, 70, 60) },
+      planta: desdeArriba([-20, -10], 210, sur(134.8)),
     },
-    vistaInicial: 'frente',
     intro: { target: V(-12, 2.5, 0), pos: V(20, 18, 28) },
     limites: { x: [-150, 150], z: [-150, 150] }, distancia: [4, 300], enfoque: { d: 18, h: 5 },
     inicio: () => `<div class="kicker">Lugar · La Angostura, Chubut</div><h1>Capilla Salem</h1>

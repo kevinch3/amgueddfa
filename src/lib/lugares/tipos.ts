@@ -10,10 +10,9 @@ export interface Vec3Like { x: number; y: number; z: number }
 /** A camera position: where it looks (target) and where it stands (pos). */
 export interface Toma { target: Vec3Like; pos: Vec3Like }
 
-export interface Vista extends Toma {
-  /** The view button's label. */
-  nombre: string;
-}
+/** The three views every place has, in the order of their buttons, with the buttons' labels. */
+export const VISTAS = { frente: 'Frente', conjunto: 'Conjunto', planta: 'Planta' } as const;
+export type NombreVista = keyof typeof VISTAS;
 
 export interface Cementerio {
   /** The outline in the local frame (from OpenStreetMap). */
@@ -60,13 +59,16 @@ export interface Relieve {
   fijos?: object[];
   /** Hints of snow: above this height (metres over the place's own ground) the block pales to white. */
   nieve?: number;
-  /** No «Relieve» view button: the ground is there, but the place is not about its landform. */
-  sinVista?: boolean;
 }
 
 export interface Sitio {
-  vistas: Record<string, Vista>;
-  vistaInicial: string;
+  /**
+   * Every place has the same three views and opens on the first. `frente`: at eye level, the side a visitor
+   * would photograph. `conjunto`: from above and to one side, the whole place with what surrounds it; left
+   * out, the engine frames it from the other two (`conjuntoDe` in geo.ts). `planta`: from straight above.
+   * A detail (a sculpture, a wheel) is reached by touching it, through its `vuelo`, not by a view of its own.
+   */
+  vistas: { frente: Toma; conjunto?: Toma; planta: Toma };
   /** Where the opening glide starts (it ends at the first view). */
   intro: Toma;
   /** How far the camera's target may wander (y defaults to [0, 4]: raise it for places on high ground), and the zoom limits. */

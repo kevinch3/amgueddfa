@@ -106,11 +106,10 @@ export default function construir(c: Contexto): Sitio {
   return {
     toca: 'Tocá el valle, el río o el punto rojo.',
     vistas: {
-      valle: { nombre: 'El valle', target: V(0, 20, -300), pos: V(500, 700, 2600) },
-      rio: { nombre: 'Al ras del río', target: V(-300, 10, -650), pos: V(900, 160, 200) },
-      planta: { nombre: 'Planta', ...desdeArriba([0, 0], 8200, sur()) },
+      frente: { target: V(-300, 10, -650), pos: V(900, 160, 200) },
+      conjunto: { target: V(0, 20, -300), pos: V(500, 700, 2600) },
+      planta: desdeArriba([0, 0], 8200, sur()),
     },
-    vistaInicial: 'valle',
     intro: { target: V(0, 20, 0), pos: V(1800, 1800, 3600) },
     limites: { x: [-2000, 2000], z: [-2000, 2000] }, distancia: [60, 9000], enfoque: { d: 600, h: 400 },
     inicio: () => `<div class="kicker">Lugar · meseta del Chubut, cerca de Las Plumas</div><h1>Valle de los Mártires</h1>

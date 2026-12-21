@@ -82,12 +82,10 @@ export default function construir(c: Contexto): Sitio {
   return {
     toca: 'Tocá la capilla o la casa vecina.',
     vistas: {
-      costado: { nombre: 'Costado', target: V(-2, 2.5, 0), pos: V(-14, 8, 36) },
-      frente: { nombre: 'Frente', target: V(x1, 2.5, 0), pos: V(x1 + 18, 4, 5) },
-      conjunto: { nombre: 'Conjunto', target: V(-6, 2, 0), pos: V(30, 25, 45) },
-      planta: { nombre: 'Planta', ...desdeArriba([18, 0], 150, sur(224.2)) },
+      frente: { target: V(x1, 2.5, 0), pos: V(x1 + 18, 4, 5) },
+      conjunto: { target: V(-6, 2, 0), pos: V(30, 25, 45) },
+      planta: desdeArriba([18, 0], 150, sur(224.2)),
     },
-    vistaInicial: 'costado',
     intro: { target: V(-4, 2, 0), pos: V(25, 22, 40) },
     limites: { x: [-80, 80], z: [-80, 80] }, distancia: [4, 220], enfoque: { d: 18, h: 5 },
     inicio: () => `<div class="kicker">Lugar · Bethesda, Chubut</div><h1>Capilla Bethesda</h1>

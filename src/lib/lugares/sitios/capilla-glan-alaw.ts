@@ -88,7 +88,7 @@ export default function construir(c: Contexto): Sitio {
       for (let j = 0; j <= n; j++) world.add(outlined(new THREE.BoxGeometry(0.1, 1.25, 0.1).translate(ax + ((bx - ax) * j) / n, 0.62, az + ((bz - az) * j) / n), palo, softLine));
     }
   }
-  for (const [k, [x, z, h]] of ([[-3, -15, 8], [3.5, -16.5, 9.5], [-9, -14, 7], [-17, 2, 7.5], [-16, -8, 8.5], [10, -15, 6]] as [number, number, number][]).entries()) P.poner(world, P.sauce(k), x, 0, z, k * 1.3, h / 7);
+  for (const [k, [x, z, h]] of ([[-4, -17, 5.5], [4, -19, 6.5], [-11, -16, 5], [-19, 3, 5], [-18, -9, 6], [11, -17, 4.5]] as [number, number, number][]).entries()) P.poner(world, P.sauce(k), x, 0, z, k * 1.3, h / 7);
   for (let k = 0; k < 26; k++) { const a = k * 2.4, r = 9 + ((k * 7) % 13); const x = Math.cos(a) * r - 2, z = Math.sin(a) * r * 0.9; if (Math.abs(z) < 2.2 && x > 0) continue; P.poner(world, k % 4 ? P.pasto(k) : P.mata(k), x, 0, z, k, k % 4 ? 2.2 : 0.8); }
 
   /* ---------- what can be touched, and its texts ---------- */

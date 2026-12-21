@@ -1,12 +1,20 @@
 /**
  * Tumba de Malacara · Trevelin: the grave of John Daniel Evans's horse.
  * Local frame: x = East, z = South, the origin at the grave (OpenStreetMap node 1684103937). The museum
- * building, the lane, fences and the plot come from OpenStreetMap; the rock, the plaque, the sign and the
- * garden are drawn from photos (sizes and which way the rock faces are approximate). No cemetery.
+ * building, the lane, fences and the plot come from OpenStreetMap. No cemetery.
+ *
+ * Measure check: there is NO yardstick here. No open photo of the grave was found; its look was read from a
+ * visitor's picture that is not open and is not reproduced. What that picture settles: the inscription is
+ * cut in capitals inside a ruled rectangle on the face of a dark boulder overgrown with ivy; beside it, to
+ * the right, a smaller stone leans back and carries a dark plaque; ferns and broad-leaved plants grow round
+ * them. The sizes are a guess that fits the lettering (a panel about 1.2 × 0.95 m for nine lines of
+ * hand-height capitals, on a rock about 2.1 m wide and 1.4 m tall), and which way the rock faces is unknown
+ * (drawn towards the lane). The wooden sign, the conifers and the planting are illustrative.
  */
 import * as THREE from 'three';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
+import { piezas } from '../piezas';
 import { desdeArriba, sur } from '../geo';
 import terreno from '../terrenos/tumba-malacara.json';
 
@@ -15,7 +23,7 @@ const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel=
 const L = ([e, n]: EN): [number, number] => [e, -n];
 
 export default function construir(c: Contexto): Sitio {
-  const { V, world, inkLine, softLine, wallMat, roofMat, baseMat, outlined, polyline, senda, rotulo, arbol, mallas, objeto, FUENTES } = c;
+  const { V, world, inkLine, softLine, wallMat, baseMat, outlined, polyline, senda, rotulo, mallas, objeto, FUENTES } = c;
   const FUENTE = FUENTES([
     `relieve: ${A('https://registry.opendata.aws/terrain-tiles/', 'Terrain Tiles')} (AWS Open Data; SRTM y otras fuentes públicas), unos 30 m de detalle`,
     `Wikipedia en español, «${A('https://es.wikipedia.org/wiki/Malacara_(caballo)', 'Malacara (caballo)')}» (CC BY-SA 4.0), resumido`,
@@ -35,11 +43,21 @@ export default function construir(c: Contexto): Sitio {
       p.setXYZ(k, x, y, z);
     }
     roca.computeVertexNormals();
-    add(roca.translate(0, 0.2, 0));
-    // the painted lettering, as ruled lines on the face
-    for (let r = 0; r < 7; r++) { const y = 1.15 - r * 0.13, w = r === 6 ? 0.35 : 0.75; tumba.add(polyline([V(-w, y, 0.33), V(w, y, 0.33)], inkLine)); }
-    const losa = add(new THREE.BoxGeometry(0.9, 0.35, 0.6).translate(1.45, 0.18, 0.15), wallMat); losa.rotation.x = 0; // low slab
-    add(new THREE.BoxGeometry(0.62, 0.04, 0.42).translate(1.45, 0.38, 0.15), roofMat); // the dark plaque on it
+    add(roca.translate(0, 0.2, 0), new THREE.MeshLambertMaterial({ color: 0xcbc7be, flatShading: true }));
+    // the inscription, cut in capitals inside a ruled rectangle (wording: OpenStreetMap)
+    const cv = document.createElement('canvas'); cv.width = 600; cv.height = 470;
+    const g = cv.getContext('2d')!; g.fillStyle = '#85817a'; g.fillRect(0, 0, 600, 470); g.strokeStyle = '#f4f1ea'; g.lineWidth = 6; g.strokeRect(8, 8, 584, 454);
+    g.fillStyle = '#f4f1ea'; g.font = '600 38px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    ['AQUI YACEN LOS', 'RESTOS DE MI CABALLO', 'EL MALACARA QUE ME', 'SALVO LA VIDA EN EL ATA', 'QUE DE LOS INDIOS EN EL VA', 'LLE DE LOS MARTIRES EL 4', '3 84 AL REGRESARME', 'DE LA CORDILLERA', 'R I P    JOHN D EVANS'].forEach((t, k) => g.fillText(t, 300, 44 + k * 48, 560));
+    const panel = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.94), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cv) })); panel.position.set(-0.1, 0.78, 0.335); tumba.add(panel);
+    // the smaller stone beside it, leaning back, with its dark plaque
+    const losa = add(new THREE.BoxGeometry(0.8, 0.62, 0.16), new THREE.MeshLambertMaterial({ color: 0xcfcbc2 })); losa.rotation.x = -0.5; losa.position.set(1.5, 0.36, 0.35);
+    const placa = add(new THREE.BoxGeometry(0.6, 0.44, 0.03), new THREE.MeshLambertMaterial({ color: 0x6b6a66 })); placa.rotation.x = -0.5; placa.position.set(1.5, 0.4, 0.44);
+  }
+  const P = piezas(c);
+  { // ivy over the rock, ferns and broad leaves round it (illustrative)
+    for (const [k, [x, y, z, e]] of ([[-0.6, 1.22, -0.45, 0.55], [0.3, 1.26, -0.5, 0.6], [0.95, 1.0, -0.35, 0.5], [-1.1, 0.8, -0.3, 0.45], [0.1, 0.95, -0.85, 0.7]] as number[][]).entries()) P.poner(tumba, P.mata(k), x, y, z, k, e);
+    for (let k = 0; k < 14; k++) { const a = k * 2.4, r = 1.7 + (k % 4) * 0.45; if (Math.sin(a) > 0.2 && Math.abs(Math.cos(a) * r) < 1.6) continue; P.poner(tumba, k % 3 ? P.pasto(k) : P.mata(k + 1), Math.cos(a) * r, 0, Math.sin(a) * r, k, k % 3 ? 1.6 : 0.45); }
   }
   // the wooden sign on a post, a few metres off
   const cartel = new THREE.Group(), lineaC = c.linea();
@@ -67,7 +85,7 @@ export default function construir(c: Contexto): Sitio {
     [[-57.7, -33.4], [-41.8, -21.7], [-90.3, 27.8]],
     [[112.8, 66.3], [96.9, 82.0], [29.2, 148.4], [-90.3, 27.8]],
   ] as EN[][]) world.add(polyline(f.map(L).map(([x, z]) => V(x, 0.6, z)), softLine)); // fences (OSM)
-  for (const [x, z, a] of [[5, -6, 11], [-9, 13, 13], [8, 6, 9], [-14, -12, 14], [12, -16, 12]] as [number, number, number][]) arbol(x, z, a); // conifers of the garden, illustrative
+  for (const [k, [x, z, a]] of ([[5, -6, 11], [-9, 13, 13], [8, 6, 9], [-14, -12, 14], [12, -16, 12]] as [number, number, number][]).entries()) P.poner(world, P.pino(k), x, 0, z, k, a); // conifers of the garden, illustrative
   const calle = (([[-130.4, -5.2], [-120.8, 2.4], [-49.9, 75.6], [2.6, 129.8]] as EN[]).map(L));
   senda(calle, 10, inkLine);
   { const r = rotulo('avenida 9 de Julio', -95, -45, 2.6, true); r.position.y = 0.3; r.material.opacity = 0.7; }
@@ -92,7 +110,7 @@ export default function construir(c: Contexto): Sitio {
   return {
     toca: 'Tocá la tumba o el museo.',
     vistas: {
-      frente: { target: V(0, 0.8, 0), pos: V(-6.5, 2.6, 2.5) },
+      frente: { target: V(0, 0.8, 0.3), pos: V(-5.2, 1.7, 1.2) },
       planta: desdeArriba([-20, -5], 150, sur()),
     },
     relieve: { datos: terreno, eje: 0, lado: 1000 },

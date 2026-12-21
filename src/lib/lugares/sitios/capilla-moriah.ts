@@ -1,17 +1,38 @@
 /**
  * Capilla Moriah · Trelew.
  * Local frame: x = the nave's axis towards the front (NE, towards calle Rivadavia), z = towards the
- * annex (SE). Footprints from OpenStreetMap (chapel: way 459834387; cemetery: way 459834498);
- * heights estimated from photos. No tombs are drawn until real data arrives.
+ * annex (SE). Footprints from OpenStreetMap (chapel: way 459834387; cemetery: way 459834498).
+ *
+ * Proportion check, on a near-frontal photo by Gastón Cuello (Commons, «Capel Moriah, Trelew 09», CC BY-SA
+ * 4.0). Yardstick: the front wall's width, 8.4 m in OpenStreetMap (648 px, 77.1 px/m). Reading ±0.07 m;
+ * the yardstick may be off by half a metre, which moves every height by 6 %. Metres above the ground:
+ *
+ *   front wall     8.4 wide · grey plinth to 1.19 · flat shoulders 0.69 wide at 4.99 · apex 6.50
+ *   front door     surround 1.71 wide, apex 3.53 · leaves 1.37 × 2.18 under a pointed fanlight
+ *   front windows  surround 0.99 wide, sill 1.23, apex 3.46 · centres 2.4 either side of the door
+ *   round vent     0.78 across, centre at 5.17 · wall anchors 3.76 either side, at 3.3 · plaque 1.37 right, at 1.8
+ *   annex          10.0 out from the nave and 4.8 wide, its NE wall 6.3 behind the front (OpenStreetMap; the
+ *                  photo agrees on the length if its plinth is as high as the nave's). Wikipedia gives 8 × 6.
+ *                  NE wall from the nave: window at 2.5, door at 5.1, window at 7.9; windows 1.19 wide with
+ *                  their surround, sill 1.19, top 3.3; eave about 4.0, ridge about 5.4
+ *
+ * Not measured: the nave's side walls (eave taken as 4.6, under the shoulders), its side windows (drawn like
+ * the annex's; four on the NW and three on the SE, nine with the front's, as Wikipedia counts), the annex's
+ * SW side and end, the back. Placed by eye from the photos: the street wall, the lawn, the path, the
+ * information board, the flagpole, the pines. The small block behind the annex is from an earlier reading.
+ * No tombs are drawn until real data arrives.
  */
 import * as THREE from 'three';
 import { marco, desdeArriba } from '../geo';
 import { dibujarGales } from '../bandera-gales';
-import type { Contexto } from '../motor-escena';
+import { nave } from '../capilla';
+import type { Contexto, Cara } from '../motor-escena';
+import { piezas, Taller } from '../piezas';
+import { detalles } from '../detalle';
 import type { Sitio } from '../tipos';
 
 export default function construir(c: Contexto): Sitio {
-  const { V, world, inkLine, softLine, wallMat, roofMat, baseMat, outlined, polyline, SL, T, ext, house, parapet, chevron, opening, anchor, plaque, place, senda, rotulo, flagTex, mallas, objeto, FUENTES, camera } = c;
+  const { V, world, inkLine, softLine, wallMat, baseMat, outlined, polyline, ext, house, parapet, opening, anchor, place, senda, rotulo, flagTex, mallas, objeto, FUENTES, camera } = c;
   const aLocal = marco(48);
   const FUENTE = FUENTES([
     'Wikipedia en español, «<a href="https://es.wikipedia.org/wiki/Capilla_Moriah" target="_blank" rel="noopener">Capilla Moriah</a>» (CC BY-SA 4.0), resumido',
@@ -20,49 +41,60 @@ export default function construir(c: Contexto): Sitio {
   const poligono = ([[-51.7, 84.5], [11.7, 23.5], [-10.1, -2.1], [10.8, -21.2], [-22.8, -61.4], [-78.7, 47.1], [-76.7, 61.4]] as [number, number][]).map(aLocal);
 
   /* ---------- the chapel ---------- */
+  const P = piezas(c), D = detalles(c);
   const chapel = new THREE.Group();
   world.add(chapel);
   const chapelLine = c.linea();
-  const NAVE = { x0: -6.8, x1: 6.8, W: 8.4, eave: 4.0, sh: 5.3, apex: 7.0, base: 1.3, ridge: 0 };
-  const A = { x0: -6.8, x1: -0.8, z0: 4.2, z1: 12.2, eave: 3.8, sh: 4.6, apex: 5.9, base: 1.1, W: 0, xc: 0, ridge: 0 };
-  NAVE.ridge = NAVE.eave + (SL * NAVE.W) / 2;
-  A.W = A.x1 - A.x0; A.xc = (A.x0 + A.x1) / 2; A.ridge = A.eave + (SL * A.W) / 2;
-  const add = (geo: THREE.BufferGeometry, mat: THREE.Material = wallMat) => { const o = outlined(geo, mat, chapelLine); chapel.add(o); return o; };
-  { // nave: axis along x, front at x1
-    const N = NAVE, P = 0.4, alongX = (g: THREE.BufferGeometry) => g.rotateY(Math.PI / 2);
-    add(alongX(ext(house(N.W, N.eave, N.ridge), N.x1 - N.x0 - 2 * P)).translate(N.x0 + P, 0, 0));
-    add(alongX(ext(parapet(N.W, N.sh, N.apex, 0.7), P)).translate(N.x1 - P, 0, 0));
-    add(alongX(ext(parapet(N.W, N.sh, N.apex, 0.7), P)).translate(N.x0, 0, 0));
-    add(alongX(ext(chevron(N.W, N.eave, N.ridge, 0.3), N.x1 - N.x0 - 2 * P)).translate(N.x0 + P, 0.03, 0), roofMat);
-    const b = add(new THREE.BoxGeometry(N.x1 - N.x0 + 0.06, N.base, N.W + 0.06), baseMat);
-    b.position.y = N.base / 2;
+  const ladrillo = P.M.ladrillo, gris = P.lam(0xc9c7c1), blanco = P.M.blanco, chapa = P.lam(P.PAL.chapa), rojo = P.lam(0xb5584a), hierro = new THREE.LineBasicMaterial({ color: 0x5d6461 });
+  const NAVE = { x0: -6.85, x1: 6.85, W: 8.4, eave: 4.6, sh: 4.99, apex: 6.5, base: 1.19, ridge: 6.25 };
+  const A = { z0: 4.2, L: 10, W: 4.8, xNE: 0.55, eave: 4.0, ridge: 5.4, base: 1.19 }; // the annex: out along z, its NE wall 6.3 m behind the front
+  const add = (geo: THREE.BufferGeometry, mat: THREE.Material = ladrillo, g: THREE.Object3D = chapel) => { const o = outlined(geo, mat, chapelLine); g.add(o); return o; };
+  const en = (g: THREE.Object3D, p: ReturnType<typeof P.ventana>, cara: Cara, u: number, y: number) => P.enCara(g, P.poner(g, p, 0, 0, 0, 0, 1, chapelLine), cara, u, y);
+  /** Iron bars over a window `w` wide, from the sill up to `h`. */
+  const reja = (w: number, h: number) => P.una(`reja${w}/${h}`, (t: Taller) => {
+    for (let k = 0; k <= 4; k++) t.trazo([V(-w / 2 + (w * k) / 4, 0, 0.12), V(-w / 2 + (w * k) / 4, h, 0.12)], hierro);
+    for (const y of [0.05, h * 0.38, h * 0.5, h]) t.trazo([V(-w / 2, y, 0.12), V(w / 2, y, 0.12)], hierro);
+  });
+  const hastial = (w: number, y0: number, sh: number, apex: number, inset: number): [number, number][] => [[-w / 2, y0], [w / 2, y0], [w / 2, sh], [w / 2 - inset, sh], [w / 2 - inset - 0.15, sh + 0.14], [0, apex], [-(w / 2 - inset - 0.15), sh + 0.14], [-(w / 2 - inset), sh], [-w / 2, sh]];
+  { // nave: axis along x, a shouldered gable wall rising above the roof at each end
+    const N = NAVE, G = 0.4, alongX = (g: THREE.BufferGeometry) => g.rotateY(Math.PI / 2);
+    add(alongX(ext(house(N.W, N.eave, N.ridge), N.x1 - N.x0 - 2 * G)).translate(N.x0 + G, 0, 0));
+    for (const x of [N.x1 - G, N.x0]) add(alongX(ext(parapet(N.W, N.sh, N.apex, 0.69), G)).translate(x, 0, 0));
+    for (const [x, s] of [[N.x1, 1], [N.x0, -1]] as const) { // the coping, painted red
+      const tapa = new THREE.Shape(hastial(N.W + 0.1, N.sh, N.sh, N.apex + 0.02, 0.69).slice(2).map(([u, y]) => new THREE.Vector2(u, y + 0.06)));
+      tapa.holes = []; const pts = tapa.getPoints(), bajo = pts.map((q) => new THREE.Vector2(q.x, q.y - 0.12)).reverse();
+      add(alongX(ext(new THREE.Shape([...pts, ...bajo]), G + 0.1)).translate(s > 0 ? x - G - 0.05 : x - 0.05, 0, 0), rojo);
+    }
+    P.techo(chapel, chapelLine, { x0: N.x0 + G + 0.15, x1: N.x1 - G - 0.15, ancho: N.W, alero: N.eave, cumbrera: N.ridge, vuelo: 0.12 });
+    const b = add(new THREE.BoxGeometry(N.x1 - N.x0 + 0.1, N.base, N.W + 0.1), gris); b.position.y = N.base / 2;
+    for (const [x, s] of [[N.x1, 1], [N.x0, -1]] as const) P.piel(chapel, { axis: 'x', at: x, sign: s }, hastial(N.W, N.base, N.sh, N.apex, 0.69));
+    for (const s of [1, -1] as const) P.piel(chapel, { axis: 'z', at: (s * N.W) / 2, sign: s }, [[N.x0, N.base], [N.x1, N.base], [N.x1, N.eave], [N.x0, N.eave]]);
   }
-  { // annex (Wikipedia: 8 × 6 m, one door and four windows): axis along z, against the nave's SE side
-    const P = 0.4;
-    add(ext(house(A.W, A.eave, A.ridge), A.z1 - A.z0 - P).translate(A.xc, 0, A.z0));
-    add(ext(parapet(A.W, A.sh, A.apex, 0.5), P).translate(A.xc, 0, A.z1 - P));
-    const zIn = (NAVE.ridge - A.ridge) / SL; // where the annex ridge meets the nave roof
-    add(ext(chevron(A.W, A.eave, A.ridge, 0.3), A.z1 - P - zIn).translate(A.xc, 0.03, zIn), roofMat);
-    const ch = add(new THREE.BoxGeometry(0.7, 0.8, 0.45)); ch.position.set(A.xc, A.apex + 0.3, A.z1 - 0.2);
-    const b = add(new THREE.BoxGeometry(A.W + 0.06, A.base, A.z1 - A.z0 + 0.03), baseMat);
-    b.position.set(A.xc, A.base / 2, (A.z0 + A.z1) / 2 + 0.015);
-    const yE = A.eave - SL * 0.3 + T + 0.02, zE = NAVE.W / 2 + 0.3; // valleys
-    for (const sg of [-1, 1]) chapel.add(polyline([V(A.xc + sg * (A.W / 2 + 0.3), yE, zE), V(A.xc, A.ridge + T + 0.02, zIn)], chapelLine));
+  const anexo = new THREE.Group(); // its own frame: x runs out from the nave (the world's z), z towards the SW
+  anexo.position.set(A.xNE - A.W / 2, 0, A.z0 + A.L / 2); anexo.rotation.y = -Math.PI / 2; chapel.add(anexo);
+  {
+    nave(c, anexo, chapelLine, { largo: A.L, ancho: A.W, alero: A.eave, cumbrera: A.ridge, zocalo: A.base, muro: ladrillo, techo: chapa, zocaloMat: gris, vuelo: 0.1 });
+    add(ext(parapet(A.W, A.eave + 0.25, A.ridge + 0.4, 0.5), 0.3).rotateY(Math.PI / 2).translate(A.L / 2 - 0.3, 0, 0), gris, anexo); // the end wall, rendered, rising above the roof
+    P.techo(anexo, chapelLine, { x0: -A.L / 2 - 2.2, x1: A.L / 2 - 0.4, ancho: A.W, alero: A.eave, cumbrera: A.ridge, vuelo: 0.2 }); // it runs on into the nave's roof
+    for (const s of [1, -1] as const) P.piel(anexo, { axis: 'z', at: (s * A.W) / 2, sign: s }, [[-A.L / 2, A.base], [A.L / 2, A.base], [A.L / 2, A.eave], [-A.L / 2, A.eave]]);
   }
-  { const b = add(new THREE.BoxGeometry(2.4, 2.8, 4.4)); b.position.set(-8.0, 1.4, 9.4); } // toilets
+  { const b = add(new THREE.BoxGeometry(2.4, 2.8, 4.4), blanco); b.position.set(-8.1, 1.4, 9.4); } // the small block behind
   { // openings
-    const ab = (spec: Parameters<typeof opening>[0]) => opening(spec, chapelLine);
-    const pon = (o: THREE.Object3D, f: Parameters<typeof place>[2], u: number, y: number) => place(chapel, o, f, u, y);
-    const frente = { axis: 'x', at: NAVE.x1, sign: 1 } as const, naveNO = { axis: 'z', at: -NAVE.W / 2, sign: -1 } as const, naveSE = { axis: 'z', at: NAVE.W / 2, sign: 1 } as const;
-    const anexoNE = { axis: 'x', at: A.x1, sign: 1 } as const, anexoSO = { axis: 'x', at: A.x0, sign: -1 } as const;
-    pon(ab({ w: 1.5, h: 3.7, kind: 'pointed', door: true }), frente, 0, 0);
-    pon(ab({ w: 1.0, h: 2.5, kind: 'pointed' }), frente, -2.5, 1.4); pon(ab({ w: 1.0, h: 2.5, kind: 'pointed' }), frente, 2.5, 1.4);
-    pon(ab({ w: 0.8, kind: 'circle' }), frente, 0, 5.6);
-    pon(anchor(chapelLine), frente, -3.55, 3.8); pon(anchor(chapelLine), frente, 3.55, 3.8); pon(plaque(chapelLine), frente, 1.4, 2.0);
-    for (const x of [5.0, 2.9, 0.8]) pon(ab({ w: 0.95, h: 2.3 }), naveSE, x, 1.4);
-    for (const x of [4.6, 1.6, -1.4, -4.4]) pon(ab({ w: 0.95, h: 2.3 }), naveNO, -x, 1.4);
-    pon(ab({ w: 0.95, h: 2.0 }), anexoNE, -10.6, 1.2); pon(ab({ w: 1.0, h: 2.7, door: true }), anexoNE, -8.2, 0); pon(ab({ w: 0.95, h: 2.0 }), anexoNE, -5.8, 1.2);
-    pon(ab({ w: 0.95, h: 2.0 }), anexoSO, 6.0, 1.2); pon(ab({ w: 0.95, h: 2.0 }), anexoSO, 10.4, 1.2);
+    const frente: Cara = { axis: 'x', at: NAVE.x1, sign: 1 }, naveNO: Cara = { axis: 'z', at: -NAVE.W / 2, sign: -1 }, naveSE: Cara = { axis: 'z', at: NAVE.W / 2, sign: 1 };
+    const aNE: Cara = { axis: 'z', at: -A.W / 2, sign: -1 }, aSO: Cara = { axis: 'z', at: A.W / 2, sign: 1 };
+    const ojival = P.ventana({ w: 0.67, h: 2.1, arco: 'ojival', guarda: 'blanco' }), medio = P.ventana({ w: 0.85, h: 2.0, arco: 'medio', guarda: 'blanco' });
+    en(chapel, P.puerta({ w: 1.37, h: 3.37, arco: 'ojival', color: blanco, tablas: true }), frente, 0, 0.12);
+    for (const u of [-2.4, 2.4]) { en(chapel, ojival, frente, u, 1.3); en(chapel, reja(0.67, 1.3), frente, u, 1.3); }
+    place(chapel, opening({ w: 0.78, kind: 'circle' }, chapelLine), frente, 0, 5.17);
+    for (const u of [-3.76, 3.76]) { const a = anchor(new THREE.LineBasicMaterial({ color: 0xb5584a })); a.scale.setScalar(1.25); place(chapel, a, frente, u, 3.3); }
+    { const pl = outlined(new THREE.BoxGeometry(0.42, 0.3, 0.04), P.lam(0x5d6461), chapelLine); place(chapel, pl, frente, 1.37, 1.8); }
+    for (const x of [5.0, 2.9, 0.8]) { en(chapel, medio, naveSE, x, 1.3); en(chapel, reja(0.85, 1.5), naveSE, x, 1.3); }
+    for (const x of [4.6, 1.6, -1.4, -4.4]) { en(chapel, medio, naveNO, -x, 1.3); en(chapel, reja(0.85, 1.5), naveNO, -x, 1.3); }
+    const lx = (d: number) => -A.L / 2 + d; // along the annex, metres out from the nave
+    for (const d of [2.5, 7.9]) { en(anexo, medio, aNE, -lx(d), 1.27); en(anexo, reja(0.85, 1.5), aNE, -lx(d), 1.27); }
+    en(anexo, P.puerta({ w: 0.9, h: 2.85, arco: 'medio', color: blanco, tablas: true }), aNE, -lx(5.1), 0.12);
+    for (const d of [3.0, 7.5]) en(anexo, medio, aSO, lx(d), 1.27);
+    for (const [x, z] of [[NAVE.x1 - 0.1, NAVE.W / 2 + 0.08], [A.xNE + 0.08, A.z0 + A.L - 0.3]]) chapel.add(polyline([V(x, 0, z), V(x, 4.0, z)], hierro)); // downpipes
   }
 
   /* ---------- flagpole: Argentine flag above, Welsh below ---------- */
@@ -107,7 +139,26 @@ export default function construir(c: Contexto): Sitio {
   for (const x of [27, 35]) world.add(polyline([V(x, 0.02, -105), V(x, 0.02, 40)], inkLine)); // calle Rivadavia
   for (let z = -104; z < 40; z += 6) world.add(polyline([V(31, 0.02, z), V(31, 0.02, z + 3)], softLine));
   { const r = rotulo('calle Rivadavia', 31, 0, 1.0, true); r.position.y = 0.3; r.material.opacity = 0.7; }
-  senda([[NAVE.x1, 0], [25, 0]], 1.6);
+  { // the chapel's plot: a lawn, a concrete path to the door, the white wall with pillars and railings on the street
+    const cesped = D.plano(D.CESPED), hormigon = D.plano(0xdedbd3);
+    D.paño(world, -9.5, 24.6, -6.6, 23.6, cesped, 0.04);
+    D.paño(world, NAVE.x1, 24.6, -0.85, 0.85, hormigon, 0.06); D.paño(world, 0.7, NAVE.x1 + 1.6, NAVE.W / 2, NAVE.W / 2 + 1.3, hormigon, 0.06);
+    const muro = new THREE.Group(), lineaM = softLine; world.add(muro);
+    const tramo = (za: number, zb: number) => {
+      muro.add(outlined(new THREE.BoxGeometry(0.3, 0.6, zb - za).translate(25, 0.3, (za + zb) / 2), P.M.blanco, lineaM));
+      for (const y of [0.8, 1.25]) muro.add(polyline([V(25, y, za), V(25, y, zb)], hierro));
+      for (let z = za + 0.25; z < zb; z += 0.25) muro.add(polyline([V(25, 0.6, z), V(25, 1.3, z)], hierro));
+    };
+    const pilares = [-6.6, -1.1, 1.1, 6.6, 12.2, 17.8, 23.6];
+    for (const z of pilares) muro.add(outlined(new THREE.BoxGeometry(0.5, 1.55, 0.5).translate(25, 0.775, z), P.M.blanco, lineaM));
+    pilares.forEach((z, k) => { if (k + 1 < pilares.length && !(z === -1.1)) tramo(z + 0.25, pilares[k + 1] - 0.25); }); // the gap is the gate
+    // the information board on the lawn: a dark panel leaning on two legs
+    const tabla = new THREE.Group(); tabla.position.set(18.5, 0, 7.5); tabla.rotation.y = Math.PI / 2 - 0.5; world.add(tabla);
+    tabla.add(outlined(new THREE.BoxGeometry(2.0, 1.0, 0.05).rotateX(-0.25).translate(0, 1.55, 0), P.lam(0x4f5557), softLine), outlined(new THREE.BoxGeometry(1.8, 0.45, 0.04).rotateX(-1.0).translate(0, 0.95, 0.25), P.M.blanco, softLine));
+    for (const dx of [-0.7, 0.7]) tabla.add(outlined(new THREE.BoxGeometry(0.1, 1.2, 0.06).translate(dx, 0.6, 0), P.lam(0x4f5557), softLine));
+    // pines behind and beside the chapel
+    for (const [k, [x, z, h]] of ([[-13, 14, 11], [-4, 20.5, 12], [3, 21.5, 10], [-15, 4, 12.5], [-14, -4, 10], [21, 21, 9]] as [number, number, number][]).entries()) P.poner(world, P.pino(k), x, 0, z, k, h);
+  }
   senda([[-7.8, -7.2], [-3.5, -46], [6, -46]]);
   senda([[-8.4, -8.4], [-23, -8.4]]);
   // marble monolith to Abraham Matthews (Wikipedia) and a stele with a plaque (photos)
@@ -149,7 +200,7 @@ export default function construir(c: Contexto): Sitio {
     },
     vistas: {
       frente: { target: V(2, 3, 0), pos: V(52, 5, 4) }, // at street level, across Rivadavia
-      conjunto: { target: V(-18, 0, -22), pos: V(-62, 70, -70) },
+      conjunto: { target: V(-12, 0, -16), pos: V(66, 52, 44) }, // from over the street: the chapel in front, the cemetery behind it
       planta: desdeArriba([-10, -20], 150, [1, 0]), // from above, Rivadavia at the bottom
     },
     intro: { target: V(1, 3.5, 3), pos: V(78, 13, 34) },

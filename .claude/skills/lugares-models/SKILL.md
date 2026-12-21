@@ -69,7 +69,8 @@ The explanation (what a model is, where each file lives, how real ground works) 
    every place before and after and compare the two runs with `--comparar`.
 9. **Proportion check**, before any preview, for every building drawn from a photo (below).
 10. **Preview to the maintainer**, then wait.
-11. **After the OK:** `python3 -m pytest -q`, `npx vitest run`, `npm run build`; pull request
+11. **After the OK:** `node scripts/lugares_capturas.mjs <folder> <slug> --miniaturas` rewrites the place's
+    thumbnail and share image when its Frente view changed, or it is new; then `python3 -m pytest -q`, `npx vitest run`, `npm run build`; pull request
     without attribution lines; squash merge; check the live page answers 200 with `noindex`; note
     the findings and known flaws on issue #313; `python3 -m scripts.limpiar_worktrees --borrar`;
     stop the preview with `pkill -f "[a]stro preview --port <N>"` as a command on its own.

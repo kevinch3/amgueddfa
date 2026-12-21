@@ -703,6 +703,15 @@ describe('static build', () => {
     }
   });
 
+  it('every Lugares 3D view has a thumbnail, shown in the list, and a share image', () => {
+    const hub = read('lugares/index.html');
+    for (const v of VISTAS) {
+      for (const ext of ['webp', 'jpg']) expect(existsSync(join(DIST, `lugares/miniaturas/${v}.${ext}`)), `${v}.${ext}`).toBe(true);
+      expect(hub, v).toContain(`src="/lugares/miniaturas/${v}.webp"`);
+      expect(read(`lugares/${v}/index.html`), v).toMatch(new RegExp(`<meta property="og:image" content="[^"]*/lugares/miniaturas/${v}\\.jpg"`));
+    }
+  });
+
   it('a Lugares 3D view says it is loading until it has drawn, and not at all without JavaScript', () => {
     for (const v of VISTAS) {
       const html = read(`lugares/${v}/index.html`);

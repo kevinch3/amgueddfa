@@ -19,7 +19,7 @@ export function getStaticPaths() {
 }
 const { lugar, conCementerio } = Astro.props as { lugar: Lugar; conCementerio: boolean };
 ---
-<Base title={`${lugar.nombre} · ${lugar.donde}`} description={lugar.resumen} current="lugares" searchable>
+<Base title={`${lugar.nombre} · ${lugar.donde}`} description={lugar.resumen} image={url(`lugares/miniaturas/${Astro.params.lugar}.jpg`)} current="lugares" searchable>
   {/* The place texts are Spanish until the section is translated (an open issue): marked as such. */}
   <div lang="es">
   <nav class="lugar-miga" aria-label="Lugares">

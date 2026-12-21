@@ -42,6 +42,7 @@ paper-coloured ground, so that nobody takes it for a photograph. Three things fo
 | The page | `src/pages/lugares/[lugar].astro` |
 | Fetch scripts, run by hand | `scripts/lugares_terreno.py`, `scripts/lugares_base.py` |
 | Pictures of every view of every place, and what each costs to draw | `scripts/lugares_capturas.mjs` |
+| Each place's thumbnail (the list, the front page) and share image, made from its Frente view | `public/lugares/miniaturas/<slug>.webp` and `.jpg` |
 | Tests | `tests-js/lugares*.test.ts`, `tests/test_lugares_*.py`, and the Lugares block of `tests-js/build.test.ts` |
 
 A scene file exports one function, `construir(c)`, which adds shapes to `c.world` and returns a
@@ -112,7 +113,9 @@ once: it opens each view at 1200 and 390 px in Chrome, fails on a console error 
 thing with nothing to touch, saves the pictures and writes the draws, triangles and start-up time
 to `resumen.json`. Before a change to the engine or to a shared helper, run it on `origin/main` and
 again on the change, then `node scripts/lugares_capturas.mjs --comparar <before> <after>` lists
-every picture that differs. It does not replace looking: it cannot tell whether a chapel looks
+every picture that differs. With `--miniaturas` it also rewrites the thumbnail and the share image of
+each place it photographs, from its Frente view: run it for a place whenever its Frente changes, and
+for a new place (a build test fails if one is missing). It does not replace looking: it cannot tell whether a chapel looks
 like the chapel.
 
 The build does not type-check and `npx astro check` hangs here, so a wrong helper argument shows

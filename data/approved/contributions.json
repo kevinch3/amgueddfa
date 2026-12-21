@@ -1516,6 +1516,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "219c057f-2bb5-4a0e-acbb-4ecee93436a7",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1904,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "Mathew Henry Jones, «Trelew, un desafío patagónico», tomo 1904-1913, págs. 65 y 66",
+      "lote": "330b02e3-5dce-4671-95a5-31a6d6abc74c",
+      "value": "Galpón de piedra de la Compañía Mercantil del Chubut, Trelew"
+    },
+    "created_at": "2026-12-21T13:26:16.648421+00:00",
+    "reviewed_at": "2026-12-21T13:26:16.648421+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "22082a4c-7701-4522-a8c1-c86dbc541f7f",
     "type": "fact",
     "coleccion": "mimosa",
@@ -5506,9 +5522,10 @@
     "year": 1904,
     "item_id": null,
     "payload": {
-      "field": "other",
+      "field": "ganador_silla",
+      "fuente": "Mathew Henry Jones, «Trelew, un desafío patagónico», tomo 1904-1913, págs. 65 y 66",
       "lote": "41065fe3-49b4-4f1b-b90d-c52a728003fb",
-      "value": "Ganador: William Hughes (Glan Caeron)."
+      "value": "William Hughes (Glan Caeron)"
     },
     "created_at": "2026-11-16T18:31:17.630618+00:00",
     "reviewed_at": "2026-11-16T18:31:17.630618+00:00",
@@ -6974,6 +6991,22 @@
     "created_at": "2026-12-16T10:03:14.695894+00:00",
     "reviewed_at": "2026-12-16T11:38:44.013059+00:00",
     "display_name": "Raúl Horacio Comes"
+  },
+  {
+    "id": "9a287402-03d2-4929-b053-fce58919576a",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1904,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Mathew Henry Jones, «Trelew, un desafío patagónico», tomo 1904-1913, págs. 65 y 66",
+      "lote": "330b02e3-5dce-4671-95a5-31a6d6abc74c",
+      "value": "1904-12-23"
+    },
+    "created_at": "2026-12-21T13:26:16.648421+00:00",
+    "reviewed_at": "2026-12-21T13:26:16.648421+00:00",
+    "display_name": "Meirion Griffiths"
   },
   {
     "id": "9a81650c-71c1-4cce-b6cb-f5fbdb25374c",
@@ -9321,6 +9354,22 @@
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "c74e7136-52d3-4827-96f8-e1286e05fbc2",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1904,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Mathew Henry Jones, «Trelew, un desafío patagónico», tomo 1904-1913, págs. 65 y 66",
+      "lote": "330b02e3-5dce-4671-95a5-31a6d6abc74c",
+      "value": "Presidieron: Juan G. Maciel, gobernador interino; Luis Navarro Careaga, juez letrado; Pedro Godoy, jefe del Regimiento 6 de Infantería"
+    },
+    "created_at": "2026-12-21T13:26:16.648421+00:00",
+    "reviewed_at": "2026-12-21T13:26:16.648421+00:00",
+    "display_name": "Meirion Griffiths"
   },
   {
     "id": "c77c859d-9950-45f3-8305-82d7a0a3e078",

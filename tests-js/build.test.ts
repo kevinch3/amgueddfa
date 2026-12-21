@@ -244,12 +244,17 @@ describe('static build', () => {
     expect(home).not.toContain('id="fest-dolavon"');
   });
 
-  it('articles: index built; drafts not published, so no nav item and no year block', () => {
-    expect(existsSync(distPath('articulos/index.html'))).toBe(true);
+  it('articles: a published one is in the menu and on its year page, with its winners; drafts are nowhere', () => {
     expect(existsSync(distPath('articulos/los-anos-sin-eisteddfod/index.html'))).toBe(false);
+    const art = readFileSync(distPath('articulos/del-tren-al-gorsedd-1904/index.html'), 'utf8');
+    expect(art).toContain('por <strong>Meirion Griffiths</strong>');
+    expect(art.match(/class="art-datos"/g)).toHaveLength(2);
+    const y1904 = readFileSync(distPath('chubut/1904/index.html'), 'utf8');
+    expect(y1904).toContain('href="/eisteddfod/articulos/del-tren-al-gorsedd-1904/"');
+    expect(y1904).toMatch(/<dt>Soprano<\/dt>\s*<dd>Myfanwy Evans<\/dd>/);
     const y1954 = readFileSync(distPath('chubut/1954/index.html'), 'utf8');
     expect(y1954).not.toContain('Artículos sobre este período');
-    expect(y1954).not.toContain('href="/eisteddfod/articulos/"');
+    expect(y1954).toContain('href="/eisteddfod/articulos/"');
   });
 
   it('trevelin 2011 edition exists', () => {

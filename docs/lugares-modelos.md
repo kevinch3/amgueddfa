@@ -29,6 +29,8 @@ paper-coloured ground, so that nobody takes it for a photograph. Three things fo
 | The list of places (name, position, summary, sources, `vista3d`) | `src/data/lugares.json`, checked by `validar` in `src/lib/lugares/index.ts` |
 | The engine: scene, materials and the basic helpers every scene gets as `c` (`outlined`, `opening`, `place`, `plaque`, `casita`, `arbol`, `senda`, `rotulo`, `objeto`, `FUENTES`) | `src/lib/lugares/motor-escena.ts` (`crearContexto`) |
 | The engine: camera, view buttons, panel, touch | `src/lib/lugares/motor-vista.ts` |
+| **The parts catalogue**, from `piezas(c)`: trees (`alamo`, `copa`, `sauce`, `pino`, `mata`, `pasto`), openings (`ventana`, `puerta`), brick skins (`piel`), roofs (`techo`), roads (`camino`), `banco`, `farol`, `poste` and `tendido`, `letrero`, `busto`; `Taller` builds a new part, `poner` and `enCara` place one | `src/lib/lugares/piezas.ts` |
+| The engine: shadows, behind the «Sombras» box | `src/lib/lugares/sombras.ts` |
 | The engine: joining a built scene by material, so hundreds of shapes cost a few dozen draws | `src/lib/lugares/fundir.ts` |
 | Types (`Sitio`, `Objeto`, `Cementerio`, `Relieve`) and the three views' names (`VISTAS`) | `src/lib/lugares/tipos.ts` |
 | Pure geometry (`marco`, `sur`, `desdeArriba`, `inside`, `cuadros`, `alturaEn`…) | `src/lib/lugares/geo.ts` |
@@ -70,7 +72,10 @@ complete example; read it before writing a new one.
 4. **Block out the building** with `nave` (chapels) or extruded outlines, at its real size. When
    the size is unknown, measure it from the OSM outline; when only a photo exists, estimate from
    door height (about 2 m) and say so.
-5. **Add what makes it recognisable**, and stop there: the door, the right number of windows, the
+5. **Draw with the catalogue first** (`piezas.ts`): a tree, a window, a door, a roof or a bench is
+   the same part in every place. A part a place needs and the catalogue lacks is built with
+   `Taller` in the scene, and moved to the catalogue the second time it is needed.
+   **Add what makes it recognisable**, and stop there: the door, the right number of windows, the
    roof colour, a porch, a chimney, the sign. Then the nearest surroundings: the road, the fence,
    the path, a few trees.
 6. **Ground**, only where the landform is part of the place (a hill, a river bank, a cutting):
@@ -204,6 +209,7 @@ flattening a pad under each building.
 | No door or other known size on the measured wall | Count brick courses: state the course height taken (7.5 cm there) and cross-check against a second view |
 | A sign on posts (`cartel`) reads mirrored from the main view | It is two-sided with one texture: turn it half a turn (`rot + π`) so its front faces the view |
 | The scene's world x and z are not East and South unless `eje` is 0 | Go through `marco` for anything taken from a map |
+| A lawn, a pavement or water that should take a shadow is lit (`MeshLambertMaterial`), or a wall is unlit | Unlit shapes only take shadows, lit ones cast and take them: ground is unlit (`D.plano`, `MeshBasicMaterial`), anything standing is lit |
 | A wheel or a flag that `animar` moves stands still | List its group in the `Sitio`'s `vivos`: the engine joins everything else by material |
 | A see-through or hidden shape is expected to be joined, or a joined one to be found by name later | `fundir` leaves see-through, hidden, dashed and instanced things alone, and replaces the rest: keep no reference to a still shape for later use |
 

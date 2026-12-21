@@ -16,6 +16,7 @@ const slug = new URLSearchParams(location.search).get('lugar')!;
     return s;
   });
   const listo = performance.now() - t0;
+  if (new URLSearchParams(location.search).get('sombras')) m.verSombras(true);
   await new Promise((r) => setTimeout(r, 0));
   (window as unknown as Record<string, unknown>).__lugar = {
     vistas: Object.keys(VISTAS), listo,

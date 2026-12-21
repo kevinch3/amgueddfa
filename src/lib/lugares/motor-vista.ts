@@ -7,6 +7,7 @@
 import * as THREE from 'three';
 import { asentar } from './relieve';
 import { fundir } from './fundir';
+import { sombras } from './sombras';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { conjuntoDe, cuadros, type Punto } from './geo';
 import { COLOR, crearContexto, type Contexto, type ObjetoEscena } from './motor-escena';
@@ -69,9 +70,18 @@ export function montar(stage: HTMLElement, panel: HTMLElement, construir: Constr
   }
   for (const sp of [...Object.values(rotFila), ...Object.values(rotCol)]) sp.material.opacity = 0;
   // real ground, when the place names a height grid: laid last, under everything built so far
-  if (sitio.relieve) asentar(ctx, sitio.relieve, CM ? [CM.poligono.map(([x, z]) => [x, z] as Punto)] : []);
+  const suelo = sitio.relieve ? asentar(ctx, sitio.relieve, CM ? [CM.poligono.map(([x, z]) => [x, z] as Punto)] : []).suelo : undefined;
   // everything still is joined by material: the same picture in a few dozen draws (fundir.ts)
-  fundir(world, { objetos, vivos: (sitio.vivos ?? []) as THREE.Object3D[], fuera: [ctx.papel] });
+  const vivos = (sitio.vivos ?? []) as THREE.Object3D[];
+  fundir(world, { objetos, vivos, fuera: [ctx.papel, ...(suelo ? [suelo] : [])] });
+  // shadows, off unless the visitor ticks the box; the choice is kept for the next place
+  const verSombras = sombras(ctx, { suelo, vivos }), caja = stage.querySelector<HTMLInputElement>('[data-sombras]'), CLAVE = 'lugares:sombras';
+  const guardadas = () => { try { return localStorage.getItem(CLAVE) === '1'; } catch { return false; } };
+  if (caja) {
+    caja.checked = guardadas();
+    caja.addEventListener('change', () => { verSombras(caja.checked); try { localStorage.setItem(CLAVE, caja.checked ? '1' : '0'); } catch { /* private mode: not kept */ } });
+    if (caja.checked) verSombras(true);
+  }
 
   /* ---------- overlays and the panel ---------- */
   let hoverSq: Sq | null = null, hoverObj: ObjetoEscena | null = null, selSq: Sq | null = null, selObj: ObjetoEscena | null = null;
@@ -222,5 +232,5 @@ export function montar(stage: HTMLElement, panel: HTMLElement, construir: Constr
     renderer.render(scene, camera);
   });
   elegir(null);
-  return { squares, objetos, elegir, enfocar, irVista };
+  return { squares, objetos, elegir, enfocar, irVista, verSombras };
 }

@@ -60,6 +60,14 @@ against 15.
 - 288 pictures compared before and after: the only differences are hairline pixels where an ink
   line meets an edge, at most 0.15 % of one picture.
 
+## Step 2 as built
+- The catalogue is one file, `src/lib/lugares/piezas.ts`, not a folder split by kind: it is about 300 lines.
+  Repeated parts are joined like everything else, not drawn as instances; that was not measured.
+- Shadows (`sombras.ts`): lit shapes cast and take them, unlit ground takes them on a see-through skin.
+  Drawn once. Known: on Salón San David no shadow shows, and what a scene moves casts none.
+- No parts sheet page and no per-scene budget test yet.
+- The example scenes are the six the maintainer named, not the four listed above.
+
 ## Not in this work
 Model files and a modelling pipeline; converting the other 29 scenes; translating the labels
 (#312); the data model (#313); type-checking the Lugares code.

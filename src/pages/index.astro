@@ -70,7 +70,7 @@ const destacados = LUGARES.filter((l) => l.destacado && l.vista3d).slice(0, 4);
         <h3>{t('hub.para_empezar')}</h3>
         <ul class="portada-destacados">
           {destacados.map((l) => (
-            <li><a href={vista(l)} lang="es"><b>{l.nombre}</b></a> <span class="muted" lang="es">· {l.donde}</span><br /><span class="small">{t('hub.ver_3d')}</span></li>
+            <li><a href={vista(l)} lang="es"><img src={url(`lugares/miniaturas/${l.vista3d}.webp`)} alt="" width="480" height="288" loading="lazy" decoding="async" /><b>{l.nombre}</b></a> <span class="muted" lang="es">· {l.donde}</span><br /><span class="small">{t('hub.ver_3d')}</span></li>
           ))}
         </ul>
         <p><a class="btn" href={url('lugares')}>{t('hub.ver_lugares', { n: LUGARES.length })}</a></p>
@@ -90,7 +90,8 @@ const destacados = LUGARES.filter((l) => l.destacado && l.vista3d).slice(0, 4);
 <style>
   .portada-lugares-cuerpo { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(14rem, 1fr); gap: 1.5rem; align-items: start; margin-top: 1rem; }
   .portada-destacados { list-style: none; margin: 0 0 1rem; padding: 0; }
-  .portada-destacados li { padding: 0.5rem 0; border-bottom: 1px solid var(--rule); }
+  .portada-destacados li { padding: 0.5rem 0; border-bottom: 1px solid var(--rule); display: flow-root; }
+  .portada-destacados img { float: left; width: 5.5rem; height: auto; margin: 0.1rem 0.7rem 0 0; border: 1px solid var(--rule); border-radius: 2px; }
   .portada-lugares h2 a { color: inherit; text-decoration: none; }
   .portada-ayudar .btn { margin-right: 1rem; }
   .portada-buscar { margin-top: 1.25rem; }

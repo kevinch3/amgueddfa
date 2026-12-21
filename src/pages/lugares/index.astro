@@ -21,6 +21,8 @@ const osm = (l: Lugar) =>
   l.precision === 'aproximada'
     ? `https://www.openstreetmap.org/#map=15/${l.lat}/${l.lon}`
     : `https://www.openstreetmap.org/?mlat=${l.lat}&mlon=${l.lon}#map=17/${l.lat}/${l.lon}`;
+/** A place's thumbnail: its 3D view's Frente (scripts/lugares_capturas.mjs --miniaturas). */
+const mini = (l: Lugar) => url(`lugares/miniaturas/${l.vista3d}.webp`);
 const FILTROS = [
   ['todos', 'Todos'],
   ['capilla', '● Capillas'],
@@ -48,9 +50,10 @@ const FILTROS = [
                   {l.destacado && <span class="lf-estrella" title="Destacado">★ </span>}
                   <b>{l.nombre}</b> <span class="lf-donde">· {l.donde}</span>
                 </span>
-                {l.vista3d && <span class="lf-3d">3D</span>}
+                {l.vista3d && <span class="lf-mini"><img src={mini(l)} alt="" width="480" height="288" loading="lazy" decoding="async" /><span class="lf-3d">3D</span></span>}
               </button>
               <div class="lugar-ficha" id={`f-${l.slug}`}>
+                {l.vista3d && <a class="lf-foto" href={url(`lugares/${l.vista3d}`)}><img src={mini(l)} alt={`Vista en 3D de ${l.nombre}`} width="480" height="288" loading="lazy" decoding="async" /></a>}
                 <p class="lf-meta">{TIPO[l.tipo]} · {l.donde}{l.anio && ` · ${l.anio}`}{l.congregacion && <><br />{l.congregacion}</>}</p>
                 <p>{l.resumen}</p>
                 {l.precision === 'aproximada' && <p class="lf-aprox">ubicación aproximada: {l.fuente_posicion}</p>}
@@ -92,6 +95,12 @@ const FILTROS = [
   .lf-estrella { color: var(--highlight); }
   .lf-donde { color: var(--ink-soft); }
   .lf-3d { font-size: 0.7rem; border: 1px solid var(--highlight); color: var(--highlight); padding: 0 0.3rem; border-radius: 2px; }
+  .lf-mini { position: relative; flex: none; align-self: center; line-height: 0; }
+  .lf-mini img { display: block; width: 4rem; height: 2.4rem; object-fit: cover; border: 1px solid var(--rule); border-radius: 2px; background: var(--paper); }
+  .lf-mini .lf-3d { position: absolute; right: 2px; bottom: 2px; line-height: 1.3; background: var(--paper-hi); }
+  .lf.abierta .lf-mini { display: none; } /* the open card shows the picture large */
+  .lf-foto { display: block; margin: 0.2rem 0 0.5rem; }
+  .lf-foto img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); background: var(--paper); }
   .lugar-ficha { padding: 0.1rem 0.25rem 0.7rem 1.75rem; font-size: 0.88rem; }
   .lugar-ficha p { margin: 0.35rem 0; }
   .lf-meta, .lf-fuentes, .lf-aprox { color: var(--ink-soft); font-size: 0.8rem; }

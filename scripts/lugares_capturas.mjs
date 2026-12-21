@@ -5,6 +5,8 @@
  *
  *   node scripts/lugares_capturas.mjs <out-dir> [slug …]     take the pictures (all places by default)
  *   node scripts/lugares_capturas.mjs --comparar <a> <b>     compare two runs, picture by picture
+ *   … --miniaturas                                           also write each place's thumbnail and share image
+ *                                                            (public/lugares/miniaturas/) from its Frente view
  *
  * It bundles the engine itself (no site build needed) and drives the system's Chrome on the real GPU.
  * Needs the dev dependency `playwright-core`.
@@ -19,7 +21,8 @@ const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), r
 const ANCHOS = [[1200, 720], [390, 520]];
 
 if (process.argv[2] === '--comparar') process.exit(await comparar(process.argv[3], process.argv[4]));
-const [salida, ...pedidos] = process.argv.slice(2);
+const miniaturas = process.argv.includes('--miniaturas');
+const [salida, ...pedidos] = process.argv.slice(2).filter((a) => a !== '--miniaturas');
 if (!salida) { console.error('uso: node scripts/lugares_capturas.mjs <out-dir> [slug …]'); process.exit(2); }
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'lugares-'));
@@ -54,6 +57,16 @@ for (const slug of slugs) {
   console.log(slug.padEnd(30), `${Math.max(0, ...d)} dibujos`.padStart(13), `${resumen[slug]?.listo ?? '?'} ms`.padStart(9));
 }
 await nav.close();
+if (miniaturas) { // the list shows the small one; a shared link shows the large one
+  const sharp = req('sharp'), dir = path.join(RAIZ, 'public/lugares/miniaturas');
+  fs.mkdirSync(dir, { recursive: true });
+  for (const slug of slugs) {
+    const foto = path.join(salida, slug, `frente-${ANCHOS[0][0]}.png`);
+    if (!fs.existsSync(foto)) continue;
+    await sharp(foto).resize(480, 288).webp({ quality: 78 }).toFile(path.join(dir, `${slug}.webp`));
+    await sharp(foto).resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 80, mozjpeg: true }).toFile(path.join(dir, `${slug}.jpg`));
+  }
+}
 fs.writeFileSync(path.join(salida, 'resumen.json'), JSON.stringify(resumen, null, 1));
 fs.rmSync(tmp, { recursive: true });
 for (const f of [...new Set(fallas)]) console.error('FALLA', f);

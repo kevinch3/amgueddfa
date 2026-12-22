@@ -171,13 +171,15 @@ def parse_reply(stdout: str) -> dict:
     return out
 
 
-def reply_key(pg: Pagina, pista: bool, pase: int, model: str) -> str:
+def reply_key(pg: Pagina, pista: bool, pase: int, model: str, effort: str = EFFORT) -> str:
     """The hash of everything the reply depends on: the image, the hint, the rules, the model, the pass."""
     h = hashlib.sha256()
     h.update(pg.imagen.read_bytes())
     h.update(prompt_de(pg.coleccion).read_bytes() + SCHEMA.read_bytes())
     h.update(json.dumps([VERSION, model, pista, pase, [(a.n, a.titulo, a.texto) for a in pg.articulos] if pista else None],
                         ensure_ascii=False).encode())
+    if effort != EFFORT:  # the replies kept before the effort could be chosen keep their name
+        h.update(effort.encode())
     return h.hexdigest()[:16]
 
 
@@ -203,22 +205,22 @@ def completos(todo: list[Pagina], work: Path, *, pista: bool = True, model: str 
     return [pg for pg in todo if pg.numero not in falta]
 
 
-def ask(pg: Pagina, work: Path, *, pista: bool = True, pase: int = 1, model: str = MODEL,
+def ask(pg: Pagina, work: Path, *, pista: bool = True, pase: int = 1, model: str = MODEL, effort: str = EFFORT,
         run: Callable[[list[str], str], subprocess.CompletedProcess] = _run_claude) -> dict:
     """The model's reading of one page, from the cache when the same question was asked before."""
     folder = work / pg.coleccion / pg.numero / f"p{pg.p:02d}"
-    kept = folder / f"respuesta-{reply_key(pg, pista, pase, model)}.json"
+    kept = folder / f"respuesta-{reply_key(pg, pista, pase, model, effort)}.json"
     if kept.exists():
         return json.loads(kept.read_text(encoding="utf-8"))
     tiles = cut(pg.imagen, folder / "tiles")
     try:
-        cp = run(argv_for(page_prompt(pg, tiles, pista), model, reglas=prompt_de(pg.coleccion)), str(folder))
+        cp = run(argv_for(page_prompt(pg, tiles, pista), model, effort, reglas=prompt_de(pg.coleccion)), str(folder))
     except subprocess.TimeoutExpired as e:
         raise ModelError(f"timeout after {e.timeout}s") from e
     if cp.returncode != 0:
         raise ModelError(f"claude exited {cp.returncode}: {(cp.stderr or cp.stdout)[-300:]}")
     out = parse_reply(cp.stdout)
-    out["_pista"], out["_pase"], out["_model"] = pista, pase, model
+    out["_pista"], out["_pase"], out["_model"], out["_effort"] = pista, pase, model, effort
     kept.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     return out
 
@@ -278,6 +280,7 @@ def main(argv=None) -> int:
     ap.add_argument("--max", type=int, default=0, help="stop after this many pages asked")
     ap.add_argument("--sin-pista", action="store_true", help="do not give the machine text (a paper copy has none)")
     ap.add_argument("--model", default=MODEL)
+    ap.add_argument("--effort", default=EFFORT, choices=("low", "medium", "high"))
     ap.add_argument("--dry-run", action="store_true", help="ask and check, do not write the text files")
     ap.add_argument("--guardadas", action="store_true", help="only pages whose reply is already kept: write a batch while a run fills the store, asking nothing")
     ap.add_argument("--completos", action="store_true", help="with --guardadas: only issues whose every page waiting is kept, so an issue is never half new text")
@@ -305,10 +308,12 @@ def main(argv=None) -> int:
         if a.max and asked >= a.max:
             break
         t0 = time.time()
-        if a.guardadas and guardada(pg, work, pista=not a.sin_pista, model=a.model) is None:
+        # A page with no hint is written from its newest reading, whatever model and rules read it.
+        ya = ultima(pg, work) if a.guardadas and a.sin_pista else guardada(pg, work, pista=not a.sin_pista, model=a.model) if a.guardadas else None
+        if a.guardadas and ya is None:
             continue
         try:
-            reply = ultima(pg, work) if a.retenidos else preguntar(lambda: ask(pg, work, pista=not a.sin_pista, model=a.model), f"{pg.numero} p{pg.p}")
+            reply = ya or (ultima(pg, work) if a.retenidos else None) if a.guardadas or a.retenidos else preguntar(lambda: ask(pg, work, pista=not a.sin_pista, model=a.model, effort=a.effort), f"{pg.numero} p{pg.p}")
         except ModelError as e:
             errors += 1
             print(f"{pg.numero} p{pg.p}: ERROR {e}", file=sys.stderr)

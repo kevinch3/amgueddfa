@@ -22,7 +22,10 @@ Design: `docs/superpowers/specs/2026-12-09-prensa-y-mundo-design.md`. Pilot and 
 
 - **The image decides.** What is printed, letter by letter: the spelling of the time, names
   as printed, `[ilegible]` where it cannot be read. Never complete a name, a number or a
-  word from context, from the machine text or from memory.
+  word from context, from the machine text or from memory. That is the reading; a title with
+  `texto_corregido` (El Regional) then gets the correction pass, `python3 -m scripts.prensa.corregir
+  el-regional <issue>…`, once per issue, before its batch is published. A page with many `[ilegible]`
+  is looked at first: its crop may have cut the text (1946-08-31).
 - **Never loosen the checker** to make an article pass. A held article is the intended
   outcome; it goes to another pass (`--model`, or after a prompt change) or to a person.
 - **`revisado` is a person's word.** The run only ever writes `transcrito`. An article a

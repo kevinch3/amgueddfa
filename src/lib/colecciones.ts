@@ -41,6 +41,8 @@ export interface Coleccion {
   licencia_transcripcion?: string;
   /** A press collection of clippings from many papers («Recortes»): each entry names its paper (numero.json `titulo`). */
   cabecera_por_numero?: boolean;
+  /** Its text went through the correction pass (scripts/prensa/corregir.py): the issue page says so. */
+  texto_corregido?: boolean;
   /** Its entries may lack a day or a month, written 00 ("2016-08-00", "2011-00-00"). */
   fecha_parcial?: boolean;
 }

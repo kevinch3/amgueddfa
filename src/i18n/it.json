@@ -1426,6 +1426,7 @@
     "sin_numeros": "nessun numero",
     "en_curso": "Trascrizione in corso: per ora, questo numero si legge nelle immagini delle sue pagine.",
     "pagina_pendiente": "Pagina {n}: trascrizione in attesa",
+    "texto_corregido": "Nel testo abbiamo corretto i refusi e completato le lettere consumate quando la frase non lascia dubbi. L'immagine di ogni pagina mostra ciò che fu stampato.",
     "sin_mes": "Mese sconosciuto",
     "hacia": "circa {fecha}",
     "resumen_sin_paginas": "Articolo web: solo testo, senza immagine della pagina",

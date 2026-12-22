@@ -26,6 +26,7 @@ export const GET: APIRoute = ({ props }) => {
     `- fecha: ${fechaIso(item.numero!)}${item.fecha.inferred ? ' (estimada)' : ''}`,
     `- paginas: ${item.pages}`,
     ...(item.note_public ? [`- nota: ${item.note_public}`] : []),
+    ...(texto && coleccion(item.coleccion)?.texto_corregido ? [`- texto: ${t('prensa.texto_corregido')}`] : []),
     `- fuente: ${item.source_label}${item.source_url ? ` (${item.source_url})` : ''}`,
     `- derechos: ${rightsText(item.rights)}`,
     `- licencia: ${derechosDe(item)?.licencia ?? 'sin-declarar'}`,

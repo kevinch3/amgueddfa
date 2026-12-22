@@ -1426,6 +1426,7 @@
     "sin_numeros": "sin números",
     "en_curso": "Transcripción en curso: por ahora, este número se lee en las imágenes de sus páginas.",
     "pagina_pendiente": "Página {n}: transcripción pendiente",
+    "texto_corregido": "En el texto corregimos erratas de imprenta y completamos letras gastadas cuando la frase no deja dudas. La imagen de cada página muestra lo que se imprimió.",
     "sin_mes": "Sin mes conocido",
     "hacia": "hacia {fecha}",
     "resumen_sin_paginas": "Nota publicada en la web: solo texto, sin imagen de página",

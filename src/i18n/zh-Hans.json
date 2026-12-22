@@ -1426,6 +1426,7 @@
     "sin_numeros": "无",
     "en_curso": "转写进行中：目前请在各页图像中阅读本期。",
     "pagina_pendiente": "第 {n} 页：待转写",
+    "texto_corregido": "我们在文本中更正了印刷错误，并在句意明确时补全了磨损的字母。每页图像显示原始印刷内容。",
     "sin_mes": "月份不详",
     "hacia": "约{fecha}",
     "resumen_sin_paginas": "网络文章：仅有文字，没有版面图片",

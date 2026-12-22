@@ -60,7 +60,8 @@ Decisions without a test, and what may be done without asking: `docs/decisiones.
    2026-12-05). Exception: the flower dance and the flower girls, children and attendants of the
    Sillón, Corona, Medalla de Plata and Gorsedd ceremonies and of the Juventud chairing may be
    public, as the core ritual of the festival; so may
-   historic photos (more than about 50 years old). Publish
+   historic photos (more than about 50 years old), and so may the pages of a historic newspaper or
+   document, printed photos of children included (maintainer, 2026-12-22). Publish
    only the best photos of a set (at most 3 takes of one moment), but never hold back every copy
    of a scene. Every page of a
    printed programa is public, set texts included (maintainer, 2026-12-07); a doubtful year is

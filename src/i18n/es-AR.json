@@ -1468,6 +1468,7 @@
     "region": "Lectura en voz alta",
     "escuchar": "Escuchar",
     "descargar_escuchar": "Descargar voz y escuchar ({mb} MB)",
+    "descargar": "Descargar ({mb} MB)",
     "descargando": "Descargando voz…",
     "preparando": "Preparando voz…",
     "pausar": "Pausar",

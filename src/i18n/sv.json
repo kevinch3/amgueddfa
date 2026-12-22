@@ -1468,6 +1468,7 @@
     "region": "Uppläsning",
     "escuchar": "Lyssna",
     "descargar_escuchar": "Ladda ner röst och lyssna ({mb} MB)",
+    "descargar": "Ladda ner ({mb} MB)",
     "descargando": "Laddar ner röst…",
     "preparando": "Förbereder röst…",
     "pausar": "Pausa",

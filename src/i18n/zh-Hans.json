@@ -1468,6 +1468,7 @@
     "region": "朗读文章",
     "escuchar": "收听",
     "descargar_escuchar": "下载语音并收听（{mb} MB）",
+    "descargar": "下载（{mb} MB）",
     "descargando": "正在下载语音…",
     "preparando": "正在准备语音…",
     "pausar": "暂停",

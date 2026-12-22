@@ -183,6 +183,13 @@ def test_keepers_lets_supabase_cli_state_go(tmp_path):
     assert keepers(status, tmp_path) == ["other/.temp/"]
 
 
+def test_keepers_lets_the_copied_voice_library_go(tmp_path):
+    """scripts/copy_tts_assets.mjs writes public/tts/ again on every install and build."""
+    for d in ("public/tts", "other/tts"):
+        (tmp_path / d).mkdir(parents=True)
+    assert keepers("!! public/tts/\n!! other/tts/\n", tmp_path) == ["other/tts/"]
+
+
 # --- review fixes: act only on what was checked (re-check right before acting) ---
 
 def _git(*args, cwd):

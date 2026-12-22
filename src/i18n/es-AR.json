@@ -87,6 +87,7 @@
     "otros": "Otros eisteddfodau",
     "mundo": "Eisteddfodau en el mundo",
     "y-drafod": "Y Drafod",
+    "el-regional": "El Regional",
     "recortes": "Recortes de prensa"
   },
   "festivales_cy": {
@@ -99,6 +100,7 @@
     "otros": "Eisteddfodau eraill",
     "mundo": "Eisteddfodau'r byd",
     "y-drafod": "Y Drafod",
+    "el-regional": "El Regional",
     "recortes": "Toriadau o'r wasg"
   },
   "comun": {
@@ -1353,6 +1355,7 @@
     "lema": "Los periódicos de la colonia galesa, número por número: las páginas y el texto de cada artículo.",
     "descripcion": {
       "y-drafod": "Periódico de la colonia galesa del Chubut, fundado en 1891. Estos son los números de 1913 a 1919 que conserva en línea la Biblioteca Nacional de Gales.",
+      "el-regional": "Periódico de Gaiman, fundado por Evan Thomas en 1946 y retomado por su hijo Donald en 1969: noticias del valle inferior del río Chubut. Digitalizado por el Museo Pueblo de Luis, el CENPAT-CONICET y la Universidad de la Patagonia.",
       "recortes": "Notas sobre los eisteddfodau de distintos diarios y sitios de noticias: la imagen o el texto de cada recorte, con su diario y su fecha."
     },
     "un_numero": "1 número",

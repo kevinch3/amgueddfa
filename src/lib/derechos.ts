@@ -17,6 +17,7 @@ export const LICENCIAS = [
   'dominio-publico',
   'cc-by-sa-4.0',
   'cc-by-sa-3.0',
+  'cc-by-nc-sa',
   'creative-archive',
   'con-permiso',
   'titulares-originales',
@@ -41,6 +42,7 @@ const RULES: [RegExp, Licencia][] = [
   [/^Documento de 1[0-8]\d\d\b/, 'dominio-publico'], // maintainer, 2026-11-27: written before 1900
   [/\bCC BY-SA 4\.0\b/, 'cc-by-sa-4.0'],
   [/\bCC BY-SA 3\.0\b/, 'cc-by-sa-3.0'],
+  [/\bCC BY-NC-SA\b/, 'cc-by-nc-sa'], // El Regional: the archive's record names no version
   [/\bCreative Archive Licen[cs]e\b/i, 'creative-archive'],
   [/reproduced by permission|reproducid[oa] con permiso/i, 'con-permiso'],
   [/statws hawlfraint: anhysbys|copyright (status )?unknown|derechos desconocidos/i, 'desconocido'],
@@ -55,7 +57,7 @@ export function licenciaDe(texto: string): Licencia {
 /** Who holds the rights, from a credit line: the parts that are not the licence. */
 export function titularDe(texto: string): string {
   const parts = texto.split(/\s+·\s+|;\s+/).map((p) => p.trim()).filter(Boolean);
-  const holder = parts.find((p) => !/^(public domain|CC BY-SA|Creative Archive|All Rights Reserved|statws hawlfraint|uso restringido|foto de la página)/i.test(p)) ?? parts[0] ?? '';
+  const holder = parts.find((p) => !/^(public domain|CC BY-(?:NC-)?SA|Creative Archive|All Rights Reserved|statws hawlfraint|uso restringido|foto de la página)/i.test(p)) ?? parts[0] ?? '';
   return holder.replace(/^(©|Original:)\s*/, '').trim();
 }
 

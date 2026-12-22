@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { numeros, pageUrls } from '../../../lib/catalog';
+import { coleccion } from '../../../lib/colecciones';
 import { derechosDe } from '../../../lib/derechos';
 import { t } from '../../../lib/i18n';
 import { url } from '../../../lib/paths';
@@ -28,7 +29,7 @@ export const GET: APIRoute = ({ props }) => {
     `- fuente: ${item.source_label}${item.source_url ? ` (${item.source_url})` : ''}`,
     `- derechos: ${rightsText(item.rights)}`,
     `- licencia: ${derechosDe(item)?.licencia ?? 'sin-declarar'}`,
-    `- licencia_transcripcion: ${TRANSCRIPTION_LICENSE}`,
+    `- licencia_transcripcion: ${coleccion(item.coleccion)?.licencia_transcripcion ?? TRANSCRIPTION_LICENSE}`,
     '',
     '## Páginas',
     '',

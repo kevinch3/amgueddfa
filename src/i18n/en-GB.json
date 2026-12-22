@@ -87,6 +87,7 @@
     "otros": "Other eisteddfodau",
     "mundo": "Eisteddfodau around the world",
     "y-drafod": "Y Drafod",
+    "el-regional": "El Regional",
     "recortes": "Press cuttings"
   },
   "festivales_cy": {
@@ -99,6 +100,7 @@
     "otros": "Eisteddfodau eraill",
     "mundo": "Eisteddfodau'r byd",
     "y-drafod": "Y Drafod",
+    "el-regional": "El Regional",
     "recortes": "Toriadau o'r wasg"
   },
   "comun": {
@@ -1353,6 +1355,7 @@
     "lema": "The newspapers of the Welsh settlement, issue by issue: the pages and the text of every article.",
     "descripcion": {
       "y-drafod": "Newspaper of the Welsh settlement in Chubut, founded in 1891. These are the issues from 1913 to 1919 that the National Library of Wales keeps online.",
+      "el-regional": "Newspaper of Gaiman, founded by Evan Thomas in 1946 and restarted by his son Donald in 1969: news of the lower Chubut valley. Digitised by the Museo Pueblo de Luis, CENPAT-CONICET and the University of Patagonia.",
       "recortes": "Articles about the eisteddfodau from various newspapers and news sites: the image or text of each cutting, with its paper and date."
     },
     "un_numero": "1 issue",

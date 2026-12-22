@@ -41,6 +41,15 @@ MODEL = "claude-sonnet-5-5"
 EFFORT = "medium"
 PROMPT = HERE / "transcripcion_prompt.md"
 SCHEMA = HERE / "transcripcion_schema.json"
+
+
+def prompt_de(coleccion: str) -> Path:
+    """The rules a title is read with: its own file (`transcripcion_prompt.<id>.md`) or the common one.
+    A file per title, because a change to the common one re-asks every page kept."""
+    propio = HERE / f"transcripcion_prompt.{coleccion}.md"
+    return propio if propio.exists() else PROMPT
+
+
 TIMEOUT = 1500
 # What changes a reply: bump when the prompt's meaning, the tiles or the model change.
 VERSION = 1
@@ -136,10 +145,10 @@ def page_prompt(pg: Pagina, tiles: list, pista: bool) -> str:
     return "\n".join(out)
 
 
-def argv_for(prompt: str, model: str = MODEL, effort: str = EFFORT) -> list[str]:
+def argv_for(prompt: str, model: str = MODEL, effort: str = EFFORT, reglas: Path = PROMPT) -> list[str]:
     return ["claude", "-p", "--model", model, "--effort", effort, "--tools", "Read", "--allowedTools", "Read",
             "--strict-mcp-config", "--mcp-config", '{"mcpServers": {}}', "--no-session-persistence",
-            "--output-format", "json", "--system-prompt-file", str(PROMPT),
+            "--output-format", "json", "--system-prompt-file", str(reglas),
             "--json-schema", SCHEMA.read_text(encoding="utf-8"), prompt]
 
 
@@ -166,7 +175,7 @@ def reply_key(pg: Pagina, pista: bool, pase: int, model: str) -> str:
     """The hash of everything the reply depends on: the image, the hint, the rules, the model, the pass."""
     h = hashlib.sha256()
     h.update(pg.imagen.read_bytes())
-    h.update(PROMPT.read_bytes() + SCHEMA.read_bytes())
+    h.update(prompt_de(pg.coleccion).read_bytes() + SCHEMA.read_bytes())
     h.update(json.dumps([VERSION, model, pista, pase, [(a.n, a.titulo, a.texto) for a in pg.articulos] if pista else None],
                         ensure_ascii=False).encode())
     return h.hexdigest()[:16]
@@ -203,7 +212,7 @@ def ask(pg: Pagina, work: Path, *, pista: bool = True, pase: int = 1, model: str
         return json.loads(kept.read_text(encoding="utf-8"))
     tiles = cut(pg.imagen, folder / "tiles")
     try:
-        cp = run(argv_for(page_prompt(pg, tiles, pista), model), str(folder))
+        cp = run(argv_for(page_prompt(pg, tiles, pista), model, reglas=prompt_de(pg.coleccion)), str(folder))
     except subprocess.TimeoutExpired as e:
         raise ModelError(f"timeout after {e.timeout}s") from e
     if cp.returncode != 0:

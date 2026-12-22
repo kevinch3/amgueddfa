@@ -6,6 +6,7 @@ import { LECTURA_KEY } from '../lib/lectura';
 import { DRAFT_KEY } from '../lib/transcript-draft';
 import { IDIOMA_KEY } from '../lib/pagina-unica';
 import { CABECERA_KEY } from '../lib/cabecera';
+import { TTS_SPEED_KEY } from '../lib/tts-voces';
 import { t } from '../lib/i18n';
 import { url } from '../lib/paths';
 
@@ -19,6 +20,7 @@ const rows = [
   { key: IDIOMA_KEY, para: 'idioma_para', tipo: 'tipo_preferencia', dura: 'dura_idioma' },
   { key: OPT_OUT_KEY, para: 'nocontar_para', tipo: 'tipo_preferencia', dura: 'dura_nocontar' },
   { key: LECTURA_KEY, para: 'lectura_para', tipo: 'tipo_preferencia', dura: 'dura_lectura' },
+  { key: TTS_SPEED_KEY, para: 'tts_velocidad_para', tipo: 'tipo_preferencia', dura: 'dura_idioma' },
   { key: `${DRAFT_KEY}<video>`, para: 'borrador_para', tipo: 'tipo_necesaria', dura: 'dura_borrador' },
 ];
 const c = (k: string) => t(`legal.cookies.${k}`);

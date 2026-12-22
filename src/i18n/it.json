@@ -959,7 +959,8 @@
       "estado_error": "Il tuo browser non ci permette di salvare questa opzione (per esempio, in una finestra privata). Attiva Do Not Track o Global Privacy Control nel browser perché non contiamo le tue visite.",
       "sin_js": "Questa opzione richiede JavaScript. Senza JavaScript non si carica nemmeno il conteggio, quindi la tua visita non viene contata.",
       "cambios": "Se un giorno cambierà quello che salviamo o aggiungeremo un altro strumento, aggiorneremo questa pagina prima di attivarlo.",
-      "ver_privacidad": "Quali dati personali conserviamo: Privacy."
+      "ver_privacidad": "Quali dati personali conserviamo: Privacy.",
+      "tts_velocidad_para": "Ricordare la velocità scelta per la lettura ad alta voce."
     },
     "correo_pie": "Scrivici all'indirizzo che trovi in fondo a ogni pagina.",
     "objetivos": {
@@ -1040,7 +1041,9 @@
       "derechos_1": "In base alla Legge argentina 25.326 sulla protezione dei dati personali, puoi chiedere di vedere i tuoi dati, correggerli o cancellarli. Scrivici dall'email del tuo account all'indirizzo che trovi in fondo a ogni pagina.",
       "derechos_plazos": "Ti mostriamo i tuoi dati entro 10 giorni di calendario, e li correggiamo o cancelliamo entro 5 giorni lavorativi.",
       "derechos_aportes": "Se chiedi di cancellare il tuo account, i contributi già pubblicati restano nell'archivio con licenza CC BY-SA 4.0, con il tuo nome o in forma anonima, come preferisci.",
-      "derechos_aaip": "Se non ti rispondiamo, puoi presentare un reclamo all'Agencia de Acceso a la Información Pública (l'Agenzia argentina per l'accesso all'informazione pubblica), che vigila sul rispetto di quella legge."
+      "derechos_aaip": "Se non ti rispondiamo, puoi presentare un reclamo all'Agencia de Acceso a la Información Pública (l'Agenzia argentina per l'accesso all'informazione pubblica), che vigila sul rispetto di quella legge.",
+      "tts_titulo": "Lettura locale ad alta voce",
+      "tts_1": "Quando ascolti un articolo, l'audio viene sintetizzato interamente nel tuo browser. Il testo non lascia il dispositivo; il modello vocale scaricato viene salvato in IndexedDB per evitare nuovi download e può essere eliminato dalla barra."
     },
     "creditos": {
       "descripcion": "Gli strumenti e le risorse che producono i testi dell'archivio, con le loro licenze.",
@@ -1071,9 +1074,14 @@
         "pages": "Hosting del sito.",
         "cloudflare": "Immagini dei documenti e statistiche delle visite senza cookie.",
         "ytdlp": "Copia di sicurezza privata dei video e dei loro sottotitoli.",
-        "ffmpeg": "Estrazione dell'audio per il riconoscimento vocale."
+        "ffmpeg": "Estrazione dell'audio per il riconoscimento vocale.",
+        "tts_cy": "Modello vocale gallese per la sintesi locale nel browser (Bangor University).",
+        "tts_es": "Modello vocale in spagnolo rioplatense (Piper) per la lettura locale.",
+        "onnxruntime": "Esecuzione locale di reti neurali nel browser tramite WebAssembly.",
+        "piper_wasm": "Fonetizzazione locale nel browser per gallese e spagnolo."
       },
-      "gracias_aportes": "Grazie alle persone che hanno contribuito all'archivio con dati e documenti:"
+      "gracias_aportes": "Grazie alle persone che hanno contribuito all'archivio con dati e documenti:",
+      "tts_titulo": "Lettura ad alta voce nel browser"
     }
   },
   "accesibilidad": {
@@ -1456,5 +1464,28 @@
       "cy": "Tradotto dal gallese.",
       "en": "Tradotto dall’inglese."
     }
+  },
+  "tts": {
+    "region": "Lettura ad alta voce",
+    "escuchar": "Ascolta",
+    "descargar_escuchar": "Scarica voce e ascolta ({mb} MB)",
+    "sin_descargar": "Voce locale: {voz} ({mb} MB, scaricata una sola volta).",
+    "descargando": "Scaricamento voce…",
+    "descargando_estado": "Scaricamento del modello vocale locale ({mb} MB)…",
+    "preparando": "Preparazione voce…",
+    "preparando_estado": "Avvio della sintesi locale nel browser…",
+    "pausar": "Pausa",
+    "reanudar": "Riprendi",
+    "detener": "Ferma",
+    "reintentar": "Riprova",
+    "anterior": "Paragrafo precedente",
+    "siguiente": "Paragrafo successivo",
+    "velocidad": "Velocità",
+    "leyendo_bloque": "Lettura paragrafo {n} di {total}.",
+    "en_pausa": "In pausa (paragrafo {n} di {total}).",
+    "listo": "Voce pronta in questo browser: {voz}.",
+    "privacidad": "L'audio viene generato sul tuo dispositivo; il testo non esce dal browser.",
+    "borrar_cache": "Elimina voce salvata",
+    "error": "Impossibile generare l'audio:"
   }
 }

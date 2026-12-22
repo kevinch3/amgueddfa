@@ -959,7 +959,8 @@
       "estado_error": "您的浏览器不允许我们保存这个选项（例如在隐私窗口中）。请在浏览器中开启 Do Not Track 或 Global Privacy Control，这样我们就不会统计您的访问。",
       "sin_js": "这个选项需要 JavaScript。没有 JavaScript 时，统计脚本也不会加载，所以不会统计您的访问。",
       "cambios": "如果将来我们保存的内容有变化，或者新增其他工具，我们会在启用前更新本页。",
-      "ver_privacidad": "我们保存哪些个人数据：见“隐私”。"
+      "ver_privacidad": "我们保存哪些个人数据：见“隐私”。",
+      "tts_velocidad_para": "记住您选择的朗读播放语速。"
     },
     "correo_pie": "请写信到每页底部显示的邮箱。",
     "objetivos": {
@@ -1040,7 +1041,9 @@
       "derechos_1": "根据阿根廷第 25.326 号个人数据保护法，您可以要求查看、更正或删除您的数据。请用您账户的邮箱写信到每页底部显示的邮箱。",
       "derechos_plazos": "我们会在 10 个自然日内向您提供您的数据，并在 5 个工作日内完成更正或删除。",
       "derechos_aportes": "如果您要求删除账户，已经发布的贡献将以 CC BY-SA 4.0 许可协议保留在档案中，按您的意愿署名或匿名。",
-      "derechos_aaip": "如果我们没有答复，您可以向负责监督该法律执行的阿根廷公共信息获取署（Agencia de Acceso a la Información Pública）投诉。"
+      "derechos_aaip": "如果我们没有答复，您可以向负责监督该法律执行的阿根廷公共信息获取署（Agencia de Acceso a la Información Pública）投诉。",
+      "tts_titulo": "本地朗读功能",
+      "tts_1": "当您使用文章朗读功能时，语音完全在您的浏览器中本地合成，文本不会离开您的设备。下载的语音模型缓存在 IndexedDB 中以避免重复下载，您可以随时从播放栏删除。"
     },
     "creditos": {
       "descripcion": "生成本档案文本所用的工具和资源，以及它们的许可证。",
@@ -1071,9 +1074,14 @@
         "pages": "网站托管。",
         "cloudflare": "文献图像和不使用 Cookie 的访问统计。",
         "ytdlp": "视频及其字幕的私人备份。",
-        "ffmpeg": "为语音识别提取音频。"
+        "ffmpeg": "为语音识别提取音频。",
+        "tts_cy": "用于浏览器本地朗读的威尔士语语音模型（班戈大学）。",
+        "tts_es": "用于本地朗读的阿根廷西班牙语语音模型（Piper）。",
+        "onnxruntime": "通过 WebAssembly 在浏览器中本地运行神经网络推理。",
+        "piper_wasm": "用于威尔士语和西班牙语的浏览器本地音素转换。"
       },
-      "gracias_aportes": "感谢为档案馆贡献资料和文献的各位："
+      "gracias_aportes": "感谢为档案馆贡献资料和文献的各位：",
+      "tts_titulo": "浏览器本地朗读"
     }
   },
   "accesibilidad": {
@@ -1456,5 +1464,28 @@
       "cy": "译自威尔士语。",
       "en": "译自英语。"
     }
+  },
+  "tts": {
+    "region": "朗读文章",
+    "escuchar": "收听",
+    "descargar_escuchar": "下载语音并收听（{mb} MB）",
+    "sin_descargar": "本地语音：{voz}（{mb} MB，仅需下载一次）。",
+    "descargando": "正在下载语音…",
+    "descargando_estado": "正在下载本地语音模型（{mb} MB）…",
+    "preparando": "正在准备语音…",
+    "preparando_estado": "正在浏览器中启动本地语音合成…",
+    "pausar": "暂停",
+    "reanudar": "继续",
+    "detener": "停止",
+    "reintentar": "重试",
+    "anterior": "上一段",
+    "siguiente": "下一段",
+    "velocidad": "语速",
+    "leyendo_bloque": "正在朗读第 {n} / {total} 段。",
+    "en_pausa": "已暂停（第 {n} / {total} 段）。",
+    "listo": "本地语音已就绪：{voz}。",
+    "privacidad": "音频在您的设备上本地生成，文章文本不会发送到外部服务器。",
+    "borrar_cache": "删除已保存的语音",
+    "error": "无法生成音频："
   }
 }

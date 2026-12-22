@@ -960,3 +960,35 @@ dialog, .lb-stage, .rep-cuerpo, .informar { overscroll-behavior: contain; }
 .art-card .by { color: var(--ink-soft); font-size: 0.95rem; margin: 0 0 0.4rem; }
 .art-card p { margin: 0 0 0.4rem; }
 .art-card .go { font: 0.9rem var(--sans); }
+
+/* Local browser TTS bar (components/ListenBar.astro, scripts/tts-ui.ts) ----------- */
+.tts-bar {
+  margin: 1rem 0 1.25rem;
+  padding: 0.75rem 1rem;
+  background: var(--paper-hi);
+  border: 1px solid var(--edge);
+  border-left: 4px solid var(--accent);
+  font-family: var(--sans);
+}
+.tts-bar[hidden], .tts-bar [hidden], .np-escuchar[hidden] { display: none !important; }
+.tts-fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; }
+.tts-info { min-width: 12rem; flex: 1 1 14rem; }
+.tts-titulo { margin: 0 0 0.15rem; font-weight: 600; font-size: 0.95rem; overflow-wrap: anywhere; }
+.tts-estado { margin: 0; color: var(--ink-soft); }
+.tts-controles { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.tts-controles .btn { min-height: 44px; padding: 0.4rem 0.9rem; font-size: 0.95rem; }
+.tts-controles .tts-nav { min-width: 44px; padding: 0.4rem 0.6rem; font-size: 1.15rem; line-height: 1; }
+.tts-velocidad { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; }
+.tts-velocidad select { min-height: 36px; padding: 0.2rem 0.4rem; border: 1px solid var(--edge); border-radius: 4px; background: var(--paper); color: var(--ink); font: inherit; }
+.tts-progreso { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.6rem; }
+.tts-progreso progress { flex: 1 1 auto; height: 0.6rem; accent-color: var(--accent); }
+.tts-pie { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.9rem; margin: 0.5rem 0 0; }
+.tts-actual { background: color-mix(in srgb, var(--highlight) 8%, transparent); box-shadow: inset 3px 0 0 var(--highlight); padding-left: 0.6rem; border-radius: 2px; }
+.np-escuchar { min-height: 32px; padding: 0.1rem 0.4rem; font-weight: 600; }
+.np-escuchar[aria-pressed="true"] { color: var(--highlight); }
+@media (forced-colors: active) {
+  .tts-actual { outline: 2px solid Highlight; }
+}
+@media print {
+  .tts-bar, .np-escuchar { display: none !important; }
+}

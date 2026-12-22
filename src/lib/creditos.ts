@@ -21,6 +21,13 @@ export const DOCUMENTOS: Credito[] = [
   { key: 'tesseract', nombre: 'Tesseract OCR', href: 'https://github.com/tesseract-ocr/tesseract', licencia: 'Apache-2.0' },
 ];
 
+export const TTS: Credito[] = [
+  { key: 'tts_cy', nombre: 'techiaith/cy_GB-bu_tts', href: 'https://huggingface.co/techiaith/cy_GB-bu_tts', licencia: 'CC0-1.0' },
+  { key: 'tts_es', nombre: 'rhasspy/piper-voices (es_AR-daniela-high)', href: 'https://huggingface.co/rhasspy/piper-voices', licencia: 'CC BY-SA 4.0' },
+  { key: 'onnxruntime', nombre: 'ONNX Runtime Web', href: 'https://onnxruntime.ai/', licencia: 'MIT' },
+  { key: 'piper_wasm', nombre: 'Piper WASM / eSpeak NG', href: 'https://github.com/diffusionstudio/piper-wasm', licencia: 'MIT / GPL-3.0' },
+];
+
 export const SITIO: Credito[] = [
   { key: 'astro', nombre: 'Astro', href: 'https://astro.build/', licencia: 'MIT' },
   { key: 'pagefind', nombre: 'Pagefind', href: 'https://pagefind.app/', licencia: 'MIT' },

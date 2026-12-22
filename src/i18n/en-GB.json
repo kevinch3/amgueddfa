@@ -959,7 +959,8 @@
       "estado_error": "Your browser won't let us save this option (in a private window, for example). Turn on Do Not Track or Global Privacy Control in your browser so that we don't count your visits.",
       "sin_js": "This option needs JavaScript. Without JavaScript, the counter doesn't load either, so we don't count your visit.",
       "cambios": "If what we store ever changes, or we add another tool, we'll update this page before switching it on.",
-      "ver_privacidad": "What personal data we keep: Privacy."
+      "ver_privacidad": "What personal data we keep: Privacy.",
+      "tts_velocidad_para": "Remember your chosen read-aloud playback speed."
     },
     "correo_pie": "Write to us at the address shown at the bottom of every page.",
     "objetivos": {
@@ -1040,7 +1041,9 @@
       "derechos_1": "Under Argentina's Personal Data Protection Law 25.326, you can ask to see your data, correct it or delete it. Write to us from your account's email address to the address shown at the bottom of every page.",
       "derechos_plazos": "We'll show you your data within 10 calendar days, and correct or delete it within 5 working days.",
       "derechos_aportes": "If you ask us to delete your account, contributions that have already been published stay in the archive under the CC BY-SA 4.0 licence, under your name or anonymously, as you prefer.",
-      "derechos_aaip": "If we don't reply, you can complain to the Agencia de Acceso a la Información Pública (Argentina's Agency for Access to Public Information), which oversees compliance with that law."
+      "derechos_aaip": "If we don't reply, you can complain to the Agencia de Acceso a la Información Pública (Argentina's Agency for Access to Public Information), which oversees compliance with that law.",
+      "tts_titulo": "Local read-aloud",
+      "tts_1": "When you listen to an article, speech is synthesised entirely in your browser. No article text leaves your device; the downloaded voice model is cached in IndexedDB to avoid re-downloading and can be deleted from the player bar."
     },
     "creditos": {
       "descripcion": "The tools and resources that produce the archive's texts, with their licences.",
@@ -1071,9 +1074,14 @@
         "pages": "Site hosting.",
         "cloudflare": "Document images and cookie-free visit statistics.",
         "ytdlp": "Private backup copy of the videos and their captions.",
-        "ffmpeg": "Audio extraction for speech recognition."
+        "ffmpeg": "Audio extraction for speech recognition.",
+        "tts_cy": "Welsh voice model for local browser speech synthesis (Bangor University).",
+        "tts_es": "Argentine Spanish voice model (Piper) for local read-aloud.",
+        "onnxruntime": "Local neural network inference in the browser via WebAssembly.",
+        "piper_wasm": "Local browser phonemisation for Welsh and Spanish."
       },
-      "gracias_aportes": "Thank you to the people who have contributed facts and documents to the archive:"
+      "gracias_aportes": "Thank you to the people who have contributed facts and documents to the archive:",
+      "tts_titulo": "Browser read-aloud"
     }
   },
   "accesibilidad": {
@@ -1456,5 +1464,28 @@
       "cy": "Translated from Welsh.",
       "en": "Translated from English."
     }
+  },
+  "tts": {
+    "region": "Read aloud",
+    "escuchar": "Listen",
+    "descargar_escuchar": "Download voice & listen ({mb} MB)",
+    "sin_descargar": "Local voice: {voz} ({mb} MB, downloaded once).",
+    "descargando": "Downloading voice…",
+    "descargando_estado": "Downloading local voice model ({mb} MB)…",
+    "preparando": "Preparing voice…",
+    "preparando_estado": "Starting local synthesis in your browser…",
+    "pausar": "Pause",
+    "reanudar": "Resume",
+    "detener": "Stop",
+    "reintentar": "Retry",
+    "anterior": "Previous paragraph",
+    "siguiente": "Next paragraph",
+    "velocidad": "Speed",
+    "leyendo_bloque": "Reading paragraph {n} of {total}.",
+    "en_pausa": "Paused (paragraph {n} of {total}).",
+    "listo": "Voice ready in this browser: {voz}.",
+    "privacidad": "Audio is generated on your device; article text never leaves your browser.",
+    "borrar_cache": "Delete saved voice",
+    "error": "Could not generate audio:"
   }
 }

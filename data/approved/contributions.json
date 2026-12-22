@@ -453,6 +453,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "081d265e-a982-4934-b130-4fbb60a91d23",
+    "type": "fact",
+    "coleccion": "gaiman",
+    "year": 1972,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "El Regional, semana del 04/09/1972, p. 12: https://amgueddfa.org/prensa/el-regional/1972-09-04/#a49",
+      "lote": "ed80433f-11db-4273-b9b5-0262bff44231",
+      "value": "si"
+    },
+    "created_at": "2026-12-22T17:08:58.692092+00:00",
+    "reviewed_at": "2026-12-22T17:08:58.692092+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "083d71aa-1941-45e2-9d26-719fddd45209",
     "type": "fact",
     "coleccion": "chubut",
@@ -668,6 +684,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "0cc58479-844c-465b-902e-68210dbccad0",
+    "type": "fact",
+    "coleccion": "gaiman",
+    "year": 1972,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Regional, semana del 01/08/1972, p. 2: https://amgueddfa.org/prensa/el-regional/1972-08-01/#a7",
+      "lote": "ed80433f-11db-4273-b9b5-0262bff44231",
+      "value": "Lo organizó la Comisión de Cultura de la capilla Bethel, con el nombre de «Cwrdd Cystadleuol» o mini Eisteddfod; se había anunciado para el 19 de agosto."
+    },
+    "created_at": "2026-12-22T17:08:58.692092+00:00",
+    "reviewed_at": "2026-12-22T17:08:58.692092+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -1097,6 +1129,22 @@
     "created_at": "2026-11-16T18:39:27.894079+00:00",
     "reviewed_at": "2026-11-16T18:39:27.894079+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "18f3ab4a-0b13-454c-880d-fdead46329f5",
+    "type": "fact",
+    "coleccion": "gaiman",
+    "year": 1972,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "El Regional, semana del 04/09/1972, p. 12: https://amgueddfa.org/prensa/el-regional/1972-09-04/#a49",
+      "lote": "ed80433f-11db-4273-b9b5-0262bff44231",
+      "value": "1972-09-02"
+    },
+    "created_at": "2026-12-22T17:08:58.692092+00:00",
+    "reviewed_at": "2026-12-22T17:08:58.692092+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "18f6bf01-3873-4bed-aed8-3ac711195b04",
@@ -2324,6 +2372,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "2f763de2-9c16-47b6-9558-8a214ca59930",
+    "type": "fact",
+    "coleccion": "gaiman",
+    "year": 1972,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "El Regional, semana del 04/09/1972, p. 12: https://amgueddfa.org/prensa/el-regional/1972-09-04/#a49",
+      "lote": "ed80433f-11db-4273-b9b5-0262bff44231",
+      "value": "Capilla Vieja, Gaiman"
+    },
+    "created_at": "2026-12-22T17:08:58.692092+00:00",
+    "reviewed_at": "2026-12-22T17:08:58.692092+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -3895,6 +3959,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "5720b77f-0a33-47a4-865a-60dc7de82d8d",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1972,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Regional, semana del 28/08/1972, p. 12: https://amgueddfa.org/prensa/el-regional/1972-08-28/#a30",
+      "lote": "e2a11acc-ea9e-4e5f-a7a1-62511ad277f0",
+      "value": "Medalla de oro: Norma Agüero, de 15 años, por su poema «La lluvia»."
+    },
+    "created_at": "2026-12-22T17:09:00.383075+00:00",
+    "reviewed_at": "2026-12-22T17:09:00.383075+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "5730bfd9-34a7-43bb-970b-3c383ab14133",
     "type": "fact",
     "coleccion": "chubut",
@@ -5232,6 +5312,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "706fca54-39c7-4746-a2fc-fa9abe3a6c71",
+    "type": "fact",
+    "coleccion": "gaiman",
+    "year": 1972,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Regional, semana del 04/09/1972, p. 12: https://amgueddfa.org/prensa/el-regional/1972-09-04/#a49",
+      "lote": "ed80433f-11db-4273-b9b5-0262bff44231",
+      "value": "Maestra de ceremonias: Leila Griffiths."
+    },
+    "created_at": "2026-12-22T17:08:58.692092+00:00",
+    "reviewed_at": "2026-12-22T17:08:58.692092+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "70d456df-74d2-4e23-aceb-7790c5305c3c",
     "type": "tag",
     "coleccion": "chubut",
@@ -6486,6 +6582,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "87483ea0-17a1-4848-9065-f970f1228e27",
+    "type": "fact",
+    "coleccion": "gaiman",
+    "year": 1972,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Regional, semana del 04/09/1972, p. 12: https://amgueddfa.org/prensa/el-regional/1972-09-04/#a49",
+      "lote": "ed80433f-11db-4273-b9b5-0262bff44231",
+      "value": "Jurados: Nefed O'Connor y Estela Williams (canto); Gweneira Quevedo e Ifano Evans (recitado); Mirna Ferrari (labores); Irma Hughes de Jones (literatura); Lewis Lewis (arte); Tersa Jones y Eirinwen Lloyd (cocina)."
+    },
+    "created_at": "2026-12-22T17:08:58.692092+00:00",
+    "reviewed_at": "2026-12-22T17:08:58.692092+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -12024,6 +12136,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "f27a9191-c629-4394-92c9-4e6779a87516",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1972,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "El Regional, semana del 28/08/1972, p. 12: https://amgueddfa.org/prensa/el-regional/1972-08-28/#a30",
+      "lote": "e2a11acc-ea9e-4e5f-a7a1-62511ad277f0",
+      "value": "si"
+    },
+    "created_at": "2026-12-22T17:09:00.383075+00:00",
+    "reviewed_at": "2026-12-22T17:09:00.383075+00:00",
     "display_name": "Kevin Roberts"
   },
   {

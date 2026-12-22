@@ -486,8 +486,20 @@
     "note": null
   },
   {
+    "coleccion": "gaiman",
+    "year": 1972,
+    "status": "held",
+    "note": null
+  },
+  {
     "coleccion": "juventud",
     "year": 1969,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "juventud",
+    "year": 1972,
     "status": "held",
     "note": null
   },

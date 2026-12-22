@@ -280,6 +280,7 @@ def main(argv=None) -> int:
     ap.add_argument("--max", type=int, default=0, help="stop after this many pages asked")
     ap.add_argument("--sin-pista", action="store_true", help="do not give the machine text (a paper copy has none)")
     ap.add_argument("--model", default=MODEL)
+    ap.add_argument("--faltan", action="store_true", help="with --dry-run: only pages with no reading kept, whatever model or rules read it (a change of rules does not ask the rest again)")
     ap.add_argument("--effort", default=EFFORT, choices=("low", "medium", "high"))
     ap.add_argument("--dry-run", action="store_true", help="ask and check, do not write the text files")
     ap.add_argument("--guardadas", action="store_true", help="only pages whose reply is already kept: write a batch while a run fills the store, asking nothing")
@@ -300,6 +301,8 @@ def main(argv=None) -> int:
             if a.pendientes and not any(x.estado == "ocr" for x in pg.articulos):
                 continue
             todo.append(pg)
+    if a.faltan:
+        todo = [pg for pg in todo if ultima(pg, work) is None]
     if a.completos:
         todo = completos(todo, work, pista=not a.sin_pista, model=a.model)
     asked = errors = 0

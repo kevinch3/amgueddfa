@@ -407,6 +407,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "0778ba4b-a81d-4376-a867-19904ae5e962",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1977,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_silla",
+      "fuente": "Revista Patagónica 47 (1990), p. 16, S. M. Dodd (sin confirmar): https://www.repositorio.cenpat-conicet.gob.ar/handle/123456789/427",
+      "lote": "2a0b0e18-e1d0-45c1-8ab5-e5e05a7de47a",
+      "value": "Irma Hughes de Jones"
+    },
+    "created_at": "2026-12-22T15:28:11.636772+00:00",
+    "reviewed_at": "2026-12-22T15:28:11.636772+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "080c4fc7-c680-4903-9e4f-b6f2b95be375",
     "type": "fact",
     "coleccion": "chubut",
@@ -435,6 +451,22 @@
     "created_at": "2026-11-16T18:31:17.630618+00:00",
     "reviewed_at": "2026-11-16T18:31:17.630618+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "083d71aa-1941-45e2-9d26-719fddd45209",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1972,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_corona",
+      "fuente": "El Regional, semana del 16/10/1972, p. 1: https://amgueddfa.org/prensa/el-regional/1972-10-16/#p1",
+      "lote": "2a0b0e18-e1d0-45c1-8ab5-e5e05a7de47a",
+      "value": "Virgilio Zampini («Dos sonetos para el Río Chubut»)"
+    },
+    "created_at": "2026-12-22T15:28:11.636772+00:00",
+    "reviewed_at": "2026-12-22T15:28:11.636772+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "08450363-b828-4fea-8962-c0c7f7704271",
@@ -2403,6 +2435,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "342fb55c-e8d9-489e-b6ad-21462087aede",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1977,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Revista Patagónica 47 (1990), p. 16, S. M. Dodd (sin confirmar): https://www.repositorio.cenpat-conicet.gob.ar/handle/123456789/427",
+      "lote": "7ed35480-712e-4e6f-af93-28cfb6919fe7",
+      "value": "si"
+    },
+    "created_at": "2026-12-22T15:28:38.576486+00:00",
+    "reviewed_at": "2026-12-22T15:28:38.576486+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "34a6a4e0-7b4c-4f8f-a9c1-93573eb692aa",
     "type": "tag",
     "coleccion": "chubut",
@@ -3589,6 +3637,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "5243cf4f-c794-4efe-8538-ed46fc4f69e7",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1987,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Revista Patagónica 47 (1990), p. 16, S. M. Dodd (sin confirmar): https://www.repositorio.cenpat-conicet.gob.ar/handle/123456789/427",
+      "lote": "7ed35480-712e-4e6f-af93-28cfb6919fe7",
+      "value": "si"
+    },
+    "created_at": "2026-12-22T15:28:38.576486+00:00",
+    "reviewed_at": "2026-12-22T15:28:38.576486+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "52543603-c0db-4606-af21-6ee3f2a990fb",
     "type": "fact",
     "coleccion": "chubut",
@@ -4179,6 +4243,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "5fc2105a-9f43-4cb2-b7b7-37756ac7cd4a",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1972,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "El Regional, semana del 16/10/1972, p. 1: https://amgueddfa.org/prensa/el-regional/1972-10-16/#p1",
+      "lote": "2a0b0e18-e1d0-45c1-8ab5-e5e05a7de47a",
+      "value": "1972-10-21"
+    },
+    "created_at": "2026-12-22T15:28:11.636772+00:00",
+    "reviewed_at": "2026-12-22T15:28:11.636772+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "5fde90ba-b85e-4dfe-8ac5-97dbd83d7406",
     "type": "fact",
     "coleccion": "chubut",
@@ -4411,6 +4491,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "6401a5b8-826b-4fae-b389-5f974aa1a4bf",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1987,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Revista Patagónica 47 (1990), p. 16, S. M. Dodd (sin confirmar): https://www.repositorio.cenpat-conicet.gob.ar/handle/123456789/427",
+      "lote": "2a0b0e18-e1d0-45c1-8ab5-e5e05a7de47a",
+      "value": "La ceremonia del Sillón fue en la tarde del 24 de octubre de 1987."
+    },
+    "created_at": "2026-12-22T15:28:11.636772+00:00",
+    "reviewed_at": "2026-12-22T15:28:11.636772+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "642f5b3b-6737-4f20-a79f-a8c05517597a",
     "type": "fact",
     "coleccion": "chubut",
@@ -4640,6 +4736,22 @@
     },
     "created_at": "2026-11-27T06:53:02.990338+00:00",
     "reviewed_at": "2026-11-27T06:53:02.990338+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "67b50a75-89d8-4598-92c1-8aee0013eb3f",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1983,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Revista Patagónica 47 (1990), p. 16, S. M. Dodd (sin confirmar): https://www.repositorio.cenpat-conicet.gob.ar/handle/123456789/427",
+      "lote": "7ed35480-712e-4e6f-af93-28cfb6919fe7",
+      "value": "si"
+    },
+    "created_at": "2026-12-22T15:28:38.576486+00:00",
+    "reviewed_at": "2026-12-22T15:28:38.576486+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -8714,6 +8826,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "b5ef35ce-4123-4cc9-8402-35b4a7aa92bc",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1983,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_silla",
+      "fuente": "Revista Patagónica 47 (1990), p. 16, S. M. Dodd (sin confirmar): https://www.repositorio.cenpat-conicet.gob.ar/handle/123456789/427",
+      "lote": "2a0b0e18-e1d0-45c1-8ab5-e5e05a7de47a",
+      "value": "Irma Hughes de Jones"
+    },
+    "created_at": "2026-12-22T15:28:11.636772+00:00",
+    "reviewed_at": "2026-12-22T15:28:11.636772+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "b6535062-a15c-42ec-a5ad-17a149a4f2fc",
     "type": "upload",
     "coleccion": "chubut",
@@ -9564,6 +9692,22 @@
     },
     "created_at": "2026-12-06T17:20:43.860083+00:00",
     "reviewed_at": "2026-12-06T17:20:43.860083+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "c407a1fb-88a9-4563-b250-32b78672ceaa",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1987,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_silla",
+      "fuente": "Revista Patagónica 47 (1990), p. 16, S. M. Dodd (sin confirmar): https://www.repositorio.cenpat-conicet.gob.ar/handle/123456789/427",
+      "lote": "2a0b0e18-e1d0-45c1-8ab5-e5e05a7de47a",
+      "value": "Irma Hughes de Jones"
+    },
+    "created_at": "2026-12-22T15:28:11.636772+00:00",
+    "reviewed_at": "2026-12-22T15:28:11.636772+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -12302,6 +12446,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "fec7b96e-dd52-4676-86ae-d0da4c3b404f",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1949,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_silla",
+      "fuente": "Revista Patagónica 47 (1990), p. 16, S. M. Dodd (sin confirmar): https://www.repositorio.cenpat-conicet.gob.ar/handle/123456789/427",
+      "lote": "2a0b0e18-e1d0-45c1-8ab5-e5e05a7de47a",
+      "value": "Irma Hughes de Jones"
+    },
+    "created_at": "2026-12-22T15:28:11.636772+00:00",
+    "reviewed_at": "2026-12-22T15:28:11.636772+00:00",
     "display_name": "Kevin Roberts"
   },
   {

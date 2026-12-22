@@ -292,3 +292,15 @@ def test_a_title_may_have_its_own_reading_rules():
     assert tr.prompt_de("y-drafod") == tr.PROMPT  # its kept replies depend on this file
     args = tr.argv_for("x", reglas=tr.prompt_de("el-regional"))
     assert args[args.index("--system-prompt-file") + 1].endswith("transcripcion_prompt.el-regional.md")
+
+
+def test_the_effort_is_part_of_the_question_and_the_old_replies_keep_their_name(tmp_path):
+    from scripts.prensa import transcribir as tr
+    img = tmp_path / "p01.jpg"
+    img.write_bytes(b"x")
+    pg = tr.Pagina("el-regional", "1946-05-25", 1, img, [])
+    base = tr.reply_key(pg, False, 1, tr.MODEL)
+    assert tr.reply_key(pg, False, 1, tr.MODEL, tr.EFFORT) == base
+    assert tr.reply_key(pg, False, 1, tr.MODEL, "low") != base
+    args = tr.argv_for("x", "claude-sonnet-5-6", "low")
+    assert args[args.index("--effort") + 1] == "low"

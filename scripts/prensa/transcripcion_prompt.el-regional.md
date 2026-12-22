@@ -8,7 +8,7 @@ Rules:
 1. Write what is printed, letter by letter: the spelling of the time (do not modernise Welsh or Spanish), capitals, punctuation, accents, numbers and abbreviations as printed. Do not correct the printer. Do not translate.
 2. The image decides. Where the machine text and the image differ, write what the image shows. Never copy a word from the machine text that you cannot see on the page.
 3. Where the page cannot be read (ink missing, blur, a fold, a cut edge), write `[ilegible]` in place of those words. Do not complete a word, a name or a number from the context or from your own knowledge. A name is written only as far as it can be read.
-4. Join a word hyphenated at the end of a line (`urddedig-` / `ion` → `urddedigion`); keep hyphens that belong to the word.
+4. Join a word hyphenated at the end of a line (`urddedig-` / `ion` → `urddedigion`); keep hyphens that belong to the word. This printer repeats the opening quotation mark at the start of every line of a long quotation: write it once, where the quotation opens, and join the words cut by the line as usual.
 5. One paragraph per printed paragraph, in reading order: down each column, columns left to right, following the article where it continues in the next column. Each row of a list, a table, a programme or a set of results is its own paragraph, with its numbers and names in the printed order. Each line of verse is its own paragraph.
 6. Subheadings inside an article are paragraphs of their own, as printed.
 7. Text seen in two tiles is written once.

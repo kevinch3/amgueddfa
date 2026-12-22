@@ -6,6 +6,8 @@ import EmptySlot from '../../../components/EmptySlot.astro';
 import MensajeForm from '../../../components/MensajeForm.astro';
 import ItemCard from '../../../components/ItemCard.astro';
 import Mount from '../../../components/Mount.astro';
+import EnPrensa from '../../../components/EnPrensa.astro';
+import { enPrensa } from '../../../lib/prensa';
 import VideoList from '../../../components/VideoList.astro';
 import MediaGallery from '../../../components/MediaGallery.astro';
 import { mediaItems } from '../../../lib/media';
@@ -55,6 +57,8 @@ const grupo = grupoDe(slug);
 const [first, last] = yearRange(slug);
 const list = editionItems(slug, year);
 const state = editionState(slug, year);
+// Press articles about this edition; a page of theirs already listed as a card is not repeated.
+const prensa = enPrensa(slug, year, list);
 const cover = editionCover(slug, year);
 const videos = editionVideos(slug, year);
 // Automatic competition markers of this edition's session videos: programa lines link to their moment.
@@ -158,6 +162,7 @@ const missingList = formatList(missing.map((m) => m.toLocaleLowerCase(intlLocale
     <p class="state">
       <span class={`badge-state st-${state}`} data-coleccion={slug} data-year={year} data-state={state} data-cat-state={editionCatalogState(slug, year)} data-status={editionStatus === 'held' ? 'held' : undefined}>{stateLabel(state, editionStatus)}</span>
       {list.length > 0 && <span class="muted"> {docCount(list.length)}</span>}
+      {prensa.length > 0 && <> <a class="small" href="#prensa-t">{t(prensa.length === 1 ? 'edicion.prensa_uno' : 'edicion.prensa_n', { n: prensa.length })}</a></>}
     </p>
     <div class="cover-actions">
       <a class="btn" href="#aportar" data-contribuir data-coleccion={slug} data-year={year}>{t('edicion.contribuir')}</a>
@@ -205,6 +210,8 @@ const missingList = formatList(missing.map((m) => m.toLocaleLowerCase(intlLocale
       <p class="muted small measure ganadores-fuente">{t('articulos.ganadores_de')} <a href={url(`articulos/${w.slug}/`)} lang={w.lang}>{w.title}</a>. <span lang={w.lang}>{w.fuente}</span></p>
     </section>
   ))}
+
+  {prensa.length > 0 && <EnPrensa articulos={prensa} />}
 
   {sections.map(({ c, items }) => (
     <section class="section" aria-labelledby={`cat-${c}`} data-cat-section={c} hidden={c !== 'programa' && items.length === 0}>

@@ -23,6 +23,7 @@ export function nestHeadings(text: string): string {
 }
 
 export type MdFact = { label: string; value: string; fuente: string | null; by: string };
+export type MdPrensa = { title: string; diario: string; fecha: string; url: string };
 export type MdDoc = { title: string; tipo: string; url: string; transcribed: boolean };
 
 export function editionMarkdown(o: {
@@ -37,6 +38,8 @@ export function editionMarkdown(o: {
   stateText: string;
   facts: MdFact[];
   docs: MdDoc[];
+  /** Press articles about the edition. */
+  prensa?: MdPrensa[];
   /** Approved community uploads (images on the page, not catalog documents). */
   uploads: number;
   dataUrl: string;
@@ -63,6 +66,7 @@ export function editionMarkdown(o: {
   for (const d of o.docs) out.push(`- [${d.title}](${d.url}) · ${d.tipo}${d.transcribed ? ' · transcrito' : ''}`);
   if (o.uploads) out.push(`- ${o.uploads === 1 ? '1 imagen aportada' : `${o.uploads} imágenes aportadas`} por la comunidad, en la página: ${o.url}`);
   if (o.docs.length || o.uploads) out.push('');
+  if (o.prensa?.length) out.push('## En la prensa', '', ...o.prensa.map((p) => `- [${p.title}](${p.url}) · ${p.diario}, ${p.fecha}`), '');
   out.push(`Datos abiertos de todas las ediciones: ${o.dataUrl}`, '');
   return out.join('\n');
 }

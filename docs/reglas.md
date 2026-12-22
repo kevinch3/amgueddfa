@@ -124,6 +124,11 @@ from it under an edition are linked both ways by their address at the source. Co
 `src/lib/prensa.ts`, `src/pages/prensa/`. Tests: `tests-js/prensa.test.ts` and the press
 case of `tests-js/build.test.ts`, which holds in both states.
 
+An article that tells about an edition names it (`ediciones=chubut/1946`; `python3 -m scripts.prensa.enlazar`),
+and the edition's page lists it under «En la prensa» with its paper, date and first words
+(`src/components/EnPrensa.astro`, `enPrensa()` in `src/lib/prensa.ts`), unless a card there already opens
+that article. Link what tells about the edition, not a passing mention. Test: `tests-js/prensa.test.ts`.
+
 A page filed under an edition that a press collection also holds is kept once, in the press
 (maintainer, 2026-12-11). Its document leaves the archive (the file goes to `../.retirados/` with
 its `SOURCES.tsv` row) and `src/data/movidos.json` maps its old id to the press page (`prensa`,

@@ -1153,6 +1153,7 @@ describe('static build', () => {
     if (legibles(texto).length) {
       expect(issue).toMatch(/<article id="a\d+" class="np-articulo/);
       expect(issue).toContain('np-estado-');
+      expect(issue).toMatch(/data-copiar-enlace="a\d+" aria-describedby="a\d+-titulo"/);
     } else expect(issue).not.toContain('class="np-articulo');
     for (const a of texto.articulos.filter((x) => x.estado === 'ocr')) {
       const words = a.texto.join(' ').match(/[A-Za-z]{4,}(?: [A-Za-z]{4,}){3}/)?.[0];

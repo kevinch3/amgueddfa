@@ -1,9 +1,9 @@
 // Main-thread TTS playback controller: manages model download/cache, Web Worker
 // synthesis with 1-chunk lookahead, progressive WAV playback via HTMLAudioElement
-// (preserving pitch across speed changes), and clean resource revocation.
-import { borrarModelo, estadoModelo, obtenerModelo } from '../lib/tts-cache';
+// (slowed, with its pitch kept), and clean resource revocation.
+import { estadoModelo, obtenerModelo } from '../lib/tts-cache';
 import type { TtsBloque } from '../lib/tts-texto';
-import type { VozTts } from '../lib/tts-voces';
+import { VELOCIDAD_TTS, type VozTts } from '../lib/tts-voces';
 
 export type TtsEstado =
   | 'idle'
@@ -51,7 +51,6 @@ export class TtsMotor {
   private bloques: TtsBloque[] = [];
   private chunks: ChunkRef[] = [];
   private chunkCursor = 0;
-  private playbackRate = 1;
   private runToken = 0;
 
   private audio: HTMLAudioElement | null = null;
@@ -119,7 +118,9 @@ export class TtsMotor {
   }
 
   async setTarget(voz: VozTts, bloques: TtsBloque[], title?: string): Promise<void> {
-    this.stop();
+    this.halt();
+    // Nothing is known about this voice until the cache answers: 'idle', never the last voice's state.
+    this.emit({ estado: 'idle', bloqueActual: -1, cached: false, error: undefined });
     this.activeVoice = voz;
     this.bloques = bloques;
     if (title) this.mediaTitle = title;
@@ -141,11 +142,6 @@ export class TtsMotor {
       cached: st.cached,
       error: undefined,
     });
-  }
-
-  setRate(rate: number): void {
-    this.playbackRate = Math.max(0.5, Math.min(2.0, rate));
-    if (this.audio) this.audio.playbackRate = this.playbackRate;
   }
 
   async prepareAndPlay(): Promise<void> {
@@ -245,7 +241,8 @@ export class TtsMotor {
     }
   }
 
-  stop(): void {
+  /** Stop playback and any download, without reporting a state. */
+  private halt(): void {
     this.runToken++;
     this.pauseRequested = false;
     if (this.resumeWaiter) {
@@ -259,6 +256,11 @@ export class TtsMotor {
     this.cleanupAudio();
     this.chunkCursor = 0;
     this.cb.onBlockChange(-1);
+    this.updateMediaSession('none');
+  }
+
+  stop(): void {
+    this.halt();
     const hasVoice = Boolean(this.activeVoice);
     const ready = this.snap.cached || (hasVoice && this.initializedVoiceId === this.activeVoice!.id);
     this.emit({
@@ -266,7 +268,6 @@ export class TtsMotor {
       bloqueActual: -1,
       error: undefined,
     });
-    this.updateMediaSession('none');
   }
 
   async jumpBlock(delta: number): Promise<void> {
@@ -288,18 +289,6 @@ export class TtsMotor {
       const token = this.runToken;
       await this.playFromCursor(token);
     }
-  }
-
-  async clearCachedVoice(): Promise<void> {
-    if (!this.activeVoice) return;
-    const id = this.activeVoice.id;
-    this.stop();
-    if (this.initializedVoiceId === id) {
-      await this.callWorker({ type: 'dispose' }).catch(() => {});
-      this.initializedVoiceId = null;
-    }
-    await borrarModelo(id);
-    this.emit({ estado: 'needs-download', cached: false, progresoDescarga: 0 });
   }
 
   destroy(): void {
@@ -370,7 +359,7 @@ export class TtsMotor {
 
       const audio = new Audio(blobUrl);
       audio.preservesPitch = true;
-      audio.playbackRate = this.playbackRate;
+      audio.playbackRate = VELOCIDAD_TTS;
       this.audio = audio;
 
       const done = () => {

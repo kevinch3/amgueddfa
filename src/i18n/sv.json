@@ -959,8 +959,7 @@
       "estado_error": "Din webbläsare låter oss inte spara det här valet (till exempel i ett privat fönster). Slå på Do Not Track eller Global Privacy Control i webbläsaren så räknar vi inte dina besök.",
       "sin_js": "Det här valet kräver JavaScript. Utan JavaScript laddas inte heller räkningen, så vi räknar inte ditt besök.",
       "cambios": "Om det vi sparar någon gång ändras, eller om vi lägger till ett annat verktyg, uppdaterar vi den här sidan innan vi slår på det.",
-      "ver_privacidad": "Vilka personuppgifter vi sparar: Integritet.",
-      "tts_velocidad_para": "Komma ihåg vald uppspelningshastighet för uppläsning."
+      "ver_privacidad": "Vilka personuppgifter vi sparar: Integritet."
     },
     "correo_pie": "Skriv till oss på adressen längst ner på varje sida.",
     "objetivos": {
@@ -1043,7 +1042,7 @@
       "derechos_aportes": "Om du ber att få ditt konto raderat finns bidrag som redan har publicerats kvar i arkivet under licensen CC BY-SA 4.0, med ditt namn eller anonymt, som du föredrar.",
       "derechos_aaip": "Om vi inte svarar kan du klaga hos Agencia de Acceso a la Información Pública (Argentinas myndighet för tillgång till allmän information), som övervakar att lagen följs.",
       "tts_titulo": "Lokal uppläsning",
-      "tts_1": "När du lyssnar på en artikel skapas ljudet helt i din webbläsare. Ingen text lämnar enheten; den nedladdade röstmodellen sparas i IndexedDB så att den inte behöver hämtas igen och kan tas bort direkt från spelarraden."
+      "tts_1": "När du lyssnar på en artikel skapas ljudet helt i din webbläsare. Ingen text lämnar enheten; den nedladdade röstmodellen sparas i IndexedDB så att den inte behöver hämtas igen och kan tas bort här nedanför."
     },
     "creditos": {
       "descripcion": "Verktygen och resurserna som skapar arkivets texter, med deras licenser.",
@@ -1469,23 +1468,20 @@
     "region": "Uppläsning",
     "escuchar": "Lyssna",
     "descargar_escuchar": "Ladda ner röst och lyssna ({mb} MB)",
-    "sin_descargar": "Lokal röst: {voz} ({mb} MB, laddas ner en gång).",
     "descargando": "Laddar ner röst…",
-    "descargando_estado": "Laddar ner lokal röstmodell ({mb} MB)…",
     "preparando": "Förbereder röst…",
-    "preparando_estado": "Startar lokal talsyntes i webbläsaren…",
     "pausar": "Pausa",
     "reanudar": "Fortsätt",
-    "detener": "Stoppa",
     "reintentar": "Försök igen",
-    "anterior": "Föregående stycke",
-    "siguiente": "Nästa stycke",
-    "velocidad": "Hastighet",
     "leyendo_bloque": "Läser stycke {n} av {total}.",
     "en_pausa": "Pausad (stycke {n} av {total}).",
-    "listo": "Röst redo i webbläsaren: {voz}.",
-    "privacidad": "Ljudet skapas lokalt på din enhet; texten lämnar aldrig webbläsaren.",
     "borrar_cache": "Ta bort sparad röst",
-    "error": "Kunde inte skapa ljud:"
+    "error": "Det gick inte att spela upp ljudet.",
+    "cerrar": "Stoppa och stäng",
+    "voz_borrada": "Rösten har tagits bort."
+  },
+  "enlace": {
+    "copiar": "Kopiera länk",
+    "copiado": "Länken har kopierats"
   }
 }

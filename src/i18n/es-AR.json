@@ -959,8 +959,7 @@
       "estado_error": "Su navegador no permite guardar esta opción (por ejemplo, en una ventana privada). Active Do Not Track o Global Privacy Control en su navegador para que no contemos sus visitas.",
       "sin_js": "Esta opción requiere JavaScript. Sin JavaScript, el conteo tampoco se carga, por lo que su visita no se cuenta.",
       "cambios": "Si en algún momento cambia lo que guardamos o incorporamos otra herramienta, actualizaremos esta página antes de activarla.",
-      "ver_privacidad": "Qué datos personales guardamos: Privacidad.",
-      "tts_velocidad_para": "Recordar la velocidad elegida en la lectura en voz alta."
+      "ver_privacidad": "Qué datos personales guardamos: Privacidad."
     },
     "correo_pie": "Puede escribirnos al correo que figura al pie de cada página.",
     "objetivos": {
@@ -1043,7 +1042,7 @@
       "derechos_aportes": "Si solicita eliminar su cuenta, los aportes ya publicados permanecen en el archivo bajo la licencia CC BY-SA 4.0, con su nombre o de forma anónima, según prefiera.",
       "derechos_aaip": "Si no recibe respuesta, puede presentar un reclamo ante la Agencia de Acceso a la Información Pública, autoridad de control de esa ley.",
       "tts_titulo": "Lectura en voz alta local",
-      "tts_1": "Cuando usás la lectura en voz alta de un artículo, el audio se genera íntegramente en tu navegador. El texto no sale de tu dispositivo; el modelo de voz descargado se guarda en IndexedDB para no volver a bajarlo y podés borrarlo desde la propia barra."
+      "tts_1": "Cuando usás la lectura en voz alta de un artículo, el audio se genera íntegramente en tu navegador. El texto no sale de tu dispositivo; el modelo de voz descargado se guarda en IndexedDB para no volver a bajarlo y podés borrarlo acá abajo."
     },
     "creditos": {
       "descripcion": "Las herramientas y los recursos con que se producen los textos del archivo, con sus licencias.",
@@ -1469,23 +1468,20 @@
     "region": "Lectura en voz alta",
     "escuchar": "Escuchar",
     "descargar_escuchar": "Descargar voz y escuchar ({mb} MB)",
-    "sin_descargar": "Voz local: {voz} ({mb} MB, se descarga una sola vez).",
     "descargando": "Descargando voz…",
-    "descargando_estado": "Descargando el modelo local ({mb} MB)…",
     "preparando": "Preparando voz…",
-    "preparando_estado": "Iniciando la síntesis local en tu navegador…",
     "pausar": "Pausar",
     "reanudar": "Reanudar",
-    "detener": "Detener",
     "reintentar": "Reintentar",
-    "anterior": "Párrafo anterior",
-    "siguiente": "Párrafo siguiente",
-    "velocidad": "Velocidad",
     "leyendo_bloque": "Leyendo párrafo {n} de {total}.",
     "en_pausa": "En pausa (párrafo {n} de {total}).",
-    "listo": "Voz lista en este navegador: {voz}.",
-    "privacidad": "El audio se genera en tu dispositivo; el texto no se envía afuera.",
     "borrar_cache": "Borrar voz guardada",
-    "error": "No se pudo generar el audio:"
+    "error": "No se pudo reproducir el audio.",
+    "cerrar": "Detener y cerrar",
+    "voz_borrada": "Voz borrada."
+  },
+  "enlace": {
+    "copiar": "Copiar enlace",
+    "copiado": "Enlace copiado"
   }
 }

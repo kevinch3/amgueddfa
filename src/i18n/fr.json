@@ -959,8 +959,7 @@
       "estado_error": "Votre navigateur ne nous permet pas d'enregistrer cette option (par exemple dans une fenêtre de navigation privée). Activez Do Not Track ou Global Privacy Control dans votre navigateur pour que nous ne comptions pas vos visites.",
       "sin_js": "Cette option nécessite JavaScript. Sans JavaScript, le comptage ne se charge pas non plus : votre visite n'est donc pas comptée.",
       "cambios": "Si un jour ce que nous conservons change ou si nous ajoutons un autre outil, nous mettrons cette page à jour avant de l'activer.",
-      "ver_privacidad": "Quelles données personnelles nous conservons : Confidentialité.",
-      "tts_velocidad_para": "Mémoriser la vitesse choisie pour la lecture à voix haute."
+      "ver_privacidad": "Quelles données personnelles nous conservons : Confidentialité."
     },
     "correo_pie": "Écrivez-nous à l'adresse indiquée en bas de chaque page.",
     "objetivos": {
@@ -1043,7 +1042,7 @@
       "derechos_aportes": "Si vous demandez la suppression de votre compte, les contributions déjà publiées restent dans les archives sous licence CC BY-SA 4.0, sous votre nom ou de façon anonyme, comme vous le préférez.",
       "derechos_aaip": "Si nous ne vous répondons pas, vous pouvez déposer une réclamation auprès de l'Agencia de Acceso a la Información Pública (l'Agence argentine d'accès à l'information publique), qui contrôle le respect de cette loi.",
       "tts_titulo": "Lecture vocale locale",
-      "tts_1": "Lorsque vous écoutez un article, la synthèse vocale s'exécute entièrement dans votre navigateur. Aucun texte ne quitte votre appareil ; le modèle téléchargé est conservé dans IndexedDB pour éviter de le re-télécharger et peut être supprimé depuis la barre."
+      "tts_1": "Lorsque vous écoutez un article, la synthèse vocale s'exécute entièrement dans votre navigateur. Aucun texte ne quitte votre appareil ; le modèle téléchargé est conservé dans IndexedDB pour éviter de le re-télécharger et peut être supprimé ci-dessous."
     },
     "creditos": {
       "descripcion": "Les outils et les ressources qui produisent les textes de l'archive, avec leurs licences.",
@@ -1469,23 +1468,20 @@
     "region": "Lecture à voix haute",
     "escuchar": "Écouter",
     "descargar_escuchar": "Télécharger la voix et écouter ({mb} Mo)",
-    "sin_descargar": "Voix locale : {voz} ({mb} Mo, téléchargée une seule fois).",
     "descargando": "Téléchargement de la voix…",
-    "descargando_estado": "Téléchargement du modèle vocal local ({mb} Mo)…",
     "preparando": "Préparation de la voix…",
-    "preparando_estado": "Démarrage de la synthèse locale dans votre navigateur…",
     "pausar": "Pause",
     "reanudar": "Reprendre",
-    "detener": "Arrêter",
     "reintentar": "Réessayer",
-    "anterior": "Paragraphe précédent",
-    "siguiente": "Paragraphe suivant",
-    "velocidad": "Vitesse",
     "leyendo_bloque": "Lecture du paragraphe {n} sur {total}.",
     "en_pausa": "En pause (paragraphe {n} sur {total}).",
-    "listo": "Voix prête dans ce navigateur : {voz}.",
-    "privacidad": "L'audio est généré sur votre appareil ; le texte ne quitte jamais le navigateur.",
     "borrar_cache": "Supprimer la voix enregistrée",
-    "error": "Impossible de générer l'audio :"
+    "error": "Impossible de lire l'audio.",
+    "cerrar": "Arrêter et fermer",
+    "voz_borrada": "Voix supprimée."
+  },
+  "enlace": {
+    "copiar": "Copier le lien",
+    "copiado": "Lien copié"
   }
 }

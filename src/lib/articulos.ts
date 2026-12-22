@@ -199,9 +199,22 @@ export function renderArticulo(body: string, file: string, ctx: ArchivoCtx, line
   });
   if (problems.length) throw new ArticuloError(problems);
   const html = marked.parse(src, { async: false, gfm: true }) as string;
-  return html
+  return conAnclas(html
     .replace(new RegExp(`<p>\\s*${PH_OPEN}(\\d+)${PH_CLOSE}\\s*</p>`, 'g'), (_, n) => cards[Number(n)])
-    .replace(new RegExp(`${PH_OPEN}(\\d+)${PH_CLOSE}`, 'g'), (_, n) => cards[Number(n)]);
+    .replace(new RegExp(`${PH_OPEN}(\\d+)${PH_CLOSE}`, 'g'), (_, n) => cards[Number(n)]));
+}
+
+/** Gives each section heading an anchor made from its words ("s-" keeps it apart from the page's own ids). */
+function conAnclas(html: string): string {
+  const used = new Set<string>();
+  return html.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, inner: string) => {
+    const words = inner.replace(/<[^>]+>|&[#\w]+;/g, ' ').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+    const base = `s-${words.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+    let id = base;
+    for (let n = 2; used.has(id); n++) id = `${base}-${n}`;
+    used.add(id);
+    return `<h2 id="${id}">${inner}</h2>`;
+  });
 }
 
 /** Words ÷ 200, rounded up, at least 1. */

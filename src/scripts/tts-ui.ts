@@ -1,208 +1,139 @@
-// Wires ListenBar.astro on editorial article pages and digitized press issue pages.
+// Wires the read-aloud player (ListenBar.astro) to its ListenButton triggers, on articles and press issues.
 import { t } from '../lib/i18n';
 import { extraerBloques, type TtsBloque } from '../lib/tts-texto';
-import { TTS_SPEED_KEY, esIdiomaTts, tamanoMb, vozParaIdioma, type TtsLang } from '../lib/tts-voces';
-import { TtsMotor, type TtsSnapshot } from './tts-motor';
-
-const SPEED_KEY = TTS_SPEED_KEY;
+import { esIdiomaTts, tamanoMb, vozParaIdioma, type TtsLang } from '../lib/tts-voces';
+import { TtsMotor, type TtsEstado, type TtsSnapshot } from './tts-motor';
 
 const bar = document.querySelector<HTMLElement>('[data-tts-bar]');
 if (bar && typeof Worker !== 'undefined' && typeof WebAssembly !== 'undefined') {
-  const mode = bar.dataset.ttsMode as 'article' | 'press';
-  const wasmBase = bar.dataset.ttsWasm || '/tts/';
-
   const $ = <T extends HTMLElement>(sel: string) => bar.querySelector<T>(sel)!;
-  const titleEl = $<HTMLElement>('[data-tts-titulo]');
-  const statusEl = $<HTMLElement>('[data-tts-estado]');
+  const titleEl = $('[data-tts-titulo]');
+  const statusEl = $('[data-tts-estado]');
+  const liveEl = $('[data-tts-aviso]');
   const playBtn = $<HTMLButtonElement>('[data-tts-play]');
-  const playLabel = $<HTMLElement>('[data-tts-play-label]');
-  const prevBtn = $<HTMLButtonElement>('[data-tts-prev]');
-  const nextBtn = $<HTMLButtonElement>('[data-tts-next]');
-  const stopBtn = $<HTMLButtonElement>('[data-tts-stop]');
-  const speedWrap = $<HTMLElement>('[data-tts-speed-wrap]');
-  const speedSel = $<HTMLSelectElement>('[data-tts-speed]');
-  const progressWrap = $<HTMLElement>('[data-tts-progress-wrap]');
   const progressEl = $<HTMLProgressElement>('[data-tts-progress]');
-  const pctEl = $<HTMLElement>('[data-tts-pct]');
-  const clearBtn = $<HTMLButtonElement>('[data-tts-clear]');
 
-  let currentBlocks: TtsBloque[] = [];
-  let currentLang: TtsLang | null = null;
-  let activeEl: HTMLElement | null = null;
-  let activeTrigger: HTMLButtonElement | null = null;
+  let blocks: TtsBloque[] = [];
+  let lang: TtsLang = 'es';
+  let activeEl: HTMLElement | undefined;
+  let trigger: HTMLButtonElement | null = null;
+  let announced = '';
 
+  const isBusy = (e: TtsEstado): boolean => e === 'idle' || e === 'downloading' || e === 'initializing';
   const reduceMotion = (): boolean =>
-    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
     document.documentElement.getAttribute('data-movimiento') === 'reducido';
 
-  function highlightBlock(index: number): void {
-    if (activeEl) {
-      activeEl.classList.remove('tts-actual');
-      activeEl = null;
-    }
-    const target = index >= 0 ? currentBlocks[index]?.el : undefined;
-    if (!target) return;
-    target.classList.add('tts-actual');
-    activeEl = target;
-    target.scrollIntoView({ block: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' });
+  function highlight(index: number): void {
+    activeEl?.classList.remove('tts-actual');
+    activeEl = blocks[index]?.el;
+    if (!activeEl) return;
+    activeEl.classList.add('tts-actual');
+    activeEl.scrollIntoView({ block: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' });
   }
 
-  function renderSnapshot(snap: TtsSnapshot): void {
-    const voz = currentLang ? vozParaIdioma(currentLang) : null;
-    const sizeMb = voz ? tamanoMb(voz.tamanoBytes) : 0;
+  function announce(text: string): void {
+    if (text === announced) return;
+    announced = text;
+    liveEl.textContent = text;
+  }
 
-    const busy = snap.estado === 'downloading' || snap.estado === 'initializing';
-    const active = snap.estado === 'playing' || snap.estado === 'paused';
+  function render(snap: TtsSnapshot): void {
+    const { estado } = snap;
+    const mb = tamanoMb(vozParaIdioma(lang)!.tamanoBytes);
+    const pct = Math.round(snap.progresoDescarga * 100);
+    const at = { n: Math.max(1, snap.bloqueActual + 1), total: Math.max(1, snap.totalBloques) };
 
-    progressWrap.hidden = snap.estado !== 'downloading';
-    if (snap.estado === 'downloading') {
-      const pct = Math.round(snap.progresoDescarga * 100);
-      progressEl.value = pct;
-      pctEl.textContent = `${pct}%`;
-    }
+    const [label, status] = {
+      idle: [t('tts.escuchar'), ''],
+      ready: [t('tts.escuchar'), ''],
+      'needs-download': [t('tts.descargar_escuchar', { mb }), t('tts.descargar_escuchar', { mb })],
+      downloading: [t('tts.descargando'), `${t('tts.descargando')} ${pct}%`],
+      initializing: [t('tts.preparando'), t('tts.preparando')],
+      playing: [t('tts.pausar'), t('tts.leyendo_bloque', at)],
+      paused: [t('tts.reanudar'), t('tts.en_pausa', at)],
+      error: [t('tts.reintentar'), t('tts.error')],
+    }[estado];
 
-    prevBtn.hidden = !active;
-    nextBtn.hidden = !active;
-    stopBtn.hidden = !(active || busy);
-    speedWrap.hidden = !voz;
-    clearBtn.hidden = !snap.cached || busy || active;
+    bar!.dataset.estado = estado;
+    playBtn.setAttribute('aria-label', label);
+    // Not `disabled`: that would drop the keyboard focus when a download starts.
+    playBtn.setAttribute('aria-disabled', String(isBusy(estado)));
+    statusEl.textContent = status;
+    progressEl.value =
+      estado === 'downloading' ? pct : estado === 'playing' || estado === 'paused' ? (100 * at.n) / at.total : 0;
 
-    prevBtn.disabled = snap.bloqueActual <= 0;
-    nextBtn.disabled = snap.bloqueActual >= snap.totalBloques - 1;
-    playBtn.disabled = busy;
+    if (estado === 'downloading') announce(`${t('tts.descargando')} ${Math.floor(pct / 25) * 25}%`);
+    else if (estado === 'initializing' || estado === 'error') announce(status);
+    else announce('');
+    if (estado === 'error') console.error('tts:', snap.error);
+  }
 
-    if (snap.estado === 'needs-download' && voz) {
-      playLabel.textContent = t('tts.descargar_escuchar', { mb: sizeMb });
-      statusEl.textContent = t('tts.sin_descargar', { voz: voz.nombre, mb: sizeMb });
-    } else if (snap.estado === 'downloading') {
-      playLabel.textContent = t('tts.descargando');
-      statusEl.textContent = t('tts.descargando_estado', { mb: sizeMb });
-    } else if (snap.estado === 'initializing') {
-      playLabel.textContent = t('tts.preparando');
-      statusEl.textContent = t('tts.preparando_estado');
-    } else if (snap.estado === 'playing') {
-      playLabel.textContent = t('tts.pausar');
-      statusEl.textContent = t('tts.leyendo_bloque', {
-        n: Math.max(1, snap.bloqueActual + 1),
-        total: Math.max(1, snap.totalBloques),
-      });
-    } else if (snap.estado === 'paused') {
-      playLabel.textContent = t('tts.reanudar');
-      statusEl.textContent = t('tts.en_pausa', {
-        n: Math.max(1, snap.bloqueActual + 1),
-        total: Math.max(1, snap.totalBloques),
-      });
-    } else if (snap.estado === 'error') {
-      playLabel.textContent = t('tts.reintentar');
-      statusEl.textContent = `${t('tts.error')} ${snap.error ?? ''}`.trim();
+  const motor = new TtsMotor(bar.dataset.ttsWasm || '/tts/', { onStateChange: render, onBlockChange: highlight });
+
+  /** The headings and paragraphs to read: a press article's own, or an editorial article's title, lead and body. */
+  function textOf(root: HTMLElement): HTMLElement[] {
+    const sel = root.matches('.np-articulo')
+      ? ':scope > h3, :scope > p:not(.np-meta, .np-pie)'
+      : 'h1.cartel, .art-lead, .art-body';
+    return [...root.querySelectorAll<HTMLElement>(sel)];
+  }
+
+  async function open(btn: HTMLButtonElement): Promise<void> {
+    const root = document.getElementById(btn.dataset.ttsTrigger ?? '');
+    const l = btn.dataset.ttsLang;
+    if (!root || !esIdiomaTts(l)) return;
+    if (btn !== trigger) {
+      const found = extraerBloques(textOf(root), l);
+      if (!found.length) return;
+      trigger?.removeAttribute('aria-current');
+      trigger = btn;
+      btn.setAttribute('aria-current', 'true');
+      highlight(-1);
+      blocks = found;
+      lang = l;
+      const title = root.querySelector('h1, h3')?.textContent?.trim() ?? '';
+      titleEl.textContent = title;
+      titleEl.lang = l;
+      bar!.hidden = false;
+      playBtn.focus({ preventScroll: true });
+      await motor.setTarget(vozParaIdioma(l)!, found, title);
+      if (trigger !== btn) return; // closed, or another text chosen, meanwhile
     } else {
-      playLabel.textContent = t('tts.escuchar');
-      statusEl.textContent = voz ? t('tts.listo', { voz: voz.nombre }) : '';
+      playBtn.focus({ preventScroll: true });
     }
+    // A voice that is not here yet waits for a second press: it is a big download.
+    const { estado } = motor.snapshot;
+    if (estado === 'ready' || estado === 'paused') void motor.prepareAndPlay();
   }
 
-  const motor = new TtsMotor(wasmBase, {
-    onStateChange: renderSnapshot,
-    onBlockChange: highlightBlock,
-  });
-
-  // Restore saved playback rate.
-  try {
-    const savedRate = localStorage.getItem(SPEED_KEY);
-    if (savedRate && [...speedSel.options].some((o) => o.value === savedRate)) {
-      speedSel.value = savedRate;
-      motor.setRate(Number(savedRate));
-    }
-  } catch {
-    /* storage blocked */
+  function close(): void {
+    const back = trigger;
+    trigger = null;
+    motor.stop();
+    back?.removeAttribute('aria-current');
+    bar!.hidden = true;
+    back?.focus({ preventScroll: true });
   }
-
-  speedSel.addEventListener('change', () => {
-    const r = Number(speedSel.value) || 1;
-    motor.setRate(r);
-    try {
-      localStorage.setItem(SPEED_KEY, speedSel.value);
-    } catch {
-      /* ignore */
-    }
-  });
 
   playBtn.addEventListener('click', () => {
-    const st = motor.snapshot.estado;
-    if (st === 'playing') motor.pause();
-    else if (st === 'paused') void motor.resume();
+    const { estado } = motor.snapshot;
+    if (isBusy(estado)) return;
+    if (estado === 'playing') motor.pause();
     else void motor.prepareAndPlay();
   });
-
-  prevBtn.addEventListener('click', () => void motor.jumpBlock(-1));
-  nextBtn.addEventListener('click', () => void motor.jumpBlock(1));
-  stopBtn.addEventListener('click', () => motor.stop());
-  clearBtn.addEventListener('click', () => void motor.clearCachedVoice());
-
+  $('[data-tts-close]').addEventListener('click', close);
+  bar.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape') close();
+  });
+  // The page keeps that much room at its foot (global.css): the bar grows with large text.
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--tts-alto', `${bar.offsetHeight}px`);
+  }).observe(bar);
   window.addEventListener('pagehide', () => motor.destroy());
 
-  async function selectArticle(
-    lang: TtsLang,
-    targets: HTMLElement[],
-    title?: string,
-    autoPlay = false,
-  ): Promise<void> {
-    const voz = vozParaIdioma(lang);
-    if (!voz) return;
-    const bloques = extraerBloques(targets, lang);
-    if (!bloques.length) return;
-
-    currentLang = lang;
-    currentBlocks = bloques;
-    if (title) {
-      titleEl.textContent = title;
-      titleEl.hidden = false;
-    } else {
-      titleEl.hidden = true;
-    }
-    bar!.hidden = false;
-    await motor.setTarget(voz, bloques, title);
-    if (autoPlay) void motor.prepareAndPlay();
-  }
-
-  if (mode === 'article') {
-    const lang = bar.dataset.ttsLang;
-    const root = document.querySelector<HTMLElement>('[data-tts-article]');
-    if (root && esIdiomaTts(lang)) {
-      const targets = [
-        root.querySelector<HTMLElement>('h1.cartel'),
-        root.querySelector<HTMLElement>('.art-lead'),
-        root.querySelector<HTMLElement>('.art-body'),
-      ].filter((el): el is HTMLElement => Boolean(el));
-      const title = root.querySelector<HTMLElement>('h1.cartel')?.textContent?.trim();
-      void selectArticle(lang, targets, title, false);
-    }
-  } else {
-    const triggers = document.querySelectorAll<HTMLButtonElement>('[data-tts-trigger]');
-    for (const btn of triggers) {
-      btn.hidden = false;
-      btn.addEventListener('click', () => {
-        const targetId = btn.dataset.ttsTrigger;
-        const lang = btn.dataset.ttsLang;
-        if (!targetId || !esIdiomaTts(lang)) return;
-        const art = document.getElementById(targetId);
-        if (!art) return;
-
-        if (activeTrigger && activeTrigger !== btn) {
-          activeTrigger.setAttribute('aria-pressed', 'false');
-        }
-        activeTrigger = btn;
-        btn.setAttribute('aria-pressed', 'true');
-
-        const heading = art.querySelector<HTMLElement>('h3')?.textContent?.trim();
-        const targets = [
-          art.querySelector<HTMLElement>('h3'),
-          ...art.querySelectorAll<HTMLElement>(':scope > p:not(.np-meta, .np-pie)'),
-        ].filter((el): el is HTMLElement => Boolean(el));
-
-        void selectArticle(lang, targets, heading, true);
-        bar.scrollIntoView({ block: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' });
-      });
-    }
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-tts-trigger]')) {
+    btn.hidden = false;
+    btn.addEventListener('click', () => void open(btn));
   }
 }

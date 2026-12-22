@@ -4,6 +4,7 @@ import { borrarModelo, estadoModelo, obtenerModelo, sha256Hex } from '../src/lib
 import { pcmFloatToWav, phonemesToIds, type PiperConfig } from '../src/lib/tts-piper';
 import { dividirEnOraciones, normalizarParaTts } from '../src/lib/tts-texto';
 import { VOCES_TTS, esIdiomaTts, tamanoMb, urlModeloTts, vozParaIdioma, type VozTts } from '../src/lib/tts-voces';
+import { TtsMotor, type TtsEstado } from '../src/scripts/tts-motor';
 
 function fakeIdb(): IDBFactory {
   const stores = new Map<string, Map<string, unknown>>();
@@ -222,5 +223,30 @@ describe('tts-cache', () => {
       obtenerModelo(badVoice, { baseUrl: 'http://localhost/tts', deps: { idb, fetch: fetchMock, digest } }),
     ).rejects.toThrow(/SHA-256 mismatch/);
     expect(await estadoModelo(badVoice, { idb })).toEqual({ cached: false, bytes: 0 });
+  });
+});
+
+describe('tts-motor', () => {
+  // Node has no IndexedDB, so no voice is ever cached here.
+  const bloques = [{ oraciones: ['Un.'] }] as unknown as Parameters<TtsMotor['setTarget']>[1];
+  const visto = () => {
+    const estados: TtsEstado[] = [];
+    const motor = new TtsMotor('/tts/', { onStateChange: (s) => estados.push(s.estado), onBlockChange: () => {} });
+    return { estados, motor };
+  };
+
+  it('never says ready while it checks whether the first voice is downloaded', async () => {
+    const { estados, motor } = visto();
+    await motor.setTarget(vozParaIdioma('es')!, bloques);
+    expect(estados).toEqual(['idle', 'needs-download']);
+  });
+
+  it('does not carry a downloaded voice over to the next language', async () => {
+    const { estados, motor } = visto();
+    await motor.setTarget(vozParaIdioma('es')!, bloques);
+    (motor as unknown as { snap: { cached: boolean } }).snap.cached = true;
+    estados.length = 0;
+    await motor.setTarget(vozParaIdioma('cy')!, bloques);
+    expect(estados).toEqual(['idle', 'needs-download']);
   });
 });

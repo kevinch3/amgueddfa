@@ -961,34 +961,66 @@ dialog, .lb-stage, .rep-cuerpo, .informar { overscroll-behavior: contain; }
 .art-card p { margin: 0 0 0.4rem; }
 .art-card .go { font: 0.9rem var(--sans); }
 
-/* Local browser TTS bar (components/ListenBar.astro, scripts/tts-ui.ts) ----------- */
+/* Read-aloud player (components/ListenBar.astro, ListenButton.astro, scripts/tts-ui.ts) */
 .tts-bar {
-  margin: 1rem 0 1.25rem;
-  padding: 0.75rem 1rem;
-  background: var(--paper-hi);
-  border: 1px solid var(--edge);
-  border-left: 4px solid var(--accent);
+  position: fixed; inset: auto 0 0; z-index: 15;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--paper-hi); color: var(--ink); border-top: 1px solid var(--edge);
   font-family: var(--sans);
 }
-.tts-bar[hidden], .tts-bar [hidden], .np-escuchar[hidden] { display: none !important; }
-.tts-fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; }
-.tts-info { min-width: 12rem; flex: 1 1 14rem; }
-.tts-titulo { margin: 0 0 0.15rem; font-weight: 600; font-size: 0.95rem; overflow-wrap: anywhere; }
-.tts-estado { margin: 0; color: var(--ink-soft); }
-.tts-controles { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
-.tts-controles .btn { min-height: 44px; padding: 0.4rem 0.9rem; font-size: 0.95rem; }
-.tts-controles .tts-nav { min-width: 44px; padding: 0.4rem 0.6rem; font-size: 1.15rem; line-height: 1; }
-.tts-velocidad { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; }
-.tts-velocidad select { min-height: 36px; padding: 0.2rem 0.4rem; border: 1px solid var(--edge); border-radius: 4px; background: var(--paper); color: var(--ink); font: inherit; }
-.tts-progreso { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.6rem; }
-.tts-progreso progress { flex: 1 1 auto; height: 0.6rem; accent-color: var(--accent); }
-.tts-pie { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.9rem; margin: 0.5rem 0 0; }
-.tts-actual { background: color-mix(in srgb, var(--highlight) 8%, transparent); box-shadow: inset 3px 0 0 var(--highlight); padding-left: 0.6rem; border-radius: 2px; }
-.np-escuchar { min-height: 32px; padding: 0.1rem 0.4rem; font-weight: 600; }
-.np-escuchar[aria-pressed="true"] { color: var(--highlight); }
+.tts-bar[hidden], .tts-abrir[hidden] { display: none !important; }
+/* Room for the bar: the footer stays reachable, and what gets the focus is never under it. */
+html { scroll-padding-bottom: calc(var(--tts-alto, 0px) + 0.5rem); } /* --tts-alto: the bar's height, from tts-ui.ts */
+body { padding-bottom: var(--tts-alto, 0px); }
+.tts-linea { display: block; width: 100%; height: 4px; border: 0; appearance: none; background: var(--none); color: var(--highlight); }
+.tts-linea::-webkit-progress-bar { background: var(--none); }
+.tts-linea::-webkit-progress-value { background: var(--highlight); }
+.tts-linea::-moz-progress-bar { background: var(--highlight); }
+.tts-fila { display: flex; align-items: center; gap: 0.75rem; max-width: var(--wide); margin: 0 auto; padding: 0.4rem var(--gutter); }
+.tts-info { flex: 1 1 auto; min-width: 0; line-height: 1.35; }
+.tts-info p { margin: 0; }
+.tts-titulo { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: 0.95rem; }
+.tts-estado { color: var(--ink-soft); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.tts-estado:empty { display: none; }
+.tts-boton {
+  flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 1px solid transparent; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer;
+}
+.tts-boton:hover { background: var(--shade); }
+.tts-boton:focus-visible { border-radius: 50%; }
+.tts-principal, .tts-principal:hover { background: var(--highlight); color: var(--highlight-ink); }
+.tts-principal[aria-disabled="true"] { cursor: progress; }
+.tts-principal svg > * { display: none; }
+.tts-bar:is([data-estado="ready"], [data-estado="paused"]) .ico-play,
+.tts-bar[data-estado="playing"] .ico-pausa,
+.tts-bar[data-estado="needs-download"] .ico-bajar,
+.tts-bar[data-estado="error"] .ico-otra,
+.tts-bar:is([data-estado="idle"], [data-estado="downloading"], [data-estado="initializing"]) .ico-espera { display: inline; }
+.ico-espera { transform-origin: 12px 12px; animation: tts-gira 1.1s linear infinite; }
+@keyframes tts-gira { to { transform: rotate(1turn); } }
+.tts-actual { background: color-mix(in srgb, var(--highlight) 8%, transparent); box-shadow: inset 3px 0 0 var(--highlight); margin-left: -0.6rem; padding-left: 0.6rem; border-radius: 2px; }
+.tts-abrir { display: inline-flex; align-items: center; gap: 0.25rem; font-family: var(--sans); font-weight: 600; }
+.tts-abrir[aria-current="true"] { color: var(--highlight); }
+
+/* "Copiar enlace" beside an article or a section heading (lib/copiar-enlace.ts) */
+.copiar-enlace { display: inline-flex; align-items: center; gap: 0.3rem; font-family: var(--sans); overflow-wrap: anywhere; text-align: start; }
+.copiar-enlace[hidden] { display: none !important; }
+.copiar-enlace svg { flex: none; }
+.copiar-enlace.copiado { color: var(--green); font-weight: 600; }
+.copiar-enlace.solo-icono { position: relative; min-width: 44px; justify-content: center; }
+/* "Enlace copiado" floats over the icon: nothing on the page moves. */
+.copiar-enlace.solo-icono.copiado span {
+  position: absolute; right: 0; bottom: 100%; padding: 0.15rem 0.6rem; white-space: nowrap;
+  background: var(--paper-hi); border: 1px solid var(--green); border-radius: 4px; text-decoration: none;
+}
+.copiar-enlace.solo-icono:not(.copiado, .a-mano) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.art-seccion { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.4rem; margin: 1.8rem 0 0.6rem; }
+.art-body .art-seccion h2 { margin: 0; flex: 0 1 auto; max-width: calc(100% - 44px - 0.4rem); }
+.art-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; margin: 0.4rem 0 0; }
 @media (forced-colors: active) {
   .tts-actual { outline: 2px solid Highlight; }
+  .tts-boton { border-color: ButtonText; }
 }
 @media print {
-  .tts-bar, .np-escuchar { display: none !important; }
+  .tts-bar, .tts-abrir, .copiar-enlace { display: none !important; }
 }

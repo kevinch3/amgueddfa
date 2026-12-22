@@ -959,8 +959,7 @@
       "estado_error": "Dydy'ch porwr ddim yn gadael i ni gadw'r dewis yma (er enghraifft, mewn ffenest breifat). Trowch Do Not Track neu Global Privacy Control ymlaen yn eich porwr fel na chyfrifwn ni eich ymweliadau.",
       "sin_js": "Mae angen JavaScript ar y dewis yma. Heb JavaScript, dydy'r cyfrif ddim yn llwytho chwaith, felly 'dan ni ddim yn cyfrif eich ymweliad.",
       "cambios": "Os bydd yr hyn 'dan ni'n ei gadw'n newid rhyw ddydd, neu os ychwanegwn ni declyn arall, mi ddiweddarwn ni'r dudalen yma cyn ei droi ymlaen.",
-      "ver_privacidad": "Pa ddata personol 'dan ni'n ei gadw: Preifatrwydd.",
-      "tts_velocidad_para": "Cofio'r cyflymder a ddewiswyd ar gyfer darllen yn uchel."
+      "ver_privacidad": "Pa ddata personol 'dan ni'n ei gadw: Preifatrwydd."
     },
     "correo_pie": "Sgwennwch aton ni i'r cyfeiriad sydd ar waelod pob tudalen.",
     "objetivos": {
@@ -1043,7 +1042,7 @@
       "derechos_aportes": "Os gofynnwch chi am ddileu'ch cyfrif, mae'r cyfraniadau sydd wedi'u cyhoeddi'n aros yn yr archif dan drwydded CC BY-SA 4.0, efo'ch enw neu'n ddienw, fel y mynnwch chi.",
       "derechos_aaip": "Os na chewch chi ateb gynnon ni, mi fedrwch chi gwyno wrth yr Agencia de Acceso a la Información Pública (Asiantaeth Mynediad at Wybodaeth Gyhoeddus), sy'n goruchwylio'r ddeddf honno.",
       "tts_titulo": "Darllen yn uchel yn lleol",
-      "tts_1": "Pan fyddwch chi'n defnyddio'r darllenydd llais ar erthygl, mae'r sain yn cael ei chreu'n gyfan gwbl yn eich porwr chi. Dydy'r testun ddim yn gadael eich dyfais chi; mae'r model llais yn cael ei gadw yn IndexedDB fel nad oes rhaid ei lwytho eto, a gallwch chi ei ddileu o'r bar."
+      "tts_1": "Pan fyddwch chi'n defnyddio'r darllenydd llais ar erthygl, mae'r sain yn cael ei chreu'n gyfan gwbl yn eich porwr chi. Dydy'r testun ddim yn gadael eich dyfais chi; mae'r model llais yn cael ei gadw yn IndexedDB fel nad oes rhaid ei lwytho eto, a gallwch chi ei ddileu isod."
     },
     "creditos": {
       "descripcion": "Yr offer a'r adnoddau sy'n creu testunau'r archif, efo'u trwyddedau.",
@@ -1469,23 +1468,20 @@
     "region": "Darllen yn uchel",
     "escuchar": "Gwrando",
     "descargar_escuchar": "Llwytho llais a gwrando ({mb} MB)",
-    "sin_descargar": "Llais lleol: {voz} ({mb} MB, yn cael ei lwytho unwaith yn unig).",
     "descargando": "Yn llwytho'r llais…",
-    "descargando_estado": "Yn llwytho'r model lleol ({mb} MB)…",
     "preparando": "Yn paratoi'r llais…",
-    "preparando_estado": "Yn dechrau'r synthesis lleol yn eich porwr chi…",
     "pausar": "Oedi",
     "reanudar": "Ailddechrau",
-    "detener": "Stopio",
     "reintentar": "Ceisio eto",
-    "anterior": "Paragraff blaenorol",
-    "siguiente": "Paragraff nesaf",
-    "velocidad": "Cyflymder",
     "leyendo_bloque": "Yn darllen paragraff {n} o {total}.",
     "en_pausa": "Wedi oedi (paragraff {n} o {total}).",
-    "listo": "Llais yn barod yn y porwr yma: {voz}.",
-    "privacidad": "Mae'r sain yn cael ei chreu ar eich dyfais chi; dydy'r testun ddim yn gadael y porwr.",
     "borrar_cache": "Dileu'r llais wedi'i gadw",
-    "error": "Methwyd â chreu'r sain:"
+    "error": "Methwyd â chwarae'r sain.",
+    "cerrar": "Stopio a chau",
+    "voz_borrada": "Mae'r llais wedi'i ddileu."
+  },
+  "enlace": {
+    "copiar": "Copïo'r ddolen",
+    "copiado": "Dolen wedi'i chopïo"
   }
 }

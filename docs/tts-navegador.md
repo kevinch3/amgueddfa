@@ -7,8 +7,17 @@ Los artículos editoriales (`/eisteddfod/articulos/…`) y los artículos de pre
 - **Motor de inferencia**: `onnxruntime-web` (`1.21.0`, licencia MIT), ejecutado en un Web Worker dedicado (`src/workers/tts.worker.ts`) usando exclusivamente el backend WASM SIMD en un hilo (`numThreads = 1`), compatible con GitHub Pages (sin cabeceras COOP/COEP) y sin requerir WebGPU.
 - **Fonetización**: `@diffusionstudio/piper-wasm` (`1.0.0`, licencia MIT, que empaqueta `piper_phonemize` y `espeak-ng` bajo GPL-3.0). Los binarios WASM y `piper_phonemize.data` se copian a `public/tts/` en `postinstall` y `build` mediante `scripts/copy_tts_assets.mjs` (~31 MB en total).
 - **Preprocesamiento de texto** (`src/lib/tts-texto.ts`): extrae títulos y párrafos omitiendo tarjetas incrustadas y metadatos, normaliza tipografía histórica (comillas, rayas, saltos de línea, abreviaturas) y divide el texto en oraciones cortas (≤ 200 caracteres) para síntesis progresiva con buffer anticipado de un fragmento.
-- **Almacenamiento persistente** (`src/lib/tts-cache.ts`): descarga los modelos bajo demanda al pulsar el botón de escucha, verifica su SHA-256 mediante `crypto.subtle.digest` antes de guardarlos en IndexedDB (`amgueddfa-tts`), y permite borrar la caché desde la propia barra.
-- **Reproducción** (`src/scripts/tts-motor.ts`): genera WAV PCM de 16 bits a 22 050 Hz y los reproduce con `HTMLAudioElement` (`preservesPitch = true`), liberando cada `Blob` URL al terminar y exponiendo controles en `navigator.mediaSession`.
+- **Almacenamiento persistente** (`src/lib/tts-cache.ts`): descarga los modelos bajo demanda al pulsar el botón de escucha, verifica su SHA-256 mediante `crypto.subtle.digest` antes de guardarlos en IndexedDB (`amgueddfa-tts`). Se borran desde la página de privacidad.
+- **Reproducción** (`src/scripts/tts-motor.ts`): genera WAV PCM de 16 bits a 22 050 Hz y los reproduce con `HTMLAudioElement` (`preservesPitch = true`, velocidad única de 0,85: `VELOCIDAD_TTS`), liberando cada `Blob` URL al terminar y exponiendo controles en `navigator.mediaSession`.
+
+## Reproductor y accesibilidad
+
+`ListenButton.astro` (junto a cada texto) abre `ListenBar.astro`, una barra mínima fija abajo; `src/scripts/tts-ui.ts` los une.
+
+- **Controles**: reproducir/pausar y cerrar, de 44 px, con ícono y nombre accesible que cambia con el estado. La voz solo se descarga con una segunda pulsación, que dice cuánto pesa.
+- **Foco**: al abrir pasa al botón de reproducir; al cerrar (✕ o Escape dentro de la barra) vuelve al botón «Escuchar» de origen. Mientras descarga se usa `aria-disabled`, no `disabled`, para no perder el foco.
+- **Lector de pantalla**: solo se anuncian la descarga (cada 25 %), la preparación y los errores. Durante la lectura la región viva calla, para no hablar encima de la voz.
+- **Nada queda tapado**: con la barra abierta la página gana su alto (`--tts-alto`) en `scroll-padding-bottom` y al pie. Respeta el tamaño de texto, el alto contraste, los colores forzados y el movimiento reducido.
 
 ## Modelos y licencias
 

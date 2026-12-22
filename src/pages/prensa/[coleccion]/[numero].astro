@@ -4,8 +4,10 @@
 // and everything printed (headlines, text) carries its own `lang`, which the swap leaves alone.
 import Base from '../../../layouts/Base.astro';
 import ListenBar from '../../../components/ListenBar.astro';
+import ListenButton from '../../../components/ListenButton.astro';
 import { numeros, pageUrls, thumbUrl } from '../../../lib/catalog';
 import { coleccion as coleccionDe } from '../../../lib/colecciones';
+import { copiarEnlaceHtml } from '../../../lib/copiar-enlace';
 import { derechosDe } from '../../../lib/derechos';
 import { contentLang, intlLocales, t } from '../../../lib/i18n';
 import { rootUrl, url } from '../../../lib/paths';
@@ -109,7 +111,6 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
       ) : articulos.length === 0 ? <p>{t(pendientes.length || (!texto && item.pages > 0) ? 'prensa.en_curso' : 'prensa.sin_texto')}</p> : (
         <>
           <h2 id="indice">{t('prensa.en_este_numero')}</h2>
-          {hayTts && <ListenBar mode="press" />}
           <ol class="np-indice">
             {articulos.filter((a) => a.tipo !== 'aviso').map((a) => (
               <li><a href={`#a${a.n}`} lang={sin(a) ? undefined : lang(a.lang)}>{nombreDe(a)}</a>{item.pages > 1 && <> <span class="small muted">{t('prensa.pagina', { n: a.p })}</span></>}</li>
@@ -120,16 +121,13 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
           </ol>
           {articulos.map((a) => (
             <article id={`a${a.n}`} class={`np-articulo np-${a.tipo}`}>
-              <h3 lang={sin(a) ? undefined : lang(a.lang)}>{nombreDe(a)}</h3>
+              <h3 id={`a${a.n}-titulo`} lang={sin(a) ? undefined : lang(a.lang)}>{nombreDe(a)}</h3>
               <p class="np-meta small">
                 <span class="badge">{t(`prensa.tipo.${a.tipo}`)}</span>
                 {pages.length > 0 ? <a class="badge" href={`#p${a.p}`}>{t('prensa.pagina', { n: a.p })}</a> : item.pages > 0 && <span class="badge">{t('prensa.pagina', { n: a.p })}</span>}
                 <span class={`badge np-estado-${a.estado}`}>{t(`prensa.estado.${a.estado}`)}</span>
-                {puedeEscucharse(a) && (
-                  <button type="button" class="btn-link small np-escuchar" data-tts-trigger={`a${a.n}`} data-tts-lang={a.lang} aria-pressed="false" hidden>
-                    {t('tts.escuchar')}
-                  </button>
-                )}
+                {puedeEscucharse(a) && <ListenButton target={`a${a.n}`} lang={a.lang} heading={`a${a.n}-titulo`} />}
+                <Fragment set:html={copiarEnlaceHtml({ id: `a${a.n}`, heading: `a${a.n}-titulo` })} />
                 {a.ediciones.map((e) => <a href={url(`${e.coleccion}/${e.year}/`)}>{t(`festivales.${e.coleccion}`)} {e.year}</a>)}
                 {recortesDe(a.fuente).map((d) => <a href={url(`item/${d.id}/`)}>{t('prensa.recorte', { edicion: `${t(`festivales.${d.coleccion}`)}${d.fecha.year ? ` ${d.fecha.year}` : ''}` })}</a>)}
               </p>
@@ -144,6 +142,8 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
       )}
     </div>
   </div>
+  <script>import '../../../scripts/copiar-enlace.ts';</script>
+  {hayTts && <ListenBar />}
   {hayTts && <script>import '../../../scripts/tts-ui.ts';</script>}
 </Base>
 
@@ -169,16 +169,17 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
   .np-vecinos { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin: 0; }
   .np { display: flex; flex-wrap: wrap; gap: 2rem; align-items: flex-start; }
   .np-visor { flex: 1 1 22rem; min-width: 0; max-width: 34rem; position: sticky; top: 0.75rem; }
-  .np-paginas { max-height: calc(100vh - 6.5rem); overflow-y: auto; border: 1px solid var(--rule); background: var(--paper-hi); scroll-snap-type: y proximity; }
+  .np-paginas { max-height: calc(100vh - 6.5rem - var(--tts-alto, 0px)); overflow-y: auto; border: 1px solid var(--rule); background: var(--paper-hi); scroll-snap-type: y proximity; }
   .np-paginas figure { margin: 0; padding: 0 0 0.25rem; scroll-snap-align: start; border-bottom: 1px solid var(--rule); }
   .np-paginas img { width: 100%; }
   .np-paginas figcaption { text-align: center; padding: 0.25rem; }
-  .np-botones { display: flex; justify-content: space-between; gap: 0.5rem; margin: 0.6rem 0 0; }
+  .np-botones { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; margin: 0.6rem 0 0; }
   .np-texto { flex: 999 1 24rem; min-width: 0; max-width: var(--measure); }
   .np-indice { margin: 0 0 1rem; padding-left: 1.4rem; line-height: 1.5; }
   .np-articulo { border-top: 1px solid var(--rule); padding: 1.3rem 0 0.4rem; scroll-margin-top: 1rem; }
   .np-articulo h3 { font-size: 1.4rem; margin-bottom: 0.4rem; }
   .np-meta { display: flex; flex-wrap: wrap; gap: 0.4rem 0.5rem; align-items: center; margin-bottom: 0.8rem; }
+  .np-meta .badge { white-space: normal; } /* large text on a phone: the badge wraps, the page does not scroll sideways */
   .np-estado-transcrito, .np-estado-revisado { border-color: var(--green); color: var(--green); }
   .np-pie { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
   .np-aviso h3 { font-size: 1.1rem; }

@@ -4,7 +4,8 @@ import { MEDIA_BASE } from './paths';
 
 export type TtsLang = 'es' | 'cy';
 
-export const TTS_SPEED_KEY = 'amg:tts-velocidad';
+/** The one reading speed: a little slower than the voices' own, easier to follow. */
+export const VELOCIDAD_TTS = 0.85;
 
 export interface VozTts {
   id: string;

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { conEnlaces } from '../src/lib/copiar-enlace';
 import { agrupar, hechosVigentes, lineasAntesDelCuerpo, shortcodesComoEnlaces, deAnio, parseShortcode, parseTime, readingMinutes, renderArticulo, version, type ArchivoCtx, type Articulo, type ArticuloData, type Lang } from '../src/lib/articulos';
 // @ts-expect-error plain JS script
 import { lotes } from '../scripts/articulo_hechos.mjs';
@@ -201,5 +202,13 @@ describe('articulos: facts and winners from the header', () => {
   it('the facts batch carries the source, the label and that the edition was held', () => {
     expect(lotes([{ coleccion: 'chubut', year: 1904, fuente: 'L', hechos: [{ campo: 'other', etiqueta: 'Presidieron', valor: 'N' }] }], 'u')).toEqual([
       { contributor: 'u', coleccion: 'chubut', years: { 1904: [['edicion_realizada', 'si', 'L'], ['other', 'Presidieron: N', 'L']] } }]);
+  });
+});
+
+describe('section links', () => {
+  it('gives each section a readable, unique anchor, and its button outside the heading', () => {
+    const html = renderArticulo('## Quince años **sin** «Eisteddfod»\n\nA.\n\n## Quince años sin Eisteddfod\n\nB.', 'a.md', ctx);
+    expect([...html.matchAll(/<h2 id="([^"]+)">/g)].map((m) => m[1])).toEqual(['s-quince-anos-sin-eisteddfod', 's-quince-anos-sin-eisteddfod-2']);
+    expect(conEnlaces(html)).toMatch(/<\/h2><button[^>]+data-copiar-enlace="s-quince-anos-sin-eisteddfod" aria-describedby="s-quince-anos-sin-eisteddfod"/);
   });
 });

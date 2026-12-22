@@ -1,0 +1,17 @@
+---
+// Opens the read-aloud player (ListenBar) on one text. Hidden until scripts/tts-ui.ts runs.
+import { t } from '../lib/i18n';
+
+interface Props {
+  /** id of the element that holds the text */
+  target: string;
+  lang: string;
+  /** id of its heading, so "Escuchar" says what it plays */
+  heading: string;
+}
+const { target, lang, heading } = Astro.props;
+---
+<button type="button" class="btn-link small tts-abrir" data-tts-trigger={target} data-tts-lang={lang} aria-describedby={heading} data-pagefind-ignore hidden>
+  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+  <span>{t('tts.escuchar')}</span>
+</button>

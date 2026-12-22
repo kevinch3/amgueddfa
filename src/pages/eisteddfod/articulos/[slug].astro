@@ -1,9 +1,11 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import ListenBar from '../../../components/ListenBar.astro';
+import ListenButton from '../../../components/ListenButton.astro';
 import VideoPlayer from '../../../components/VideoPlayer.astro';
 import { readingMinutes, version, type Grupo, type Lang } from '../../../lib/articulos';
 import { articulos, cuerpoHtml, nombreColeccion } from '../../../lib/articulos-data';
+import { conEnlaces, copiarEnlaceHtml } from '../../../lib/copiar-enlace';
 import { editionItems, festivals, yearRange } from '../../../lib/catalog';
 import { formatDate, LOCALE_INFO, locale, t, tAround } from '../../../lib/i18n';
 import { url, rootUrl } from '../../../lib/paths';
@@ -17,7 +19,7 @@ export async function getStaticPaths() {
 const { g } = Astro.props as { g: Grupo };
 const { a, traducida } = version(g, locale());
 const d = a.data;
-const html = cuerpoHtml(a);
+const html = conEnlaces(cuerpoHtml(a));
 const [porAntes, porDespues] = tAround('articulos.por', 'autor');
 const periodo = d.periodo ? t('articulos.periodo', { desde: d.periodo.desde, hasta: d.periodo.hasta }) : d.datos?.length === 1 ? String(d.datos[0].year) : null;
 
@@ -56,15 +58,18 @@ const ld = {
       <li aria-current="page" lang={a.lang}>{d.title}</li>
     </ol>
   </nav>
-  <article class="measure articulo" data-tts-article={esIdiomaTts(a.lang) ? a.lang : undefined}>
+  <article class="measure articulo" id="articulo">
     <header class="art-head">
-      <h1 class="cartel" lang={a.lang}>{d.title}</h1>
+      <h1 class="cartel" id="articulo-titulo" lang={a.lang}>{d.title}</h1>
       <p class="art-kicker">{t('articulos.kicker')}{periodo && <> · {periodo}</>}</p>
       <p class="art-meta">{porAntes}<strong>{d.autor}</strong>{porDespues} · {formatDate(d.fecha, 'long', 'UTC')} · {t('articulos.minutos', { n: readingMinutes(a.body) })}</p>
       {d.autorBio && <p class="art-meta small" lang={a.lang}>{d.autorBio}</p>}
       {traducida && d.traducidoDe && <p class="art-meta small">{t(`articulos.traducido_de.${d.traducidoDe}`)}</p>}
+      <p class="art-acciones">
+        {esIdiomaTts(a.lang) && <ListenButton target="articulo" lang={a.lang} heading="articulo-titulo" />}
+        <Fragment set:html={copiarEnlaceHtml({ heading: 'articulo-titulo' })} />
+      </p>
     </header>
-    {esIdiomaTts(a.lang) && <ListenBar mode="article" lang={a.lang} />}
     {d.portada && <img class="art-portada" src={d.portada.src} alt={d.portada.alt} decoding="async" />}
     <p class="art-lead" lang={a.lang}>{d.resumen}</p>
     <div class="art-body" lang={a.lang} set:html={html} />
@@ -82,5 +87,7 @@ const ld = {
     </aside>
   </article>
   <VideoPlayer />
+  <script>import '../../../scripts/copiar-enlace.ts';</script>
+  {esIdiomaTts(a.lang) && <ListenBar />}
   {esIdiomaTts(a.lang) && <script>import '../../../scripts/tts-ui.ts';</script>}
 </Base>

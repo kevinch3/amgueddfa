@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { allItems, items, numeros, setItems } from '../src/lib/catalog';
 import { isDeep } from '../src/lib/pagina-unica';
 import { url } from '../src/lib/paths';
-import { anosDe, conEisteddfod, diaDe, fechaCorta, fechaIso, fechaLarga, legibles, mesNombre, paginasPendientes, parseNumero, resumenClaves, sinMarcas, tramos, porMes, prensaAbierta, sinTitulo, titular, titulares, vecinos } from '../src/lib/prensa';
+import { anosDe, articulosDeEdicion, comienzo, conEisteddfod, diaDe, fechaCorta, fechaIso, fechaLarga, legibles, mesNombre, paginasPendientes, parseNumero, resumenClaves, sinMarcas, tramos, porMes, prensaAbierta, sinTitulo, titular, titulares, vecinos } from '../src/lib/prensa';
 import type { Item } from '../src/lib/types';
 
 function issue(numero: string, over: Partial<Item> = {}): Item {
@@ -196,5 +196,27 @@ describe('search in the press', () => {
     expect(p.text.endsWith(' …')).toBe(true);
     expect(p.marks.map(([a, b]) => p.text.slice(a, b))).toEqual(['Gadair']);
     expect(passage('Y Gadair.', ['cadair'])).toEqual({ text: 'Y Gadair.', marks: [[2, 8]] });
+  });
+
+  it('an edition lists the articles that name it, oldest first, without the ones it shows as a card', () => {
+    const texto = (numero: string, eds: string, estado = 'transcrito') => parseNumero(
+      `---\ncoleccion: el-regional\nfecha: ${numero}\nnumero: ${numero}\ntitulo: El Regional\n---\n\n## Uno {#a1}\n@ p=1 tipo=noticia estado=${estado} lang=es ediciones=${eds}\n\nTexto uno.\n\n## Dos {#a2}\n@ p=2 tipo=noticia estado=transcrito lang=es\n\nTexto dos.\n`);
+    const n = (numero: string, eds: string, over: Partial<Item> = {}, estado?: string) => ({ item: issue(numero, { coleccion: 'el-regional', ...over }), texto: texto(numero, eds, estado) });
+    const todos = [
+      n('1946-11-23', 'chubut/1946'), n('1946-11-09', 'chubut/1945,chubut/1946'), n('1947-01-04', 'juventud/1946'),
+      n('1946-11-02', 'chubut/1946', { visibilidad: 'solo_ficha' }), n('1946-10-19', 'chubut/1946', {}, 'ocr'), { item: issue('1946-12-14', { coleccion: 'el-regional' }), texto: null },
+    ];
+    const ver = (...a: Parameters<typeof articulosDeEdicion>) => articulosDeEdicion(...a).map((x) => `${x.item.numero}#a${x.a.n}`);
+    expect(ver(todos, 'chubut', 1946)).toEqual(['1946-11-09#a1', '1946-11-23#a1']);
+    expect(ver(todos, 'chubut', 1945)).toEqual(['1946-11-09#a1']);
+    const tarjeta = (over: object) => [{ prensa: { coleccion: 'el-regional', numero: '1946-11-09', pagina: 1, articulo: null, ...over } }];
+    expect(ver(todos, 'chubut', 1946, tarjeta({}))).toEqual(['1946-11-23#a1']);
+    expect(ver(todos, 'chubut', 1946, tarjeta({ articulo: 2 }))).toEqual(['1946-11-09#a1', '1946-11-23#a1']);
+  });
+
+  it('the first words of an article are cut at a word, its italics unmarked', () => {
+    const a = (texto: string[]) => ({ n: 1, titulo: 'x', texto, p: 1, tipo: 'noticia', estado: 'transcrito', lang: 'es', fuente: null, ediciones: [] }) as Parameters<typeof comienzo>[0];
+    expect(comienzo(a(['El *Mimosa* llegó.', 'Fin.']))).toBe('El Mimosa llegó. Fin.');
+    expect(comienzo(a(['uno dos, tres cuatro']), 10)).toBe('uno dos…');
   });
 });

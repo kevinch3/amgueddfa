@@ -8,6 +8,7 @@ import { allItems, numeros } from './catalog';
 import { COLECCIONES, type Coleccion } from './colecciones';
 import { diaDe } from './fechas-prensa';
 import type { Item } from './types';
+import { isPublic } from './visibilidad';
 
 export { diaDe, fechaCorta, fechaLarga, mesNombre } from './fechas-prensa';
 
@@ -208,6 +209,37 @@ export function vecinos(coleccion: string, numero: string): { antes: Item | null
   const all = numeros(coleccion);
   const at = all.findIndex((i) => i.numero === numero);
   return { antes: all[at - 1] ?? null, despues: at >= 0 ? all[at + 1] ?? null : null };
+}
+
+/** A press article that tells about an edition, with the issue it is in. */
+export interface EnPrensa {
+  item: Item;
+  a: Articulo;
+}
+
+/**
+ * The articles that name an edition (`ediciones=`), oldest first, from issues whose text is public.
+ * One the edition already shows as a card (`tarjetas`: a page moved to the press, lib/referencias.ts)
+ * is left out. Pure: `enPrensa` feeds it the catalog.
+ */
+export function articulosDeEdicion(numerosConTexto: { item: Item; texto: NumeroTexto | null }[], coleccion: string, year: number, tarjetas: Pick<Item, 'prensa'>[] = []): EnPrensa[] {
+  const enTarjeta = (i: Item, a: Articulo) =>
+    tarjetas.some(({ prensa: p }) => p && p.coleccion === i.coleccion && p.numero === i.numero && (p.articulo ? p.articulo === a.n : p.pagina === a.p));
+  return numerosConTexto
+    .filter(({ item }) => isPublic(item))
+    .flatMap(({ item, texto }) => legibles(texto).filter((a) => a.ediciones.some((e) => e.coleccion === coleccion && e.year === year) && !enTarjeta(item, a)).map((a) => ({ item, a })))
+    .sort((x, y) => x.item.numero!.localeCompare(y.item.numero!) || x.a.n - y.a.n);
+}
+
+/** The press articles about an edition, for its page and its .md twin. */
+export function enPrensa(coleccion: string, year: number, tarjetas: Pick<Item, 'prensa'>[] = []): EnPrensa[] {
+  return articulosDeEdicion(prensaAbierta().flatMap((c) => numeros(c.id).map((item) => ({ item, texto: textoDe(c.id, item.numero!) }))), coleccion, year, tarjetas);
+}
+
+/** The first words of an article, cut at a word, for a list. */
+export function comienzo(a: Articulo, max = 180): string {
+  const s = a.texto.map(sinMarcas).join(' ').replace(/\s+/g, ' ').trim();
+  return s.length <= max ? s : `${s.slice(0, s.lastIndexOf(' ', max) > 0 ? s.lastIndexOf(' ', max) : max).replace(/[\s,;:.—–-]+$/, '')}…`;
 }
 
 // A clipping filed as a document of an edition (an Eisteddfod article under Chubut 1913) and the

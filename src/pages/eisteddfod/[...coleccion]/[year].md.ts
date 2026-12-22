@@ -7,6 +7,7 @@ import { t } from '../../../lib/i18n';
 import { editionMarkdown, twinFuente } from '../../../lib/markdown';
 import { url } from '../../../lib/paths';
 import { itemHref } from '../../../lib/enlace';
+import { enPrensa, fechaIso, sinTitulo, titular } from '../../../lib/prensa';
 import { absUrl } from '../../../lib/seo';
 import { byTitle, stateLabel } from '../../../lib/site';
 import { transcriptionDoc } from '../../../lib/transcripciones';
@@ -37,9 +38,13 @@ export const GET: APIRoute = ({ params }) => {
   const docs = editionItems(slug, year).filter((i) => isPublic(i)).sort(byTitle).map((i) => ({
     title: i.title, tipo: t(`categorias.${i.tipo}`), url: absUrl(itemHref(i)), transcribed: transcriptionDoc(i.id) !== null,
   }));
+  const prensa = enPrensa(slug, year, editionItems(slug, year)).map(({ item, a }) => ({
+    title: sinTitulo(a.titulo) ? t(`prensa.tipo.${a.tipo}`) : titular(a.titulo), diario: item.cabecera ?? t(`festivales.${item.coleccion}`), fecha: fechaIso(item.numero!),
+    url: absUrl(url(`${item.coleccion}/${item.numero}/#a${a.n}`, 'es')),
+  }));
   const body = editionMarkdown({
     name: fest.name, coleccion: slug, year, url: absUrl(url(`${slug}/${year}/`)), status, estado: state,
-    stateText: stateLabel(state, status), facts, docs, uploads: forEdition(approved, slug, year, 'upload').length, dataUrl: absUrl(url('datos/ediciones.json', 'es')),
+    stateText: stateLabel(state, status), facts, docs, prensa, uploads: forEdition(approved, slug, year, 'upload').length, dataUrl: absUrl(url('datos/ediciones.json', 'es')),
   });
   return new Response(body, { headers: { 'Content-Type': 'text/markdown; charset=utf-8' } });
 };

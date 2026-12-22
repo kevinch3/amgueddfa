@@ -3,6 +3,7 @@
 // A deep page, built once in Spanish (docs/reglas.md, rule 4): labels are swapped in the browser,
 // and everything printed (headlines, text) carries its own `lang`, which the swap leaves alone.
 import Base from '../../../layouts/Base.astro';
+import ListenBar from '../../../components/ListenBar.astro';
 import { numeros, pageUrls, thumbUrl } from '../../../lib/catalog';
 import { coleccion as coleccionDe } from '../../../lib/colecciones';
 import { derechosDe } from '../../../lib/derechos';
@@ -10,6 +11,7 @@ import { contentLang, intlLocales, t } from '../../../lib/i18n';
 import { rootUrl, url } from '../../../lib/paths';
 import { diaDe, fechaIso, fechaLarga, legibles, resumenClaves, tramos, paginasPendientes, prensaAbierta, recortesDe, sinTitulo, textoDe, titular, vecinos, type Articulo } from '../../../lib/prensa';
 import { absUrl, breadcrumbJsonLd, ldGraph, rightsText } from '../../../lib/seo';
+import { esIdiomaTts } from '../../../lib/tts-voces';
 import { isPublic } from '../../../lib/visibilidad';
 import type { Item } from '../../../lib/types';
 
@@ -35,6 +37,8 @@ const lang = (l: string) => contentLang(l);
 // An article the source left unnamed is called by its kind, in the page's language.
 const sin = (a: Articulo) => sinTitulo(a.titulo);
 const nombreDe = (a: Articulo) => (sin(a) ? (a.tipo === 'noticia' ? t('prensa.sin_titulo') : t(`prensa.tipo.${a.tipo}`)) : titular(a.titulo));
+const puedeEscucharse = (a: Articulo) => a.tipo !== 'aviso' && esIdiomaTts(a.lang);
+const hayTts = isPublic(item) && articulos.some(puedeEscucharse);
 const titulo = `${cabecera}, ${fecha}`;
 const resumen = resumenClaves(item.pages, articulos.length).map((r) => t(r.key, r.vars)).join(' · ');
 const here = url(`${col.id}/${numero}/`);
@@ -105,6 +109,7 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
       ) : articulos.length === 0 ? <p>{t(pendientes.length || (!texto && item.pages > 0) ? 'prensa.en_curso' : 'prensa.sin_texto')}</p> : (
         <>
           <h2 id="indice">{t('prensa.en_este_numero')}</h2>
+          {hayTts && <ListenBar mode="press" />}
           <ol class="np-indice">
             {articulos.filter((a) => a.tipo !== 'aviso').map((a) => (
               <li><a href={`#a${a.n}`} lang={sin(a) ? undefined : lang(a.lang)}>{nombreDe(a)}</a>{item.pages > 1 && <> <span class="small muted">{t('prensa.pagina', { n: a.p })}</span></>}</li>
@@ -120,6 +125,11 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
                 <span class="badge">{t(`prensa.tipo.${a.tipo}`)}</span>
                 {pages.length > 0 ? <a class="badge" href={`#p${a.p}`}>{t('prensa.pagina', { n: a.p })}</a> : item.pages > 0 && <span class="badge">{t('prensa.pagina', { n: a.p })}</span>}
                 <span class={`badge np-estado-${a.estado}`}>{t(`prensa.estado.${a.estado}`)}</span>
+                {puedeEscucharse(a) && (
+                  <button type="button" class="btn-link small np-escuchar" data-tts-trigger={`a${a.n}`} data-tts-lang={a.lang} aria-pressed="false" hidden>
+                    {t('tts.escuchar')}
+                  </button>
+                )}
                 {a.ediciones.map((e) => <a href={url(`${e.coleccion}/${e.year}/`)}>{t(`festivales.${e.coleccion}`)} {e.year}</a>)}
                 {recortesDe(a.fuente).map((d) => <a href={url(`item/${d.id}/`)}>{t('prensa.recorte', { edicion: `${t(`festivales.${d.coleccion}`)}${d.fecha.year ? ` ${d.fecha.year}` : ''}` })}</a>)}
               </p>
@@ -134,6 +144,7 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
       )}
     </div>
   </div>
+  {hayTts && <script>import '../../../scripts/tts-ui.ts';</script>}
 </Base>
 
 <script is:inline>

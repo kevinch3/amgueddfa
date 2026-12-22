@@ -5,16 +5,19 @@
   "private": true,
   "license": "AGPL-3.0-only",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build && node scripts/paginas_unicas.mjs && node scripts/redirect_stubs.mjs && pagefind --site dist --force-language es && node scripts/presupuesto.mjs",
+    "postinstall": "node scripts/copy_tts_assets.mjs",
+    "dev": "node scripts/copy_tts_assets.mjs && astro dev",
+    "build": "node scripts/copy_tts_assets.mjs && astro build && node scripts/paginas_unicas.mjs && node scripts/redirect_stubs.mjs && pagefind --site dist --force-language es && node scripts/presupuesto.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "test": "vitest run"
   },
   "dependencies": {
+    "@diffusionstudio/piper-wasm": "1.0.0",
     "@supabase/supabase-js": "2.119.0",
     "astro": "7.0.0",
     "marked": "18.4.0",
+    "onnxruntime-web": "1.21.0",
     "pdfjs-dist": "6.5.438",
     "three": "0.170.0"
   },

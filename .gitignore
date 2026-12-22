@@ -8,3 +8,4 @@ __pycache__/
 .venv/
 .pytest_cache/
 .astro/
+/public/tts/

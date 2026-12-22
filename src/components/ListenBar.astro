@@ -1,0 +1,59 @@
+---
+// Local browser TTS player bar (Piper ONNX + WASM Web Worker).
+// Hidden until scripts/tts-ui.ts hydrates it (no-JS safe, zero CLS in press mode).
+import { t } from '../lib/i18n';
+import { url } from '../lib/paths';
+
+interface Props {
+  mode: 'article' | 'press';
+  lang?: string;
+}
+
+const { mode, lang = '' } = Astro.props;
+const SPEEDS = ['0.85', '1', '1.15', '1.3', '1.5'] as const;
+const ttsBase = url('tts/piper_phonemize.wasm').replace(/[^/]+$/, '');
+---
+<section
+  class="tts-bar"
+  data-tts-bar
+  data-tts-mode={mode}
+  data-tts-lang={lang}
+  data-tts-wasm={ttsBase}
+  aria-label={t('tts.region')}
+  hidden
+>
+  <div class="tts-fila">
+    <div class="tts-info">
+      <p class="tts-titulo" data-tts-titulo hidden></p>
+      <p class="tts-estado small" data-tts-estado aria-live="polite"></p>
+    </div>
+    <div class="tts-controles">
+      <button type="button" class="btn tts-principal" data-tts-play>
+        <span data-tts-play-label>{t('tts.escuchar')}</span>
+      </button>
+      <button type="button" class="btn btn-quiet tts-nav" data-tts-prev aria-label={t('tts.anterior')} hidden>
+        <span aria-hidden="true">‹</span>
+      </button>
+      <button type="button" class="btn btn-quiet tts-nav" data-tts-next aria-label={t('tts.siguiente')} hidden>
+        <span aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="btn btn-quiet" data-tts-stop hidden>{t('tts.detener')}</button>
+      <label class="tts-velocidad small" data-tts-speed-wrap hidden>
+        <span>{t('tts.velocidad')}</span>
+        <select data-tts-speed aria-label={t('tts.velocidad')}>
+          {SPEEDS.map((s) => (
+            <option value={s} selected={s === '1'}>{s}×</option>
+          ))}
+        </select>
+      </label>
+    </div>
+  </div>
+  <div class="tts-progreso" data-tts-progress-wrap hidden>
+    <progress max="100" value="0" data-tts-progress></progress>
+    <span class="small muted" data-tts-pct></span>
+  </div>
+  <p class="tts-pie small muted">
+    <span data-tts-privacidad>{t('tts.privacidad')}</span>
+    <button type="button" class="btn-link small" data-tts-clear hidden>{t('tts.borrar_cache')}</button>
+  </p>
+</section>

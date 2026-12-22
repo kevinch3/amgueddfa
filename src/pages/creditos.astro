@@ -4,7 +4,7 @@ import TranslationNote from '../components/TranslationNote.astro';
 import { formatNumber, t } from '../lib/i18n';
 import { url } from '../lib/paths';
 import approved from '../../data/approved/contributions.json';
-import { aportantes, COMO_SE_RECONSTRUYE, DOCUMENTOS, SITIO, VIDEOS, type Credito } from '../lib/creditos';
+import { aportantes, COMO_SE_RECONSTRUYE, DOCUMENTOS, SITIO, TTS, VIDEOS, type Credito } from '../lib/creditos';
 
 // Issue #82: which tools and resources produce the archive's texts, with their licences.
 const c = (k: string) => t(`legal.creditos.${k}`);
@@ -13,6 +13,7 @@ const personas = aportantes(approved as { display_name?: string | null }[]);
 const grupos: [string, string, Credito[]][] = [
   ['videos', c('videos_titulo'), VIDEOS],
   ['documentos', c('documentos_titulo'), DOCUMENTOS],
+  ['tts', c('tts_titulo'), TTS],
   ['sitio', c('sitio_titulo'), SITIO],
 ];
 ---

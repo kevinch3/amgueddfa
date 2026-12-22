@@ -1468,6 +1468,7 @@
     "region": "Darllen yn uchel",
     "escuchar": "Gwrando",
     "descargar_escuchar": "Llwytho llais a gwrando ({mb} MB)",
+    "descargar": "Llwytho i lawr ({mb} MB)",
     "descargando": "Yn llwytho'r llais…",
     "preparando": "Yn paratoi'r llais…",
     "pausar": "Oedi",

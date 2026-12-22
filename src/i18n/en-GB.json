@@ -1468,6 +1468,7 @@
     "region": "Read aloud",
     "escuchar": "Listen",
     "descargar_escuchar": "Download voice & listen ({mb} MB)",
+    "descargar": "Download ({mb} MB)",
     "descargando": "Downloading voice…",
     "preparando": "Preparing voice…",
     "pausar": "Pause",

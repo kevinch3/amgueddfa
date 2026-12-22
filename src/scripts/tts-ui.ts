@@ -47,7 +47,7 @@ if (bar && typeof Worker !== 'undefined' && typeof WebAssembly !== 'undefined') 
     const [label, status] = {
       idle: [t('tts.escuchar'), ''],
       ready: [t('tts.escuchar'), ''],
-      'needs-download': [t('tts.descargar_escuchar', { mb }), t('tts.descargar_escuchar', { mb })],
+      'needs-download': [t('tts.descargar_escuchar', { mb }), t('tts.descargar', { mb })],
       downloading: [t('tts.descargando'), `${t('tts.descargando')} ${pct}%`],
       initializing: [t('tts.preparando'), t('tts.preparando')],
       playing: [t('tts.pausar'), t('tts.leyendo_bloque', at)],

@@ -30,7 +30,10 @@ from pathlib import Path
 from typing import Callable
 
 DISPOSABLE = {"dist", ".astro", "__pycache__", ".pytest_cache", "node_modules", ".venv"}
-DISPOSABLE_PATHS = {"supabase/.temp", "supabase/.branches"}  # Supabase CLI state, rewritten on demand
+DISPOSABLE_PATHS = {
+    "supabase/.temp", "supabase/.branches",  # Supabase CLI state, rewritten on demand
+    "public/tts",  # voice library, copied from node_modules by scripts/copy_tts_assets.mjs
+}
 DAY = 86400
 
 

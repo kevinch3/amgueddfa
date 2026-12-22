@@ -102,7 +102,7 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
     <div class="np-texto">
       {!isPublic(item) ? (
         <div class="restricted"><h2>{t('item.restringido')}</h2><p>{t('prensa.restringido_ayuda')}</p></div>
-      ) : articulos.length === 0 ? <p>{t(pendientes.length ? 'prensa.en_curso' : 'prensa.sin_texto')}</p> : (
+      ) : articulos.length === 0 ? <p>{t(pendientes.length || (!texto && item.pages > 0) ? 'prensa.en_curso' : 'prensa.sin_texto')}</p> : (
         <>
           <h2 id="indice">{t('prensa.en_este_numero')}</h2>
           <ol class="np-indice">

@@ -1177,7 +1177,13 @@ describe('static build', () => {
     expect(raw('eisteddfod/datos/documentos.json')).not.toContain(first.id);
     // search: one file per year and their index; the tab on /buscar/
     const index = JSON.parse(raw('prensa/datos/texto/indice.json')) as { coleccion: string; year: number; n: number }[];
-    expect(index.reduce((n, e) => n + e.n, 0)).toBe(issues.filter((i) => i.visibilidad === 'publico').length);
+    expect(index.reduce((n, e) => n + e.n, 0)).toBe(issues.filter((i) => i.visibilidad === 'publico' && textoDe(i.coleccion, i.numero!)).length);
+    // an issue published before its text is read: its pages, and a line saying the text is on its way
+    const sinTexto = issues.find((i) => i.visibilidad === 'publico' && i.pages > 0 && !textoDe(i.coleccion, i.numero!));
+    if (sinTexto) {
+      expect(raw(`prensa/${sinTexto.coleccion}/${sinTexto.numero}/index.html`)).toContain(t('prensa.en_curso'));
+      expect(raw(`prensa/${sinTexto.coleccion}/${sinTexto.numero}.md`)).toContain('transcripcion_pendiente: todas las páginas');
+    }
     const file = JSON.parse(raw(`prensa/datos/texto/${col}-${year}.json`));
     // machine text is searched but carries no headline, and a mark
     for (const a of file.numeros[0].arts) expect(a.length === 5 || (a.length === 6 && a[2] === '' && a[5] === 1)).toBe(true);

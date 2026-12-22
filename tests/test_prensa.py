@@ -194,3 +194,19 @@ def test_a_saved_copy_of_an_offline_source_is_credited_to_the_source():
     base = "https://web.archive.org/web/2024/"
     assert scan._source(base + "https://www.archivospatagonicos.cenpat-conicet.gob.ar/index.php/x?sf_culture=es")[1].startswith("Archivos patagónicos en red")
     assert scan._source(base + "http://eisteddfod.org.ar/")[1] == "Wayback Machine"
+
+
+def test_an_article_is_linked_to_the_editions_it_tells_about():
+    import pytest
+    from scripts.prensa.enlazar import enlazar
+    texto = "---\nnumero: 1969-08-30\n---\n\n## Fiestas {#a3}\n@ p=2 tipo=noticia estado=transcrito lang=es\n\nTexto.\n\n## Otra {#a30}\n@ p=3 tipo=noticia estado=transcrito lang=es\n\nMás.\n"
+    uno = enlazar(texto, 3, ["juventud/1969"])
+    assert "lang=es ediciones=juventud/1969\n\nTexto." in uno and uno.count("ediciones=") == 1
+    dos = enlazar(uno, 3, ["juventud/1969", "chubut/1969"])  # kept once, the new one added
+    assert "ediciones=juventud/1969,chubut/1969\n" in dos
+    assert numero.from_markdown(dos)[1][0].ediciones == ["juventud/1969", "chubut/1969"]
+    for mal in ("y-drafod/1969", "juventud", "nada/1969"):
+        with pytest.raises(ValueError):
+            enlazar(texto, 3, [mal])
+    with pytest.raises(ValueError):
+        enlazar(texto, 4, ["juventud/1969"])

@@ -200,7 +200,7 @@ export function titulares(texto: NumeroTexto | null, max = 3): Articulo[] {
 
 /** Whether an issue writes about an eisteddfod or the Gorsedd, by its headlines (a mark on its card). */
 export function conEisteddfod(texto: NumeroTexto | null): boolean {
-  return Boolean(texto?.articulos.some((a) => a.ediciones.length > 0 || (legible(a) && /e[il]stedd?f[oa]d|gorsedd/i.test(a.titulo))));
+  return Boolean(texto?.articulos.some((a) => a.ediciones.length > 0 || (legible(a) && /e[il]stedd?[fv]v?[oa]d|gorsedd/i.test(a.titulo))));
 }
 
 /** The issue before and after one, in its collection. */

@@ -1,3 +1,4 @@
+import { EN_PRENSA } from './prensa-ediciones';
 import { isListed, isPublic } from './visibilidad';
 import raw from '../data/catalog.json';
 import approvedRaw from '../../data/approved/contributions.json';
@@ -107,8 +108,8 @@ export function editionCatalogState(f: FestivalSlug, year: number): EditionState
 /** Anything with an edition, as far as the start of a timeline needs it. */
 export type DatedLike = { coleccion: string | null; year: number | null; type?: string; payload?: Record<string, any> | null };
 
-/** Every approved contribution from the last export, any type. */
-const APPROVED_DATED: DatedLike[] = approvedRaw as DatedLike[];
+/** Every approved contribution from the last export, any type, and the editions a press article tells about: its link needs their page. */
+const APPROVED_DATED: DatedLike[] = [...(approvedRaw as DatedLike[]), ...EN_PRENSA];
 
 /** A "no se realizó" fact records an edition that never happened: it is not material. */
 function isMaterial(c: DatedLike): boolean {

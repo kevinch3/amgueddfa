@@ -1160,6 +1160,11 @@ describe('static build', () => {
     }
     if (legibles(texto).length && paginasPendientes(texto).length) expect(issue).toContain(`href="#p${paginasPendientes(texto)[0]}"`);
     if (!legibles(texto).length) expect(issue).toContain(t('prensa.en_curso'));
+    // every edition an article names has its page: the article links to it
+    for (const i of issues) {
+      const page = join(DIST, 'prensa', i.coleccion, i.numero!, 'index.html');
+      for (const [, e] of readFileSync(page, 'utf8').matchAll(/href="(\/eisteddfod\/(?:otros\/)?[a-z]+\/\d{4}\/)"/g)) expect(existsSync(join(DIST, e, 'index.html')), `${i.numero} → ${e}`).toBe(true);
+    }
     // an issue of the first batch reads as text, italics as italics
     const leido = issues.find((i) => legibles(textoDe(col, i.numero!)).length > 0);
     if (leido) expect(raw(`prensa/${col}/${leido.numero}/index.html`)).toMatch(/<article id="a\d+" class="np-articulo[\s\S]*np-estado-transcrito/);

@@ -13,6 +13,7 @@ from pathlib import Path
 from PIL import Image
 
 COLS, ROWS = 3, 2
+DOBLE = 7  # strips of a spread, each half over the next
 ROW_OVERLAP = 0.06  # of the page height: a line cut by the row edge is whole in the other row
 QUALITY = 88
 
@@ -26,17 +27,19 @@ class Tile:
 
 def grid(width: int, height: int) -> list[Tile]:
     """The tiles of a page, in reading order of rows; strips left to right."""
-    strip = width // 2
-    xs = [round(k * (width - strip) / (COLS - 1)) for k in range(COLS)]
+    # A spread scanned whole (two pages side by side) has twice the columns: strips a quarter of it wide.
+    doble = width > height * 1.1
+    cols, strip = (DOBLE, width // 4) if doble else (COLS, width // 2)
+    xs = [round(k * (width - strip) / (cols - 1)) for k in range(cols)]
     over = round(height * ROW_OVERLAP)
     band = height // ROWS
-    names_c = ("left", "middle", "right")
+    names_c = tuple(f"no. {k + 1} of {cols} from the left," for k in range(cols)) if doble else ("left", "middle", "right")
     names_r = ("top", "bottom")
     out = []
     for r in range(ROWS):
         y0 = max(0, r * band - over)
         y1 = min(height, (r + 1) * band + over)
-        for c in range(COLS):
+        for c in range(cols):
             out.append(Tile(f"f{r + 1}c{c + 1}", (xs[c], y0, xs[c] + strip, y1), f"{names_r[r]} row, {names_c[c]} strip"))
     return out
 

@@ -3,6 +3,7 @@ import { allItems, items, numeros, setItems } from '../src/lib/catalog';
 import { isDeep } from '../src/lib/pagina-unica';
 import { url } from '../src/lib/paths';
 import { anosDe, articulosDeEdicion, comienzo, conEisteddfod, diaDe, fechaCorta, fechaIso, fechaLarga, legibles, mesNombre, paginasPendientes, parseNumero, resumenClaves, sinMarcas, tramos, porMes, prensaAbierta, sinTitulo, titular, titulares, vecinos } from '../src/lib/prensa';
+import { edicionesNombradas } from '../src/lib/prensa-ediciones';
 import type { Item } from '../src/lib/types';
 
 function issue(numero: string, over: Partial<Item> = {}): Item {
@@ -218,5 +219,11 @@ describe('search in the press', () => {
     const a = (texto: string[]) => ({ n: 1, titulo: 'x', texto, p: 1, tipo: 'noticia', estado: 'transcrito', lang: 'es', fuente: null, ediciones: [] }) as Parameters<typeof comienzo>[0];
     expect(comienzo(a(['El *Mimosa* llegó.', 'Fin.']))).toBe('El Mimosa llegó. Fin.');
     expect(comienzo(a(['uno dos, tres cuatro']), 10)).toBe('uno dos…');
+  });
+
+  it('the editions the press names, once each, from read articles only', () => {
+    const uno = '---\nnumero: x\n---\n\n## A {#a1}\n@ p=1 tipo=noticia estado=transcrito lang=es ediciones=gaiman/1972,chubut/1972\n\nT.\n\n## B {#a2}\n@ p=1 tipo=noticia estado=ocr lang=es ediciones=mimosa/1950\n\nT.\n';
+    const dos = '---\nnumero: y\n---\n\n## C {#a1}\n@ p=1 tipo=lista estado=revisado lang=es ediciones=chubut/1972\n\nun texto que dice ediciones=trevelin/1900\n';
+    expect(edicionesNombradas([uno, dos])).toEqual([{ coleccion: 'gaiman', year: 1972, type: 'prensa' }, { coleccion: 'chubut', year: 1972, type: 'prensa' }]);
   });
 });

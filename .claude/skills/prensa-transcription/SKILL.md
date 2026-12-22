@@ -39,6 +39,13 @@ Design: `docs/superpowers/specs/2026-12-09-prensa-y-mundo-design.md`. Pilot and 
 - **Usage needs the maintainer's OK above 50 pages.** Show the count first
   (`--pendientes --max N --dry-run` asks; plan the batch from the list instead).
 - **No `--bare`, no API key, no batch API**: bare mode refuses the subscription.
+- **El Regional** is read with Sonnet 5.6 at low effort (`--model claude-sonnet-5-6 --effort low`; maintainer,
+  2026-12-22: on ten pages it kept more printed spellings than 5.5 at medium and misread fewer names) and with its own rules
+  (`transcripcion_prompt.el-regional.md`; a title without such a file uses the common ones). Its store is
+  `../.prensa/El_Regional`; it has no machine text, so `--sin-pista`, and `--guardadas` writes the newest reading kept.
+- **After a batch, link what belongs elsewhere in the museum** (maintainer, 2026-12-22): an article about an Eisteddfod to its
+  edition with `python3 -m scripts.prensa.enlazar <title> <issue> <article> <festival>/<year>`; facts for the database are
+  shown to the maintainer first (skill `app-data-update`).
 - A lender's paper copy has no machine text: `--sin-pista`. Its replies are never written
   by the run; the intake step (skill `asset-intake`) turns them into the issue's text file.
 

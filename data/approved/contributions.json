@@ -3083,6 +3083,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "45a95e11-ace1-4bb9-9149-356cd3d4e80b",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1946,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Regional, 19/10/1946, p. 2: https://amgueddfa.org/prensa/el-regional/1946-10-19/#a4",
+      "lote": "2378a789-bb2e-4898-a505-57ed571b861b",
+      "value": "Secretario de la Comisión Organizadora: Dewi Jones."
+    },
+    "created_at": "2026-12-22T13:42:37.462563+00:00",
+    "reviewed_at": "2026-12-22T13:42:37.462563+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "46770b9a-f2b1-44f7-9bc4-b02b72aa7079",
     "type": "fact",
     "coleccion": "chubut",
@@ -3243,6 +3259,22 @@
     "created_at": "2026-12-04T15:57:15.900639+00:00",
     "reviewed_at": "2026-12-04T15:57:15.900639+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "4a732591-0173-4d58-b305-6d86ebaa1148",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1946,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_silla",
+      "fuente": "El Regional, 23/11/1946, p. 1: https://amgueddfa.org/prensa/el-regional/1946-11-23/#a2",
+      "lote": "2378a789-bb2e-4898-a505-57ed571b861b",
+      "value": "Irma Hughes de Jones"
+    },
+    "created_at": "2026-12-22T13:42:37.462563+00:00",
+    "reviewed_at": "2026-12-22T13:42:37.462563+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "4aade99f-40c2-4ca4-b2af-9c6ab66255ce",
@@ -4827,6 +4859,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "6b9e17bb-e325-4b6d-9f5c-a1c2cdfcab8e",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1946,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Regional, 16/11/1946, p. 1: https://amgueddfa.org/prensa/el-regional/1946-11-16/#a3",
+      "lote": "2378a789-bb2e-4898-a505-57ed571b861b",
+      "value": "Asistió de visita Robert J. Roberts, presidente de la Sociedad San David de Buenos Aires."
+    },
+    "created_at": "2026-12-22T13:42:37.462563+00:00",
+    "reviewed_at": "2026-12-22T13:42:37.462563+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "6c5a9672-c50d-484a-9f68-d6a1b06bbd7b",
     "type": "fact",
     "coleccion": "chubut",
@@ -5904,6 +5952,30 @@
     },
     "created_at": "2026-11-14T14:09:35.704297+00:00",
     "reviewed_at": "2026-11-14T14:09:35.704297+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "7f7117f5-20f0-4842-b63d-b98da3bebd37",
+    "type": "video_text",
+    "coleccion": "chubut",
+    "year": 2018,
+    "item_id": null,
+    "payload": {
+      "base": "2026-11-23T07:42:24Z",
+      "cambios": [
+        {
+          "antes": "serán tal vez los otros de bárbaros atilas o los heraldos negros que nos manda la muerte",
+          "t": 47,
+          "texto": "serán tal vez los potros de bárbaros atilas o los heraldos negros que nos manda la muerte"
+        }
+      ],
+      "video": {
+        "id": "ay6f7ztHcOw",
+        "title": "2018 Comp 31 Primer premio - Diana Owen"
+      }
+    },
+    "created_at": "2026-12-22T13:25:35.325223+00:00",
+    "reviewed_at": "2026-12-22T13:25:35.325223+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -7934,6 +8006,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "a4af538b-638b-4512-9b5e-6ddec157ce44",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1946,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Regional, 23/11/1946, p. 1: https://amgueddfa.org/prensa/el-regional/1946-11-23/#a2",
+      "lote": "2378a789-bb2e-4898-a505-57ed571b861b",
+      "value": "Unas 1.500 personas asistieron en la carpa a la ceremonia del Sillón."
+    },
+    "created_at": "2026-12-22T13:42:37.462563+00:00",
+    "reviewed_at": "2026-12-22T13:42:37.462563+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "a54c0ed5-aaaf-4140-8884-1fe2d7299c63",
     "type": "fact",
     "coleccion": "chubut",
@@ -8251,6 +8339,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "ab508a1d-06bd-4546-9330-f40eb63f1bb4",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1946,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "El Regional, 23/11/1946, p. 1: https://amgueddfa.org/prensa/el-regional/1946-11-23/#a2",
+      "lote": "2378a789-bb2e-4898-a505-57ed571b861b",
+      "value": "1946-11-16"
+    },
+    "created_at": "2026-12-22T13:42:37.462563+00:00",
+    "reviewed_at": "2026-12-22T13:42:37.462563+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "ab63080f-ef99-4c6e-b1b9-b74d4100ce8e",
     "type": "fact",
     "coleccion": "chubut",
@@ -8388,6 +8492,22 @@
     },
     "created_at": "2026-11-14T14:09:53.417+00:00",
     "reviewed_at": "2026-11-14T14:09:53.417+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "aeeff037-11e3-4aff-8582-62ef9edd1bf5",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1946,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Regional, 09/11/1946, p. 1: https://amgueddfa.org/prensa/el-regional/1946-11-09/#a2",
+      "lote": "2378a789-bb2e-4898-a505-57ed571b861b",
+      "value": "En la víspera, el jueves 14 de noviembre, se anunciaron dos obras de teatro en la carpa, dirigidas por Dilys Owen de Jones y Abel Richards."
+    },
+    "created_at": "2026-12-22T13:42:37.462563+00:00",
+    "reviewed_at": "2026-12-22T13:42:37.462563+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -11541,6 +11661,22 @@
     },
     "created_at": "2026-11-20T07:03:13.676968+00:00",
     "reviewed_at": "2026-11-20T07:03:13.676968+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "f0ac9d01-ed25-4a3d-9edc-36e1756a84df",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1946,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Regional, 23/11/1946, p. 1: https://amgueddfa.org/prensa/el-regional/1946-11-23/#a2",
+      "lote": "2378a789-bb2e-4898-a505-57ed571b861b",
+      "value": "Irma Hughes de Jones ganó el Sillón con una oda sobre el tema «La Isla del Tesoro»; el jurado la contó entre los cuatro mejores trabajos poéticos producidos en el valle."
+    },
+    "created_at": "2026-12-22T13:42:37.462563+00:00",
+    "reviewed_at": "2026-12-22T13:42:37.462563+00:00",
     "display_name": "Kevin Roberts"
   },
   {

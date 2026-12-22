@@ -1855,6 +1855,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "272e38b6-8950-4ab6-af83-ebc804fa49d4",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1973,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "El Regional, 27/05/1973, p. 10: https://amgueddfa.org/prensa/el-regional/1973-05-27/#p10",
+      "lote": "666ca126-e89a-429e-b87c-c8661393cfdb",
+      "value": "1973-05-19"
+    },
+    "created_at": "2026-12-22T15:51:35.758426+00:00",
+    "reviewed_at": "2026-12-22T15:51:35.758426+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "27753acf-94ed-4854-9bfd-5625bb2c2225",
     "type": "fact",
     "coleccion": "chubut",
@@ -6486,6 +6502,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "87bd9ce5-4aee-4fe5-9e79-eef8b2d7e750",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1973,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "El Regional, 27/05/1973, p. 10: https://amgueddfa.org/prensa/el-regional/1973-05-27/#p10",
+      "lote": "666ca126-e89a-429e-b87c-c8661393cfdb",
+      "value": "si"
+    },
+    "created_at": "2026-12-22T15:51:35.758426+00:00",
+    "reviewed_at": "2026-12-22T15:51:35.758426+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "88123e6a-eb3b-426b-be8d-6cbca91241a4",
     "type": "tag",
     "coleccion": "chubut",
@@ -7446,6 +7478,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "9a3716d7-4bd3-4897-9d29-0503591ac9ba",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1973,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Regional, 27/05/1973, p. 10: https://amgueddfa.org/prensa/el-regional/1973-05-27/#p10",
+      "lote": "666ca126-e89a-429e-b87c-c8661393cfdb",
+      "value": "Competencias principales de canto, en galés y en castellano: Conjunto Camwy, de Gaiman."
+    },
+    "created_at": "2026-12-22T15:51:35.758426+00:00",
+    "reviewed_at": "2026-12-22T15:51:35.758426+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "9a81650c-71c1-4cce-b6cb-f5fbdb25374c",
     "type": "upload",
     "coleccion": "chubut",
@@ -8134,6 +8182,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "a50d2533-176a-41ab-b903-75d8b47469d0",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1973,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Regional, 27/05/1973, p. 10: https://amgueddfa.org/prensa/el-regional/1973-05-27/#p10",
+      "lote": "666ca126-e89a-429e-b87c-c8661393cfdb",
+      "value": "Medalla de oro por poesía en verso: Graciela Fernández, de Gaiman."
+    },
+    "created_at": "2026-12-22T15:51:35.758426+00:00",
+    "reviewed_at": "2026-12-22T15:51:35.758426+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "a54c0ed5-aaaf-4140-8884-1fe2d7299c63",
     "type": "fact",
     "coleccion": "chubut",
@@ -8698,6 +8762,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "b21f4540-e8f2-4563-8642-cbc5b6197f6b",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1974,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Regional, 27/10/1974, p. 6: https://amgueddfa.org/prensa/el-regional/1974-10-27/#p6",
+      "lote": "a468663e-cdb6-4a94-a069-30289674928a",
+      "value": "Maestro de ceremonias: Virgilio Zampini."
+    },
+    "created_at": "2026-12-22T15:51:38.36195+00:00",
+    "reviewed_at": "2026-12-22T15:51:38.36195+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "b22e49e2-ee96-4a0a-a209-6ad0b5f567d1",
     "type": "tag",
     "coleccion": "chubut",
@@ -9154,6 +9234,22 @@
     "created_at": "2026-11-16T18:31:17.630618+00:00",
     "reviewed_at": "2026-11-16T18:31:17.630618+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "bbf8dbad-75c2-4505-bf55-f2c20d4666db",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1974,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_corona",
+      "fuente": "El Regional, 27/10/1974, p. 6: https://amgueddfa.org/prensa/el-regional/1974-10-27/#p6",
+      "lote": "a468663e-cdb6-4a94-a069-30289674928a",
+      "value": "Héctor Alberto Monti, de Santa Fe («Poema transparente»)"
+    },
+    "created_at": "2026-12-22T15:51:38.36195+00:00",
+    "reviewed_at": "2026-12-22T15:51:38.36195+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "bc797681-6037-4593-8bdf-37e62ef22b5e",
@@ -9740,6 +9836,22 @@
     "created_at": "2026-11-16T18:31:17.630618+00:00",
     "reviewed_at": "2026-11-16T18:31:17.630618+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "c44439fd-0e12-425b-8cc0-0043ce58fca2",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1974,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Regional, 27/10/1974, p. 6: https://amgueddfa.org/prensa/el-regional/1974-10-27/#p6",
+      "lote": "a468663e-cdb6-4a94-a069-30289674928a",
+      "value": "Coros que se presentaron: Comodoro Rivadavia, San David (Trelew), Municipal de Puerto Madryn, Asociación Musical Chubut, Municipal de Gaiman, Dolavon y 28 de Julio."
+    },
+    "created_at": "2026-12-22T15:51:38.36195+00:00",
+    "reviewed_at": "2026-12-22T15:51:38.36195+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "c4456d48-da30-4258-b94f-d9bbd6b49dfd",
@@ -11776,6 +11888,22 @@
     },
     "created_at": "2026-12-22T12:51:01.801365+00:00",
     "reviewed_at": "2026-12-22T12:51:01.801365+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "ef659b79-a184-486f-ba20-002172d9b5d2",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1973,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "El Regional, 27/05/1973, p. 10: https://amgueddfa.org/prensa/el-regional/1973-05-27/#p10",
+      "lote": "666ca126-e89a-429e-b87c-c8661393cfdb",
+      "value": "Salón de la Sociedad Española, Gaiman"
+    },
+    "created_at": "2026-12-22T15:51:35.758426+00:00",
+    "reviewed_at": "2026-12-22T15:51:35.758426+00:00",
     "display_name": "Kevin Roberts"
   },
   {

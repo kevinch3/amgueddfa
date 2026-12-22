@@ -109,6 +109,7 @@ describe('the press', () => {
     expect([sinTitulo('[No title]'), sinTitulo('Family Notices'), sinTitulo('Advertising'), sinTitulo('—.—'), sinTitulo('Gohebiaethau.')]).toEqual([true, true, true, true, false]);
     expect(conEisteddfod(n)).toBe(true);
     expect(conEisteddfod(parseNumero(TEXT.replace('EISTEDDFOD Plynyddol', 'Cwrdd').replace(' ediciones=chubut/1913', '')))).toBe(false);
+    expect(conEisteddfod(parseNumero(TEXT.replace('EISTEDDFOD Plynyddol', 'Exitoso Eistedvod').replace(' ediciones=chubut/1913', '')))).toBe(true); // El Regional's spelling
   });
 
   it('only the reading from the page image is shown; pages still waiting are named', () => {

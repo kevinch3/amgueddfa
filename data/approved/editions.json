@@ -469,6 +469,12 @@
   },
   {
     "coleccion": "juventud",
+    "year": 1969,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "juventud",
     "year": 1997,
     "status": "held",
     "note": null

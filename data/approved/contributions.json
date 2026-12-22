@@ -2912,6 +2912,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "405305d5-af4d-4926-91a1-503882ce2b37",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1969,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Regional, 16/08/1969, p. 7: https://amgueddfa.org/prensa/el-regional/1969-08-16/#a33",
+      "lote": "5726d516-2051-4615-91a1-67b37037cf58",
+      "value": "Jurados: Virgilio González (recitado), Gweneira Davies de Quevedo (galés), Francisca Comes de Hernando (arte) y José Weber, de Esquel."
+    },
+    "created_at": "2026-12-22T12:51:01.801365+00:00",
+    "reviewed_at": "2026-12-22T12:51:01.801365+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "40e1a052-54fe-4ee6-99a4-84e3a4174ccd",
     "type": "tag",
     "coleccion": "chubut",
@@ -5797,6 +5813,22 @@
     "created_at": "2026-11-16T18:39:27.894079+00:00",
     "reviewed_at": "2026-11-16T18:39:27.894079+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "7db1069d-ad34-4247-8a2f-b486f554aa40",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1969,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "El Regional, 30/08/1969, p. 2: https://amgueddfa.org/prensa/el-regional/1969-08-30/#a3",
+      "lote": "5726d516-2051-4615-91a1-67b37037cf58",
+      "value": "1969-08-16"
+    },
+    "created_at": "2026-12-22T12:51:01.801365+00:00",
+    "reviewed_at": "2026-12-22T12:51:01.801365+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "7e6d945f-3a33-4ab3-8609-d089a627c8bf",
@@ -10846,6 +10878,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "e1d4efd7-1c01-40f0-8619-df559b604011",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1969,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Regional, 30/08/1969, p. 2: https://amgueddfa.org/prensa/el-regional/1969-08-30/#a3",
+      "lote": "5726d516-2051-4615-91a1-67b37037cf58",
+      "value": "Poeta de la juventud: Carlos Dante Ferrari, de Gaiman, medalla de oro por su composición en verso."
+    },
+    "created_at": "2026-12-22T12:51:01.801365+00:00",
+    "reviewed_at": "2026-12-22T12:51:01.801365+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "e1ec528e-eebd-49ab-bf3b-bac0d80788f6",
     "type": "fact",
     "coleccion": "chubut",
@@ -11451,6 +11499,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "ef5cc1ea-2c73-4fc6-81ea-71da635b430f",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1969,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "El Regional, 30/08/1969, p. 2: https://amgueddfa.org/prensa/el-regional/1969-08-30/#a3",
+      "lote": "5726d516-2051-4615-91a1-67b37037cf58",
+      "value": "Club Argentino del Sur, Gaiman"
+    },
+    "created_at": "2026-12-22T12:51:01.801365+00:00",
+    "reviewed_at": "2026-12-22T12:51:01.801365+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "efb733f1-758d-48cd-a21d-90983dff15b9",
     "type": "tag",
     "coleccion": "chubut",
@@ -11854,6 +11918,22 @@
     },
     "created_at": "2026-11-19T22:50:29.170701+00:00",
     "reviewed_at": "2026-11-19T22:50:29.170701+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "f9efd786-545c-4233-b0ef-393d02e8ad73",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1969,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "El Regional, 30/08/1969, p. 2: https://amgueddfa.org/prensa/el-regional/1969-08-30/#a3",
+      "lote": "5726d516-2051-4615-91a1-67b37037cf58",
+      "value": "si"
+    },
+    "created_at": "2026-12-22T12:51:01.801365+00:00",
+    "reviewed_at": "2026-12-22T12:51:01.801365+00:00",
     "display_name": "Kevin Roberts"
   },
   {

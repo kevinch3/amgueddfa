@@ -87,6 +87,7 @@
     "otros": "Autres eisteddfodau",
     "mundo": "Eisteddfodau dans le monde",
     "y-drafod": "Y Drafod",
+    "el-regional": "El Regional",
     "recortes": "Coupures de presse"
   },
   "festivales_cy": {
@@ -99,6 +100,7 @@
     "otros": "Eisteddfodau eraill",
     "mundo": "Eisteddfodau'r byd",
     "y-drafod": "Y Drafod",
+    "el-regional": "El Regional",
     "recortes": "Toriadau o'r wasg"
   },
   "comun": {
@@ -1353,6 +1355,7 @@
     "lema": "Les journaux de la colonie galloise, numéro par numéro : les pages et le texte de chaque article.",
     "descripcion": {
       "y-drafod": "Journal de la colonie galloise du Chubut, fondé en 1891. Voici les numéros de 1913 à 1919 que la Bibliothèque nationale du pays de Galles conserve en ligne.",
+      "el-regional": "Journal de Gaiman, fondé par Evan Thomas en 1946 et repris par son fils Donald en 1969 : nouvelles de la basse vallée du Chubut. Numérisé par le Museo Pueblo de Luis, le CENPAT-CONICET et l’Université de la Patagonie.",
       "recortes": "Articles sur les eisteddfodau parus dans divers journaux et sites d’information : l’image ou le texte de chaque coupure, avec son journal et sa date."
     },
     "un_numero": "1 numéro",

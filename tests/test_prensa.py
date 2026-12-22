@@ -188,3 +188,9 @@ def test_partial_dates_and_pageless_entries_are_checked(tmp_path):
     i = recorte(tmp_path, "1969-10-28", "Jornada", 0)
     with pytest.raises(ValueError, match="missing paginas"):
         numero.load(i)
+
+
+def test_a_saved_copy_of_an_offline_source_is_credited_to_the_source():
+    base = "https://web.archive.org/web/2024/"
+    assert scan._source(base + "https://www.archivospatagonicos.cenpat-conicet.gob.ar/index.php/x?sf_culture=es")[1].startswith("Archivos patagónicos en red")
+    assert scan._source(base + "http://eisteddfod.org.ar/")[1] == "Wayback Machine"

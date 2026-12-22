@@ -87,6 +87,7 @@
     "otros": "Altri eisteddfodau",
     "mundo": "Eisteddfodau nel mondo",
     "y-drafod": "Y Drafod",
+    "el-regional": "El Regional",
     "recortes": "Ritagli di stampa"
   },
   "festivales_cy": {
@@ -99,6 +100,7 @@
     "otros": "Eisteddfodau eraill",
     "mundo": "Eisteddfodau'r byd",
     "y-drafod": "Y Drafod",
+    "el-regional": "El Regional",
     "recortes": "Toriadau o'r wasg"
   },
   "comun": {
@@ -1353,6 +1355,7 @@
     "lema": "I giornali della colonia gallese, numero per numero: le pagine e il testo di ogni articolo.",
     "descripcion": {
       "y-drafod": "Giornale della colonia gallese del Chubut, fondato nel 1891. Questi sono i numeri dal 1913 al 1919 che la Biblioteca nazionale del Galles conserva in linea.",
+      "el-regional": "Giornale di Gaiman, fondato da Evan Thomas nel 1946 e ripreso dal figlio Donald nel 1969: notizie della valle inferiore del fiume Chubut. Digitalizzato dal Museo Pueblo de Luis, dal CENPAT-CONICET e dall’Università della Patagonia.",
       "recortes": "Articoli sugli eisteddfodau da vari giornali e siti di notizie: l’immagine o il testo di ogni ritaglio, con il suo giornale e la sua data."
     },
     "un_numero": "1 numero",

@@ -233,6 +233,31 @@
       "abierta": "2026-12-09"
     },
     {
+      "id": "el-regional",
+      "grupo": "prensa",
+      "forma": "numeros",
+      "carpeta": ".prensa/El_Regional",
+      "pais": "AR",
+      "region": "Chubut",
+      "idiomas": [
+        "es",
+        "cy"
+      ],
+      "desde": 1946,
+      "tipos": [
+        "prensa"
+      ],
+      "ganadores_publicos": false,
+      "texto_de_videos": false,
+      "derechos_por_defecto": {
+        "licencia": "cc-by-nc-sa",
+        "titular": "Fondo Periódico El Regional, familia Thomas"
+      },
+      "visibilidad_por_defecto": "publico",
+      "abierta": "2026-12-22",
+      "licencia_transcripcion": "CC BY-NC-SA"
+    },
+    {
       "id": "recortes",
       "grupo": "prensa",
       "forma": "numeros",

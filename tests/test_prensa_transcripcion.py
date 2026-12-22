@@ -284,3 +284,11 @@ def test_a_held_article_is_judged_again_from_the_newest_reading_of_its_page(tmp_
     import os
     os.utime(nueva, (2_000_000_000, 2_000_000_000))
     assert T.ultima(pg2, work)["articulos"][0]["parrafos"] == ["nueva"]
+
+
+def test_a_title_may_have_its_own_reading_rules():
+    from scripts.prensa import transcribir as tr
+    assert tr.prompt_de("el-regional").name == "transcripcion_prompt.el-regional.md"
+    assert tr.prompt_de("y-drafod") == tr.PROMPT  # its kept replies depend on this file
+    args = tr.argv_for("x", reglas=tr.prompt_de("el-regional"))
+    assert args[args.index("--system-prompt-file") + 1].endswith("transcripcion_prompt.el-regional.md")

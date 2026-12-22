@@ -87,6 +87,7 @@
     "otros": "其他艺术节",
     "mundo": "世界各地的艾斯特福德",
     "y-drafod": "Y Drafod",
+    "el-regional": "El Regional",
     "recortes": "剪报"
   },
   "festivales_cy": {
@@ -99,6 +100,7 @@
     "otros": "Eisteddfodau eraill",
     "mundo": "Eisteddfodau'r byd",
     "y-drafod": "Y Drafod",
+    "el-regional": "El Regional",
     "recortes": "Toriadau o'r wasg"
   },
   "comun": {
@@ -1353,6 +1355,7 @@
     "lema": "威尔士殖民地的报纸，逐期呈现：每一版的图像和每篇文章的文字。",
     "descripcion": {
       "y-drafod": "丘布特威尔士殖民地的报纸，创刊于1891年。这里是威尔士国家图书馆在线保存的1913年至1919年各期。",
+      "el-regional": "盖曼的报纸，由埃万·托马斯于1946年创办，1969年由其子唐纳德复刊：报道丘布特河下游河谷的新闻。由Pueblo de Luis博物馆、CENPAT-CONICET和巴塔哥尼亚大学数字化。",
       "recortes": "各报纸和新闻网站上关于艺术节（eisteddfod）的文章：每份剪报的图片或文字，附报纸名称和日期。"
     },
     "un_numero": "1期",

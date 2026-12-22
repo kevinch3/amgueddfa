@@ -37,6 +37,8 @@ export interface Coleccion {
   visibilidad_por_defecto: Visibilidad;
   /** When the maintainer opened it to the public (required when the default is publico). */
   abierta?: string;
+  /** The licence its transcriptions go out under when its source asks for another than the site's (a share-alike scan). */
+  licencia_transcripcion?: string;
   /** A press collection of clippings from many papers («Recortes»): each entry names its paper (numero.json `titulo`). */
   cabecera_por_numero?: boolean;
   /** Its entries may lack a day or a month, written 00 ("2016-08-00", "2011-00-00"). */

@@ -34,6 +34,7 @@ PLATFORMS = {
     "newspapers.library.wales": "Papurau Newydd Cymru",
     "papuraunewydd.llyfrgell.cymru": "Papurau Newydd Cymru",
     "commons.wikimedia.org": "Wikimedia Commons",
+    "archivospatagonicos.cenpat-conicet.gob.ar": "Archivos patagónicos en red (IPCSH, CENPAT-CONICET)",
 }
 PRE_EXISTING = "(pre-existing in folder; origin not recorded)"
 # Videos/ + VIDEOS.tsv: YouTube thumbnails and links, catalogued separately (not items yet).
@@ -216,6 +217,10 @@ def _source(url: str) -> tuple[str | None, str]:
     if host.endswith("facebook.com"):
         return url, "Facebook"
     if host == "web.archive.org":
+        # A saved copy of a source that has gone offline is credited to that source.
+        guardada = re.search(r"/web/[^/]+/(https?://.+)", url)
+        if guardada and (urlparse(guardada[1]).hostname or "").removeprefix("www.") == "archivospatagonicos.cenpat-conicet.gob.ar":
+            return url, PLATFORMS["archivospatagonicos.cenpat-conicet.gob.ar"]
         return url, "Wayback Machine"
     if host == "drive.google.com" or host.startswith("drive.usercontent"):
         return url, "Google Drive"

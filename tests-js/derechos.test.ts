@@ -63,4 +63,10 @@ describe('rights', () => {
     }
     for (const c of COLECCIONES) if (c.derechos_por_defecto) expect(LICENCIAS, c.id).toContain(c.derechos_por_defecto.licencia);
   });
+
+  it('a CC BY-NC-SA line keeps its non-commercial term and names its holder', () => {
+    const linea = 'CC BY-NC-SA · Fondo Periódico El Regional, familia Thomas; digitalización: Museo Municipal Pueblo de Luis (Trelew)';
+    expect(licenciaDe(linea)).toBe('cc-by-nc-sa');
+    expect(titularDe(linea)).toBe('Fondo Periódico El Regional, familia Thomas');
+  });
 });

@@ -166,6 +166,13 @@ skill `prensa-transcription`): the model reads the page, `scripts/prensa/checker
 decides what is written (`transcrito`); only a person marks an article `revisado`. Test:
 `tests/test_prensa_transcripcion.py`.
 
+A title with `texto_corregido` in `colecciones.json` (El Regional) gets a second pass on the text
+(`scripts/prensa/corregir.py`; maintainer, 2026-12-22): lost letters the sentence gives back, printing
+errors, accents and spacing. Code refuses an edit that changes a figure, a name or more than the slip;
+what has two possible readings stays `[ilegible]`. The issue page says the text is corrected and the
+image shows what was printed; the letter-by-letter reading and every edit are kept in the store.
+Test: `tests/test_prensa_corregir.py`.
+
 Machine text is never printed (maintainer, 2026-12-09: it read as garbage). It stays in the file
 for search and for the checker, but the issue page, its `.md` twin and the year cards show only
 `transcrito`/`revisado` articles (`legibles()` in `src/lib/prensa.ts`); a page still waiting is

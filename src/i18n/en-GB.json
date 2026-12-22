@@ -1426,6 +1426,7 @@
     "sin_numeros": "no issues",
     "en_curso": "Transcription in progress: for now, this issue is read in the images of its pages.",
     "pagina_pendiente": "Page {n}: transcription pending",
+    "texto_corregido": "In the text we corrected printing errors and filled in worn letters where the sentence leaves no doubt. The image of each page shows what was printed.",
     "sin_mes": "Month unknown",
     "hacia": "c. {fecha}",
     "resumen_sin_paginas": "Web article: text only, no page image",

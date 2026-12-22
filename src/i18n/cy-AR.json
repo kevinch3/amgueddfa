@@ -1426,6 +1426,7 @@
     "sin_numeros": "dim rhifynnau",
     "en_curso": "Trawsgrifio ar y gweill: am y tro, darllenwch y rhifyn hwn yn lluniau ei dudalennau.",
     "pagina_pendiente": "Tudalen {n}: heb ei thrawsgrifio eto",
+    "texto_corregido": "Yn y testun, cywirwyd gwallau argraffu a llenwyd llythrennau treuliedig lle nad yw'r frawddeg yn gadael amheuaeth. Mae delwedd pob tudalen yn dangos yr hyn a argraffwyd.",
     "sin_mes": "Mis anhysbys",
     "hacia": "tua {fecha}",
     "resumen_sin_paginas": "Erthygl ar y we: testun yn unig, heb ddelwedd o'r dudalen",

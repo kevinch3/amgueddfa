@@ -1426,6 +1426,7 @@
     "sin_numeros": "aucun numéro",
     "en_curso": "Transcription en cours : pour l’instant, ce numéro se lit dans les images de ses pages.",
     "pagina_pendiente": "Page {n} : transcription en attente",
+    "texto_corregido": "Dans le texte, nous avons corrigé les coquilles et complété les lettres effacées quand la phrase ne laisse aucun doute. L'image de chaque page montre ce qui a été imprimé.",
     "sin_mes": "Mois inconnu",
     "hacia": "vers {fecha}",
     "resumen_sin_paginas": "Article en ligne : texte seul, sans image de page",

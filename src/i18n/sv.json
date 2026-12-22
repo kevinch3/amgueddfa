@@ -1426,6 +1426,7 @@
     "sin_numeros": "inga nummer",
     "en_curso": "Transkribering pågår: tills vidare läses detta nummer i bilderna av dess sidor.",
     "pagina_pendiente": "Sida {n}: transkribering väntar",
+    "texto_corregido": "I texten har vi rättat tryckfel och fyllt i slitna bokstäver där meningen inte lämnar något tvivel. Bilden av varje sida visar vad som trycktes.",
     "sin_mes": "Okänd månad",
     "hacia": "omkring {fecha}",
     "resumen_sin_paginas": "Webbartikel: bara text, ingen sidbild",

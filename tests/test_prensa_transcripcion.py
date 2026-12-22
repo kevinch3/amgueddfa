@@ -304,3 +304,15 @@ def test_the_effort_is_part_of_the_question_and_the_old_replies_keep_their_name(
     assert tr.reply_key(pg, False, 1, tr.MODEL, "low") != base
     args = tr.argv_for("x", "claude-sonnet-5-6", "low")
     assert args[args.index("--effort") + 1] == "low"
+
+
+def test_a_spread_is_cut_in_strips_as_wide_as_a_page_s(tmp_path):
+    from scripts.prensa.tiles import grid
+    una = grid(2000, 2800)
+    assert len(una) == 6 and una[0].box[2] - una[0].box[0] == 1000 and una[1].where == "top row, middle strip"
+    doble = grid(4400, 3000)
+    assert len(doble) == 14 and {t.box[2] - t.box[0] for t in doble} == {1100}
+    arriba = doble[:7]
+    assert arriba[0].box[0] == 0 and arriba[-1].box[2] == 4400
+    # every column of up to an eighth of the spread is whole in some strip
+    assert all(b.box[0] - a.box[0] <= 550 for a, b in zip(arriba, arriba[1:]))

@@ -88,6 +88,7 @@
     "mundo": "Eisteddfodau en el mundo",
     "y-drafod": "Y Drafod",
     "el-regional": "El Regional",
+    "golfo-nuevo": "Golfo Nuevo",
     "recortes": "Recortes de prensa"
   },
   "festivales_cy": {
@@ -101,6 +102,7 @@
     "mundo": "Eisteddfodau'r byd",
     "y-drafod": "Y Drafod",
     "el-regional": "El Regional",
+    "golfo-nuevo": "Golfo Nuevo",
     "recortes": "Toriadau o'r wasg"
   },
   "comun": {
@@ -1366,6 +1368,7 @@
     "descripcion": {
       "y-drafod": "Periódico de la colonia galesa del Chubut, fundado en 1891. Estos son los números de 1913 a 1919 que conserva en línea la Biblioteca Nacional de Gales.",
       "el-regional": "Periódico de Gaiman, fundado por Evan Thomas en 1946 y retomado por su hijo Donald en 1969: noticias del valle inferior del río Chubut. Digitalizado por el Museo Pueblo de Luis, el CENPAT-CONICET y la Universidad de la Patagonia.",
+      "golfo-nuevo": "Semanario de Puerto Madryn, administrado por E. García Sainz, desde mayo de 1914: noticias del puerto y del territorio, telegramas y avisos. Ejemplares de la Biblioteca Popular Municipal D. F. Sarmiento, digitalizados por el IPCSH-CONICET.",
       "recortes": "Notas sobre los eisteddfodau de distintos diarios y sitios de noticias: la imagen o el texto de cada recorte, con su diario y su fecha."
     },
     "un_numero": "1 número",
@@ -1407,6 +1410,28 @@
     "sin_titulo": "Sin título",
     "sin_texto": "Este número todavía no tiene texto.",
     "error": "Avisar de un error",
+    "linea": {
+      "titulo": "Qué años cubre la prensa",
+      "intro": "{n} números y recortes, en {anos} de los {total} años desde el desembarco del Mimosa.",
+      "tramos": "Años con prensa: {anos}",
+      "detalle": "Qué años tenemos",
+      "tenemos": "Años con números:",
+      "barra": "Lo que tenemos: más alto, más números ese año",
+      "barra_mes": "Lo que tenemos: más alto, más números ese mes",
+      "falta": "El periódico salía y nos falta",
+      "dudoso": "Sin confirmar si salía",
+      "pedido": "¿Tenés un ejemplar de los que faltan?",
+      "escribinos": "Escribinos",
+      "hitos": {
+        "desembarco": "Desembarco del Mimosa",
+        "plebiscito": "Plebiscito de Trevelin",
+        "provincia": "Chubut, provincia",
+        "malvinas": "Guerra de Malvinas",
+        "primer-numero": "Primer número",
+        "funda-evan-thomas": "Lo funda Evan Thomas",
+        "retoma-donald-thomas": "Lo retoma Donald Thomas"
+      }
+    },
     "tabla": "Números por año y mes",
     "buscar": {
       "etiqueta": "Buscar en el texto de la prensa",

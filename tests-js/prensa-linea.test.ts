@@ -1,0 +1,49 @@
+import { describe, expect, it } from 'vitest';
+import { HITOS, TITULOS_CON_EPOCAS, epocasDe, linea, tramos } from '../src/lib/prensa-linea';
+import { COLECCIONES } from '../src/lib/colecciones';
+import es from '../src/i18n/es-AR.json';
+
+describe('press timeline', () => {
+  it('joins consecutive years', () => {
+    expect(tramos([1969, 1946, 1947, 1946])).toEqual([[1946, 1947], [1969, 1969]]);
+    expect(tramos([])).toEqual([]);
+  });
+
+  it('a paper of many years has a bar per year over the years it came out', () => {
+    const l = linea(['1946-05-25', '1946-06-01', '1972-07-09'], { epocas: [{ desde: '1946', hasta: '1948' }, { desde: '1949', hasta: '1968', dudoso: true }, { desde: '1969', hasta: null }], hitos: [] }, 2026, [{ ano: 1865, id: 'x' }, { ano: 1955, id: 'y' }])!;
+    expect([l.unidad, l.desde, l.hasta, l.columnas]).toEqual(['ano', 1946, 2026, 81]);
+    expect(l.barras.map((b) => [b.col, b.ano, b.n])).toEqual([[1, 1946, 2], [27, 1972, 1]]);
+    expect(l.bandas).toEqual([{ col: 1, fin: 3, dudoso: false }, { col: 4, fin: 23, dudoso: true }, { col: 24, fin: 81, dudoso: false }]);
+    expect(l.hitos.map((h) => h.id)).toEqual(['y']); // a mark outside the paper's years is left out
+  });
+
+  it('a paper of a few years is drawn by month', () => {
+    const l = linea(['1914-05-02', '1914-05-09', '1915-01-02'], { epocas: [{ desde: '1914-05', hasta: '1915-01' }], hitos: [] }, 2026, [])!;
+    expect([l.unidad, l.columnas]).toEqual(['mes', 24]);
+    expect(l.barras.map((b) => [b.col, b.ano, b.mes, b.n])).toEqual([[5, 1914, 5, 2], [13, 1915, 1, 1]]);
+    expect(l.bandas).toEqual([{ col: 5, fin: 13, dudoso: false }]);
+    expect(l.marcas.map((m) => [m.ano, m.mes])).toEqual([[1914, 1], [1914, 4], [1914, 7], [1914, 10], [1915, 1], [1915, 4], [1915, 7], [1915, 10]]);
+  });
+
+  it('only the fullest bar of a run carries its number, and one issue still shows', () => {
+    const l = linea([...Array(3).fill('1972-01-01'), ...Array(5).fill('1973-01-01'), '1982-01-01'], { epocas: [], hitos: [] }, 2026, [])!;
+    expect(l.barras.map((b) => b.rotulo)).toEqual([false, true, true]);
+    expect(l.barras[2].alto).toBeGreaterThanOrEqual(8);
+    expect(linea([], { epocas: [], hitos: [] }, 2026)).toBeNull();
+  });
+
+  it('the hand-kept file names press collections, ordered periods and marks with a text', () => {
+    const textos = es.prensa.linea.hitos as Record<string, string>;
+    for (const h of HITOS) expect(textos[h.id], h.id).toBeTruthy();
+    for (const id of TITULOS_CON_EPOCAS) {
+      expect(COLECCIONES.find((c) => c.id === id)?.grupo, id).toBe('prensa');
+      const { epocas, hitos } = epocasDe(id);
+      for (const h of hitos) expect(textos[h.id], h.id).toBeTruthy();
+      for (const [i, e] of epocas.entries()) {
+        expect(e.desde).toMatch(/^\d{4}(-\d\d)?$/);
+        if (e.hasta) expect(e.hasta >= e.desde, id).toBe(true);
+        if (i) expect(epocas[i - 1].hasta! < e.desde, id).toBe(true);
+      }
+    }
+  });
+});

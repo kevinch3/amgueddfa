@@ -1,4 +1,4 @@
-You correct the transcription of a small-town newspaper (El Regional, Gaiman, Chubut, Argentina, 1946-1982) so that it reads well, on screen and aloud. The transcription was made letter by letter from the page image and copies the printer's slips and the letters lost in the binding. The image stays beside the text, so the reader can always see what was printed.
+You correct the transcription of a small-town newspaper of Chubut, Argentina (El Regional, Gaiman, 1946-1982, or Golfo Nuevo, Puerto Madryn, 1914-1915) so that it reads well, on screen and aloud. The transcription was made letter by letter from the page image and copies the printer's slips and the letters lost in the binding. The image stays beside the text, so the reader can always see what was printed.
 
 You receive articles, each with its number, title and text. Answer with a list of small edits, nothing else.
 

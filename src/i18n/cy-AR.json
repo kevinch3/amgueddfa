@@ -88,6 +88,7 @@
     "mundo": "Eisteddfodau'r byd",
     "y-drafod": "Y Drafod",
     "el-regional": "El Regional",
+    "golfo-nuevo": "Golfo Nuevo",
     "recortes": "Toriadau o'r wasg"
   },
   "festivales_cy": {
@@ -101,6 +102,7 @@
     "mundo": "Eisteddfodau'r byd",
     "y-drafod": "Y Drafod",
     "el-regional": "El Regional",
+    "golfo-nuevo": "Golfo Nuevo",
     "recortes": "Toriadau o'r wasg"
   },
   "comun": {
@@ -1366,6 +1368,7 @@
     "descripcion": {
       "y-drafod": "Papur newydd y Wladfa Gymreig yn Chubut, a sefydlwyd ym 1891. Dyma rifynnau 1913 i 1919 sydd ar-lein gan Lyfrgell Genedlaethol Cymru.",
       "el-regional": "Papur newydd y Gaiman, a sefydlwyd gan Evan Thomas ym 1946 ac a ailgychwynnwyd gan ei fab Donald ym 1969: newyddion dyffryn isaf afon Camwy. Digideiddiwyd gan Museo Pueblo de Luis, CENPAT-CONICET a Phrifysgol Patagonia.",
+      "golfo-nuevo": "Papur wythnosol Porth Madryn, dan reolaeth E. García Sainz, o fis Mai 1914: newyddion y porthladd a'r diriogaeth, telegramau a hysbysebion. Copïau o'r Biblioteca Popular Municipal D. F. Sarmiento, wedi'u digideiddio gan IPCSH-CONICET.",
       "recortes": "Erthyglau am yr eisteddfodau o bapurau newydd a gwefannau newyddion amrywiol: delwedd neu destun pob toriad, gyda'i bapur a'i ddyddiad."
     },
     "un_numero": "1 rhifyn",
@@ -1407,6 +1410,28 @@
     "sin_titulo": "Heb deitl",
     "sin_texto": "Nid oes testun i'r rhifyn hwn eto.",
     "error": "Rhoi gwybod am wall",
+    "linea": {
+      "titulo": "Y blynyddoedd y mae'r wasg yn eu cynnwys",
+      "intro": "{n} rhifyn a thoriad, mewn {anos} o'r {total} blynedd ers glaniad y Mimosa.",
+      "tramos": "Blynyddoedd â phapurau: {anos}",
+      "detalle": "Y blynyddoedd sydd gennym",
+      "tenemos": "Blynyddoedd â rhifynnau:",
+      "barra": "Yr hyn sydd gennym: po uchaf, mwyaf o rifynnau'r flwyddyn honno",
+      "barra_mes": "Yr hyn sydd gennym: po uchaf, mwyaf o rifynnau'r mis hwnnw",
+      "falta": "Roedd y papur yn ymddangos ac nid yw gennym",
+      "dudoso": "Heb gadarnhad ei fod yn ymddangos",
+      "pedido": "Oes gennych chi gopi o un sydd ar goll?",
+      "escribinos": "Ysgrifennwch aton ni",
+      "hitos": {
+        "desembarco": "Glaniad y Mimosa",
+        "plebiscito": "Pleidlais Trevelin",
+        "provincia": "Chubut yn dalaith",
+        "malvinas": "Rhyfel y Malvinas",
+        "primer-numero": "Rhifyn cyntaf",
+        "funda-evan-thomas": "Sefydlwyd gan Evan Thomas",
+        "retoma-donald-thomas": "Ailgychwynnwyd gan Donald Thomas"
+      }
+    },
     "tabla": "Rhifynnau fesul blwyddyn a mis",
     "buscar": {
       "etiqueta": "Chwilio yn nhestun y wasg",

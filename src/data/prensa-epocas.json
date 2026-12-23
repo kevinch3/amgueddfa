@@ -1,0 +1,18 @@
+{
+  "_": "When each paper came out and what to mark on the press timelines (src/lib/prensa-linea.ts). The bars come from the catalog by themselves; only this is kept by hand. Dates are YYYY or YYYY-MM; `hasta: null` is today. `dudoso`: not known whether it came out then. Texts of the marks: prensa.linea.hitos in src/i18n.",
+  "desde": 1865,
+  "hitos": [
+    { "ano": 1865, "id": "desembarco" },
+    { "ano": 1902, "id": "plebiscito" },
+    { "ano": 1955, "id": "provincia" },
+    { "ano": 1982, "id": "malvinas" }
+  ],
+  "titulos": {
+    "y-drafod": { "epocas": [{ "desde": "1891", "hasta": null }], "hitos": [{ "ano": 1891, "id": "primer-numero" }] },
+    "golfo-nuevo": { "epocas": [{ "desde": "1914-05", "hasta": "1915-01" }], "hitos": [] },
+    "el-regional": {
+      "epocas": [{ "desde": "1946", "hasta": "1948" }, { "desde": "1949", "hasta": "1968", "dudoso": true }, { "desde": "1969", "hasta": "2015" }],
+      "hitos": [{ "ano": 1946, "id": "funda-evan-thomas" }, { "ano": 1969, "id": "retoma-donald-thomas" }]
+    }
+  }
+}

@@ -88,6 +88,7 @@
     "mundo": "Eisteddfodau around the world",
     "y-drafod": "Y Drafod",
     "el-regional": "El Regional",
+    "golfo-nuevo": "Golfo Nuevo",
     "recortes": "Press cuttings"
   },
   "festivales_cy": {
@@ -101,6 +102,7 @@
     "mundo": "Eisteddfodau'r byd",
     "y-drafod": "Y Drafod",
     "el-regional": "El Regional",
+    "golfo-nuevo": "Golfo Nuevo",
     "recortes": "Toriadau o'r wasg"
   },
   "comun": {
@@ -1366,6 +1368,7 @@
     "descripcion": {
       "y-drafod": "Newspaper of the Welsh settlement in Chubut, founded in 1891. These are the issues from 1913 to 1919 that the National Library of Wales keeps online.",
       "el-regional": "Newspaper of Gaiman, founded by Evan Thomas in 1946 and restarted by his son Donald in 1969: news of the lower Chubut valley. Digitised by the Museo Pueblo de Luis, CENPAT-CONICET and the University of Patagonia.",
+      "golfo-nuevo": "Weekly of Puerto Madryn, managed by E. García Sainz, from May 1914: news of the port and the territory, telegrams and advertisements. Copies from the Biblioteca Popular Municipal D. F. Sarmiento, digitised by IPCSH-CONICET.",
       "recortes": "Articles about the eisteddfodau from various newspapers and news sites: the image or text of each cutting, with its paper and date."
     },
     "un_numero": "1 issue",
@@ -1407,6 +1410,28 @@
     "sin_titulo": "Untitled",
     "sin_texto": "This issue has no text yet.",
     "error": "Report an error",
+    "linea": {
+      "titulo": "The years the press covers",
+      "intro": "{n} issues and cuttings, in {anos} of the {total} years since the Mimosa landed.",
+      "tramos": "Years with press: {anos}",
+      "detalle": "The years we hold",
+      "tenemos": "Years with issues:",
+      "barra": "What we hold: the taller, the more issues that year",
+      "barra_mes": "What we hold: the taller, the more issues that month",
+      "falta": "The paper came out and we lack it",
+      "dudoso": "Not confirmed that it came out",
+      "pedido": "Do you have a copy of one that is missing?",
+      "escribinos": "Write to us",
+      "hitos": {
+        "desembarco": "Landing of the Mimosa",
+        "plebiscito": "Trevelin plebiscite",
+        "provincia": "Chubut, a province",
+        "malvinas": "Falklands/Malvinas War",
+        "primer-numero": "First issue",
+        "funda-evan-thomas": "Founded by Evan Thomas",
+        "retoma-donald-thomas": "Restarted by Donald Thomas"
+      }
+    },
     "tabla": "Issues by year and month",
     "buscar": {
       "etiqueta": "Search the text of the press",

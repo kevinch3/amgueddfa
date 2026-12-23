@@ -88,6 +88,7 @@
     "mundo": "Eisteddfodau i världen",
     "y-drafod": "Y Drafod",
     "el-regional": "El Regional",
+    "golfo-nuevo": "Golfo Nuevo",
     "recortes": "Pressklipp"
   },
   "festivales_cy": {
@@ -101,6 +102,7 @@
     "mundo": "Eisteddfodau'r byd",
     "y-drafod": "Y Drafod",
     "el-regional": "El Regional",
+    "golfo-nuevo": "Golfo Nuevo",
     "recortes": "Toriadau o'r wasg"
   },
   "comun": {
@@ -1366,6 +1368,7 @@
     "descripcion": {
       "y-drafod": "Tidning för den walesiska kolonin i Chubut, grundad 1891. Detta är numren från 1913 till 1919 som Wales nationalbibliotek har på nätet.",
       "el-regional": "Tidning från Gaiman, grundad av Evan Thomas 1946 och återupptagen av sonen Donald 1969: nyheter från nedre Chubutdalen. Digitaliserad av Museo Pueblo de Luis, CENPAT-CONICET och Patagoniens universitet.",
+      "golfo-nuevo": "Veckotidning från Puerto Madryn, förvaltad av E. García Sainz, från maj 1914: nyheter från hamnen och territoriet, telegram och annonser. Exemplar från Biblioteca Popular Municipal D. F. Sarmiento, digitaliserade av IPCSH-CONICET.",
       "recortes": "Artiklar om eisteddfodau ur olika tidningar och nyhetssajter: bilden eller texten till varje klipp, med tidning och datum."
     },
     "un_numero": "1 nummer",
@@ -1407,6 +1410,28 @@
     "sin_titulo": "Utan rubrik",
     "sin_texto": "Det här numret har ingen text ännu.",
     "error": "Anmäl ett fel",
+    "linea": {
+      "titulo": "Åren som pressen täcker",
+      "intro": "{n} nummer och urklipp, under {anos} av de {total} åren sedan Mimosas landstigning.",
+      "tramos": "År med press: {anos}",
+      "detalle": "Åren vi har",
+      "tenemos": "År med nummer:",
+      "barra": "Det vi har: ju högre, desto fler nummer det året",
+      "barra_mes": "Det vi har: ju högre, desto fler nummer den månaden",
+      "falta": "Tidningen utkom och vi saknar den",
+      "dudoso": "Inte bekräftat att den utkom",
+      "pedido": "Har du ett exemplar av något som saknas?",
+      "escribinos": "Skriv till oss",
+      "hitos": {
+        "desembarco": "Mimosas landstigning",
+        "plebiscito": "Folkomröstningen i Trevelin",
+        "provincia": "Chubut blir provins",
+        "malvinas": "Falklandskriget",
+        "primer-numero": "Första numret",
+        "funda-evan-thomas": "Grundas av Evan Thomas",
+        "retoma-donald-thomas": "Återupptas av Donald Thomas"
+      }
+    },
     "tabla": "Nummer per år och månad",
     "buscar": {
       "etiqueta": "Sök i pressens text",

@@ -88,6 +88,7 @@
     "mundo": "世界各地的艾斯特福德",
     "y-drafod": "Y Drafod",
     "el-regional": "El Regional",
+    "golfo-nuevo": "Golfo Nuevo",
     "recortes": "剪报"
   },
   "festivales_cy": {
@@ -101,6 +102,7 @@
     "mundo": "Eisteddfodau'r byd",
     "y-drafod": "Y Drafod",
     "el-regional": "El Regional",
+    "golfo-nuevo": "Golfo Nuevo",
     "recortes": "Toriadau o'r wasg"
   },
   "comun": {
@@ -1366,6 +1368,7 @@
     "descripcion": {
       "y-drafod": "丘布特威尔士殖民地的报纸，创刊于1891年。这里是威尔士国家图书馆在线保存的1913年至1919年各期。",
       "el-regional": "盖曼的报纸，由埃万·托马斯于1946年创办，1969年由其子唐纳德复刊：报道丘布特河下游河谷的新闻。由Pueblo de Luis博物馆、CENPAT-CONICET和巴塔哥尼亚大学数字化。",
+      "golfo-nuevo": "马德林港的周报，由E. García Sainz经营，始于1914年5月：报道港口与领地的新闻、电报和广告。原件藏于D. F. Sarmiento市立大众图书馆，由IPCSH-CONICET数字化。",
       "recortes": "各报纸和新闻网站上关于艺术节（eisteddfod）的文章：每份剪报的图片或文字，附报纸名称和日期。"
     },
     "un_numero": "1期",
@@ -1407,6 +1410,28 @@
     "sin_titulo": "无标题",
     "sin_texto": "本期尚无文字。",
     "error": "报告错误",
+    "linea": {
+      "titulo": "报刊覆盖的年份",
+      "intro": "{n}期报纸和剪报，覆盖“米莫萨”号登陆以来{total}年中的{anos}年。",
+      "tramos": "有报刊的年份：{anos}",
+      "detalle": "我们拥有的年份",
+      "tenemos": "有报纸的年份：",
+      "barra": "现有报纸：越高表示该年期数越多",
+      "barra_mes": "现有报纸：越高表示该月期数越多",
+      "falta": "报纸曾出版，但我们没有",
+      "dudoso": "是否出版尚未确认",
+      "pedido": "您有所缺的报纸吗？",
+      "escribinos": "请写信给我们",
+      "hitos": {
+        "desembarco": "“米莫萨”号登陆",
+        "plebiscito": "特雷维林公投",
+        "provincia": "丘布特建省",
+        "malvinas": "马尔维纳斯群岛战争",
+        "primer-numero": "创刊号",
+        "funda-evan-thomas": "埃万·托马斯创办",
+        "retoma-donald-thomas": "唐纳德·托马斯复刊"
+      }
+    },
     "tabla": "按年份和月份查看各期",
     "buscar": {
       "etiqueta": "在报刊文字中搜索",

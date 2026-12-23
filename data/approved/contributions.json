@@ -105,6 +105,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "018e888c-54da-4dd0-8206-479246e5de3d",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1975,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_corona",
+      "fuente": "El Regional, 02/11/1975, p. 4: https://amgueddfa.org/prensa/el-regional/1975-11-02/#a21",
+      "lote": "8f3d8188-3f47-4d5f-8c34-a1039ae9bcd6",
+      "value": "Alicia de Miguel de Castagnet, de Rawson («Cobarrubias»)"
+    },
+    "created_at": "2026-12-23T11:02:11.769927+00:00",
+    "reviewed_at": "2026-12-23T11:02:11.769927+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "019ef08f-f153-4b29-ac30-07ddec6e87db",
     "type": "fact",
     "coleccion": "chubut",
@@ -2831,6 +2847,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "39897a97-8427-4607-886d-95abe7e39ab5",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1975,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "El Regional, 02/11/1975, p. 4: https://amgueddfa.org/prensa/el-regional/1975-11-02/#a21",
+      "lote": "8f3d8188-3f47-4d5f-8c34-a1039ae9bcd6",
+      "value": "1975-10-25"
+    },
+    "created_at": "2026-12-23T11:02:11.769927+00:00",
+    "reviewed_at": "2026-12-23T11:02:11.769927+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "39cb327b-3e12-4ae5-af31-e864fa734277",
     "type": "tag",
     "coleccion": "chubut",
@@ -3171,6 +3203,22 @@
     },
     "created_at": "2026-11-14T14:09:07.912183+00:00",
     "reviewed_at": "2026-11-14T14:09:07.912183+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "4147e34b-0f91-4b85-b180-7df6b81a02c7",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1975,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Regional, 02/11/1975, p. 4: https://amgueddfa.org/prensa/el-regional/1975-11-02/#a23",
+      "lote": "8f3d8188-3f47-4d5f-8c34-a1039ae9bcd6",
+      "value": "El Sillón no se entregó. La ceremonia se hizo en memoria del poeta Morris ap Hughes: se dejó un ramo de flores en el Sillón y se cantó un himno en galés."
+    },
+    "created_at": "2026-12-23T11:02:11.769927+00:00",
+    "reviewed_at": "2026-12-23T11:02:11.769927+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -3805,6 +3853,22 @@
     "created_at": "2026-11-16T18:31:17.630618+00:00",
     "reviewed_at": "2026-11-16T18:31:17.630618+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "5195fbb5-f7f1-4693-a671-8592c3a89cce",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1975,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "El Regional, 02/11/1975, p. 4: https://amgueddfa.org/prensa/el-regional/1975-11-02/#a21",
+      "lote": "8f3d8188-3f47-4d5f-8c34-a1039ae9bcd6",
+      "value": "Salón San David, Trelew"
+    },
+    "created_at": "2026-12-23T11:02:11.769927+00:00",
+    "reviewed_at": "2026-12-23T11:02:11.769927+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "522c8178-b7a5-403f-861e-eb862c349881",

@@ -57,7 +57,7 @@ Ese mismo día, en la capilla Bethel de Tanygrisiau, les sacaron la foto que abr
 
 ## Un asado en Llanuwchllyn
 
-También hubo tiempo para devolver atenciones. El viernes 1 de agosto regalaron al municipio de Bala una réplica del monumento al indio de Puerto Madryn, y [a la noche prepararon un asado](/prensa/el-regional/1975-11-23/#a42) a la chubutense. A uno de los choferes le obsequiaron un mate con su bombilla.
+También hubo tiempo para devolver atenciones. El viernes 1 de agosto regalaron al municipio de Bala una réplica del monumento al indio de Puerto Madryn, y [a la noche prepararon un asado](/prensa/el-regional/1975-11-23/#a42) a la chubutense. A [**David Edwards**](/prensa/el-regional/1975-11-16/#a23), dueño y chofer de uno de los ómnibus, le obsequiaron un mate con su bombilla.
 
 ## Ante diez mil personas
 
@@ -71,4 +71,12 @@ El domingo, unas doce mil personas cantaron juntas en el Gymanfa Ganu. Williams 
 
 Se despidieron el lunes 11 de agosto en Caernarfon. En casi un mes y medio, anotó el cronista, no hubo un solo incidente desagradable. Él volvió unos días después, en un avión que piloteaba su hijo Emil, y encontró el valle todavía gris por el invierno. [Su última nota](/prensa/el-regional/1975-12-07/#a16) termina así: «¡Qué lindo es volver a la Patria y al pago chico!».
 
-*Fotos y datos: [El Regional](/prensa/el-regional/), Gaiman, del 15 de septiembre de 1974 al 7 de diciembre de 1975.*
+## Los de allá, acá
+
+La visita fue devuelta en abril de 1976. Llegó al valle un grupo de quince turistas galeses, guiado por el músico **T. Gwyn Jones**, y [entre ellos venía Edwards](/prensa/el-regional/1976-03-14/#a4), el chofer del mate.
+
+El Domingo de Pascua hubo un Cymanfa Ganu en la capilla Bethel de Gaiman, que se grabó para la BBC de Gales. [Egryn Williams le entregó a Jones](/prensa/el-regional/1976-05-09/#a43) dos batutas de madera de tamarisco, en nombre de la colectividad.
+
+La última noche, quienes habían viajado en 1975 los agasajaron con un asado a la criolla. Edwards, contó el diario, [pensaba volver en enero](/prensa/el-regional/1976-04-25/#a29), y hablando castellano.
+
+*Fotos y datos: [El Regional](/prensa/el-regional/), Gaiman, del 15 de septiembre de 1974 al 9 de mayo de 1976.*

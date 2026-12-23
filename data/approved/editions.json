@@ -498,6 +498,12 @@
     "note": null
   },
   {
+    "coleccion": "dolavon",
+    "year": 1982,
+    "status": "held",
+    "note": null
+  },
+  {
     "coleccion": "gaiman",
     "year": 1972,
     "status": "held",
@@ -506,6 +512,12 @@
   {
     "coleccion": "gaiman",
     "year": 1973,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "gaiman",
+    "year": 1982,
     "status": "held",
     "note": null
   },
@@ -536,6 +548,12 @@
   {
     "coleccion": "juventud",
     "year": 1975,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "juventud",
+    "year": 1982,
     "status": "held",
     "note": null
   },
@@ -662,6 +680,12 @@
   {
     "coleccion": "trevelin",
     "year": 1929,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "trevelin",
+    "year": 1982,
     "status": "held",
     "note": null
   },

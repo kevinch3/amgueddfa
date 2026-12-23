@@ -1657,6 +1657,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "215fc744-d681-4643-a890-3155b75ac87d",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1982,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Regional, 05/09/1982, p. 1: https://amgueddfa.org/prensa/el-regional/1982-09-05/#a1",
+      "lote": "991bcc78-9e4f-4404-a2ee-e6986df7a449",
+      "value": "Presidieron las sesiones Catherine Ellis y Donald Thomas; dirigieron Nelcis Jones y Homer Roy Hughes (primera), y Donna Hughes y Armando Ferreyra (segunda)."
+    },
+    "created_at": "2026-12-23T12:05:23.962114+00:00",
+    "reviewed_at": "2026-12-23T12:05:23.962114+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "2190f0fc-bce3-4ab1-9a5a-64587b4ea28f",
     "type": "fact",
     "coleccion": "chubut",
@@ -2194,6 +2210,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "2aaa29a5-7701-4319-b27c-b87fd357853b",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1982,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "El Regional, 04/1982, p. 10: https://amgueddfa.org/prensa/el-regional/1982-04-00/#a39",
+      "lote": "1e953736-c1db-4e3c-a0c9-bbfb4c41e345",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T12:05:25.645712+00:00",
+    "reviewed_at": "2026-12-23T12:05:25.645712+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -3508,6 +3540,22 @@
     },
     "created_at": "2026-11-17T11:06:25.263276+00:00",
     "reviewed_at": "2026-11-17T11:06:25.263276+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "4987ed0d-a4a2-43fe-a581-dea2b5d0c818",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1982,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "El Regional, 24/10/1982, p. 1: https://amgueddfa.org/prensa/el-regional/1982-10-24/#a1",
+      "lote": "49a1419b-3cfc-4ace-8be8-a44a46b0514a",
+      "value": "Gimnasio Municipal, Trelew"
+    },
+    "created_at": "2026-12-23T12:05:22.360468+00:00",
+    "reviewed_at": "2026-12-23T12:05:22.360468+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -5281,7 +5329,7 @@
     "item_id": null,
     "payload": {
       "field": "ganador_corona",
-      "fuente": "Comentarios a fotos de la ceremonia de la Corona, grupo de Facebook «Recuerdos del valle inferior del Río Chubut» (sin confirmar)",
+      "fuente": "El Regional, 24/10/1982, p. 1: https://amgueddfa.org/prensa/el-regional/1982-10-24/#a1",
       "lote": "9cb6f3a5-5635-4e8e-9eba-3029f979b318",
       "value": "María Julia Alemán de Brand"
     },
@@ -5384,6 +5432,22 @@
     "created_at": "2026-11-16T18:39:27.894079+00:00",
     "reviewed_at": "2026-11-16T18:39:27.894079+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "6d191152-6e16-4cb5-b993-fc25e0f16511",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1982,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Regional, 04/1982, p. 10: https://amgueddfa.org/prensa/el-regional/1982-04-00/#a40",
+      "lote": "1e953736-c1db-4e3c-a0c9-bbfb4c41e345",
+      "value": "Primer premio de poesía: Nélida Tarche de Jones, «Espera»."
+    },
+    "created_at": "2026-12-23T12:05:25.645712+00:00",
+    "reviewed_at": "2026-12-23T12:05:25.645712+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "6d26e557-dd70-4265-8d37-003ddad812cd",
@@ -7429,6 +7493,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "90a48c1d-3696-40ce-ad3c-ab2abc39a9fc",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1982,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Regional, 05/09/1982, p. 1: https://amgueddfa.org/prensa/el-regional/1982-09-05/#a1",
+      "lote": "991bcc78-9e4f-4404-a2ee-e6986df7a449",
+      "value": "Medalla de oro: Javier González, por tercer año consecutivo."
+    },
+    "created_at": "2026-12-23T12:05:23.962114+00:00",
+    "reviewed_at": "2026-12-23T12:05:23.962114+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "90bf83ca-a18a-4dee-b5d0-a1e7eeff1d9a",
     "type": "fact",
     "coleccion": "chubut",
@@ -8100,6 +8180,22 @@
     "created_at": "2026-11-16T18:31:17.630618+00:00",
     "reviewed_at": "2026-11-16T18:31:17.630618+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "9bafd122-73f1-413b-839f-863eb12a624e",
+    "type": "fact",
+    "coleccion": "dolavon",
+    "year": 1982,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Regional, 29/08/1982, p. 2: https://amgueddfa.org/prensa/el-regional/1982-08-29/#a5",
+      "lote": "0de0b986-c413-4ceb-a013-e3b64d560fad",
+      "value": "Competencia literaria principal: Alberto J. Bonati, de Rawson, «La noria»."
+    },
+    "created_at": "2026-12-23T12:05:28.92316+00:00",
+    "reviewed_at": "2026-12-23T12:05:28.92316+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "9bbfaf19-b854-44d7-ab7d-2d31788998b4",
@@ -9425,6 +9521,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "b3a04b41-82fe-4375-aceb-76bd5e2c09bf",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1982,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "El Regional, 05/09/1982, p. 1: https://amgueddfa.org/prensa/el-regional/1982-09-05/#a1",
+      "lote": "991bcc78-9e4f-4404-a2ee-e6986df7a449",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T12:05:23.962114+00:00",
+    "reviewed_at": "2026-12-23T12:05:23.962114+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "b3b5744a-0bcf-45d5-9a1c-cc86b50ec25d",
     "type": "upload",
     "coleccion": "chubut",
@@ -9961,6 +10073,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "bd14b4dd-4ba5-456d-befa-36f62a3e7d64",
+    "type": "fact",
+    "coleccion": "dolavon",
+    "year": 1982,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "El Regional, 29/08/1982, p. 2: https://amgueddfa.org/prensa/el-regional/1982-08-29/#a5",
+      "lote": "0de0b986-c413-4ceb-a013-e3b64d560fad",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T12:05:28.92316+00:00",
+    "reviewed_at": "2026-12-23T12:05:28.92316+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "bd202cfd-e326-4a35-87a0-a9e9b19fe5cb",
     "type": "tag",
     "coleccion": "juventud",
@@ -10155,6 +10283,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "c0374ac6-4c7b-4892-acc6-56204c99180c",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1982,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "El Regional, 05/09/1982, p. 1: https://amgueddfa.org/prensa/el-regional/1982-09-05/#a1",
+      "lote": "991bcc78-9e4f-4404-a2ee-e6986df7a449",
+      "value": "1982-09-04"
+    },
+    "created_at": "2026-12-23T12:05:23.962114+00:00",
+    "reviewed_at": "2026-12-23T12:05:23.962114+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "c03eecaa-93e8-4f20-9b4e-d373d7b871c1",
     "type": "fact",
     "coleccion": "chubut",
@@ -10196,6 +10340,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "c0bfda97-085b-456b-9f66-666ea356c33b",
+    "type": "fact",
+    "coleccion": "gaiman",
+    "year": 1982,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "El Regional, 20/06/1982, p. 8: https://amgueddfa.org/prensa/el-regional/1982-06-20/#a37",
+      "lote": "f5ae6c7a-561a-4046-bed0-892502bdabe0",
+      "value": "Capilla Vieja, Gaiman"
+    },
+    "created_at": "2026-12-23T12:05:27.301755+00:00",
+    "reviewed_at": "2026-12-23T12:05:27.301755+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -10409,6 +10569,22 @@
     },
     "created_at": "2026-11-14T14:07:27.752471+00:00",
     "reviewed_at": "2026-11-14T14:07:27.752471+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "c3ba74b9-0fbe-469b-a7a2-25db356ba2c4",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1982,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "El Regional, 05/09/1982, p. 1: https://amgueddfa.org/prensa/el-regional/1982-09-05/#a1",
+      "lote": "991bcc78-9e4f-4404-a2ee-e6986df7a449",
+      "value": "Salón San David, Trelew"
+    },
+    "created_at": "2026-12-23T12:05:23.962114+00:00",
+    "reviewed_at": "2026-12-23T12:05:23.962114+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -11075,6 +11251,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "d045e218-49b1-4a17-9fc9-9910265b5ad9",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1982,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Regional, 04/1982, p. 10: https://amgueddfa.org/prensa/el-regional/1982-04-00/#a41",
+      "lote": "1e953736-c1db-4e3c-a0c9-bbfb4c41e345",
+      "value": "Narración de una historia verídica relacionada con la colonia: Sonia de Kraisemburg."
+    },
+    "created_at": "2026-12-23T12:05:25.645712+00:00",
+    "reviewed_at": "2026-12-23T12:05:25.645712+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "d0c99ce9-88e0-4aba-b379-9716a48d8806",
     "type": "fact",
     "coleccion": "chubut",
@@ -11174,6 +11366,22 @@
     },
     "created_at": "2026-11-27T09:29:02.520789+00:00",
     "reviewed_at": "2026-11-27T09:29:02.520789+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "d331c80e-8a4a-45f8-9ece-7ad4bf2ea306",
+    "type": "fact",
+    "coleccion": "gaiman",
+    "year": 1982,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "El Regional, 20/06/1982, p. 8: https://amgueddfa.org/prensa/el-regional/1982-06-20/#a37",
+      "lote": "f5ae6c7a-561a-4046-bed0-892502bdabe0",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T12:05:27.301755+00:00",
+    "reviewed_at": "2026-12-23T12:05:27.301755+00:00",
     "display_name": "Kevin Roberts"
   },
   {

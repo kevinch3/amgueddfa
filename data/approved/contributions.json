@@ -105,6 +105,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "017474f7-1c85-4983-8974-63eb7f5b5626",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2025,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "El Valle Online, 07/05/2025: https://www.elvalleonline.com.ar/vecino-de-trevelise-present-con-un-instrumento-celta-en-el-eisted/",
+      "lote": "911be883-3c25-4765-8742-87bf54cf5fe0",
+      "value": "SUM de la Escuela N.º 57, Trevelin"
+    },
+    "created_at": "2026-12-23T23:31:28.051267+00:00",
+    "reviewed_at": "2026-12-23T23:31:28.051267+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "018e888c-54da-4dd0-8206-479246e5de3d",
     "type": "fact",
     "coleccion": "chubut",
@@ -675,6 +691,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "0afc0537-5791-49af-baac-c64a5842fdd8",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2020,
+    "item_id": null,
+    "payload": {
+      "field": "end_date",
+      "fuente": "El Valle Online, 17/11/2020: https://www.elvalleonline.com.ar/el-sabado-se-realiza-el-eisteddfod-de-trevelin/",
+      "lote": "911be883-3c25-4765-8742-87bf54cf5fe0",
+      "value": "2020-11-21"
+    },
+    "created_at": "2026-12-23T23:31:28.051267+00:00",
+    "reviewed_at": "2026-12-23T23:31:28.051267+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "0b10972b-8f09-469c-9912-fd0bbfcc6d6f",
     "type": "tag",
     "coleccion": "chubut",
@@ -732,6 +764,22 @@
     },
     "created_at": "2026-11-15T09:43:19.776484+00:00",
     "reviewed_at": "2026-11-15T09:43:19.776484+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "0bed8d28-b766-49d5-8565-ca00281d64b6",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2018,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "El Valle Online, 08/09/2018: https://www.elvalleonline.com.ar/apertura-oficial-del-eisteddfod-de-la-juventud-2018/",
+      "lote": "dd41f9e9-a410-457c-a34f-e2ac257a4ebc",
+      "value": "Gimnasio Municipal de Gaiman"
+    },
+    "created_at": "2026-12-23T23:31:24.703016+00:00",
+    "reviewed_at": "2026-12-23T23:31:24.703016+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -2361,6 +2409,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "287f00ad-03dd-46ef-860b-98157f1c55ca",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2020,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Valle Online, 08/09/2020: https://www.elvalleonline.com.ar/mas-de-500-videos-competiran-para-el-eisteddfod-de-la-juventud-2020/",
+      "lote": "dd41f9e9-a410-457c-a34f-e2ac257a4ebc",
+      "value": "Se presentaron más de 500 videos, con jurados de la Argentina y de Gales."
+    },
+    "created_at": "2026-12-23T23:31:24.703016+00:00",
+    "reviewed_at": "2026-12-23T23:31:24.703016+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "28bdc390-4de0-4db6-a9a4-757ec3802884",
     "type": "upload",
     "coleccion": "chubut",
@@ -2727,6 +2791,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "2ef26e01-fb30-4658-82dc-5ae72fb19e29",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2021,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "El Valle Online, 28/09/2021: https://www.elvalleonline.com.ar/mas-de-200-personas-miraron-en-vivo-el-eisteddfod-de-la-juventud/",
+      "lote": "dd41f9e9-a410-457c-a34f-e2ac257a4ebc",
+      "value": "2021-09-27"
+    },
+    "created_at": "2026-12-23T23:31:24.703016+00:00",
+    "reviewed_at": "2026-12-23T23:31:24.703016+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "2f3508c3-bb05-4b57-9769-7d1668785265",
     "type": "tag",
     "coleccion": "chubut",
@@ -2813,6 +2893,22 @@
     "created_at": "2026-11-16T18:31:17.630618+00:00",
     "reviewed_at": "2026-11-16T18:31:17.630618+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "303c7ade-46cb-4c0d-9699-0ad6bd8a9b18",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2021,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "El Valle Online, 12/11/2021: https://www.elvalleonline.com.ar/eisteddfod-de-trevelin-por-la-gran-cantidad-de-participantes-sera-en-un-sum/",
+      "lote": "911be883-3c25-4765-8742-87bf54cf5fe0",
+      "value": "2021-11-19"
+    },
+    "created_at": "2026-12-23T23:31:28.051267+00:00",
+    "reviewed_at": "2026-12-23T23:31:28.051267+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "3191fa24-3473-46a5-96de-0718def92743",
@@ -2922,6 +3018,22 @@
     },
     "created_at": "2026-11-26T13:29:05.773718+00:00",
     "reviewed_at": "2026-11-26T13:29:05.773718+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "336c29dc-64d9-4a93-81e6-de23146699bf",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2023,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "El Valle Online, 03/10/2023: https://www.elvalleonline.com.ar/reserva-de-entradas-para-el-eisteddfod-del-chubut/",
+      "lote": "e4c53f39-7364-417c-918e-72304336c07a",
+      "value": "2023-10-27"
+    },
+    "created_at": "2026-12-23T23:31:22.922643+00:00",
+    "reviewed_at": "2026-12-23T23:31:22.922643+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -3082,6 +3194,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "37b14ba6-5a93-4552-8ed4-414b89331b7d",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2021,
+    "item_id": null,
+    "payload": {
+      "field": "end_date",
+      "fuente": "El Valle Online, 12/11/2021: https://www.elvalleonline.com.ar/eisteddfod-de-trevelin-por-la-gran-cantidad-de-participantes-sera-en-un-sum/",
+      "lote": "911be883-3c25-4765-8742-87bf54cf5fe0",
+      "value": "2021-11-20"
+    },
+    "created_at": "2026-12-23T23:31:28.051267+00:00",
+    "reviewed_at": "2026-12-23T23:31:28.051267+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "37b8e9e7-d121-43f0-8bac-87a474607eba",
     "type": "fact",
     "coleccion": "chubut",
@@ -3125,6 +3253,22 @@
     },
     "created_at": "2026-11-27T07:08:34.988835+00:00",
     "reviewed_at": "2026-11-27T07:08:34.988835+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "3874d547-a3e3-496f-89a7-ab1d84c8e135",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2026,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Valle Online, 22/10/2026: https://www.elvalleonline.com.ar/circulo-bardico-nuevos-integrantes-gaiman/",
+      "lote": "e4c53f39-7364-417c-918e-72304336c07a",
+      "value": "Nuevos integrantes del Gorsedd y Wladfa: Lois Medi Wiliam y Llinos Howell, de Gales; Camila Elen Irianni y Pablo Ariel Evans, de Gaiman. Por la lluvia, la ceremonia se hizo en el Gimnasio Municipal de Gaiman."
+    },
+    "created_at": "2026-12-23T23:31:22.922643+00:00",
+    "reviewed_at": "2026-12-23T23:31:22.922643+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -3635,6 +3779,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "415986ea-91c4-457e-b8fe-712605f91119",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2021,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Valle Online, 25/10/2021: https://www.elvalleonline.com.ar/los-ganadores-de-la-principales-competencias-del-eisteddfod-del-chubut-2021/",
+      "lote": "e4c53f39-7364-417c-918e-72304336c07a",
+      "value": "Medalla de Plata (Asociación San David): Jorge Baudés («La jaula de oro»)"
+    },
+    "created_at": "2026-12-23T23:31:22.922643+00:00",
+    "reviewed_at": "2026-12-23T23:31:22.922643+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "417352eb-cf19-4f1c-b6a7-ef82538e375c",
     "type": "fact",
     "coleccion": "chubut",
@@ -3689,6 +3849,22 @@
     },
     "created_at": "2026-11-20T07:03:13.676968+00:00",
     "reviewed_at": "2026-11-20T07:03:13.676968+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "42d4a50f-0729-46d9-8282-b101fafd6c60",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2022,
+    "item_id": null,
+    "payload": {
+      "field": "end_date",
+      "fuente": "El Valle Online, 07/07/2022 (fechas anunciadas): https://www.elvalleonline.com.ar/mas-de-150-competencias-presenta-el-eisteddfod-trevelin-20/",
+      "lote": "911be883-3c25-4765-8742-87bf54cf5fe0",
+      "value": "2022-11-19"
+    },
+    "created_at": "2026-12-23T23:31:28.051267+00:00",
+    "reviewed_at": "2026-12-23T23:31:28.051267+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -3794,6 +3970,22 @@
     },
     "created_at": "2026-12-22T13:42:37.462563+00:00",
     "reviewed_at": "2026-12-22T13:42:37.462563+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "467149b5-6675-4152-a04e-1adb2ab459fb",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2026,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "El Valle Online, 11/09/2026: https://www.elvalleonline.com.ar/se-realiza-con-exito-la-nueva-edicion-del-eisteddfod-de-la-juventud/",
+      "lote": "dd41f9e9-a410-457c-a34f-e2ac257a4ebc",
+      "value": "Gimnasio Municipal de Gaiman"
+    },
+    "created_at": "2026-12-23T23:31:24.703016+00:00",
+    "reviewed_at": "2026-12-23T23:31:24.703016+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -4007,6 +4199,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "4a7ecce8-b71a-4a32-979d-67ed96487e5a",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1876,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Valle Online, 29/11/2018, Carlos Dante Ferrari: https://www.elvalleonline.com.ar/el-eisteddfod-una-tradicion-anosa/",
+      "lote": "e4c53f39-7364-417c-918e-72304336c07a",
+      "value": "Según Carlos Dante Ferrari, se hizo en la chacra N.º 85 de Betsi Hughes, entre Rawson y Trelew, en una carpa armada en parte con restos de un barco naufragado."
+    },
+    "created_at": "2026-12-23T23:31:22.922643+00:00",
+    "reviewed_at": "2026-12-23T23:31:22.922643+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "4aade99f-40c2-4ca4-b2af-9c6ab66255ce",
     "type": "fact",
     "coleccion": "chubut",
@@ -4128,6 +4336,38 @@
     },
     "created_at": "2026-11-14T11:01:58.536559+00:00",
     "reviewed_at": "2026-11-14T11:02:51.476225+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "4c713e3e-e600-4609-8660-f45830d92e39",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2026,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Valle Online, 17/06/2026: https://www.elvalleonline.com.ar/los-premiados-en-principales-competencias-del-eisteddfod-mimosa/",
+      "lote": "4a43764f-951d-4fc3-8641-a3427b8265b8",
+      "value": "Fue la 20.ª edición."
+    },
+    "created_at": "2026-12-23T23:31:26.442816+00:00",
+    "reviewed_at": "2026-12-23T23:31:26.442816+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "4c855548-5bd3-414b-814f-32b748fbd6dd",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1967,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Valle Online, 29/11/2018, Carlos Dante Ferrari: https://www.elvalleonline.com.ar/el-eisteddfod-una-tradicion-anosa/",
+      "lote": "e4c53f39-7364-417c-918e-72304336c07a",
+      "value": "Desde 1967 la comisión del Eisteddfod premia con una corona de plata al mejor poema en castellano."
+    },
+    "created_at": "2026-12-23T23:31:22.922643+00:00",
+    "reviewed_at": "2026-12-23T23:31:22.922643+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -4265,6 +4505,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "4fba75d6-a04b-4105-8b41-69ae1d92175a",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2026,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "El Valle Online, 09/06/2026: https://www.elvalleonline.com.ar/el-proximo-sabado-se-realizara-el-eisteddfod-mimosa/",
+      "lote": "4a43764f-951d-4fc3-8641-a3427b8265b8",
+      "value": "Escuela N.º 789, Puerto Madryn"
+    },
+    "created_at": "2026-12-23T23:31:26.442816+00:00",
+    "reviewed_at": "2026-12-23T23:31:26.442816+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "503feb04-eb19-432b-a93b-696d5bea4521",
     "type": "tag",
     "coleccion": "chubut",
@@ -4304,6 +4560,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "50dacef1-624d-4b8a-8b88-9cf1e994af7d",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2025,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Valle Online, 12/09/2025: https://www.elvalleonline.com.ar/hasta-el-sabado-se-realizara-el-eisteddfod-de-la-juventud/",
+      "lote": "dd41f9e9-a410-457c-a34f-e2ac257a4ebc",
+      "value": "Fue la edición número 60, con 1.489 inscriptos y 14 jurados."
+    },
+    "created_at": "2026-12-23T23:31:24.703016+00:00",
+    "reviewed_at": "2026-12-23T23:31:24.703016+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "50f07615-2667-4b50-bb60-9b6bfafe51af",
     "type": "fact",
     "coleccion": "chubut",
@@ -4317,6 +4589,22 @@
     },
     "created_at": "2026-11-19T22:56:14.458787+00:00",
     "reviewed_at": "2026-11-19T22:56:14.458787+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "514b4834-ec60-4af0-95be-5eb15c757f1d",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2021,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Valle Online, 28/09/2021: https://www.elvalleonline.com.ar/mas-de-200-personas-miraron-en-vivo-el-eisteddfod-de-la-juventud/",
+      "lote": "dd41f9e9-a410-457c-a34f-e2ac257a4ebc",
+      "value": "Hubo 68 competencias y más de 1.500 presentaciones."
+    },
+    "created_at": "2026-12-23T23:31:24.703016+00:00",
+    "reviewed_at": "2026-12-23T23:31:24.703016+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -4377,6 +4665,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "523d1003-405b-4c0b-b108-636b2c8f2e3e",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2025,
+    "item_id": null,
+    "payload": {
+      "field": "end_date",
+      "fuente": "El Valle Online, 12/09/2025: https://www.elvalleonline.com.ar/hasta-el-sabado-se-realizara-el-eisteddfod-de-la-juventud/",
+      "lote": "dd41f9e9-a410-457c-a34f-e2ac257a4ebc",
+      "value": "2025-09-13"
+    },
+    "created_at": "2026-12-23T23:31:24.703016+00:00",
+    "reviewed_at": "2026-12-23T23:31:24.703016+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -4499,6 +4803,22 @@
     },
     "created_at": "2026-12-23T08:00:15.164244+00:00",
     "reviewed_at": "2026-12-23T08:00:15.164244+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "5390ba64-9c46-4b68-8f9b-1bd9da9bf192",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2020,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "El Valle Online, 08/09/2020: https://www.elvalleonline.com.ar/mas-de-500-videos-competiran-para-el-eisteddfod-de-la-juventud-2020/",
+      "lote": "dd41f9e9-a410-457c-a34f-e2ac257a4ebc",
+      "value": "2020-09-21"
+    },
+    "created_at": "2026-12-23T23:31:24.703016+00:00",
+    "reviewed_at": "2026-12-23T23:31:24.703016+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -4851,6 +5171,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "59e0d858-f108-4f46-9daf-80f9ec3f99c0",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2026,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Valle Online, 17/06/2026: https://www.elvalleonline.com.ar/los-premiados-en-principales-competencias-del-eisteddfod-mimosa/",
+      "lote": "4a43764f-951d-4fc3-8641-a3427b8265b8",
+      "value": "Premio ADICORA a la mejor obra coral argentina: Coro Juvenil Municipal de Arte de Trelew, dirigido por Franco Zárate («Huaynito del olvido»)."
+    },
+    "created_at": "2026-12-23T23:31:26.442816+00:00",
+    "reviewed_at": "2026-12-23T23:31:26.442816+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -5290,6 +5626,22 @@
     },
     "created_at": "2026-11-20T10:11:33.301197+00:00",
     "reviewed_at": "2026-11-20T10:11:33.301197+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "615eb894-32c0-45f0-a9ce-c66e6e6092ad",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2018,
+    "item_id": null,
+    "payload": {
+      "field": "end_date",
+      "fuente": "El Valle Online, 04/09/2018: https://www.elvalleonline.com.ar/manana-comienza-el-eisteddfod-de-la-juventud-2018/",
+      "lote": "dd41f9e9-a410-457c-a34f-e2ac257a4ebc",
+      "value": "2018-09-09"
+    },
+    "created_at": "2026-12-23T23:31:24.703016+00:00",
+    "reviewed_at": "2026-12-23T23:31:24.703016+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -5882,6 +6234,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "6ab2862f-8cdf-44dd-804c-3cf5f8668daf",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2022,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Valle Online, 31/08/2022: https://www.elvalleonline.com.ar/este-jueves-se-presenta-el-eisteddfod-de-la-juventud-2022/",
+      "lote": "dd41f9e9-a410-457c-a34f-e2ac257a4ebc",
+      "value": "Volvió a hacerse de manera presencial, después de dos años virtuales."
+    },
+    "created_at": "2026-12-23T23:31:24.703016+00:00",
+    "reviewed_at": "2026-12-23T23:31:24.703016+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "6ab83bf6-2e49-4a39-b616-e3c35743a5e5",
     "type": "fact",
     "coleccion": "chubut",
@@ -5943,6 +6311,22 @@
     },
     "created_at": "2026-11-26T08:38:01.077+00:00",
     "reviewed_at": "2026-11-26T08:38:01.077+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "6b624d73-ff3f-4133-82d5-73ab2a3076a6",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2020,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "El Valle Online, 17/11/2020: https://www.elvalleonline.com.ar/el-sabado-se-realiza-el-eisteddfod-de-trevelin/",
+      "lote": "911be883-3c25-4765-8742-87bf54cf5fe0",
+      "value": "Campo de tulipanes, Trevelin"
+    },
+    "created_at": "2026-12-23T23:31:28.051267+00:00",
+    "reviewed_at": "2026-12-23T23:31:28.051267+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -6102,6 +6486,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "6d8200dc-c5f4-4672-9b4e-11aeeed5a43f",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2021,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "El Valle Online, 20/10/2021: https://www.elvalleonline.com.ar/el-viernes-comienza-el-eisteddfod-del-chubut-202/",
+      "lote": "e4c53f39-7364-417c-918e-72304336c07a",
+      "value": "2021-10-22"
+    },
+    "created_at": "2026-12-23T23:31:22.922643+00:00",
+    "reviewed_at": "2026-12-23T23:31:22.922643+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "6de1a5eb-6c2e-4566-a6b1-dcf4fc1a9604",
     "type": "tag",
     "coleccion": "chubut",
@@ -6208,6 +6608,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "6f71e8f2-1e83-42c9-9392-00cc3802672d",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2026,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Valle Online, 04/05/2026: https://www.elvalleonline.com.ar/trevelin-celebro-el-eisteddfod-con-gran-participacion-y-expectativas-por-sus-50-anos-el-ano-proximo/",
+      "lote": "911be883-3c25-4765-8742-87bf54cf5fe0",
+      "value": "Fue la 49.ª edición."
+    },
+    "created_at": "2026-12-23T23:31:28.051267+00:00",
+    "reviewed_at": "2026-12-23T23:31:28.051267+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "6fb09bf5-3b54-41d6-90cd-0bc03c45d257",
     "type": "fact",
     "coleccion": "chubut",
@@ -6284,6 +6700,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "7062df31-3fa1-442e-90ca-5a03de9f2aba",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2026,
+    "item_id": null,
+    "payload": {
+      "field": "end_date",
+      "fuente": "El Valle Online, 17/06/2026: https://www.elvalleonline.com.ar/los-premiados-en-principales-competencias-del-eisteddfod-mimosa/",
+      "lote": "4a43764f-951d-4fc3-8641-a3427b8265b8",
+      "value": "2026-06-14"
+    },
+    "created_at": "2026-12-23T23:31:26.442816+00:00",
+    "reviewed_at": "2026-12-23T23:31:26.442816+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "706fca54-39c7-4746-a2fc-fa9abe3a6c71",
     "type": "fact",
     "coleccion": "gaiman",
@@ -6342,6 +6774,22 @@
     },
     "created_at": "2026-12-05T11:53:54.161778+00:00",
     "reviewed_at": "2026-12-05T11:53:54.161778+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "710db37d-87b4-4eec-9538-6bb98cf7a0ae",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2024,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "El Valle Online, 07/05/2024: https://www.elvalleonline.com.ar/eisteddfod-trevelin-2024-cultura-galesa-en-chubut/",
+      "lote": "911be883-3c25-4765-8742-87bf54cf5fe0",
+      "value": "SUM de la Escuela N.º 57, Trevelin"
+    },
+    "created_at": "2026-12-23T23:31:28.051267+00:00",
+    "reviewed_at": "2026-12-23T23:31:28.051267+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -6842,6 +7290,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "77ecbc3e-ff90-40f7-9659-df956d30c851",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2021,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_silla",
+      "fuente": "El Valle Online, 25/10/2021: https://www.elvalleonline.com.ar/los-ganadores-de-la-principales-competencias-del-eisteddfod-del-chubut-2021/",
+      "lote": "e4c53f39-7364-417c-918e-72304336c07a",
+      "value": "Geraldine Mac Burney Jones («Hafan»; la representó Carolina Susmelj)"
+    },
+    "created_at": "2026-12-23T23:31:22.922643+00:00",
+    "reviewed_at": "2026-12-23T23:31:22.922643+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "7897013c-3da4-4f3a-a8c7-c925d7a4f4ef",
     "type": "fact",
     "coleccion": "chubut",
@@ -6886,6 +7350,22 @@
     },
     "created_at": "2026-11-27T10:27:24.236701+00:00",
     "reviewed_at": "2026-11-27T10:27:24.236701+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "796ce58f-1578-4937-932e-016d803641e4",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2026,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Valle Online, 24/10/2026: https://www.elvalleonline.com.ar/lois-medi-william-recibio-el-sillon-bardico-del-eisteddfod-del-chubut-2026/",
+      "lote": "e4c53f39-7364-417c-918e-72304336c07a",
+      "value": "El sillón fue obra de Felipe Fernández, ebanista de Trelew."
+    },
+    "created_at": "2026-12-23T23:31:22.922643+00:00",
+    "reviewed_at": "2026-12-23T23:31:22.922643+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -7010,6 +7490,22 @@
     },
     "created_at": "2026-11-27T09:28:59.042749+00:00",
     "reviewed_at": "2026-11-27T09:28:59.042749+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "7b205d36-b268-4e7d-9270-c5b0d00ad43f",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2021,
+    "item_id": null,
+    "payload": {
+      "field": "end_date",
+      "fuente": "El Valle Online, 04/10/2021: https://www.elvalleonline.com.ar/ian-williams-obtuvo-la-medalla-del-poeta-del-eisteddfod-de-la-juventud-2021/",
+      "lote": "dd41f9e9-a410-457c-a34f-e2ac257a4ebc",
+      "value": "2021-10-03"
+    },
+    "created_at": "2026-12-23T23:31:24.703016+00:00",
+    "reviewed_at": "2026-12-23T23:31:24.703016+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -7243,6 +7739,22 @@
     "created_at": "2026-11-17T20:15:16.839149+00:00",
     "reviewed_at": "2026-11-17T20:15:16.839149+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "7f169f58-fe56-4f4b-9991-e785d2e9b41e",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2025,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "El Valle Online, 12/09/2025: https://www.elvalleonline.com.ar/hasta-el-sabado-se-realizara-el-eisteddfod-de-la-juventud/",
+      "lote": "dd41f9e9-a410-457c-a34f-e2ac257a4ebc",
+      "value": "Gimnasio Municipal de Gaiman"
+    },
+    "created_at": "2026-12-23T23:31:24.703016+00:00",
+    "reviewed_at": "2026-12-23T23:31:24.703016+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "7f706274-643f-45ac-83ec-e7189832fcdb",
@@ -7606,6 +8118,22 @@
     },
     "created_at": "2026-11-27T07:08:38.3287+00:00",
     "reviewed_at": "2026-11-27T07:08:38.3287+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "86154d30-5de3-40ff-86b1-8228d6544d75",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2022,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "El Valle Online, 07/07/2022 (fechas anunciadas): https://www.elvalleonline.com.ar/mas-de-150-competencias-presenta-el-eisteddfod-trevelin-20/",
+      "lote": "911be883-3c25-4765-8742-87bf54cf5fe0",
+      "value": "2022-11-18"
+    },
+    "created_at": "2026-12-23T23:31:28.051267+00:00",
+    "reviewed_at": "2026-12-23T23:31:28.051267+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -8009,6 +8537,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "8cccd232-cb44-4a9a-8f5a-25f9863aafe9",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2025,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Valle Online, 01/07/2025: https://www.elvalleonline.com.ar/martin-rowland-de-gaiman-ganador-en-el-eisteddfod-mimos/",
+      "lote": "4a43764f-951d-4fc3-8641-a3427b8265b8",
+      "value": "Poemas ganadores: «Glanio», de Lois Medi Wiliam (Premio Telyn), y «Tríptico del silencio», de Martin Federico Rowland (Premio Mimosa)."
+    },
+    "created_at": "2026-12-23T23:31:26.442816+00:00",
+    "reviewed_at": "2026-12-23T23:31:26.442816+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "8d9f77ff-4918-42c1-830e-f499d4ac566e",
     "type": "fact",
     "coleccion": "chubut",
@@ -8127,6 +8671,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "8eb249bf-7190-42cf-96c4-5ef406716d17",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2024,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "El Valle Online, 07/05/2024: https://www.elvalleonline.com.ar/eisteddfod-trevelin-2024-cultura-galesa-en-chubut/",
+      "lote": "911be883-3c25-4765-8742-87bf54cf5fe0",
+      "value": "2024-05-10"
+    },
+    "created_at": "2026-12-23T23:31:28.051267+00:00",
+    "reviewed_at": "2026-12-23T23:31:28.051267+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -8443,6 +9003,22 @@
     "created_at": "2026-11-16T18:31:17.630618+00:00",
     "reviewed_at": "2026-11-16T18:31:17.630618+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "9311de9f-6a05-4032-9e61-b96289c80a4e",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2023,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "El Valle Online, 09/02/2023 (fechas anunciadas): https://www.elvalleonline.com.ar/ledesma-berwyn-confirmo-que-esta-disponible-el-programa-del-eisteddfod-de-treveli/",
+      "lote": "911be883-3c25-4765-8742-87bf54cf5fe0",
+      "value": "2023-04-28"
+    },
+    "created_at": "2026-12-23T23:31:28.051267+00:00",
+    "reviewed_at": "2026-12-23T23:31:28.051267+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "93172658-9177-4290-9ce9-aa56f5b66d04",
@@ -8830,6 +9406,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "99652637-d7c0-494f-b8cf-3341350b9196",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2022,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Valle Online, 22/10/2022: https://www.elvalleonline.com.ar/sin-poeta-ganador-paso-la-primera-sesion-del-eisteddfod-en-trelew/",
+      "lote": "e4c53f39-7364-417c-918e-72304336c07a",
+      "value": "Medalla de Plata (Asociación San David): desierta."
+    },
+    "created_at": "2026-12-23T23:31:22.922643+00:00",
+    "reviewed_at": "2026-12-23T23:31:22.922643+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "99895fdd-01f0-4ed4-8083-8f1feabe8328",
     "type": "fact",
     "coleccion": "chubut",
@@ -9150,6 +9742,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "9cc91777-123e-4044-a81e-08bb73903480",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2020,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Valle Online, 06/07/2020: https://www.elvalleonline.com.ar/el-eisteddfod-del-chubut-se-realizara-en-2021/",
+      "lote": "e4c53f39-7364-417c-918e-72304336c07a",
+      "value": "En julio la Asociación Eisteddfod del Chubut avisó que ese año no se haría y que el programa de 2020 pasaba completo a 2021."
+    },
+    "created_at": "2026-12-23T23:31:22.922643+00:00",
+    "reviewed_at": "2026-12-23T23:31:22.922643+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "9ccb0e85-c15d-4be5-9dbd-c675dc80cb8d",
     "type": "fact",
     "coleccion": "chubut",
@@ -9178,6 +9786,22 @@
     },
     "created_at": "2026-11-14T14:09:16.877267+00:00",
     "reviewed_at": "2026-11-14T14:09:16.877267+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "9ce3dd17-441d-4c0a-a32a-3b233f8fd432",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2024,
+    "item_id": null,
+    "payload": {
+      "field": "end_date",
+      "fuente": "El Valle Online, 07/05/2024: https://www.elvalleonline.com.ar/eisteddfod-trevelin-2024-cultura-galesa-en-chubut/",
+      "lote": "911be883-3c25-4765-8742-87bf54cf5fe0",
+      "value": "2024-05-11"
+    },
+    "created_at": "2026-12-23T23:31:28.051267+00:00",
+    "reviewed_at": "2026-12-23T23:31:28.051267+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -9351,6 +9975,38 @@
     "created_at": "2026-12-04T12:11:51.439606+00:00",
     "reviewed_at": "2026-12-04T12:11:51.439606+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "a00a0778-b0ff-4e2a-a889-99257074a1e1",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2023,
+    "item_id": null,
+    "payload": {
+      "field": "end_date",
+      "fuente": "El Valle Online, 09/02/2023 (fechas anunciadas): https://www.elvalleonline.com.ar/ledesma-berwyn-confirmo-que-esta-disponible-el-programa-del-eisteddfod-de-treveli/",
+      "lote": "911be883-3c25-4765-8742-87bf54cf5fe0",
+      "value": "2023-04-30"
+    },
+    "created_at": "2026-12-23T23:31:28.051267+00:00",
+    "reviewed_at": "2026-12-23T23:31:28.051267+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "a040c930-48d2-4996-baf3-f3ed6f5a10a3",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2021,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Valle Online, 26/11/2021: https://www.elvalleonline.com.ar/ecos-del-eisteddfod-curiosidades-y-detalles-de-un-evento-que-no-para-de-crecer/",
+      "lote": "911be883-3c25-4765-8742-87bf54cf5fe0",
+      "value": "El Sillón fue para el poema «Lloches Nain» (El refugio de la abuela), presentado con el seudónimo «Awel»."
+    },
+    "created_at": "2026-12-23T23:31:28.051267+00:00",
+    "reviewed_at": "2026-12-23T23:31:28.051267+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "a068cd30-d7bb-4a93-8386-e521f912380d",
@@ -9638,6 +10294,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "a422f816-8063-4dd0-bc6d-b16cfdb7a2dc",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2026,
+    "item_id": null,
+    "payload": {
+      "field": "end_date",
+      "fuente": "El Valle Online, 09/09/2026: https://www.elvalleonline.com.ar/este-jueves-sera-el-acto-de-apertura-del-eisteddfod-de-la-juventud-2026/",
+      "lote": "dd41f9e9-a410-457c-a34f-e2ac257a4ebc",
+      "value": "2026-09-12"
+    },
+    "created_at": "2026-12-23T23:31:24.703016+00:00",
+    "reviewed_at": "2026-12-23T23:31:24.703016+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "a4470a1e-e25f-41d3-84ef-0c76fd397a46",
     "type": "fact",
     "coleccion": "chubut",
@@ -9731,6 +10403,22 @@
     },
     "created_at": "2026-12-23T23:09:15.257618+00:00",
     "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "a54358d5-31a3-485f-a88e-bb0511ff3afb",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2026,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Valle Online, 24/10/2026: https://www.elvalleonline.com.ar/alejandro-jones-gano-por-segundo-ano-consecutivo-la-medalla-de-plata-del-eisteddfod-del-chubut/",
+      "lote": "e4c53f39-7364-417c-918e-72304336c07a",
+      "value": "Mención especial en la Medalla de Plata: Jorge Alberto Baudés, de Playa Unión («Entre jarcias y aparejos», seudónimo «Atardecer»)."
+    },
+    "created_at": "2026-12-23T23:31:22.922643+00:00",
+    "reviewed_at": "2026-12-23T23:31:22.922643+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -10284,6 +10972,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "ae4eb885-19ef-447c-8972-08bd919d9e06",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2026,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "El Valle Online, 09/09/2026: https://www.elvalleonline.com.ar/este-jueves-sera-el-acto-de-apertura-del-eisteddfod-de-la-juventud-2026/",
+      "lote": "dd41f9e9-a410-457c-a34f-e2ac257a4ebc",
+      "value": "2026-09-10"
+    },
+    "created_at": "2026-12-23T23:31:24.703016+00:00",
+    "reviewed_at": "2026-12-23T23:31:24.703016+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "ae5b18ff-e20b-43ea-8a15-24fdd986c783",
     "type": "fact",
     "coleccion": "juventud",
@@ -10462,6 +11166,22 @@
     },
     "created_at": "2026-12-05T16:24:36.569655+00:00",
     "reviewed_at": "2026-12-05T16:24:36.569655+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "b2b93178-5e21-4431-8dcf-5050382e41a1",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2025,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "El Valle Online, 12/09/2025: https://www.elvalleonline.com.ar/hasta-el-sabado-se-realizara-el-eisteddfod-de-la-juventud/",
+      "lote": "dd41f9e9-a410-457c-a34f-e2ac257a4ebc",
+      "value": "2025-09-11"
+    },
+    "created_at": "2026-12-23T23:31:24.703016+00:00",
+    "reviewed_at": "2026-12-23T23:31:24.703016+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -11006,6 +11726,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "bc1c7d47-8d40-4422-9adf-67df3b390b9e",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2023,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Valle Online, 26/10/2023: https://www.elvalleonline.com.ar/hay-nuevos-miembros-en-el-circulo-bardico-del-chubut/",
+      "lote": "e4c53f39-7364-417c-918e-72304336c07a",
+      "value": "Nuevos integrantes del Gorsedd y Wladfa: Romina Azzolini, de Esquel; Magali Yangüela Cuniolo, de Trelew; Gladys Liliana Evans, de Gaiman; Rhys Llewelyn, de Nefyn, Gales."
+    },
+    "created_at": "2026-12-23T23:31:22.922643+00:00",
+    "reviewed_at": "2026-12-23T23:31:22.922643+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "bc797681-6037-4593-8bdf-37e62ef22b5e",
     "type": "fact",
     "coleccion": "chubut",
@@ -11152,6 +11888,22 @@
     },
     "created_at": "2026-11-20T07:03:13.676968+00:00",
     "reviewed_at": "2026-11-20T07:03:13.676968+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "bdedd78c-a8ce-4c22-9813-60c0cf7b6c0a",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2026,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Valle Online, 25/10/2026: https://www.elvalleonline.com.ar/waldo-griffiths-obtuvo-la-corona-del-poeta-en-el-eisteddfod-del-chubut-2026/",
+      "lote": "e4c53f39-7364-417c-918e-72304336c07a",
+      "value": "La corona de plata fue obra del orfebre Julio García Dusse."
+    },
+    "created_at": "2026-12-23T23:31:22.922643+00:00",
+    "reviewed_at": "2026-12-23T23:31:22.922643+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -11791,6 +12543,22 @@
     "created_at": "2026-11-16T18:31:17.630618+00:00",
     "reviewed_at": "2026-11-16T18:31:17.630618+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "c4c96359-18e7-4db3-a387-3a96fdd05e34",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2022,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "El Valle Online, 01/08/2022: https://www.elvalleonline.com.ar/este-martes-finaliza-la-recepcion-de-trabajos-para-el-eisteddfod-de-la-juventud/",
+      "lote": "dd41f9e9-a410-457c-a34f-e2ac257a4ebc",
+      "value": "2022-09-09"
+    },
+    "created_at": "2026-12-23T23:31:24.703016+00:00",
+    "reviewed_at": "2026-12-23T23:31:24.703016+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "c4d878dc-d021-4162-90a5-7defc27d88d9",
@@ -13034,6 +13802,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "dd95c1d2-a1f0-4b71-bd2f-26d04db17f66",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2021,
+    "item_id": null,
+    "payload": {
+      "field": "end_date",
+      "fuente": "El Valle Online, 20/10/2021: https://www.elvalleonline.com.ar/el-viernes-comienza-el-eisteddfod-del-chubut-202/",
+      "lote": "e4c53f39-7364-417c-918e-72304336c07a",
+      "value": "2021-10-23"
+    },
+    "created_at": "2026-12-23T23:31:22.922643+00:00",
+    "reviewed_at": "2026-12-23T23:31:22.922643+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "ddb62d51-69aa-467f-a505-7842ae0cb14d",
     "type": "tag",
     "coleccion": "chubut",
@@ -13172,6 +13956,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "df86600d-4416-4b6e-9104-f62a005d6af0",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2026,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Valle Online, 04/05/2026: https://www.elvalleonline.com.ar/trevelin-celebro-el-eisteddfod-con-gran-participacion-y-expectativas-por-sus-50-anos-el-ano-proximo/",
+      "lote": "911be883-3c25-4765-8742-87bf54cf5fe0",
+      "value": "Poemas ganadores: «Florecerán pañuelos», de Sara Borda Green (Sillón), y «Dos59», de Alejandra Vilela (Corona)."
+    },
+    "created_at": "2026-12-23T23:31:28.051267+00:00",
+    "reviewed_at": "2026-12-23T23:31:28.051267+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "df86bbb7-ee57-47ff-86fd-b8091527add0",
     "type": "fact",
     "coleccion": "chubut",
@@ -13294,6 +14094,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "e148dd55-4fce-4f38-aa0b-313da5b28e2f",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2020,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "El Valle Online, 17/11/2020: https://www.elvalleonline.com.ar/el-sabado-se-realiza-el-eisteddfod-de-trevelin/",
+      "lote": "911be883-3c25-4765-8742-87bf54cf5fe0",
+      "value": "2020-11-20"
+    },
+    "created_at": "2026-12-23T23:31:28.051267+00:00",
+    "reviewed_at": "2026-12-23T23:31:28.051267+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "e14d8464-1221-44e7-a533-4a4c7c7053fa",
     "type": "fact",
     "coleccion": "chubut",
@@ -13335,6 +14151,22 @@
     },
     "created_at": "2026-11-14T13:18:43.523944+00:00",
     "reviewed_at": "2026-11-14T13:20:44.791628+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "e1a3496b-ca5f-487e-a3fe-aaa121a178bc",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2018,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Valle Online, 04/09/2018: https://www.elvalleonline.com.ar/manana-comienza-el-eisteddfod-de-la-juventud-2018/",
+      "lote": "dd41f9e9-a410-457c-a34f-e2ac257a4ebc",
+      "value": "Desde 2017 el Eisteddfod de la Juventud tiene su propia asociación, separada de la del Chubut."
+    },
+    "created_at": "2026-12-23T23:31:24.703016+00:00",
+    "reviewed_at": "2026-12-23T23:31:24.703016+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -13541,6 +14373,22 @@
     "created_at": "2026-12-16T10:03:14.695894+00:00",
     "reviewed_at": "2026-12-16T11:39:17.271425+00:00",
     "display_name": "Raúl Horacio Comes"
+  },
+  {
+    "id": "e4e69b5e-94a6-4ebb-94d0-a0cc8403ba6a",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2026,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "El Valle Online, 17/06/2026: https://www.elvalleonline.com.ar/los-premiados-en-principales-competencias-del-eisteddfod-mimosa/",
+      "lote": "4a43764f-951d-4fc3-8641-a3427b8265b8",
+      "value": "2026-06-13"
+    },
+    "created_at": "2026-12-23T23:31:26.442816+00:00",
+    "reviewed_at": "2026-12-23T23:31:26.442816+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "e4ed3eb9-662b-4647-9d43-2a4a0f547e4a",
@@ -13807,6 +14655,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "ea9a1dcb-c726-4917-af6f-32b1c2095be6",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2023,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Valle Online, 01/11/2023: https://www.elvalleonline.com.ar/omar-davies-ganador-de-la-corona-del-poeta-es-un-gran-honor-recibir-este-premio/",
+      "lote": "e4c53f39-7364-417c-918e-72304336c07a",
+      "value": "La Corona fue para el poema «Tejido» (seudónimo «Mary Jane»), elegido entre 77 trabajos. Jurado: Ana Ester Virkel, Jorge Eduardo Leonard Vives y Carlos Dante Ferrari."
+    },
+    "created_at": "2026-12-23T23:31:22.922643+00:00",
+    "reviewed_at": "2026-12-23T23:31:22.922643+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "eaad1058-7857-4ce6-965c-07fe44010acc",
     "type": "tag",
     "coleccion": "juventud",
@@ -13817,6 +14681,22 @@
     },
     "created_at": "2026-11-14T13:20:32.366529+00:00",
     "reviewed_at": "2026-11-14T13:20:56.271096+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "eaae5eb8-f7c4-456e-aaf8-06899a2b1539",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2018,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Valle Online, 25/10/2018: https://www.elvalleonline.com.ar/el-gorsedd-en-gaiman/",
+      "lote": "e4c53f39-7364-417c-918e-72304336c07a",
+      "value": "Nuevos integrantes del Gorsedd y Wladfa: Menna George, de Gales; Silvia Almeyra, Lucas Gibbon y Abdón David Almonacid, de Trelew; Noelia Sánchez Jenkins, de Trevelin; Facundo López Morgan y Diego Lacunza, de Puerto Madryn."
+    },
+    "created_at": "2026-12-23T23:31:22.922643+00:00",
+    "reviewed_at": "2026-12-23T23:31:22.922643+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -13911,6 +14791,22 @@
     "created_at": "2026-11-17T20:15:16.839149+00:00",
     "reviewed_at": "2026-11-17T20:15:16.839149+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "edabd0f2-7a4f-4a75-ac51-b6b53f4ee7f5",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2026,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Valle Online, 17/06/2026: https://www.elvalleonline.com.ar/los-premiados-en-principales-competencias-del-eisteddfod-mimosa/",
+      "lote": "4a43764f-951d-4fc3-8641-a3427b8265b8",
+      "value": "Competencia principal de recitación: Nanci Jones."
+    },
+    "created_at": "2026-12-23T23:31:26.442816+00:00",
+    "reviewed_at": "2026-12-23T23:31:26.442816+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "edc80629-85b4-4786-9290-35570036dc9c",
@@ -14680,6 +15576,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "fa9d9d73-da16-4082-a185-91309c09b615",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2022,
+    "item_id": null,
+    "payload": {
+      "field": "end_date",
+      "fuente": "El Valle Online, 02/09/2022: https://www.elvalleonline.com.ar/mas-de-2-mil-participantes-tendra-el-eisteddfod-de-la-juventud/",
+      "lote": "dd41f9e9-a410-457c-a34f-e2ac257a4ebc",
+      "value": "2022-09-10"
+    },
+    "created_at": "2026-12-23T23:31:24.703016+00:00",
+    "reviewed_at": "2026-12-23T23:31:24.703016+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "faaaa545-f156-4bd8-976a-db853ee81f00",
     "type": "fact",
     "coleccion": "chubut",
@@ -14693,6 +15605,22 @@
     "created_at": "2026-11-16T18:31:17.630618+00:00",
     "reviewed_at": "2026-11-16T18:31:17.630618+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "faaaed77-40e8-450f-89d1-182b4ceb28d8",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2018,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "El Valle Online, 08/09/2018: https://www.elvalleonline.com.ar/apertura-oficial-del-eisteddfod-de-la-juventud-2018/",
+      "lote": "dd41f9e9-a410-457c-a34f-e2ac257a4ebc",
+      "value": "2018-09-07"
+    },
+    "created_at": "2026-12-23T23:31:24.703016+00:00",
+    "reviewed_at": "2026-12-23T23:31:24.703016+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "fada1e4a-82e1-4269-a82c-23ae6b29c08f",
@@ -14876,6 +15804,22 @@
     },
     "created_at": "2026-12-23T23:09:26.239846+00:00",
     "reviewed_at": "2026-12-23T23:09:26.239846+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "fe60aed4-2731-4ac8-b981-ed232ee267df",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2026,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Valle Online, 17/06/2026: https://www.elvalleonline.com.ar/los-premiados-en-principales-competencias-del-eisteddfod-mimosa/",
+      "lote": "4a43764f-951d-4fc3-8641-a3427b8265b8",
+      "value": "Premio Telyn (poesía en galés): Ana Chiabrando Rees, de Gaiman («Yfory»); Premio Mimosa (poesía en castellano): Alicia Cristina de Volpi («Donde arde la nostalgia», seudónimo «Fulgor»)"
+    },
+    "created_at": "2026-12-23T23:31:26.442816+00:00",
+    "reviewed_at": "2026-12-23T23:31:26.442816+00:00",
     "display_name": "Kevin Roberts"
   },
   {

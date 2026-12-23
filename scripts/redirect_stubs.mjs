@@ -71,14 +71,16 @@ for (const root of roots) {
   for (const file of walk(root)) {
     const rel = relative(DIST, file);
     const old = oldPath(rel);
-    if (!old || NEW_SEGMENTS.has(old.split(sep).filter((x) => !LOCALES.includes(x))[0])) continue;
+    const first = old?.split(sep).filter((x) => !LOCALES.includes(x))[0];
+    // A year's page (/eisteddfod/1985/, 2026-12-23) is newer than the move, too.
+    if (!old || NEW_SEGMENTS.has(first) || /^\d{4}$/.test(first)) continue;
     const dest = join(DIST, old);
     if (existsSync(dest)) continue;
     mkdirSync(dirname(dest), { recursive: true });
     if (file.endsWith('.html')) {
       const to = `/${rel.split(sep).join('/').replace(/index\.html$/, '')}`;
-      const first = rel.split(sep)[0];
-      const lang = first === 'zh' ? 'zh-Hans' : LOCALES.includes(first) ? first : 'es';
+      const seg = rel.split(sep)[0];
+      const lang = seg === 'zh' ? 'zh-Hans' : LOCALES.includes(seg) ? seg : 'es';
       writeFileSync(dest, stub(to, lang));
       stubs++;
     } else {

@@ -31,32 +31,32 @@ only filters and jumps. The live overlay keeps working on timelines and badges t
 **Produces:** `type Hizo = 'si'|'no'|'sin_confirmar'|'futura'`; `type Hay = 'programa'|'material'|'datos'|'reservado'|'nada'`;
 `hizo(status, startDate, year, hoy: string): Hizo`;
 `hay({ state, publicos, videos, reservados, datos }): Hay`; `estadoTexto(h: Hizo, m: Hay): string`.
-- [ ] Tests: held → si; not_held → no; unknown + programa → sin_confirmar; year after today, or start date
+- [x] Tests: held → si; not_held → no; unknown + programa → sin_confirmar; year after today, or start date
   after today → futura; start date past → sin_confirmar; held wins over any date. Videos only → material; state full →
   programa; only restricted documents → reservado; only facts → datos; nothing → nada.
-- [ ] Implement, run `npx vitest run tests-js/estado.test.ts`, commit.
+- [x] Implement, run `npx vitest run tests-js/estado.test.ts`, commit.
 
 ### Task 2: the same words on timeline, badge, twins, open data and live overlay
 **Files:** modify `src/lib/site.ts` (drop `stateLabel`), `TimelineRow.astro`, `[year].astro`, `[year].md.ts`,
 `[...coleccion]/index.astro`, `seo.ts`, `ediciones.json.ts`, `src/scripts/{states,edicion,live-catalog}.ts`.
 **Produces:** nodes carry `data-hizo`, `data-base` (what is there below documents), `data-videos`; `relabel(node)` in `states.ts`.
 `ediciones.json` gains `material: Hay` and `videos: number`.
-- [ ] Test `relabel` and the raise/lower rules with explicit nodes; implement; commit.
+- [x] Test `relabel` and the raise/lower rules with explicit nodes; implement; commit.
 
 ### Task 3: years
 **Files:** create `src/lib/anos.ts`, `tests-js/anos.test.ts`.
 **Produces:** `interface EdicionAno`, `interface Ano { year; ediciones }`, `vista(a: Ano, grupo: string): Vista | null`,
 `epocas(anos): { desde; hasta; tarjetas; filas: (Ano | { from; to })[] }[]`, `anos(): Ano[]`, `paginaDeAno(a): boolean`.
-- [ ] Tests for `vista` (single → edition page; several → year page; one festival chosen → its page; «otros» with two →
+- [x] Tests for `vista` (single → edition page; several → year page; one festival chosen → its page; «otros» with two →
   year page), `epocas` (newest first, gaps joined and split at decades, cards only when more than half have an image).
-- [ ] Implement, commit.
+- [x] Implement, commit.
 
 ### Task 4: the album and the year page
 **Files:** rewrite `src/pages/eisteddfod/index.astro`; create `src/pages/eisteddfod/[ano]/index.astro`,
 `src/scripts/album.ts`; delete `CoverageGrid.astro`, `GridCell.astro`; modify `global.css`, `sitemap.xml.ts`,
 `scripts/redirect_stubs.mjs` (year pages never had a root address), `src/i18n/*.json`, `tests-js/build.test.ts`.
-- [ ] Build tests: one entry per year in every language; a page for exactly the years with two or more editions; no
+- [x] Build tests: one entry per year in every language; a page for exactly the years with two or more editions; no
   restricted image; no `data-cell`; no forwarding page for a year.
-- [ ] Implement; `npx vitest run`, `python3 -m pytest -q`, `npm run build`.
-- [ ] Look at it in a browser at 360 px and 1000 px, 200 % zoom, keyboard, no JavaScript.
-- [ ] `docs/decisiones.md`: a row that replaces the 2026-12-07 one about the grid. Commit, PR.
+- [x] Implement; `npx vitest run`, `python3 -m pytest -q`, `npm run build`.
+- [x] Look at it in a browser at 360 px and 1000 px, 200 % zoom, keyboard, no JavaScript.
+- [x] `docs/decisiones.md`: a row that replaces the 2026-12-07 one about the grid. Commit, PR.

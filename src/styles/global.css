@@ -256,32 +256,58 @@ html[data-contraste='alto'] .st-some, html[data-contraste='alto'] .swatch.st-som
 }
 .badge-restricted { border-color: var(--ink-soft); color: var(--ink-soft); }
 
-/* Coverage map ---------------------------------------------------------- */
+/* Edition states: the timeline's legend and dots, the edition badge ------- */
 .legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; padding: 0; margin: 0 0 1.5rem; list-style: none; font: 0.95rem/1.4 var(--sans); }
 .legend li { display: flex; align-items: center; gap: 0.4rem; }
 .swatch { width: 1.1rem; height: 1.1rem; border-radius: 2px; flex: none; }
 
-.fest-block { margin: 0 0 2rem; }
-.fest-block h3 { margin-bottom: 0.15rem; }
-.fest-block h3 a { color: var(--ink); }
-.fest-block .cy { font-style: italic; color: var(--ink-soft); font-size: 1rem; margin: 0 0 0.6rem; }
-
-.cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(3.6rem, 1fr)); gap: 4px; list-style: none; margin: 0; padding: 0; }
-.cell {
-  display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 3px;
-  font: 600 0.95rem/1 var(--sans); font-variant-numeric: tabular-nums; text-decoration: none;
-}
-.cell, .swatch { border: 1px solid transparent; }
+.swatch { border: 1px solid transparent; }
 .st-full { background: var(--green); color: var(--paper-hi); }
 .st-some { background: var(--gold); color: var(--ink); border-color: var(--gold-ink); }
 .st-none { background: transparent; color: #55524a; border: 1px dashed var(--edge); font-weight: 400; }
-/* Task 7 sets data-status="not_held" on cells of editions that never happened. */
-.st-not_held, .cell[data-status='not_held'] {
-  background: repeating-linear-gradient(135deg, #ebe6da 0 4px, #cfc8b8 4px 6px); color: #55524a; border: 1px solid var(--edge); text-decoration: line-through;
-}
-.cell:hover { outline: 2px solid var(--ink); outline-offset: 1px; }
-/* The blue ring is lost on a green or gold cell: ink, set off by a light halo. */
-.cell:focus-visible { outline-color: var(--ink); box-shadow: 0 0 0 2px var(--paper-hi); }
+
+/* Album of years (/eisteddfod/) and the page of one year: many visitors are very old, so the text is
+   large, a whole card is the link, and nothing depends on a sign or a colour. */
+.album { font-size: 1.25rem; line-height: 1.45; }
+.album h2 { font-size: 1.75rem; }
+.album h3 { font-size: 1.6rem; scroll-margin-top: 1rem; }
+.album .yr { font-size: 2rem; font-weight: 700; line-height: 1.15; font-variant-numeric: lining-nums tabular-nums; }
+.album ol, .album ul.festivales { list-style: none; margin: 0; padding: 0; }
+.album [hidden] { display: none; }
+.menus { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; max-width: 44rem; margin: 0 0 1.5rem; }
+.menus[hidden] { display: none; }
+.menus select { display: block; width: 100%; min-height: 3.5rem; margin-top: 0.25rem; padding: 0.5rem 0.75rem; font: inherit; color: var(--ink); background: var(--paper-hi); border: 2px solid var(--edge); border-radius: 6px; }
+.epoca { margin: 0 0 2.5rem; }
+.album li > a { color: var(--ink); text-decoration: none; background: var(--paper-hi); border: 2px solid var(--rule); border-radius: 8px; }
+.album li > a:hover { border-color: var(--accent); }
+.album li > a:hover .quien { text-decoration: underline; }
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
+.tarjetas li > a { display: flex; flex-direction: column; height: 100%; overflow: hidden; padding: 0 0 0.9rem; }
+.tarjetas .yr, .tarjetas .quien { padding: 0 1rem; }
+.tarjetas .marco { display: grid; height: 15rem; margin-bottom: 0.7rem; background: var(--shade); border-bottom: 1px solid var(--rule); }
+.tarjetas .marco img { width: 100%; height: 15rem; padding: 0.6rem; object-fit: contain; }
+.tarjetas .sin { place-self: center; padding: 1rem; text-align: center; color: var(--ink-soft); }
+.tarjetas .vacio { grid-column: 1 / -1; }
+.album .vacio { padding: 0.5rem 0; color: var(--ink-soft); }
+.lista { display: grid; gap: 0.6rem; max-width: 44rem; }
+.album li { min-width: 0; }
+.lista li > a { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; align-items: center; min-height: 3.5rem; padding: 0.6rem 1rem; }
+.lista .yr { min-width: 5.5rem; }
+.lista .quien { flex: 1 1 9rem; min-width: 0; overflow-wrap: anywhere; }
+.lista .yr { font-size: 1.75rem; }
+.festivales { margin-bottom: 1.5rem; }
+
+.ano h1 { font-size: 3.5rem; font-weight: 700; margin: 0.5rem 0 1rem; font-variant-numeric: lining-nums; }
+.ano .btn { min-height: 3.5rem; max-width: 100%; display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; line-height: 1.25; white-space: normal; background: var(--accent); }
+.ano .btn:hover { background: color-mix(in srgb, var(--accent) 86%, #000); }
+.ano .btn-quiet { background: transparent; border: 2px solid var(--accent); }
+.ano .btn-quiet:hover { background: var(--paper-hi); }
+.paso { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; max-width: 44rem; }
+.paso .btn { white-space: pre; }
+.edicion { display: grid; gap: 1rem 1.5rem; margin: 0 0 1.25rem; padding: 1.1rem; background: var(--paper-hi); border: 2px solid var(--rule); border-radius: 8px; }
+.edicion h2 { font-size: 1.6rem; margin-bottom: 0.3rem; }
+.edicion img { max-height: 22rem; width: auto; }
+@media (min-width: 44rem) { .edicion:has(img) { grid-template-columns: 16rem 1fr; } }
 
 /* Most wanted --------------------------------------------------------------- */
 .wanted { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
@@ -477,16 +503,10 @@ html[data-contraste='alto'] .st-some, html[data-contraste='alto'] .swatch.st-som
 @media (min-width: 48rem) {
   :root { --gutter: 1.5rem; }
   h1 { font-size: 2.5rem; }
-  .cells { grid-template-columns: repeat(10, minmax(0, 1fr)); max-width: 44rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
-}
-
-/* Desktop map: decade rows, so each column is the same final digit. */
-@media (min-width: 48rem) {
-  .cells > li:first-child { grid-column-start: var(--start, 1); }
 }
 
 /* An empty decade of the festival timeline, folded into one line that opens. */

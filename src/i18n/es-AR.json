@@ -159,7 +159,7 @@
     "no_se_hizo": "Ese año no se hizo",
     "vacio_uno": "De {year} no tenemos nada todavía.",
     "vacio": "De {from} a {to} no tenemos nada todavía.",
-    "ano_titulo": "Eisteddfodau de {year}",
+    "ano_titulo": "Los eisteddfodau de {year}",
     "volver": "Volver a todos los años",
     "ver_todo": "Ver todo",
     "ver_sabemos": "Ver lo que sabemos",
@@ -171,7 +171,7 @@
     "parte_programa": "parte del programa",
     "un_video": "1 video",
     "n_videos": "{n} videos",
-    "ano_descripcion": "Eisteddfodau de {year} en la Patagonia: {lista}."
+    "ano_descripcion": "Los eisteddfodau de {year} en la Patagonia: {lista}."
   },
   "festival": {
     "linea_tiempo": "Año por año",

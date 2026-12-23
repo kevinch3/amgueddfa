@@ -5,8 +5,9 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import raw from '../src/data/catalog.json';
 import approved from '../data/approved/contributions.json';
 import editionsData from '../data/approved/editions.json';
-import { editionCover, numeros, referencias, undocumented, yearRange } from '../src/lib/catalog';
+import { editionCover, festivalPath, numeros, referencias, undocumented, yearRange } from '../src/lib/catalog';
 import { splitFuente, type Contribution } from '../src/lib/contrib';
+import { anos, cobertura, fichaEdicion, grupos, paginaDeAno, vista } from '../src/lib/anos';
 import { decades } from '../src/lib/timeline';
 import { applyVideoReports, videoUrl, type Video } from '../src/lib/videos';
 import { editionVideos } from '../src/lib/videos-data';
@@ -155,10 +156,10 @@ describe('static build', () => {
 
   it('the Eisteddfod archive lives under /eisteddfod/, the root is the museum hub, old addresses forward (#189)', () => {
     const raw = (p: string) => readFileSync(join(DIST, p), 'utf8');
-    // The hub links the collection; the archive home keeps the coverage grid.
+    // The hub links the collection; the archive home is the album of years.
     expect(raw('index.html')).toContain('href="/eisteddfod/"');
-    expect(raw('index.html')).not.toContain('data-cell');
-    expect(raw('eisteddfod/index.html')).toContain('data-cell');
+    expect(raw('index.html')).not.toContain('data-album');
+    expect(raw('eisteddfod/index.html')).toContain('data-album');
     expect(raw('cy/index.html')).toContain('href="/cy/eisteddfod/"');
     // Every built archive page has a forwarding page at its old address, in every language.
     const walk = (d: string): string[] => readdirSync(d).flatMap((n) => {
@@ -171,6 +172,10 @@ describe('static build', () => {
       for (const file of walk(root)) {
         const rel = file.slice(root.length + 1);
         if (rel === 'index.html') continue; // the old home is the hub now
+        if (/^\d{4}\//.test(rel)) { // a year's page is newer than the move: nothing forwards to it
+          expect(existsSync(join(DIST, ...(l === DEFAULT_LOCALE ? [] : [l]), rel)), rel).toBe(false);
+          continue;
+        }
         if (rel.endsWith('.html') && readFileSync(file, 'utf8').includes('location.replace(')) continue; // itself a forwarding page (a festival that moved under «Otros»)
         const old = join(DIST, ...(l === DEFAULT_LOCALE ? [] : [l]), rel);
         expect(existsSync(old), old).toBe(true);
@@ -278,22 +283,41 @@ describe('static build', () => {
     }
   });
 
-  it('home grid has one cell per coleccion-year in range', () => {
-    const html = read('index.html');
-    for (const f of FESTIVALS.filter((x) => !familiaDe(x))) { // small festivals are listed in the «Otros» block
-      const [a, b] = range(f);
-      const cells = html.match(new RegExp(`data-cell[^>]*data-coleccion="${f}"`, 'g')) ?? [];
-      expect(cells.length, f).toBe(b - a + 1);
-      expect(html).toContain(`contribuir?f=${f}"`);
-      expect(html).toContain(`¿Tenés material de antes de ${a}?`);
-      expect(html).toContain(`aria-label="Contribuí al ${festivalName[f]}"`);
+  it('the album has every year the archive knows something about, once, in every language', () => {
+    const list = anos();
+    expect(list.length).toBeGreaterThan(0);
+    for (const l of LOCALES) {
+      const page = read(l === DEFAULT_LOCALE ? 'index.html' : `${l}/index.html`);
+      const years = [...page.matchAll(/<li data-ano="(\d{4})"/g)].map((m) => Number(m[1]));
+      expect(years, l).toEqual(list.map((a) => a.year).reverse());
     }
+    const html = read('index.html');
+    for (const f of FESTIVALS) expect(html, f).toContain(`value="${familiaDe(f) ?? f}"`);
+    // Every link of the album is a built page, whichever festival is chosen.
+    const hrefs = new Set(list.flatMap((a) => ['', ...grupos(list)].flatMap((g) => vista(a, g)?.href ?? [])));
+    for (const h of hrefs) expect(existsSync(join(DIST, h, 'index.html')), h).toBe(true);
+    // Never an image of a document that is not public.
+    for (const i of catalog.filter((x) => x.restricted)) expect(html).not.toContain(`media/${i.id}/`);
+    expect(html).toContain('/eisteddfod/contribuir');
     // Hidden for now (#183): "Programas que buscamos", its menu link, and "Últimos aportes".
     expect(html).not.toContain('id="recientes"');
     expect(html).not.toContain('id="buscados"');
     expect(html).not.toContain('#buscados');
     // The footer no longer carries the "correct or remove" line (#186).
     expect(html).not.toContain('Si sos de una de las asociaciones');
+  });
+
+  it('a year with several eisteddfodau has its page, with both states in words; a year with one has none', () => {
+    const list = anos();
+    for (const a of list) {
+      const file = join(DIST, 'eisteddfod', String(a.year), 'index.html');
+      expect(existsSync(file), String(a.year)).toBe(paginaDeAno(a));
+      if (!paginaDeAno(a)) continue;
+      const html = readFileSync(file, 'utf8');
+      expect([...html.matchAll(/data-edicion="([a-z-]+)"/g)].map((m) => m[1]), String(a.year)).toEqual(a.ediciones.map((e) => e.slug));
+      for (const e of a.ediciones) expect(html).toContain(`href="/eisteddfod/${festivalPath(e.slug)}/${a.year}/"`);
+      for (const i of catalog.filter((x) => x.restricted && x.fecha.year === a.year)) expect(html).not.toContain(`media/${i.id}/`);
+    }
   });
 
   it('a festival page says what the archive knows: numbers, roll of honour, structured data', () => {
@@ -339,13 +363,11 @@ describe('static build', () => {
     let total = 0;
     for (const f of FESTIVALS) {
       const [a, b] = range(f);
-      const want = decades(a, b, (y) => undocumented(f, y)).filter((d) => d.empty).length;
+      const want = decades(a, b, (y) => undocumented(f, y) && cobertura(fichaEdicion(f, y)) === 'none').filter((d) => d.empty).length;
       total += want;
       expect((read(`${f}/index.html`).match(/data-decada-vacia/g) ?? []).length, f).toBe(want);
     }
     expect(total).toBeGreaterThanOrEqual(0);
-    // The home grid shows every year, empty decades included (#188).
-    expect(read('index.html')).not.toContain('data-decada-vacia');
     // Early years without a built page land on a 404 that explains why.
     expect(read('404.html')).toContain('id="no-encontrada"');
     expect(read('contribuir/index.html')).toContain('data-firsts=');
@@ -823,22 +845,21 @@ describe('static build', () => {
     expect(home).toContain('id="contacto-mail"');
   });
 
-  it('a held edition with nothing archived says so, instead of asking whether it was held', () => {
-    const status = new Map((editionsData as { coleccion: string; year: number; status: string }[]).map((e) => [`${e.coleccion}:${e.year}`, e.status]));
-    const listed = [...placed, ...referencias()];
-    const heldEmpty = [...status].filter(([k, s]) => s === 'held' && !listed.some((i) => `${i.coleccion}:${i.fecha.year}` === k) && !(approved as any[]).some((c) => c.type === 'upload' && `${c.coleccion}:${c.year}` === k));
-    expect(heldEmpty.length).toBeGreaterThan(0);
-    for (const [k] of heldEmpty) {
-      const [f, y] = k.split(':');
-      const html = read(`${f}/${y}/index.html`);
-      expect(html, k).toMatch(/class="badge-state st-none"[^>]*data-status="held"[^>]*>Se realizó, sin documentos</);
-      expect(read(`${f}/index.html`), k).toMatch(new RegExp(`data-year="${y}"[^>]*data-status="held"`));
+  it('every edition says whether it took place and what there is, in words, and the open data agrees', () => {
+    const eds = JSON.parse(read('datos/ediciones.json')).ediciones as { eisteddfod: string; ano: number; realizada: boolean | null; material: string; videos: number }[];
+    const pages = eds.filter((e) => { const [a, b] = range(e.eisteddfod); return e.ano >= a && e.ano <= b; });
+    expect(pages.length).toBeGreaterThan(0);
+    for (const e of pages) {
+      const k = `${e.eisteddfod}/${e.ano}`;
+      const [, hizo, label] = read(`${k}/index.html`).match(/class="badge-state [^>]*data-hizo="([a-z_]+)"[^>]*>([^<]+)</)!;
+      expect(label, k).toBe(`${t(`estados.${hizo}`)} · ${t(`estados.${e.material}`)}`);
+      expect(e.realizada, k).toBe(hizo === 'si' ? true : hizo === 'no' ? false : null);
+      expect(e.videos, k).toBe(editionVideos(e.eisteddfod, e.ano).length);
+      // Videos are material: an edition with any never reads as if there were nothing to see.
+      if (e.videos > 0) expect(['programa', 'material'], k).toContain(e.material);
     }
-    const [f0, y0] = heldEmpty[0][0].split(':');
-    expect(read(`en/${f0}/${y0}/index.html`)).toContain('>Held, no documents yet<');
-    // Unknown years still ask.
-    const unknown = Array.from({ length: 60 }, (_, i) => 1870 + i).find((y) => !status.has(`chubut:${y}`) && !listed.some((i) => i.coleccion === 'chubut' && i.fecha.year === y));
-    expect(read(`chubut/${unknown}/index.html`)).toMatch(/class="badge-state st-none"[^>]*>¿Se realizó\?</);
+    const held = pages.find((e) => e.realizada === true)!;
+    expect(read(`en/${held.eisteddfod}/${held.ano}/index.html`)).toMatch(/class="badge-state [^>]*>Held · /);
   });
 
   it('mount points are not live regions', () => {
@@ -1342,7 +1363,7 @@ describe('static build', () => {
     it('the interface is translated, and Spanish chrome does not leak into other languages', () => {
       for (const l of OTHERS) {
         const home = read(`${l}/index.html`);
-        for (const k of ['nav.tareas', 'nav.lugares', 'inicio.mapa_titulo', 'pie.enlaces.privacidad']) expect(home, `${l} ${k}`).toContain(tIn(l, k));
+        for (const k of ['nav.tareas', 'nav.lugares', 'album.titulo', 'pie.enlaces.privacidad']) expect(home, `${l} ${k}`).toContain(tIn(l, k));
         expect(home, l).not.toContain('>Tareas rápidas<');
         expect(home, l).not.toContain('Saltar al contenido');
         const year = read(`${l}/chubut/1937/index.html`);

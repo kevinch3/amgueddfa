@@ -611,6 +611,19 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "0b10972b-8f09-469c-9912-fd0bbfcc6d6f",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": null,
+    "item_id": "32857be9d37a",
+    "payload": {
+      "year": 1968
+    },
+    "created_at": "2026-12-23T07:57:36.750805+00:00",
+    "reviewed_at": "2026-12-23T07:57:36.750805+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "0b1aa6be-26f4-43a5-80fb-a64a57d98f94",
     "type": "fact",
     "coleccion": "chubut",
@@ -2029,6 +2042,19 @@
     "created_at": "2026-11-17T20:15:16.839149+00:00",
     "reviewed_at": "2026-11-17T20:15:16.839149+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "28043064-360b-4dee-8553-18065fea556a",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": null,
+    "item_id": "f7b08955ab5c",
+    "payload": {
+      "hidden": true
+    },
+    "created_at": "2026-12-23T08:00:15.164244+00:00",
+    "reviewed_at": "2026-12-23T08:00:15.164244+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "2834c1ce-4d3c-416d-aae2-6a2ee62363a8",
@@ -3485,6 +3511,19 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "4abe3533-f52c-48e4-a433-e4e8ad979902",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": null,
+    "item_id": "ef5834c71e11",
+    "payload": {
+      "year": 1995
+    },
+    "created_at": "2026-12-23T07:57:36.750805+00:00",
+    "reviewed_at": "2026-12-23T07:57:36.750805+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "4aea3094-f07d-4b7b-b243-e6026feb20b4",
     "type": "fact",
     "coleccion": "chubut",
@@ -3889,6 +3928,20 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "535e43fa-8b0d-4564-8282-9be84ce809a7",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": null,
+    "item_id": "7ae36abc0de5",
+    "payload": {
+      "caption": "Primer «Eistedvod de Ajedrez», del 22 al 28 de julio en la Biblioteca Agustín Álvarez de Trelew, organizado por el Club Ajedrez Trelew. Año probable: el cartel lo une a un aniversario de la colonización galesa (el 125.º fue en 1990; el número no se ve).",
+      "year": 1990
+    },
+    "created_at": "2026-12-23T08:00:15.164244+00:00",
+    "reviewed_at": "2026-12-23T08:00:15.164244+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "5434558e-64ac-4443-82c0-57280a2cbfd6",
     "type": "fact",
     "coleccion": "chubut",
@@ -3973,6 +4026,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "55b1ce1b-c9ec-4a42-9b62-87a8989e52fb",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1982,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Tapa del programa del Eisteddfod 1982",
+      "lote": "9cb6f3a5-5635-4e8e-9eba-3029f979b318",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T08:00:16.910673+00:00",
+    "reviewed_at": "2026-12-23T08:00:16.910673+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -4232,6 +4301,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "5ac44027-acf8-43e2-b9af-f541b9d1feae",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1975,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "El Regional, 14/09/1975, p. 1: https://amgueddfa.org/prensa/el-regional/1975-09-14/#a5",
+      "lote": "3a3556de-3d75-4f21-8db9-df4ac8c6b5a0",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T08:49:07.855733+00:00",
+    "reviewed_at": "2026-12-23T08:49:07.855733+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "5b1b98d5-8cd8-498b-a82f-51bc2c620ca2",
     "type": "fact",
     "coleccion": "chubut",
@@ -4244,6 +4329,35 @@
     },
     "created_at": "2026-11-14T14:25:32.362027+00:00",
     "reviewed_at": "2026-11-14T14:25:32.362027+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "5b3b8fcc-0622-4985-8cd1-21535008a7a9",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1975,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Regional, 14/09/1975, p. 1: https://amgueddfa.org/prensa/el-regional/1975-09-14/#a5",
+      "lote": "3a3556de-3d75-4f21-8db9-df4ac8c6b5a0",
+      "value": "La fecha es deducida: El Regional del domingo 14 de septiembre dice que se estaba realizando al cierre de esa edición."
+    },
+    "created_at": "2026-12-23T08:49:07.855733+00:00",
+    "reviewed_at": "2026-12-23T08:49:07.855733+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "5b46e809-cf87-473a-8d33-f3c93cf1822a",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": null,
+    "item_id": "1192f2b2fd4f",
+    "payload": {
+      "year": 1982
+    },
+    "created_at": "2026-12-23T07:57:36.750805+00:00",
+    "reviewed_at": "2026-12-23T07:57:36.750805+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -4476,6 +4590,19 @@
     },
     "created_at": "2026-11-14T14:09:20.944203+00:00",
     "reviewed_at": "2026-11-14T14:09:20.944203+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "610fa249-dc69-4222-9ab1-6e6ef0b6a620",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": null,
+    "item_id": "3d7d8f0d4fd2",
+    "payload": {
+      "year": 1968
+    },
+    "created_at": "2026-12-23T07:57:36.750805+00:00",
+    "reviewed_at": "2026-12-23T07:57:36.750805+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -5083,6 +5210,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "6ac8cf36-c7ab-4892-8d24-fc05dac06944",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1982,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_corona",
+      "fuente": "Comentarios a fotos de la ceremonia de la Corona, grupo de Facebook «Recuerdos del valle inferior del Río Chubut» (sin confirmar)",
+      "lote": "9cb6f3a5-5635-4e8e-9eba-3029f979b318",
+      "value": "María Julia Alemán de Brand"
+    },
+    "created_at": "2026-12-23T08:00:16.910673+00:00",
+    "reviewed_at": "2026-12-23T08:00:16.910673+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "6b339ad6-0c4d-45b5-95e9-3dbb96b76ad5",
     "type": "fact",
     "coleccion": "chubut",
@@ -5192,6 +5335,19 @@
     },
     "created_at": "2026-11-14T14:09:42.05194+00:00",
     "reviewed_at": "2026-11-14T14:09:42.05194+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "6d47500b-3b8a-4a0d-a3f9-8b27f11d8c4f",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": 1982,
+    "item_id": "8b11a951f6a8",
+    "payload": {
+      "hidden": true
+    },
+    "created_at": "2026-12-23T08:00:15.164244+00:00",
+    "reviewed_at": "2026-12-23T08:00:15.164244+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -5854,6 +6010,19 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "76d6e964-4d12-456b-8664-3b266b309e45",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": null,
+    "item_id": "f50b186b62b4",
+    "payload": {
+      "caption": "Ceremonia de Gorsedd al aire libre, antes del Eisteddfod. Misma ceremonia que «Ceremonia de Gorsedd Trelew» y «Uno de los Eisteddfodau de la Colonia». Posiblemente 1913."
+    },
+    "created_at": "2026-12-23T08:00:15.164244+00:00",
+    "reviewed_at": "2026-12-23T08:00:15.164244+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -6533,6 +6702,19 @@
     },
     "created_at": "2026-11-20T10:11:33.301197+00:00",
     "reviewed_at": "2026-11-20T10:11:33.301197+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "849bf646-ff24-4913-b4f0-49036c983984",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": 1982,
+    "item_id": "1192f2b2fd4f",
+    "payload": {
+      "hidden": true
+    },
+    "created_at": "2026-12-23T08:00:15.164244+00:00",
+    "reviewed_at": "2026-12-23T08:00:15.164244+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -7291,6 +7473,19 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "92c2f1cf-a066-4394-baa9-11dffd7fa582",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": null,
+    "item_id": "3c77e79c7698",
+    "payload": {
+      "caption": "Un o Eisteddfodau'r Wladfa. — Misma ceremonia de Gorsedd al aire libre que «Ceremonia de Gorsedd Trelew» y «Eisteddfod del Chubut sin fecha 11». Posiblemente 1913."
+    },
+    "created_at": "2026-12-23T08:00:15.164244+00:00",
+    "reviewed_at": "2026-12-23T08:00:15.164244+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "9308ef8d-69bd-4b55-9be1-348f16c5e3c4",
     "type": "fact",
     "coleccion": "chubut",
@@ -8033,6 +8228,19 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "9eb07065-9407-4b44-807b-a1cba0fe1d27",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": null,
+    "item_id": "a2778d47d00d",
+    "payload": {
+      "year": 1942
+    },
+    "created_at": "2026-12-23T07:57:36.750805+00:00",
+    "reviewed_at": "2026-12-23T07:57:36.750805+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "9ebb3a1f-c0f6-40b3-b1dd-e16341bdb76a",
     "type": "fact",
     "coleccion": "chubut",
@@ -8725,6 +8933,19 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "a98c7676-b777-49a8-8774-72dd35e8da7b",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": 1995,
+    "item_id": "ef5834c71e11",
+    "payload": {
+      "hidden": true
+    },
+    "created_at": "2026-12-23T08:00:15.164244+00:00",
+    "reviewed_at": "2026-12-23T08:00:15.164244+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "a9be40d2-ea02-4a9d-8bc6-e5964e58e6dd",
     "type": "fact",
     "coleccion": "trevelin",
@@ -8987,6 +9208,19 @@
     },
     "created_at": "2026-11-13T22:38:59.464454+00:00",
     "reviewed_at": "2026-11-13T22:52:06.391664+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "afa29179-8a82-4fc8-9a3e-373d76f45875",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": null,
+    "item_id": "04cd9841e7d3",
+    "payload": {
+      "year": 1946
+    },
+    "created_at": "2026-12-23T07:57:36.750805+00:00",
+    "reviewed_at": "2026-12-23T07:57:36.750805+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -9752,6 +9986,19 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "be84b8a3-eaf2-48f5-b265-49f124ac1cf8",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": null,
+    "item_id": "5ee3708ef4c1",
+    "payload": {
+      "year": 1982
+    },
+    "created_at": "2026-12-23T07:57:36.750805+00:00",
+    "reviewed_at": "2026-12-23T07:57:36.750805+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "befa21f0-f5e4-413b-b53c-e11255b409ce",
     "type": "fact",
     "coleccion": "trevelin",
@@ -10431,6 +10678,19 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "c83e0301-2fa2-42ec-a14e-f10d5e0c3e67",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": null,
+    "item_id": "84b01d326cbc",
+    "payload": {
+      "caption": "Seremoni'r Orsedd, Trelew: cynulleidfa yn gwylio seremoni Gorsedd y Beirdd. — Misma ceremonia de Gorsedd al aire libre que «Uno de los Eisteddfodau de la Colonia» y «Eisteddfod del Chubut sin fecha 11». Posiblemente 1913."
+    },
+    "created_at": "2026-12-23T08:00:15.164244+00:00",
+    "reviewed_at": "2026-12-23T08:00:15.164244+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "c8716cb5-27da-41aa-994d-d3b3258722ca",
     "type": "fact",
     "coleccion": "chubut",
@@ -10732,6 +10992,22 @@
     },
     "created_at": "2026-11-17T11:06:25.263276+00:00",
     "reviewed_at": "2026-11-17T11:06:25.263276+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "cfd95c36-c8e5-4bdb-934f-2f9eff217d76",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1982,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Tapa del programa del Eisteddfod 1982 («Eistedvod del Chubut, 23 de octubre»)",
+      "lote": "9cb6f3a5-5635-4e8e-9eba-3029f979b318",
+      "value": "1982-10-23"
+    },
+    "created_at": "2026-12-23T08:00:16.910673+00:00",
+    "reviewed_at": "2026-12-23T08:00:16.910673+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -12200,6 +12476,19 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "ee17597a-6f98-45db-a582-72c5e5a40dc6",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": null,
+    "item_id": "8b11a951f6a8",
+    "payload": {
+      "year": 1982
+    },
+    "created_at": "2026-12-23T07:57:36.750805+00:00",
+    "reviewed_at": "2026-12-23T07:57:36.750805+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "ee3dd30e-a33a-429b-adf2-c3eaa5c7d406",
     "type": "fact",
     "coleccion": "chubut",
@@ -12333,6 +12622,35 @@
     },
     "created_at": "2026-12-23T07:16:49.794343+00:00",
     "reviewed_at": "2026-12-23T07:16:49.794343+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "f0905f34-c0af-42c6-aafa-bb4fc117674b",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": null,
+    "item_id": "d0b6fde75e82",
+    "payload": {
+      "year": 1995
+    },
+    "created_at": "2026-12-23T07:57:36.750805+00:00",
+    "reviewed_at": "2026-12-23T07:57:36.750805+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "f0998757-b882-473f-829f-cb407c826681",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1975,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "El Regional, 14/09/1975, p. 1: https://amgueddfa.org/prensa/el-regional/1975-09-14/#a5",
+      "lote": "3a3556de-3d75-4f21-8db9-df4ac8c6b5a0",
+      "value": "Salón de la Sociedad Española, Gaiman"
+    },
+    "created_at": "2026-12-23T08:49:07.855733+00:00",
+    "reviewed_at": "2026-12-23T08:49:07.855733+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -12518,6 +12836,22 @@
     },
     "created_at": "2026-11-20T10:11:33.301197+00:00",
     "reviewed_at": "2026-11-20T10:11:33.301197+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "f4cca4d9-b91c-4c2c-a3df-17730033e1a1",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1975,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "El Regional, 14/09/1975, p. 1: https://amgueddfa.org/prensa/el-regional/1975-09-14/#a5",
+      "lote": "3a3556de-3d75-4f21-8db9-df4ac8c6b5a0",
+      "value": "1975-09-13"
+    },
+    "created_at": "2026-12-23T08:49:07.855733+00:00",
+    "reviewed_at": "2026-12-23T08:49:07.855733+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -12978,6 +13312,19 @@
     "created_at": "2026-11-16T18:31:17.630618+00:00",
     "reviewed_at": "2026-11-16T18:31:17.630618+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "fdb6e77f-b15e-45bf-bd3b-5ebff444eb3a",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": null,
+    "item_id": "51b0508afaeb",
+    "payload": {
+      "year": 1982
+    },
+    "created_at": "2026-12-23T07:57:36.750805+00:00",
+    "reviewed_at": "2026-12-23T07:57:36.750805+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "fead21dc-8b18-4533-abfb-cda71847ba6c",

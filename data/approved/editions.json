@@ -331,6 +331,12 @@
   },
   {
     "coleccion": "chubut",
+    "year": 1982,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "chubut",
     "year": 1983,
     "status": "held",
     "note": null
@@ -524,6 +530,12 @@
   {
     "coleccion": "juventud",
     "year": 1974,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "juventud",
+    "year": 1975,
     "status": "held",
     "note": null
   },

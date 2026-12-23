@@ -139,6 +139,12 @@
   },
   {
     "coleccion": "chubut",
+    "year": 1915,
+    "status": "not_held",
+    "note": null
+  },
+  {
+    "coleccion": "chubut",
     "year": 1917,
     "status": "held",
     "note": null
@@ -319,6 +325,12 @@
   },
   {
     "coleccion": "chubut",
+    "year": 1974,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "chubut",
     "year": 1975,
     "status": "held",
     "note": null
@@ -326,6 +338,12 @@
   {
     "coleccion": "chubut",
     "year": 1977,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "chubut",
+    "year": 1981,
     "status": "held",
     "note": null
   },
@@ -343,6 +361,24 @@
   },
   {
     "coleccion": "chubut",
+    "year": 1984,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "chubut",
+    "year": 1985,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "chubut",
+    "year": 1986,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "chubut",
     "year": 1987,
     "status": "held",
     "note": null
@@ -355,7 +391,43 @@
   },
   {
     "coleccion": "chubut",
+    "year": 1989,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "chubut",
+    "year": 1990,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "chubut",
+    "year": 1991,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "chubut",
+    "year": 1992,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "chubut",
+    "year": 1993,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "chubut",
     "year": 1994,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "chubut",
+    "year": 1995,
     "status": "held",
     "note": null
   },
@@ -374,6 +446,48 @@
   {
     "coleccion": "chubut",
     "year": 1998,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "chubut",
+    "year": 1999,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "chubut",
+    "year": 2000,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "chubut",
+    "year": 2001,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "chubut",
+    "year": 2002,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "chubut",
+    "year": 2003,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "chubut",
+    "year": 2004,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "chubut",
+    "year": 2005,
     "status": "held",
     "note": null
   },
@@ -463,6 +577,12 @@
   },
   {
     "coleccion": "chubut",
+    "year": 2020,
+    "status": "not_held",
+    "note": null
+  },
+  {
+    "coleccion": "chubut",
     "year": 2021,
     "status": "held",
     "note": null
@@ -500,6 +620,24 @@
   {
     "coleccion": "dolavon",
     "year": 1982,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "dolavon",
+    "year": 2013,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "dolavon",
+    "year": 2014,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "dolavon",
+    "year": 2015,
     "status": "held",
     "note": null
   },
@@ -559,7 +697,25 @@
   },
   {
     "coleccion": "juventud",
+    "year": 1985,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "juventud",
     "year": 1997,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "juventud",
+    "year": 2008,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "juventud",
+    "year": 2009,
     "status": "held",
     "note": null
   },
@@ -571,7 +727,19 @@
   },
   {
     "coleccion": "juventud",
+    "year": 2011,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "juventud",
     "year": 2012,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "juventud",
+    "year": 2013,
     "status": "held",
     "note": null
   },
@@ -583,13 +751,49 @@
   },
   {
     "coleccion": "juventud",
+    "year": 2015,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "juventud",
+    "year": 2016,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "juventud",
     "year": 2017,
     "status": "held",
     "note": null
   },
   {
     "coleccion": "juventud",
+    "year": 2018,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "juventud",
     "year": 2019,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "juventud",
+    "year": 2020,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "juventud",
+    "year": 2021,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "juventud",
+    "year": 2022,
     "status": "held",
     "note": null
   },
@@ -602,6 +806,42 @@
   {
     "coleccion": "juventud",
     "year": 2024,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "juventud",
+    "year": 2025,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "juventud",
+    "year": 2026,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "mimosa",
+    "year": 2006,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "mimosa",
+    "year": 2007,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "mimosa",
+    "year": 2008,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "mimosa",
+    "year": 2009,
     "status": "held",
     "note": null
   },
@@ -619,7 +859,31 @@
   },
   {
     "coleccion": "mimosa",
+    "year": 2012,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "mimosa",
+    "year": 2013,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "mimosa",
     "year": 2014,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "mimosa",
+    "year": 2015,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "mimosa",
+    "year": 2016,
     "status": "held",
     "note": null
   },
@@ -660,6 +924,12 @@
     "note": null
   },
   {
+    "coleccion": "mimosa",
+    "year": 2026,
+    "status": "held",
+    "note": null
+  },
+  {
     "coleccion": "trevelin",
     "year": 1922,
     "status": "held",
@@ -680,6 +950,36 @@
   {
     "coleccion": "trevelin",
     "year": 1929,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "trevelin",
+    "year": 1977,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "trevelin",
+    "year": 1978,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "trevelin",
+    "year": 1979,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "trevelin",
+    "year": 1980,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "trevelin",
+    "year": 1981,
     "status": "held",
     "note": null
   },
@@ -721,6 +1021,18 @@
   },
   {
     "coleccion": "trevelin",
+    "year": 2015,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "trevelin",
+    "year": 2016,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "trevelin",
     "year": 2017,
     "status": "held",
     "note": null
@@ -739,6 +1051,12 @@
   },
   {
     "coleccion": "trevelin",
+    "year": 2020,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "trevelin",
     "year": 2021,
     "status": "held",
     "note": null
@@ -746,6 +1064,12 @@
   {
     "coleccion": "trevelin",
     "year": 2022,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "trevelin",
+    "year": 2023,
     "status": "held",
     "note": null
   },

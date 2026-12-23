@@ -257,6 +257,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "04003a75-fef7-4cb6-9723-0ae1aa441129",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2000,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_silla",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "83e7e45e-7117-4385-a1c4-54ca680da382",
+      "value": "Arel Hughes de Sarda («Genesis»)"
+    },
+    "created_at": "2026-12-23T23:09:15.257618+00:00",
+    "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "042ee3c5-9213-4941-921b-29a8be5261bc",
     "type": "tag",
     "coleccion": "chubut",
@@ -548,6 +564,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "0906697e-5ac7-4118-9433-2a9035d5e292",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2020,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "El Chubut, 28/07/2020: https://www.elchubut.com.ar/regionales/2020-7-27-22-16-0-cada-vez-mas-gente-se-suma-al-eisteddfod-de-la-juventud",
+      "lote": "97b91e44-b434-4c93-a383-f82534fb4a60",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:27.893986+00:00",
+    "reviewed_at": "2026-12-23T23:09:27.893986+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "0980cab0-5128-48c1-91b2-91309f9da6af",
     "type": "tag",
     "coleccion": "chubut",
@@ -560,6 +592,22 @@
     },
     "created_at": "2026-11-14T13:19:56.87413+00:00",
     "reviewed_at": "2026-11-14T13:20:53.581281+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "099ee28f-dbed-40c1-9162-45b2273957e7",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2005,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_silla",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "83e7e45e-7117-4385-a1c4-54ca680da382",
+      "value": "Geraint ap Iorwerth Edmunds, de Trelew («Drysau»)"
+    },
+    "created_at": "2026-12-23T23:09:15.257618+00:00",
+    "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -796,6 +844,38 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "0f8d6e64-0ed1-41b8-b1fc-8c04e5532995",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2009,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Video de la edición: https://www.youtube.com/watch?v=635iuFItKz0",
+      "lote": "a77de3b3-bc56-451c-8421-2b8f20f2f4cb",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:18.708623+00:00",
+    "reviewed_at": "2026-12-23T23:09:18.708623+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "1039d3a7-3c5a-4576-b2c3-f972d8f071d5",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1980,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Programa 1981, «quinto festival» (archivo): https://amgueddfa.org/item/70b831ac879e/",
+      "lote": "80f569af-d582-4d08-9d07-019ad85ec7f9",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:31.761121+00:00",
+    "reviewed_at": "2026-12-23T23:09:31.761121+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "104336ce-951f-46de-be3d-646c2472bd9a",
     "type": "fact",
     "coleccion": "chubut",
@@ -850,6 +930,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "116a59b7-d7a9-4059-98f8-ea2c41de9b96",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2025,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Video de la edición: https://www.youtube.com/watch?v=3S0M-B2-y_Y",
+      "lote": "a77de3b3-bc56-451c-8421-2b8f20f2f4cb",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:18.708623+00:00",
+    "reviewed_at": "2026-12-23T23:09:18.708623+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "118a4bd9-7117-4078-ba08-0462c3c9d821",
     "type": "tag",
     "coleccion": "mimosa",
@@ -860,6 +956,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "11906688-e6db-45a7-833d-54a216e697a2",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2018,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Video de la edición: https://www.youtube.com/watch?v=0zlXthDdZE0",
+      "lote": "a77de3b3-bc56-451c-8421-2b8f20f2f4cb",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:18.708623+00:00",
+    "reviewed_at": "2026-12-23T23:09:18.708623+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -892,6 +1004,22 @@
     },
     "created_at": "2026-11-17T11:06:25.263276+00:00",
     "reviewed_at": "2026-11-17T11:06:25.263276+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "12a858d6-6e74-4769-a856-d446a9d2f702",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2015,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Video de la edición: https://www.youtube.com/watch?v=i0hGvhSvPl0",
+      "lote": "4dc44274-842e-420c-bc7a-adc735df48b1",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:20.332024+00:00",
+    "reviewed_at": "2026-12-23T23:09:20.332024+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -1192,6 +1320,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "18ee809e-b725-4555-986f-9ee912e90fbb",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2002,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_silla",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "83e7e45e-7117-4385-a1c4-54ca680da382",
+      "value": "Andrea Parry, de Gales («Gorwelion»)"
+    },
+    "created_at": "2026-12-23T23:09:15.257618+00:00",
+    "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "18f3ab4a-0b13-454c-880d-fdead46329f5",
     "type": "fact",
     "coleccion": "gaiman",
@@ -1282,6 +1426,22 @@
     },
     "created_at": "2026-11-14T14:09:32.072233+00:00",
     "reviewed_at": "2026-11-14T14:09:32.072233+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "19b22b3e-9409-499f-b495-2d32a274f9f5",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2001,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_silla",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "83e7e45e-7117-4385-a1c4-54ca680da382",
+      "value": "Mónica Jones de Jones («Breuddwydion Rhydd»)"
+    },
+    "created_at": "2026-12-23T23:09:15.257618+00:00",
+    "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -1581,6 +1741,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "1fc73886-21f0-4f29-a0a7-701bcfa52c94",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1986,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_silla",
+      "fuente": "Autores Chubutenses (UNPSJB): https://autoreschubutenses.dztw.unp.edu.ar/index.php/koha-sistema/13555",
+      "lote": "0d693f85-7281-4767-b642-56aa761094a6",
+      "value": "Osian Hughes"
+    },
+    "created_at": "2026-12-23T23:09:26.239846+00:00",
+    "reviewed_at": "2026-12-23T23:09:26.239846+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "1fe5b30a-0334-4de6-8a8e-09189917cc0f",
     "type": "tag",
     "coleccion": "chubut",
@@ -1593,6 +1769,22 @@
     },
     "created_at": "2026-11-13T22:38:11.065475+00:00",
     "reviewed_at": "2026-11-13T22:52:10.61773+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "1ff2014a-b7b9-463a-8e25-742d7641e170",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2026,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Video de la edición: https://www.youtube.com/watch?v=aA7Tz6toNwY",
+      "lote": "4dc44274-842e-420c-bc7a-adc735df48b1",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:20.332024+00:00",
+    "reviewed_at": "2026-12-23T23:09:20.332024+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -1859,6 +2051,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "241e179a-50c5-4c75-8afc-41a0df462741",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2015,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Video de la edición: https://www.youtube.com/watch?v=4TUuxcp6xnY",
+      "lote": "a77de3b3-bc56-451c-8421-2b8f20f2f4cb",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:18.708623+00:00",
+    "reviewed_at": "2026-12-23T23:09:18.708623+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "243622a9-6f6f-4b5c-a504-323990543ece",
     "type": "fact",
     "coleccion": "chubut",
@@ -1914,6 +2122,38 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "24efa95e-5b1c-45a5-ae93-9fa19266f889",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2016,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Video de la edición: https://www.youtube.com/watch?v=74d_TV01boE",
+      "lote": "31d4acef-63e5-4918-8f98-e0d0081a53bd",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:24.621013+00:00",
+    "reviewed_at": "2026-12-23T23:09:24.621013+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "25bfb1ed-d488-4160-8c6d-84a61ab34c52",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1989,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_silla",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "83e7e45e-7117-4385-a1c4-54ca680da382",
+      "value": "Cathrin Williams, de Gales"
+    },
+    "created_at": "2026-12-23T23:09:15.257618+00:00",
+    "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -2058,6 +2298,22 @@
     "created_at": "2026-12-04T15:57:14.289303+00:00",
     "reviewed_at": "2026-12-04T15:57:14.289303+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "27b67059-e654-4f61-bdc8-7f9f9877cbb0",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2020,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Chubut, 30/05/2021: https://www.elchubut.com.ar/regionales/2021-5-29-22-56-0-el-eisteddfod-de-trevelin-se-realizara-en-la-capilla-bethel-el-19-y-20-de-noviembre",
+      "lote": "31d4acef-63e5-4918-8f98-e0d0081a53bd",
+      "value": "Se hizo en noviembre, al aire libre y con una carpa, de manera presencial y por Zoom."
+    },
+    "created_at": "2026-12-23T23:09:24.621013+00:00",
+    "reviewed_at": "2026-12-23T23:09:24.621013+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "27ec683a-6210-495c-9af8-291ffaea70b7",
@@ -2513,6 +2769,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "2f8a7fec-7b2d-4b3a-b440-bcbdce174041",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2004,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_corona",
+      "fuente": "Autores Chubutenses (UNPSJB): https://autoreschubutenses.dztw.unp.edu.ar/index.php/koha-sistema/10141",
+      "lote": "83e7e45e-7117-4385-a1c4-54ca680da382",
+      "value": "Sergio Pravaz"
+    },
+    "created_at": "2026-12-23T23:09:15.257618+00:00",
+    "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "2fb67df9-6d2e-4404-8104-2fa9d38d9806",
     "type": "tag",
     "coleccion": "chubut",
@@ -2621,6 +2893,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "33451457-ac7a-4e69-9418-55bce5368e64",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2015,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Video de la edición: https://www.youtube.com/watch?v=0sy72D5BsDc",
+      "lote": "31d4acef-63e5-4918-8f98-e0d0081a53bd",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:24.621013+00:00",
+    "reviewed_at": "2026-12-23T23:09:24.621013+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "33689ed0-4825-4d55-a983-72883f4d8232",
     "type": "fact",
     "coleccion": "chubut",
@@ -2634,6 +2922,22 @@
     },
     "created_at": "2026-11-26T13:29:05.773718+00:00",
     "reviewed_at": "2026-11-26T13:29:05.773718+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "3380ba0d-ce20-437b-bc33-297de3ddf2f4",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1974,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "El Regional, 27/10/1974, p. 6: https://amgueddfa.org/prensa/el-regional/1974-10-27/#p6",
+      "lote": "83e7e45e-7117-4385-a1c4-54ca680da382",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:15.257618+00:00",
+    "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -2663,6 +2967,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "3518f06b-e382-4dc4-ac03-7be2a2672717",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1999,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "83e7e45e-7117-4385-a1c4-54ca680da382",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:15.257618+00:00",
+    "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -3138,6 +3458,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "3db7df94-815f-4d71-91c8-0ddbf60e2126",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2008,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Video de la edición: https://www.youtube.com/watch?v=S3_BRz2VAdQ",
+      "lote": "a77de3b3-bc56-451c-8421-2b8f20f2f4cb",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:18.708623+00:00",
+    "reviewed_at": "2026-12-23T23:09:18.708623+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "3dc697ce-2df9-4f08-ab49-3f55ac4ff728",
     "type": "tag",
     "coleccion": "chubut",
@@ -3148,6 +3484,22 @@
     },
     "created_at": "2026-11-22T18:54:16.325172+00:00",
     "reviewed_at": "2026-11-22T18:54:16.325172+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "3e8e7332-902a-4aa5-a1b6-eebcd2af406e",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2016,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Video de la edición: https://www.youtube.com/watch?v=epw6tVBIM44",
+      "lote": "a77de3b3-bc56-451c-8421-2b8f20f2f4cb",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:18.708623+00:00",
+    "reviewed_at": "2026-12-23T23:09:18.708623+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -3176,6 +3528,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "40371a0d-2268-424a-be0b-7d942a12c4ed",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1981,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_corona",
+      "fuente": "Autores Chubutenses (UNPSJB): https://autoreschubutenses.dztw.unp.edu.ar/index.php/koha-sistema/20436",
+      "lote": "83e7e45e-7117-4385-a1c4-54ca680da382",
+      "value": "María Julia Alemán de Brand"
+    },
+    "created_at": "2026-12-23T23:09:15.257618+00:00",
+    "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -3381,6 +3749,38 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "450b9283-d894-40a5-8154-b84429369da7",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2006,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Blog del Eisteddfod Mimosa Porth Madryn: http://eisteddfodmimosamadryn.blogspot.com/",
+      "lote": "4dc44274-842e-420c-bc7a-adc735df48b1",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:20.332024+00:00",
+    "reviewed_at": "2026-12-23T23:09:20.332024+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "458325a8-0313-444f-8c84-25e14a5e94f6",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2009,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Video de la edición: https://www.youtube.com/watch?v=4CNnMGGqBMo",
+      "lote": "4dc44274-842e-420c-bc7a-adc735df48b1",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:20.332024+00:00",
+    "reviewed_at": "2026-12-23T23:09:20.332024+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "45a95e11-ace1-4bb9-9149-356cd3d4e80b",
     "type": "fact",
     "coleccion": "chubut",
@@ -3556,6 +3956,22 @@
     },
     "created_at": "2026-12-23T12:05:22.360468+00:00",
     "reviewed_at": "2026-12-23T12:05:22.360468+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "499d3930-98cf-4761-8dbb-08250715b835",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1993,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "83e7e45e-7117-4385-a1c4-54ca680da382",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:15.257618+00:00",
+    "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -3743,6 +4159,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "4e0f8db9-0880-4511-bc2b-e8f2ff8ab5ae",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2021,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Video de la edición: https://www.youtube.com/watch?v=jcMm5v_I0hI",
+      "lote": "a77de3b3-bc56-451c-8421-2b8f20f2f4cb",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:18.708623+00:00",
+    "reviewed_at": "2026-12-23T23:09:18.708623+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "4e7aaf5c-aefa-480e-be57-982465867c10",
     "type": "tag",
     "coleccion": "juventud",
@@ -3916,6 +4348,22 @@
     },
     "created_at": "2026-12-23T11:02:11.769927+00:00",
     "reviewed_at": "2026-12-23T11:02:11.769927+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "51c80358-6e2d-4302-94eb-b3baf674cd3a",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2020,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Diario Jornada, 10/10/2020: https://www.diariojornada.com.ar/285135/magazine/el_20_de_octubre_comienza_el_eisteddadre",
+      "lote": "88ed17a2-05e5-4647-aa98-500f670c6b22",
+      "value": "no"
+    },
+    "created_at": "2026-12-23T23:09:33.443736+00:00",
+    "reviewed_at": "2026-12-23T23:09:33.443736+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -4115,6 +4563,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "54c2d8f5-6c3d-4620-8e9a-877b339f045e",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1984,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "0d693f85-7281-4767-b642-56aa761094a6",
+      "value": "Nadie se presentó a la competencia del Sillón."
+    },
+    "created_at": "2026-12-23T23:09:26.239846+00:00",
+    "reviewed_at": "2026-12-23T23:09:26.239846+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "54c553b4-cacb-4e07-b02c-22f9966a73cc",
     "type": "tag",
     "coleccion": "chubut",
@@ -4138,6 +4602,38 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "551f86c5-8c1b-4399-b6dc-0c00abf7c2e0",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2008,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Blog del Eisteddfod Mimosa Porth Madryn: http://eisteddfodmimosamadryn.blogspot.com/",
+      "lote": "4dc44274-842e-420c-bc7a-adc735df48b1",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:20.332024+00:00",
+    "reviewed_at": "2026-12-23T23:09:20.332024+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "5562c592-46b3-4f9f-a3aa-dc47f264648e",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2003,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_silla",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "83e7e45e-7117-4385-a1c4-54ca680da382",
+      "value": "Owen Tudur Jones («Llanw a Thrai»)"
+    },
+    "created_at": "2026-12-23T23:09:15.257618+00:00",
+    "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -4249,6 +4745,22 @@
     },
     "created_at": "2026-11-20T07:03:13.676968+00:00",
     "reviewed_at": "2026-11-20T07:03:13.676968+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "57825cce-af4f-4e4b-9f23-df88e4c34e2d",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1981,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_silla",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "83e7e45e-7117-4385-a1c4-54ca680da382",
+      "value": "Arel Hughes de Sarda («Hyd Lwybrau Patagonia»)"
+    },
+    "created_at": "2026-12-23T23:09:15.257618+00:00",
+    "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -4541,6 +5053,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "5cd27273-7fb8-4531-b398-0f0662a3f56c",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1915,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Y Drafod, 20/10/1916: https://amgueddfa.org/prensa/y-drafod/1916-10-20/#a3",
+      "lote": "88ed17a2-05e5-4647-aa98-500f670c6b22",
+      "value": "no"
+    },
+    "created_at": "2026-12-23T23:09:33.443736+00:00",
+    "reviewed_at": "2026-12-23T23:09:33.443736+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "5cdbc7b1-c402-4fd6-a1e2-e1dff5ddfb05",
     "type": "tag",
     "coleccion": "chubut",
@@ -4670,6 +5198,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "605d28f0-5fbe-4112-9c12-0aa7b82f317a",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2016,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Video de la edición: https://www.youtube.com/watch?v=GoP4xaIB-Js",
+      "lote": "4dc44274-842e-420c-bc7a-adc735df48b1",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:20.332024+00:00",
+    "reviewed_at": "2026-12-23T23:09:20.332024+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -4859,6 +5403,22 @@
     "display_name": "Raúl Horacio Comes"
   },
   {
+    "id": "637af16b-b0d8-4304-bedc-51273d720c0f",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1992,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "83e7e45e-7117-4385-a1c4-54ca680da382",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:15.257618+00:00",
+    "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "63b67200-d14f-48cf-9634-b6d0a9d57c1d",
     "type": "fact",
     "coleccion": "chubut",
@@ -4872,6 +5432,22 @@
     "created_at": "2026-11-16T18:31:17.630618+00:00",
     "reviewed_at": "2026-11-16T18:31:17.630618+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "63fa3c7e-fac1-4fc8-a73f-f502f525b431",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2003,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "83e7e45e-7117-4385-a1c4-54ca680da382",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:15.257618+00:00",
+    "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "64000dbb-6c25-4a5c-991b-185101e8c8a7",
@@ -5338,6 +5914,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "6b237fc9-8fd3-4e8d-9c89-e3918c841529",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2026,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Video de la edición: https://www.youtube.com/watch?v=4qJM60x5ik0",
+      "lote": "a77de3b3-bc56-451c-8421-2b8f20f2f4cb",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:18.708623+00:00",
+    "reviewed_at": "2026-12-23T23:09:18.708623+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "6b339ad6-0c4d-45b5-95e9-3dbb96b76ad5",
     "type": "fact",
     "coleccion": "chubut",
@@ -5432,6 +6024,22 @@
     "created_at": "2026-11-16T18:39:27.894079+00:00",
     "reviewed_at": "2026-11-16T18:39:27.894079+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "6c8e94d6-613c-44d2-932b-d599e6a38ad1",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1981,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Autores Chubutenses (UNPSJB): https://autoreschubutenses.dztw.unp.edu.ar/index.php/koha-sistema/20436",
+      "lote": "31d4acef-63e5-4918-8f98-e0d0081a53bd",
+      "value": "Primer premio de poesía: María Julia Alemán de Brand."
+    },
+    "created_at": "2026-12-23T23:09:24.621013+00:00",
+    "reviewed_at": "2026-12-23T23:09:24.621013+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "6d191152-6e16-4cb5-b993-fc25e0f16511",
@@ -5658,6 +6266,22 @@
     "created_at": "2026-12-21T14:14:29.034269+00:00",
     "reviewed_at": "2026-12-21T14:14:29.034269+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "7034291f-9ee8-4383-acd6-0e201fd9e008",
+    "type": "fact",
+    "coleccion": "dolavon",
+    "year": 2013,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Video de la edición: https://www.youtube.com/watch?v=wZSpbj2tRpc",
+      "lote": "1e3c7902-6cfd-426c-bc6e-dc26811395ff",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:17.098879+00:00",
+    "reviewed_at": "2026-12-23T23:09:17.098879+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "706fca54-39c7-4746-a2fc-fa9abe3a6c71",
@@ -6080,6 +6704,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "75c46c8c-b8b1-4d78-8d89-9a1015c8b2db",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2000,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "83e7e45e-7117-4385-a1c4-54ca680da382",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:15.257618+00:00",
+    "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "75dd9d40-b99a-4e3b-9de2-15cd3e149eba",
     "type": "fact",
     "coleccion": "chubut",
@@ -6326,6 +6966,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "7a5e1a0e-905e-4295-b7b9-fa0989401434",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2013,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Video de la edición: https://www.youtube.com/watch?v=09TJWXmMU4s",
+      "lote": "a77de3b3-bc56-451c-8421-2b8f20f2f4cb",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:18.708623+00:00",
+    "reviewed_at": "2026-12-23T23:09:18.708623+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "7a85e964-f027-402d-ac80-02ec8c78abad",
     "type": "fact",
     "coleccion": "chubut",
@@ -6494,6 +7150,22 @@
     "created_at": "2026-11-16T18:39:27.894079+00:00",
     "reviewed_at": "2026-11-16T18:39:27.894079+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "7d91bb2f-a1fe-4a6b-8e2e-c31338607d9b",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1985,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "0d693f85-7281-4767-b642-56aa761094a6",
+      "value": "Nadie se presentó a la competencia del Sillón."
+    },
+    "created_at": "2026-12-23T23:09:26.239846+00:00",
+    "reviewed_at": "2026-12-23T23:09:26.239846+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "7db1069d-ad34-4247-8a2f-b486f554aa40",
@@ -6817,6 +7489,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "84065456-eadb-4953-8f36-6a8dfcb47d4d",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2004,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "83e7e45e-7117-4385-a1c4-54ca680da382",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:15.257618+00:00",
+    "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "8470453c-a9f4-498a-8ea6-8f1c35f692e6",
     "type": "fact",
     "coleccion": "chubut",
@@ -6843,6 +7531,22 @@
     },
     "created_at": "2026-12-23T08:00:15.164244+00:00",
     "reviewed_at": "2026-12-23T08:00:15.164244+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "84bfc4d4-da41-41b7-81ae-bfd3223537f1",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1979,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Programa 1980, «cuarto festival» (archivo): https://amgueddfa.org/item/96700557b5d4/",
+      "lote": "80f569af-d582-4d08-9d07-019ad85ec7f9",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:31.761121+00:00",
+    "reviewed_at": "2026-12-23T23:09:31.761121+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -7097,6 +7801,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "883d706b-689d-4755-a260-169942046640",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1981,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "83e7e45e-7117-4385-a1c4-54ca680da382",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:15.257618+00:00",
+    "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "887794be-d060-4820-b1cd-4ecd317e79d2",
     "type": "fact",
     "coleccion": "chubut",
@@ -7159,6 +7879,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "894b6f7c-bf97-47b5-82b9-a1bb4eea901c",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1999,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_silla",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "83e7e45e-7117-4385-a1c4-54ca680da382",
+      "value": "Geraint ap Iorwerth Edmunds, de Trelew («Arloesi»)"
+    },
+    "created_at": "2026-12-23T23:09:15.257618+00:00",
+    "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "898e236c-25c5-47c8-8a3b-f93f4542633e",
     "type": "tag",
     "coleccion": "chubut",
@@ -7200,6 +7936,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "8ac32ae5-863f-4197-9005-2d2af850c613",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2013,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Video de la edición: https://www.youtube.com/watch?v=DXL-tXg6OQM",
+      "lote": "4dc44274-842e-420c-bc7a-adc735df48b1",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:20.332024+00:00",
+    "reviewed_at": "2026-12-23T23:09:20.332024+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -7288,6 +8040,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "8db27a6f-ba79-4b4d-8303-12bae40065b3",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2022,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Video de la edición: https://www.youtube.com/watch?v=-K6UuXZTpss",
+      "lote": "a77de3b3-bc56-451c-8421-2b8f20f2f4cb",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:18.708623+00:00",
+    "reviewed_at": "2026-12-23T23:09:18.708623+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "8e0b2bb4-846f-455f-9a94-691b402be002",
     "type": "fact",
     "coleccion": "dolavon",
@@ -7304,6 +8072,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "8e1151c5-ff3a-4585-9141-7eb3c52ecd07",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1985,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "0d693f85-7281-4767-b642-56aa761094a6",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:26.239846+00:00",
+    "reviewed_at": "2026-12-23T23:09:26.239846+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "8e1d45b0-c3b1-4e86-bddc-74ed8a6eaea7",
     "type": "tag",
     "coleccion": "trevelin",
@@ -7314,6 +8098,22 @@
     },
     "created_at": "2026-11-23T10:48:32.65232+00:00",
     "reviewed_at": "2026-11-23T10:48:32.65232+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "8e528297-b018-4553-9a83-555acff29966",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1986,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Autores Chubutenses (UNPSJB): https://autoreschubutenses.dztw.unp.edu.ar/index.php/koha-sistema/13555",
+      "lote": "0d693f85-7281-4767-b642-56aa761094a6",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:26.239846+00:00",
+    "reviewed_at": "2026-12-23T23:09:26.239846+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -7762,6 +8562,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "956139f4-4138-465e-ac24-b47417d99a75",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2012,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Video de las preliminares: https://www.youtube.com/watch?v=2UDcpZyflzc",
+      "lote": "d11a0ce7-7e17-48d0-a8dc-829c95059e2d",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:30.173805+00:00",
+    "reviewed_at": "2026-12-23T23:09:30.173805+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "95897ffa-2b39-438e-b921-6032b5c180fa",
     "type": "fact",
     "coleccion": "chubut",
@@ -7886,6 +8702,22 @@
     "created_at": "2026-12-04T13:35:59.836561+00:00",
     "reviewed_at": "2026-12-04T13:35:59.836561+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "973f5dcc-c385-4f9b-826d-3136eca54084",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2020,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Chubut, 28/07/2020: https://www.elchubut.com.ar/regionales/2020-7-27-22-16-0-cada-vez-mas-gente-se-suma-al-eisteddfod-de-la-juventud",
+      "lote": "97b91e44-b434-4c93-a383-f82534fb4a60",
+      "value": "Se hizo de manera virtual, con videos grabados en casa."
+    },
+    "created_at": "2026-12-23T23:09:27.893986+00:00",
+    "reviewed_at": "2026-12-23T23:09:27.893986+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "977f0a4a-8d30-4907-9e44-7ff07df44708",
@@ -8073,6 +8905,22 @@
     "display_name": "Raúl Horacio Comes"
   },
   {
+    "id": "99e1b1fb-b22b-4372-8d87-50c2028f0a3d",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1993,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_silla",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "83e7e45e-7117-4385-a1c4-54ca680da382",
+      "value": "Geraint ap Iorwerth Edmunds, de Trelew («Gaeaf, Gwanwyn, Haf, Hydref»)"
+    },
+    "created_at": "2026-12-23T23:09:15.257618+00:00",
+    "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "9a287402-03d2-4929-b053-fce58919576a",
     "type": "fact",
     "coleccion": "chubut",
@@ -8180,6 +9028,22 @@
     "created_at": "2026-11-16T18:31:17.630618+00:00",
     "reviewed_at": "2026-11-16T18:31:17.630618+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "9b0c6c08-707a-42a1-9130-a4e71db898ae",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1978,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Autores Chubutenses (UNPSJB): https://autoreschubutenses.dztw.unp.edu.ar/index.php/koha-sistema/20436",
+      "lote": "31d4acef-63e5-4918-8f98-e0d0081a53bd",
+      "value": "Primer premio de poesía: María Julia Alemán de Brand."
+    },
+    "created_at": "2026-12-23T23:09:24.621013+00:00",
+    "reviewed_at": "2026-12-23T23:09:24.621013+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "9bafd122-73f1-413b-839f-863eb12a624e",
@@ -8806,6 +9670,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "a48873e2-780c-43ee-8ce0-be6c1df24e2a",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1990,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_silla",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "83e7e45e-7117-4385-a1c4-54ca680da382",
+      "value": "Ieuan Jones, de Gales"
+    },
+    "created_at": "2026-12-23T23:09:15.257618+00:00",
+    "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "a4af538b-638b-4512-9b5e-6ddec157ce44",
     "type": "fact",
     "coleccion": "chubut",
@@ -8835,6 +9715,22 @@
     },
     "created_at": "2026-12-22T15:51:35.758426+00:00",
     "reviewed_at": "2026-12-22T15:51:35.758426+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "a518ccd2-a6b7-4392-9fc5-37e9a21c4d38",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1991,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_corona",
+      "fuente": "Autores Chubutenses (UNPSJB): https://autoreschubutenses.dztw.unp.edu.ar/index.php/koha-sistema/214",
+      "lote": "83e7e45e-7117-4385-a1c4-54ca680da382",
+      "value": "Carlos Dante Ferrari"
+    },
+    "created_at": "2026-12-23T23:09:15.257618+00:00",
+    "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -8927,6 +9823,22 @@
     },
     "created_at": "2026-11-14T14:09:51.824539+00:00",
     "reviewed_at": "2026-11-14T14:09:51.824539+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "a69f145f-6579-471e-9ea5-edd991f08ef4",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1990,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "83e7e45e-7117-4385-a1c4-54ca680da382",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:15.257618+00:00",
+    "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -9051,6 +9963,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "a8a9655d-8f64-4d3e-acd3-a7e27f955279",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1981,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Autores Chubutenses (UNPSJB): https://autoreschubutenses.dztw.unp.edu.ar/index.php/koha-sistema/20436",
+      "lote": "31d4acef-63e5-4918-8f98-e0d0081a53bd",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:24.621013+00:00",
+    "reviewed_at": "2026-12-23T23:09:24.621013+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "a926c6a7-b50d-4dad-a1f3-6a5f29e29d5b",
     "type": "tag",
     "coleccion": "chubut",
@@ -9136,6 +10064,22 @@
     "created_at": "2026-12-19T10:56:40.39815+00:00",
     "reviewed_at": "2026-12-19T10:56:40.39815+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "a9f08909-d9ff-495c-8de6-1318044b7f1c",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1989,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "83e7e45e-7117-4385-a1c4-54ca680da382",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:15.257618+00:00",
+    "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "a9f1cb8f-ddb7-4342-b1c8-ed8dbe6e34b4",
@@ -9321,6 +10265,22 @@
     },
     "created_at": "2026-12-05T11:53:52.56781+00:00",
     "reviewed_at": "2026-12-05T11:53:52.56781+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "ae0f5aed-d953-46e5-b0c7-8e5a7157c79f",
+    "type": "fact",
+    "coleccion": "dolavon",
+    "year": 2015,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Video de la edición: https://www.youtube.com/watch?v=QLCG9QuitNI",
+      "lote": "1e3c7902-6cfd-426c-bc6e-dc26811395ff",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:17.098879+00:00",
+    "reviewed_at": "2026-12-23T23:09:17.098879+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -9588,6 +10548,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "b4bcc642-7e3d-404a-9869-a14ef4e3ce6f",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2005,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "83e7e45e-7117-4385-a1c4-54ca680da382",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:15.257618+00:00",
+    "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "b4e4b437-68d9-4efd-b58b-24b56ecf020b",
     "type": "fact",
     "coleccion": "chubut",
@@ -9620,6 +10596,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "b5ab7a26-7143-45db-8d33-3b8e8ca736e4",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2020,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "El Chubut, 30/05/2021: https://www.elchubut.com.ar/regionales/2021-5-29-22-56-0-el-eisteddfod-de-trevelin-se-realizara-en-la-capilla-bethel-el-19-y-20-de-noviembre",
+      "lote": "31d4acef-63e5-4918-8f98-e0d0081a53bd",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:24.621013+00:00",
+    "reviewed_at": "2026-12-23T23:09:24.621013+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "b5ef35ce-4123-4cc9-8402-35b4a7aa92bc",
     "type": "fact",
     "coleccion": "chubut",
@@ -9633,6 +10625,22 @@
     },
     "created_at": "2026-12-22T15:28:11.636772+00:00",
     "reviewed_at": "2026-12-22T15:28:11.636772+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "b63784e8-c2a8-4403-a88d-2ff393938f58",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1995,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_silla",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "83e7e45e-7117-4385-a1c4-54ca680da382",
+      "value": "R. J. H. Griffiths (Machraeth), de Gales («Breuddwyd dan Groes y De»)"
+    },
+    "created_at": "2026-12-23T23:09:15.257618+00:00",
+    "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -10270,6 +11278,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "c00604eb-86a4-4207-87a6-739038d7d6f9",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2011,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Video de la edición: https://www.youtube.com/watch?v=Uwl7oj96CXs",
+      "lote": "a77de3b3-bc56-451c-8421-2b8f20f2f4cb",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:18.708623+00:00",
+    "reviewed_at": "2026-12-23T23:09:18.708623+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "c028b0dc-7dc5-4998-ad8d-3ed89b80c019",
     "type": "tag",
     "coleccion": "chubut",
@@ -10437,6 +11461,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "c1d4214d-552b-4127-9bef-98ce07b7e71e",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1978,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Autores Chubutenses (UNPSJB): https://autoreschubutenses.dztw.unp.edu.ar/index.php/koha-sistema/20436",
+      "lote": "31d4acef-63e5-4918-8f98-e0d0081a53bd",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:24.621013+00:00",
+    "reviewed_at": "2026-12-23T23:09:24.621013+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "c1da30e5-1cbd-48dc-aed3-7934bf9eb763",
     "type": "fact",
     "coleccion": "chubut",
@@ -10526,6 +11566,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "c341a7b2-860a-4331-9d1d-20b818d466a0",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1915,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drafod, 20/10/1916: https://amgueddfa.org/prensa/y-drafod/1916-10-20/#a3",
+      "lote": "88ed17a2-05e5-4647-aa98-500f670c6b22",
+      "value": "El Eisteddfod del Jubileo se anunció para el 21 y 22 de octubre y se postergó al 16 y 17 de diciembre de 1915. En octubre de 1916 «Y Drafod» escribió que hacía casi tres años que no se lograba hacer el Eisteddfod."
+    },
+    "created_at": "2026-12-23T23:09:33.443736+00:00",
+    "reviewed_at": "2026-12-23T23:09:33.443736+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "c34f3dc8-5f99-42fb-9307-9c877cad2c93",
     "type": "fact",
     "coleccion": "chubut",
@@ -10598,6 +11654,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "c3fab9f4-35f4-41f8-86fe-9ef45e560a15",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2023,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Video de la coronación: https://www.youtube.com/watch?v=u_J8gmi7cF4",
+      "lote": "31d4acef-63e5-4918-8f98-e0d0081a53bd",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:24.621013+00:00",
+    "reviewed_at": "2026-12-23T23:09:24.621013+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -10734,6 +11806,22 @@
     },
     "created_at": "2026-11-14T14:09:46.600195+00:00",
     "reviewed_at": "2026-11-14T14:09:46.600195+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "c4d89441-438c-4942-8c43-aa534cd33be2",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2007,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Blog del Eisteddfod Mimosa Porth Madryn: http://eisteddfodmimosamadryn.blogspot.com/",
+      "lote": "4dc44274-842e-420c-bc7a-adc735df48b1",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:20.332024+00:00",
+    "reviewed_at": "2026-12-23T23:09:20.332024+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -10903,6 +11991,22 @@
     "created_at": "2026-12-16T10:03:14.695894+00:00",
     "reviewed_at": "2026-12-16T11:39:52.898521+00:00",
     "display_name": "Raúl Horacio Comes"
+  },
+  {
+    "id": "c7f4c702-2340-4655-b1a5-012a9a44afa6",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2001,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "83e7e45e-7117-4385-a1c4-54ca680da382",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:15.257618+00:00",
+    "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "c820553e-76cf-49c2-9dfa-f7c234ce9571",
@@ -11111,6 +12215,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "cc8d060d-3cc4-45da-8f98-14a37f6628dd",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1995,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "83e7e45e-7117-4385-a1c4-54ca680da382",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:15.257618+00:00",
+    "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "cce610a1-d1ce-4469-8362-0976cbd7254c",
     "type": "tag",
     "coleccion": "chubut",
@@ -11137,6 +12257,22 @@
     },
     "created_at": "2026-11-14T14:09:05.475305+00:00",
     "reviewed_at": "2026-11-14T14:09:05.475305+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "cde594d0-501d-4db4-b1a7-cc24901457a4",
+    "type": "fact",
+    "coleccion": "dolavon",
+    "year": 2014,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Video de la edición: https://www.youtube.com/watch?v=5U2M2BZWipI",
+      "lote": "1e3c7902-6cfd-426c-bc6e-dc26811395ff",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:17.098879+00:00",
+    "reviewed_at": "2026-12-23T23:09:17.098879+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -11382,6 +12518,22 @@
     },
     "created_at": "2026-12-23T12:05:27.301755+00:00",
     "reviewed_at": "2026-12-23T12:05:27.301755+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "d3cd7c64-cf76-4b2e-b5b1-67bb444ba1dc",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1977,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Programa 2027 (archivo): https://amgueddfa.org/item/01fbd11ce6ce/",
+      "lote": "31d4acef-63e5-4918-8f98-e0d0081a53bd",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:24.621013+00:00",
+    "reviewed_at": "2026-12-23T23:09:24.621013+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -12218,6 +13370,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "e277148e-d308-4c86-8507-d35032b47200",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2002,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "83e7e45e-7117-4385-a1c4-54ca680da382",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:15.257618+00:00",
+    "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "e29cedae-4f3a-45ff-a6f2-f3f6b2d5a4c2",
     "type": "fact",
     "coleccion": "trevelin",
@@ -12500,6 +13668,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "e8096877-0b5b-4c5f-911f-11fce9447275",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1985,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Mario Jones, grupo de Facebook «Recuerdos del valle inferior»: https://www.facebook.com/groups/recuerdosdelvalleinferior/posts/10151910036019920/",
+      "lote": "a77de3b3-bc56-451c-8421-2b8f20f2f4cb",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:18.708623+00:00",
+    "reviewed_at": "2026-12-23T23:09:18.708623+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "e831e09b-545e-49c4-b60c-da5863feedd7",
     "type": "tag",
     "coleccion": "chubut",
@@ -12664,6 +13848,22 @@
     "created_at": "2026-12-04T10:23:32.881181+00:00",
     "reviewed_at": "2026-12-04T10:23:32.881181+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "eb394655-c952-416f-88af-c0c714016905",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1991,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "83e7e45e-7117-4385-a1c4-54ca680da382",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:15.257618+00:00",
+    "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "ebbb91b0-8720-483f-90e9-c8b14977f067",
@@ -13064,6 +14264,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "f35daeaa-efb0-4b8c-abb0-ea19c935410d",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1992,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_silla",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "83e7e45e-7117-4385-a1c4-54ca680da382",
+      "value": "Arel Hughes de Sarda («Y Dyffryn»)"
+    },
+    "created_at": "2026-12-23T23:09:15.257618+00:00",
+    "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "f3843024-0d6f-4e1e-8c99-2b39bb008d98",
     "type": "fact",
     "coleccion": "chubut",
@@ -13168,6 +14384,38 @@
     },
     "created_at": "2026-11-20T10:11:33.301197+00:00",
     "reviewed_at": "2026-11-20T10:11:33.301197+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "f5bf689b-663e-4c4f-a24e-a2a19fc87404",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1991,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_silla",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "83e7e45e-7117-4385-a1c4-54ca680da382",
+      "value": "Eryl MacDonald de Hughes («Dychymyg»)"
+    },
+    "created_at": "2026-12-23T23:09:15.257618+00:00",
+    "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "f5bfaf1e-fe24-4930-aa7f-0775416c65c5",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2021,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Chubut, 20/09/2021: https://www.elchubut.com.ar/regionales/2021-9-20-18-15-0-se-presento-el-eisteddfod-de-la-juventud-que-este-ano-reunio-a-mas-de-1-500-participantes-de-todo-chubut",
+      "lote": "a77de3b3-bc56-451c-8421-2b8f20f2f4cb",
+      "value": "Se hizo de manera virtual."
+    },
+    "created_at": "2026-12-23T23:09:18.708623+00:00",
+    "reviewed_at": "2026-12-23T23:09:18.708623+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -13586,6 +14834,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "fd94b029-bf73-41e9-8312-d713b7daba6f",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2004,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_silla",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "83e7e45e-7117-4385-a1c4-54ca680da382",
+      "value": "Nia Môn, de Gales («Llwybrau»)"
+    },
+    "created_at": "2026-12-23T23:09:15.257618+00:00",
+    "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "fdb6e77f-b15e-45bf-bd3b-5ebff444eb3a",
     "type": "tag",
     "coleccion": "chubut",
@@ -13596,6 +14860,22 @@
     },
     "created_at": "2026-12-23T07:57:36.750805+00:00",
     "reviewed_at": "2026-12-23T07:57:36.750805+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "fdbd6ff9-4a13-4591-871b-3d1f45a1fa52",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1984,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "0d693f85-7281-4767-b642-56aa761094a6",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:09:26.239846+00:00",
+    "reviewed_at": "2026-12-23T23:09:26.239846+00:00",
     "display_name": "Kevin Roberts"
   },
   {

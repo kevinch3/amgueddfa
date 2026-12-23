@@ -825,7 +825,7 @@ describe('static build', () => {
 
   it('a held edition with nothing archived says so, instead of asking whether it was held', () => {
     const status = new Map((editionsData as { coleccion: string; year: number; status: string }[]).map((e) => [`${e.coleccion}:${e.year}`, e.status]));
-    const listed = [...catalog, ...referencias()];
+    const listed = [...placed, ...referencias()];
     const heldEmpty = [...status].filter(([k, s]) => s === 'held' && !listed.some((i) => `${i.coleccion}:${i.fecha.year}` === k) && !(approved as any[]).some((c) => c.type === 'upload' && `${c.coleccion}:${c.year}` === k));
     expect(heldEmpty.length).toBeGreaterThan(0);
     for (const [k] of heldEmpty) {

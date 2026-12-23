@@ -2,6 +2,7 @@ import { FAMILIAS } from '../lib/colecciones';
 import { VISTAS } from '../lib/lugares';
 import { isPublic } from '../lib/visibilidad';
 import approvedRaw from '../../data/approved/contributions.json';
+import { anos, paginaDeAno } from '../lib/anos';
 import { editionItems, festivals, items, yearRange } from '../lib/catalog';
 import { forEdition, type Contribution } from '../lib/contrib';
 import { siteSources } from '../lib/fuentes-site';
@@ -31,6 +32,8 @@ export async function GET(): Promise<Response> {
     for (let y = first; y <= last; y++) if (hasSomething(f.slug, y)) pages.push(`${f.slug}/${y}/`);
   }
   for (const fam of FAMILIAS) pages.push(`${fam}/`);
+  // The album's year pages: the years with several eisteddfodau.
+  for (const a of anos().filter(paginaDeAno)) pages.push(`eisteddfod/${a.year}/`);
   // Articles, once some is published (the empty index stays out of search results).
   const arts = await articulos();
   if (arts.length) pages.push('articulos/', ...arts.map((g) => `articulos/${g.slug}/`));

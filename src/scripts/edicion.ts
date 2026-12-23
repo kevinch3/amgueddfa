@@ -2,9 +2,8 @@ import staticEditions from '../../data/approved/editions.json';
 import { approvedForEdition, factDisplay, factInOriginal, forEdition, mergeApproved, ownPending, pendingView, sortFacts, type Contribution } from '../lib/contrib';
 import { contentLang, t, tAround } from '../lib/i18n';
 import { sourceNode } from './fuente-ref';
-import { stateLabel } from '../lib/site';
 import { liveQuery } from '../lib/live';
-import { raiseStates, refreshStates } from './states';
+import { raiseStates, refreshStates, relabel } from './states';
 import { url } from '../lib/paths';
 import { getClient } from '../lib/supabase';
 import type { EditionState } from '../lib/types';
@@ -250,62 +249,28 @@ async function hydrateEdition(): Promise<void> {
   await renderDrafts(coleccion, year, { hechos, recuerdos, aportes });
 }
 
-/** Raise grid cells, timeline rows and the edition badge to what approved uploads say (never lowers). */
+/** Raise timeline rows and the edition badge to what approved uploads say (never lowers). */
 export const applyUploadStates = raiseStates;
 
-/**
- * Mark editions that never happened (editions.status = not_held) on grids, timelines
- * and the edition badge; ones known to have happened but with nothing archived say
- * so instead of asking "¿Se realizó?".
- */
+/** Say on timelines and the edition badge whether each edition took place, once somebody has said (editions.status). */
 export function applyEditionStatus(root: ParentNode, rows: EditionRow[]): void {
-  const status = new Map<string, EditionRow['status']>();
-  for (const r of rows) status.set(`${r.coleccion}:${r.year}`, r.status);
-  const label = t('edicion.no_realizada');
-  for (const node of root.querySelectorAll<HTMLElement>('[data-coleccion][data-year][data-state]')) {
-    const { coleccion = '', year = '' } = node.dataset;
-    const s = status.get(`${coleccion}:${year}`);
-    if (s === 'held' && node.dataset.status !== 'held' && node.dataset.status !== 'not_held') {
-      node.dataset.status = 'held';
-      if (node.dataset.state === 'none') setHeldLabel(node, coleccion, year);
-      continue;
-    }
-    if (s !== 'not_held' || node.dataset.status === 'not_held') continue;
-    node.dataset.status = 'not_held';
-    if (node.matches('[data-cell]')) {
-      node.setAttribute('aria-label', t('inicio.celda', { festival: t(`festivales.${coleccion}`), year, estado: label }));
-      node.title = label;
-    } else if (node.classList.contains('badge-state')) {
-      node.classList.add('st-not_held');
-      node.textContent = label;
-    } else {
-      node.classList.add('tl-not_held');
-      const st = node.querySelector('.st');
-      if (st) st.textContent = label;
-    }
+  const status = new Map(rows.map((r) => [`${r.coleccion}:${r.year}`, r.status]));
+  for (const node of root.querySelectorAll<HTMLElement>('[data-coleccion][data-year][data-hizo]')) {
+    const s = status.get(`${node.dataset.coleccion}:${node.dataset.year}`);
+    const next = s === 'held' ? 'si' : s === 'not_held' ? 'no' : null;
+    if (!next || node.dataset.hizo === next) continue;
+    node.dataset.hizo = next;
+    relabel(node);
   }
 }
 
-/** "Se realizó, sin documentos" on a cell, timeline row or badge. */
-function setHeldLabel(node: HTMLElement, coleccion: string, year: string): void {
-  const label = stateLabel('none', 'held');
-  if (node.matches('[data-cell]')) {
-    node.setAttribute('aria-label', t('inicio.celda', { festival: t(`festivales.${coleccion}`), year, estado: label }));
-    node.title = label;
-  } else if (node.classList.contains('badge-state')) node.textContent = label;
-  else {
-    const first = node.querySelector('.st')?.firstChild;
-    if (first?.nodeType === 3) first.textContent = label;
-  }
-}
-
-/** Grids, timelines and the edition badge: catalog-only state (live corrections included) raised by live uploads. */
+/** Timelines and the edition badge: catalog-only state (live corrections included) raised by live uploads. */
 async function overlayUploads(): Promise<void> {
   await refreshStates(document);
 }
 
 async function overlayEditions(): Promise<void> {
-  if (!document.querySelector('[data-coleccion][data-year][data-state]')) return;
+  if (!document.querySelector('[data-coleccion][data-year][data-hizo]')) return;
   const live = await liveQuery<EditionRow[]>((c) => c.from('editions').select('coleccion, year, status'), []);
   // Live rows win over the last export for the same edition; offline, the export alone.
   const merged = new Map<string, EditionRow>();

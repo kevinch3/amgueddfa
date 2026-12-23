@@ -1,0 +1,62 @@
+---
+// One year with every eisteddfod the archive knows about in it. Only years with several have this
+// page: with one, the album opens that edition directly (lib/anos.ts).
+import Base from '../../../layouts/Base.astro';
+import { anoUrl, anos, paginaDeAno, queHay, vista, type EdicionAno } from '../../../lib/anos';
+import { longDate } from '../../../lib/contrib';
+import { contentLang, formatList, locale, t, tAround } from '../../../lib/i18n';
+import { rootUrl, url } from '../../../lib/paths';
+import { absUrl, breadcrumbJsonLd, ldGraph } from '../../../lib/seo';
+
+export function getStaticPaths() {
+  return anos().filter(paginaDeAno).map((a) => ({ params: { ano: String(a.year) } }));
+}
+
+const year = Number(Astro.params.ano);
+const list = anos();
+const i = list.findIndex((a) => a.year === year);
+const ano = list[i];
+const [prev, next] = [list[i - 1], list[i + 1]];
+const punto = locale() === 'zh' ? '。' : '.';
+const lang = contentLang();
+const lugar = tAround('seo.lugar', 'lugar');
+
+/** Whether it took place, with its date when somebody gave one. */
+function cuando(e: EdicionAno): string {
+  if (e.hizo === 'no') return `${t('album.no_se_hizo')}${punto}`;
+  if (!e.fecha) return `${t(`estados.${e.hizo}`)}${punto}`;
+  return t(e.hizo === 'si' ? 'album.hizo_fecha' : e.hizo === 'futura' ? 'album.futura_fecha' : 'album.anunciada', { fecha: longDate(e.fecha) });
+}
+const title = t('album.ano_titulo', { year });
+const description = t('album.ano_descripcion', { year, lista: formatList(ano.ediciones.map((e) => t(`festivales.${e.slug}`))) });
+const image = ano.ediciones.find((e) => e.imagen)?.imagen?.page ?? null;
+const jsonLd = ldGraph(breadcrumbJsonLd([{ name: t('sitio.nombre'), url: absUrl(rootUrl()) }, { name: t('hub.eisteddfod_titulo'), url: absUrl(url('/')) }, { name: String(year) }]));
+---
+<Base title={title} description={description} image={image} jsonLd={jsonLd} current="eisteddfod">
+  <nav class="crumbs" aria-label={t('comun.miga')}>
+    <ol>
+      <li><a href={rootUrl()}>{t('sitio.nombre')}</a></li>
+      <li><a href={url('/')}>{t('hub.eisteddfod_titulo')}</a></li>
+      <li aria-current="page">{year}</li>
+    </ol>
+  </nav>
+  <div class="album ano" data-pagina-ano={year}>
+    <nav class="paso" aria-label={t('album.titulo')}>
+      {prev ? <a class="btn btn-quiet" href={vista(prev)!.href}><span aria-hidden="true">← </span>{prev.year}</a> : <span></span>}
+      {next && <a class="btn btn-quiet" href={vista(next)!.href}>{next.year}<span aria-hidden="true"> →</span></a>}
+    </nav>
+    <h1><span class="sr-only">{title}</span><span aria-hidden="true">{year}</span></h1>
+    {ano.ediciones.map((e) => (
+      <section class="edicion" aria-labelledby={`e-${e.slug}`} data-edicion={e.slug}>
+        {e.imagen && <img src={e.imagen.page} width={e.imagen.width} height={e.imagen.height} alt="" loading="lazy" decoding="async" />}
+        <div>
+          <h2 id={`e-${e.slug}`}>{t(`festivales.${e.slug}`)}</h2>
+          <p>{cuando(e)}{e.lugar && <> {lugar[0]}<span lang={lang}>{e.lugar.replace(/\.$/, '')}</span>{lugar[1]}</>}</p>
+          {(e.hizo !== 'no' || e.hay !== 'datos') && <p>{queHay(e)}</p>}
+          <a class="btn" href={url(`${e.slug}/${year}/`)}>{t(e.hay === 'programa' || e.hay === 'material' ? 'album.ver_todo' : 'album.ver_sabemos')}<span class="sr-only"> {t(`festivales.${e.slug}`)} {year}</span></a>
+        </div>
+      </section>
+    ))}
+    <p><a class="btn btn-quiet" href={`${url('/')}#d${year - (year % 10)}`}>{t('album.volver')}</a></p>
+  </div>
+</Base>

@@ -198,6 +198,7 @@ describe('language helpers', () => {
     expect(formatList(['rhaglen', 'canlyniadau'])).toBe('rhaglen a chanlyniadau');
     expect(formatList(['rhaglen', 'rhagbrofion', 'testunau'])).toBe('rhaglen, rhagbrofion a thestunau');
     expect(formatList(['rhaglen', 'papurau eraill'])).toBe('rhaglen a phapurau eraill');
+    expect(formatList(['Mimosa', 'Trevelin'])).toBe('Mimosa a Threvelin');
     expect(formatList(['rhaglen', 'amodau'])).toBe('rhaglen ac amodau');
     expect(formatList(['rhaglen', 'beirniadaethau'])).toBe('rhaglen a beirniadaethau');
     expect(formatList(['rhaglen'])).toBe('rhaglen');

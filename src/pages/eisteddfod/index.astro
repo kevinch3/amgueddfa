@@ -1,9 +1,12 @@
 ---
+// The archive by year: an album with one card per year (its programa cover), or a large list for the
+// decades with few images. The menus only filter and jump (scripts/album.ts): without them it is all here.
 import Base from '../../layouts/Base.astro';
-import CoverageGrid from '../../components/CoverageGrid.astro';
 import Mount from '../../components/Mount.astro';
 import approvedStatic from '../../../data/approved/contributions.json';
-import { editionState, festivals, firstMaterialYear, items, mostWanted, yearRange } from '../../lib/catalog';
+import { anos, epocas, grupos, vista, type Ano } from '../../lib/anos';
+import { mostWanted } from '../../lib/catalog';
+import { paises } from '../../lib/colecciones';
 import { jsonForScript, type Contribution } from '../../lib/contrib';
 import { latestApproved } from '../../lib/game';
 import { t } from '../../lib/i18n';
@@ -12,35 +15,76 @@ import { HOME_EXTRAS } from '../../lib/features';
 import { siteJsonLd } from '../../lib/seo';
 import { festivalName } from '../../lib/site';
 
-const all = items();
-const fests = festivals();
-const since = Math.min(...fests.map((f) => firstMaterialYear(f.slug) ?? Infinity));
-let complete = 0;
-for (const f of fests) {
-  const [a, b] = yearRange(f.slug);
-  for (let y = a; y <= b; y++) if (editionState(f.slug, y) === 'full') complete++;
-}
+const list = anos();
+const decadas = epocas(list);
+const opciones = grupos(list);
+const first = list[0]?.year;
+/** What each choice of the filter shows for a year; only where it differs from «all». */
+const vistas = (a: Ano) => a.ediciones.length < 2 ? undefined
+  : JSON.stringify(Object.fromEntries(opciones.flatMap((g) => { const v = vista(a, g); return v ? [[g, [v.href, v.texto, v.imagen]]] : []; })));
 const wanted = HOME_EXTRAS ? mostWanted(12) : [];
 // Last export, so the island still has something to show when Supabase is unreachable.
 // The feed never shows payload text, so none is embedded.
 const recent = HOME_EXTRAS ? latestApproved(approvedStatic as Contribution[], [], 10).map((c) => ({ ...c, payload: {} })) : [];
 ---
 <Base title={t('inicio.titulo')} description={t('inicio.lema')} current="eisteddfod" jsonLd={siteJsonLd()}>
-  <section class="intro measure">
-    <h1 class="cartel">{t('inicio.titulo')}</h1>
-    <p class="lead">{t('inicio.lema')}</p>
-    <p><a href={url('objetivos')}>{t('inicio.objetivos')}</a></p>
-    <p class="muted">
-      {t('inicio.contador', { docs: all.length, festivales: fests.length, desde: since })}
-      {' '}{t('inicio.contador_completos', { n: complete })}
-    </p>
-  </section>
+  <div class="album" data-album>
+    <section class="intro">
+      <h1 class="cartel">{t('inicio.titulo')}</h1>
+      <p>{t('inicio.lema')} <a href={url('objetivos')}>{t('inicio.objetivos')}</a></p>
+    </section>
 
-  <section class="section" aria-labelledby="mapa">
-    <h2 id="mapa">{t('inicio.mapa_titulo')}</h2>
-    <p class="muted">{t('inicio.mapa_ayuda')}</p>
-    <CoverageGrid />
-  </section>
+    <h2 id="anos">{t('album.titulo')}</h2>
+    <form class="menus" data-album-menus hidden>
+      <label>{t('album.cual')}
+        <select data-album-grupo autocomplete="off">
+          <option value="">{t('album.todos')}</option>
+          {opciones.map((g) => <option value={g}>{t(`festivales.${g}`)}</option>)}
+        </select>
+      </label>
+      <label>{t('album.epoca')}
+        <select data-album-epoca autocomplete="off">
+          <option value="">{t('album.epoca_elegir')}</option>
+          {decadas.map((d) => <option value={d.from}>{t('album.decada', { from: d.from, to: d.to })}</option>)}
+        </select>
+      </label>
+    </form>
+
+    {decadas.map((d) => (
+      <section class="epoca" aria-labelledby={`d${d.from}`} data-epoca={d.from}>
+        <h3 id={`d${d.from}`} tabindex="-1">{t('album.decada', { from: d.from, to: d.to })}</h3>
+        <ol class={d.tarjetas ? 'tarjetas' : 'lista'} reversed>
+          {d.filas.map((f) => {
+            if (f.tipo === 'vacio') return <li class="vacio" data-vacio>{f.from === f.to ? t('album.vacio_uno', { year: f.from }) : t('album.vacio', { from: f.from, to: f.to })}</li>;
+            const v = vista(f.ano)!;
+            return (
+              <li data-ano={f.ano.year} data-grupos={[...new Set(f.ano.ediciones.map((e) => e.grupo))].join(' ')} data-vistas={vistas(f.ano)}>
+                <a href={v.href}>
+                  {d.tarjetas && (
+                    <span class="marco">
+                      <img src={v.imagen ?? undefined} alt="" loading="lazy" decoding="async" hidden={!v.imagen} />
+                      <span class="sin" hidden={Boolean(v.imagen)}>{v.noSeHizo ? '' : t('album.sin_imagen')}</span>
+                    </span>
+                  )}
+                  <span class="yr">{f.ano.year}</span>
+                  <span class="quien">{v.texto}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    ))}
+
+    <section class="section" aria-labelledby="festivales-t">
+      <h2 id="festivales-t">{t('nav.festivales')}</h2>
+      <ul class="lista festivales">
+        {opciones.map((g) => <li><a href={url(`${g}/`)}>{t(`festivales.${g}`)}</a></li>)}
+        {paises().length > 0 && <li><a href={url('mundo/')}>{t('festivales.mundo')}</a></li>}
+      </ul>
+      {first && <p>{t('festival.antes', { year: first })} <a href={url('contribuir')}>{t('festival.antes_link')}</a></p>}
+    </section>
+  </div>
 
   {HOME_EXTRAS && <section class="section" id="buscados" aria-labelledby="buscados-t">
     <h2 id="buscados-t">{t('inicio.buscados_titulo')}</h2>
@@ -65,7 +109,7 @@ const recent = HOME_EXTRAS ? latestApproved(approvedStatic as Contribution[], []
 </Base>
 
 <script>
-  import '../../scripts/edicion.ts';
+  import '../../scripts/album.ts';
   // "Últimos aportes" is hidden (HOME_EXTRAS in src/lib/features.ts); its script
   // (../scripts/recientes.ts) comes back with it, so nothing is fetched meanwhile.
 </script>

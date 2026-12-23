@@ -1,15 +1,32 @@
 /**
- * Edition coverage on grids, timelines and the edition badge, kept live:
- * final state = max(catalog-only state, live approved uploads). The catalog
+ * Edition states on timelines and the edition badge, kept live:
+ * coverage = max(catalog-only coverage, live approved uploads). The catalog
  * part is baked as data-cat-state and live corrections (live-catalog.ts) may
- * lower or raise it; uploads only ever raise.
+ * lower or raise it; uploads only ever raise. Whether it took place comes from
+ * data-hizo, which the live editions table may answer (edicion.ts). The label is
+ * always written from those marks, so both halves stay true together.
  */
 import { liveQuery } from '../lib/live';
-import { t } from '../lib/i18n';
-import { stateLabel } from '../lib/site';
+import { estadoTexto, type Hay, type Hizo } from '../lib/estado';
 import { revealDecade } from '../lib/timeline';
 import type { EditionState } from '../lib/types';
 import { maxState, uploadStates, type UploadLike } from '../lib/uploads';
+
+/** The label a node's marks stand for: data-hizo, data-state and data-base (what is there besides documents). */
+export function etiqueta(d: { hizo?: string; state?: string; base?: string }): string {
+  const hay: Hay = d.state === 'full' ? 'programa' : d.state === 'some' ? 'material' : ((d.base ?? 'nada') as Hay);
+  return estadoTexto((d.hizo ?? 'sin_confirmar') as Hizo, hay);
+}
+
+/** Write a badge's or a timeline row's label again after one of its marks changed. */
+export function relabel(node: HTMLElement): void {
+  const label = etiqueta(node.dataset);
+  if (node.classList.contains('badge-state')) node.textContent = label;
+  else {
+    const first = node.querySelector('.st')?.firstChild;
+    if (first?.nodeType === 3) first.textContent = label;
+  }
+}
 
 let uploads: Promise<{ states: Map<string, EditionState>; offline: boolean }> | null = null;
 
@@ -22,26 +39,16 @@ export function liveUploadStates() {
   return uploads;
 }
 
-/** Show one state on a cell, timeline row or badge (and the "falta el programa" slot). */
+/** Show one coverage on a timeline row or badge (and the "falta el programa" slot). */
 export function setNodeState(root: ParentNode, node: HTMLElement, next: EditionState): void {
   const { coleccion = '', year = '' } = node.dataset;
   const old = (node.dataset.state ?? 'none') as EditionState;
-  if (next === old || node.dataset.status === 'not_held') return;
+  if (next === old) return;
   node.dataset.state = next;
   revealDecade(node, next);
-  const label = stateLabel(next, node.dataset.status);
-  if (node.matches('[data-cell]')) {
-    node.classList.replace(`st-${old}`, `st-${next}`);
-    node.setAttribute('aria-label', t('inicio.celda', { festival: t(`festivales.${coleccion}`), year, estado: label }));
-    node.title = label;
-  } else if (node.classList.contains('badge-state')) {
-    node.classList.replace(`st-${old}`, `st-${next}`);
-    node.textContent = label;
-  } else {
-    node.classList.replace(`tl-${old}`, `tl-${next}`);
-    const first = node.querySelector('.st')?.firstChild;
-    if (first?.nodeType === 3) first.textContent = label;
-  }
+  const kind = node.classList.contains('badge-state') ? 'st' : 'tl';
+  node.classList.replace(`${kind}-${old}`, `${kind}-${next}`);
+  relabel(node);
   for (const slot of root.querySelectorAll<HTMLElement>(`[data-falta-programa][data-coleccion="${coleccion}"][data-year="${year}"]`)) {
     slot.hidden = next === 'full';
   }

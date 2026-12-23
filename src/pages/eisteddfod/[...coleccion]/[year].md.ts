@@ -9,7 +9,8 @@ import { url } from '../../../lib/paths';
 import { itemHref } from '../../../lib/enlace';
 import { enPrensa, fechaIso, sinTitulo, titular } from '../../../lib/prensa';
 import { absUrl } from '../../../lib/seo';
-import { byTitle, stateLabel } from '../../../lib/site';
+import { fichaEdicion } from '../../../lib/anos';
+import { byTitle } from '../../../lib/site';
 import { transcriptionDoc } from '../../../lib/transcripciones';
 import type { FestivalSlug } from '../../../lib/types';
 
@@ -44,7 +45,7 @@ export const GET: APIRoute = ({ params }) => {
   }));
   const body = editionMarkdown({
     name: fest.name, coleccion: slug, year, url: absUrl(url(`${slug}/${year}/`)), status, estado: state,
-    stateText: stateLabel(state, status), facts, docs, prensa, uploads: forEdition(approved, slug, year, 'upload').length, dataUrl: absUrl(url('datos/ediciones.json', 'es')),
+    stateText: t(`estados.${fichaEdicion(slug, year).hay}`), facts, docs, prensa, uploads: forEdition(approved, slug, year, 'upload').length, dataUrl: absUrl(url('datos/ediciones.json', 'es')),
   });
   return new Response(body, { headers: { 'Content-Type': 'text/markdown; charset=utf-8' } });
 };

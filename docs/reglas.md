@@ -86,7 +86,7 @@ Decisions without a test, and what may be done without asking: `docs/decisiones.
    of its structured data) and `desde`, the earliest year it can have material from
    (the forms use it; 1850 when absent). Its pages go under its group's address
    (`url()` reads the group), and it gets no forwarding pages at old addresses.
-2. Add its name to `festivales` and `festivales_cy` in all 7 files of `src/i18n/`.
+2. Add its name to `festivales` and `festivales_cy` in all 7 files of `src/i18n/` (an Eisteddfod festival also needs `festivales_corto`, its one-word name on the album of years).
 3. Run `npm test` and `python3 -m pytest tests`.
 
 ### A press collection

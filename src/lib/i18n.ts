@@ -235,7 +235,8 @@ function welshAnd(word: string): string {
   if (/^[aeiouwyâêîôûŵŷ]/i.test(word)) return `ac ${word}`;
   const m = /^(c|p|t)(?!h)/i.exec(word);
   if (!m) return `a ${word}`;
-  const h = m[1] === m[1].toUpperCase() ? 'H' : 'h';
+  // "Threvelin", not "THrevelin": a capital only when the word is all capitals.
+  const h = word.length > 1 && word === word.toUpperCase() ? 'H' : 'h';
   return `a ${m[1]}${h}${word.slice(1)}`;
 }
 

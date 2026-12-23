@@ -50,6 +50,7 @@ describe('collection list', () => {
       for (const c of COLECCIONES) {
         expect(m.festivales?.[c.id], `${l} festivales.${c.id}`).toBeTruthy();
         expect(m.festivales_cy?.[c.id], `${l} festivales_cy.${c.id}`).toBeTruthy();
+        if (c.grupo === 'eisteddfod') expect(m.festivales_corto?.[c.id], `${l} festivales_corto.${c.id}`).toBeTruthy();
       }
     }
   });

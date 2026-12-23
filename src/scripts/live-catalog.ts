@@ -11,6 +11,7 @@ import { t } from '../lib/i18n';
 import { url } from '../lib/paths';
 import { affectedStates, changedItems, inScope, type IndexItem, type Scope } from '../lib/placement';
 import { applyTags, type Taggable, type TagLike } from '../lib/tags';
+import { maxState } from '../lib/uploads';
 import { refreshStates } from './states';
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string): HTMLElementTagNameMap[K] {
@@ -143,7 +144,7 @@ export function applyChanges(root: ParentNode, before: IndexItem[], after: Index
   updateItemPage(root, changes);
   for (const [key, state] of affectedStates(changes, after)) {
     const [f, y] = key.split(':');
-    for (const n of root.querySelectorAll<HTMLElement>(`[data-coleccion="${f}"][data-year="${y}"][data-cat-state]`)) n.dataset.catState = state;
+    for (const n of root.querySelectorAll<HTMLElement>(`[data-coleccion="${f}"][data-year="${y}"][data-cat-state]`)) n.dataset.catState = n.dataset.videos ? maxState(state, 'some') : state; // videos are material too
   }
   return changes.length;
 }

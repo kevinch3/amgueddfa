@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import TimelineRow from '../../../components/TimelineRow.astro';
-import { editionCover, editionItems, editionState, festivalPath, festivals, grupoDe, firstMaterialYear, items, thumbUrl, undocumented, yearRange } from '../../../lib/catalog';
+import { editionCover, editionItems, festivalPath, festivals, grupoDe, firstMaterialYear, items, thumbUrl, undocumented, yearRange } from '../../../lib/catalog';
 import { longDate, type Contribution } from '../../../lib/contrib';
 import { festivalSummary, rollOfHonour, type EditionRow } from '../../../lib/festival';
 import { festivalIntro } from '../../../lib/festival-intro';
@@ -13,6 +13,7 @@ import approvedRaw from '../../../../data/approved/contributions.json';
 import editionsStatic from '../../../../data/approved/editions.json';
 import { url, rootUrl } from '../../../lib/paths';
 import { CATEGORY_ORDER, docCount } from '../../../lib/site';
+import { cobertura, fichaEdicion } from '../../../lib/anos';
 import { decades } from '../../../lib/timeline';
 import type { FestivalSlug } from '../../../lib/types';
 
@@ -37,10 +38,10 @@ function row(y: number) {
     thumbs.splice(0, thumbs.length, { src: cover.thumb, title: t('edicion.tapa_alt', { festival: fest.name, year: y }) }, ...rest);
   }
   thumbs.splice(4);
-  return { y, state: editionState(slug, y), n: list.length, thumbs };
+  return { ficha: fichaEdicion(slug, y), n: list.length, thumbs };
 }
 // Newest first; a whole empty decade becomes one collapsed entry.
-const groups = decades(first, last, (y) => undocumented(slug, y))
+const groups = decades(first, last, (y) => undocumented(slug, y) && cobertura(fichaEdicion(slug, y)) === 'none')
   .reverse()
   .map((d) => ({ ...d, rows: [...d.years].reverse().map(row) }));
 const since = firstMaterialYear(slug);
@@ -131,10 +132,10 @@ const jsonLd = ldGraph(
   )}
 
   <h2 class="marca">{t('festival.linea_tiempo')}</h2>
-  <ul class="legend" aria-label={t('inicio.mapa_leyenda')}>
-    <li><span class="swatch st-full"></span>{t('estados.full')}</li>
-    <li><span class="swatch st-some"></span>{t('estados.some')}</li>
-    <li><span class="swatch st-none"></span>{t('estados.none')}</li>
+  <ul class="legend" aria-label={t('estados.leyenda')}>
+    <li><span class="swatch st-full"></span>{t('estados.programa')}</li>
+    <li><span class="swatch st-some"></span>{t('estados.material')}</li>
+    <li><span class="swatch st-none"></span>{t('estados.sin_ver')}</li>
   </ul>
   <ol class="timeline" reversed>
     {groups.map((g) => g.empty ? (
@@ -142,11 +143,11 @@ const jsonLd = ldGraph(
         <details class="decada-vacia" data-decada-vacia>
           <summary>{t('festival.decada_vacia', { from: g.from, to: g.to })}</summary>
           <ol class="decada-filas" reversed>
-            {g.rows.map((r) => <TimelineRow slug={slug} {...r} />)}
+            {g.rows.map((r) => <TimelineRow {...r} />)}
           </ol>
         </details>
       </li>
-    ) : g.rows.map((r) => <TimelineRow slug={slug} {...r} />))}
+    ) : g.rows.map((r) => <TimelineRow {...r} />))}
   </ol>
 </Base>
 

@@ -49,6 +49,9 @@ Design: `docs/superpowers/specs/2026-12-09-prensa-y-mundo-design.md`. Pilot and 
 - **After a batch, link what belongs elsewhere in the museum** (maintainer, 2026-12-22): an article about an Eisteddfod to its
   edition with `python3 -m scripts.prensa.enlazar <title> <issue> <article> <festival>/<year>`; facts for the database are
   shown to the maintainer first (skill `app-data-update`).
+- **Golfo Nuevo** (1914-1915) is read and corrected the same way, from `../.prensa/Golfo_Nuevo`.
+- **A new title** also needs its row in `src/data/prensa-epocas.json` (when it came out, its marks): the press timelines
+  (`src/components/LineaPrensa.astro`) draw the issues held by themselves, but not the years that are missing.
 - A lender's paper copy has no machine text: `--sin-pista`. Its replies are never written
   by the run; the intake step (skill `asset-intake`) turns them into the issue's text file.
 

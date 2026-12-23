@@ -260,6 +260,30 @@
       "fecha_parcial": true
     },
     {
+      "id": "golfo-nuevo",
+      "grupo": "prensa",
+      "forma": "numeros",
+      "carpeta": ".prensa/Golfo_Nuevo",
+      "pais": "AR",
+      "region": "Chubut",
+      "idiomas": [
+        "es"
+      ],
+      "desde": 1914,
+      "tipos": [
+        "prensa"
+      ],
+      "ganadores_publicos": false,
+      "texto_de_videos": false,
+      "derechos_por_defecto": {
+        "licencia": "cc-by-nc-nd",
+        "titular": "Digitalización: IPCSH-CONICET"
+      },
+      "visibilidad_por_defecto": "publico",
+      "abierta": "2026-12-23",
+      "texto_corregido": true
+    },
+    {
       "id": "recortes",
       "grupo": "prensa",
       "forma": "numeros",

@@ -34,6 +34,7 @@ PLATFORMS = {
     "newspapers.library.wales": "Papurau Newydd Cymru",
     "papuraunewydd.llyfrgell.cymru": "Papurau Newydd Cymru",
     "commons.wikimedia.org": "Wikimedia Commons",
+    "repositorio.cenpat-conicet.gob.ar": "Repositorio institucional CENPAT-CONICET",
     "archivospatagonicos.cenpat-conicet.gob.ar": "Archivos patagónicos en red (IPCSH, CENPAT-CONICET)",
 }
 PRE_EXISTING = "(pre-existing in folder; origin not recorded)"

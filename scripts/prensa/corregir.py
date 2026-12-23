@@ -145,7 +145,8 @@ def main(argv=None) -> int:
     ap.add_argument("--ver", action="store_true", help="ask and show every edit, write nothing")
     a = ap.parse_args(argv)
     work = T.work_dir(T.REPO.parent / ".prensa" / "x")
-    comun = comunes(T.TEXTOS / a.coleccion)
+    # A short run prints too few words to tell a name by: El Regional's 255 issues are counted too.
+    comun = comunes(T.TEXTOS / a.coleccion) | comunes(T.TEXTOS / "el-regional")
     for numero in a.numero:
         tf = T.text_file(a.coleccion, numero)
         registro = work / a.coleccion / numero / "correcciones.json"

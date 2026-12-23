@@ -69,4 +69,10 @@ describe('rights', () => {
     expect(licenciaDe(linea)).toBe('cc-by-nc-sa');
     expect(titularDe(linea)).toBe('Fondo Periódico El Regional, familia Thomas');
   });
+
+  it('a CC BY-NC-ND line keeps its no-derivatives term and names who digitised it', () => {
+    const linea = 'CC BY-NC-ND 3.0 · Digitalización: IPCSH-CONICET; ejemplar: Biblioteca Popular Municipal D. F. Sarmiento (Puerto Madryn)';
+    expect(licenciaDe(linea)).toBe('cc-by-nc-nd');
+    expect(titularDe(linea)).toBe('Digitalización: IPCSH-CONICET');
+  });
 });

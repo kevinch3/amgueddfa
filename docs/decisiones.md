@@ -31,6 +31,8 @@ the private map outside this repository. Data rules with tests live in `docs/reg
 
 | Date | Decision | Scope | Source |
 |---|---|---|---|
+| 2026-12-23 | Golfo Nuevo (Puerto Madryn, 1914-1915) is a press title: ten issues, more than 110 years old, so their text is free; the scans keep the repository's CC BY-NC-ND (whole pages, credited, non-commercial). El Progreso (Trelew, 1939-1940) waits for its founder's family to agree | press, rights | maintainer |
+| 2026-12-23 | The press shows which years it covers: one simple strip on the front page of the section and a small one on each title's card; the detailed line (a bar per year, or per month for a short-lived paper) on each title's page. The bars come from the catalog; when a paper came out and the marks are kept in `src/data/prensa-epocas.json` | press, UI | maintainer |
 | 2026-12-22 | The rule on photos of minors does not hold back a historic document: a page of an old newspaper is published whole, its printed photos included | visibility, press | maintainer |
 | 2026-12-22 | El Regional is published in a readable text: worn letters completed when only one reading fits, printing errors corrected; names, figures and the writer's words stay as printed | press, transcription | maintainer |
 | 2026-12-22 | El Regional (Gaiman) is a press title, starting with the four issues of 1969; its scans and transcriptions go out under the source's CC BY-NC-SA, not the site's CC BY-SA | press, rights | maintainer |

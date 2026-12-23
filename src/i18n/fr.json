@@ -88,6 +88,7 @@
     "mundo": "Eisteddfodau dans le monde",
     "y-drafod": "Y Drafod",
     "el-regional": "El Regional",
+    "golfo-nuevo": "Golfo Nuevo",
     "recortes": "Coupures de presse"
   },
   "festivales_cy": {
@@ -101,6 +102,7 @@
     "mundo": "Eisteddfodau'r byd",
     "y-drafod": "Y Drafod",
     "el-regional": "El Regional",
+    "golfo-nuevo": "Golfo Nuevo",
     "recortes": "Toriadau o'r wasg"
   },
   "comun": {
@@ -1366,6 +1368,7 @@
     "descripcion": {
       "y-drafod": "Journal de la colonie galloise du Chubut, fondé en 1891. Voici les numéros de 1913 à 1919 que la Bibliothèque nationale du pays de Galles conserve en ligne.",
       "el-regional": "Journal de Gaiman, fondé par Evan Thomas en 1946 et repris par son fils Donald en 1969 : nouvelles de la basse vallée du Chubut. Numérisé par le Museo Pueblo de Luis, le CENPAT-CONICET et l’Université de la Patagonie.",
+      "golfo-nuevo": "Hebdomadaire de Puerto Madryn, administré par E. García Sainz, à partir de mai 1914 : nouvelles du port et du territoire, télégrammes et annonces. Exemplaires de la Biblioteca Popular Municipal D. F. Sarmiento, numérisés par l'IPCSH-CONICET.",
       "recortes": "Articles sur les eisteddfodau parus dans divers journaux et sites d’information : l’image ou le texte de chaque coupure, avec son journal et sa date."
     },
     "un_numero": "1 numéro",
@@ -1407,6 +1410,28 @@
     "sin_titulo": "Sans titre",
     "sin_texto": "Ce numéro n'a pas encore de texte.",
     "error": "Signaler une erreur",
+    "linea": {
+      "titulo": "Les années que couvre la presse",
+      "intro": "{n} numéros et coupures, dans {anos} des {total} années depuis le débarquement du Mimosa.",
+      "tramos": "Années avec presse : {anos}",
+      "detalle": "Les années que nous avons",
+      "tenemos": "Années avec numéros :",
+      "barra": "Ce que nous avons : plus haut, plus de numéros cette année-là",
+      "barra_mes": "Ce que nous avons : plus haut, plus de numéros ce mois-là",
+      "falta": "Le journal paraissait et il nous manque",
+      "dudoso": "Parution non confirmée",
+      "pedido": "Avez-vous un exemplaire de ceux qui manquent ?",
+      "escribinos": "Écrivez-nous",
+      "hitos": {
+        "desembarco": "Débarquement du Mimosa",
+        "plebiscito": "Plébiscite de Trevelin",
+        "provincia": "Chubut devient province",
+        "malvinas": "Guerre des Malouines",
+        "primer-numero": "Premier numéro",
+        "funda-evan-thomas": "Fondé par Evan Thomas",
+        "retoma-donald-thomas": "Repris par Donald Thomas"
+      }
+    },
     "tabla": "Numéros par année et par mois",
     "buscar": {
       "etiqueta": "Chercher dans le texte de la presse",

@@ -1,0 +1,108 @@
+---
+// Which years the press held covers. Without `coleccion`, the simple strip of the press front page: every
+// paper together. With one, that paper's own line: a bar per year (or month), as tall as the issues held,
+// over the years it came out. Drawn from the catalog on every build; see lib/prensa-linea.ts.
+import { numeros } from '../lib/catalog';
+import { intlLocales, t } from '../lib/i18n';
+import { rootUrl, url } from '../lib/paths';
+import { mesNombre, prensaAbierta } from '../lib/prensa';
+import { DESDE, HITOS, epocasDe, linea, tramos } from '../lib/prensa-linea';
+
+interface Props { coleccion?: string; mini?: boolean }
+const { coleccion, mini = false } = Astro.props;
+const hoy = new Date().getFullYear();
+const locales = intlLocales();
+const total = hoy - DESDE + 1;
+const anosDe = (ids: string[]) => ids.flatMap((id) => numeros(id).map((i) => i.fecha.year!));
+const anos = anosDe(coleccion ? [coleccion] : prensaAbierta().map((c) => c.id)).filter((y) => y >= DESDE);
+const partes = tramos(anos);
+const l = coleccion && !mini ? linea(numeros(coleccion).map((i) => i.numero!), epocasDe(coleccion), hoy) : null;
+const decadas = Array.from({ length: total }, (_, k) => DESDE + k).filter((y) => y % 20 === 0);
+const cuenta = (n: number) => (n === 1 ? t('prensa.un_numero') : t('prensa.n_numeros', { n }));
+const tramo = ([a, b]: [number, number]) => (a === b ? String(a) : `${a}–${b}`);
+---
+{mini && (
+  <div class="lp-tira lp-mini" style={`--n:${total}`} aria-hidden="true">
+    {partes.map(([a, b]) => <i style={`grid-column:${a - DESDE + 1}/${b - DESDE + 2}`}></i>)}
+  </div>
+)}
+{!mini && !coleccion && (
+  <section class="lp" aria-labelledby="lp-titulo">
+    <h2 id="lp-titulo">{t('prensa.linea.titulo')}</h2>
+    <p>{t('prensa.linea.intro', { n: anos.length, anos: new Set(anos).size, total })}</p>
+    <ol class="lp-hitos">
+      {HITOS.map((h) => <li style={`--x:${(((h.ano - DESDE) / total) * 100).toFixed(2)}%`}><strong>{h.ano}</strong> {t(`prensa.linea.hitos.${h.id}`)}</li>)}
+    </ol>
+    <div class="lp-tira" style={`--n:${total}`} role="img" aria-label={t('prensa.linea.tramos', { anos: partes.map(tramo).join(', ') })}>
+      {partes.map((p) => <i style={`grid-column:${p[0] - DESDE + 1}/${p[1] - DESDE + 2}`} title={tramo(p)}></i>)}
+    </div>
+    <div class="lp-eje" style={`--n:${total}`} aria-hidden="true">{decadas.map((y) => <span style={`grid-column:${y - DESDE + 1}/span 10`}>{y}</span>)}</div>
+  </section>
+)}
+{l && (
+  <section class="lp lp-detalle" aria-labelledby="lp-titulo">
+    <h2 id="lp-titulo">{t('prensa.linea.detalle')}</h2>
+    {l.hitos.length > 0 && (
+      <ol class="lp-hitos lp-dos">
+        {l.hitos.map((h) => <li style={`--x:${(((h.col - 1) / l.columnas) * 100).toFixed(2)}%`}><strong>{h.ano}</strong> {t(`prensa.linea.hitos.${h.id}`)}</li>)}
+      </ol>
+    )}
+    <div class:list={['lp-pista', l.bandas.length === 0 && 'lp-baja']} style={`--n:${l.columnas}`} aria-hidden="true">
+      {l.bandas.map((b) => <b class={b.dudoso ? 'lp-dudoso' : undefined} style={`grid-column:${b.col}/${b.fin + 1}`}></b>)}
+      {l.barras.map((b) => (
+        <i style={`grid-column:${b.col};height:${b.alto}%`} title={`${b.mes ? `${mesNombre(b.mes, locales)} ` : ''}${b.ano}: ${cuenta(b.n)}`}>{b.rotulo && b.n > 1 && <span>{b.n}</span>}</i>
+      ))}
+    </div>
+    <div class="lp-eje" style={`--n:${l.columnas}`} aria-hidden="true">{l.marcas.map((m) => <span style={`grid-column:${m.col}`}>{m.mes && m.mes > 1 ? mesNombre(m.mes, locales, true) : m.ano}</span>)}</div>
+    <p class="lp-tramos"><span>{t('prensa.linea.tenemos')}</span> {partes.map((p) => <a href={url(`${coleccion}/${p[0]}/`)}>{tramo(p)}</a>)}</p>
+    <ul class="lp-leyenda">
+      <li><i class="lp-si"></i>{t(l.unidad === 'mes' ? 'prensa.linea.barra_mes' : 'prensa.linea.barra')}</li>
+      {l.bandas.some((b) => !b.dudoso) && <li><i class="lp-falta"></i>{t('prensa.linea.falta')}</li>}
+      {l.bandas.some((b) => b.dudoso) && <li><i class="lp-dudoso"></i>{t('prensa.linea.dudoso')}</li>}
+    </ul>
+    {l.bandas.length > 0 && <p class="lp-pie">{t('prensa.linea.pedido')} <a href={`${rootUrl()}contacto/`}>{t('prensa.linea.escribinos')}</a></p>}
+  </section>
+)}
+<style>
+  .lp { background: var(--paper-hi); border: 1px solid var(--rule); border-top: 3px solid var(--valance); padding: 1.1rem 1.25rem 1rem; margin: 0 0 1.75rem; }
+  .lp h2 { margin: 0 0 0.25rem; font-size: 1.35rem; }
+  .lp > p { margin: 0 0 0.9rem; }
+  .lp-tira, .lp-pista, .lp-eje { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+  .lp-tira { height: 1.1rem; background: var(--shade); }
+  .lp-tira i { background: var(--accent); }
+  .lp-mini { height: 0.5rem; margin: 0.5rem 0 0; }
+  .lp-hitos { list-style: none; position: relative; height: 3rem; margin: 0 0 0.35rem; padding: 0; font: 0.8rem/1.25 var(--sans); color: var(--ink-soft); }
+  .lp-hitos li { position: absolute; left: var(--x); bottom: 0; height: 100%; width: 7rem; padding-left: 0.4rem; border-left: 1px solid var(--edge); }
+  .lp-hitos strong { display: block; color: var(--ink); }
+  .lp-dos { height: 6rem; }
+  .lp-dos li:nth-child(even) { height: 50%; }
+  .lp-eje { font: 0.78rem var(--sans); color: var(--ink-soft); padding-top: 0.2rem; }
+  .lp-eje span { white-space: nowrap; border-left: 1px solid var(--edge); padding-left: 0.25rem; width: 0; }
+  .lp-pista { height: 6.5rem; align-items: end; border-bottom: 1px solid var(--edge); }
+  .lp-detalle .lp-pista { margin-top: 1.4rem; }
+  .lp-dos + .lp-pista { margin-top: 0; }
+  .lp-baja { height: 2.5rem; }
+  .lp-pista > * { grid-row: 1; }
+  .lp-pista b { height: 100%; }
+  .lp-pista b, .lp-falta { background: var(--shade); }
+  .lp-pista .lp-dudoso, .lp-leyenda .lp-dudoso { background: repeating-linear-gradient(135deg, var(--shade) 0 3px, var(--paper-hi) 3px 8px); }
+  .lp-pista i { position: relative; background: var(--accent); margin-right: 1px; border-radius: 2px 2px 0 0; min-width: 2px; min-height: 6px; }
+  .lp-pista i span { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font: 600 0.8rem/1.2 var(--sans); color: var(--ink); }
+  .lp > .lp-tramos { display: flex; flex-wrap: wrap; gap: 0 0.9rem; align-items: baseline; margin: 0.8rem 0 0.3rem; font-family: var(--sans); font-size: 1rem; }
+  .lp-tramos a { display: inline-block; padding: 0.2rem 0; }
+  .lp-leyenda { list-style: none; display: flex; flex-wrap: wrap; gap: 0.2rem 1.4rem; margin: 0.4rem 0; padding: 0; font: 0.9rem/1.5 var(--sans); }
+  .lp-leyenda i { display: inline-block; width: 0.9rem; height: 0.9rem; margin-right: 0.45rem; vertical-align: -0.1rem; outline: 1px solid var(--rule); }
+  .lp-si { background: var(--accent); }
+  .lp > .lp-pie { margin: 0; font-size: 1rem; }
+  @media (max-width: 44rem) {
+    .lp { padding: 1rem 0.9rem; }
+    /* No room above the line: the marks are read as a list, under the heading. */
+    .lp-hitos, .lp-dos { height: auto; display: flex; flex-wrap: wrap; gap: 0 1rem; margin-bottom: 0.7rem; font-size: 0.88rem; line-height: 1.5; }
+    .lp-hitos li, .lp-dos li:nth-child(even) { position: static; height: auto; width: auto; padding: 0; border: 0; }
+    .lp-hitos strong { display: inline; }
+    .lp-pista i { margin-right: 0; }
+    .lp-dos + .lp-pista { margin-top: 1.4rem; }
+    .lp-eje span:nth-child(even) { visibility: hidden; }
+  }
+  @media (forced-colors: active) { .lp-tira i, .lp-pista i, .lp-si { forced-color-adjust: none; background: CanvasText; } }
+</style>

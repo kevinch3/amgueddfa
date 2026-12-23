@@ -3,6 +3,7 @@
 // /prensa/<coleccion>/ shows its years and months, /prensa/<coleccion>/<year>/ a section
 // per month with a card per issue. None of these exists until a press collection is open.
 import Base from '../../layouts/Base.astro';
+import LineaPrensa from '../../components/LineaPrensa.astro';
 import PrensaSearch from '../../components/PrensaSearch.astro';
 import { numeros, thumbUrl } from '../../lib/catalog';
 import type { Coleccion } from '../../lib/colecciones';
@@ -82,6 +83,7 @@ const jsonLd = ldGraph(
         <h1 class="cartel">{t('prensa.titulo')}</h1>
         <p class="lead measure">{t('prensa.lema')}</p>
       </header>
+      <LineaPrensa />
       <ul class="colecciones">
         {titulos.map(({ c, n, desde, hasta, thumb }) => (
           <li class="coleccion pr-titulo">
@@ -90,6 +92,7 @@ const jsonLd = ldGraph(
               <h2><a href={url(`${c.id}/`)} lang={c.cabecera_por_numero ? undefined : contentLang(c.idiomas[0])}>{t(`festivales.${c.id}`)}</a></h2>
               <p>{t(`prensa.descripcion.${c.id}`)}</p>
               <p class="muted">{cuenta(n)} · {desde === hasta ? desde : `${desde}–${hasta}`}</p>
+              <LineaPrensa coleccion={c.id} mini />
             </div>
           </li>
         ))}
@@ -105,6 +108,7 @@ const jsonLd = ldGraph(
         <p class="muted">{cuenta(total)}</p>
       </header>
       <PrensaSearch coleccion={col.id} />
+      <LineaPrensa coleccion={col.id} />
       {/* One index, not two: each year is a heading that opens its page, with its twelve months beside it.
           A month with issues is a link to its section; a month without is plain text, so the gaps read as gaps. */}
       <nav class="pr-indice" aria-label={t('prensa.tabla')}>

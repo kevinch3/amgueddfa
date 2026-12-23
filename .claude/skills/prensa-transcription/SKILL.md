@@ -73,6 +73,8 @@ it took, and the reason for each one held.
 
 ## After a batch
 
+- **A page photographed twice** (a spread, then its right half on its own) keeps its text once, on
+  the more complete photo: delete the other page's articles before publishing and leave its image.
 1. Read the held articles' reasons. `length …` or `only … like the machine text` on an
    advertising block usually means the machine text was noise; open the page and decide.
 2. Spot-read three articles against their page image (`media/<id>/pNN.webp` or the store's

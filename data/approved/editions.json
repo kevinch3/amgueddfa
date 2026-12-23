@@ -313,6 +313,12 @@
   },
   {
     "coleccion": "chubut",
+    "year": 1973,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "chubut",
     "year": 1975,
     "status": "held",
     "note": null
@@ -492,6 +498,12 @@
     "note": null
   },
   {
+    "coleccion": "gaiman",
+    "year": 1973,
+    "status": "held",
+    "note": null
+  },
+  {
     "coleccion": "juventud",
     "year": 1969,
     "status": "held",
@@ -506,6 +518,12 @@
   {
     "coleccion": "juventud",
     "year": 1973,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "juventud",
+    "year": 1974,
     "status": "held",
     "note": null
   },

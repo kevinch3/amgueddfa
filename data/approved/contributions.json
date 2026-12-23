@@ -658,6 +658,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "0c11410d-32ed-475d-8089-f26aad5c0881",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1974,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "El Regional, 24/08/1974, p. 1: https://amgueddfa.org/prensa/el-regional/1974-08-24/#a1",
+      "lote": "9e19c096-2916-43c9-8acf-f2d38441a6f4",
+      "value": "Salón de la Sociedad Española, Gaiman"
+    },
+    "created_at": "2026-12-23T07:16:53.007332+00:00",
+    "reviewed_at": "2026-12-23T07:16:53.007332+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "0c4b2644-507a-476c-ba24-7ca3d5b1d712",
     "type": "fact",
     "coleccion": "chubut",
@@ -716,6 +732,22 @@
     },
     "created_at": "2026-12-05T11:53:54.161778+00:00",
     "reviewed_at": "2026-12-05T11:53:54.161778+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "0ead4f53-6090-405e-b269-b25f107a76f3",
+    "type": "fact",
+    "coleccion": "gaiman",
+    "year": 1973,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "El Regional, 11/09/1973, p. 2: https://amgueddfa.org/prensa/el-regional/1973-09-11/#a6",
+      "lote": "7a29cca4-21d1-492c-ae24-d937103a34a0",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T07:16:51.387925+00:00",
+    "reviewed_at": "2026-12-23T07:16:51.387925+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -2349,6 +2381,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "2e3feacb-c4f1-4d6d-b1a6-8cfae5e537e1",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1973,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_corona",
+      "fuente": "El Regional, 24/10/1973, p. 6: https://amgueddfa.org/prensa/el-regional/1973-10-24/#a13",
+      "lote": "07e3916a-c308-4723-87f1-255bd37f8f9b",
+      "value": "Lidia Romero de Dunker («Viaje»)"
+    },
+    "created_at": "2026-12-23T07:16:49.794343+00:00",
+    "reviewed_at": "2026-12-23T07:16:49.794343+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "2f3508c3-bb05-4b57-9769-7d1668785265",
     "type": "tag",
     "coleccion": "chubut",
@@ -2653,6 +2701,22 @@
     "created_at": "2026-11-16T18:31:17.630618+00:00",
     "reviewed_at": "2026-11-16T18:31:17.630618+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "37c7b3b7-6291-4351-8afe-960726be1c68",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1973,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Regional, 24/10/1973, p. 6: https://amgueddfa.org/prensa/el-regional/1973-10-24/#a13",
+      "lote": "07e3916a-c308-4723-87f1-255bd37f8f9b",
+      "value": "Dirigieron las ceremonias Ellis Roberts (Sillón) y Virgilio Zampini (Corona)."
+    },
+    "created_at": "2026-12-23T07:16:49.794343+00:00",
+    "reviewed_at": "2026-12-23T07:16:49.794343+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "37f37613-6525-4a87-b34e-3d701220f248",
@@ -5328,6 +5392,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "70953d4c-7d3d-47c1-8187-673a4c3d71c1",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1974,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "El Regional, 24/08/1974, p. 1: https://amgueddfa.org/prensa/el-regional/1974-08-24/#a1",
+      "lote": "9e19c096-2916-43c9-8acf-f2d38441a6f4",
+      "value": "1974-08-17"
+    },
+    "created_at": "2026-12-23T07:16:53.007332+00:00",
+    "reviewed_at": "2026-12-23T07:16:53.007332+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "70d456df-74d2-4e23-aceb-7790c5305c3c",
     "type": "tag",
     "coleccion": "chubut",
@@ -5716,6 +5796,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "75dd9d40-b99a-4e3b-9de2-15cd3e149eba",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1973,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "El Regional, 24/10/1973, p. 1: https://amgueddfa.org/prensa/el-regional/1973-10-24/#a1",
+      "lote": "07e3916a-c308-4723-87f1-255bd37f8f9b",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T07:16:49.794343+00:00",
+    "reviewed_at": "2026-12-23T07:16:49.794343+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "75f6f5b8-a5a0-4bf2-9a8d-d71ada945caa",
     "type": "fact",
     "coleccion": "chubut",
@@ -5853,6 +5949,22 @@
     },
     "created_at": "2026-11-27T10:27:24.236701+00:00",
     "reviewed_at": "2026-11-27T10:27:24.236701+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "79e254ac-10cc-4202-88ab-fe9287cae2b5",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1974,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Regional, 24/08/1974, p. 1: https://amgueddfa.org/prensa/el-regional/1974-08-24/#a1",
+      "lote": "9e19c096-2916-43c9-8acf-f2d38441a6f4",
+      "value": "Presidieron las sesiones Robert Owen Jones y Elved Williams; condujo la segunda Virgilio Zampini."
+    },
+    "created_at": "2026-12-23T07:16:53.007332+00:00",
+    "reviewed_at": "2026-12-23T07:16:53.007332+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -6296,6 +6408,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "8235c653-7d7f-4982-8e02-1f6af92eaddf",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1974,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Regional, 24/08/1974, p. 1: https://amgueddfa.org/prensa/el-regional/1974-08-24/#a1",
+      "lote": "9e19c096-2916-43c9-8acf-f2d38441a6f4",
+      "value": "Medalla de oro: Jorge Eduardo Leonard Vives, de Trelew, por su poema «El milagro del agua». Jurado: Epifania Calvo."
+    },
+    "created_at": "2026-12-23T07:16:53.007332+00:00",
+    "reviewed_at": "2026-12-23T07:16:53.007332+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "825670c1-8a47-4abd-b88f-6d386a242e3d",
     "type": "tag",
     "coleccion": "chubut",
@@ -6630,6 +6758,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "87eb271e-2d31-49dd-a238-89bae8111a88",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1947,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Regional, 27/05/1973, p. 3: https://amgueddfa.org/prensa/el-regional/1973-05-27/#a5",
+      "lote": "097e89d1-1853-439b-b95f-7976cdc31e13",
+      "value": "El Sillón lo construyó Llew Griffiths; David J. Evans talló las letras."
+    },
+    "created_at": "2026-12-23T07:16:48.143151+00:00",
+    "reviewed_at": "2026-12-23T07:16:48.143151+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "88123e6a-eb3b-426b-be8d-6cbca91241a4",
     "type": "tag",
     "coleccion": "chubut",
@@ -6717,6 +6861,22 @@
     },
     "created_at": "2026-11-27T07:08:19.562447+00:00",
     "reviewed_at": "2026-11-27T07:08:19.562447+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "89cb0bc2-14dc-4697-b374-3dc37bbcd5bb",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1973,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "El Regional, 24/10/1973, p. 1: https://amgueddfa.org/prensa/el-regional/1973-10-24/#a1",
+      "lote": "07e3916a-c308-4723-87f1-255bd37f8f9b",
+      "value": "Salón San David, Trelew"
+    },
+    "created_at": "2026-12-23T07:16:49.794343+00:00",
+    "reviewed_at": "2026-12-23T07:16:49.794343+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -8491,6 +8651,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "a7ecd20b-d7ad-497e-8a8a-fa81b014afe7",
+    "type": "fact",
+    "coleccion": "gaiman",
+    "year": 1973,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "El Regional, 11/09/1973, p. 2: https://amgueddfa.org/prensa/el-regional/1973-09-11/#a6",
+      "lote": "7a29cca4-21d1-492c-ae24-d937103a34a0",
+      "value": "Capilla Vieja, Gaiman"
+    },
+    "created_at": "2026-12-23T07:16:51.387925+00:00",
+    "reviewed_at": "2026-12-23T07:16:51.387925+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "a857cccc-b85a-410a-a815-e036fcad5fce",
     "type": "fact",
     "coleccion": "chubut",
@@ -8811,6 +8987,22 @@
     },
     "created_at": "2026-11-13T22:38:59.464454+00:00",
     "reviewed_at": "2026-11-13T22:52:06.391664+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "afab691f-3dab-4167-b348-e3dc6fc46ec9",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1973,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "El Regional, 24/10/1973, p. 1: https://amgueddfa.org/prensa/el-regional/1973-10-24/#a1",
+      "lote": "07e3916a-c308-4723-87f1-255bd37f8f9b",
+      "value": "1973-10-20"
+    },
+    "created_at": "2026-12-23T07:16:49.794343+00:00",
+    "reviewed_at": "2026-12-23T07:16:49.794343+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -9177,6 +9369,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "b8a833b0-7ecf-4e0e-abaa-9e41f512c1e2",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1973,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Regional, 24/10/1973, p. 6: https://amgueddfa.org/prensa/el-regional/1973-10-24/#a13",
+      "lote": "07e3916a-c308-4723-87f1-255bd37f8f9b",
+      "value": "Jurados: David Owen (Sillón) y Julio Crespo (Corona)."
+    },
+    "created_at": "2026-12-23T07:16:49.794343+00:00",
+    "reviewed_at": "2026-12-23T07:16:49.794343+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "b8ad70a0-2ec5-4405-9f4f-1169a8a8f92c",
     "type": "tag",
     "coleccion": "chubut",
@@ -9213,6 +9421,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "b9430216-060b-4175-b39e-4fb17d1ccf03",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1974,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "El Regional, 24/08/1974, p. 1: https://amgueddfa.org/prensa/el-regional/1974-08-24/#a1",
+      "lote": "9e19c096-2916-43c9-8acf-f2d38441a6f4",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T07:16:53.007332+00:00",
+    "reviewed_at": "2026-12-23T07:16:53.007332+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -10432,6 +10656,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "ce691bfa-5904-4e92-ae5d-9fe11e585684",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1973,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_silla",
+      "fuente": "El Regional, 24/10/1973, p. 1: https://amgueddfa.org/prensa/el-regional/1973-10-24/#a1",
+      "lote": "07e3916a-c308-4723-87f1-255bd37f8f9b",
+      "value": "Elvey MacDonald (lo representó su padre, Héctor MacDonald)"
+    },
+    "created_at": "2026-12-23T07:16:49.794343+00:00",
+    "reviewed_at": "2026-12-23T07:16:49.794343+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "ce6e200f-52c9-428e-b99d-32a2adc2dcb3",
     "type": "tag",
     "coleccion": "juventud",
@@ -10696,6 +10936,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "d6bb6b54-5341-4064-9c25-50b0ac6c84fe",
+    "type": "fact",
+    "coleccion": "gaiman",
+    "year": 1973,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "El Regional, 11/09/1973, p. 2: https://amgueddfa.org/prensa/el-regional/1973-09-11/#a6",
+      "lote": "7a29cca4-21d1-492c-ae24-d937103a34a0",
+      "value": "1973-08-25"
+    },
+    "created_at": "2026-12-23T07:16:51.387925+00:00",
+    "reviewed_at": "2026-12-23T07:16:51.387925+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -11213,6 +11469,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "df86bbb7-ee57-47ff-86fd-b8091527add0",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1947,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_silla",
+      "fuente": "El Regional, 27/05/1973, p. 3: https://amgueddfa.org/prensa/el-regional/1973-05-27/#a5",
+      "lote": "097e89d1-1853-439b-b95f-7976cdc31e13",
+      "value": "Evan Thomas (su segundo Sillón)"
+    },
+    "created_at": "2026-12-23T07:16:48.143151+00:00",
+    "reviewed_at": "2026-12-23T07:16:48.143151+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -12048,6 +12320,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "eff93ee4-068a-40ec-b94f-5c45a17c5949",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1973,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Regional, 24/10/1973, p. 1: https://amgueddfa.org/prensa/el-regional/1973-10-24/#a1",
+      "lote": "07e3916a-c308-4723-87f1-255bd37f8f9b",
+      "value": "Dirigieron la fiesta Irma Da Graça de Williams y Homer Hughes."
+    },
+    "created_at": "2026-12-23T07:16:49.794343+00:00",
+    "reviewed_at": "2026-12-23T07:16:49.794343+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "f0ac9d01-ed25-4a3d-9edc-36e1756a84df",
     "type": "fact",
     "coleccion": "chubut",
@@ -12429,6 +12717,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "f8bdeba7-b0e1-44b5-8a8d-a448c3203540",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1974,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Regional, 24/08/1974, p. 1: https://amgueddfa.org/prensa/el-regional/1974-08-24/#a1",
+      "lote": "9e19c096-2916-43c9-8acf-f2d38441a6f4",
+      "value": "Competencia coral: ganó el coro del Colegio Camwy, de Gaiman."
+    },
+    "created_at": "2026-12-23T07:16:53.007332+00:00",
+    "reviewed_at": "2026-12-23T07:16:53.007332+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "f96da71a-a766-4520-b028-91f444539c1f",
     "type": "tag",
     "coleccion": "chubut",
@@ -12635,10 +12939,10 @@
     "year": 1974,
     "item_id": null,
     "payload": {
-      "field": "start_date",
+      "field": "other",
       "fuente": "Programa 1974, copia facilitada por Meirion Griffiths, Archivo Personal (archivo): https://amgueddfa.org/item/afa669f37e57/",
       "lote": "4bede5db-2f0d-4c6b-a91f-df58629b635a",
-      "value": "1974-08-10"
+      "value": "El programa anunciaba la fecha del 10 de agosto de 1974."
     },
     "created_at": "2026-12-04T15:57:17.477888+00:00",
     "reviewed_at": "2026-12-04T15:57:17.477888+00:00",

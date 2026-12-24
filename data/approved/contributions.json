@@ -391,6 +391,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "05c5a246-b2ab-436c-969b-8f26b61ce2d4",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2011,
+    "item_id": null,
+    "payload": {
+      "field": "end_date",
+      "fuente": "Programa 2011 (archivo): https://amgueddfa.org/item/531a06488812/",
+      "lote": "d99d5168-768c-4948-9369-17c6675a5604",
+      "value": "2011-04-30"
+    },
+    "created_at": "2026-12-24T22:14:21.118231+00:00",
+    "reviewed_at": "2026-12-24T22:14:21.118231+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "05f963fc-27b5-4ef7-b16d-40ddc843f1e5",
     "type": "fact",
     "coleccion": "chubut",
@@ -1058,6 +1074,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "1189a1ca-d75d-4e31-bf6d-48dd47d5e805",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2007,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "Programa del día 2007 de los locutores (archivo, no público)",
+      "lote": "71e7561f-0fc2-4aad-83a3-09cf284867d1",
+      "value": "Salón Juan Andrés Fernández, Trelew"
+    },
+    "created_at": "2026-12-24T22:14:17.777985+00:00",
+    "reviewed_at": "2026-12-24T22:14:17.777985+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "118a4bd9-7117-4078-ba08-0462c3c9d821",
     "type": "tag",
     "coleccion": "mimosa",
@@ -1164,6 +1196,22 @@
     },
     "created_at": "2026-12-23T23:09:20.332024+00:00",
     "reviewed_at": "2026-12-23T23:09:20.332024+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "13443ef6-fee3-4929-96d2-75bdef3002aa",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2023,
+    "item_id": null,
+    "payload": {
+      "field": "end_date",
+      "fuente": "Programa del día 2023 (archivo): https://amgueddfa.org/item/7a78374d6b64/",
+      "lote": "865cb6ab-c5bc-498b-9a5e-3cfb0131d8b9",
+      "value": "2023-08-19"
+    },
+    "created_at": "2026-12-24T22:14:22.741711+00:00",
+    "reviewed_at": "2026-12-24T22:14:22.741711+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -1308,6 +1356,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "15c331fe-d884-4683-96d7-586642cf8c54",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1986,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Tapa del programa 1986 (archivo), fecha anunciada: https://amgueddfa.org/item/ec13aef9e9c9/",
+      "lote": "53345573-3e97-49f3-bfc9-80dd933cb6ed",
+      "value": "1986-09-06"
+    },
+    "created_at": "2026-12-24T22:14:19.478856+00:00",
+    "reviewed_at": "2026-12-24T22:14:19.478856+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "15e480f2-3083-4578-b0ba-4ef46b98956e",
     "type": "tag",
     "coleccion": "chubut",
@@ -1426,6 +1490,22 @@
     "created_at": "2026-12-04T15:57:12.564041+00:00",
     "reviewed_at": "2026-12-04T15:57:12.564041+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "1859e9e7-9e0b-4aca-99d0-afffc95dd5f2",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2023,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa 2023 (archivo): https://amgueddfa.org/item/889fb13d57db/",
+      "lote": "865cb6ab-c5bc-498b-9a5e-3cfb0131d8b9",
+      "value": "Fue la 17.ª edición."
+    },
+    "created_at": "2026-12-24T22:14:22.741711+00:00",
+    "reviewed_at": "2026-12-24T22:14:22.741711+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "18909016-4fe5-4ce4-bfd8-c66511f1ec29",
@@ -1719,6 +1799,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "1c72d84c-3010-4cb3-95a9-b5fb4efe3084",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2008,
+    "item_id": null,
+    "payload": {
+      "field": "end_date",
+      "fuente": "Programa 2008 (archivo): https://amgueddfa.org/item/0a9d5cf9cfb3/",
+      "lote": "53345573-3e97-49f3-bfc9-80dd933cb6ed",
+      "value": "2008-09-13"
+    },
+    "created_at": "2026-12-24T22:14:19.478856+00:00",
+    "reviewed_at": "2026-12-24T22:14:19.478856+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "1cae619a-321f-4638-9052-32afbb17bda3",
     "type": "fact",
     "coleccion": "trevelin",
@@ -1780,6 +1876,22 @@
     "created_at": "2026-11-16T18:31:17.630618+00:00",
     "reviewed_at": "2026-11-16T18:31:17.630618+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "1d65cee0-07af-41eb-aba2-8cf214466d13",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2022,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Video del archivo, cartel (0:15): https://www.youtube.com/watch?v=ILMAhPNw7ns&t=15s",
+      "lote": "d99d5168-768c-4948-9369-17c6675a5604",
+      "value": "Fue la 45.ª edición."
+    },
+    "created_at": "2026-12-24T22:14:21.118231+00:00",
+    "reviewed_at": "2026-12-24T22:14:21.118231+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "1d8ad5b0-4832-407e-b731-36b2b73f6c5b",
@@ -1858,6 +1970,22 @@
     "created_at": "2026-12-16T10:03:14.695894+00:00",
     "reviewed_at": "2026-12-16T11:38:57.932479+00:00",
     "display_name": "Raúl Horacio Comes"
+  },
+  {
+    "id": "1eb411e0-5788-49c9-9b1a-9351b64a3572",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2011,
+    "item_id": null,
+    "payload": {
+      "field": "end_date",
+      "fuente": "Carta de la Asociación Eisteddfod del Chubut al intendente de Gaiman, 12/07/2011 (archivo privado)",
+      "lote": "53345573-3e97-49f3-bfc9-80dd933cb6ed",
+      "value": "2011-09-17"
+    },
+    "created_at": "2026-12-24T22:14:19.478856+00:00",
+    "reviewed_at": "2026-12-24T22:14:19.478856+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "1eca02dd-2d8b-4503-b9a7-062746b19851",
@@ -3102,6 +3230,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "326c1561-8706-4956-98e7-faa74e5b2863",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2016,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Video del archivo, cartel (0:50): https://www.youtube.com/watch?v=Xhu1oFWrbLc&t=50s",
+      "lote": "71e7561f-0fc2-4aad-83a3-09cf284867d1",
+      "value": "2016-10-28"
+    },
+    "created_at": "2026-12-24T22:14:17.777985+00:00",
+    "reviewed_at": "2026-12-24T22:14:17.777985+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "32cdaaec-6693-4022-8cd1-842cda0aa15c",
     "type": "fact",
     "coleccion": "chubut",
@@ -3130,6 +3274,22 @@
     },
     "created_at": "2026-11-20T07:03:13.676968+00:00",
     "reviewed_at": "2026-11-20T07:03:13.676968+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "330e08b8-ba68-42ee-b371-71ea8dca3233",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2015,
+    "item_id": null,
+    "payload": {
+      "field": "end_date",
+      "fuente": "Programa 2015 (archivo): https://amgueddfa.org/item/324b38b9d4d0/",
+      "lote": "d99d5168-768c-4948-9369-17c6675a5604",
+      "value": "2015-05-02"
+    },
+    "created_at": "2026-12-24T22:14:21.118231+00:00",
+    "reviewed_at": "2026-12-24T22:14:21.118231+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -3194,6 +3354,22 @@
     },
     "created_at": "2026-12-23T23:31:22.922643+00:00",
     "reviewed_at": "2026-12-23T23:31:22.922643+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "337ab65f-ecfd-41a4-87aa-0c153e08d9ce",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1987,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Tapa del programa 1987 (archivo), fecha anunciada: https://amgueddfa.org/item/db92c2ebbe55/",
+      "lote": "53345573-3e97-49f3-bfc9-80dd933cb6ed",
+      "value": "1987-09-05"
+    },
+    "created_at": "2026-12-24T22:14:19.478856+00:00",
+    "reviewed_at": "2026-12-24T22:14:19.478856+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -3281,6 +3457,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "35c2eb04-5166-46dd-8883-9c2bf0633aa2",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2015,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Programa del día 2015 (archivo): https://amgueddfa.org/item/ff04e7f88f2e/",
+      "lote": "865cb6ab-c5bc-498b-9a5e-3cfb0131d8b9",
+      "value": "2015-08-01"
+    },
+    "created_at": "2026-12-24T22:14:22.741711+00:00",
+    "reviewed_at": "2026-12-24T22:14:22.741711+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "36078abb-17ce-40c5-8065-f548501b6ed4",
     "type": "fact",
     "coleccion": "chubut",
@@ -3307,6 +3499,22 @@
     },
     "created_at": "2026-12-17T09:40:14.148066+00:00",
     "reviewed_at": "2026-12-17T09:40:14.148066+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "372168a4-7d61-48c8-b07c-46ae62cc02bb",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2004,
+    "item_id": null,
+    "payload": {
+      "field": "end_date",
+      "fuente": "Tapa del programa 2004 (archivo), fecha anunciada: https://amgueddfa.org/item/a9983a758730/",
+      "lote": "71e7561f-0fc2-4aad-83a3-09cf284867d1",
+      "value": "2004-10-23"
+    },
+    "created_at": "2026-12-24T22:14:17.777985+00:00",
+    "reviewed_at": "2026-12-24T22:14:17.777985+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -3659,6 +3867,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "3bb4538e-d4c7-474b-84a6-ab58fe9029c1",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2013,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Programa 2013 (archivo): https://amgueddfa.org/item/93e32c7f34e9/",
+      "lote": "d99d5168-768c-4948-9369-17c6675a5604",
+      "value": "2013-11-22"
+    },
+    "created_at": "2026-12-24T22:14:21.118231+00:00",
+    "reviewed_at": "2026-12-24T22:14:21.118231+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "3bbbf7a9-1e66-4fb7-9a59-94ca49197a59",
     "type": "tag",
     "coleccion": "mimosa",
@@ -3719,6 +3943,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "3c95441b-35b4-4a13-8df6-5ef4ee69cc05",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2011,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Carta de la Asociación Eisteddfod del Chubut al intendente de Gaiman, 12/07/2011 (archivo privado)",
+      "lote": "53345573-3e97-49f3-bfc9-80dd933cb6ed",
+      "value": "2011-09-15"
+    },
+    "created_at": "2026-12-24T22:14:19.478856+00:00",
+    "reviewed_at": "2026-12-24T22:14:19.478856+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "3ca94463-be45-4be3-8dcf-b195951509a9",
     "type": "fact",
     "coleccion": "chubut",
@@ -3732,6 +3972,38 @@
     "created_at": "2026-11-16T18:31:17.630618+00:00",
     "reviewed_at": "2026-11-16T18:31:17.630618+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "3cc4f200-a0f8-4a06-9b6b-e9898b6c16ec",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1985,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "Programa del día 1985 (archivo): https://amgueddfa.org/item/121a08444512/",
+      "lote": "53345573-3e97-49f3-bfc9-80dd933cb6ed",
+      "value": "Salón San David, Trelew"
+    },
+    "created_at": "2026-12-24T22:14:19.478856+00:00",
+    "reviewed_at": "2026-12-24T22:14:19.478856+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "3d007d3c-6e1d-471a-949a-870c2aa69368",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2012,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa 2013 (archivo): https://amgueddfa.org/item/93e32c7f34e9/",
+      "lote": "d99d5168-768c-4948-9369-17c6675a5604",
+      "value": "Poesía ganadora en castellano: «Un grillo», de Dolores César."
+    },
+    "created_at": "2026-12-24T22:14:21.118231+00:00",
+    "reviewed_at": "2026-12-24T22:14:21.118231+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "3d2dbf85-f7d6-4512-ae94-c6922ae6489c",
@@ -3898,6 +4170,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "40a4f72b-d71c-4250-9a3b-a3a2a823ebf8",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2004,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Programa 2006 (archivo): https://amgueddfa.org/item/b64a2b4db146/",
+      "lote": "865cb6ab-c5bc-498b-9a5e-3cfb0131d8b9",
+      "value": "si"
+    },
+    "created_at": "2026-12-24T22:14:22.741711+00:00",
+    "reviewed_at": "2026-12-24T22:14:22.741711+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "40e1a052-54fe-4ee6-99a4-84e3a4174ccd",
     "type": "tag",
     "coleccion": "chubut",
@@ -3908,6 +4196,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "412c7a61-463d-4561-9132-c8c3558c8e77",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2015,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Programa 2015 (archivo): https://amgueddfa.org/item/324b38b9d4d0/",
+      "lote": "d99d5168-768c-4948-9369-17c6675a5604",
+      "value": "2015-05-01"
+    },
+    "created_at": "2026-12-24T22:14:21.118231+00:00",
+    "reviewed_at": "2026-12-24T22:14:21.118231+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -3996,6 +4300,22 @@
     },
     "created_at": "2026-11-14T16:38:37.91413+00:00",
     "reviewed_at": "2026-11-14T16:38:37.91413+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "42352634-39b2-4ffe-80e8-5d10798bef78",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2015,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa 2017 (archivo): https://amgueddfa.org/item/fc342f103e24/",
+      "lote": "865cb6ab-c5bc-498b-9a5e-3cfb0131d8b9",
+      "value": "Premio Mimosa (poesía en castellano): Alicia Esther Cristina de Volpi («Los muelles de la herencia»)"
+    },
+    "created_at": "2026-12-24T22:14:22.741711+00:00",
+    "reviewed_at": "2026-12-24T22:14:22.741711+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -4098,6 +4418,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "4503561a-9dbf-4d6c-80ee-52165f6e851a",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1986,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "Programa del día 1986 (archivo): https://amgueddfa.org/item/fcb0d30de6eb/",
+      "lote": "71e7561f-0fc2-4aad-83a3-09cf284867d1",
+      "value": "Gimnasio Municipal, Trelew"
+    },
+    "created_at": "2026-12-24T22:14:17.777985+00:00",
+    "reviewed_at": "2026-12-24T22:14:17.777985+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -4848,6 +5184,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "514f496e-6096-4a24-9b10-49bed589ec9f",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1981,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Tapa del programa 1981 (archivo), fecha anunciada: https://amgueddfa.org/item/88833f04f52d/",
+      "lote": "53345573-3e97-49f3-bfc9-80dd933cb6ed",
+      "value": "1981-09-05"
+    },
+    "created_at": "2026-12-24T22:14:19.478856+00:00",
+    "reviewed_at": "2026-12-24T22:14:19.478856+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "51800afb-100c-4014-b4d4-22c6aba2aff3",
     "type": "fact",
     "coleccion": "trevelin",
@@ -5260,6 +5612,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "568b7276-4205-40fb-be6f-665979cf2e21",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2024,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa 2025 (archivo): https://amgueddfa.org/item/38381815de4e/",
+      "lote": "d99d5168-768c-4948-9369-17c6675a5604",
+      "value": "Poesía ganadora en castellano: «Resiliencia», de Noelia Mariel Sánchez Jenkins."
+    },
+    "created_at": "2026-12-24T22:14:21.118231+00:00",
+    "reviewed_at": "2026-12-24T22:14:21.118231+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "569b2579-ceaf-4618-b597-1cde780cf791",
     "type": "fact",
     "coleccion": "chubut",
@@ -5273,6 +5641,22 @@
     },
     "created_at": "2026-11-26T13:29:05.773718+00:00",
     "reviewed_at": "2026-11-26T13:29:05.773718+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "56ac84c1-70e4-4cc8-967e-9682c096f45e",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2016,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "Video del archivo, cartel (0:50): https://www.youtube.com/watch?v=Xhu1oFWrbLc&t=50s",
+      "lote": "71e7561f-0fc2-4aad-83a3-09cf284867d1",
+      "value": "Salón San David, Trelew"
+    },
+    "created_at": "2026-12-24T22:14:17.777985+00:00",
+    "reviewed_at": "2026-12-24T22:14:17.777985+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -5401,6 +5785,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "58b9944a-d0a4-4fd2-8ae1-12313c3f10c1",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2009,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa del día 2011 (archivo): https://amgueddfa.org/item/33913d15c2e6/",
+      "lote": "865cb6ab-c5bc-498b-9a5e-3cfb0131d8b9",
+      "value": "Poesía ganadora: «Un viejo himnario», de Nantlais Evans."
+    },
+    "created_at": "2026-12-24T22:14:22.741711+00:00",
+    "reviewed_at": "2026-12-24T22:14:22.741711+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "59103b95-a34f-4c10-a53c-b5411a171f64",
     "type": "fact",
     "coleccion": "trevelin",
@@ -5504,6 +5904,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "5a4cfa9a-c249-477a-a3c1-5015e84d2820",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2020,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa 2021 (archivo): https://amgueddfa.org/item/3a13ac85dbd5/",
+      "lote": "d99d5168-768c-4948-9369-17c6675a5604",
+      "value": "Poesía ganadora en castellano: «Ruego», de Alicia Esther Cristina."
+    },
+    "created_at": "2026-12-24T22:14:21.118231+00:00",
+    "reviewed_at": "2026-12-24T22:14:21.118231+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "5a825a6e-c7c5-4fe3-985e-4b932695b94d",
     "type": "tag",
     "coleccion": "chubut",
@@ -5514,6 +5930,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "5a9c099a-c329-4f1a-b6a1-8610078996c8",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2005,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa 2007 (archivo): https://amgueddfa.org/item/7ebcd7a909e3/",
+      "lote": "865cb6ab-c5bc-498b-9a5e-3cfb0131d8b9",
+      "value": "Premio Mimosa (poesía en castellano): Perla Flores («Atardecer»)"
+    },
+    "created_at": "2026-12-24T22:14:22.741711+00:00",
+    "reviewed_at": "2026-12-24T22:14:22.741711+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -6059,6 +6491,22 @@
     "display_name": "Raúl Horacio Comes"
   },
   {
+    "id": "6350acda-810b-46dc-a71e-c0fdc8dbb659",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1989,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Tapa del programa 1989 (archivo), fecha anunciada: https://amgueddfa.org/item/c30ef6382761/",
+      "lote": "71e7561f-0fc2-4aad-83a3-09cf284867d1",
+      "value": "1989-10-21"
+    },
+    "created_at": "2026-12-24T22:14:17.777985+00:00",
+    "reviewed_at": "2026-12-24T22:14:17.777985+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "637af16b-b0d8-4304-bedc-51273d720c0f",
     "type": "fact",
     "coleccion": "chubut",
@@ -6138,6 +6586,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "6429d2b0-7dc8-4a4f-a2c0-2047813cfabe",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1984,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Tapa del programa 1984 (archivo), fecha anunciada: https://amgueddfa.org/item/e8f47bb7e17e/",
+      "lote": "53345573-3e97-49f3-bfc9-80dd933cb6ed",
+      "value": "1984-09-08"
+    },
+    "created_at": "2026-12-24T22:14:19.478856+00:00",
+    "reviewed_at": "2026-12-24T22:14:19.478856+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "642f5b3b-6737-4f20-a79f-a8c05517597a",
     "type": "fact",
     "coleccion": "chubut",
@@ -6164,6 +6628,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "64600bfb-7b11-4217-a883-05945875555f",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2025,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa 2025 (archivo): https://amgueddfa.org/item/9d2131be5cd9/",
+      "lote": "865cb6ab-c5bc-498b-9a5e-3cfb0131d8b9",
+      "value": "Fue la 19.ª edición."
+    },
+    "created_at": "2026-12-24T22:14:22.741711+00:00",
+    "reviewed_at": "2026-12-24T22:14:22.741711+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -6414,6 +6894,22 @@
     },
     "created_at": "2026-11-14T14:09:49.092483+00:00",
     "reviewed_at": "2026-11-14T14:09:49.092483+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "68160ddd-e2dc-4198-b691-e162c4c7722c",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2013,
+    "item_id": null,
+    "payload": {
+      "field": "end_date",
+      "fuente": "Programa 2013 (archivo): https://amgueddfa.org/item/93e32c7f34e9/",
+      "lote": "d99d5168-768c-4948-9369-17c6675a5604",
+      "value": "2013-11-23"
+    },
+    "created_at": "2026-12-24T22:14:21.118231+00:00",
+    "reviewed_at": "2026-12-24T22:14:21.118231+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -6679,6 +7175,22 @@
     },
     "created_at": "2026-12-22T13:42:37.462563+00:00",
     "reviewed_at": "2026-12-22T13:42:37.462563+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "6ba4db68-a88d-4e2c-85a7-cd59b4bcded2",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1990,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Tapa del programa 1990 (archivo), fecha anunciada: https://amgueddfa.org/item/f0bf76bbdf5b/",
+      "lote": "71e7561f-0fc2-4aad-83a3-09cf284867d1",
+      "value": "1990-10-27"
+    },
+    "created_at": "2026-12-24T22:14:17.777985+00:00",
+    "reviewed_at": "2026-12-24T22:14:17.777985+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -7097,6 +7609,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "711173ea-b433-4fde-bff2-72e3047f0354",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2015,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "Programa del día 2015 (archivo): https://amgueddfa.org/item/ff04e7f88f2e/",
+      "lote": "865cb6ab-c5bc-498b-9a5e-3cfb0131d8b9",
+      "value": "Escuela N.º 789, Puerto Madryn"
+    },
+    "created_at": "2026-12-24T22:14:22.741711+00:00",
+    "reviewed_at": "2026-12-24T22:14:22.741711+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "712881fe-fa73-4ac1-b2c1-436ac6ecf034",
     "type": "tag",
     "coleccion": "chubut",
@@ -7285,6 +7813,22 @@
     "created_at": "2026-11-16T18:39:27.894079+00:00",
     "reviewed_at": "2026-11-16T18:39:27.894079+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "7353e5ab-bada-437e-ab49-fc2574fbde26",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2015,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_corona",
+      "fuente": "Video del archivo, cartel (11:50): https://www.youtube.com/watch?v=3JjIUkEWDmw&t=710s",
+      "lote": "d99d5168-768c-4948-9369-17c6675a5604",
+      "value": "Vilma Nanci Jones, de Rawson («Poema Lorquiano para mi Abuela Eunice»)"
+    },
+    "created_at": "2026-12-24T22:14:21.118231+00:00",
+    "reviewed_at": "2026-12-24T22:14:21.118231+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "7387ee09-3532-42ca-8398-97c7653d26ce",
@@ -8064,6 +8608,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "7e4cf275-0b06-4a36-982b-06d43bddff1a",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1981,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Tapa del programa 1981 (archivo), fecha anunciada: https://amgueddfa.org/item/88833f04f52d/",
+      "lote": "71e7561f-0fc2-4aad-83a3-09cf284867d1",
+      "value": "1981-10-24"
+    },
+    "created_at": "2026-12-24T22:14:17.777985+00:00",
+    "reviewed_at": "2026-12-24T22:14:17.777985+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "7e6d945f-3a33-4ab3-8609-d089a627c8bf",
     "type": "fact",
     "coleccion": "chubut",
@@ -8078,6 +8638,22 @@
     "created_at": "2026-12-21T14:14:29.034269+00:00",
     "reviewed_at": "2026-12-21T14:14:29.034269+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "7eaceee3-419d-4ee8-85ec-6d09e31e599f",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2009,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Lista de resultados de esa edición en el archivo (no pública)",
+      "lote": "71e7561f-0fc2-4aad-83a3-09cf284867d1",
+      "value": "2009-10-30"
+    },
+    "created_at": "2026-12-24T22:14:17.777985+00:00",
+    "reviewed_at": "2026-12-24T22:14:17.777985+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "7eb84928-f22e-48da-86d2-49088832c167",
@@ -8315,6 +8891,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "828efd9d-5298-4dfc-bc78-090aeb14258c",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2016,
+    "item_id": null,
+    "payload": {
+      "field": "end_date",
+      "fuente": "Video del archivo, cartel (23:20): https://www.youtube.com/watch?v=3JjIUkEWDmw&t=1400s",
+      "lote": "d99d5168-768c-4948-9369-17c6675a5604",
+      "value": "2016-05-07"
+    },
+    "created_at": "2026-12-24T22:14:21.118231+00:00",
+    "reviewed_at": "2026-12-24T22:14:21.118231+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "82b0480e-0ad8-4687-9d4d-60a89d07fc83",
     "type": "tag",
     "coleccion": "chubut",
@@ -8398,6 +8990,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "834b6dcd-5ab8-4d3e-ab20-9b4813211cf4",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2012,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "Programa del día 2012 (archivo): https://amgueddfa.org/item/a101d0d87996/",
+      "lote": "71e7561f-0fc2-4aad-83a3-09cf284867d1",
+      "value": "Salón Juan Andrés Fernández, Trelew"
+    },
+    "created_at": "2026-12-24T22:14:17.777985+00:00",
+    "reviewed_at": "2026-12-24T22:14:17.777985+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -8839,6 +9447,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "891255ec-205e-4377-bf68-65b0db23bb6e",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1989,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Tapa del programa 1989 (archivo), fecha anunciada: https://amgueddfa.org/item/c30ef6382761/",
+      "lote": "53345573-3e97-49f3-bfc9-80dd933cb6ed",
+      "value": "1989-09-02"
+    },
+    "created_at": "2026-12-24T22:14:19.478856+00:00",
+    "reviewed_at": "2026-12-24T22:14:19.478856+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "891c8faf-ac40-4c03-9de4-6bac839d7560",
     "type": "fact",
     "coleccion": "chubut",
@@ -8915,6 +9539,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "8ab7fe2a-18b5-480c-9e4e-cc620f861a24",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2024,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "Chubut Cultural, 26/07/2024 (archivo): https://amgueddfa.org/item/623efd0160ad/",
+      "lote": "865cb6ab-c5bc-498b-9a5e-3cfb0131d8b9",
+      "value": "Escuela N.º 789, Puerto Madryn"
+    },
+    "created_at": "2026-12-24T22:14:22.741711+00:00",
+    "reviewed_at": "2026-12-24T22:14:22.741711+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "8ac32ae5-863f-4197-9005-2d2af850c613",
     "type": "fact",
     "coleccion": "mimosa",
@@ -8956,6 +9596,38 @@
     },
     "created_at": "2026-11-14T10:44:13.797036+00:00",
     "reviewed_at": "2026-11-14T11:02:41.205923+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "8c076d61-9776-45ab-bd22-19d5f46b46c8",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1987,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Tapa del programa 1987 (archivo), fecha anunciada: https://amgueddfa.org/item/db92c2ebbe55/",
+      "lote": "53345573-3e97-49f3-bfc9-80dd933cb6ed",
+      "value": "Anunciado para el 5 de septiembre de 1987 en la tapa del programa. No hay todavía una prueba de que se haya hecho."
+    },
+    "created_at": "2026-12-24T22:14:19.478856+00:00",
+    "reviewed_at": "2026-12-24T22:14:19.478856+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "8c8a2571-b08f-45de-83af-72c5b6cc4256",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1987,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Tapa del programa 1987 (archivo), fecha anunciada: https://amgueddfa.org/item/db92c2ebbe55/",
+      "lote": "71e7561f-0fc2-4aad-83a3-09cf284867d1",
+      "value": "1987-10-24"
+    },
+    "created_at": "2026-12-24T22:14:17.777985+00:00",
+    "reviewed_at": "2026-12-24T22:14:17.777985+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -9229,6 +9901,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "8fa2556a-72bc-489b-b636-ea448144f912",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2015,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "Programa 2015 (archivo): https://amgueddfa.org/item/609e8a1fa869/",
+      "lote": "71e7561f-0fc2-4aad-83a3-09cf284867d1",
+      "value": "Gimnasio Municipal N.º 1, Trelew"
+    },
+    "created_at": "2026-12-24T22:14:17.777985+00:00",
+    "reviewed_at": "2026-12-24T22:14:17.777985+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "8fb27ff2-69fd-49b8-9d2c-fb1e94a4a11d",
     "type": "fact",
     "coleccion": "chubut",
@@ -9365,6 +10053,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "9176e487-3d01-4086-af69-9cdcb209acdc",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2024,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa 2024 (archivo): https://amgueddfa.org/item/4d3f1caa92cd/",
+      "lote": "865cb6ab-c5bc-498b-9a5e-3cfb0131d8b9",
+      "value": "Fue la 18.ª edición."
+    },
+    "created_at": "2026-12-24T22:14:22.741711+00:00",
+    "reviewed_at": "2026-12-24T22:14:22.741711+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "921f48a3-ad11-4c6e-96b8-15c5f863bf8d",
     "type": "fact",
     "coleccion": "juventud",
@@ -9406,6 +10110,22 @@
     },
     "created_at": "2026-11-14T14:09:03.556317+00:00",
     "reviewed_at": "2026-11-14T14:09:03.556317+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "928fd1e9-3ef7-4b87-a0cf-dd3681dd9602",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2008,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Programa 2008 (archivo): https://amgueddfa.org/item/0a9d5cf9cfb3/",
+      "lote": "53345573-3e97-49f3-bfc9-80dd933cb6ed",
+      "value": "2008-09-11"
+    },
+    "created_at": "2026-12-24T22:14:19.478856+00:00",
+    "reviewed_at": "2026-12-24T22:14:19.478856+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -9726,6 +10446,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "96886880-f929-440c-af20-a2f69c41dc83",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2004,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Tapa del programa 2004 (archivo), fecha anunciada: https://amgueddfa.org/item/a9983a758730/",
+      "lote": "71e7561f-0fc2-4aad-83a3-09cf284867d1",
+      "value": "2004-10-22"
+    },
+    "created_at": "2026-12-24T22:14:17.777985+00:00",
+    "reviewed_at": "2026-12-24T22:14:17.777985+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "969a6ab6-dba3-434e-9451-5e62cde917f3",
     "type": "upload",
     "coleccion": "chubut",
@@ -9848,6 +10584,22 @@
     "display_name": "Raúl Horacio Comes"
   },
   {
+    "id": "97b25b48-eee0-4646-84f1-6ce19ffc6480",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2004,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa 2006 (archivo): https://amgueddfa.org/item/b64a2b4db146/",
+      "lote": "865cb6ab-c5bc-498b-9a5e-3cfb0131d8b9",
+      "value": "Premio Mimosa (poesía en castellano): Lidia Esther Romero («Solo así»)"
+    },
+    "created_at": "2026-12-24T22:14:22.741711+00:00",
+    "reviewed_at": "2026-12-24T22:14:22.741711+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "98011ac5-18f0-4276-a35d-012aa8d4cdc2",
     "type": "fact",
     "coleccion": "trevelin",
@@ -9861,6 +10613,22 @@
     },
     "created_at": "2026-11-14T14:09:43.410289+00:00",
     "reviewed_at": "2026-11-14T14:09:43.410289+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "98093e72-952c-4aee-b414-bb07ccf062c8",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2018,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Video de la edición: https://www.youtube.com/watch?v=xbbcuV2m-as",
+      "lote": "865cb6ab-c5bc-498b-9a5e-3cfb0131d8b9",
+      "value": "Fue la 15.ª edición."
+    },
+    "created_at": "2026-12-24T22:14:22.741711+00:00",
+    "reviewed_at": "2026-12-24T22:14:22.741711+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -10073,6 +10841,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "9a71dbac-5faa-4b36-82d3-b231ede9756e",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2008,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa 2010 (archivo): https://amgueddfa.org/item/6d400cf8c8fc/",
+      "lote": "865cb6ab-c5bc-498b-9a5e-3cfb0131d8b9",
+      "value": "Premio Mimosa (poesía en castellano): Iris Lloyd («El maestro de música»)"
+    },
+    "created_at": "2026-12-24T22:14:22.741711+00:00",
+    "reviewed_at": "2026-12-24T22:14:22.741711+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "9a81650c-71c1-4cce-b6cb-f5fbdb25374c",
     "type": "upload",
     "coleccion": "chubut",
@@ -10163,6 +10947,22 @@
     },
     "created_at": "2026-12-23T23:09:24.621013+00:00",
     "reviewed_at": "2026-12-23T23:09:24.621013+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "9b48c469-328b-4713-b988-ffbf55c0a0a6",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2023,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "Programa del día 2023 (archivo): https://amgueddfa.org/item/7a78374d6b64/",
+      "lote": "865cb6ab-c5bc-498b-9a5e-3cfb0131d8b9",
+      "value": "Universidad del Chubut, Puerto Madryn"
+    },
+    "created_at": "2026-12-24T22:14:22.741711+00:00",
+    "reviewed_at": "2026-12-24T22:14:22.741711+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -10268,6 +11068,22 @@
     },
     "created_at": "2026-11-14T14:09:14.140694+00:00",
     "reviewed_at": "2026-11-14T14:09:14.140694+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "9cbfe630-7678-464e-a6e2-8212220088da",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2005,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Programa 2007 (archivo): https://amgueddfa.org/item/7ebcd7a909e3/",
+      "lote": "865cb6ab-c5bc-498b-9a5e-3cfb0131d8b9",
+      "value": "si"
+    },
+    "created_at": "2026-12-24T22:14:22.741711+00:00",
+    "reviewed_at": "2026-12-24T22:14:22.741711+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -10629,6 +11445,38 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "a0ec8a04-4bed-4a85-a395-848225df2253",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2019,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "Video del archivo, cartel (26:25): https://www.youtube.com/watch?v=gPiBSeUPIrg&t=1585s",
+      "lote": "71e7561f-0fc2-4aad-83a3-09cf284867d1",
+      "value": "Salón San David, Trelew"
+    },
+    "created_at": "2026-12-24T22:14:17.777985+00:00",
+    "reviewed_at": "2026-12-24T22:14:17.777985+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "a0f9c394-cda3-4caa-9222-145aa62413df",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2016,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Programa del día 2016 (archivo): https://amgueddfa.org/item/c54663a8a84f/",
+      "lote": "865cb6ab-c5bc-498b-9a5e-3cfb0131d8b9",
+      "value": "2016-08-06"
+    },
+    "created_at": "2026-12-24T22:14:22.741711+00:00",
+    "reviewed_at": "2026-12-24T22:14:22.741711+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "a116ad37-bece-43c5-b697-71c2d43c9518",
     "type": "fact",
     "coleccion": "chubut",
@@ -10855,6 +11703,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "a39f92bb-ec74-4667-bb11-22bf96be23fb",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1986,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Tapa del programa 1986 (archivo), fecha anunciada: https://amgueddfa.org/item/ec13aef9e9c9/",
+      "lote": "53345573-3e97-49f3-bfc9-80dd933cb6ed",
+      "value": "Anunciado para el 6 de septiembre de 1986 en la tapa del programa. No hay todavía una prueba de que se haya hecho."
+    },
+    "created_at": "2026-12-24T22:14:19.478856+00:00",
+    "reviewed_at": "2026-12-24T22:14:19.478856+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "a3b893d0-ff7f-4667-a50b-1a9b8c8d1823",
     "type": "fact",
     "coleccion": "chubut",
@@ -10899,6 +11763,22 @@
     },
     "created_at": "2026-12-23T23:31:24.703016+00:00",
     "reviewed_at": "2026-12-23T23:31:24.703016+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "a4442a4d-291a-406f-830e-061bb520e3c4",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2016,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Video del archivo, cartel (23:20): https://www.youtube.com/watch?v=3JjIUkEWDmw&t=1400s",
+      "lote": "d99d5168-768c-4948-9369-17c6675a5604",
+      "value": "2016-05-06"
+    },
+    "created_at": "2026-12-24T22:14:21.118231+00:00",
+    "reviewed_at": "2026-12-24T22:14:21.118231+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -11440,6 +12320,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "ababf64b-6cf8-48c6-b771-606281e1289a",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1989,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Tapa del programa 1989 (archivo), fecha anunciada: https://amgueddfa.org/item/c30ef6382761/",
+      "lote": "53345573-3e97-49f3-bfc9-80dd933cb6ed",
+      "value": "Anunciado para el 2 de septiembre de 1989 en la tapa del programa. No hay todavía una prueba de que se haya hecho."
+    },
+    "created_at": "2026-12-24T22:14:19.478856+00:00",
+    "reviewed_at": "2026-12-24T22:14:19.478856+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "ac0dec37-9e55-43b4-9925-fb069e35a990",
     "type": "fact",
     "coleccion": "chubut",
@@ -11749,6 +12645,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "b1bfb234-7eaf-447c-aad3-b56b26621d31",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1984,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Tapa del programa 1984 (archivo), fecha anunciada: https://amgueddfa.org/item/e8f47bb7e17e/",
+      "lote": "53345573-3e97-49f3-bfc9-80dd933cb6ed",
+      "value": "Anunciado para el 8 de septiembre de 1984 en la tapa del programa. No hay todavía una prueba de que se haya hecho."
+    },
+    "created_at": "2026-12-24T22:14:19.478856+00:00",
+    "reviewed_at": "2026-12-24T22:14:19.478856+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "b1d313fc-b309-4c6f-b1c4-f8242aa67371",
     "type": "fact",
     "coleccion": "chubut",
@@ -11972,6 +12884,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "b4fd9c49-dbd7-422e-a74c-9ee1256f610c",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2016,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Lista de resultados del Eisteddfod Mimosa 2018 en el archivo, comp. 82 (no pública)",
+      "lote": "865cb6ab-c5bc-498b-9a5e-3cfb0131d8b9",
+      "value": "Premio Mimosa (poesía en castellano): Alejandro Jones («Los baguales»)"
+    },
+    "created_at": "2026-12-24T22:14:22.741711+00:00",
+    "reviewed_at": "2026-12-24T22:14:22.741711+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "b5ab7a26-7143-45db-8d33-3b8e8ca736e4",
     "type": "fact",
     "coleccion": "trevelin",
@@ -12052,6 +12980,22 @@
     "created_at": "2026-11-16T18:31:17.630618+00:00",
     "reviewed_at": "2026-11-16T18:31:17.630618+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "b6e6b173-6255-4364-bb58-acab48f42424",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2011,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Programa 2011 (archivo): https://amgueddfa.org/item/531a06488812/",
+      "lote": "d99d5168-768c-4948-9369-17c6675a5604",
+      "value": "2011-04-29"
+    },
+    "created_at": "2026-12-24T22:14:21.118231+00:00",
+    "reviewed_at": "2026-12-24T22:14:21.118231+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "b710aae3-7fc7-41db-a782-a7208361180b",
@@ -12215,6 +13159,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "b919cf51-c341-4945-a237-34680b17b1d0",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2016,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Video de la edición: https://www.youtube.com/watch?v=GoP4xaIB-Js",
+      "lote": "865cb6ab-c5bc-498b-9a5e-3cfb0131d8b9",
+      "value": "Fue la 13.ª edición."
+    },
+    "created_at": "2026-12-24T22:14:22.741711+00:00",
+    "reviewed_at": "2026-12-24T22:14:22.741711+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -12460,6 +13420,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "bce506ee-3390-4545-baf2-9cf444bb26e0",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2015,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Video del archivo, cartel (1:55): https://www.youtube.com/watch?v=Rk5jx9R6gKo&t=115s",
+      "lote": "71e7561f-0fc2-4aad-83a3-09cf284867d1",
+      "value": "2015-11-05"
+    },
+    "created_at": "2026-12-24T22:14:17.777985+00:00",
+    "reviewed_at": "2026-12-24T22:14:17.777985+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "bcfa18cb-8d9c-4890-9da7-f914c050fe9c",
     "type": "tag",
     "coleccion": "chubut",
@@ -12639,6 +13615,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "bed15045-82f9-4b88-8c91-2ba9a6220a6f",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2013,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa 2015 (archivo): https://amgueddfa.org/item/57f26ffc0557/",
+      "lote": "865cb6ab-c5bc-498b-9a5e-3cfb0131d8b9",
+      "value": "Premio Mimosa (poesía en castellano): Vilma Nanci Jones («Quitapenas de otoño»)"
+    },
+    "created_at": "2026-12-24T22:14:22.741711+00:00",
+    "reviewed_at": "2026-12-24T22:14:22.741711+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "befa21f0-f5e4-413b-b53c-e11255b409ce",
     "type": "fact",
     "coleccion": "trevelin",
@@ -12652,6 +13644,22 @@
     },
     "created_at": "2026-11-14T14:09:50.695454+00:00",
     "reviewed_at": "2026-11-14T14:09:50.695454+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "bf36e326-2d13-410a-a480-e9e7ef304e35",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1984,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Tapa del programa 1984 (archivo), fecha anunciada: https://amgueddfa.org/item/e8f47bb7e17e/",
+      "lote": "71e7561f-0fc2-4aad-83a3-09cf284867d1",
+      "value": "1984-10-27"
+    },
+    "created_at": "2026-12-24T22:14:17.777985+00:00",
+    "reviewed_at": "2026-12-24T22:14:17.777985+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -13703,6 +14711,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "cc085fb8-83ac-49c9-91f5-95fba824bf72",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1986,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Tapa del programa 1986 (archivo), fecha anunciada: https://amgueddfa.org/item/ec13aef9e9c9/",
+      "lote": "71e7561f-0fc2-4aad-83a3-09cf284867d1",
+      "value": "1986-10-18"
+    },
+    "created_at": "2026-12-24T22:14:17.777985+00:00",
+    "reviewed_at": "2026-12-24T22:14:17.777985+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "cc8d060d-3cc4-45da-8f98-14a37f6628dd",
     "type": "fact",
     "coleccion": "chubut",
@@ -13980,6 +15004,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "d2875353-fc47-4175-8ccf-f39f60f684ce",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1990,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Tapa del programa 1990 (archivo), fecha anunciada: https://amgueddfa.org/item/f0bf76bbdf5b/",
+      "lote": "53345573-3e97-49f3-bfc9-80dd933cb6ed",
+      "value": "Anunciado para el 8 de septiembre de 1990 en la tapa del programa. No hay todavía una prueba de que se haya hecho."
+    },
+    "created_at": "2026-12-24T22:14:19.478856+00:00",
+    "reviewed_at": "2026-12-24T22:14:19.478856+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "d2d4eff4-2fa6-48b3-a481-c74ad00d6765",
     "type": "tag",
     "coleccion": "chubut",
@@ -14054,6 +15094,22 @@
     },
     "created_at": "2026-12-23T23:09:24.621013+00:00",
     "reviewed_at": "2026-12-23T23:09:24.621013+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "d3f29824-1e12-4384-8f65-c545c0215a7a",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2025,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa 2026 (archivo): https://amgueddfa.org/item/e69909990a66/",
+      "lote": "d99d5168-768c-4948-9369-17c6675a5604",
+      "value": "La Corona fue para el poema «Querencia»."
+    },
+    "created_at": "2026-12-24T22:14:21.118231+00:00",
+    "reviewed_at": "2026-12-24T22:14:21.118231+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -14146,6 +15202,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "d62f75fe-f5eb-4f1e-ac42-b96e3b341ba2",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2018,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Video de la edición: https://www.youtube.com/watch?v=xbbcuV2m-as",
+      "lote": "865cb6ab-c5bc-498b-9a5e-3cfb0131d8b9",
+      "value": "2018-08-04"
+    },
+    "created_at": "2026-12-24T22:14:22.741711+00:00",
+    "reviewed_at": "2026-12-24T22:14:22.741711+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "d64ea2e0-4d2b-4ae0-9471-a22f9536b71e",
     "type": "tag",
     "coleccion": "chubut",
@@ -14201,6 +15273,22 @@
     },
     "created_at": "2026-11-19T22:56:16.125403+00:00",
     "reviewed_at": "2026-11-19T22:56:16.125403+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "d72d4305-7f70-4a99-8af3-00a724288510",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2012,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Lista de resultados del Eisteddfod Mimosa 2014 en el archivo, comp. 85 (no pública)",
+      "lote": "865cb6ab-c5bc-498b-9a5e-3cfb0131d8b9",
+      "value": "Premio Mimosa (poesía en castellano): Arié Lloyd de Lewis («Regreso a Bryn Crwn»)"
+    },
+    "created_at": "2026-12-24T22:14:22.741711+00:00",
+    "reviewed_at": "2026-12-24T22:14:22.741711+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -14412,6 +15500,22 @@
     "created_at": "2026-11-16T18:31:17.630618+00:00",
     "reviewed_at": "2026-11-16T18:31:17.630618+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "d9cdcd2d-93d9-419a-98c7-dc6463c6f22f",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2015,
+    "item_id": null,
+    "payload": {
+      "field": "end_date",
+      "fuente": "Video del archivo, cartel (1:55): https://www.youtube.com/watch?v=Rk5jx9R6gKo&t=115s",
+      "lote": "71e7561f-0fc2-4aad-83a3-09cf284867d1",
+      "value": "2015-11-07"
+    },
+    "created_at": "2026-12-24T22:14:17.777985+00:00",
+    "reviewed_at": "2026-12-24T22:14:17.777985+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "da03774d-967a-4178-bc10-e5b1985b116f",
@@ -14923,6 +16027,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "e170562e-51b7-49b6-8c89-ffe1f3a66570",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1981,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Tapa del programa 1981 (archivo), fecha anunciada: https://amgueddfa.org/item/88833f04f52d/",
+      "lote": "53345573-3e97-49f3-bfc9-80dd933cb6ed",
+      "value": "Anunciado para el 5 de septiembre de 1981 en la tapa del programa. No hay todavía una prueba de que se haya hecho."
+    },
+    "created_at": "2026-12-24T22:14:19.478856+00:00",
+    "reviewed_at": "2026-12-24T22:14:19.478856+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "e1841e1e-c35c-489f-b49c-bf387cc9a338",
     "type": "tag",
     "coleccion": "chubut",
@@ -14983,6 +16103,22 @@
     },
     "created_at": "2026-12-16T11:25:46.843068+00:00",
     "reviewed_at": "2026-12-16T11:25:46.843068+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "e2288f9a-ffc6-4ed7-9d72-65cb5442453f",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2014,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa 2016 (archivo): https://amgueddfa.org/item/f2ab0f951ab5/",
+      "lote": "865cb6ab-c5bc-498b-9a5e-3cfb0131d8b9",
+      "value": "El Premio Mimosa fue para el poema «Déjà vu»."
+    },
+    "created_at": "2026-12-24T22:14:22.741711+00:00",
+    "reviewed_at": "2026-12-24T22:14:22.741711+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -15206,6 +16342,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "e55c4194-37a7-48fd-9efb-910c02d81d4a",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1985,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Programa del día 1985 (archivo): https://amgueddfa.org/item/121a08444512/",
+      "lote": "53345573-3e97-49f3-bfc9-80dd933cb6ed",
+      "value": "1985-09-07"
+    },
+    "created_at": "2026-12-24T22:14:19.478856+00:00",
+    "reviewed_at": "2026-12-24T22:14:19.478856+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "e5c430a7-0d0c-416a-b3d6-e150486d855c",
     "type": "tag",
     "coleccion": "chubut",
@@ -15216,6 +16368,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "e5f27c43-fa5a-4205-ae5b-464874e9e0b6",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2011,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "Programa del día 2011 (archivo): https://amgueddfa.org/item/94ee7d46577c/",
+      "lote": "71e7561f-0fc2-4aad-83a3-09cf284867d1",
+      "value": "Salón Juan Andrés Fernández, Trelew"
+    },
+    "created_at": "2026-12-24T22:14:17.777985+00:00",
+    "reviewed_at": "2026-12-24T22:14:17.777985+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -15428,6 +16596,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "e9c5d47f-9254-4dc1-8fcb-264f59c04cdf",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2023,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Programa del día 2023 (archivo): https://amgueddfa.org/item/7a78374d6b64/",
+      "lote": "865cb6ab-c5bc-498b-9a5e-3cfb0131d8b9",
+      "value": "2023-08-18"
+    },
+    "created_at": "2026-12-24T22:14:22.741711+00:00",
+    "reviewed_at": "2026-12-24T22:14:22.741711+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "e9d49fd6-7016-468d-a535-20445503f196",
     "type": "tag",
     "coleccion": "chubut",
@@ -15487,6 +16671,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "eaa458b0-ef5e-44e4-b054-46bff0c77af8",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2020,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Video del archivo, cartel (3:20): https://www.youtube.com/watch?v=xMBjWOo2VBM&t=200s",
+      "lote": "d99d5168-768c-4948-9369-17c6675a5604",
+      "value": "Fue la 43.ª edición."
+    },
+    "created_at": "2026-12-24T22:14:21.118231+00:00",
+    "reviewed_at": "2026-12-24T22:14:21.118231+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "eaad1058-7857-4ce6-965c-07fe44010acc",
     "type": "tag",
     "coleccion": "juventud",
@@ -15513,6 +16713,22 @@
     },
     "created_at": "2026-12-23T23:31:22.922643+00:00",
     "reviewed_at": "2026-12-23T23:31:22.922643+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "eaba9d1a-9475-4d26-b533-8517c096c402",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1990,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Tapa del programa 1990 (archivo), fecha anunciada: https://amgueddfa.org/item/f0bf76bbdf5b/",
+      "lote": "53345573-3e97-49f3-bfc9-80dd933cb6ed",
+      "value": "1990-09-08"
+    },
+    "created_at": "2026-12-24T22:14:19.478856+00:00",
+    "reviewed_at": "2026-12-24T22:14:19.478856+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -15607,6 +16823,22 @@
     "created_at": "2026-11-17T20:15:16.839149+00:00",
     "reviewed_at": "2026-11-17T20:15:16.839149+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "ecc44c27-4383-4248-b7a2-c914e255d591",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2009,
+    "item_id": null,
+    "payload": {
+      "field": "end_date",
+      "fuente": "Lista de resultados de esa edición en el archivo (no pública)",
+      "lote": "71e7561f-0fc2-4aad-83a3-09cf284867d1",
+      "value": "2009-10-31"
+    },
+    "created_at": "2026-12-24T22:14:17.777985+00:00",
+    "reviewed_at": "2026-12-24T22:14:17.777985+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "edabd0f2-7a4f-4a75-ac51-b6b53f4ee7f5",
@@ -15717,6 +16949,22 @@
     "created_at": "2026-11-16T18:39:27.894079+00:00",
     "reviewed_at": "2026-11-16T18:39:27.894079+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "eec51298-79d5-404b-95a5-15c2f45cc1f6",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2006,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa 2008 (archivo): https://amgueddfa.org/item/0bf6d84790ae/",
+      "lote": "865cb6ab-c5bc-498b-9a5e-3cfb0131d8b9",
+      "value": "Premio Mimosa (poesía en castellano): Celia Amanda Sala Davies («A doña María Epul de Cañuqueo»)"
+    },
+    "created_at": "2026-12-24T22:14:22.741711+00:00",
+    "reviewed_at": "2026-12-24T22:14:22.741711+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "ef047eeb-7a49-4ac3-a0c2-1127a32c6fa4",
@@ -16198,6 +17446,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "f6ab4492-4dec-4f68-b9ed-f2b5f99255f5",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1985,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Tapa del programa 1985 (archivo), fecha anunciada: https://amgueddfa.org/item/450c6b48e2e6/",
+      "lote": "71e7561f-0fc2-4aad-83a3-09cf284867d1",
+      "value": "1985-10-26"
+    },
+    "created_at": "2026-12-24T22:14:17.777985+00:00",
+    "reviewed_at": "2026-12-24T22:14:17.777985+00:00",
     "display_name": "Kevin Roberts"
   },
   {

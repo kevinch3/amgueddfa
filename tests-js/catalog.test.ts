@@ -167,6 +167,14 @@ describe('catalog', () => {
       expect(editionCover('chubut', 1991, [], B)).toBeNull();
     });
 
+    it('a programa can name another page as its cover (Trevelin 2027 opens with the 1977 programa)', () => {
+      const pages = Array.from({ length: 12 }, (_, i) => `01fbd11ce6ce/p${String(i + 1).padStart(2, '0')}.webp`);
+      setItems([mk({ id: '01fbd11ce6ce', fecha: { year: 1990 }, tipo: 'programa', formato: 'pdf', title: 'Programa', page_paths: pages, thumb: '01fbd11ce6ce/thumb.webp' })]);
+      const c = editionCover('chubut', 1990, [], B)!;
+      expect(c.page).toMatch(/\/p10\.webp$/);
+      expect(c.thumb).toBe(c.page);
+    });
+
     it('only programa items titled tapa count (not e.g. the cover-design contest rules)', () => {
       setItems([
         mk({ id: '000000000004', fecha: { year: 1990 }, tipo: 'bases', formato: 'image', title: 'concurso-tapa-programa', page_paths: ['d/p01.webp'], thumb: 'd/thumb.webp' }),

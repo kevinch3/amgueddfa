@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import ItemCard from '../../components/ItemCard.astro';
 import { pageUrls } from '../../lib/catalog';
 import { factDisplay, factInOriginal, type Contribution } from '../../lib/contrib';
+import { captura, capturaUrl } from '../../lib/capturas';
 import { waybackLookup, type Source } from '../../lib/fuentes';
 import { siteSources } from '../../lib/fuentes-site';
 import { contentLang, intlLocales, t } from '../../lib/i18n';
@@ -30,6 +31,8 @@ const shots = source.items
   .map((i) => ({ item: i, img: pageUrls(i)[0] ?? null, caption: i.note_public }))
   .filter((s) => s.img || s.caption);
 const lookup = waybackLookup(source);
+// The cited web page as it was (#197), so a dead link is never the end.
+const web = captura(source.slug);
 const where = (c: Contribution) =>
   c.item_id ? url(`item/${c.item_id}/`) : c.coleccion && c.year ? url(`${c.coleccion}/${c.year}/`) : null;
 const whereLabel = (c: Contribution) =>
@@ -65,6 +68,17 @@ const contributions = [...source.contributions].sort((a, b) =>
   <div class="fuente-cuerpo">
     {!persona && <section class="fuente-captura" aria-labelledby="captura-t">
       <h2 id="captura-t">{t('fuentes.captura_titulo')}</h2>
+      {web?.rota ? (
+        <p class="fuente-rota">{t('fuentes.rota')}{web.wayback && <>{' '}<a href={web.wayback} rel="noopener noreferrer nofollow">{t('fuentes.rota_copia')}</a></>}</p>
+      ) : source.url && (
+        <p><a class="btn" href={source.url} rel="noopener noreferrer nofollow">{t('fuentes.ir_original')}</a></p>
+      )}
+      {web && (
+        <figure class="captura-web">
+          <img src={capturaUrl(source.slug)} width={web.w} height={web.h} alt={`${web.titulo}. ${web.texto}`} lang={contentLang()} decoding="async" />
+          <figcaption class="muted">{t('fuentes.captura_web', { fecha: fmt(web.fecha) })}</figcaption>
+        </figure>
+      )}
       {shots.length > 0 ? (
         <>
           <p class="muted">{t('fuentes.captura_ayuda')}</p>
@@ -82,7 +96,7 @@ const contributions = [...source.contributions].sort((a, b) =>
             ))}
           </ul>
         </>
-      ) : (
+      ) : !web && (
         <p class="muted">{t('fuentes.sin_captura')}</p>
       )}
     </section>}

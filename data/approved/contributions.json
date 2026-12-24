@@ -320,6 +320,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "046bd714-9061-4cd7-92d0-daf84f8e8ed8",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2021,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Deducido del número de edición, Programa 2023 (archivo): https://amgueddfa.org/item/889fb13d57db/",
+      "lote": "cbc3c7d8-1fe4-49f5-a491-945c9ae0fcae",
+      "value": "no"
+    },
+    "created_at": "2026-12-24T23:52:49.613414+00:00",
+    "reviewed_at": "2026-12-24T23:52:49.613414+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "048af0b6-c37d-4c13-b6f7-33a1e030dc43",
     "type": "tag",
     "coleccion": "chubut",
@@ -2941,6 +2957,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "2c7ea894-2bcf-4eac-b798-ab279f3d3a09",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1981,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "El Regional, 05/09/1982, p. 1 («por tercer año consecutivo»): https://amgueddfa.org/prensa/el-regional/1982-09-05/#a1",
+      "lote": "7017b1c3-a474-4031-bf1a-76f0cd92ed0c",
+      "value": "si"
+    },
+    "created_at": "2026-12-24T23:52:47.875732+00:00",
+    "reviewed_at": "2026-12-24T23:52:47.875732+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "2ca38dd5-9c06-4125-9feb-e79f54972f8b",
     "type": "fact",
     "coleccion": "chubut",
@@ -3076,6 +3108,22 @@
     },
     "created_at": "2026-12-23T07:16:49.794343+00:00",
     "reviewed_at": "2026-12-23T07:16:49.794343+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "2e52a0f5-f617-406d-b178-b7737fa7158d",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1981,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Regional, 05/09/1982, p. 1 («por tercer año consecutivo»): https://amgueddfa.org/prensa/el-regional/1982-09-05/#a1",
+      "lote": "7017b1c3-a474-4031-bf1a-76f0cd92ed0c",
+      "value": "Medalla de oro: Javier González."
+    },
+    "created_at": "2026-12-24T23:52:47.875732+00:00",
+    "reviewed_at": "2026-12-24T23:52:47.875732+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -3499,6 +3547,22 @@
     },
     "created_at": "2026-12-17T09:40:14.148066+00:00",
     "reviewed_at": "2026-12-17T09:40:14.148066+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "363172dc-42ab-4660-adc6-d009be5466b7",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2022,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Deducido del número de edición, Programa 2023 (archivo): https://amgueddfa.org/item/889fb13d57db/",
+      "lote": "cbc3c7d8-1fe4-49f5-a491-945c9ae0fcae",
+      "value": "No se hizo: la edición de 2019 fue la 16.ª y la siguiente, en 2023, la 17.ª."
+    },
+    "created_at": "2026-12-24T23:52:49.613414+00:00",
+    "reviewed_at": "2026-12-24T23:52:49.613414+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -3972,6 +4036,22 @@
     "created_at": "2026-11-16T18:31:17.630618+00:00",
     "reviewed_at": "2026-11-16T18:31:17.630618+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "3cb59e1b-f281-4d95-927c-4e3893aaefb1",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2020,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Deducido del número de edición, Programa 2023 (archivo): https://amgueddfa.org/item/889fb13d57db/",
+      "lote": "cbc3c7d8-1fe4-49f5-a491-945c9ae0fcae",
+      "value": "no"
+    },
+    "created_at": "2026-12-24T23:52:49.613414+00:00",
+    "reviewed_at": "2026-12-24T23:52:49.613414+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "3cc4f200-a0f8-4a06-9b6b-e9898b6c16ec",
@@ -7424,6 +7504,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "6f40045d-6d01-4514-8cb3-03b066c0156e",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1980,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "El Regional, 05/09/1982, p. 1 («por tercer año consecutivo»): https://amgueddfa.org/prensa/el-regional/1982-09-05/#a1",
+      "lote": "7017b1c3-a474-4031-bf1a-76f0cd92ed0c",
+      "value": "si"
+    },
+    "created_at": "2026-12-24T23:52:47.875732+00:00",
+    "reviewed_at": "2026-12-24T23:52:47.875732+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "6f71e8f2-1e83-42c9-9392-00cc3802672d",
     "type": "fact",
     "coleccion": "trevelin",
@@ -8119,6 +8215,22 @@
     },
     "created_at": "2026-12-23T08:00:15.164244+00:00",
     "reviewed_at": "2026-12-23T08:00:15.164244+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "76ddd904-c633-47bc-ae58-1f778602674b",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2022,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Deducido del número de edición, Programa 2023 (archivo): https://amgueddfa.org/item/889fb13d57db/",
+      "lote": "cbc3c7d8-1fe4-49f5-a491-945c9ae0fcae",
+      "value": "no"
+    },
+    "created_at": "2026-12-24T23:52:49.613414+00:00",
+    "reviewed_at": "2026-12-24T23:52:49.613414+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -9025,6 +9137,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "84267072-13d3-40fe-8b40-450485dd5c87",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2021,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Deducido del número de edición, Programa 2023 (archivo): https://amgueddfa.org/item/889fb13d57db/",
+      "lote": "cbc3c7d8-1fe4-49f5-a491-945c9ae0fcae",
+      "value": "No se hizo: la edición de 2019 fue la 16.ª y la siguiente, en 2023, la 17.ª."
+    },
+    "created_at": "2026-12-24T23:52:49.613414+00:00",
+    "reviewed_at": "2026-12-24T23:52:49.613414+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "8470453c-a9f4-498a-8ea6-8f1c35f692e6",
     "type": "fact",
     "coleccion": "chubut",
@@ -9628,6 +9756,22 @@
     },
     "created_at": "2026-12-24T22:14:17.777985+00:00",
     "reviewed_at": "2026-12-24T22:14:17.777985+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "8c8ed25e-c8eb-48df-8ffd-b7459c50b038",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2020,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Deducido del número de edición, Programa 2023 (archivo): https://amgueddfa.org/item/889fb13d57db/",
+      "lote": "cbc3c7d8-1fe4-49f5-a491-945c9ae0fcae",
+      "value": "No se hizo: la edición de 2019 fue la 16.ª y la siguiente, en 2023, la 17.ª."
+    },
+    "created_at": "2026-12-24T23:52:49.613414+00:00",
+    "reviewed_at": "2026-12-24T23:52:49.613414+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -16027,22 +16171,6 @@
     "display_name": "Kevin Roberts"
   },
   {
-    "id": "e170562e-51b7-49b6-8c89-ffe1f3a66570",
-    "type": "fact",
-    "coleccion": "juventud",
-    "year": 1981,
-    "item_id": null,
-    "payload": {
-      "field": "other",
-      "fuente": "Tapa del programa 1981 (archivo), fecha anunciada: https://amgueddfa.org/item/88833f04f52d/",
-      "lote": "53345573-3e97-49f3-bfc9-80dd933cb6ed",
-      "value": "Anunciado para el 5 de septiembre de 1981 en la tapa del programa. No hay todavía una prueba de que se haya hecho."
-    },
-    "created_at": "2026-12-24T22:14:19.478856+00:00",
-    "reviewed_at": "2026-12-24T22:14:19.478856+00:00",
-    "display_name": "Kevin Roberts"
-  },
-  {
     "id": "e1841e1e-c35c-489f-b49c-bf387cc9a338",
     "type": "tag",
     "coleccion": "chubut",
@@ -17761,6 +17889,22 @@
     "created_at": "2026-11-16T18:31:17.630618+00:00",
     "reviewed_at": "2026-11-16T18:31:17.630618+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "fc6fd181-9a4a-49c7-b435-25514f5e146e",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1980,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Regional, 05/09/1982, p. 1 («por tercer año consecutivo»): https://amgueddfa.org/prensa/el-regional/1982-09-05/#a1",
+      "lote": "7017b1c3-a474-4031-bf1a-76f0cd92ed0c",
+      "value": "Medalla de oro: Javier González."
+    },
+    "created_at": "2026-12-24T23:52:47.875732+00:00",
+    "reviewed_at": "2026-12-24T23:52:47.875732+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "fc7d6933-b7f7-4dda-ba5d-25c9ae733dd6",

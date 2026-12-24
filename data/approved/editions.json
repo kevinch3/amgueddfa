@@ -739,6 +739,18 @@
   },
   {
     "coleccion": "juventud",
+    "year": 1980,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "juventud",
+    "year": 1981,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "juventud",
     "year": 1982,
     "status": "held",
     "note": null
@@ -963,6 +975,24 @@
     "coleccion": "mimosa",
     "year": 2019,
     "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "mimosa",
+    "year": 2020,
+    "status": "not_held",
+    "note": null
+  },
+  {
+    "coleccion": "mimosa",
+    "year": 2021,
+    "status": "not_held",
+    "note": null
+  },
+  {
+    "coleccion": "mimosa",
+    "year": 2022,
+    "status": "not_held",
     "note": null
   },
   {

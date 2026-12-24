@@ -165,6 +165,9 @@ export function undocumented(f: FestivalSlug, year: number, approved: DatedLike[
 /** Catalog titles that name the cover of a programa. */
 const TAPA_TITLE = /\b(tapa|portada)\b/i;
 
+/** Programas whose cover is not their first page: item id → page. Trevelin 2027 opens with the 1977 programa. */
+const COVER_PAGE: Record<string, number> = { '01fbd11ce6ce': 10 };
+
 /** An edition's cover: a large page image (year header) and a thumbnail (timeline). */
 /** The edition cover's largest box in CSS px (global.css .tapa: max-width 16rem, max-height 22rem). */
 const COVER_MAX = [256, 352] as const;
@@ -214,8 +217,9 @@ export function editionCover(
   const fromCatalog = list.find((i) => i.tipo === 'programa' && TAPA_TITLE.test(i.title))
     ?? list.find((i) => i.tipo === 'programa' && i.formato === 'pdf');
   if (fromCatalog) {
-    const page = pageUrls(fromCatalog)[0];
-    return { page, thumb: thumbUrl(fromCatalog) ?? page, ...coverBox(fromCatalog.page_size) };
+    const chosen = pageUrls(fromCatalog)[(COVER_PAGE[fromCatalog.id] ?? 0) - 1];
+    const page = chosen ?? pageUrls(fromCatalog)[0];
+    return { page, thumb: chosen ?? thumbUrl(fromCatalog) ?? page, ...coverBox(fromCatalog.page_size) };
   }
   for (const c of mine.filter((x) => x.payload?.complete === true)) {
     const cover = uploadCover(c, mediaBase);

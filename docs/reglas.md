@@ -78,6 +78,22 @@ Decisions without a test, and what may be done without asking: `docs/decisiones.
    Test: the build itself (`scripts/presupuesto.mjs`), `tests-js/presupuesto.test.ts`,
    `tests-js/build.test.ts` ("size budget").
 
+## Captures of the cited web pages
+
+A fact's small «fuente» link opens its source page (`/fuente/<slug>/`), never the cited page directly, so a dead link is
+not the end. For a web page that page shows a capture (#197): headline, date, author and the lines that support the
+fact, as the page printed them; `[…]` marks what was left out.
+
+- **No photos, and not the whole article.** The text belongs to its publisher, and most photos show children.
+- **No child is named**, in the lines or the headline: such a page gets no capture. Nor does a winner of unknown age.
+- The whole page is kept only in a private folder (`pagina.mhtml`), and the crops are cut from it offline.
+- Steps, for new facts: `node scripts/fuentes/guardar.mjs <private folder>` (each site once every 11 s; pages already
+  saved are skipped) → read the page and add its lines to `<private folder>/recortes.json` →
+  `node scripts/fuentes/recortar.mjs <private folder> <output>` → look at every image → copy them to `capturas/` in the
+  media bucket (never under `media/`, which a full catalog run mirrors). Publishing them needs the maintainer's OK.
+- `python3 -m scripts.fuentes.revisar` marks the pages that no longer open (`rota`); their button becomes a notice.
+- Sites that refuse programs, social networks and existing archives are left out (`SKIP` in `scripts/fuentes/paginas.mjs`).
+
 ## Adding a collection
 
 1. Add its entry to `src/data/colecciones.json` (id, group, form, archive folder,

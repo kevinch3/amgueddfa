@@ -144,7 +144,7 @@ export function contributionSourceSlug(c: Pick<Contribution, 'payload' | 'displa
 }
 
 /** How a block names where a contribution comes from: a label and, when there is one, a link. */
-/** `original`: the URL the fuente cites, if any (the compact fact link opens it). */
+/** `original`: the URL the fuente cites, if any. */
 export type SourceRef = { label: string; href: string | null; own: boolean; original?: string | null };
 
 /**
@@ -163,6 +163,16 @@ export function sourceRef(c: Pick<Contribution, 'payload' | 'display_name'>, kno
     return { label, href: page ?? href ?? null, own: true, original: href ?? null };
   }
   return page ? { label: t('fuentes.comunidad'), href: page, own: false } : null;
+}
+
+/**
+ * Where the small "fuente" link of a fact goes: its source page, which keeps what the cited page said and links to it.
+ * A document or article of this site opens directly; so does a cited page without a source page yet (a live row).
+ */
+export function compactTarget(ref: SourceRef): { href: string; external: boolean } | null {
+  const own = ref.original && /^https?:\/\/(www\.)?amgueddfa\.org\//.test(ref.original);
+  const href = own ? ref.original! : ref.href ?? ref.original;
+  return href ? { href, external: !own && href === ref.original } : null;
 }
 
 /** Browser side: the source pages the build made for contributions (#fuentes-data), read once. */

@@ -1045,6 +1045,30 @@
   },
   {
     "coleccion": "trevelin",
+    "year": 1990,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "trevelin",
+    "year": 1995,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "trevelin",
+    "year": 2002,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "trevelin",
+    "year": 2009,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "trevelin",
     "year": 2011,
     "status": "held",
     "note": null

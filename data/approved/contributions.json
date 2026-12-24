@@ -273,6 +273,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "037ac0fe-ef20-478f-8e39-b9aa918d0c0b",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2013,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "Diario Jornada, 14/09/2013: https://diariojornada.com.ar/79127/Sociedad/Giselle_Redondo_de_Trelew_gano_la_Medalla_del_poeta",
+      "lote": "3307c827-e90e-445d-a561-6a1f623bef7a",
+      "value": "Gimnasio Municipal de Gaiman"
+    },
+    "created_at": "2026-12-24T11:31:13.153073+00:00",
+    "reviewed_at": "2026-12-24T11:31:13.153073+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "04003a75-fef7-4cb6-9723-0ae1aa441129",
     "type": "fact",
     "coleccion": "chubut",
@@ -1119,6 +1135,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "129fc43b-91eb-4d84-8b46-dd85e8c1cceb",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2017,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Diario Jornada, 30/10/2017: https://www.diariojornada.com.ar/199348/magazine/el_eisteddfod_del_chubut_y_una_nueva_coronacion",
+      "lote": "5be4d853-4749-446c-a654-efe84f70d6d5",
+      "value": "La Corona fue para el poema «Pasar el invierno», elegido entre 76 trabajos. Jurado: Mercedes Gullino, Mirta Landeira y Esteban Pikiewicz."
+    },
+    "created_at": "2026-12-24T11:31:11.481759+00:00",
+    "reviewed_at": "2026-12-24T11:31:11.481759+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "12a858d6-6e74-4769-a856-d446a9d2f702",
     "type": "fact",
     "coleccion": "mimosa",
@@ -1627,6 +1659,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "1b754d34-5b04-4ce1-a4c9-668ea924e3ef",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2019,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "La Voz de Madryn, agosto de 2019: https://lavozdemadryn.com/se-llevo-a-cabo-la-16a-edicion-del-eisteddfod-mimosa-porth-madryn",
+      "lote": "40b93a81-a060-469c-a138-ed757768677a",
+      "value": "Fue la 16.ª edición."
+    },
+    "created_at": "2026-12-24T11:31:14.892669+00:00",
+    "reviewed_at": "2026-12-24T11:31:14.892669+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "1b89a114-8ab4-44aa-b823-5ecb38e8eaf2",
     "type": "fact",
     "coleccion": "chubut",
@@ -1685,6 +1733,22 @@
     "created_at": "2026-12-04T15:18:32.511992+00:00",
     "reviewed_at": "2026-12-04T15:18:32.511992+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "1cdb5e0b-13b6-41ca-9254-415067c44ae5",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2013,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Diario Jornada, 14/09/2013: https://diariojornada.com.ar/79127/Sociedad/Giselle_Redondo_de_Trelew_gano_la_Medalla_del_poeta",
+      "lote": "3307c827-e90e-445d-a561-6a1f623bef7a",
+      "value": "Medalla del Poeta: Giselle Redondo, de Trelew («Otro mundo», seudónimo «Venecia»)"
+    },
+    "created_at": "2026-12-24T11:31:13.153073+00:00",
+    "reviewed_at": "2026-12-24T11:31:13.153073+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "1cddbf98-c0be-41a7-9b85-3019943e3851",
@@ -2007,6 +2071,22 @@
     "created_at": "2026-12-21T13:26:16.648421+00:00",
     "reviewed_at": "2026-12-21T13:26:16.648421+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "21ab5e76-189f-4ab6-b7ea-ded7a1e4a257",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2017,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Diario Jornada, mayo de 2017: https://www.diariojornada.com.ar/186595/magazine/joven_de_trevelin_coronada_con_el_sillon_bardico_del_eisteddfod__",
+      "lote": "33b01849-61de-4cbd-bc2c-e78f6f81cb4e",
+      "value": "2017-04-28"
+    },
+    "created_at": "2026-12-24T11:31:16.553701+00:00",
+    "reviewed_at": "2026-12-24T11:31:16.553701+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "21bcc3cb-e27c-4b85-99fa-a70e3577b3df",
@@ -3439,6 +3519,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "398d31aa-cb46-4d97-a65f-bf97d28f89af",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2017,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "El Chubut, 06/08/2017: https://www.elchubut.com.ar/nota/2017-8-6-21-13-4-masiva-concurrencia-al-eisteddfod-mimosa-porth-madryn-2017",
+      "lote": "40b93a81-a060-469c-a138-ed757768677a",
+      "value": "Fue la 14.ª edición."
+    },
+    "created_at": "2026-12-24T11:31:14.892669+00:00",
+    "reviewed_at": "2026-12-24T11:31:14.892669+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "39cb327b-3e12-4ae5-af31-e864fa734277",
     "type": "tag",
     "coleccion": "chubut",
@@ -4053,6 +4149,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "46324acf-721a-4345-8390-057d481f096b",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2014,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Diario Jornada, mayo de 2014: https://www.diariojornada.com.ar/96176/magazine/geraldine_mac_burney_gano_la_corona_del_poeta",
+      "lote": "33b01849-61de-4cbd-bc2c-e78f6f81cb4e",
+      "value": "Fue la 37.ª edición."
+    },
+    "created_at": "2026-12-24T11:31:16.553701+00:00",
+    "reviewed_at": "2026-12-24T11:31:16.553701+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "467149b5-6675-4152-a04e-1adb2ab459fb",
     "type": "fact",
     "coleccion": "juventud",
@@ -4183,6 +4295,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "4924b094-f66c-4c27-a10a-3141359ca9b1",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2018,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_corona",
+      "fuente": "Diario Jornada, octubre de 2018: https://www.diariojornada.com.ar/222677/galesa/eisteddfod_terwyn_tomos_gano_el_sillon_bardico_y_pedro_tagliabue_la_corona_del_poeta_/",
+      "lote": "5be4d853-4749-446c-a654-efe84f70d6d5",
+      "value": "Pedro Andrés Tagliabue, de Gaiman («Glacial»)"
+    },
+    "created_at": "2026-12-24T11:31:11.481759+00:00",
+    "reviewed_at": "2026-12-24T11:31:11.481759+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "49343558-94cd-4166-8a79-1a10a21b722f",
     "type": "fact",
     "coleccion": "chubut",
@@ -4244,6 +4372,22 @@
     },
     "created_at": "2026-12-23T23:09:15.257618+00:00",
     "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "49d2900a-5063-4195-9966-535a96bff7f2",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2013,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "Turismo Trelew, 04/11/2013: https://turismotrelew2010.wordpress.com/2013/11/04/eisteddfod-del-chubut-sillon-del-bardo-para-mary-green-de-trevelin/",
+      "lote": "5be4d853-4749-446c-a654-efe84f70d6d5",
+      "value": "Gimnasio Municipal N.º 1, Trelew"
+    },
+    "created_at": "2026-12-24T11:31:11.481759+00:00",
+    "reviewed_at": "2026-12-24T11:31:11.481759+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -4549,6 +4693,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "4eb52ab0-4f35-4b91-88a3-d739143b60db",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2017,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Diario Jornada, mayo de 2017: https://www.diariojornada.com.ar/186595/magazine/joven_de_trevelin_coronada_con_el_sillon_bardico_del_eisteddfod__",
+      "lote": "33b01849-61de-4cbd-bc2c-e78f6f81cb4e",
+      "value": "Fue la 40.ª edición."
+    },
+    "created_at": "2026-12-24T11:31:16.553701+00:00",
+    "reviewed_at": "2026-12-24T11:31:16.553701+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "4edf1008-b6f4-406f-8733-77346954e3ec",
     "type": "upload",
     "coleccion": "chubut",
@@ -4732,6 +4892,22 @@
     },
     "created_at": "2026-12-23T23:09:33.443736+00:00",
     "reviewed_at": "2026-12-23T23:09:33.443736+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "520fc14d-5286-4390-ac60-99b8c5bf378d",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2002,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Autores Chubutenses (UNPSJB): https://autoreschubutenses.dztw.unp.edu.ar/index.php/koha-sistema/7430-jones-owen-tydur",
+      "lote": "33b01849-61de-4cbd-bc2c-e78f6f81cb4e",
+      "value": "si"
+    },
+    "created_at": "2026-12-24T11:31:16.553701+00:00",
+    "reviewed_at": "2026-12-24T11:31:16.553701+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -5132,6 +5308,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "5751ed19-0796-404e-a892-848db90ee2c9",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2014,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Diario Jornada, 13/09/2014: https://www.diariojornada.com.ar/106481/magazine/medalla_para_micaela_entre_libros_el_poema_ganador_de_la_competencia",
+      "lote": "3307c827-e90e-445d-a561-6a1f623bef7a",
+      "value": "Medalla del Poeta: Micaela Sanzana, de Gaiman («Entre libros», seudónimo «Irene Adler»)"
+    },
+    "created_at": "2026-12-24T11:31:13.153073+00:00",
+    "reviewed_at": "2026-12-24T11:31:13.153073+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "576ba786-0145-4252-b74f-c835165aba05",
     "type": "fact",
     "coleccion": "mimosa",
@@ -5357,6 +5549,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "5b15f57b-b88c-4eb2-b317-0220b211fe30",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1976,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_corona",
+      "fuente": "Autores Chubutenses (UNPSJB): https://autoreschubutenses.dztw.unp.edu.ar/index.php/koha-sistema/20436",
+      "lote": "5be4d853-4749-446c-a654-efe84f70d6d5",
+      "value": "María Julia Alemán de Brand"
+    },
+    "created_at": "2026-12-24T11:31:11.481759+00:00",
+    "reviewed_at": "2026-12-24T11:31:11.481759+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "5b1b98d5-8cd8-498b-a82f-51bc2c620ca2",
     "type": "fact",
     "coleccion": "chubut",
@@ -5398,6 +5606,22 @@
     },
     "created_at": "2026-12-23T07:57:36.750805+00:00",
     "reviewed_at": "2026-12-23T07:57:36.750805+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "5bc2db17-add6-495a-9148-8f66103ba010",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2018,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Diario Jornada, octubre de 2018: https://www.diariojornada.com.ar/222677/galesa/eisteddfod_terwyn_tomos_gano_el_sillon_bardico_y_pedro_tagliabue_la_corona_del_poeta_/",
+      "lote": "5be4d853-4749-446c-a654-efe84f70d6d5",
+      "value": "Medalla de Plata (Asociación San David): Jorge Baudés («De silencios y esperas»)"
+    },
+    "created_at": "2026-12-24T11:31:11.481759+00:00",
+    "reviewed_at": "2026-12-24T11:31:11.481759+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -7513,6 +7737,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "7a03ff2c-eeda-4119-8402-92cb2595f38e",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1979,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_corona",
+      "fuente": "Autores Chubutenses (UNPSJB): https://autoreschubutenses.dztw.unp.edu.ar/index.php/koha-sistema/20436",
+      "lote": "5be4d853-4749-446c-a654-efe84f70d6d5",
+      "value": "María Julia Alemán de Brand"
+    },
+    "created_at": "2026-12-24T11:31:11.481759+00:00",
+    "reviewed_at": "2026-12-24T11:31:11.481759+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "7a1a6475-4f61-4fca-b625-e14a754aab85",
     "type": "fact",
     "coleccion": "chubut",
@@ -7628,9 +7868,9 @@
     "item_id": null,
     "payload": {
       "field": "end_date",
-      "fuente": "El Valle Online, 04/10/2021: https://www.elvalleonline.com.ar/ian-williams-obtuvo-la-medalla-del-poeta-del-eisteddfod-de-la-juventud-2021/",
+      "fuente": "El Valle Online, 28/09/2021: https://www.elvalleonline.com.ar/mas-de-200-personas-miraron-en-vivo-el-eisteddfod-de-la-juventud/",
       "lote": "dd41f9e9-a410-457c-a34f-e2ac257a4ebc",
-      "value": "2021-10-03"
+      "value": "2021-10-02"
     },
     "created_at": "2026-12-23T23:31:24.703016+00:00",
     "reviewed_at": "2026-12-23T23:31:24.703016+00:00",
@@ -7774,6 +8014,22 @@
     "created_at": "2026-11-16T18:39:27.894079+00:00",
     "reviewed_at": "2026-11-16T18:39:27.894079+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "7d72bb44-534b-4118-be14-16d81afbcea3",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2018,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Diario Jornada, 13/09/2018: https://www.diariojornada.com.ar/219777/galesa/la_tradicion_poetica_segun_el_eisteddfod_de_la_juventud/",
+      "lote": "3307c827-e90e-445d-a561-6a1f623bef7a",
+      "value": "Medalla del Poeta: Camila Recchia («Nacimiento», seudónimo «Ágata»)"
+    },
+    "created_at": "2026-12-24T11:31:13.153073+00:00",
+    "reviewed_at": "2026-12-24T11:31:13.153073+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "7d91bb2f-a1fe-4a6b-8e2e-c31338607d9b",
@@ -8250,6 +8506,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "85435f09-b4ce-4e7b-b407-0e368684be5c",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2019,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "La Voz de Madryn, agosto de 2019: https://lavozdemadryn.com/se-llevo-a-cabo-la-16a-edicion-del-eisteddfod-mimosa-porth-madryn",
+      "lote": "40b93a81-a060-469c-a138-ed757768677a",
+      "value": "Escuela N.º 789, Puerto Madryn"
+    },
+    "created_at": "2026-12-24T11:31:14.892669+00:00",
+    "reviewed_at": "2026-12-24T11:31:14.892669+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "856d92b4-f760-4ddc-b82e-eb86fe89d6df",
     "type": "fact",
     "coleccion": "chubut",
@@ -8263,6 +8535,22 @@
     },
     "created_at": "2026-12-23T23:52:54.253214+00:00",
     "reviewed_at": "2026-12-23T23:52:54.253214+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "85ca551b-72d3-42b7-87ec-18303fa81c36",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2017,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "El Chubut, 06/08/2017: https://www.elchubut.com.ar/nota/2017-8-6-21-13-4-masiva-concurrencia-al-eisteddfod-mimosa-porth-madryn-2017",
+      "lote": "40b93a81-a060-469c-a138-ed757768677a",
+      "value": "2017-08-05"
+    },
+    "created_at": "2026-12-24T11:31:14.892669+00:00",
+    "reviewed_at": "2026-12-24T11:31:14.892669+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -8912,6 +9200,22 @@
     "display_name": "Raúl Horacio Comes"
   },
   {
+    "id": "8f45a4c1-e37f-45b8-bab1-8918d7a8a0eb",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2017,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "El Chubut, 06/08/2017: https://www.elchubut.com.ar/nota/2017-8-6-21-13-4-masiva-concurrencia-al-eisteddfod-mimosa-porth-madryn-2017",
+      "lote": "40b93a81-a060-469c-a138-ed757768677a",
+      "value": "Escuela N.º 789, Puerto Madryn"
+    },
+    "created_at": "2026-12-24T11:31:14.892669+00:00",
+    "reviewed_at": "2026-12-24T11:31:14.892669+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "8f6c4156-413a-4328-867b-a2d9136c3295",
     "type": "tag",
     "coleccion": "chubut",
@@ -9134,6 +9438,22 @@
     },
     "created_at": "2026-12-05T11:53:54.161778+00:00",
     "reviewed_at": "2026-12-05T11:53:54.161778+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "92b0c0d8-0f26-4bb4-8ac0-d4d1dfa20094",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2012,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_corona",
+      "fuente": "Diario Jornada, 01/11/2013: https://www.diariojornada.com.ar/82895/magazine/eisteddfod_del_chubut_2013_griselda_otra_vez",
+      "lote": "5be4d853-4749-446c-a654-efe84f70d6d5",
+      "value": "Griselda Jones de Redondo"
+    },
+    "created_at": "2026-12-24T11:31:11.481759+00:00",
+    "reviewed_at": "2026-12-24T11:31:11.481759+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -9737,6 +10057,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "9a46e503-4b82-45fd-94c2-5ae9e8ab27a3",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1990,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Autores Chubutenses (UNPSJB): https://autoreschubutenses.dztw.unp.edu.ar/index.php/koha-sistema/7430-jones-owen-tydur",
+      "lote": "33b01849-61de-4cbd-bc2c-e78f6f81cb4e",
+      "value": "si"
+    },
+    "created_at": "2026-12-24T11:31:16.553701+00:00",
+    "reviewed_at": "2026-12-24T11:31:16.553701+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "9a81650c-71c1-4cce-b6cb-f5fbdb25374c",
     "type": "upload",
     "coleccion": "chubut",
@@ -10084,6 +10420,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "9ea2a5fc-b592-4fb4-9d35-f1693cfe416d",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2009,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Autores Chubutenses (UNPSJB): https://autoreschubutenses.dztw.unp.edu.ar/index.php/koha-sistema/7430-jones-owen-tydur",
+      "lote": "33b01849-61de-4cbd-bc2c-e78f6f81cb4e",
+      "value": "si"
+    },
+    "created_at": "2026-12-24T11:31:16.553701+00:00",
+    "reviewed_at": "2026-12-24T11:31:16.553701+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "9eb07065-9407-4b44-807b-a1cba0fe1d27",
     "type": "tag",
     "coleccion": "chubut",
@@ -10306,6 +10658,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "a16097ee-4bd3-448e-a316-be50ee4fd312",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2017,
+    "item_id": null,
+    "payload": {
+      "field": "end_date",
+      "fuente": "Diario Jornada, mayo de 2017: https://www.diariojornada.com.ar/186595/magazine/joven_de_trevelin_coronada_con_el_sillon_bardico_del_eisteddfod__",
+      "lote": "33b01849-61de-4cbd-bc2c-e78f6f81cb4e",
+      "value": "2017-04-29"
+    },
+    "created_at": "2026-12-24T11:31:16.553701+00:00",
+    "reviewed_at": "2026-12-24T11:31:16.553701+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "a171dd14-a0e8-4408-b168-5e086f4508ef",
     "type": "fact",
     "coleccion": "chubut",
@@ -10335,6 +10703,22 @@
     },
     "created_at": "2026-11-20T07:03:13.676968+00:00",
     "reviewed_at": "2026-11-20T07:03:13.676968+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "a1b67ec2-dfd0-4e7d-93d5-e8c04d817a91",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2009,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Autores Chubutenses (UNPSJB): https://autoreschubutenses.dztw.unp.edu.ar/index.php/koha-sistema/7430-jones-owen-tydur",
+      "lote": "33b01849-61de-4cbd-bc2c-e78f6f81cb4e",
+      "value": "Owen Tudur Jones ganó en Trevelin dos Sillones Bárdicos y una Corona de Plata, en 1990, 2002 y 2009. La fuente no dice cuál fue en cada año."
+    },
+    "created_at": "2026-12-24T11:31:16.553701+00:00",
+    "reviewed_at": "2026-12-24T11:31:16.553701+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -11149,6 +11533,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "ad9f29c3-e057-4634-8e72-0f11c842286e",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2002,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Autores Chubutenses (UNPSJB): https://autoreschubutenses.dztw.unp.edu.ar/index.php/koha-sistema/7430-jones-owen-tydur",
+      "lote": "33b01849-61de-4cbd-bc2c-e78f6f81cb4e",
+      "value": "Owen Tudur Jones ganó en Trevelin dos Sillones Bárdicos y una Corona de Plata, en 1990, 2002 y 2009. La fuente no dice cuál fue en cada año."
+    },
+    "created_at": "2026-12-24T11:31:16.553701+00:00",
+    "reviewed_at": "2026-12-24T11:31:16.553701+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "add6e33c-7789-40a2-9763-73510b0ba299",
     "type": "fact",
     "coleccion": "chubut",
@@ -11272,6 +11672,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "afa8468d-9f33-4642-9b4f-5eaf93e7638e",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1995,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Entrevista a Cecilia Glanzmann, Diario Jornada, 19/11/2016: https://www.diariojornada.com.ar/174943/sociedad/cecilia_glanzmann_la_poeta_de_la_corona",
+      "lote": "33b01849-61de-4cbd-bc2c-e78f6f81cb4e",
+      "value": "Participó Cecilia Glanzmann, con la trilogía de poemas «Juglares del silencio»."
+    },
+    "created_at": "2026-12-24T11:31:16.553701+00:00",
+    "reviewed_at": "2026-12-24T11:31:16.553701+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "afab691f-3dab-4167-b348-e3dc6fc46ec9",
     "type": "fact",
     "coleccion": "chubut",
@@ -11315,6 +11731,22 @@
     "created_at": "2026-12-04T15:57:12.564041+00:00",
     "reviewed_at": "2026-12-04T15:57:12.564041+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "b15056ab-9ab6-45b8-bfb7-31a955dbd05b",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2017,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "Diario Jornada, mayo de 2017: https://www.diariojornada.com.ar/186595/magazine/joven_de_trevelin_coronada_con_el_sillon_bardico_del_eisteddfod__",
+      "lote": "33b01849-61de-4cbd-bc2c-e78f6f81cb4e",
+      "value": "Salón Central municipal, Trevelin"
+    },
+    "created_at": "2026-12-24T11:31:16.553701+00:00",
+    "reviewed_at": "2026-12-24T11:31:16.553701+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "b1d313fc-b309-4c6f-b1c4-f8242aa67371",
@@ -11998,6 +12430,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "bc91f72a-9a65-4ca4-a49d-2905c31bb84f",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1995,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Entrevista a Cecilia Glanzmann, Diario Jornada, 19/11/2016: https://www.diariojornada.com.ar/174943/sociedad/cecilia_glanzmann_la_poeta_de_la_corona",
+      "lote": "33b01849-61de-4cbd-bc2c-e78f6f81cb4e",
+      "value": "si"
+    },
+    "created_at": "2026-12-24T11:31:16.553701+00:00",
+    "reviewed_at": "2026-12-24T11:31:16.553701+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "bcaf4152-32f8-4979-ab53-276d1db63c57",
     "type": "fact",
     "coleccion": "chubut",
@@ -12160,6 +12608,22 @@
     "created_at": "2026-12-01T08:28:20.960984+00:00",
     "reviewed_at": "2026-12-01T08:28:20.960984+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "be6f334a-6890-4ca4-baa9-2b38f4ba7278",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2012,
+    "item_id": null,
+    "payload": {
+      "field": "end_date",
+      "fuente": "El Chubut, 19/09/2012: https://www.elchubut.com.ar/regionales/2012-9-19-todos-los-ganadores-del-eisteddfod-de-la-juventud",
+      "lote": "3307c827-e90e-445d-a561-6a1f623bef7a",
+      "value": "2012-09-15"
+    },
+    "created_at": "2026-12-24T11:31:13.153073+00:00",
+    "reviewed_at": "2026-12-24T11:31:13.153073+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "be84b8a3-eaf2-48f5-b265-49f124ac1cf8",
@@ -12375,6 +12839,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "c10165a8-d64d-444d-9ce8-8e0502a4f111",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2014,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Turismo Trelew, 27/10/2014: https://turismotrelew2010.wordpress.com/2014/10/27/150anosdelagestagalesa-culmino-el-eisteddfod-del-chubut-2014/",
+      "lote": "5be4d853-4749-446c-a654-efe84f70d6d5",
+      "value": "Poemas ganadores: «Can Lowisa», de Esyllt Nest Roberts (Sillón), y «Escribir nuestros nombres», de Viviana Yanina Ayilef (Corona, seudónimo «Aimé»)."
+    },
+    "created_at": "2026-12-24T11:31:11.481759+00:00",
+    "reviewed_at": "2026-12-24T11:31:11.481759+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "c112d353-5aa2-40fb-82b6-977e476f4ed1",
     "type": "upload",
     "coleccion": "chubut",
@@ -12466,6 +12946,22 @@
     "created_at": "2026-11-16T18:31:17.630618+00:00",
     "reviewed_at": "2026-11-16T18:31:17.630618+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "c21fdaef-aca8-429b-9190-4462fd04272e",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1990,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Autores Chubutenses (UNPSJB): https://autoreschubutenses.dztw.unp.edu.ar/index.php/koha-sistema/7430-jones-owen-tydur",
+      "lote": "33b01849-61de-4cbd-bc2c-e78f6f81cb4e",
+      "value": "Owen Tudur Jones ganó en Trevelin dos Sillones Bárdicos y una Corona de Plata, en 1990, 2002 y 2009. La fuente no dice cuál fue en cada año."
+    },
+    "created_at": "2026-12-24T11:31:16.553701+00:00",
+    "reviewed_at": "2026-12-24T11:31:16.553701+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "c267ae0c-872e-4367-9db4-e2fa8382482d",
@@ -13322,9 +13818,9 @@
     "item_id": null,
     "payload": {
       "field": "end_date",
-      "fuente": "Diario Jornada, 06/05/2025: https://www.diariojornada.com.ar/393953/espectaculos/lois_medi_wiliam_y_noelia_sanchez_jenkins_ganaron_en_el_eisteddfod_2025",
+      "fuente": "El Chubut, 07/05/2025: https://www.elchubut.com.ar/regionales/2025-5-7-8-15-0-trevelin-vivio-una-exitosa-edicion-del-eisteddfod-2025",
       "lote": "5e6a0bca-18ed-46cf-bdc9-b9a38e50ada3",
-      "value": "2025-05-04"
+      "value": "2025-05-03"
     },
     "created_at": "2026-11-14T14:09:32.072233+00:00",
     "reviewed_at": "2026-11-14T14:09:32.072233+00:00",
@@ -13455,6 +13951,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "d24a85de-8320-4b3a-9fbc-448125cb5774",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2013,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_silla",
+      "fuente": "Turismo Trelew, 04/11/2013: https://turismotrelew2010.wordpress.com/2013/11/04/eisteddfod-del-chubut-sillon-del-bardo-para-mary-green-de-trevelin/",
+      "lote": "5be4d853-4749-446c-a654-efe84f70d6d5",
+      "value": "Mary Green de Borda, de Trevelin"
+    },
+    "created_at": "2026-12-24T11:31:11.481759+00:00",
+    "reviewed_at": "2026-12-24T11:31:11.481759+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "d27d372b-94e9-47ab-a262-3553350f40ee",
     "type": "tag",
     "coleccion": "chubut",
@@ -13510,6 +14022,22 @@
     },
     "created_at": "2026-12-23T12:05:27.301755+00:00",
     "reviewed_at": "2026-12-23T12:05:27.301755+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "d3932e35-ff23-4b17-8491-1dcd4b2d6aa6",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2025,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Diario Jornada, 24/10/2025: https://www.diariojornada.com.ar/404855/espectaculos/sara_borda_green_una_voz_entre_dos_lenguas",
+      "lote": "5be4d853-4749-446c-a654-efe84f70d6d5",
+      "value": "El Sillón fue para «Siwrnai / Taith» (Viaje), una serie de cuatro poemas breves. Jurado: Marged Tudur, de la Universidad de Bangor."
+    },
+    "created_at": "2026-12-24T11:31:11.481759+00:00",
+    "reviewed_at": "2026-12-24T11:31:11.481759+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -13779,6 +14307,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "d8d03232-39e8-4268-b748-4c2bdad3b83d",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2019,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "La Voz de Madryn, agosto de 2019: https://lavozdemadryn.com/se-llevo-a-cabo-la-16a-edicion-del-eisteddfod-mimosa-porth-madryn",
+      "lote": "40b93a81-a060-469c-a138-ed757768677a",
+      "value": "2019-08-03"
+    },
+    "created_at": "2026-12-24T11:31:14.892669+00:00",
+    "reviewed_at": "2026-12-24T11:31:14.892669+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "d90e4c81-27bb-4add-b889-9f85352a459c",
     "type": "fact",
     "coleccion": "trevelin",
@@ -13893,9 +14437,9 @@
     "item_id": null,
     "payload": {
       "field": "start_date",
-      "fuente": "Diario Jornada, 06/05/2025: https://www.diariojornada.com.ar/393953/espectaculos/lois_medi_wiliam_y_noelia_sanchez_jenkins_ganaron_en_el_eisteddfod_2025",
+      "fuente": "El Chubut, 07/05/2025: https://www.elchubut.com.ar/regionales/2025-5-7-8-15-0-trevelin-vivio-una-exitosa-edicion-del-eisteddfod-2025",
       "lote": "5e6a0bca-18ed-46cf-bdc9-b9a38e50ada3",
-      "value": "2025-05-03"
+      "value": "2025-05-02"
     },
     "created_at": "2026-11-14T14:09:32.072233+00:00",
     "reviewed_at": "2026-11-14T14:09:32.072233+00:00",
@@ -14455,6 +14999,22 @@
     },
     "created_at": "2026-12-23T23:09:15.257618+00:00",
     "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "e299bbfb-3d5a-4c27-bd23-468402547327",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2012,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "El Chubut, 18/09/2012: https://www.elchubut.com.ar/regionales/2012-9-18-todos-los-ganadores-del-eisteddfod-de-la-juventud",
+      "lote": "3307c827-e90e-445d-a561-6a1f623bef7a",
+      "value": "2012-09-14"
+    },
+    "created_at": "2026-12-24T11:31:13.153073+00:00",
+    "reviewed_at": "2026-12-24T11:31:13.153073+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -15987,6 +16547,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "fcee7a22-2687-4212-be84-b3bb25910ff9",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2012,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "El Chubut, 18/09/2012: https://www.elchubut.com.ar/regionales/2012-9-18-todos-los-ganadores-del-eisteddfod-de-la-juventud",
+      "lote": "3307c827-e90e-445d-a561-6a1f623bef7a",
+      "value": "Gimnasio Municipal de Gaiman"
+    },
+    "created_at": "2026-12-24T11:31:13.153073+00:00",
+    "reviewed_at": "2026-12-24T11:31:13.153073+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "fcf2302b-c357-41ce-8fd7-219e0fca8586",
     "type": "fact",
     "coleccion": "chubut",
@@ -16031,6 +16607,22 @@
     },
     "created_at": "2026-12-23T23:09:15.257618+00:00",
     "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "fda8f84c-382e-44b9-8ad1-4297a94673d9",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2013,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Diario Jornada, 14/09/2013: https://diariojornada.com.ar/79127/Sociedad/Giselle_Redondo_de_Trelew_gano_la_Medalla_del_poeta",
+      "lote": "3307c827-e90e-445d-a561-6a1f623bef7a",
+      "value": "Participaron más de 1.000 personas."
+    },
+    "created_at": "2026-12-24T11:31:13.153073+00:00",
+    "reviewed_at": "2026-12-24T11:31:13.153073+00:00",
     "display_name": "Kevin Roberts"
   },
   {

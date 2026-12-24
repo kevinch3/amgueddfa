@@ -301,6 +301,18 @@
   },
   {
     "coleccion": "chubut",
+    "year": 1966,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "chubut",
+    "year": 1967,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "chubut",
     "year": 1968,
     "status": "held",
     "note": null
@@ -308,6 +320,18 @@
   {
     "coleccion": "chubut",
     "year": 1969,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "chubut",
+    "year": 1970,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "chubut",
+    "year": 1971,
     "status": "held",
     "note": null
   },
@@ -337,7 +361,31 @@
   },
   {
     "coleccion": "chubut",
+    "year": 1976,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "chubut",
     "year": 1977,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "chubut",
+    "year": 1978,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "chubut",
+    "year": 1979,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "chubut",
+    "year": 1980,
     "status": "held",
     "note": null
   },

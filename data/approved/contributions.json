@@ -828,6 +828,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "0ca054f2-3b58-4682-b62e-59c69150e528",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1966,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "092671ec-cf6e-42a5-8349-f401e96638c9",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:52:54.253214+00:00",
+    "reviewed_at": "2026-12-23T23:52:54.253214+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "0cc58479-844c-465b-902e-68210dbccad0",
     "type": "fact",
     "coleccion": "gaiman",
@@ -860,6 +876,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "0d652976-59ed-49c7-b829-92b4ec1bd2f6",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1976,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_silla",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "092671ec-cf6e-42a5-8349-f401e96638c9",
+      "value": "Iwan Morgan, de Gales"
+    },
+    "created_at": "2026-12-23T23:52:54.253214+00:00",
+    "reviewed_at": "2026-12-23T23:52:54.253214+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "0ead4f53-6090-405e-b269-b25f107a76f3",
     "type": "fact",
     "coleccion": "gaiman",
@@ -873,6 +905,22 @@
     },
     "created_at": "2026-12-23T07:16:51.387925+00:00",
     "reviewed_at": "2026-12-23T07:16:51.387925+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "0f62b671-2590-4589-9b92-9f2bf0a0acec",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1978,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "092671ec-cf6e-42a5-8349-f401e96638c9",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:52:54.253214+00:00",
+    "reviewed_at": "2026-12-23T23:52:54.253214+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -1004,6 +1052,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "11903d92-cc67-49c1-9368-7fc0de32bf63",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1966,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_silla",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "092671ec-cf6e-42a5-8349-f401e96638c9",
+      "value": "David John Peregrine, pastor, de Esquel («Croesi'r Paith»)"
+    },
+    "created_at": "2026-12-23T23:52:54.253214+00:00",
+    "reviewed_at": "2026-12-23T23:52:54.253214+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -1974,6 +2038,22 @@
     },
     "created_at": "2026-11-20T10:11:33.301197+00:00",
     "reviewed_at": "2026-11-20T10:11:33.301197+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "228a429c-f3da-4924-b094-ecd21cb6a751",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1970,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "092671ec-cf6e-42a5-8349-f401e96638c9",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:52:54.253214+00:00",
+    "reviewed_at": "2026-12-23T23:52:54.253214+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -7028,6 +7108,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "7451814e-8abe-4aab-904f-7cc5d2cd232f",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1978,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_silla",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "092671ec-cf6e-42a5-8349-f401e96638c9",
+      "value": "Margaret Rees Williams, de Gales"
+    },
+    "created_at": "2026-12-23T23:52:54.253214+00:00",
+    "reviewed_at": "2026-12-23T23:52:54.253214+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "74954d98-c537-49d0-8f69-05b980fe8f09",
     "type": "fact",
     "coleccion": "juventud",
@@ -7216,6 +7312,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "768d4f61-e559-4af7-a34a-5f3ca44332b2",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1976,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "092671ec-cf6e-42a5-8349-f401e96638c9",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:52:54.253214+00:00",
+    "reviewed_at": "2026-12-23T23:52:54.253214+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "76bb59ca-9275-4d6e-8d37-05c0c6f86562",
     "type": "tag",
     "coleccion": "juventud",
@@ -7255,6 +7367,22 @@
     },
     "created_at": "2026-11-14T14:09:05.475305+00:00",
     "reviewed_at": "2026-11-14T14:09:05.475305+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "7761a13a-95bd-46d3-9816-736e2b9ccf2d",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1971,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_silla",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "092671ec-cf6e-42a5-8349-f401e96638c9",
+      "value": "Irma Hughes de Jones («Cofio»)"
+    },
+    "created_at": "2026-12-23T23:52:54.253214+00:00",
+    "reviewed_at": "2026-12-23T23:52:54.253214+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -7975,6 +8103,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "82f790b0-e9af-413a-92a1-79ac560d06aa",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1971,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "092671ec-cf6e-42a5-8349-f401e96638c9",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:52:54.253214+00:00",
+    "reviewed_at": "2026-12-23T23:52:54.253214+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "82fce5c7-767a-42f2-95d3-281836814526",
     "type": "tag",
     "coleccion": "chubut",
@@ -8103,6 +8247,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "856d92b4-f760-4ddc-b82e-eb86fe89d6df",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1979,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "092671ec-cf6e-42a5-8349-f401e96638c9",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:52:54.253214+00:00",
+    "reviewed_at": "2026-12-23T23:52:54.253214+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -8977,6 +9137,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "92bddaff-e6bd-4e2d-942d-d899d8205a97",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1967,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_silla",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "092671ec-cf6e-42a5-8349-f401e96638c9",
+      "value": "David John Peregrine, pastor, de Esquel («Goleuni»)"
+    },
+    "created_at": "2026-12-23T23:52:54.253214+00:00",
+    "reviewed_at": "2026-12-23T23:52:54.253214+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "92c2f1cf-a066-4394-baa9-11dffd7fa582",
     "type": "tag",
     "coleccion": "chubut",
@@ -9314,6 +9490,22 @@
     "created_at": "2026-12-16T10:03:14.695894+00:00",
     "reviewed_at": "2026-12-16T11:39:44.834075+00:00",
     "display_name": "Raúl Horacio Comes"
+  },
+  {
+    "id": "979bac67-ada0-431a-8dc6-c92d04d55673",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1980,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_silla",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "092671ec-cf6e-42a5-8349-f401e96638c9",
+      "value": "Eirlys Hughes, de Carrog, Gales («Y Llif»)"
+    },
+    "created_at": "2026-12-23T23:52:54.253214+00:00",
+    "reviewed_at": "2026-12-23T23:52:54.253214+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "97a5aa10-981c-419b-ab15-4b071d3bd5cb",
@@ -9692,6 +9884,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "9c86a002-1a39-471b-a0ca-5b7e2c4476ac",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1967,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "092671ec-cf6e-42a5-8349-f401e96638c9",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:52:54.253214+00:00",
+    "reviewed_at": "2026-12-23T23:52:54.253214+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -10892,6 +11100,22 @@
     },
     "created_at": "2026-11-20T07:03:13.676968+00:00",
     "reviewed_at": "2026-11-20T07:03:13.676968+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "acc99da1-6d0f-42f0-98f3-bb621ea33e6e",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1979,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_silla",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "092671ec-cf6e-42a5-8349-f401e96638c9",
+      "value": "Margaret Rees Williams, de Gales"
+    },
+    "created_at": "2026-12-23T23:52:54.253214+00:00",
+    "reviewed_at": "2026-12-23T23:52:54.253214+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -13786,6 +14010,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "dd1c16b0-e4e7-451a-8ef2-847b723c27ef",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1980,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "092671ec-cf6e-42a5-8349-f401e96638c9",
+      "value": "si"
+    },
+    "created_at": "2026-12-23T23:52:54.253214+00:00",
+    "reviewed_at": "2026-12-23T23:52:54.253214+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "dd5c1012-be9a-4815-a8ec-de274908602e",
     "type": "fact",
     "coleccion": "chubut",
@@ -14594,6 +14834,22 @@
     },
     "created_at": "2026-11-19T22:56:16.125403+00:00",
     "reviewed_at": "2026-11-19T22:56:16.125403+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "e991029b-794f-4269-b3e6-40e372d8da39",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1970,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_silla",
+      "fuente": "Casglu'r Cadeiriau, lista de ganadores (Wayback): https://web.archive.org/web/20231208101809/http://www.cadeiriau.cymru/rhestrau-o-enillwyr.html",
+      "lote": "092671ec-cf6e-42a5-8349-f401e96638c9",
+      "value": "Irma Hughes de Jones («Yr Etifeddiaeth»)"
+    },
+    "created_at": "2026-12-23T23:52:54.253214+00:00",
+    "reviewed_at": "2026-12-23T23:52:54.253214+00:00",
     "display_name": "Kevin Roberts"
   },
   {

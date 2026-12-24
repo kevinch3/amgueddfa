@@ -13,7 +13,7 @@ const [dir, out, flag, only] = process.argv.slice(2);
 if (!dir || !out) throw new Error('usage: recortar.mjs <private folder> <output folder> [--solo <slug>]');
 const MANIFEST = new URL('../../src/data/fuentes-capturas.json', import.meta.url);
 /** Where each site prints its date and author. */
-const BYLINE = '.mvp-author-info-date time.post-date, .author-name, .nota__firmante, .mb-1.interior_noticia_fecha, .single-title ~ .posted-date, .posted-date, .author-meta';
+const BYLINE = '.mvp-author-info-date time.post-date, .author-name, .nota__firmante, .mb-1.interior_noticia_fecha, .single-title ~ .posted-date, .posted-date, .author-meta, h1.entry-title ~ .entry-meta';
 
 const manifest = JSON.parse(fs.readFileSync(MANIFEST, 'utf8'));
 const cuts = Object.entries(JSON.parse(fs.readFileSync(path.join(dir, 'recortes.json'), 'utf8'))).filter(([s]) => flag !== '--solo' || s === only);
@@ -32,7 +32,8 @@ for (const [slug, cut] of cuts) {
       const has = all.filter((e) => clean(e.textContent).includes(clean(text)) && e.getClientRects().length);
       return has.find((e) => ![...e.children].some((c) => has.includes(c)));
     };
-    const title = cut.titulo ? smallest(cut.titulo) : [...document.querySelectorAll('h1')].find((e) => clean(e.innerText).length > 15);
+    // A blog's own name is an h1 too, so the entry's title goes first.
+    const title = cut.titulo ? smallest(cut.titulo) : [...document.querySelectorAll('h1.entry-title'), ...document.querySelectorAll('h1')].find((e) => clean(e.innerText).length > 15);
     const keep = new Set(title ? [title] : []);
     const top = title?.getBoundingClientRect().top ?? 0;
     for (const e of document.querySelectorAll(BYLINE)) if (Math.abs(e.getBoundingClientRect().top - top) < 1500) keep.add(e);

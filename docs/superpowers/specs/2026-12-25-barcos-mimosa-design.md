@@ -18,11 +18,11 @@ large type, few controls, words before icons.
 #312). **Anti-goal.** A drawing that passes for a portrait of a ship nobody has a picture of.
 
 **Approaches.** (a) The Lugares engine: its views, squares and ground do not fit a ship. (b) A model file made in a 3D
-program: heavier, and nobody here could correct it. (c) A scene of its own in code, sharing `fundir.ts` and the flag of
-Wales: chosen.
+program: heavier, and nobody here could correct it. (c) A scene of its own in code, sharing `fundir.ts`: chosen.
 
 **Honesty.** Hull sizes are the register's (139.9 × 25.5 × 15.6 ft); hull shape, sails and ensign follow the one known
-painting. No deck plan is known, so the page says that the inside is a reconstruction. A ship without known sizes is a
+painting. The dragon flies on the colony's own flag, blue and white, after its old drawing, not on today's white and green
+flag of Wales; the note says that the exact flag the ship carried is not known. No deck plan is known, so the page says that the inside is a reconstruction. A ship without known sizes is a
 dashed outline.
 
 **Data.** `src/data/barcos.json` holds every text, with its source. A quotation keeps its Welsh original (`cy`) and the

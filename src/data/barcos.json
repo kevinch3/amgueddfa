@@ -68,17 +68,27 @@
    "boton": "Bandera",
    "titulo": "El dragón rojo",
    "parrafos": [
-    "Cuando cruzaban otro barco, el capitán hacía subir el dragón rojo a lo alto del palo, para divertirse. Los otros capitanes no podían adivinar de qué país eran. Después bajaba el dragón y subía la bandera británica."
+    "Cuando cruzaban otro barco, el capitán hacía subir el dragón rojo a lo alto del palo, para divertirse. Los otros capitanes no podían adivinar de qué país eran. Después bajaba el dragón y subía la bandera británica.",
+    "La bandera de la colonia era azul y blanca, como la argentina, con el dragón en el medio. Richard Berwyn, que vino en el Mimosa, contó que la izaron en la loma, sobre las cuevas."
    ],
    "cita": {
     "es": "Nuestro capitán solía izar, por diversión, el Dragón Rojo en lo más alto del palo.",
     "cy": "arferai ein Cadben ni, o ran difyrwch, godi “Y Ddraig Goch” ar uchaf yr hwylbren",
     "prensa": "y-drafod/1919-10-17"
    },
+   "nota": "La dibujamos como está en un dibujo antiguo. No se sabe cómo era exactamente la que llevó el barco: varios testigos la recordaban con el dragón sobre un fondo celeste.",
    "fuentes": [
     {
      "texto": "Y Drafod, 17 de octubre de 1919",
      "url": "/prensa/y-drafod/1919-10-17/#a9"
+    },
+    {
+     "texto": "Historia de la bandera, en Flags of the World (en inglés)",
+     "url": "https://www.crwflags.com/fotw/flags/ar-u_w.html"
+    },
+    {
+     "texto": "El dibujo antiguo, en Wikimedia Commons",
+     "url": "https://commons.wikimedia.org/wiki/File:Original_flag_of_Y_Wladfa_ca.1865.jpg"
     }
    ]
   },

@@ -60,10 +60,11 @@ const hayArticulos = (await articulos()).length > 0;
 // The press item shows once a press collection is open.
 const hayPrensa = prensaAbierta().length > 0;
 // The museum section a searchable page belongs to: the first filter of /buscar/ (Pagefind, Spanish values like the index).
-const SECCIONES = { eisteddfod: 'Eisteddfod', prensa: 'Prensa', lugares: 'Lugares' } as const;
+const SECCIONES = { eisteddfod: 'Eisteddfod', prensa: 'Prensa', lugares: 'Lugares', barcos: 'Barcos' } as const;
 const primerTramo = Astro.url.pathname.replace(/^\/+/, '').split('/')[0];
 const seccion = !searchable ? null
   : primerTramo === 'lugares' ? SECCIONES.lugares
+  : primerTramo === 'barcos' ? SECCIONES.barcos
   : primerTramo === 'prensa' || (coleccion && coleccionDe(coleccion)?.grupo === 'prensa') ? SECCIONES.prensa
   : SECCIONES.eisteddfod;
 // Whether the page is in the Eisteddfod archive (/eisteddfod/…, any language): its own links (search,

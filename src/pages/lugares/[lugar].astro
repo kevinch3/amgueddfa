@@ -45,6 +45,7 @@ const { lugar, conCementerio } = Astro.props as { lugar: Lugar; conCementerio: b
     </div>
     <aside class="lugar-panel" data-panel aria-live="polite"></aside>
   </div>
+  {lugar.ver_tambien && <p class="lugar-tambien"><a href={url(lugar.ver_tambien.ruta)}>{lugar.ver_tambien.texto}</a></p>}
   </div>
   <SaberMas orgs={deLugar(lugar.slug)} />
 </Base>
@@ -74,6 +75,7 @@ const { lugar, conCementerio } = Astro.props as { lugar: Lugar; conCementerio: b
   .lugar-miga { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem; margin: 0.4rem 0 0.8rem; font-size: 0.9rem; color: var(--ink-soft); }
   .lugar-miga b { color: var(--ink); font-weight: 600; }
   .lugar { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; height: min(78vh, 48rem); border: 1px solid var(--rule); background: var(--paper); margin-bottom: 2rem; }
+  .lugar-tambien { margin: -0.75rem 0 2rem; font-size: 1.1rem; }
   .lugar-stage { position: relative; min-height: 0; cursor: grab; touch-action: none; overflow: hidden; }
   .lugar-stage.arrastrando { cursor: grabbing; }
   .lugar-stage.sobre { cursor: pointer; }

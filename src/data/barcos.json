@@ -1,0 +1,661 @@
+{
+ "partes": [
+  {
+   "id": "barco",
+   "titulo": "El Mimosa",
+   "datos": [
+    [
+     "Largo",
+     "42,6 metros"
+    ],
+    [
+     "Ancho",
+     "7,8 metros"
+    ],
+    [
+     "Salió",
+     "Liverpool, 28 de mayo de 1865"
+    ],
+    [
+     "Llegó",
+     "Golfo Nuevo, 28 de julio de 1865"
+    ],
+    [
+     "Tardó",
+     "61 días"
+    ],
+    [
+     "Pasajeros",
+     "153 al salir"
+    ]
+   ],
+   "parrafos": [
+    "Velero de tres palos, hecho en Aberdeen en 1853. No era un barco de pasajeros: lo adaptaron para este viaje.",
+    "Iba a ser otro barco, el Horton Castle. Los pasajeros lo esperaron muchos días en Liverpool y no apareció."
+   ],
+   "fuentes": [
+    {
+     "texto": "Wikipedia: Mimosa",
+     "url": "https://en.wikipedia.org/wiki/Mimosa_(ship)"
+    },
+    {
+     "texto": "Y Drafod, 10 de octubre de 1919",
+     "url": "/prensa/y-drafod/1919-10-10/#a12"
+    }
+   ]
+  },
+  {
+   "id": "velas",
+   "boton": "Velas",
+   "titulo": "Las velas",
+   "parrafos": [
+    "El barco se movía solo con el viento. Con buen tiempo era rápido. Con mar bravo se balanceaba tanto que casi todos se descomponían."
+   ],
+   "cita": {
+    "es": "Suspirábamos por una yarda cuadrada de tierra bajo los pies.",
+    "cy": "yn hiraethu am ryw lathen ysgwar o ddaear o dan ein traed",
+    "prensa": "y-drafod/1919-10-10"
+   },
+   "fuentes": [
+    {
+     "texto": "Y Drafod, 10 de octubre de 1919",
+     "url": "/prensa/y-drafod/1919-10-10/#a12"
+    }
+   ]
+  },
+  {
+   "id": "bandera",
+   "boton": "Bandera",
+   "titulo": "El dragón rojo",
+   "parrafos": [
+    "Cuando cruzaban otro barco, el capitán hacía subir el dragón rojo a lo alto del palo, para divertirse. Los otros capitanes no podían adivinar de qué país eran. Después bajaba el dragón y subía la bandera británica."
+   ],
+   "cita": {
+    "es": "Nuestro capitán solía izar, por diversión, el Dragón Rojo en lo más alto del palo.",
+    "cy": "arferai ein Cadben ni, o ran difyrwch, godi “Y Ddraig Goch” ar uchaf yr hwylbren",
+    "prensa": "y-drafod/1919-10-17"
+   },
+   "fuentes": [
+    {
+     "texto": "Y Drafod, 17 de octubre de 1919",
+     "url": "/prensa/y-drafod/1919-10-17/#a9"
+    }
+   ]
+  },
+  {
+   "id": "cubierta",
+   "boton": "Cubierta",
+   "titulo": "La cubierta",
+   "parrafos": [
+    "Al cruzar el ecuador, los marineros pusieron una silla grande en el medio. Apareció un hombre de barba con una navaja enorme.",
+    "En diez minutos los jóvenes estaban empapados. También vieron una ballena y peces voladores, y hubo cultos y escuela dominical."
+   ],
+   "cita": {
+    "es": "Después empezaron a enjabonarlo con la brocha, y le tiraron un balde de agua en la cabeza.",
+    "cy": "wedyn dechreuwyd ei wablo a'r brws, a thaflwyd bwcedaid o ddwfr ar ei ben",
+    "prensa": "y-drafod/1919-10-17"
+   },
+   "fuentes": [
+    {
+     "texto": "Y Drafod, 17 de octubre de 1919",
+     "url": "/prensa/y-drafod/1919-10-17/#a9"
+    }
+   ]
+  },
+  {
+   "id": "cocina",
+   "boton": "Cocina",
+   "titulo": "La cocina",
+   "parrafos": [
+    "El primer almuerzo fueron papas medio podridas, hervidas con cáscara. Terminaron en el mar.",
+    "Cada persona tenía un litro de agua por día, sin contar la de cocinar."
+   ],
+   "cita": {
+    "es": "Las papas, medio podridas y hervidas con cáscara, daban asco hasta a un perro.",
+    "cy": "y tatws yn hanner pydredig ac wedi eu berwi yn eu crwyn, ac yn ddigon atgas i godi cyfog ar gi",
+    "prensa": "y-drafod/1919-10-10"
+   },
+   "fuentes": [
+    {
+     "texto": "Y Drafod, 10 de octubre de 1919",
+     "url": "/prensa/y-drafod/1919-10-10/#a12"
+    },
+    {
+     "texto": "El Regional, 24 de julio de 1972",
+     "url": "/prensa/el-regional/1972-07-24/#a18"
+    }
+   ],
+   "nota": "El relato no dice dónde estaba la cocina. La caseta sobre la cubierta es lo habitual en barcos así."
+  },
+  {
+   "id": "popa",
+   "boton": "Capitán",
+   "titulo": "El capitán y el médico",
+   "parrafos": [
+    "El capitán, George Pepperell, tenía 25 años. El médico, Thomas Greene, 21.",
+    "Frente a Holyhead los agarró un temporal. Salió el bote salvavidas a rogarles que entraran al puerto, y el capitán no quiso. Después supieron por qué: llevaba mercadería sin declarar, para venderla en otros puertos."
+   ],
+   "fuentes": [
+    {
+     "texto": "Y Drafod, 10 de octubre de 1919",
+     "url": "/prensa/y-drafod/1919-10-10/#a12"
+    },
+    {
+     "texto": "Wikipedia: Mimosa",
+     "url": "https://en.wikipedia.org/wiki/Mimosa_(ship)"
+    },
+    {
+     "texto": "People's Collection Wales",
+     "url": "https://www.peoplescollection.wales/learn/patagonia-voyage-mimosa-1865"
+    }
+   ]
+  },
+  {
+   "id": "botes",
+   "boton": "Botes",
+   "titulo": "Los botes",
+   "parrafos": [
+    "En el Golfo Nuevo no había muelle. Bajaron los botes al agua, y todos querían ir en el primero para ser los que pisaran tierra antes."
+   ],
+   "cita": {
+    "es": "Uno o dos, los más ansiosos por ese honor, se tiraron al mar antes de que el bote llegara a tierra.",
+    "cy": "un neu ddau o'r rhai mwyaf awyddus am yr anrhydedd mor selog nes ymdaflu o honynt i'r mor cyn i'r cwch gyrhaedd y tir",
+    "prensa": "y-drafod/1919-10-24"
+   },
+   "fuentes": [
+    {
+     "texto": "Y Drafod, 24 de octubre de 1919",
+     "url": "/prensa/y-drafod/1919-10-24/#a7"
+    }
+   ]
+  },
+  {
+   "id": "entrepuente",
+   "boton": "Literas",
+   "titulo": "Donde dormían",
+   "adentro": true,
+   "parrafos": [
+    "Todos los pasajeros viajaban acá abajo, entre la cubierta y la bodega. La ropa de cama y la vajilla las llevaba cada familia.",
+    "Los del norte y los del sur de Gales discutían, medio en broma, sobre quién hablaba mejor el galés."
+   ],
+   "cita": {
+    "es": "Llamaron a los carpinteros para transformarlo en un gran hotel: hicieron lugares para dormir, mesas y bancos.",
+    "cy": "galwyd y seiri at y gwaith o'i thrawsffurfio fel gwesty mawr drwy wneud lleoedd cysgu, byrddau a meinciau",
+    "prensa": "y-drafod/1919-10-10"
+   },
+   "fuentes": [
+    {
+     "texto": "Y Drafod, 10 de octubre de 1919",
+     "url": "/prensa/y-drafod/1919-10-10/#a12"
+    },
+    {
+     "texto": "Y Drafod, 17 de octubre de 1919",
+     "url": "/prensa/y-drafod/1919-10-17/#a9"
+    },
+    {
+     "texto": "El Regional, 24 de julio de 1972",
+     "url": "/prensa/el-regional/1972-07-24/#a18"
+    }
+   ],
+   "nota": "No se conoce ningún plano del interior. Las literas siguen lo habitual en los barcos de emigrantes de esos años."
+  },
+  {
+   "id": "bodega",
+   "boton": "Bodega",
+   "titulo": "La bodega",
+   "adentro": true,
+   "parrafos": [
+    "Llevaba carbón, agua, comida y todo lo que los pasajeros traían para empezar de nuevo."
+   ],
+   "cita": {
+    "es": "Se podía poner un cuarto, si no la mitad, de Liverpool en su panza.",
+    "cy": "na allesid rhoddi chwarter os nad hanner tref Lerpwl yn ei cheudod",
+    "prensa": "y-drafod/1919-10-10"
+   },
+   "fuentes": [
+    {
+     "texto": "Y Drafod, 10 de octubre de 1919",
+     "url": "/prensa/y-drafod/1919-10-10/#a12"
+    }
+   ],
+   "nota": "La carga está nombrada en el relato. Su lugar en la bodega es una suposición."
+  }
+ ],
+ "flota": [
+  {
+   "id": "mimosa",
+   "nombre": "Mimosa",
+   "anio": 1865,
+   "tipo": "velero",
+   "largo": 42.6,
+   "dibujo": "velero",
+   "ruta": "Liverpool a Golfo Nuevo",
+   "tiempo": "61 días",
+   "gente": "153 personas",
+   "fuentes": [
+    {
+     "texto": "Wikipedia: Mimosa",
+     "url": "https://en.wikipedia.org/wiki/Mimosa_(ship)"
+    }
+   ]
+  },
+  {
+   "id": "electric-spark",
+   "nombre": "Electric Spark",
+   "anio": 1874,
+   "tipo": "goleta",
+   "largo": null,
+   "dibujo": "goleta",
+   "ruta": "Nueva York al Chubut",
+   "tiempo": "unos ocho meses, con un naufragio",
+   "gente": "33 pasajeros",
+   "fuentes": [
+    {
+     "texto": "Carta de D. S. Davies, 1874",
+     "url": "https://www.peoplescollection.wales/items/617781"
+    },
+    {
+     "texto": "Y Drafod, 21 de septiembre de 1917",
+     "url": "/prensa/y-drafod/1917-09-21/"
+    }
+   ]
+  },
+  {
+   "id": "lucerne",
+   "nombre": "Lucerne",
+   "anio": 1875,
+   "tipo": "goleta",
+   "largo": null,
+   "dibujo": "goleta",
+   "ruta": "Estados Unidos al Chubut",
+   "tiempo": null,
+   "gente": "segundo grupo de Estados Unidos",
+   "fuentes": [
+    {
+     "texto": "Y Drafod, 10 de julio de 1914",
+     "url": "/prensa/y-drafod/1914-07-10/"
+    }
+   ]
+  },
+  {
+   "id": "vesta",
+   "nombre": "Vesta",
+   "anio": 1886,
+   "tipo": "vapor",
+   "largo": 112.1,
+   "dibujo": "vesta",
+   "ruta": "Liverpool a Golfo Nuevo",
+   "tiempo": "39 días",
+   "gente": "unas 465 personas",
+   "fuentes": [
+    {
+     "texto": "Clydeships",
+     "url": "http://www.clydeships.co.uk/view.php?ref=20115&vessel=VESTA"
+    },
+    {
+     "texto": "The Welsh of Patagonia",
+     "url": "http://welshofpatagonia.com/welsh-patagonian-genealogical-index/ship-records/"
+    }
+   ]
+  },
+  {
+   "id": "orita",
+   "nombre": "Orita",
+   "anio": 1911,
+   "tipo": "vapor",
+   "largo": 147.8,
+   "dibujo": "orita",
+   "ruta": "Gran Bretaña al Chubut",
+   "tiempo": null,
+   "gente": "tenía lugar para 808 pasajeros",
+   "fuentes": [
+    {
+     "texto": "Y Drafod, 10 de octubre de 1919",
+     "url": "/prensa/y-drafod/1919-10-10/"
+    },
+    {
+     "texto": "SS Orita",
+     "url": "http://www.birtwistlewiki.com.au/wiki/SS_Orita"
+    }
+   ]
+  }
+ ],
+ "viajes": [
+  {
+   "id": "mimosa",
+   "nombre": "Mimosa",
+   "nota": "El recorrido dibujado es aproximado: no se conoce el diario de navegación.",
+   "fuentes": [
+    {
+     "texto": "Y Drafod, 10 de octubre de 1919",
+     "url": "/prensa/y-drafod/1919-10-10/#a12"
+    },
+    {
+     "texto": "Y Drafod, 17 de octubre de 1919",
+     "url": "/prensa/y-drafod/1919-10-17/#a9"
+    },
+    {
+     "texto": "Y Drafod, 24 de octubre de 1919",
+     "url": "/prensa/y-drafod/1919-10-24/#a7"
+    }
+   ],
+   "pasos": [
+    {
+     "lat": 53.4,
+     "lon": -3.2,
+     "cuando": "28 de mayo de 1865",
+     "titulo": "Salen de Liverpool",
+     "texto": "Días antes, cientos de personas los despidieron en el puerto. Cadfan Hughes dirigió el himno y todos cantaron. Desde entonces esperaban en el río."
+    },
+    {
+     "lat": 53.3,
+     "lon": -5,
+     "cuando": "Al día siguiente",
+     "titulo": "Temporal frente a Holyhead",
+     "texto": "El barco se sacude toda la noche. Sale un bote salvavidas a rogarles que entren al puerto, y el capitán sigue."
+    },
+    {
+     "lat": 28.5,
+     "lon": -17.5,
+     "cuando": "Sin fecha",
+     "titulo": "Pasan las islas Canarias",
+     "texto": "Se veían muy lindas desde el mar, pero no bajan. El viento ayuda y avanzan rápido."
+    },
+    {
+     "lat": 0,
+     "lon": -29,
+     "cuando": "Sin fecha",
+     "titulo": "Cruzan el ecuador",
+     "texto": "Afeitada, espuma y baldazos para los jóvenes. Por esos días ven una ballena y peces voladores."
+    },
+    {
+     "lat": -36.5,
+     "lon": -52,
+     "cuando": "Sin fecha",
+     "titulo": "Tormenta en el Río de la Plata",
+     "texto": "El viento los lleva cientos de millas para atrás. Pierden varios días."
+    },
+    {
+     "lat": -42.8,
+     "lon": -64.9,
+     "cuando": "28 de julio de 1865",
+     "titulo": "Llegan al Golfo Nuevo",
+     "texto": "La noche anterior gritaron «¡Tierra, tierra, tierra!» desde lo alto del palo mayor. Anclan antes de que baje el sol."
+    }
+   ],
+   "por": [
+    [
+     48,
+     -8
+    ],
+    [
+     38,
+     -13
+    ],
+    [
+     12,
+     -25
+    ],
+    [
+     -14,
+     -34
+    ],
+    [
+     -28,
+     -44
+    ],
+    [
+     -40,
+     -58
+    ]
+   ]
+  },
+  {
+   "id": "electric-spark",
+   "nombre": "Electric Spark",
+   "nota": "La línea cortada es la parte del camino que no conocemos.",
+   "fuentes": [
+    {
+     "texto": "Carta de D. S. Davies, 1874",
+     "url": "https://www.peoplescollection.wales/items/617781"
+    },
+    {
+     "texto": "Y Drafod, 21 de septiembre de 1917",
+     "url": "/prensa/y-drafod/1917-09-21/"
+    },
+    {
+     "texto": "Dictionary of Welsh Biography",
+     "url": "https://biography.wales/article/s-DAVI-STE-1841.html"
+    }
+   ],
+   "pasos": [
+    {
+     "lat": 40.6,
+     "lon": -74,
+     "cuando": "14 de febrero de 1874",
+     "titulo": "Salen de Nueva York",
+     "texto": "Son 33 pasajeros y 6 marineros. Formaron una compañía, compraron el barco y lo cargaron con 250 toneladas de herramientas."
+    },
+    {
+     "lat": -2.7,
+     "lon": -42.3,
+     "cuando": "26 de marzo de 1874",
+     "titulo": "Encallan en Brasil",
+     "texto": "La goleta golpea en la barra de Tutoia. Cuatro días después se pierde, con todo lo que llevaban."
+    },
+    {
+     "lat": -42.8,
+     "lon": -64.9,
+     "cuando": "Unos ocho meses después de salir",
+     "titulo": "Llegan todos",
+     "texto": "Perdieron el barco y sus cosas, pero no murió nadie. Falta saber cómo hicieron el resto del camino.",
+     "desconocido": true
+    }
+   ],
+   "por": [
+    [
+     30,
+     -60
+    ],
+    [
+     12,
+     -45
+    ],
+    [
+     -10,
+     -33
+    ],
+    [
+     -28,
+     -46
+    ]
+   ]
+  },
+  {
+   "id": "vesta",
+   "nombre": "Vesta",
+   "nota": "El pastor Lewis Humphreys escribió un diario del viaje. Las fechas y las millas son suyas.",
+   "fuentes": [
+    {
+     "texto": "El Chubut, 28 de julio de 2026 (texto de Meirion Griffiths; traducción del Museo Pueblo de Luis)",
+     "url": "https://www.elchubut.com.ar/regionales/2026-7-28-8-53-0-vesta-el-barco-que-trajo-el-ferrocarril-al-chubut-entre-tragedias-y-rituales"
+    },
+    {
+     "texto": "Y Drafod, 7 de diciembre de 1917",
+     "url": "/prensa/y-drafod/1917-12-07/"
+    }
+   ],
+   "pasos": [
+    {
+     "lat": 53.4,
+     "lon": -3.2,
+     "cuando": "19 de junio de 1886",
+     "titulo": "Salen de Liverpool",
+     "texto": "Van unas 465 personas. Más de 300 vienen contratadas para construir el ferrocarril."
+    },
+    {
+     "lat": 16.9,
+     "lon": -25,
+     "cuando": "Escala",
+     "titulo": "San Vicente, Cabo Verde",
+     "texto": "El vapor carga carbón y agua."
+    },
+    {
+     "lat": 0,
+     "lon": -29.5,
+     "cuando": "5 de julio",
+     "titulo": "Cruzan el ecuador",
+     "texto": "Ese día muere un bebé de diez meses. Paran las máquinas para el funeral en el mar."
+    },
+    {
+     "lat": -27.4,
+     "lon": -44.2,
+     "cuando": "13 de julio",
+     "titulo": "Frente a Brasil",
+     "texto": "Avanzan 215 millas en un día. Muere una beba de cinco meses."
+    },
+    {
+     "lat": -35,
+     "lon": -54,
+     "cuando": "17 de julio",
+     "titulo": "Niebla cerca de Montevideo",
+     "texto": "Paran las máquinas a las ocho de la mañana. Llevan más de seis mil millas."
+    },
+    {
+     "lat": -42.8,
+     "lon": -64.9,
+     "cuando": "28 de julio de 1886",
+     "titulo": "Llegan al Golfo Nuevo",
+     "texto": "El mismo día que el Mimosa, 21 años después."
+    }
+   ],
+   "por": [
+    [
+     46,
+     -9
+    ],
+    [
+     30,
+     -19
+    ],
+    [
+     -12,
+     -34
+    ],
+    [
+     -40,
+     -58
+    ]
+   ]
+  }
+ ],
+ "abordo": {
+  "personas": 153,
+  "menores_de_13": 40,
+  "oficios": "Había labradores, mineros, canteros, herreros, carpinteros, albañiles, sastres, zapateros, un imprentero, un médico y tres pastores.",
+  "origen": [
+   [
+    "Mountain Ash",
+    42
+   ],
+   [
+    "Liverpool",
+    21
+   ],
+   [
+    "Aberdare",
+    17
+   ],
+   [
+    "Ffestiniog",
+    11
+   ],
+   [
+    "Rhosllannerchrugog",
+    11
+   ],
+   [
+    "Birkenhead",
+    10
+   ]
+  ],
+  "comida": [
+   "galleta marinera",
+   "harina",
+   "avena",
+   "papas",
+   "arroz",
+   "carne de vaca",
+   "té",
+   "azúcar",
+   "mostaza",
+   "pimienta",
+   "sal",
+   "vinagre"
+  ],
+  "fuentes": {
+   "gente": [
+    {
+     "texto": "Y Drafod, 24 de octubre de 1919",
+     "url": "/prensa/y-drafod/1919-10-24/#a7"
+    },
+    {
+     "texto": "Wikipedia: Mimosa",
+     "url": "https://en.wikipedia.org/wiki/Mimosa_(ship)"
+    }
+   ],
+   "origen": [
+    {
+     "texto": "Wikipedia: Mimosa",
+     "url": "https://en.wikipedia.org/wiki/Mimosa_(ship)"
+    }
+   ],
+   "comida": [
+    {
+     "texto": "El Regional, 24 de julio de 1972",
+     "url": "/prensa/el-regional/1972-07-24/#a18"
+    }
+   ],
+   "precio": [
+    {
+     "texto": "Wikipedia: Mimosa",
+     "url": "https://en.wikipedia.org/wiki/Mimosa_(ship)"
+    },
+    {
+     "texto": "El Regional, 24 de julio de 1972",
+     "url": "/prensa/el-regional/1972-07-24/#a18"
+    },
+    {
+     "texto": "Y Drafod, 10 de octubre de 1919",
+     "url": "/prensa/y-drafod/1919-10-10/#a12"
+    },
+    {
+     "texto": "Y Drafod, 24 de octubre de 1919",
+     "url": "/prensa/y-drafod/1919-10-24/#a7"
+    }
+   ]
+  }
+ },
+ "falta": [
+  [
+   "Mimosa",
+   "un plano de las cubiertas o una descripción de las literas"
+  ],
+  [
+   "Electric Spark",
+   "las medidas, una imagen y cómo siguieron desde Brasil"
+  ],
+  [
+   "Lucerne",
+   "casi todo: solo sabemos el año y que nació un chico a bordo"
+  ],
+  [
+   "Vesta",
+   "una foto; la que circula es de otro barco"
+  ],
+  [
+   "Orita",
+   "quiénes vinieron, cuánto tardó y un plano"
+  ]
+ ]
+}

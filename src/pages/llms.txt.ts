@@ -31,7 +31,7 @@ export async function GET(): Promise<Response> {
   const prensaText = prensa.length ? `\n## Prensa\n\nPeriódicos de la colonia galesa, número por número (${absUrl(url('prensa/', 'es'))}).\n\n${prensa.join('\n')}\n` : '';
   const text = `# Amgueddfa
 
-> Museo digital de la historia de la colonia galesa en la Patagonia (Argentina), con tres secciones: el archivo del Eisteddfod (${absUrl(url('/', 'es'))}), con programas, bases, resultados, fotos y datos de cada edición, aportados y revisados por la comunidad; la prensa de la colonia (${absUrl(url('prensa/', 'es'))}); y los lugares (${absUrl(url('lugares/', 'es'))}): capillas, cementerios y sitios en un mapa. Todo el contenido es abierto y se puede leer y reutilizar.
+> Museo digital de la historia de la colonia galesa en la Patagonia (Argentina), con cuatro secciones: el archivo del Eisteddfod (${absUrl(url('/', 'es'))}), con programas, bases, resultados, fotos y datos de cada edición, aportados y revisados por la comunidad; la prensa de la colonia (${absUrl(url('prensa/', 'es'))}); los lugares (${absUrl(url('lugares/', 'es'))}): capillas, cementerios y sitios en un mapa; y los barcos (${absUrl(url('barcos/', 'es'))}) en que cruzaron. Todo el contenido es abierto y se puede leer y reutilizar.
 
 El sitio está en castellano (con títulos en galés), y cada página también está traducida en ${versions}. Los documentos, las transcripciones y los aportes se muestran siempre en su idioma original. Cada edición tiene una página por año, por ejemplo ${absUrl(url('chubut/1937/', 'es'))}, con sus documentos, los datos aprobados (fecha, lugar, ganadores de la silla y la corona, competencias) con su fuente, y recuerdos.
 ${arts}
@@ -42,6 +42,10 @@ ${prensaText}
 ## Lugares
 
 - [Lugares](${absUrl(url('lugares/', 'es'))}): las capillas galesas, los cementerios y los sitios del circuito galés del Chubut, en un mapa y una lista; cada uno con una vista en 3D para recorrer.
+
+## Barcos
+
+- [Los barcos](${absUrl(url('barcos/', 'es'))}): cómo cruzaron el mar los galeses que fueron al Chubut (Mimosa 1865, Electric Spark 1874, Lucerne 1875, Vesta 1886, Orita 1911): el Mimosa en 3D, tres viajes paso a paso y la vida a bordo, con sus fuentes.
 
 ## Datos abiertos
 

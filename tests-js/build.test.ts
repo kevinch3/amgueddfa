@@ -28,6 +28,7 @@ import { CLAIM, EVALUATED, WCAG } from '../src/lib/accesibilidad';
 import { AJUSTES, OPCIONES } from '../src/lib/lectura';
 import { CABECERA_KEY, dibujarCabecera } from '../src/lib/cabecera';
 import { LUGARES, VISTAS } from '../src/lib/lugares';
+import { BARCOS } from '../src/lib/barcos';
 import { deLugar, ORGANIZACIONES, telHref } from '../src/lib/organizaciones';
 import { loadEnv } from 'vite';
 
@@ -720,6 +721,35 @@ describe('static build', () => {
     expect(root).toMatch(/<figure[^>]*lm-mapa/);
     for (const l of LUGARES.filter((x) => x.vista3d)) expect(root, l.slug).toContain(`href="/lugares/${l.vista3d}"`);
     expect(root.split('Entrar a la colección del Eisteddfod').length - 1).toBe(1); // the press card has its own button
+  });
+
+  it('Barcos is a section: on the front page, in Punta Cuevas, the sitemap and llms.txt, not in the main menu, and its whole text is in the page without JavaScript', () => {
+    const html = read('barcos/index.html');
+    expect(html).toContain('data-pagefind-body');
+    expect(html).toMatch(/<meta property="og:image" content="[^"]*\/barcos\/mimosa\.jpg"/);
+    for (const f of ['mimosa.webp', 'mimosa.jpg']) expect(existsSync(join(DIST, 'barcos', f)), f).toBe(true);
+    expect(read('sitemap.xml')).toContain('/barcos/</loc>');
+    expect(read('llms.txt')).toContain('/barcos/');
+    for (const [p, a] of [['index.html', '/barcos'], ['cy/index.html', '/cy/barcos']]) {
+      const portada = readFileSync(join(DIST, p), 'utf8'); // the museum's front page; read() maps index.html to the archive's
+      const [menu, resto] = [portada.split('class="site-nav"')[1].split('</nav>')[0], portada.split('<main')[1]];
+      expect(menu, p).not.toContain('/barcos');
+      expect(resto, p).toContain(`href="${a}`);
+    }
+    for (const l of LUGARES.filter((x) => x.ver_tambien)) {
+      expect(existsSync(join(DIST, l.ver_tambien!.ruta, 'index.html')), l.slug).toBe(true);
+      for (const p of ['lugares/index.html', `lugares/${l.vista3d}/index.html`]) expect(read(p), p).toContain(l.ver_tambien!.texto);
+    }
+    for (const p of BARCOS.partes) { expect(html, p.id).toContain(`data-parte="${p.id}"`); if (p.boton) expect(html, p.id).toContain(`data-ver="${p.id}"`); }
+    for (const b of BARCOS.flota) expect(html, b.id).toContain(`data-nave="${b.id}"`);
+    expect(html.split('data-paso').length - 1).toBe(BARCOS.viajes.flatMap((v) => v.pasos).length);
+    const bloque = html.split('data-barcos')[1].split('</article>')[0];
+    expect(bloque).not.toMatch(/<(div|li)[^>]* hidden/); // hiding is the script's job
+    // a source in our press opens the issue, at the article it names
+    for (const [, dir, , ancla] of bloque.matchAll(/href="\/(prensa\/[^"#]+)(#([^"]+))?"/g)) {
+      expect(existsSync(join(DIST, dir, 'index.html')), dir).toBe(true);
+      if (ancla) expect(readFileSync(join(DIST, dir, 'index.html'), 'utf8'), `${dir}#${ancla}`).toContain(`id="${ancla}"`);
+    }
   });
 
   it('a Lugares 3D view shows the chosen-square legend only for a cemetery, and no mock data anywhere', () => {

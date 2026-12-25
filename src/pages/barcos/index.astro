@@ -1,0 +1,211 @@
+---
+/**
+ * Barcos: how the Welsh crossed to Chubut. The Mimosa in 3D, the five known ships at one scale, three voyages step by
+ * step and life on board (docs/superpowers/specs/2026-12-25-barcos-mimosa-design.md). Its texts are Spanish, like Lugares (#312).
+ */
+import Fuentes from '../../components/barcos/Fuentes.astro';
+import MapaViaje from '../../components/barcos/MapaViaje.astro';
+import Silueta from '../../components/barcos/Silueta.astro';
+import Base from '../../layouts/Base.astro';
+import { BARCOS, repartidos, validar } from '../../lib/barcos';
+import { t } from '../../lib/i18n';
+import { rootUrl, url } from '../../lib/paths';
+
+const errores = validar(BARCOS);
+if (errores.length) throw new Error(`src/data/barcos.json:\n${errores.join('\n')}`);
+const { partes, flota, viajes, abordo, falta } = BARCOS;
+const mayor = Math.max(...abordo.origen.map(([, n]) => n));
+const may = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+---
+<Base title="Los barcos" description="Cómo cruzaron el mar los galeses que fueron al Chubut: el velero Mimosa en 3D, los viajes paso a paso y la vida a bordo." image={url('barcos/mimosa.jpg')} searchable>
+  <nav class="crumbs" aria-label={t('comun.miga')} data-pagefind-ignore="all">
+    <ol>
+      <li><a href={rootUrl()}>{t('sitio.nombre')}</a></li>
+      <li aria-current="page" lang="es">Los barcos</li>
+    </ol>
+  </nav>
+  <article class="barcos" lang="es" data-barcos>
+    <h1>Los barcos</h1>
+    <p class="lead">Cómo cruzaron el mar los galeses que fueron al Chubut, en qué barcos y qué les pasó en el camino. El primero fue el Mimosa, en 1865.</p>
+
+    <section class="barco" data-barco aria-label="El Mimosa en 3D">
+      <div class="barco-escena" data-escena>
+        <img src={url('barcos/mimosa.webp')} alt="El Mimosa, un velero de tres palos con el casco negro, navegando con todas las velas" width="1200" height="960" fetchpriority="high" />
+        <div class="barco-vistas" role="group" aria-label="Vista">
+          <button type="button" data-ver="barco" aria-pressed="true">Ver el barco</button>
+          <button type="button" data-ver="abierto" aria-pressed="false">Abrir el casco</button>
+        </div>
+        <div class="barco-zoom"><button type="button" data-zoom="0.7" aria-label="Acercar">+</button><button type="button" data-zoom="1.4" aria-label="Alejar">−</button></div>
+        <p class="barco-pista" data-carga>Cargando el barco en 3D…</p>
+        <p class="barco-pista barco-ayuda">Arrastrá para girar. Tocá una parte para saber más.</p>
+      </div>
+      <div class="barco-fichas" data-fichas aria-live="polite">
+        {partes.map((p) => (
+          <div data-parte={p.id} data-adentro={p.adentro ? '' : undefined}>
+            <h2>{p.titulo}</h2>
+            {p.parrafos.slice(0, 1).map((x) => <p>{x}</p>)}
+            {p.datos && <dl>{p.datos.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>}
+            {p.cita && <blockquote><p>«{p.cita.es}»</p><details><summary>En galés, como se publicó</summary><p lang="cy">{p.cita.cy}</p></details></blockquote>}
+            {p.parrafos.slice(1).map((x) => <p>{x}</p>)}
+            <Fuentes fuentes={p.fuentes} nota={p.nota} />
+          </div>
+        ))}
+      </div>
+      <div class="barco-partes" role="group" aria-label="Partes del barco">
+        {partes.filter((p) => p.boton).map((p) => <button type="button" data-ver={p.id} aria-pressed="false">{p.boton}</button>)}
+      </div>
+    </section>
+    <p class="barcos-fuente measure">El casco tiene las medidas del registro y la forma de la <a href="https://commons.wikimedia.org/wiki/File:Velero_Mimosa,_Y_Wladfa.jpg" rel="noopener">única pintura que se conoce</a>. Las citas son de un pasajero, que contó el viaje en Y Drafod en 1919.</p>
+
+    <section aria-labelledby="flota-t">
+      <h2 class="marca" id="flota-t">Cinco barcos, a la misma escala</h2>
+      <p class="measure">El Mimosa medía 43 metros. El Orita, el de 1911, medía 148 y tenía lugar para más de 800 pasajeros.</p>
+      <ul class="flota">
+        {flota.map((b) => (
+          <li data-nave={b.id}>
+            <Silueta barco={b} />
+            <div>
+              <h3>{b.nombre}, {b.anio}</h3>
+              <p>{may(b.tipo)}{b.largo && `, ${Math.round(b.largo)} metros`}. {b.ruta}{b.tiempo && `, ${b.tiempo}`}. {may(b.gente)}.</p>
+              <Fuentes fuentes={b.fuentes} />
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="barcos-fuente measure">La línea cortada quiere decir que no conocemos las medidas. La silueta del Vesta sigue sus medidas y los vapores de esos años, porque no se conoce ninguna foto.</p>
+    </section>
+
+    <section class="viajes" data-viajes aria-labelledby="viajes-t">
+      <h2 class="marca" id="viajes-t">El viaje, paso a paso</h2>
+      <div class="viajes-elegir" role="group" aria-label="Elegí el viaje">{viajes.map((v) => <button type="button" data-elegir={v.id} aria-pressed="false">{v.nombre}</button>)}</div>
+      {viajes.map((v) => (
+        <div class="viaje" data-viaje={v.id}>
+          <MapaViaje viaje={v} />
+          <div>
+            <h3 class="viaje-nombre">{v.nombre}</h3>
+            <ol aria-live="polite">{v.pasos.map((p) => <li data-paso><p class="cuando">{p.cuando}</p><h4>{p.titulo}</h4><p>{p.texto}</p></li>)}</ol>
+            <div class="viaje-botones"><button type="button" data-antes>Anterior</button><button type="button" data-sigue>Siguiente</button><span data-cuenta></span></div>
+            <Fuentes fuentes={v.fuentes} nota={v.nota} />
+          </div>
+        </div>
+      ))}
+    </section>
+
+    <section aria-labelledby="abordo-t">
+      <h2 class="marca" id="abordo-t">La vida a bordo del Mimosa</h2>
+      <div class="abordo">
+        <div>
+          <h3>Quiénes iban</h3>
+          <p>Eran {abordo.personas} al salir. En la lista más conocida, unos {abordo.menores_de_13} tenían menos de 13 años.</p>
+          <div class="gente" role="img" aria-label={`${abordo.personas} figuras, ${abordo.menores_de_13} de ellas de chicos`}>{repartidos(abordo.personas, abordo.menores_de_13).map((c) => <i class={c ? 'chico' : undefined}></i>)}</div>
+          <p>{abordo.oficios}</p>
+          <Fuentes fuentes={abordo.fuentes.gente} />
+        </div>
+        <div>
+          <h3>De dónde se juntaron</h3>
+          <dl class="origen">{abordo.origen.map(([lugar, n]) => <><dt lang="cy">{lugar}</dt><dd><i style={`width:${(n / mayor) * 85}%`}></i>{n}</dd></>)}</dl>
+          <Fuentes fuentes={abordo.fuentes.origen} nota="Los seis lugares de reunión con más gente. La lista incluye a parte de la tripulación." />
+        </div>
+        <div>
+          <h3>Qué comían</h3>
+          <ul class="comida">{abordo.comida.map((c) => <li>{c}</li>)}</ul>
+          <p>Esto prometía el pasaje de la familia Matthews. Cada uno llevaba su plato, sus cubiertos y su ropa de cama.</p>
+          <Fuentes fuentes={abordo.fuentes.comida} />
+        </div>
+        <div>
+          <h3>Cuánto costaba</h3>
+          <p>El pasaje valía 12 libras por adulto y 6 por chico. La familia de Abraham Matthews pagó 48. Muchos no podían pagarlo: Michael D. Jones prestó unas dos mil libras para que el barco saliera.</p>
+          <p>En el viaje nacieron dos bebés. Otros dos murieron y fueron sepultados en el mar, y dos nenas murieron antes de desembarcar.</p>
+          <Fuentes fuentes={abordo.fuentes.precio} />
+        </div>
+      </div>
+    </section>
+
+    <section class="measure" aria-labelledby="falta-t">
+      <h2 class="marca" id="falta-t">Qué falta saber</h2>
+      <ul class="falta">{falta.map(([b, x]) => <li><b>{b}:</b> {x}.</li>)}</ul>
+      <p>¿Tu familia vino en uno de estos barcos? ¿Guardás una carta, una foto o un pasaje? <a href={url('contacto')}>Escribinos</a>.</p>
+    </section>
+  </article>
+</Base>
+
+<script>
+  import '../../scripts/barcos.ts';
+</script>
+
+<style is:global>
+  .barcos { max-width: 78rem; }
+  .barcos > section { margin-top: 2.75rem; }
+  .barcos .lead { max-width: var(--measure); }
+  .barcos button { font: 600 1rem/1.2 var(--sans); color: var(--ink); background: var(--paper-hi); border: 1px solid var(--edge); border-radius: 4px; min-height: 2.75rem; padding: 0.5rem 0.85rem; cursor: pointer; }
+  .barcos button[aria-pressed='true'] { background: var(--ink); color: var(--paper-hi); border-color: var(--ink); }
+  .barcos button:disabled { opacity: 0.45; cursor: default; }
+  .barcos-fuente { font: 0.9rem/1.45 var(--sans); color: var(--ink-soft); overflow-wrap: anywhere; }
+  .barcos-fuente a { color: inherit; }
+  .barcos .barco { display: grid; grid-template-columns: minmax(0, 1fr) 23rem; border: 1px solid var(--edge); background: var(--paper-hi); margin-top: 1.25rem; }
+  .barco-escena { position: relative; overflow: hidden; background: #e9eee9; min-height: 24rem; height: min(74vh, 42rem); }
+  .barco-escena > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .en-3d .barco-escena > img { display: none; }
+  .barco-escena canvas { position: relative; display: block; width: 100%; height: 100%; cursor: grab; }
+  .barco-escena canvas:active { cursor: grabbing; }
+  .barco-escena.sobre canvas { cursor: pointer; }
+  .barco-vistas { position: absolute; z-index: 2; left: 0.75rem; top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .barco-zoom { position: absolute; z-index: 2; right: 0.75rem; bottom: 0.75rem; display: grid; gap: 0.4rem; }
+  .barcos .barco-zoom button { width: 2.75rem; padding: 0; font-size: 1.5rem; }
+  .barco-pista { position: absolute; z-index: 2; left: 0.75rem; bottom: 0.75rem; margin: 0; max-width: calc(100% - 5rem); font: 0.95rem/1.35 var(--sans); color: #22282b; background: #fdfcf8e0; padding: 0.25rem 0.6rem; }
+  .barco-ayuda, .en-3d [data-carga], .barcos:not(.con-js) :is(.barco-vistas, .barco-partes, .barco-pista, .viajes-elegir, .viaje-botones), .barco:not(.en-3d) .barco-zoom { display: none; }
+  .en-3d .barco-ayuda { display: block; }
+  .barco-fichas { padding: 1.25rem 1.4rem; border-left: 1px solid var(--edge); }
+  .con-js .barco-fichas { overflow: auto; height: min(74vh, 42rem); min-height: 24rem; }
+  .barco-fichas h2 { margin: 0 0 0.4rem; font-size: 1.6rem; }
+  .barco-fichas blockquote { margin: 0.9rem 0; padding: 0; border: 0; font-size: 1.12rem; }
+  .barco-fichas blockquote > p { font-style: italic; margin: 0; }
+  .barco-fichas details { font-size: 1rem; margin-top: 0.3rem; }
+  .barco-fichas summary { font: 0.95rem/1.8 var(--sans); cursor: pointer; }
+  .barco-fichas dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.25rem 1rem; margin: 0.75rem 0; }
+  .barco-fichas dt { font: 600 0.95rem/1.7 var(--sans); }
+  .barco-fichas dd { margin: 0; }
+  .barco-partes { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.75rem; border-top: 1px solid var(--edge); }
+  .flota { list-style: none; margin: 1rem 0 0; padding: 0; }
+  .flota li { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 0.4rem 1.75rem; align-items: end; border-bottom: 1px solid var(--rule); padding-block: 0.9rem; }
+  .flota svg { display: block; width: 100%; height: auto; background: linear-gradient(#f3efe6, #f3efe6); }
+  .flota :is(h3, p) { margin: 0.15rem 0; }
+  .barcos .viajes { background: #2f4d52; color: #f6f3ea; padding: 1.75rem max(1.5rem, 3vw) 2rem; }
+  .viajes h2 { margin-top: 0; }
+  .viajes :is(.barcos-fuente, h2, h3, h4) { color: #f6f3ea; }
+  .viajes-elegir, .viaje-botones { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 1rem; }
+  .barcos .viajes button { background: transparent; color: #f6f3ea; border-color: #c4d6d4; }
+  .barcos .viajes button[aria-pressed='true'] { background: #f6f3ea; color: #2f4d52; }
+  .barcos .viajes :is(button, a):focus-visible { outline-color: #fff; }
+  .viaje { display: grid; grid-template-columns: minmax(0, 46%) minmax(0, 1fr); gap: 1.25rem 2.5rem; margin-top: 1.25rem; }
+  .viaje[hidden] { display: none; }
+  .viaje-mapa { display: block; width: 100%; height: auto; }
+  .con-js .viaje-nombre { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .viaje ol { margin: 0; padding: 0; list-style: none; }
+  .con-js .viaje ol { min-height: 13rem; }
+  .viaje li p { margin: 0.35rem 0; font-size: 1.15rem; }
+  .viaje h4 { font-size: 1.7rem; line-height: 1.15; margin: 0.25rem 0; }
+  .viaje .cuando { font: 600 1rem/1.4 var(--sans); }
+  .abordo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 3.25rem; }
+  .gente { display: flex; flex-wrap: wrap; gap: 3px; margin: 0.6rem 0; max-width: 34rem; }
+  .gente i { width: 11px; height: 20px; border-radius: 6px 6px 0 0; background: #2f4d52; }
+  .gente .chico { height: 14px; align-self: end; background: var(--highlight); }
+  .origen { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.45rem 0.9rem; align-items: center; margin: 0.6rem 0; font-family: var(--sans); }
+  .origen dt { font-weight: 600; font-size: 0.95rem; }
+  .origen dd { display: flex; gap: 0.5rem; align-items: center; margin: 0; }
+  .origen i { display: block; height: 1.4rem; background: #2f4d52; }
+  .comida { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0.6rem 0; padding: 0; }
+  .comida li { border: 1px solid var(--edge); background: var(--paper-hi); border-radius: 1.25rem; padding: 0.2rem 0.8rem; }
+  .falta li { margin: 0.35rem 0; }
+  /* very large type in a narrow column: names over their values */
+  .barco-fichas, .abordo > div { container-type: inline-size; }
+  @container (max-width: 16rem) { .barco-fichas dl, .origen { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 900px) {
+    .barcos .barco, .flota li, .viaje, .abordo { grid-template-columns: minmax(0, 1fr); }
+    .barco-escena { height: 58vh; min-height: 21rem; }
+    .barco-fichas { border-left: 0; border-top: 1px solid var(--edge); }
+    .con-js .barco-fichas { height: auto; min-height: 0; }
+    .barco-fichas { order: 1; } /* the buttons stay by the ship */
+    .con-js .viaje ol { min-height: 0; }
+  }
+</style>

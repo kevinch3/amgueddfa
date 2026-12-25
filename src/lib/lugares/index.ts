@@ -43,6 +43,8 @@ export interface Lugar {
   vista3d?: string;
   /** Linked places (a chapel and its cemetery). */
   relacionado?: string[];
+  /** A page of another section that tells more of the same story (site path). */
+  ver_tambien?: { texto: string; ruta: string };
 }
 
 const TIPOS: Tipo[] = ['capilla', 'cementerio', 'sitio'];

@@ -7,6 +7,7 @@
  * topsails, topgallants and royals on three masts, the jibs, the spanker and the ensign at its peak.
  * From a passenger's account (Y Drafod, October 1919): berths, tables and benches made by carpenters; coal and water in
  * the hold; the chair on deck at the line; the Red Dragon at the main; the boats.
+ * From the old drawing of the colony's flag (`bandera-colonia.ts`): blue and white, the dragon without wings.
  * By eye, after emigrant ships of the time: mast and yard lengths, the deckhouse and galley, the stern cabins, the boats'
  * places, two tiers of berths along the side, where the cargo lies.
  *
@@ -14,7 +15,7 @@
  */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { dibujarGales } from '../lugares/bandera-gales';
+import { dibujarColonia } from './bandera-colonia';
 import { fundir } from '../lugares/fundir';
 
 type V3 = THREE.Vector3;
@@ -113,9 +114,9 @@ export function montar(stage: HTMLElement, tocar: (id: string) => void): Escena 
   const bz = M(2, 0.06), gz = M(2, 0.33), be = V(-25.2, bz.y + 0.5, 1.6), ge = V(-21.4, gz.y + 3.2, 1.2); palo(G.velas, bz, be, 0.16, 0.09); palo(G.velas, gz, ge, 0.13, 0.07);
   vela(G.velas, (a, k) => { const v = bz.clone().lerp(be, a * 0.96).lerp(gz.clone().lerp(ge, a * 0.96), k); v.x -= 0.25; v.z += 0.9 * Math.sin(Math.PI * k) * Math.sin(Math.PI * Math.min(1, a * 1.05)); return v; });
 
-  /* ---- flags: the dragon at the main, the ensign at the spanker's peak ---- */
+  /* ---- flags: the colony's, with the dragon, at the main; the ensign at the spanker's peak ---- */
   const flag = (w: number, h: number, draw: (k: CanvasRenderingContext2D, w: number, h: number) => void, a: V3) => { const c = document.createElement('canvas'); c.width = 512; c.height = Math.round(512 * h / w); draw(c.getContext('2d')!, c.width, c.height); const geo = new T.PlaneGeometry(w, h, 16, 1).translate(-w / 2, 0, 0), q = geo.attributes.position, uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, 1 - uv.getX(i)); /* the hoist, where the canton is and where the dragon looks, is at the mast */ for (let i = 0; i < q.count; i++) q.setZ(i, 0.28 * Math.sin(q.getX(i) * 2.1) * Math.min(1, -q.getX(i))); const o = new T.Mesh(geo, new T.MeshBasicMaterial({ map: Object.assign(new T.CanvasTexture(c), { colorSpace: T.SRGBColorSpace }), side: T.DoubleSide })); o.rotation.y = -0.25; o.position.copy(a); G.bandera.add(o); return o; };
-  flag(4.4, 2.8, dibujarGales, V(tope[1].x, tope[1].y + 0.6, 0)); palo(G.bandera, tope[1].clone(), V(tope[1].x, tope[1].y + 2.3, 0), 0.05, 0.04);
+  flag(4.4, 2.93, dibujarColonia, V(tope[1].x, tope[1].y + 0.6, 0)); palo(G.bandera, tope[1].clone(), V(tope[1].x, tope[1].y + 2.3, 0), 0.05, 0.04);
   flag(3.6, 1.9, (k, w, h) => { k.fillStyle = '#b3261e'; k.fillRect(0, 0, w, h); const W = w / 2, H = h / 2; k.fillStyle = '#223a70'; k.fillRect(0, 0, W, H); const X = (c: string, s: number) => { k.strokeStyle = c; k.lineWidth = s; k.beginPath(); k.moveTo(0, 0); k.lineTo(W, H); k.moveTo(W, 0); k.lineTo(0, H); k.stroke(); }, C = (c: string, s: number) => { k.fillStyle = c; k.fillRect(W / 2 - s / 2, 0, s, H); k.fillRect(0, H / 2 - s / 2, W, s); }; k.save(); k.beginPath(); k.rect(0, 0, W, H); k.clip(); X('#fff', H * 0.2); X('#b3261e', H * 0.07); C('#fff', H * 0.34); C('#b3261e', H * 0.2); k.restore(); }, V(ge.x, ge.y + 0.2, ge.z));
   
 

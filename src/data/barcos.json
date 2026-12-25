@@ -295,7 +295,7 @@
    "largo": 112.1,
    "dibujo": "vesta",
    "ruta": "Liverpool a Golfo Nuevo",
-   "tiempo": "39 días",
+   "tiempo": "37 días",
    "gente": "unas 465 personas",
    "fuentes": [
     {
@@ -305,6 +305,10 @@
     {
      "texto": "The Welsh of Patagonia",
      "url": "http://welshofpatagonia.com/welsh-patagonian-genealogical-index/ship-records/"
+    },
+    {
+     "texto": "Y Celt, 29 de octubre de 1886",
+     "url": "https://newspapers.library.wales/view/3132894/3132898"
     }
    ]
   },
@@ -488,15 +492,27 @@
   {
    "id": "vesta",
    "nombre": "Vesta",
-   "nota": "El pastor Lewis Humphreys escribió un diario del viaje. Las fechas y las millas son suyas.",
+   "nota": "El pastor Lewis Humphreys contó el viaje en cartas a un diario de Gales. Las fechas y las millas son suyas; el recorrido dibujado es aproximado.",
    "fuentes": [
+    {
+     "texto": "Y Celt, 2 de julio de 1886 (en galés)",
+     "url": "https://newspapers.library.wales/view/3132673/3132674"
+    },
+    {
+     "texto": "Y Celt, 9 de julio de 1886",
+     "url": "https://newspapers.library.wales/view/3132686/3132695"
+    },
+    {
+     "texto": "Y Celt, 27 de agosto de 1886",
+     "url": "https://newspapers.library.wales/view/3132777/3132785"
+    },
+    {
+     "texto": "Y Celt, 29 de octubre de 1886",
+     "url": "https://newspapers.library.wales/view/3132894/3132898"
+    },
     {
      "texto": "El Chubut, 28 de julio de 2026 (texto de Meirion Griffiths; traducción del Museo Pueblo de Luis)",
      "url": "https://www.elchubut.com.ar/regionales/2026-7-28-8-53-0-vesta-el-barco-que-trajo-el-ferrocarril-al-chubut-entre-tragedias-y-rituales"
-    },
-    {
-     "texto": "Y Drafod, 7 de diciembre de 1917",
-     "url": "/prensa/y-drafod/1917-12-07/"
     }
    ],
    "pasos": [
@@ -505,42 +521,70 @@
      "lon": -3.2,
      "cuando": "19 de junio de 1886",
      "titulo": "Salen de Liverpool",
-     "texto": "Van unas 465 personas. Más de 300 vienen contratadas para construir el ferrocarril."
+     "texto": "Zarpan de noche, con unas 465 personas. En la bodega van dos locomotoras, vagones y rieles. También viajan cuatro perros para cuidar ovejas; uno es un corgi."
+    },
+    {
+     "lat": 32.7,
+     "lon": -16.9,
+     "cuando": "25 de junio",
+     "titulo": "Madeira",
+     "texto": "La primera semana el mar estuvo calmo. Ya hubo un concierto y escuela dominical. Acá mandan las primeras cartas."
     },
     {
      "lat": 16.9,
      "lon": -25,
-     "cuando": "Escala",
+     "cuando": "30 de junio",
      "titulo": "San Vicente, Cabo Verde",
-     "texto": "El vapor carga carbón y agua."
+     "texto": "Llegan al amanecer y cargan carbón y agua. A las tres de la tarde siguen viaje."
     },
     {
      "lat": 0,
      "lon": -29.5,
      "cuando": "5 de julio",
      "titulo": "Cruzan el ecuador",
-     "texto": "Ese día muere un bebé de diez meses. Paran las máquinas para el funeral en el mar."
+     "texto": "Ese día muere un bebé de diez meses, hijo de John y Hannah Morley. Al atardecer paran las máquinas para el funeral en el mar."
+    },
+    {
+     "lat": -20.5,
+     "lon": -39,
+     "cuando": "11 de julio",
+     "titulo": "Un domingo a bordo",
+     "texto": "Hay un sermón a la mañana, escuela a la tarde y otro sermón a la noche, a la luz de la luna. Al día siguiente ven ballenas."
     },
     {
      "lat": -27.4,
      "lon": -44.2,
      "cuando": "13 de julio",
      "titulo": "Frente a Brasil",
-     "texto": "Avanzan 215 millas en un día. Muere una beba de cinco meses."
+     "texto": "Muere Maria Pierce, de cinco meses. Con el viento en contra, el barco avanza 215 millas ese día."
     },
     {
-     "lat": -35,
-     "lon": -54,
+     "lat": -34.4,
+     "lon": -52.9,
      "cuando": "17 de julio",
      "titulo": "Niebla cerca de Montevideo",
-     "texto": "Paran las máquinas a las ocho de la mañana. Llevan más de seis mil millas."
+     "texto": "Paran las máquinas toda la mañana. A un chico se le cae la gorra al agua, y el capitán manda un bote a buscarla."
+    },
+    {
+     "lat": -35.1,
+     "lon": -56.6,
+     "cuando": "18 al 21 de julio",
+     "titulo": "Montevideo y Buenos Aires",
+     "texto": "Los revisan antes de dejarlos bajar. Humphreys recorre Montevideo en coche. Después el barco ancla a 15 millas de Buenos Aires."
     },
     {
      "lat": -42.8,
      "lon": -64.9,
-     "cuando": "28 de julio de 1886",
-     "titulo": "Llegan al Golfo Nuevo",
-     "texto": "El mismo día que el Mimosa, 21 años después."
+     "cuando": "26 de julio",
+     "titulo": "Llegan al golfo Nuevo",
+     "texto": "En el último tramo murió otro chico. El desembarco empieza el 28, a 21 años justos del Mimosa. Dos de los pasajeros ya habían venido en aquel barco."
+    },
+    {
+     "lat": -43.3,
+     "lon": -65.3,
+     "cuando": "Septiembre de 1886",
+     "titulo": "Empieza la vía",
+     "texto": "Ya hay más de una milla de rieles. Las familias viven en el valle. Los hombres que trabajan en la vía duermen en carpas y las corren a medida que avanza."
     }
    ],
    "por": [
@@ -549,16 +593,12 @@
      -9
     ],
     [
-     30,
-     -19
-    ],
-    [
      -12,
      -34
     ],
     [
-     -40,
-     -58
+     -39,
+     -59
     ]
    ]
   }

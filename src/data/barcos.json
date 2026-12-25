@@ -324,8 +324,12 @@
   {
    "id": "mimosa",
    "nombre": "Mimosa",
-   "nota": "El recorrido dibujado es aproximado: no se conoce el diario de navegación.",
+   "nota": "El recorrido dibujado es aproximado. El diario oficial del viaje está publicado en un libro de Susan Wilkinson, que todavía no pudimos consultar.",
    "fuentes": [
+    {
+     "texto": "S. Wilkinson, Mimosa's Voyages (2007)",
+     "url": "https://www.susanwilkinson.ca/books"
+    },
     {
      "texto": "Y Drafod, 10 de octubre de 1919",
      "url": "/prensa/y-drafod/1919-10-10/#a12"

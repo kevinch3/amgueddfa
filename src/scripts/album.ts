@@ -50,7 +50,6 @@ if (album && menus && grupo && epoca) {
     grupo.value = fromAddress();
     if (grupo.value || todos.size) filter(grupo.value);
   };
-  menus.hidden = false;
   menus.addEventListener('submit', (e) => e.preventDefault());
   grupo.addEventListener('change', () => {
     const to = new URL(location.href);

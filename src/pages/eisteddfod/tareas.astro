@@ -235,6 +235,7 @@ const byFestival = festivals().map(({ slug: f }) => ({ f, docs: toTranscribe.fil
 </script>
 
 <style is:global>
+  #tareas { min-height: 10rem; } /* the room its first card or notice takes, so what follows stays put */
   .tarea-card { background: var(--paper-hi); border: 1px solid var(--rule); padding: 1rem 1.1rem; }
   .tarea-progreso { margin-bottom: 0.6rem; font-family: var(--sans); }
   .tarea-img { margin: 0 0 0.8rem; }

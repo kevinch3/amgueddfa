@@ -57,3 +57,17 @@ def test_hint_can_set_the_kind():
     assert harvest.classify(d)["kind"] == "sesion"
     r = harvest.classify(d, {"festival": "Eisteddfod_del_Chubut", "year": 2006, "kind": "ceremonia"})
     assert (r["festival"], r["year"], r["kind"]) == ("Eisteddfod_del_Chubut", 2006, "ceremonia")
+
+
+def test_festival_named_in_the_description_beats_a_town_in_the_title():
+    # A Madryn choir singing in Trelew: the town is where it comes from, the description names the festival.
+    row = harvest.classify({"id": "x", "title": "Coro Municipal de Pto Madryn Comp Nº 87",
+                            "description": "Eisteddfod del Chubut, Patagonia 2009",
+                            "uploader_id": "@Chubut-imagenes-patagonia", "upload_date": "20091110"})
+    assert (row["festival"], row["year"]) == ("Eisteddfod_del_Chubut", 2009)
+
+
+def test_town_in_the_title_still_decides_when_no_festival_is_named():
+    row = harvest.classify({"id": "x", "title": "Eisteddfod Puerto Madryn 2010 320", "description": "",
+                            "uploader_id": "@Chubut-imagenes-patagonia", "upload_date": "20100808"})
+    assert row["festival"] == "Eisteddfod_Mimosa"

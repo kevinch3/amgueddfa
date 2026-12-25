@@ -1826,6 +1826,21 @@
 "formato": "video"
 },
 {
+"id": "4CNnMGGqBMo",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Coro Municipal de Pto Madryn Comp Nº 87",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-10",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "5Cr4x-vKX-s",
 "coleccion": "chubut",
 "fecha": {
@@ -1882,6 +1897,21 @@
 "title": "Gaiman - Danzas galesas - Comp. Nº 100",
 "channel": "Raul Horacio Comes Cutillo",
 "date": "2009-11-02",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "6BwW7DoSWa0",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Coro Municipal de Puerto Madryn Comp Nº 92",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-09",
 "tipo": "video",
 "formato": "video"
 },
@@ -1972,6 +2002,21 @@
 "title": "Judith Jones Comp Nº 49",
 "channel": "Raul Horacio Comes Cutillo",
 "date": "2009-11-04",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "7vy9ui4SS9Q",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Inst 805 Puerto Madryn Comp Nº 98",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-05",
 "tipo": "video",
 "formato": "video"
 },
@@ -2167,6 +2212,21 @@
 "title": "Cynthia Zamarreño Comp Nº 31",
 "channel": "Raul Horacio Comes Cutillo",
 "date": "2009-11-03",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "GJJtJVbssWw",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Coro Municipal de Puerto Madryn Comp",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-10",
 "tipo": "video",
 "formato": "video"
 },
@@ -3176,6 +3236,21 @@
 "formato": "video"
 },
 {
+"id": "kfRbjYuryvk",
+"coleccion": "chubut",
+"fecha": {
+"year": 2009,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Coro mixto Pto Madryn Comp Nº 91",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2009-11-05",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "lKf70TEdPJk",
 "coleccion": "chubut",
 "fecha": {
@@ -3581,6 +3656,21 @@
 "formato": "video"
 },
 {
+"id": "0ojTRpg-DVY",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 77 - Lux Aeterna - Coro Estable P. Madryn.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-31",
+"tipo": "video",
+"formato": "video"
+},
+{
 "id": "0v13LGPwfu4",
 "coleccion": "chubut",
 "fecha": {
@@ -3802,6 +3892,21 @@
 "title": "Ceremonia del Sillon Bardico 5º parte.wmv",
 "channel": "Raul Horacio Comes Cutillo",
 "date": "2010-10-28",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "5vFoGtJArlc",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 77 - Madre del Maiz - Coro Estable P. Madryn.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-31",
 "tipo": "video",
 "formato": "video"
 },
@@ -4912,6 +5017,21 @@
 "title": "apertura Eisteddfod del Chubut 2010 - 2º parte.wmv",
 "channel": "Raul Horacio Comes Cutillo",
 "date": "2010-10-25",
+"tipo": "video",
+"formato": "video"
+},
+{
+"id": "nFoQa_Ts4b0",
+"coleccion": "chubut",
+"fecha": {
+"year": 2010,
+"inferred": false,
+"undated": false
+},
+"kind": "actuacion",
+"title": "Comp. Nº 82 - Coro Estable Municipal de PUerto Madryn.wmv",
+"channel": "Raul Horacio Comes Cutillo",
+"date": "2010-10-31",
 "tipo": "video",
 "formato": "video"
 },
@@ -31121,66 +31241,6 @@
 "formato": "video"
 },
 {
-"id": "4CNnMGGqBMo",
-"coleccion": "mimosa",
-"fecha": {
-"year": 2009,
-"inferred": false,
-"undated": false
-},
-"kind": "actuacion",
-"title": "Coro Municipal de Pto Madryn Comp Nº 87",
-"channel": "Raul Horacio Comes Cutillo",
-"date": "2009-11-10",
-"tipo": "video",
-"formato": "video"
-},
-{
-"id": "6BwW7DoSWa0",
-"coleccion": "mimosa",
-"fecha": {
-"year": 2009,
-"inferred": false,
-"undated": false
-},
-"kind": "actuacion",
-"title": "Coro Municipal de Puerto Madryn Comp Nº 92",
-"channel": "Raul Horacio Comes Cutillo",
-"date": "2009-11-09",
-"tipo": "video",
-"formato": "video"
-},
-{
-"id": "7vy9ui4SS9Q",
-"coleccion": "mimosa",
-"fecha": {
-"year": 2009,
-"inferred": false,
-"undated": false
-},
-"kind": "actuacion",
-"title": "Inst 805 Puerto Madryn Comp Nº 98",
-"channel": "Raul Horacio Comes Cutillo",
-"date": "2009-11-05",
-"tipo": "video",
-"formato": "video"
-},
-{
-"id": "GJJtJVbssWw",
-"coleccion": "mimosa",
-"fecha": {
-"year": 2009,
-"inferred": false,
-"undated": false
-},
-"kind": "actuacion",
-"title": "Coro Municipal de Puerto Madryn Comp",
-"channel": "Raul Horacio Comes Cutillo",
-"date": "2009-11-10",
-"tipo": "video",
-"formato": "video"
-},
-{
 "id": "UKkGWRChlMY",
 "coleccion": "mimosa",
 "fecha": {
@@ -31192,21 +31252,6 @@
 "title": "eisteddfod 09 coro masculino de madryn",
 "channel": "Daniel",
 "date": "2009-11-03",
-"tipo": "video",
-"formato": "video"
-},
-{
-"id": "kfRbjYuryvk",
-"coleccion": "mimosa",
-"fecha": {
-"year": 2009,
-"inferred": false,
-"undated": false
-},
-"kind": "actuacion",
-"title": "Coro mixto Pto Madryn Comp Nº 91",
-"channel": "Raul Horacio Comes Cutillo",
-"date": "2009-11-05",
 "tipo": "video",
 "formato": "video"
 },
@@ -31241,21 +31286,6 @@
 "formato": "video"
 },
 {
-"id": "0ojTRpg-DVY",
-"coleccion": "mimosa",
-"fecha": {
-"year": 2010,
-"inferred": false,
-"undated": false
-},
-"kind": "actuacion",
-"title": "Comp. Nº 77 - Lux Aeterna - Coro Estable P. Madryn.wmv",
-"channel": "Raul Horacio Comes Cutillo",
-"date": "2010-10-31",
-"tipo": "video",
-"formato": "video"
-},
-{
 "id": "1d7tV50pE1E",
 "coleccion": "mimosa",
 "fecha": {
@@ -31282,21 +31312,6 @@
 "title": "Eisteddfod Puerto Madryn 2010 327",
 "channel": "Daniel",
 "date": "2010-08-20",
-"tipo": "video",
-"formato": "video"
-},
-{
-"id": "5vFoGtJArlc",
-"coleccion": "mimosa",
-"fecha": {
-"year": 2010,
-"inferred": false,
-"undated": false
-},
-"kind": "actuacion",
-"title": "Comp. Nº 77 - Madre del Maiz - Coro Estable P. Madryn.wmv",
-"channel": "Raul Horacio Comes Cutillo",
-"date": "2010-10-31",
 "tipo": "video",
 "formato": "video"
 },
@@ -31537,21 +31552,6 @@
 "title": "Eisteddfod Puerto Madryn 2010 323",
 "channel": "Daniel",
 "date": "2010-08-20",
-"tipo": "video",
-"formato": "video"
-},
-{
-"id": "nFoQa_Ts4b0",
-"coleccion": "mimosa",
-"fecha": {
-"year": 2010,
-"inferred": false,
-"undated": false
-},
-"kind": "actuacion",
-"title": "Comp. Nº 82 - Coro Estable Municipal de PUerto Madryn.wmv",
-"channel": "Raul Horacio Comes Cutillo",
-"date": "2010-10-31",
 "tipo": "video",
 "formato": "video"
 },

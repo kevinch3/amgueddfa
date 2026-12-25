@@ -37,7 +37,8 @@ FESTIVALS = [
 ]
 # The festival named outright ("Eisteddfod del Chubut 2022 … Coro Municipal Madryn").
 # Checked before the channel default and before loose places (FESTIVALS), because a place
-# in a title is often only where the performers come from.
+# in a title is often only where the performers come from. The description comes next,
+# also before loose places ("Coro Municipal de Pto Madryn", described as Eisteddfod del Chubut).
 EXPLICIT = [
     ("Eisteddfod_de_Trevelin", r"eisteddfod (infantil|juvenil|de (los )?ni[ñn]os)\W{0,3}(de )?trevelin"),
     ("Micro_Eisteddfod_de_Camwy", r"micro.?eisteddfod"),
@@ -110,7 +111,8 @@ def classify(d, hint=None):
     code = re.search(r"\[?E?(CH|JU) ?\d{4}", title)
     first = lambda table, text: next((f for f, p in table if re.search(p, text, re.I)), None)
     festival = ({"CH": "Eisteddfod_del_Chubut", "JU": "Eisteddfod_de_la_Juventud"}[code.group(1).upper()] if code
-                else first(EXPLICIT, title) or CHANNEL_DEFAULT.get(ch) or first(FESTIVALS, title))
+                else first(EXPLICIT, title) or CHANNEL_DEFAULT.get(ch) or first(EXPLICIT, desc)
+                or first(FESTIVALS, title))
     if re.search(ABROAD, title, re.I):
         return None
     if hint:

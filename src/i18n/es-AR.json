@@ -1546,5 +1546,14 @@
   "enlace": {
     "copiar": "Copiar enlace",
     "copiado": "Enlace copiado"
+  },
+  "saber_mas": {
+    "titulo": "Para saber más",
+    "pagina": "Página",
+    "correo": "Correo",
+    "telefono": "Teléfono",
+    "direccion": "Dirección",
+    "revisado": "Datos revisados en {fecha}.",
+    "aviso": "¿Cambió algo? Avisanos"
   }
 }

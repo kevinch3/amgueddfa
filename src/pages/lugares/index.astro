@@ -7,7 +7,9 @@
  */
 import Base from '../../layouts/Base.astro';
 import MapaLugares from '../../components/lugares/MapaLugares.astro';
+import SaberMas from '../../components/SaberMas.astro';
 import { LUGARES, type Lugar } from '../../lib/lugares';
+import { deLugar } from '../../lib/organizaciones';
 import { url } from '../../lib/paths';
 
 const TIPO = { capilla: 'Capilla', cementerio: 'Cementerio', sitio: 'Sitio' } as const;
@@ -61,6 +63,7 @@ const FILTROS = [
                   {l.vista3d ? <a class="lf-ver3d" href={url(`lugares/${l.vista3d}`)}>Ver en 3D</a> : <span class="lf-pendiente">vista 3D pendiente</span>}
                   <a href={osm(l)} rel="noopener">Abrir en OpenStreetMap</a>
                 </p>
+                <SaberMas orgs={deLugar(l.slug)} breve />
                 <p class="lf-fuentes">Fuentes: {l.fuentes.map((f, i) => <>{i > 0 && ' · '}<a href={f.url} rel="noopener">{f.texto}</a></>)}</p>
               </div>
             </li>

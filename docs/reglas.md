@@ -94,6 +94,21 @@ fact, as the page printed them; `[…]` marks what was left out.
 - `python3 -m scripts.fuentes.revisar` marks the pages that no longer open (`rota`); their button becomes a notice.
 - Sites that refuse programs, social networks and existing archives are left out (`SKIP` in `scripts/fuentes/paginas.mjs`).
 
+## Organisations: «Para saber más»
+
+`src/data/organizaciones.json` says who runs each festival and who answers for each place today; its block
+(`src/components/SaberMas.astro`) shows on the festival's page, the place's page and, in one line, its card in Lugares.
+
+- **Only an institution's own contacts**, read on its own page or programa, or on its town's or province's; `fuente`
+  says where. A directory or an undated page is not enough: point to the town's tourist office instead.
+- **Left out**: opening hours and prices (they change with the season), names of office holders, personal phones and
+  addresses.
+- Every place has at least one organisation. A festival no longer held has none, and no block.
+- `python3 -m scripts.organizaciones_revisar` finds pages that no longer open or now lead to another site, and emails
+  whose domain receives no mail. After checking the contacts, set `revisado`: the block shows that month.
+- Tests: `tests-js/organizaciones.test.ts`, `tests/test_organizaciones_revisar.py` and the «Para saber más» case of
+  `tests-js/build.test.ts`.
+
 ## Adding a collection
 
 1. Add its entry to `src/data/colecciones.json` (id, group, form, archive folder,

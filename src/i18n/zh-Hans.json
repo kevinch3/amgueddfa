@@ -1546,5 +1546,14 @@
   "enlace": {
     "copiar": "复制链接",
     "copiado": "链接已复制"
+  },
+  "saber_mas": {
+    "titulo": "了解更多",
+    "pagina": "网站",
+    "correo": "电子邮件",
+    "telefono": "电话",
+    "direccion": "地址",
+    "revisado": "信息核实于{fecha}。",
+    "aviso": "信息有变？请告诉我们"
   }
 }

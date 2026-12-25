@@ -1,6 +1,6 @@
 ---
 /**
- * Barcos: how the Welsh crossed to Chubut. The Mimosa in 3D, the five known ships at one scale, three voyages step by
+ * Barcos: how the Welsh crossed to Chubut. The Mimosa in 3D, the six known ships at one scale, four voyages step by
  * step and life on board (docs/superpowers/specs/2026-12-25-barcos-mimosa-design.md). Its texts are Spanish, like Lugares (#312).
  */
 import Fuentes from '../../components/barcos/Fuentes.astro';
@@ -58,7 +58,7 @@ const may = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
     <p class="barcos-fuente measure">El casco tiene las medidas del registro y la forma de la <a href="https://commons.wikimedia.org/wiki/File:Velero_Mimosa,_Y_Wladfa.jpg" rel="noopener">única pintura que se conoce</a>. Las citas son de un pasajero, que contó el viaje en Y Drafod en 1919.</p>
 
     <section aria-labelledby="flota-t">
-      <h2 class="marca" id="flota-t">Cinco barcos, a la misma escala</h2>
+      <h2 class="marca" id="flota-t">Seis barcos, a la misma escala</h2>
       <p class="measure">El Mimosa medía 43 metros. El Orita, el de 1911, medía 148 y tenía lugar para más de 800 pasajeros.</p>
       <ul class="flota">
         {flota.map((b) => (
@@ -72,7 +72,7 @@ const may = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
           </li>
         ))}
       </ul>
-      <p class="barcos-fuente measure">La línea cortada quiere decir que no conocemos las medidas. La silueta del Vesta sigue sus medidas y los vapores de esos años, porque no se conoce ninguna foto.</p>
+      <p class="barcos-fuente measure">La línea cortada quiere decir que no conocemos las medidas. Las siluetas del Hipparchus y del Vesta siguen sus medidas y los vapores de esos años; no son retratos.</p>
     </section>
 
     <section class="viajes" data-viajes aria-labelledby="viajes-t">

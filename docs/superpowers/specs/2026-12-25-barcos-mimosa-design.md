@@ -9,7 +9,7 @@ large type, few controls, words before icons.
 
 1. The Mimosa in 3D. It turns; «Abrir el casco» takes the near side off and shows berths, tables, hold. Each part, chosen
    by touch or by a button, says what happened there.
-2. Five ships drawn at one scale (Mimosa, Electric Spark, Lucerne, Vesta, Orita), with days and people.
+2. Six ships drawn at one scale (Mimosa, Electric Spark, Hipparchus, Luzerne, Vesta, Orita), with days and people.
 3. Three voyages step by step on a map (Mimosa, Electric Spark, Vesta).
 4. Life on board the Mimosa: who went, where from, food, price.
 5. What is still missing, and how to help.

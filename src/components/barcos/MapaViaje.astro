@@ -14,7 +14,7 @@ const [x0, y0] = puntos[paso[0]];
   <path d="M0 60H94" stroke="#a9c4c4" stroke-width=".25" stroke-dasharray="1.4 1" />
   <g font-size="3" font-family="system-ui, sans-serif" fill="#e3ecea">
     <text x="61" y="58.8">ecuador</text><text x="58" y="8">Liverpool</text><text x="21" y="105.5">Golfo Nuevo</text>
-    {viaje.id === 'electric-spark' && <text x="11" y="21">Nueva York</text>}
+    {viaje.pasos[0].lon < -60 && <text x="11" y="21">Nueva York</text>}
     <text x="20.5" y="74" fill="#22282b">Brasil</text>
   </g>
   <path d={trazo(puntos)} fill="none" stroke="#c4d6d4" stroke-width=".6" stroke-dasharray="1.2 1" />

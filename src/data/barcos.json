@@ -300,6 +300,10 @@
    "gente": "33 pasajeros",
    "fuentes": [
     {
+     "texto": "Carta de D. S. Davies, Y Dydd, 3 de julio de 1874 (en galés)",
+     "url": "https://newspapers.library.wales/view/3147579/3147589"
+    },
+    {
      "texto": "Carta de D. S. Davies, 1874",
      "url": "https://www.peoplescollection.wales/items/617781"
     },
@@ -310,19 +314,48 @@
    ]
   },
   {
-   "id": "lucerne",
-   "nombre": "Lucerne",
+   "id": "hipparchus",
+   "nombre": "Hipparchus",
+   "anio": 1874,
+   "tipo": "vapor",
+   "largo": 88.6,
+   "dibujo": "vesta",
+   "ruta": "Liverpool a Buenos Aires",
+   "tiempo": "38 días",
+   "gente": "49 galeses, entre otros pasajeros",
+   "fuentes": [
+    {
+     "texto": "Diario de Robert Owens, Baner ac Amserau Cymru, 25 de julio de 1874",
+     "url": "https://newspapers.library.wales/view/4292109/4292116"
+    },
+    {
+     "texto": "Abraham Matthews, 1894",
+     "url": "https://cy.wikisource.org/wiki/Hanes_y_Wladfa_Gymreig_yn_Patagonia_(Testun_cyfansawdd)"
+    },
+    {
+     "texto": "Tyne Built Ships",
+     "url": "https://www.tynebuiltships.co.uk/H-Ships/hipparchus1867.html"
+    }
+   ]
+  },
+  {
+   "id": "luzerne",
+   "nombre": "Luzerne",
    "anio": 1875,
    "tipo": "goleta",
    "largo": null,
    "dibujo": "goleta",
-   "ruta": "Estados Unidos al Chubut",
-   "tiempo": null,
+   "ruta": "Nueva York al Chubut",
+   "tiempo": "117 días",
    "gente": "segundo grupo de Estados Unidos",
    "fuentes": [
     {
+     "texto": "Carta del capitán Rogers, Baner ac Amserau Cymru, 15 de abril de 1876 (en galés)",
+     "url": "https://newspapers.library.wales/view/4294757/4294764"
+    },
+    {
      "texto": "Y Drafod, 10 de julio de 1914",
-     "url": "/prensa/y-drafod/1914-07-10/"
+     "url": "/prensa/y-drafod/1914-07-10/#a30"
     }
    ]
   },
@@ -474,8 +507,12 @@
   {
    "id": "electric-spark",
    "nombre": "Electric Spark",
-   "nota": "La línea cortada es la parte del camino que no conocemos.",
+   "nota": "Y Drafod contó en 1917 que habían llegado todos. Pero una carta escrita en Brasil a las pocas semanas cuenta la muerte de dos mujeres. El recorrido dibujado es aproximado.",
    "fuentes": [
+    {
+     "texto": "Carta de D. S. Davies, Y Dydd, 3 de julio de 1874 (en galés)",
+     "url": "https://newspapers.library.wales/view/3147579/3147589"
+    },
     {
      "texto": "Carta de D. S. Davies, 1874",
      "url": "https://www.peoplescollection.wales/items/617781"
@@ -487,6 +524,10 @@
     {
      "texto": "Dictionary of Welsh Biography",
      "url": "https://biography.wales/article/s-DAVI-STE-1841.html"
+    },
+    {
+     "texto": "Lewis Jones, 1898",
+     "url": "https://cy.wikisource.org/wiki/Cymru_Newydd,_Hanes_Y_Wladva_Gymreig_(testun_cyfansawdd)"
     }
    ],
    "pasos": [
@@ -502,15 +543,28 @@
      "lon": -42.3,
      "cuando": "26 de marzo de 1874",
      "titulo": "Encallan en Brasil",
-     "texto": "La goleta golpea en la barra de Tutoia. Cuatro días después se pierde, con todo lo que llevaban."
+     "texto": "El capitán creía estar en otro lugar, y de noche la goleta golpea en la barra de Tutoia. Cuatro días después se pierde. Todos se salvan."
     },
     {
-     "lat": -42.8,
-     "lon": -64.9,
+     "lat": -2.95,
+     "lon": -41.7,
+     "cuando": "Abril y mayo",
+     "titulo": "La fiebre",
+     "texto": "Duermen en el salón municipal del pueblo. El capitán y D. S. Davies reman unas 80 millas para buscar ayuda. Al viajar por los ríos se contagian una fiebre, y mueren dos mujeres."
+    },
+    {
+     "lat": -34.6,
+     "lon": -58.3,
+     "cuando": "Mediados de 1874",
+     "titulo": "Buenos Aires",
+     "texto": "Llegan en vapores, con ayuda del cónsul de Estados Unidos. En el Hotel de Inmigrantes se juntan con los galeses que habían venido en el Hipparchus, y esperan un barco al sur."
+    },
+    {
+     "lat": -43.3,
+     "lon": -65,
      "cuando": "Unos ocho meses después de salir",
-     "titulo": "Llegan todos",
-     "texto": "Perdieron el barco y sus cosas, pero no murió nadie. Falta saber cómo hicieron el resto del camino.",
-     "desconocido": true
+     "titulo": "Llegan al Chubut",
+     "texto": "Perdieron el barco, las máquinas y más de la mitad de sus cosas. El capitán Rogers vuelve enseguida a Estados Unidos, a organizar otro viaje."
     }
    ],
    "por": [
@@ -529,6 +583,88 @@
     [
      -28,
      -46
+    ],
+    [
+     -39,
+     -59
+    ]
+   ]
+  },
+  {
+   "id": "luzerne",
+   "nombre": "Luzerne",
+   "nota": "Lo contó el capitán, William J. Rogers, en una carta. El recorrido dibujado es aproximado.",
+   "fuentes": [
+    {
+     "texto": "Carta del capitán Rogers, Baner ac Amserau Cymru, 15 de abril de 1876 (en galés)",
+     "url": "https://newspapers.library.wales/view/4294757/4294764"
+    },
+    {
+     "texto": "Lewis Jones, 1898",
+     "url": "https://cy.wikisource.org/wiki/Cymru_Newydd,_Hanes_Y_Wladva_Gymreig_(testun_cyfansawdd)"
+    },
+    {
+     "texto": "Y Drafod, 10 de julio de 1914",
+     "url": "/prensa/y-drafod/1914-07-10/#a30"
+    }
+   ],
+   "pasos": [
+    {
+     "lat": 40.6,
+     "lon": -74,
+     "cuando": "31 de agosto de 1875",
+     "titulo": "Salen de Nueva York",
+     "texto": "El capitán Rogers lo intenta otra vez, con otro barco. Varias familias vienen de Hyde Park, en Pensilvania."
+    },
+    {
+     "lat": 33,
+     "lon": -60,
+     "cuando": "Septiembre y octubre",
+     "titulo": "Viento de más y de menos",
+     "texto": "Una tormenta les rompe las velas. Después pasan muchos días sin viento, y empiezan a faltar el agua y la comida."
+    },
+    {
+     "lat": -5.1,
+     "lon": -36.6,
+     "cuando": "2 de noviembre",
+     "titulo": "Paran en Macau, Brasil",
+     "texto": "Se quedan trece días para arreglar las velas y cargar provisiones. La gente del lugar los invita a tomar el té, y los chicos les cantan. El 10 nace un varón, hijo de la familia Pugh."
+    },
+    {
+     "lat": -23.6,
+     "lon": -41,
+     "cuando": "29 de noviembre",
+     "titulo": "Frente a Río de Janeiro",
+     "texto": "El viento ayuda, y todos están de buen ánimo."
+    },
+    {
+     "lat": -43.3,
+     "lon": -65,
+     "cuando": "25 de diciembre de 1875",
+     "titulo": "Navidad frente al Chubut",
+     "texto": "Llegan después de 117 días, todos sanos, y desembarcan al día siguiente. Lewis Jones cuenta que de comida solo les quedaba almidón."
+    }
+   ],
+   "por": [
+    [
+     18,
+     -44
+    ],
+    [
+     2,
+     -35
+    ],
+    [
+     -14,
+     -36
+    ],
+    [
+     -34,
+     -50
+    ],
+    [
+     -40,
+     -60
     ]
    ]
   },
@@ -744,11 +880,11 @@
   ],
   [
    "Electric Spark",
-   "las medidas, una imagen y cómo siguieron desde Brasil"
+   "las medidas, una imagen y los nombres de los que venían"
   ],
   [
-   "Lucerne",
-   "casi todo: solo sabemos el año y que nació un chico a bordo"
+   "Luzerne",
+   "las medidas, una imagen y cuántos venían"
   ],
   [
    "Vesta",

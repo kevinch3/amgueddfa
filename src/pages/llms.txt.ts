@@ -46,6 +46,7 @@ ${prensaText}
 ## Barcos
 
 - [Los barcos](${absUrl(url('barcos/', 'es'))}): cómo cruzaron el mar los galeses que fueron al Chubut (Mimosa 1865, Electric Spark 1874, Lucerne 1875, Vesta 1886, Orita 1911): el Mimosa en 3D, tres viajes paso a paso y la vida a bordo, con sus fuentes.
+- [Quiénes vinieron en el Mimosa](${absUrl(url('barcos/pasajeros/', 'es'))}): los nombres de los pasajeros de 1865, por familia, con edad, lugar de salida y qué fue de ellos; compara las listas de 1894, 1914 y 1999.
 
 ## Datos abiertos
 

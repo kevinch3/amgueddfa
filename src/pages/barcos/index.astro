@@ -26,7 +26,7 @@ const may = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
   </nav>
   <article class="barcos" lang="es" data-barcos>
     <h1>Los barcos</h1>
-    <p class="lead">Cómo cruzaron el mar los galeses que fueron al Chubut, en qué barcos y qué les pasó en el camino. El primero fue el Mimosa, en 1865.</p>
+    <p class="lead">Cómo cruzaron el mar los galeses que fueron al Chubut, en qué barcos y qué les pasó en el camino. El primero fue el Mimosa, en 1865. <a href={url('barcos/pasajeros')}>¿Quiénes vinieron en el Mimosa?</a></p>
 
     <section class="barco" data-barco aria-label="El Mimosa en 3D">
       <div class="barco-escena" data-escena>
@@ -99,6 +99,7 @@ const may = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
           <p>Eran {abordo.personas} al salir. En la lista más conocida, unos {abordo.menores_de_13} tenían menos de 13 años.</p>
           <div class="gente" role="img" aria-label={`${abordo.personas} figuras, ${abordo.menores_de_13} de ellas de chicos`}>{repartidos(abordo.personas, abordo.menores_de_13).map((c) => <i class={c ? 'chico' : undefined}></i>)}</div>
           <p>{abordo.oficios}</p>
+          <p><a class="btn" href={url('barcos/pasajeros')}>Ver los nombres y buscar un apellido</a></p>
           <Fuentes fuentes={abordo.fuentes.gente} />
         </div>
         <div>

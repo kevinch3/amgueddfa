@@ -29,6 +29,7 @@ import { AJUSTES, OPCIONES } from '../src/lib/lectura';
 import { CABECERA_KEY, dibujarCabecera } from '../src/lib/cabecera';
 import { LUGARES, VISTAS } from '../src/lib/lugares';
 import { BARCOS } from '../src/lib/barcos';
+import { PASAJEROS } from '../src/lib/barcos/pasajeros';
 import { deLugar, ORGANIZACIONES, telHref } from '../src/lib/organizaciones';
 import { loadEnv } from 'vite';
 
@@ -746,6 +747,22 @@ describe('static build', () => {
     const bloque = html.split('data-barcos')[1].split('</article>')[0];
     expect(bloque).not.toMatch(/<(div|li)[^>]* hidden/); // hiding is the script's job
     // a source in our press opens the issue, at the article it names
+    for (const [, dir, , ancla] of bloque.matchAll(/href="\/(prensa\/[^"#]+)(#([^"]+))?"/g)) {
+      expect(existsSync(join(DIST, dir, 'index.html')), dir).toBe(true);
+      if (ancla) expect(readFileSync(join(DIST, dir, 'index.html'), 'utf8'), `${dir}#${ancla}`).toContain(`id="${ancla}"`);
+    }
+  });
+
+  it('the Mimosa passengers page has every name without JavaScript, and is linked from Barcos, the sitemap and llms.txt', () => {
+    const html = read('barcos/pasajeros/index.html'), bloque = html.split('data-pasajeros')[1].split('</article>')[0];
+    expect(html).toContain('data-pagefind-body');
+    expect(read('barcos/index.html')).toMatch(/class="btn" href="\/barcos\/pasajeros/);
+    expect(read('sitemap.xml')).toContain('/barcos/pasajeros/</loc>');
+    expect(read('llms.txt')).toContain('/barcos/pasajeros/');
+    expect(existsSync(join(DIST, 'barcos/pasajeros-1890.webp'))).toBe(true);
+    const gente = [...PASAJEROS.familias.flatMap((x) => x.personas), ...PASAJEROS.esperaban];
+    expect(bloque.split('data-persona=').length - 1).toBe(gente.length);
+    expect(bloque).not.toMatch(/<li[^>]* hidden/); // hiding is the script's job
     for (const [, dir, , ancla] of bloque.matchAll(/href="\/(prensa\/[^"#]+)(#([^"]+))?"/g)) {
       expect(existsSync(join(DIST, dir, 'index.html')), dir).toBe(true);
       if (ancla) expect(readFileSync(join(DIST, dir, 'index.html'), 'utf8'), `${dir}#${ancla}`).toContain(`id="${ancla}"`);

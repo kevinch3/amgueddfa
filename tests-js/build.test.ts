@@ -753,6 +753,14 @@ describe('static build', () => {
     }
   });
 
+  it('a box that only works with JavaScript is in the page from the start, so nothing moves when it wakes, and is hidden without it', () => {
+    for (const [p, marca] of [['index.html', 'data-album-menus'], ['barcos/pasajeros/index.html', 'data-buscar']]) {
+      const html = read(p);
+      expect(html.match(new RegExp(`<form [^>]*${marca}[^>]*>`))?.[0], p).not.toMatch(/ hidden/);
+      expect(html.split('</head>')[0], p).toMatch(/<noscript><style>[^<]*display: none/);
+    }
+  });
+
   it('the Mimosa passengers page has every name without JavaScript, and is linked from Barcos, the sitemap and llms.txt', () => {
     const html = read('barcos/pasajeros/index.html'), bloque = html.split('data-pasajeros')[1].split('</article>')[0];
     expect(html).toContain('data-pagefind-body');

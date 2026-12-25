@@ -275,7 +275,6 @@ html[data-contraste='alto'] .st-some, html[data-contraste='alto'] .swatch.st-som
 .album ol, .album ul.festivales { list-style: none; margin: 0; padding: 0; }
 .album [hidden] { display: none; }
 .menus { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; max-width: 44rem; margin: 0 0 1.5rem; }
-.menus[hidden] { display: none; }
 .menus select { display: block; width: 100%; min-height: 3.5rem; margin-top: 0.25rem; padding: 0.5rem 0.75rem; font: inherit; color: var(--ink); background: var(--paper-hi); border: 2px solid var(--edge); border-radius: 6px; }
 .epoca { margin: 0 0 2.5rem; }
 .album li > a { color: var(--ink); text-decoration: none; background: var(--paper-hi); border: 2px solid var(--rule); border-radius: 8px; }

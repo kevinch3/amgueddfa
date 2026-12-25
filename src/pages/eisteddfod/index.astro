@@ -28,6 +28,7 @@ const wanted = HOME_EXTRAS ? mostWanted(12) : [];
 const recent = HOME_EXTRAS ? latestApproved(approvedStatic as Contribution[], [], 10).map((c) => ({ ...c, payload: {} })) : [];
 ---
 <Base title={t('inicio.titulo')} description={t('inicio.lema')} current="eisteddfod" jsonLd={siteJsonLd()}>
+  <noscript slot="head"><style is:inline>.menus[data-album-menus] { display: none; }</style></noscript>
   <div class="album" data-album>
     <section class="intro">
       <h1 class="cartel">{t('inicio.titulo')}</h1>
@@ -35,7 +36,7 @@ const recent = HOME_EXTRAS ? latestApproved(approvedStatic as Contribution[], []
     </section>
 
     <h2 id="anos">{t('album.titulo')}</h2>
-    <form class="menus" data-album-menus hidden>
+    <form class="menus" data-album-menus>
       <label>{t('album.cual')}
         <select data-album-grupo autocomplete="off">
           <option value="">{t('album.todos')}</option>

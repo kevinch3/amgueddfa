@@ -20,7 +20,6 @@ if (caja) {
     nada.hidden = q === '' || n > 0;
     cuenta.textContent = q === '' ? '' : n === 1 ? '1 persona' : `${n} personas`;
   };
-  caja.hidden = false;
   caja.addEventListener('submit', (e) => { e.preventDefault(); filtrar(); });
   campo.addEventListener('input', filtrar);
   filtrar();

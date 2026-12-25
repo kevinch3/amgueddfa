@@ -1546,5 +1546,14 @@
   "enlace": {
     "copiar": "Copy link",
     "copiado": "Link copied"
+  },
+  "saber_mas": {
+    "titulo": "To find out more",
+    "pagina": "Website",
+    "correo": "Email",
+    "telefono": "Telephone",
+    "direccion": "Address",
+    "revisado": "Details checked in {fecha}.",
+    "aviso": "Has something changed? Let us know"
   }
 }

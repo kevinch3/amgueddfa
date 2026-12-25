@@ -28,6 +28,7 @@ import { CLAIM, EVALUATED, WCAG } from '../src/lib/accesibilidad';
 import { AJUSTES, OPCIONES } from '../src/lib/lectura';
 import { CABECERA_KEY, dibujarCabecera } from '../src/lib/cabecera';
 import { LUGARES, VISTAS } from '../src/lib/lugares';
+import { deLugar, ORGANIZACIONES, telHref } from '../src/lib/organizaciones';
 import { loadEnv } from 'vite';
 
 const DIST = join(__dirname, '..', 'dist');
@@ -747,6 +748,31 @@ describe('static build', () => {
     }
   });
 
+  it('«Para saber más»: every organisation shows its contacts on its festival or place, in each language', () => {
+    for (const l of LOCALES) {
+      const pre = l === DEFAULT_LOCALE ? '' : `${l}/`;
+      const pagina = (p: string) => readFileSync(join(DIST, `${pre}${p}`), 'utf8');
+      const hub = pagina('lugares/index.html');
+      for (const s of LUGARES) {
+        const fila = hub.slice(hub.indexOf(`id="l-${s.slug}"`)).split('</li>')[0];
+        for (const o of deLugar(s.slug)) expect(fila, `${l} ${s.slug}`).toContain(o.nombre);
+      }
+      for (const o of ORGANIZACIONES) {
+        const donde = [
+          ...(o.colecciones ?? []).map((c) => `eisteddfod/${festivalPath(c as FestivalSlug)}/index.html`),
+          ...(o.lugares ?? []).filter((s) => VISTAS.includes(s)).map((s) => `lugares/${s}/index.html`),
+        ];
+        for (const p of donde) {
+          const bloque = pagina(p).split('data-saber-mas')[1]?.split('</section>')[0] ?? '';
+          expect(bloque, `${l} ${p}`).toContain(`data-org="${o.id}"`);
+          if (o.web) expect(bloque, p).toContain(`href="${o.web}"`);
+          if (o.correo) expect(bloque, p).toContain(`href="mailto:${o.correo}"`);
+          if (o.telefono) expect(bloque, p).toContain(`href="${telHref(o.telefono)}"`);
+        }
+      }
+    }
+  });
+
   it('Lugares hub lists every place, on the map and in the list, readable without JavaScript', () => {
     const html = read('lugares/index.html');
     for (const l of LUGARES) {
@@ -836,7 +862,9 @@ describe('static build', () => {
       });
     const files = walk(DIST);
     expect(files.length).toBeGreaterThan(100);
-    const hits = files.filter((f) => /info@|info\s*(\(at\)|\[at\])/i.test(readFileSync(f, 'utf8')));
+    // The organisations' own addresses (organizaciones.json) are published by them, some as info@ too.
+    const ajenos = ORGANIZACIONES.flatMap((o) => o.correo ?? []);
+    const hits = files.filter((f) => /info@|info\s*(\(at\)|\[at\])/i.test(ajenos.reduce((s, c) => s.replaceAll(c, ''), readFileSync(f, 'utf8'))));
     expect(hits).toEqual([]);
     expect(existsSync(distPath('contacto.png'))).toBe(true);
     const home = read('index.html');

@@ -5,7 +5,9 @@
  * The engine is src/lib/lugares/; each place's model and texts are in src/lib/lugares/sitios/.
  */
 import Base from '../../layouts/Base.astro';
+import SaberMas from '../../components/SaberMas.astro';
 import { LUGARES, VISTAS, type Lugar } from '../../lib/lugares';
+import { deLugar } from '../../lib/organizaciones';
 import { url } from '../../lib/paths';
 
 /** One page per 3D view; it is named after the place whose slug is the view's (Moriah: the chapel). */
@@ -44,6 +46,7 @@ const { lugar, conCementerio } = Astro.props as { lugar: Lugar; conCementerio: b
     <aside class="lugar-panel" data-panel aria-live="polite"></aside>
   </div>
   </div>
+  <SaberMas orgs={deLugar(lugar.slug)} />
 </Base>
 
 <script>

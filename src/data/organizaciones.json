@@ -1,0 +1,158 @@
+{
+ "revisado": "2026-12",
+ "organizaciones": [
+  {
+   "id": "eisteddfod-chubut",
+   "nombre": "Asociación Eisteddfod del Chubut",
+   "direccion": "San Martín 90, Trelew",
+   "correo": "eisteddfodchubut@gmail.com",
+   "fuente": "Bases del Eisteddfod del Chubut 2026",
+   "colecciones": ["chubut"]
+  },
+  {
+   "id": "eisteddfod-juventud",
+   "nombre": "Comisión del Eisteddfod de la Juventud",
+   "facebook": "https://www.facebook.com/eisteddfodjuventud/",
+   "correo": "eisteddfodjuventud@gmail.com",
+   "fuente": "Programa 2026; https://asociaciongalesamadryn.org/eisteddfod-2026/",
+   "colecciones": ["juventud"]
+  },
+  {
+   "id": "eisteddfod-mimosa",
+   "nombre": "Asociación Eisteddfod Mimosa",
+   "direccion": "Av. Gales 1642, Puerto Madryn",
+   "web": "http://www.eisteddfodmimosa.org.ar/",
+   "facebook": "https://www.facebook.com/eisteddfodpuertomadryn/",
+   "correo": "eisteddfodmimosamadryn@gmail.com",
+   "fuente": "http://www.eisteddfodmimosa.org.ar/",
+   "colecciones": ["mimosa"]
+  },
+  {
+   "id": "eisteddfod-trevelin",
+   "nombre": "Comisión del Eisteddfod de Trevelin",
+   "facebook": "https://www.facebook.com/eisteddfod.trevelin/",
+   "correo": "eisteddfodtrevelin@gmail.com",
+   "telefono": "02945 480-786",
+   "fuente": "Programa del Eisteddfod de Trevelin 2026",
+   "colecciones": ["trevelin"]
+  },
+  {
+   "id": "turismo-trelew",
+   "nombre": "Oficina de turismo de Trelew",
+   "direccion": "Mitre 387",
+   "web": "https://trelew.gob.ar/turismo-trelew/centro-de-informes/",
+   "telefono": "0280 442-0139",
+   "fuente": "https://trelew.gob.ar/turismo-trelew/centro-de-informes/",
+   "lugares": ["capilla-moriah", "cementerio-moriah", "capilla-tabernacl", "capilla-nazareth", "estacion-trelew", "salon-san-david"]
+  },
+  {
+   "id": "turismo-gaiman",
+   "nombre": "Oficina de turismo de Gaiman",
+   "direccion": "Belgrano 574",
+   "web": "https://www.gaiman.tur.ar/",
+   "correo": "informes@gaiman.gov.ar",
+   "telefono": "+54 9 280 482-4263",
+   "fuente": "https://www.gaiman.gov.ar/areas/",
+   "lugares": ["capilla-seion-bryn-gwyn", "capilla-vieja-gaiman", "capilla-bethel-gaiman", "capilla-bethlehem", "capilla-bryn-crwn", "capilla-salem-la-angostura", "cementerio-gaiman", "primera-casa-gaiman", "gorsedd-gaiman", "tunel-gaiman", "museo-regional-gaiman"]
+  },
+  {
+   "id": "turismo-dolavon",
+   "nombre": "Oficina de turismo de Dolavon",
+   "direccion": "Av. 25 de Mayo",
+   "web": "https://turismodolavon.com.ar/",
+   "correo": "turismo@dolavon.gob.ar",
+   "telefono": "0280 486-2509",
+   "fuente": "https://turismodolavon.com.ar/",
+   "lugares": ["capilla-carmel", "capilla-ebenezer", "capilla-bethesda", "capilla-glan-alaw", "capilla-san-david", "cementerio-dolavon", "molino-norias-dolavon"]
+  },
+  {
+   "id": "municipalidad-28-de-julio",
+   "nombre": "Municipalidad de 28 de Julio",
+   "web": "https://www.28dejulio.com.ar/",
+   "correo": "municipalidadveintiochodejulio@gmail.com",
+   "telefono": "+54 9 280 503-8797",
+   "fuente": "https://www.28dejulio.com.ar/",
+   "lugares": ["capilla-bethel-tir-halen", "cementerio-tir-halen"]
+  },
+  {
+   "id": "turismo-rawson",
+   "nombre": "Oficina de turismo de Rawson",
+   "direccion": "Av. Guillermo Rawson y Juan Manuel de Rosas, Playa Unión",
+   "correo": "dirturismorawson@gmail.com",
+   "telefono": "0280 449-6887",
+   "fuente": "https://chubutpatagonia.gob.ar/en/experiencia/cultura-galesa/",
+   "lugares": ["capilla-berwyn"]
+  },
+  {
+   "id": "turismo-madryn",
+   "nombre": "Oficina de turismo de Puerto Madryn",
+   "direccion": "Av. Roca 223",
+   "web": "https://madryn.travel/",
+   "correo": "informes@madryn.gob.ar",
+   "telefono": "0280 445-6067",
+   "fuente": "https://madryn.travel/",
+   "lugares": ["punta-cuevas", "monumento-colonos-galeses"]
+  },
+  {
+   "id": "turismo-chubut",
+   "nombre": "Turismo de la Provincia del Chubut",
+   "direccion": "Av. 9 de Julio 280, Rawson",
+   "web": "https://chubutpatagonia.gob.ar/",
+   "telefono": "0280 448-5271",
+   "fuente": "https://chubutpatagonia.gob.ar/",
+   "lugares": ["valle-de-los-martires"]
+  },
+  {
+   "id": "capilla-bethel-trevelin",
+   "nombre": "Visitas a la Capilla Bethel",
+   "web": "https://trevelin.tur.ar/experiencias/visita-a-la-capilla-bethel/",
+   "fuente": "https://trevelin.tur.ar/experiencias/visita-a-la-capilla-bethel/",
+   "lugares": ["capilla-bethel-trevelin"]
+  },
+  {
+   "id": "molino-nant-fach",
+   "nombre": "Molino Nant Fach",
+   "web": "https://trevelin.tur.ar/experiencias/molino-harinero-nant-fach/",
+   "fuente": "https://trevelin.tur.ar/experiencias/molino-harinero-nant-fach/",
+   "lugares": ["molino-nant-fach"]
+  },
+  {
+   "id": "museo-molino-andes",
+   "nombre": "Museo Regional Molino Andes",
+   "direccion": "Molino Viejo 488, Trevelin",
+   "web": "https://trevelin.gob.ar/museo-regional-molino-andes",
+   "telefono": "02945 480-461",
+   "fuente": "https://trevelin.gob.ar/museo-regional-molino-andes",
+   "lugares": ["museo-molino-andes"]
+  },
+  {
+   "id": "cartref-taid",
+   "nombre": "Museo Cartref Taid",
+   "direccion": "El Malacara s/n, Trevelin",
+   "web": "https://trevelin.tur.ar/experiencias/museo-cartref-taid/",
+   "telefono": "02945 338-126",
+   "fuente": "https://trevelin.tur.ar/experiencias/museo-cartref-taid/",
+   "lugares": ["tumba-malacara"]
+  },
+  {
+   "id": "turismo-trevelin",
+   "nombre": "Oficina de turismo de Trevelin",
+   "direccion": "Plaza Coronel Fontana",
+   "web": "https://trevelin.tur.ar/",
+   "correo": "info@trevelin.tur.ar",
+   "telefono": "02945 480-120",
+   "fuente": "https://trevelin.tur.ar/",
+   "lugares": ["capilla-bethel-trevelin", "molino-nant-fach", "museo-molino-andes", "tumba-malacara"]
+  },
+  {
+   "id": "turismo-esquel",
+   "nombre": "Oficina de turismo de Esquel",
+   "direccion": "Av. Alvear y Sarmiento",
+   "web": "https://www.esquel.tur.ar/",
+   "correo": "infoturismo@esquel.gob.ar",
+   "telefono": "02945 451-927",
+   "fuente": "https://www.esquel.tur.ar/",
+   "lugares": ["capilla-seion-esquel"]
+  }
+ ]
+}

@@ -1546,5 +1546,14 @@
   "enlace": {
     "copiar": "Copïo'r ddolen",
     "copiado": "Dolen wedi'i chopïo"
+  },
+  "saber_mas": {
+    "titulo": "I wybod mwy",
+    "pagina": "Gwefan",
+    "correo": "E-bost",
+    "telefono": "Ffôn",
+    "direccion": "Cyfeiriad",
+    "revisado": "Gwiriwyd y manylion: {fecha}.",
+    "aviso": "Oes rhywbeth wedi newid? Rhowch wybod i ni"
   }
 }

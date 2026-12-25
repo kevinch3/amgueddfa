@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import SaberMas from '../../../components/SaberMas.astro';
 import TimelineRow from '../../../components/TimelineRow.astro';
 import { editionCover, editionItems, festivalPath, festivals, grupoDe, firstMaterialYear, items, thumbUrl, undocumented, yearRange } from '../../../lib/catalog';
 import { longDate, type Contribution } from '../../../lib/contrib';
@@ -14,6 +15,7 @@ import editionsStatic from '../../../../data/approved/editions.json';
 import { url, rootUrl } from '../../../lib/paths';
 import { CATEGORY_ORDER, docCount } from '../../../lib/site';
 import { cobertura, fichaEdicion } from '../../../lib/anos';
+import { deColeccion } from '../../../lib/organizaciones';
 import { decades } from '../../../lib/timeline';
 import type { FestivalSlug } from '../../../lib/types';
 
@@ -109,6 +111,8 @@ const jsonLd = ldGraph(
       </dl>
     </section>
   )}
+
+  <SaberMas orgs={deColeccion(slug)} />
 
   {honour.length > 0 && (
     <section aria-labelledby="honor-t" data-festival-honor>

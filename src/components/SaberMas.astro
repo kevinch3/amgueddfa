@@ -1,0 +1,45 @@
+---
+/**
+ * «Para saber más»: who to ask today about a festival or a place, with their own contacts
+ * (src/data/organizaciones.json). `breve` is the one-line form of the cards in Lugares.
+ * The block names its own language: Lugares wraps its Spanish texts in lang="es" (#312).
+ */
+import { fechaLarga } from '../lib/fechas-prensa';
+import { contentLang, intlLocales, localeTag, t } from '../lib/i18n';
+import { REVISADO, telHref, textoWeb, type Organizacion } from '../lib/organizaciones';
+import { url } from '../lib/paths';
+
+interface Props { orgs: Organizacion[]; breve?: boolean }
+const { orgs, breve = false } = Astro.props;
+const es = contentLang();
+---
+{orgs.length > 0 && (breve ? (
+  <p class="saber-breve" lang={localeTag()}><b>{t('saber_mas.titulo')}:</b> {orgs.map((o, i) => (
+    <>{i > 0 && '; '}{o.web ? <a href={o.web} rel="noopener" lang={es}>{o.nombre}</a> : <span lang={es}>{o.nombre}</span>}{o.telefono && <>, <a class="saber-dato" href={telHref(o.telefono)}>{o.telefono}</a></>}</>
+  ))}</p>
+) : (
+  <section class="saber-mas measure" lang={localeTag()} aria-labelledby="saber-mas-t" data-saber-mas data-pagefind-ignore="all">
+    <h2 class="marca" id="saber-mas-t">{t('saber_mas.titulo')}</h2>
+    {orgs.map((o) => (
+      <div class="saber-org" data-org={o.id}>
+        <h3 lang={es}>{o.nombre}</h3>
+        <dl class="hechos">
+          {o.web && <div><dt>{t('saber_mas.pagina')}</dt><dd><a href={o.web} rel="noopener" lang={es}>{textoWeb(o)}</a></dd></div>}
+          {o.facebook && <div><dt>Facebook</dt><dd><a href={o.facebook} rel="noopener">{new URL(o.facebook).pathname.replace(/\//g, '')}</a></dd></div>}
+          {o.correo && <div><dt>{t('saber_mas.correo')}</dt><dd><a href={`mailto:${o.correo}`}>{o.correo}</a></dd></div>}
+          {o.telefono && <div><dt>{t('saber_mas.telefono')}</dt><dd><a class="saber-dato" href={telHref(o.telefono)}>{o.telefono}</a></dd></div>}
+          {o.direccion && <div><dt>{t('saber_mas.direccion')}</dt><dd lang={es}>{o.direccion}</dd></div>}
+        </dl>
+      </div>
+    ))}
+    <p class="saber-fecha small muted">{t('saber_mas.revisado', { fecha: fechaLarga(`${REVISADO}-00`, intlLocales()) })} <a href={url('contacto')}>{t('saber_mas.aviso')}</a></p>
+  </section>
+))}
+
+<style>
+  .saber-mas { margin: 2rem 0; }
+  .saber-org + .saber-org { margin-top: 1.25rem; }
+  .saber-org h3 { margin: 1rem 0 0.25rem; }
+  .saber-fecha { margin-top: 0.75rem; }
+  .saber-dato { white-space: nowrap; }
+</style>

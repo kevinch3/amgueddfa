@@ -1546,5 +1546,14 @@
   "enlace": {
     "copiar": "Kopiera länk",
     "copiado": "Länken har kopierats"
+  },
+  "saber_mas": {
+    "titulo": "Läs mer",
+    "pagina": "Webbplats",
+    "correo": "E-post",
+    "telefono": "Telefon",
+    "direccion": "Adress",
+    "revisado": "Uppgifterna kontrollerades i {fecha}.",
+    "aviso": "Har något ändrats? Hör av dig"
   }
 }

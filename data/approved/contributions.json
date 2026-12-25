@@ -831,6 +831,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "0c0c83a4-4715-4970-a6fd-76a6c11e1878",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2019,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Video de la edición, descripción: https://www.youtube.com/watch?v=oayxDdVwipE",
+      "lote": "d4613e1f-8ecc-42ec-b4f7-2e538ff90f0d",
+      "value": "2019-04-26"
+    },
+    "created_at": "2026-12-25T00:39:15.96966+00:00",
+    "reviewed_at": "2026-12-25T00:39:15.96966+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "0c11410d-32ed-475d-8089-f26aad5c0881",
     "type": "fact",
     "coleccion": "juventud",
@@ -2137,6 +2153,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "206f61a2-b092-4e1d-9415-2de127d0165f",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2009,
+    "item_id": null,
+    "payload": {
+      "field": "end_date",
+      "fuente": "Far South Travels, septiembre de 2009 (fecha anunciada): https://farsouthtravels.blogspot.com/2009/09/youth-eisteddfod.html",
+      "lote": "0047f841-48de-44f2-903d-6d2d6db37648",
+      "value": "2009-09-12"
+    },
+    "created_at": "2026-12-25T00:39:12.533699+00:00",
+    "reviewed_at": "2026-12-25T00:39:12.533699+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "2096522e-05f7-40be-b9b1-eaf2e6913599",
     "type": "fact",
     "coleccion": "trevelin",
@@ -2713,6 +2745,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "286f59e4-7bf5-45e4-90fd-19d8835e3cf7",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2015,
+    "item_id": null,
+    "payload": {
+      "field": "end_date",
+      "fuente": "Diario Jornada, 01/09/2015 (fecha anunciada): https://www.diariojornada.com.ar/138114/magazine/lanzaron_el_eisteddfod_de_la_juventud_2015",
+      "lote": "0047f841-48de-44f2-903d-6d2d6db37648",
+      "value": "2015-09-05"
+    },
+    "created_at": "2026-12-25T00:39:12.533699+00:00",
+    "reviewed_at": "2026-12-25T00:39:12.533699+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "287f00ad-03dd-46ef-860b-98157f1c55ca",
     "type": "fact",
     "coleccion": "juventud",
@@ -3201,6 +3249,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "2f942f5e-185a-44fe-bded-0784cb2b9fbb",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2017,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Diario Jornada, 09/09/2017: https://www.diariojornada.com.ar/195821/magazine/se_realizo_el__eisteddfod_de_la_juventud_2017",
+      "lote": "0047f841-48de-44f2-903d-6d2d6db37648",
+      "value": "2017-09-08"
+    },
+    "created_at": "2026-12-25T00:39:12.533699+00:00",
+    "reviewed_at": "2026-12-25T00:39:12.533699+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "2fb67df9-6d2e-4404-8104-2fa9d38d9806",
     "type": "tag",
     "coleccion": "chubut",
@@ -3450,6 +3514,22 @@
     },
     "created_at": "2026-12-22T15:28:38.576486+00:00",
     "reviewed_at": "2026-12-22T15:28:38.576486+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "3462c7c8-fedb-4ff8-8889-58a4f4904043",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2013,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Diario Jornada, 14/09/2013: https://diariojornada.com.ar/79127/Sociedad/Giselle_Redondo_de_Trelew_gano_la_Medalla_del_poeta",
+      "lote": "0047f841-48de-44f2-903d-6d2d6db37648",
+      "value": "2013-09-13"
+    },
+    "created_at": "2026-12-25T00:39:12.533699+00:00",
+    "reviewed_at": "2026-12-25T00:39:12.533699+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -3730,6 +3810,22 @@
     },
     "created_at": "2026-12-22T09:24:11.664825+00:00",
     "reviewed_at": "2026-12-22T09:24:11.664825+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "392c66fa-acd9-4c64-8833-c90dd6641853",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2016,
+    "item_id": null,
+    "payload": {
+      "field": "end_date",
+      "fuente": "Comunicado de prensa 2016 (archivo), fecha anunciada: https://amgueddfa.org/item/8b5ed0f99136/",
+      "lote": "0047f841-48de-44f2-903d-6d2d6db37648",
+      "value": "2016-09-10"
+    },
+    "created_at": "2026-12-25T00:39:12.533699+00:00",
+    "reviewed_at": "2026-12-25T00:39:12.533699+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -4175,6 +4271,38 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "3ef04f85-3363-48a6-9286-8d129a4f140a",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2016,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "Comunicado de prensa 2016 (archivo), fecha anunciada: https://amgueddfa.org/item/8b5ed0f99136/",
+      "lote": "0047f841-48de-44f2-903d-6d2d6db37648",
+      "value": "Gimnasio Municipal de Gaiman"
+    },
+    "created_at": "2026-12-25T00:39:12.533699+00:00",
+    "reviewed_at": "2026-12-25T00:39:12.533699+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "3f577bc4-82a5-4578-81cb-e3c770743404",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2017,
+    "item_id": null,
+    "payload": {
+      "field": "end_date",
+      "fuente": "Diario Jornada, 30/10/2017: https://www.diariojornada.com.ar/199348/magazine/el_eisteddfod_del_chubut_y_una_nueva_coronacion",
+      "lote": "601ea695-9d8e-4a3c-9283-63d36a44a05b",
+      "value": "2017-10-28"
+    },
+    "created_at": "2026-12-25T00:39:17.592057+00:00",
+    "reviewed_at": "2026-12-25T00:39:17.592057+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "3f952f17-e5e0-4290-a3e0-8e0947f120ec",
     "type": "fact",
     "coleccion": "chubut",
@@ -4475,6 +4603,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "44535ca2-59ec-40c5-be4a-c04850a533dd",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2006,
+    "item_id": null,
+    "payload": {
+      "field": "end_date",
+      "fuente": "Fotos y videos de Raúl Horacio Comes, tomados ese día (archivo)",
+      "lote": "601ea695-9d8e-4a3c-9283-63d36a44a05b",
+      "value": "2006-10-28"
+    },
+    "created_at": "2026-12-25T00:39:17.592057+00:00",
+    "reviewed_at": "2026-12-25T00:39:17.592057+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "44abc5b8-d6a5-4c95-a5b4-47f9a09d2888",
     "type": "tag",
     "coleccion": "juventud",
@@ -4540,7 +4684,7 @@
     "item_id": null,
     "payload": {
       "field": "edicion_realizada",
-      "fuente": "Video de la edición: https://www.youtube.com/watch?v=4CNnMGGqBMo",
+      "fuente": "Programa del día 2011 (archivo), con la poesía ganadora de 2009: https://amgueddfa.org/item/33913d15c2e6/",
       "lote": "4dc44274-842e-420c-bc7a-adc735df48b1",
       "value": "si"
     },
@@ -6202,6 +6346,22 @@
     },
     "created_at": "2026-11-20T07:03:13.676968+00:00",
     "reviewed_at": "2026-11-20T07:03:13.676968+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "5cbd7a91-fe38-47e5-b326-85eb667facfa",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2014,
+    "item_id": null,
+    "payload": {
+      "field": "end_date",
+      "fuente": "Video de la edición, descripción: https://www.youtube.com/watch?v=m_FfgGqm4G8",
+      "lote": "0047f841-48de-44f2-903d-6d2d6db37648",
+      "value": "2014-09-13"
+    },
+    "created_at": "2026-12-25T00:39:12.533699+00:00",
+    "reviewed_at": "2026-12-25T00:39:12.533699+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -7940,6 +8100,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "74149339-6927-4b72-8e79-e6f9e12c3f9d",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2009,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Far South Travels, septiembre de 2009 (fecha anunciada): https://farsouthtravels.blogspot.com/2009/09/youth-eisteddfod.html",
+      "lote": "0047f841-48de-44f2-903d-6d2d6db37648",
+      "value": "2009-09-10"
+    },
+    "created_at": "2026-12-25T00:39:12.533699+00:00",
+    "reviewed_at": "2026-12-25T00:39:12.533699+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "743af07e-da43-4686-86ec-3aaa40d39059",
     "type": "fact",
     "coleccion": "chubut",
@@ -8093,6 +8269,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "759839a0-8d71-4abf-8d77-50cd8ca74fb0",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2016,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Comunicado de prensa 2016 (archivo), fecha anunciada: https://amgueddfa.org/item/8b5ed0f99136/",
+      "lote": "0047f841-48de-44f2-903d-6d2d6db37648",
+      "value": "2016-09-09"
+    },
+    "created_at": "2026-12-25T00:39:12.533699+00:00",
+    "reviewed_at": "2026-12-25T00:39:12.533699+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -8717,6 +8909,22 @@
     },
     "created_at": "2026-12-22T12:51:01.801365+00:00",
     "reviewed_at": "2026-12-22T12:51:01.801365+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "7e26b45d-616c-4dab-8817-e2c7896d8572",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2014,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Diario Jornada, agosto de 2014: https://www.diariojornada.com.ar/103563/magazine/hoy_se_realiza_el_eisteddfod_mimosa",
+      "lote": "db7a469a-a4ed-4dea-bc37-7c3e4e0dfe06",
+      "value": "2014-08-09"
+    },
+    "created_at": "2026-12-25T00:39:14.365375+00:00",
+    "reviewed_at": "2026-12-25T00:39:14.365375+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -10162,6 +10370,22 @@
     },
     "created_at": "2026-12-23T12:05:23.962114+00:00",
     "reviewed_at": "2026-12-23T12:05:23.962114+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "90bd41e3-c783-4900-b930-db84a088181c",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2009,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "Far South Travels, septiembre de 2009 (fecha anunciada): https://farsouthtravels.blogspot.com/2009/09/youth-eisteddfod.html",
+      "lote": "0047f841-48de-44f2-903d-6d2d6db37648",
+      "value": "Gimnasio Municipal de Gaiman"
+    },
+    "created_at": "2026-12-25T00:39:12.533699+00:00",
+    "reviewed_at": "2026-12-25T00:39:12.533699+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -12296,6 +12520,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "a9566983-389d-4345-8678-6722f91ed460",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2015,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Diario Jornada, 01/09/2015 (fecha anunciada): https://www.diariojornada.com.ar/138114/magazine/lanzaron_el_eisteddfod_de_la_juventud_2015",
+      "lote": "0047f841-48de-44f2-903d-6d2d6db37648",
+      "value": "2015-09-03"
+    },
+    "created_at": "2026-12-25T00:39:12.533699+00:00",
+    "reviewed_at": "2026-12-25T00:39:12.533699+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "a95a66c2-32ef-41f2-813b-ac2128d11fee",
     "type": "tag",
     "coleccion": "chubut",
@@ -12754,6 +12994,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "b0856b0c-7daf-401d-9ee5-cc87bac053be",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2017,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Diario Jornada, 30/10/2017: https://www.diariojornada.com.ar/199348/magazine/el_eisteddfod_del_chubut_y_una_nueva_coronacion",
+      "lote": "601ea695-9d8e-4a3c-9283-63d36a44a05b",
+      "value": "2017-10-27"
+    },
+    "created_at": "2026-12-25T00:39:17.592057+00:00",
+    "reviewed_at": "2026-12-25T00:39:17.592057+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -13411,6 +13667,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "ba84add1-2c02-4411-8677-f51c9116ef70",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2019,
+    "item_id": null,
+    "payload": {
+      "field": "end_date",
+      "fuente": "Video de la edición, descripción: https://www.youtube.com/watch?v=oayxDdVwipE",
+      "lote": "d4613e1f-8ecc-42ec-b4f7-2e538ff90f0d",
+      "value": "2019-04-27"
+    },
+    "created_at": "2026-12-25T00:39:15.96966+00:00",
+    "reviewed_at": "2026-12-25T00:39:15.96966+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "badb751a-22c0-4ff4-b8ee-360876be0794",
     "type": "tag",
     "coleccion": "chubut",
@@ -13421,6 +13693,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "bb15aafc-02a3-45e8-b706-4582479cd375",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2014,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Diario Jornada, agosto de 2014: https://www.diariojornada.com.ar/103563/magazine/hoy_se_realiza_el_eisteddfod_mimosa",
+      "lote": "db7a469a-a4ed-4dea-bc37-7c3e4e0dfe06",
+      "value": "Fue la 11.ª edición."
+    },
+    "created_at": "2026-12-25T00:39:14.365375+00:00",
+    "reviewed_at": "2026-12-25T00:39:14.365375+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -13547,6 +13835,22 @@
     },
     "created_at": "2026-12-24T11:31:16.553701+00:00",
     "reviewed_at": "2026-12-24T11:31:16.553701+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "bcac4ae9-c3a1-4e37-ba9c-1edd81c7c2be",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2014,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Video de la edición, descripción: https://www.youtube.com/watch?v=ZaK-EFMecww",
+      "lote": "0047f841-48de-44f2-903d-6d2d6db37648",
+      "value": "2014-09-12"
+    },
+    "created_at": "2026-12-25T00:39:12.533699+00:00",
+    "reviewed_at": "2026-12-25T00:39:12.533699+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -16657,6 +16961,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "e86532da-29e7-4500-adc1-ce4bc9fb8b35",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2017,
+    "item_id": null,
+    "payload": {
+      "field": "end_date",
+      "fuente": "Diario Jornada, 09/09/2017: https://www.diariojornada.com.ar/195821/magazine/se_realizo_el__eisteddfod_de_la_juventud_2017",
+      "lote": "0047f841-48de-44f2-903d-6d2d6db37648",
+      "value": "2017-09-09"
+    },
+    "created_at": "2026-12-25T00:39:12.533699+00:00",
+    "reviewed_at": "2026-12-25T00:39:12.533699+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "e88670b9-6457-4d18-8fce-f81e96d8a291",
     "type": "upload",
     "coleccion": "chubut",
@@ -16812,6 +17132,22 @@
     },
     "created_at": "2026-12-24T22:14:21.118231+00:00",
     "reviewed_at": "2026-12-24T22:14:21.118231+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "eaa7144f-debb-43f6-9d94-dab57a495724",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2013,
+    "item_id": null,
+    "payload": {
+      "field": "end_date",
+      "fuente": "Diario Jornada, 14/09/2013: https://diariojornada.com.ar/79127/Sociedad/Giselle_Redondo_de_Trelew_gano_la_Medalla_del_poeta",
+      "lote": "0047f841-48de-44f2-903d-6d2d6db37648",
+      "value": "2013-09-14"
+    },
+    "created_at": "2026-12-25T00:39:12.533699+00:00",
+    "reviewed_at": "2026-12-25T00:39:12.533699+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -17092,6 +17428,22 @@
     },
     "created_at": "2026-12-24T22:14:22.741711+00:00",
     "reviewed_at": "2026-12-24T22:14:22.741711+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "eef955a6-19db-4365-873c-18a93bbf1987",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2006,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Resto del programa del día 2006 en un archivo de Word del archivo (no público)",
+      "lote": "601ea695-9d8e-4a3c-9283-63d36a44a05b",
+      "value": "2006-10-27"
+    },
+    "created_at": "2026-12-25T00:39:17.592057+00:00",
+    "reviewed_at": "2026-12-25T00:39:17.592057+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -17629,6 +17981,22 @@
     "display_name": "Raúl Horacio Comes"
   },
   {
+    "id": "f6c6faff-9f05-46a2-a4fc-02945e0f3e44",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 2014,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "Diario Jornada, septiembre de 2014: https://www.diariojornada.com.ar/106377/magazine/comenzo_el_eisteddfod_de_la_juventud_en_gaiman",
+      "lote": "0047f841-48de-44f2-903d-6d2d6db37648",
+      "value": "Gimnasio Municipal de Gaiman"
+    },
+    "created_at": "2026-12-25T00:39:12.533699+00:00",
+    "reviewed_at": "2026-12-25T00:39:12.533699+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "f7307608-8fc2-4626-8a0b-89d886c039c7",
     "type": "tag",
     "coleccion": "chubut",
@@ -17828,6 +18196,22 @@
     },
     "created_at": "2026-12-23T23:31:24.703016+00:00",
     "reviewed_at": "2026-12-23T23:31:24.703016+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "faaf278b-fc78-4119-9d59-5df629508593",
+    "type": "fact",
+    "coleccion": "mimosa",
+    "year": 2014,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "Diario Jornada, agosto de 2014: https://www.diariojornada.com.ar/103563/magazine/hoy_se_realiza_el_eisteddfod_mimosa",
+      "lote": "db7a469a-a4ed-4dea-bc37-7c3e4e0dfe06",
+      "value": "Escuela N.º 789, Puerto Madryn"
+    },
+    "created_at": "2026-12-25T00:39:14.365375+00:00",
+    "reviewed_at": "2026-12-25T00:39:14.365375+00:00",
     "display_name": "Kevin Roberts"
   },
   {

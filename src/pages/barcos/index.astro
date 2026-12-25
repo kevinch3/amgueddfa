@@ -8,7 +8,8 @@ import MapaViaje from '../../components/barcos/MapaViaje.astro';
 import Silueta from '../../components/barcos/Silueta.astro';
 import Base from '../../layouts/Base.astro';
 import { BARCOS, repartidos, validar } from '../../lib/barcos';
-import { url } from '../../lib/paths';
+import { t } from '../../lib/i18n';
+import { rootUrl, url } from '../../lib/paths';
 
 const errores = validar(BARCOS);
 if (errores.length) throw new Error(`src/data/barcos.json:\n${errores.join('\n')}`);
@@ -16,7 +17,13 @@ const { partes, flota, viajes, abordo, falta } = BARCOS;
 const mayor = Math.max(...abordo.origen.map(([, n]) => n));
 const may = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 ---
-<Base title="Los barcos" description="Cómo cruzaron el mar los galeses que fueron al Chubut: el velero Mimosa en 3D, los viajes paso a paso y la vida a bordo." image={url('barcos/mimosa.jpg')} current="barcos" searchable>
+<Base title="Los barcos" description="Cómo cruzaron el mar los galeses que fueron al Chubut: el velero Mimosa en 3D, los viajes paso a paso y la vida a bordo." image={url('barcos/mimosa.jpg')} searchable>
+  <nav class="crumbs" aria-label={t('comun.miga')} data-pagefind-ignore="all">
+    <ol>
+      <li><a href={rootUrl()}>{t('sitio.nombre')}</a></li>
+      <li aria-current="page" lang="es">Los barcos</li>
+    </ol>
+  </nav>
   <article class="barcos" lang="es" data-barcos>
     <h1>Los barcos</h1>
     <p class="lead">Cómo cruzaron el mar los galeses que fueron al Chubut, en qué barcos y qué les pasó en el camino. El primero fue el Mimosa, en 1865.</p>

@@ -5,7 +5,7 @@ Approved by the maintainer on 2026-12-25 from an interactive mock-up. First step
 **Why.** The museum shows where the colony lived (Lugares) but not how people got there. The public is often elderly:
 large type, few controls, words before icons.
 
-**Goals.** One page, `/barcos/`, a section of its own in the main menu:
+**Goals.** One page, `/barcos/`, with a band of its own on the front page (not in the main menu, after a UX review):
 
 1. The Mimosa in 3D. It turns; «Abrir el casco» takes the near side off and shows berths, tables, hold. Each part, chosen
    by touch or by a button, says what happened there.

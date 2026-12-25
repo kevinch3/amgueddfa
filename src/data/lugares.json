@@ -679,7 +679,11 @@
         "url": "https://es.wikipedia.org/wiki/Museo_del_Desembarco"
       }
     ],
-    "vista3d": "punta-cuevas"
+    "vista3d": "punta-cuevas",
+    "ver_tambien": {
+      "texto": "El barco en que llegaron: el Mimosa, en 3D",
+      "ruta": "barcos"
+    }
   },
   {
     "slug": "monumento-colonos-galeses",

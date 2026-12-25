@@ -63,6 +63,7 @@ const FILTROS = [
                   {l.vista3d ? <a class="lf-ver3d" href={url(`lugares/${l.vista3d}`)}>Ver en 3D</a> : <span class="lf-pendiente">vista 3D pendiente</span>}
                   <a href={osm(l)} rel="noopener">Abrir en OpenStreetMap</a>
                 </p>
+                {l.ver_tambien && <p><a href={url(l.ver_tambien.ruta)}>{l.ver_tambien.texto}</a></p>}
                 <SaberMas orgs={deLugar(l.slug)} breve />
                 <p class="lf-fuentes">Fuentes: {l.fuentes.map((f, i) => <>{i > 0 && ' · '}<a href={f.url} rel="noopener">{f.texto}</a></>)}</p>
               </div>

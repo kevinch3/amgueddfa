@@ -107,6 +107,8 @@ and what is by eye.
   and look.
 - After changing the ship: `node scripts/barcos_captura.mjs <dir> barco abierto …` to look at it, and without arguments
   to renew the still picture (`public/barcos/`).
+- It is reached from the front page's band and from Punta Cuevas (`ver_tambien` in `lugares.json`), not from the main
+  menu (docs/decisiones.md).
 - Tests: `tests-js/barcos.test.ts` and the Barcos case of `tests-js/build.test.ts`.
 
 ## Organisations: «Para saber más»

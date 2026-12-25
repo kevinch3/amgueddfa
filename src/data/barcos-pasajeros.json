@@ -1109,7 +1109,14 @@
       "1999"
      ],
      "alias": "Maurice",
-     "foto": 13
+     "foto": 13,
+     "vida": "Lewis era su hermano mellizo.",
+     "fuentes": [
+      {
+       "texto": "Y Celt, 29 de octubre de 1886",
+       "url": "https://newspapers.library.wales/view/3132894/3132898"
+      }
+     ]
     },
     {
      "nombre": "Elizabeth Harriet Humphreys",
@@ -1138,11 +1145,15 @@
       "1999"
      ],
      "foto": 10,
-     "vida": "Pastor. Volvió enfermo a Gales al año y regresó veinte años después, en el Vesta. Está enterrado en Moriah.",
+     "vida": "Pastor, mellizo de Morris. Volvió enfermo a Gales al año. Regresó en 1886 en el Vesta y contó ese viaje en cartas a un diario. Está enterrado en Moriah.",
      "fuentes": [
       {
        "texto": "Lewis Jones, 1898",
        "url": "https://cy.wikisource.org/wiki/Cymru_Newydd,_Hanes_Y_Wladva_Gymreig_(testun_cyfansawdd)"
+      },
+      {
+       "texto": "Y Celt, 29 de octubre de 1886",
+       "url": "https://newspapers.library.wales/view/3132894/3132898"
       },
       {
        "texto": "Y Drafod, 9 de agosto de 1918",
@@ -2495,11 +2506,15 @@
       "1999"
      ],
      "alias": "Watcyn ap Mair Gwilym",
-     "vida": "Firmaba W. ap Mair Gwilym. En 1867 se quedó en Patagones.",
+     "vida": "Firmaba W. ap Mair Gwilym. En 1867 se quedó en Patagones. En 1886 volvió de Gales en el Vesta.",
      "fuentes": [
       {
        "texto": "Lewis Jones, 1898",
        "url": "https://cy.wikisource.org/wiki/Cymru_Newydd,_Hanes_Y_Wladva_Gymreig_(testun_cyfansawdd)"
+      },
+      {
+       "texto": "Y Celt, 2 de julio de 1886",
+       "url": "https://newspapers.library.wales/view/3132673/3132674"
       }
      ]
     },

@@ -52,8 +52,8 @@ export async function GET(): Promise<Response> {
   const urls = [
     ...LOCALES.flatMap((l) => [absUrl(rootUrl(l)), ...pages.filter((p) => !deep(p)).map((p) => absUrl(url(p, l)))]),
     ...pages.filter(deep).map((p) => absUrl(url(p, 'es'))),
-    // Lugares: its texts are Spanish only until it is translated (#312), so only its Spanish addresses.
-    ...['lugares/', ...VISTAS.map((v) => `lugares/${v}/`)].map((p) => absUrl(url(p, 'es'))),
+    // Lugares and Barcos: their texts are Spanish only until they are translated (#312), so only their Spanish addresses.
+    ...['barcos/', 'lugares/', ...VISTAS.map((v) => `lugares/${v}/`)].map((p) => absUrl(url(p, 'es'))),
   ];
   return new Response(sitemapXml(urls), { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });
 }

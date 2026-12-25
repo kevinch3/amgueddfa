@@ -94,6 +94,21 @@ fact, as the page printed them; `[…]` marks what was left out.
 - `python3 -m scripts.fuentes.revisar` marks the pages that no longer open (`rota`); their button becomes a notice.
 - Sites that refuse programs, social networks and existing archives are left out (`SKIP` in `scripts/fuentes/paginas.mjs`).
 
+## Barcos
+
+`/barcos/` tells how the Welsh crossed to Chubut. Every text is in `src/data/barcos.json` (Spanish, like Lugares, #312);
+the ship is `src/lib/barcos/mimosa.ts`, whose header says what is measured, what follows the painting or the account,
+and what is by eye.
+
+- **Every part, ship and voyage has its sources.** A quotation from our press carries the original (`cy`), copied word for
+  word from the transcription, and its issue; the page shows both.
+- **A drawing never passes for a portrait.** A ship without known sizes is a dashed outline, and gets no 3D model that
+  looks like one. What is a reconstruction or a guess is said beside it (`nota`): unlike a place in Lugares, nobody can go
+  and look.
+- After changing the ship: `node scripts/barcos_captura.mjs <dir> barco abierto …` to look at it, and without arguments
+  to renew the still picture (`public/barcos/`).
+- Tests: `tests-js/barcos.test.ts` and the Barcos case of `tests-js/build.test.ts`.
+
 ## Organisations: «Para saber más»
 
 `src/data/organizaciones.json` says who runs each festival and who answers for each place today; its block

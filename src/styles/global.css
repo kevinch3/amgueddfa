@@ -90,8 +90,9 @@ p { margin: 0 0 1em; }
 .site-nav a.seccion { border-bottom-color: var(--highlight); }
 .site-nav a.nav-buscar { display: inline-flex; align-items: center; gap: 0.35rem; }
 .site-nav a.nav-buscar svg { flex: none; }
-/* On a phone the four sections fill the row: search keeps its icon, and its word for screen readers. */
+/* On a phone the five sections fill the row: search keeps its icon, and its word for screen readers. */
 @media (max-width: 30rem) {
+  .site-nav ul { gap: 0.25rem 0.4rem; font-size: 0.95rem; }
   .site-nav a.nav-buscar { padding-inline: 0.35rem; min-width: 32px; justify-content: center; }
   .site-nav a.nav-buscar svg { width: 18px; height: 18px; }
   .site-nav .nav-buscar-texto { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }

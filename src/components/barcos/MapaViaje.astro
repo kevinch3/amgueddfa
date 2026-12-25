@@ -1,0 +1,24 @@
+---
+/** One voyage on the Atlantic: the route, its steps, and the part sailed so far (scripts/barcos.ts moves it). */
+import { MARCO, ruta, TIERRA, trazo, type Viaje } from '../../lib/barcos';
+interface Props { viaje: Viaje }
+const { viaje } = Astro.props;
+const { puntos, paso } = ruta(viaje);
+// what is drawn as sailed at each step: up to it, or up to the last known step when the way there is unknown
+const hecho = viaje.pasos.map((p, i) => trazo(puntos.slice(0, (p.desconocido ? paso[i - 1] : paso[i]) + 1)));
+const [x0, y0] = puntos[paso[0]];
+---
+<svg class="viaje-mapa" viewBox={`0 0 ${MARCO.w} ${MARCO.h}`} role="img" aria-label={`Mapa del viaje: ${viaje.pasos.map((p) => p.titulo).join(', ')}`} data-mapa data-hecho={JSON.stringify(hecho)}>
+  <rect width={MARCO.w} height={MARCO.h} fill="#3d6167" />
+  <path d={TIERRA} fill="#efe8d8" stroke="#22383c" stroke-width=".25" />
+  <path d="M0 60H94" stroke="#a9c4c4" stroke-width=".25" stroke-dasharray="1.4 1" />
+  <g font-size="3" font-family="system-ui, sans-serif" fill="#e3ecea">
+    <text x="61" y="58.8">ecuador</text><text x="58" y="8">Liverpool</text><text x="21" y="105.5">Golfo Nuevo</text>
+    {viaje.id === 'electric-spark' && <text x="11" y="21">Nueva York</text>}
+    <text x="20.5" y="74" fill="#22282b">Brasil</text>
+  </g>
+  <path d={trazo(puntos)} fill="none" stroke="#c4d6d4" stroke-width=".6" stroke-dasharray="1.2 1" />
+  <path d={hecho[0]} fill="none" stroke="#fff" stroke-width="1.05" data-sailed />
+  {paso.map((k) => <circle cx={puntos[k][0]} cy={puntos[k][1]} r="1.15" fill="#3d6167" stroke="#fff" stroke-width=".4" data-punto />)}
+  <circle cx={x0} cy={y0} r="2.6" fill="#a14f33" stroke="#fff" stroke-width=".7" data-aqui />
+</svg>

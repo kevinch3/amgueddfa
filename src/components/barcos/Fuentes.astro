@@ -1,0 +1,8 @@
+---
+import type { Fuente } from '../../lib/barcos';
+import { url } from '../../lib/paths';
+interface Props { fuentes: Fuente[]; nota?: string }
+const { fuentes, nota } = Astro.props;
+const href = (u: string) => (u.startsWith('/') ? url(u.slice(1)) : u);
+---
+<p class="barcos-fuente">{nota && <>{nota} </>}Fuentes: {fuentes.map((f, i) => <>{i > 0 && ' · '}<a href={href(f.url)} rel={f.url.startsWith('/') ? undefined : 'noopener'}>{f.texto}</a></>)}</p>

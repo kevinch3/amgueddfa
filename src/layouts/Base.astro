@@ -27,7 +27,7 @@ interface Props {
   coleccion?: string;
   year?: number | null;
   item?: string;
-  current?: 'inicio' | 'eisteddfod' | 'faltantes' | 'tareas' | 'lugares' | 'buscar' | 'articulos' | 'prensa';
+  current?: 'inicio' | 'eisteddfod' | 'faltantes' | 'tareas' | 'lugares' | 'barcos' | 'buscar' | 'articulos' | 'prensa';
   /** Absolute or site path of the page's preview image (cover, thumbnail). */
   image?: string | null;
   /** Keep the page out of search results (private or utility pages). */
@@ -60,10 +60,11 @@ const hayArticulos = (await articulos()).length > 0;
 // The press item shows once a press collection is open.
 const hayPrensa = prensaAbierta().length > 0;
 // The museum section a searchable page belongs to: the first filter of /buscar/ (Pagefind, Spanish values like the index).
-const SECCIONES = { eisteddfod: 'Eisteddfod', prensa: 'Prensa', lugares: 'Lugares' } as const;
+const SECCIONES = { eisteddfod: 'Eisteddfod', prensa: 'Prensa', lugares: 'Lugares', barcos: 'Barcos' } as const;
 const primerTramo = Astro.url.pathname.replace(/^\/+/, '').split('/')[0];
 const seccion = !searchable ? null
   : primerTramo === 'lugares' ? SECCIONES.lugares
+  : primerTramo === 'barcos' ? SECCIONES.barcos
   : primerTramo === 'prensa' || (coleccion && coleccionDe(coleccion)?.grupo === 'prensa') ? SECCIONES.prensa
   : SECCIONES.eisteddfod;
 // Whether the page is in the Eisteddfod archive (/eisteddfod/…, any language): its own links (search,
@@ -150,6 +151,7 @@ const webmcpToken = (import.meta.env.PUBLIC_WEBMCP_OT_TOKEN ?? '').trim();
             <li><a href={url('/')} aria-current={current === 'eisteddfod' ? 'page' : undefined} class:list={{ seccion: enEisteddfod }}>{t('hub.eisteddfod_titulo')}</a></li>
             {hayPrensa && <li><a href={url('prensa/')} aria-current={current === 'prensa' ? 'page' : undefined}>{t('nav.prensa')}</a></li>}
             <li><a href={url('lugares')} aria-current={current === 'lugares' ? 'page' : undefined}>{t('nav.lugares')}</a></li>
+            <li><a href={url('barcos')} aria-current={current === 'barcos' ? 'page' : undefined}>{t('nav.barcos')}</a></li>
             <li><a class="nav-buscar" href={url('buscar')} aria-current={current === 'buscar' ? 'page' : undefined}><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4" /><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg><span class="nav-buscar-texto">{t('nav.buscar')}</span></a></li>
           </ul>
         </nav>

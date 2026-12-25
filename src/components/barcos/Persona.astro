@@ -1,0 +1,18 @@
+---
+/** One passenger of the Mimosa: name, age, tie, what is known of them and its sources. */
+import { diferencia, type Persona } from '../../lib/barcos/pasajeros';
+import { url } from '../../lib/paths';
+interface Props { p: Persona }
+const { p } = Astro.props;
+const edad = typeof p.edad === 'number' ? `${p.edad} ${p.edad === 1 ? 'año' : 'años'}` : p.edad;
+const detalle = [edad, p.rol].filter(Boolean).join(', ');
+const falta = diferencia(p);
+const href = (u: string) => (u.startsWith('/') ? url(u.slice(1)) : u);
+---
+<li data-persona={[p.nombre, p.alias].filter(Boolean).join(' ')}>
+  <p class="quien"><b>{p.nombre}</b>{detalle && `, ${detalle}`}</p>
+  {p.vida && <p>{p.vida} <span class="de-donde">({p.fuentes!.map((f, i) => <>{i > 0 && '; '}<a href={href(f.url)} rel={f.url.startsWith('/') ? undefined : 'noopener'}>{f.texto}</a></>)})</span></p>}
+  {(p.vivo || p.foto || falta) && (
+    <p class="de-donde">{p.vivo && `En 1916 vivía ${p.vivo}. `}{p.foto && <><a href="#foto">En la foto de 1890</a>{`, número ${p.foto}. `}</>}{falta}</p>
+  )}
+</li>

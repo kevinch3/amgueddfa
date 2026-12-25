@@ -451,6 +451,10 @@
      "vida": "Murió en el viaje.",
      "fuentes": [
       {
+       "texto": "Carta de Hugh Hughes, 3 de agosto de 1865",
+       "url": "https://newspapers.library.wales/view/4262701/4262714"
+      },
+      {
        "texto": "Wikipedia: Mimosa",
        "url": "https://en.wikipedia.org/wiki/Mimosa_(ship)"
       }
@@ -1274,6 +1278,10 @@
      "vida": "Murió en el viaje.",
      "fuentes": [
       {
+       "texto": "Carta de Hugh Hughes, 3 de agosto de 1865",
+       "url": "https://newspapers.library.wales/view/4262701/4262714"
+      },
+      {
        "texto": "Wikipedia: Mimosa",
        "url": "https://en.wikipedia.org/wiki/Mimosa_(ship)"
       }
@@ -1376,6 +1384,13 @@
       "1894",
       "1914",
       "1999"
+     ],
+     "vida": "Había dejado en Gales a su esposa y a sus hijos. En agosto de 1865 le escribió que hiciera lo posible por venir, aunque tuviera que hacerlo a pie.",
+     "fuentes": [
+      {
+       "texto": "Y Gwladgarwr, 16 de diciembre de 1865",
+       "url": "https://newspapers.library.wales/view/3297085/3297087"
+      }
      ]
     }
    ]
@@ -1422,8 +1437,12 @@
       "1894",
       "1999"
      ],
-     "vida": "Murió en esos días, al final del viaje o apenas llegaron. Está enterrada en Puerto Madryn.",
+     "vida": "Una de las dos hermanas murió al llegar y la otra en las semanas siguientes. Están enterradas en Puerto Madryn.",
      "fuentes": [
+      {
+       "texto": "Carta de Hugh Hughes, 3 de agosto de 1865",
+       "url": "https://newspapers.library.wales/view/4262701/4262714"
+      },
       {
        "texto": "Y Drafod, 15 de octubre de 1915",
        "url": "/prensa/y-drafod/1915-10-15/#a6"
@@ -1439,8 +1458,12 @@
       "1914",
       "1999"
      ],
-     "vida": "Murió en esos días, como su hermana. Está enterrada en Puerto Madryn.",
+     "vida": "Murió al llegar o en las semanas siguientes, como su hermana.",
      "fuentes": [
+      {
+       "texto": "Carta de Hugh Hughes, 3 de agosto de 1865",
+       "url": "https://newspapers.library.wales/view/4262701/4262714"
+      },
       {
        "texto": "Y Drafod, 15 de octubre de 1915",
        "url": "/prensa/y-drafod/1915-10-15/#a6"
@@ -2251,6 +2274,10 @@
      "vida": "Murió en el viaje.",
      "fuentes": [
       {
+       "texto": "Carta de Hugh Hughes, 3 de agosto de 1865",
+       "url": "https://newspapers.library.wales/view/4262701/4262714"
+      },
+      {
        "texto": "Wikipedia: Mimosa",
        "url": "https://en.wikipedia.org/wiki/Mimosa_(ship)"
       }
@@ -2313,12 +2340,11 @@
       "1894",
       "1999"
      ],
-     "foto": 8,
-     "vida": "Wikipedia dice que murió en el viaje. Pero Lewis Jones la nombra en la foto de 1890.",
+     "vida": "Murió en el viaje. La C. Jane Thomas de la foto de 1890 tiene que ser otra persona, quizás una hermana que nació después.",
      "fuentes": [
       {
-       "texto": "Wikipedia: Mimosa",
-       "url": "https://en.wikipedia.org/wiki/Mimosa_(ship)"
+       "texto": "Carta de Hugh Hughes, 3 de agosto de 1865",
+       "url": "https://newspapers.library.wales/view/4262701/4262714"
       },
       {
        "texto": "Lewis Jones, 1898",
@@ -2642,11 +2668,19 @@
       "1894",
       "1914",
       "1999"
+     ],
+     "vida": "Él y Mary contaron el viaje en una carta: la comida del barco era dura, y muchos se quejaban.",
+     "fuentes": [
+      {
+       "texto": "Y Gwladgarwr, 23 de diciembre de 1865",
+       "url": "https://newspapers.library.wales/view/3297094/3297096"
+      }
      ]
     },
     {
      "nombre": "Mary Williams",
      "edad": 55,
+     "rol": "esposa",
      "listas": [
       "1894",
       "1914",

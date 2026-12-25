@@ -69,7 +69,8 @@
    "titulo": "El dragón rojo",
    "parrafos": [
     "Cuando cruzaban otro barco, el capitán hacía subir el dragón rojo a lo alto del palo, para divertirse. Los otros capitanes no podían adivinar de qué país eran. Después bajaba el dragón y subía la bandera británica.",
-    "La bandera de la colonia era azul y blanca, como la argentina, con el dragón en el medio. Richard Berwyn, que vino en el Mimosa, contó que la izaron en la loma, sobre las cuevas."
+    "La bandera de la colonia era azul y blanca, como la argentina, con el dragón en el medio. Richard Berwyn, que vino en el Mimosa, contó que la izaron en la loma, sobre las cuevas.",
+    "Un mes antes de la partida, John Jones, de Mountain Ash, ya soñaba en un diario con ver flamear el dragón rojo por toda la Patagonia."
    ],
    "cita": {
     "es": "Nuestro capitán solía izar, por diversión, el Dragón Rojo en lo más alto del palo.",
@@ -89,6 +90,10 @@
     {
      "texto": "El dibujo antiguo, en Wikimedia Commons",
      "url": "https://commons.wikimedia.org/wiki/File:Original_flag_of_Y_Wladfa_ca.1865.jpg"
+    },
+    {
+     "texto": "Y Gwladgarwr, 22 de abril de 1865",
+     "url": "https://newspapers.library.wales/view/3296779/3296783"
     }
    ]
   },
@@ -118,7 +123,9 @@
    "titulo": "La cocina",
    "parrafos": [
     "El primer almuerzo fueron papas medio podridas, hervidas con cáscara. Terminaron en el mar.",
-    "Cada persona tenía un litro de agua por día, sin contar la de cocinar."
+    "Cada persona tenía un litro de agua por día, sin contar la de cocinar.",
+    "El fogón alcanzaba para cocinar para 200 personas. Era de los colonos, para seguir usándolo en tierra.",
+    "Uno de ellos escribió, a los dos días de llegar, que comida había, pero tan tosca que no les daban ganas de comerla."
    ],
    "cita": {
     "es": "Las papas, medio podridas y hervidas con cáscara, daban asco hasta a un perro.",
@@ -133,6 +140,14 @@
     {
      "texto": "El Regional, 24 de julio de 1972",
      "url": "/prensa/el-regional/1972-07-24/#a18"
+    },
+    {
+     "texto": "Baner ac Amserau Cymru, 14 de junio de 1865 (en galés)",
+     "url": "https://newspapers.library.wales/view/4262233/4262246"
+    },
+    {
+     "texto": "Carta del 30 de julio de 1865, Y Gwladgarwr, 4 de noviembre",
+     "url": "https://newspapers.library.wales/view/3297031/3297033"
     }
    ],
    "nota": "El relato no dice dónde estaba la cocina. La caseta sobre la cubierta es lo habitual en barcos así."
@@ -143,7 +158,8 @@
    "titulo": "El capitán y el médico",
    "parrafos": [
     "El capitán, George Pepperell, tenía 25 años. El médico, Thomas Greene, 21.",
-    "Frente a Holyhead los agarró un temporal. Salió el bote salvavidas a rogarles que entraran al puerto, y el capitán no quiso. Después supieron por qué: llevaba mercadería sin declarar, para venderla en otros puertos."
+    "Frente a Holyhead los agarró un temporal. Salió el bote salvavidas a rogarles que entraran al puerto, y el capitán no quiso. Después supieron por qué: llevaba mercadería sin declarar, para venderla en otros puertos.",
+    "En una carta escrita dos días después de desembarcar, un pasajero dijo que el capitán los había tratado como a perros."
    ],
    "fuentes": [
     {
@@ -157,6 +173,10 @@
     {
      "texto": "People's Collection Wales",
      "url": "https://www.peoplescollection.wales/learn/patagonia-voyage-mimosa-1865"
+    },
+    {
+     "texto": "Carta del 30 de julio de 1865, Y Gwladgarwr, 4 de noviembre",
+     "url": "https://newspapers.library.wales/view/3297031/3297033"
     }
    ]
   },
@@ -165,7 +185,8 @@
    "boton": "Botes",
    "titulo": "Los botes",
    "parrafos": [
-    "En el Golfo Nuevo no había muelle. Bajaron los botes al agua, y todos querían ir en el primero para ser los que pisaran tierra antes."
+    "En el Golfo Nuevo no había muelle. Bajaron los botes al agua, y todos querían ir en el primero para ser los que pisaran tierra antes.",
+    "Uno era para la colonia: un bote salvavidas de ocho metros, con remos, velas y brújula. Con él pensaban ir a buscar provisiones a Patagones."
    ],
    "cita": {
     "es": "Uno o dos, los más ansiosos por ese honor, se tiraron al mar antes de que el bote llegara a tierra.",
@@ -176,6 +197,10 @@
     {
      "texto": "Y Drafod, 24 de octubre de 1919",
      "url": "/prensa/y-drafod/1919-10-24/#a7"
+    },
+    {
+     "texto": "Baner ac Amserau Cymru, 14 de junio de 1865 (en galés)",
+     "url": "https://newspapers.library.wales/view/4262233/4262246"
     }
    ]
   },
@@ -185,7 +210,8 @@
    "titulo": "Donde dormían",
    "adentro": true,
    "parrafos": [
-    "Todos los pasajeros viajaban acá abajo, entre la cubierta y la bodega. La ropa de cama y la vajilla las llevaba cada familia.",
+    "El barco no tenía lugar para pasajeros. Le pusieron camas, mesas, bancos, alacenas y despensas.",
+    "Todos viajaban acá abajo, entre la cubierta y la bodega, y pasaban el día en la misma sala. Cada familia llevaba su ropa de cama y su vajilla.",
     "Los del norte y los del sur de Gales discutían, medio en broma, sobre quién hablaba mejor el galés."
    ],
    "cita": {
@@ -205,6 +231,14 @@
     {
      "texto": "El Regional, 24 de julio de 1972",
      "url": "/prensa/el-regional/1972-07-24/#a18"
+    },
+    {
+     "texto": "Abraham Matthews, 1894",
+     "url": "https://cy.wikisource.org/wiki/Hanes_y_Wladfa_Gymreig_yn_Patagonia/Parotoi_Mintai_a_Llong_i_Fyned_Allan"
+    },
+    {
+     "texto": "otro capítulo del mismo libro",
+     "url": "https://cy.wikisource.org/wiki/Hanes_y_Wladfa_Gymreig_yn_Patagonia/Y_Cychwyn_a'r_Fordaith"
     }
    ],
    "nota": "No se conoce ningún plano del interior. Las literas siguen lo habitual en los barcos de emigrantes de esos años."
@@ -215,7 +249,8 @@
    "titulo": "La bodega",
    "adentro": true,
    "parrafos": [
-    "Llevaba carbón, agua, comida y todo lo que los pasajeros traían para empezar de nuevo."
+    "Llevaban lo necesario para empezar de cero: comida para varios meses, trigo para sembrar, arados, una fragua, clavos, dos molinos de mano y una trilladora.",
+    "También iban 44 toneladas de carbón y 41 barriles de agua, de unos 1.300 litros cada uno."
    ],
    "cita": {
     "es": "Se podía poner un cuarto, si no la mitad, de Liverpool en su panza.",
@@ -224,11 +259,15 @@
    },
    "fuentes": [
     {
+     "texto": "Baner ac Amserau Cymru, 14 de junio de 1865 (en galés)",
+     "url": "https://newspapers.library.wales/view/4262233/4262246"
+    },
+    {
      "texto": "Y Drafod, 10 de octubre de 1919",
      "url": "/prensa/y-drafod/1919-10-10/#a12"
     }
    ],
-   "nota": "La carga está nombrada en el relato. Su lugar en la bodega es una suposición."
+   "nota": "La lista de la carga la publicó Michael D. Jones a los pocos días de la partida. Su lugar en la bodega es una suposición."
   }
  ],
  "flota": [
@@ -345,6 +384,10 @@
      "url": "https://www.susanwilkinson.ca/books"
     },
     {
+     "texto": "Abraham Matthews, 1894",
+     "url": "https://cy.wikisource.org/wiki/Hanes_y_Wladfa_Gymreig_yn_Patagonia/Y_Cychwyn_a'r_Fordaith"
+    },
+    {
      "texto": "Y Drafod, 10 de octubre de 1919",
      "url": "/prensa/y-drafod/1919-10-10/#a12"
     },
@@ -363,7 +406,7 @@
      "lon": -3.2,
      "cuando": "28 de mayo de 1865",
      "titulo": "Salen de Liverpool",
-     "texto": "Días antes, cientos de personas los despidieron en el puerto. Cadfan Hughes dirigió el himno y todos cantaron. Desde entonces esperaban en el río."
+     "texto": "Subieron el 24. El 25 el barco se apartó del muelle, mientras todos cantaban y cientos de personas los despedían. Esperaron los papeles en el río y zarparon el domingo 28, a las seis de la tarde."
     },
     {
      "lat": 53.3,
@@ -671,6 +714,10 @@
     }
    ],
    "precio": [
+    {
+     "texto": "Carta de Hugh Hughes, Baner ac Amserau Cymru, 25 de octubre de 1865",
+     "url": "https://newspapers.library.wales/view/4262701/4262714"
+    },
     {
      "texto": "Wikipedia: Mimosa",
      "url": "https://en.wikipedia.org/wiki/Mimosa_(ship)"

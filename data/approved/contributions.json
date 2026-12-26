@@ -9425,6 +9425,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "83ea4e6b-c9ca-48fd-a533-6bc331af381c",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1896,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drych, 17/12/1896, p. 2 (texto automático): https://newspapers.library.wales/view/3543033/3543035/15/",
+      "lote": "1d48da0d-063b-49da-88a7-eb71e5d505d2",
+      "value": "Una carta del 16 de octubre de 1896 cuenta la epidemia de viruela: se enfermaron doce o quince familias y murieron seis o siete personas. Los concejos aislaron a las familias enfermas y suspendieron los cultos en las capillas. La carta no habla del Eisteddfod."
+    },
+    "created_at": "2026-12-26T21:02:41.490067+00:00",
+    "reviewed_at": "2026-12-26T21:02:41.490067+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "84065456-eadb-4953-8f36-6a8dfcb47d4d",
     "type": "fact",
     "coleccion": "chubut",

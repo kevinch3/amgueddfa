@@ -233,7 +233,7 @@
      ],
      "alias": "Hannah Jones",
      "foto": 4,
-     "vida": "Se casó con Richard Jones, de Mountain Ash, que también vino en el barco, poco después de llegar. Tuvieron una familia grande.",
+     "vida": "Poco después de llegar se casó con Richard Jones, de Mountain Ash, que también vino en el barco. Tuvieron una familia grande.",
      "fuentes": [
       {
        "texto": "Y Drych, 28 de noviembre de 1895",
@@ -670,7 +670,7 @@
       "1914",
       "1999"
      ],
-     "vida": "Murió entre 1885 y 1887, según su cuñado.",
+     "vida": "Murió entre 1885 y 1887, según contó su cuñado John Jones en una carta de 1895.",
      "fuentes": [
       {
        "texto": "Y Drych, 28 de noviembre de 1895, página 2",
@@ -693,6 +693,10 @@
       {
        "texto": "Y Drych, 28 de noviembre de 1895, página 2",
        "url": "https://newspapers.library.wales/view/3542556/3542558/9/"
+      },
+      {
+       "texto": "Y Drych, 4 de febrero de 1886",
+       "url": "/prensa/recortes/1886-02-04/#a2"
       }
      ]
     },

@@ -1409,7 +1409,7 @@
       "y-drafod": "Tidning för den walesiska kolonin i Chubut, grundad 1891. Detta är numren från 1913 till 1919 som Wales nationalbibliotek har på nätet.",
       "el-regional": "Tidning från Gaiman, grundad av Evan Thomas 1946 och återupptagen av sonen Donald 1969: nyheter från nedre Chubutdalen. Digitaliserad av Museo Pueblo de Luis, CENPAT-CONICET och Patagoniens universitet.",
       "golfo-nuevo": "Veckotidning från Puerto Madryn, förvaltad av E. García Sainz, från maj 1914: nyheter från hamnen och territoriet, telegram och annonser. Exemplar från Biblioteca Popular Municipal D. F. Sarmiento, digitaliserade av IPCSH-CONICET.",
-      "recortes": "Artiklar om eisteddfodau ur olika tidningar och nyhetssajter: bilden eller texten till varje klipp, med tidning och datum."
+      "recortes": "Artiklar om eisteddfodau och den walesiska kolonin ur olika tidningar och nyhetssajter: bilden eller texten till varje klipp, med tidning och datum."
     },
     "un_numero": "1 nummer",
     "n_numeros": "{n} nummer",
@@ -1438,6 +1438,8 @@
     "numero_siguiente": "Nästa nummer",
     "estado": {
       "ocr": "Maskinläst text, inte granskad",
+      "corregido": "Läst och rättad av ett program, inte granskad",
+      "traducido": "Automatisk översättning, inte granskad",
       "transcrito": "Transkriberad från sidan",
       "revisado": "Granskad av en person"
     },
@@ -1494,7 +1496,7 @@
     "texto_corregido": "I texten har vi rättat tryckfel och fyllt i slitna bokstäver där meningen inte lämnar något tvivel. Bilden av varje sida visar vad som trycktes.",
     "sin_mes": "Okänd månad",
     "hacia": "omkring {fecha}",
-    "resumen_sin_paginas": "Webbartikel: bara text, ingen sidbild",
+    "resumen_sin_paginas": "Endast text, utan bild av sidan",
     "restringido_ayuda": "Det här klippet kan innehålla personuppgifter eller rättigheter som vi ännu inte har granskat, därför visas varken bild eller text."
   },
   "mundo": {

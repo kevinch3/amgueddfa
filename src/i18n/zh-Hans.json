@@ -1409,7 +1409,7 @@
       "y-drafod": "丘布特威尔士殖民地的报纸，创刊于1891年。这里是威尔士国家图书馆在线保存的1913年至1919年各期。",
       "el-regional": "盖曼的报纸，由埃万·托马斯于1946年创办，1969年由其子唐纳德复刊：报道丘布特河下游河谷的新闻。由Pueblo de Luis博物馆、CENPAT-CONICET和巴塔哥尼亚大学数字化。",
       "golfo-nuevo": "马德林港的周报，由E. García Sainz经营，始于1914年5月：报道港口与领地的新闻、电报和广告。原件藏于D. F. Sarmiento市立大众图书馆，由IPCSH-CONICET数字化。",
-      "recortes": "各报纸和新闻网站上关于艺术节（eisteddfod）的文章：每份剪报的图片或文字，附报纸名称和日期。"
+      "recortes": "各报纸和新闻网站上关于艺术节（eisteddfod）和威尔士移民地的文章：每份剪报的图片或文字，附报纸名称和日期。"
     },
     "un_numero": "1期",
     "n_numeros": "{n}期",
@@ -1438,6 +1438,8 @@
     "numero_siguiente": "下一期",
     "estado": {
       "ocr": "机器识别文字，未经校对",
+      "corregido": "由程序识别并校正，未经人工校对",
+      "traducido": "机器翻译，未经人工校对",
       "transcrito": "据版面转录",
       "revisado": "已由人工校对"
     },
@@ -1494,7 +1496,7 @@
     "texto_corregido": "我们在文本中更正了印刷错误，并在句意明确时补全了磨损的字母。每页图像显示原始印刷内容。",
     "sin_mes": "月份不详",
     "hacia": "约{fecha}",
-    "resumen_sin_paginas": "网络文章：仅有文字，没有版面图片",
+    "resumen_sin_paginas": "仅有文字，无版面图像",
     "restringido_ayuda": "这份剪报可能含有我们尚未审核的个人信息或版权，因此暂不显示其图片和文字。"
   },
   "mundo": {

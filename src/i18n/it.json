@@ -1409,7 +1409,7 @@
       "y-drafod": "Giornale della colonia gallese del Chubut, fondato nel 1891. Questi sono i numeri dal 1913 al 1919 che la Biblioteca nazionale del Galles conserva in linea.",
       "el-regional": "Giornale di Gaiman, fondato da Evan Thomas nel 1946 e ripreso dal figlio Donald nel 1969: notizie della valle inferiore del fiume Chubut. Digitalizzato dal Museo Pueblo de Luis, dal CENPAT-CONICET e dall’Università della Patagonia.",
       "golfo-nuevo": "Settimanale di Puerto Madryn, amministrato da E. García Sainz, dal maggio 1914: notizie del porto e del territorio, telegrammi e annunci. Copie della Biblioteca Popular Municipal D. F. Sarmiento, digitalizzate dall'IPCSH-CONICET.",
-      "recortes": "Articoli sugli eisteddfodau da vari giornali e siti di notizie: l’immagine o il testo di ogni ritaglio, con il suo giornale e la sua data."
+      "recortes": "Articoli sugli eisteddfodau e sulla colonia gallese da vari giornali e siti di notizie: l’immagine o il testo di ogni ritaglio, con il suo giornale e la sua data."
     },
     "un_numero": "1 numero",
     "n_numeros": "{n} numeri",
@@ -1438,6 +1438,8 @@
     "numero_siguiente": "Numero successivo",
     "estado": {
       "ocr": "Testo automatico, non rivisto",
+      "corregido": "Letto e corretto da un programma, non rivisto",
+      "traducido": "Traduzione automatica, non rivista",
       "transcrito": "Trascritto dalla pagina",
       "revisado": "Rivisto da una persona"
     },
@@ -1494,7 +1496,7 @@
     "texto_corregido": "Nel testo abbiamo corretto i refusi e completato le lettere consumate quando la frase non lascia dubbi. L'immagine di ogni pagina mostra ciò che fu stampato.",
     "sin_mes": "Mese sconosciuto",
     "hacia": "circa {fecha}",
-    "resumen_sin_paginas": "Articolo web: solo testo, senza immagine della pagina",
+    "resumen_sin_paginas": "Solo testo, senza immagine della pagina",
     "restringido_ayuda": "Questo ritaglio può contenere dati personali o diritti non ancora verificati, perciò non ne mostriamo l’immagine né il testo."
   },
   "mundo": {

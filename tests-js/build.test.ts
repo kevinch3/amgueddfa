@@ -1262,7 +1262,7 @@ describe('static build', () => {
     // an issue: its pages; of its text only the reading from the image, each article with its anchor
     // and state; a page still waiting is named and read in its image, never as machine text
     const issue = raw(`prensa/${col}/${first.numero}/index.html`);
-    expect(issue.match(/<figure id="p\d+"/g)).toHaveLength(first.pages);
+    expect(issue.match(/<figure id="p\d+"/g) ?? []).toHaveLength(first.pages); // none: a clipping kept as text alone
     const texto = textoDe(col, first.numero!)!;
     if (legibles(texto).length) {
       expect(issue).toMatch(/<article id="a\d+" class="np-articulo/);
@@ -1282,12 +1282,12 @@ describe('static build', () => {
     }
     // an issue of the first batch reads as text, italics as italics
     const leido = issues.find((i) => legibles(textoDe(col, i.numero!)).length > 0);
-    if (leido) expect(raw(`prensa/${col}/${leido.numero}/index.html`)).toMatch(/<article id="a\d+" class="np-articulo[\s\S]*np-estado-transcrito/);
+    if (leido) expect(raw(`prensa/${col}/${leido.numero}/index.html`)).toMatch(/<article id="a\d+" class="np-articulo[\s\S]*np-estado-(transcrito|corregido|traducido|revisado)/);
     expect(issue).toContain(first.source_url!);
     expect(issue).toContain('"@type":"PublicationIssue"');
     // an unknown rights status is not printed on the page
     if (first.rights?.includes('anhysbys')) expect(issue).not.toContain('anhysbys');
-    expect(issue).toContain(`${MEDIA_BASE}/media/${first.id}/p01.webp`);
+    if (first.pages > 0) expect(issue).toContain(`${MEDIA_BASE}/media/${first.id}/p01.webp`);
     const twin = raw(`prensa/${col}/${first.numero}.md`);
     if (legibles(texto).length) expect(twin).toContain('estado_del_texto: ');
     else expect(twin).toContain('transcripcion_pendiente: ');

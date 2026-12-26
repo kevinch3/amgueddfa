@@ -1409,7 +1409,7 @@
       "y-drafod": "Periódico de la colonia galesa del Chubut, fundado en 1891. Estos son los números de 1913 a 1919 que conserva en línea la Biblioteca Nacional de Gales.",
       "el-regional": "Periódico de Gaiman, fundado por Evan Thomas en 1946 y retomado por su hijo Donald en 1969: noticias del valle inferior del río Chubut. Digitalizado por el Museo Pueblo de Luis, el CENPAT-CONICET y la Universidad de la Patagonia.",
       "golfo-nuevo": "Semanario de Puerto Madryn, administrado por E. García Sainz, desde mayo de 1914: noticias del puerto y del territorio, telegramas y avisos. Ejemplares de la Biblioteca Popular Municipal D. F. Sarmiento, digitalizados por el IPCSH-CONICET.",
-      "recortes": "Notas sobre los eisteddfodau de distintos diarios y sitios de noticias: la imagen o el texto de cada recorte, con su diario y su fecha."
+      "recortes": "Notas sobre los eisteddfodau y la colonia galesa, de distintos diarios y sitios de noticias: la imagen o el texto de cada recorte, con su diario y su fecha."
     },
     "un_numero": "1 número",
     "n_numeros": "{n} números",
@@ -1438,6 +1438,8 @@
     "numero_siguiente": "Número siguiente",
     "estado": {
       "ocr": "Texto automático, sin revisar",
+      "corregido": "Leído y corregido por un programa, sin revisar",
+      "traducido": "Traducción automática, sin revisar",
       "transcrito": "Transcrito de la página",
       "revisado": "Revisado por una persona"
     },
@@ -1494,7 +1496,7 @@
     "texto_corregido": "En el texto corregimos erratas de imprenta y completamos letras gastadas cuando la frase no deja dudas. La imagen de cada página muestra lo que se imprimió.",
     "sin_mes": "Sin mes conocido",
     "hacia": "hacia {fecha}",
-    "resumen_sin_paginas": "Nota publicada en la web: solo texto, sin imagen de página",
+    "resumen_sin_paginas": "Solo texto, sin imagen de página",
     "restringido_ayuda": "Este recorte puede tener datos personales o derechos que todavía no revisamos, por eso no mostramos su imagen ni su texto."
   },
   "mundo": {

@@ -1409,7 +1409,7 @@
       "y-drafod": "Newspaper of the Welsh settlement in Chubut, founded in 1891. These are the issues from 1913 to 1919 that the National Library of Wales keeps online.",
       "el-regional": "Newspaper of Gaiman, founded by Evan Thomas in 1946 and restarted by his son Donald in 1969: news of the lower Chubut valley. Digitised by the Museo Pueblo de Luis, CENPAT-CONICET and the University of Patagonia.",
       "golfo-nuevo": "Weekly of Puerto Madryn, managed by E. García Sainz, from May 1914: news of the port and the territory, telegrams and advertisements. Copies from the Biblioteca Popular Municipal D. F. Sarmiento, digitised by IPCSH-CONICET.",
-      "recortes": "Articles about the eisteddfodau from various newspapers and news sites: the image or text of each cutting, with its paper and date."
+      "recortes": "Articles about the eisteddfodau and the Welsh colony from various newspapers and news sites: the image or text of each cutting, with its paper and date."
     },
     "un_numero": "1 issue",
     "n_numeros": "{n} issues",
@@ -1438,6 +1438,8 @@
     "numero_siguiente": "Next issue",
     "estado": {
       "ocr": "Machine text, not reviewed",
+      "corregido": "Read and corrected by a program, not reviewed",
+      "traducido": "Automatic translation, not reviewed",
       "transcrito": "Transcribed from the page",
       "revisado": "Reviewed by a person"
     },
@@ -1494,7 +1496,7 @@
     "texto_corregido": "In the text we corrected printing errors and filled in worn letters where the sentence leaves no doubt. The image of each page shows what was printed.",
     "sin_mes": "Month unknown",
     "hacia": "c. {fecha}",
-    "resumen_sin_paginas": "Web article: text only, no page image",
+    "resumen_sin_paginas": "Text only, without a page image",
     "restringido_ayuda": "This cutting may contain personal data or rights we have not reviewed yet, so its image and text are not shown."
   },
   "mundo": {

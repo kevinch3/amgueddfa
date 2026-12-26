@@ -32,8 +32,9 @@ front matter, then one section per article:
 
   The article's text.
 
-`estado` is `ocr` (machine text, unreviewed), `transcrito` (re-read from the page
-image) or `revisado` (checked by a person).
+`estado` is `ocr` (machine text, unreviewed), `corregido` (machine text repaired by
+scripts/prensa/corregir_ocr.py, with no image and no person), `traducido` (its automatic
+translation), `transcrito` (re-read from the page image) or `revisado` (checked by a person).
 """
 from __future__ import annotations
 
@@ -44,7 +45,7 @@ from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 
-ESTADOS = ("ocr", "transcrito", "revisado")
+ESTADOS = ("ocr", "corregido", "traducido", "transcrito", "revisado")
 TIPOS_ARTICULO = ("noticia", "aviso", "lista", "familia")
 NUMERO = re.compile(r"^(\d{4})-(\d{2})-(\d{2})(?:-([2-9]))?$")
 # An entry saved from a web page or a document: text and its address, no page images.

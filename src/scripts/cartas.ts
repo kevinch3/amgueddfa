@@ -27,7 +27,7 @@ if (raiz && porAno) {
     if (el.hasAttribute('data-resto')) casa.get(el)?.closest('section')?.removeAttribute('data-corta');
     return el;
   };
-  const alAncla = () => mostrar(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+  const alAncla = () => mostrar(location.hash.slice(1))?.scrollIntoView();
 
   for (const b of botones) b.addEventListener('click', () => ver(b.dataset.ver!));
   for (const mas of raiz.querySelectorAll<HTMLButtonElement>('[data-mas]')) {
@@ -43,6 +43,6 @@ if (raiz && porAno) {
     if (a) mostrar(a.getAttribute('href')!.slice(1));
   });
   addEventListener('hashchange', alAncla);
-  ver('persona');
+  raiz.dataset.modo = 'persona'; // as the HTML comes: nothing to move, so the letter in the address keeps its :target mark
   alAncla();
 }

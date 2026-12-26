@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import datosRaw from '../src/data/cartas.json';
-import { anosSinCarta, armar, citaDe, cuando, diaCarta, enlaceParte, firma, leible, mismaFuente, personas, rotuloSerie, serieDe, type CartasDatos } from '../src/lib/cartas';
+import { anosSinCarta, armar, cita, citaDe, cuando, diaCarta, enlaceParte, firma, leible, mismaFuente, personas, rotuloSerie, serieDe, type CartasDatos } from '../src/lib/cartas';
 import { numeros } from '../src/lib/catalog';
 import { COLECCIONES, coleccion } from '../src/lib/colecciones';
 import { LOCALES, setLocale, t } from '../src/lib/i18n';
@@ -164,6 +164,13 @@ describe('src/data/cartas.json', () => {
     const sueltas = numeros('recortes').filter((i) => i.cabecera === 'Y Drych' && !dichos.has(i.numero!)
       && legibles(textoDe('recortes', i.numero!)).some((a) => FIRMAS.test(a.titulo) || FIRMAS.test(a.texto.at(-1)?.slice(-40) ?? '')));
     expect(sueltas.map((i) => i.numero)).toEqual([]);
+  });
+
+  it('the quotation is found as soon as its letter can be read, in both languages', () => {
+    const c = personas().flatMap((p) => p.lista).find((x) => x.id === datos.cita!.carta)!;
+    expect(c, datos.cita!.carta).toBeDefined();
+    if (!c.partes.every(Boolean)) return;
+    for (const l of ['es', 'cy'] as const) expect(cita(l)?.texto, `${c.id}, ${l}: put its first and last words in cartas.json as the clipping prints them`).toBeTruthy();
   });
 
   it('says which years of Williams’ letters are missing', () => {

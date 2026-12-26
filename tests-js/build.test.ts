@@ -881,8 +881,13 @@ describe('static build', () => {
         for (const n of names) expect(html, `${f} ${y}`).not.toContain(`Aportó ${n}`);
       }
     }
-    const all = readdirSync(distPath('fuente')).map((d) => read(`fuente/${d}/index.html`)).join('\n');
+    const all = readdirSync(distPath('fuente')).filter((d) => existsSync(distPath('fuente', d, 'index.html'))).map((d) => read(`fuente/${d}/index.html`)).join('\n');
     for (const n of names) expect(all).toContain(n);
+    // The source pages of contributions are listed once, for the live ones; no page carries the list.
+    const listed = JSON.parse(read('fuente/aportes.json')) as string[];
+    expect(listed.length).toBeGreaterThan(0);
+    for (const s of listed) expect(existsSync(distPath('fuente', s, 'index.html')), s).toBe(true);
+    for (const p of [`item/${pub[0].id}/index.html`, `${FESTIVALS[0]}/${range(FESTIVALS[0])[1]}/index.html`]) expect(read(p), p).not.toContain('fuentes-data');
   });
 
   it('game pages exist and the tasks feed carries only public year_inferred images', () => {

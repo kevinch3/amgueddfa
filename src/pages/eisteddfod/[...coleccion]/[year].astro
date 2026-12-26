@@ -29,7 +29,7 @@ import approvedRaw from '../../../../data/approved/contributions.json';
 import editionsStatic from '../../../../data/approved/editions.json';
 import { factDisplay, factInOriginal, forEdition, jsonForScript, sortFacts, type Contribution } from '../../../lib/contrib';
 import FuenteRef from '../../../components/FuenteRef.astro';
-import { contributionSourceSlugs, sourceSlugs } from '../../../lib/fuentes-site';
+import { sourceSlugs } from '../../../lib/fuentes-site';
 import { mediaUrl, uploadMedia } from '../../../lib/uploads';
 import { absUrl, breadcrumbJsonLd, editionDescription, editionFacts, editionJsonLd, ldGraph } from '../../../lib/seo';
 import { editionVideos } from '../../../lib/videos-data';
@@ -307,7 +307,6 @@ const missingList = formatList(missing.map((m) => m.toLocaleLowerCase(intlLocale
       </div>
     )}</Mount>
     <script type="application/json" id="aprobados-data" set:html={jsonForScript(approved)}></script>
-    <script type="application/json" id="fuentes-data" set:html={jsonForScript(contributionSourceSlugs())}></script>
   </section>
 
   <nav class="pager" aria-label={t('edicion.todas')}>

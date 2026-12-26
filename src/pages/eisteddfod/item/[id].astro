@@ -8,7 +8,7 @@ import approvedRaw from '../../../../data/approved/contributions.json';
 import { jsonForScript, type Contribution } from '../../../lib/contrib';
 import FuenteRef from '../../../components/FuenteRef.astro';
 import { itemSourceKey, sourceSlug } from '../../../lib/fuentes';
-import { contributionSourceSlugs, sourceSlugs } from '../../../lib/fuentes-site';
+import { sourceSlugs } from '../../../lib/fuentes-site';
 import { transcriptionDoc } from '../../../lib/transcripciones';
 import { ocrFor } from '../../../lib/ocr';
 import { coleccion as coleccionDe } from '../../../lib/colecciones';
@@ -229,7 +229,6 @@ const numeroDe = articuloDe(item);
       <Mount id="admin-item" coleccion={item.coleccion} year={item.fecha.year} item={item.id} tipo={item.tipo} class="admin-item" />
     </aside>
   </div>
-  <script type="application/json" id="fuentes-data" set:html={jsonForScript(contributionSourceSlugs())}></script>
 </Base>
 
 <script>

@@ -59,11 +59,12 @@ const total = familias.reduce((n, f) => n + f.personas.length, 0);
       <h2 id="foto-t">Veinticinco años después</h2>
       <figure>
         <img src={url('barcos/pasajeros-1890.webp')} alt="Unas cincuenta personas en tres filas, delante de una pared de ladrillos, con sombreros y ropa de abrigo. Debajo, un número por cada una." width="1506" height="1056" loading="lazy" decoding="async" />
-        <figcaption>Los primeros colonos en 1890, cuando se inauguró el puente de Rawson. La sacó John Murray Thomas, que también vino en el barco. Los números de abajo indican quién es cada uno.</figcaption>
+        <figcaption>Los primeros colonos en 1890, en Rawson. La sacó John Murray Thomas, que también vino en el barco. Los números de abajo indican quién es cada uno.</figcaption>
       </figure>
       <details>
         <summary>Ver los 48 nombres</summary>
         <ol class="nombres">{foto.nombres.map((n) => <li>{n}</li>)}</ol>
+        {foto.nota && <><p class="measure">{foto.nota.texto}</p><Fuentes fuentes={foto.nota.fuentes} /></>}
       </details>
       <Fuentes fuentes={[foto.fuente]} nota="El lugar que sigue a cada nombre es el de origen, y no siempre coincide con el de las listas." />
     </section>

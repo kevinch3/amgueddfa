@@ -10,6 +10,7 @@ import { coleccion as coleccionDe } from '../../../lib/colecciones';
 import { copiarEnlaceHtml } from '../../../lib/copiar-enlace';
 import { derechosDe } from '../../../lib/derechos';
 import { contentLang, intlLocales, t } from '../../../lib/i18n';
+import { hojaDeIconos } from '../../../lib/iconos';
 import { rootUrl, url } from '../../../lib/paths';
 import { diaDe, fechaIso, fechaLarga, legibles, resumenClaves, tramos, paginasPendientes, prensaAbierta, recortesDe, sinTitulo, textoDe, titular, vecinos, type Articulo } from '../../../lib/prensa';
 import { absUrl, breadcrumbJsonLd, ldGraph, rightsText } from '../../../lib/seo';
@@ -127,8 +128,8 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
                 <span class="badge">{t(`prensa.tipo.${a.tipo}`)}</span>
                 {pages.length > 0 ? <a class="badge" href={`#p${a.p}`}>{t('prensa.pagina', { n: a.p })}</a> : item.pages > 0 && <span class="badge">{t('prensa.pagina', { n: a.p })}</span>}
                 <span class={`badge np-estado-${a.estado}`}>{t(`prensa.estado.${a.estado}`)}</span>
-                {puedeEscucharse(a) && <ListenButton target={`a${a.n}`} lang={a.lang} heading={`a${a.n}-titulo`} />}
-                <Fragment set:html={copiarEnlaceHtml({ id: `a${a.n}`, heading: `a${a.n}-titulo` })} />
+                {puedeEscucharse(a) && <ListenButton target={`a${a.n}`} lang={a.lang} heading={`a${a.n}-titulo`} iconoComun />}
+                <Fragment set:html={copiarEnlaceHtml({ id: `a${a.n}`, heading: `a${a.n}-titulo`, iconoComun: true })} />
                 {a.ediciones.map((e) => <a href={url(`${e.coleccion}/${e.year}/`)}>{t(`festivales.${e.coleccion}`)} {e.year}</a>)}
                 {recortesDe(a.fuente).map((d) => <a href={url(`item/${d.id}/`)}>{t('prensa.recorte', { edicion: `${t(`festivales.${d.coleccion}`)}${d.fecha.year ? ` ${d.fecha.year}` : ''}` })}</a>)}
               </p>
@@ -143,6 +144,7 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
       )}
     </div>
   </div>
+  {articulos.length > 0 && <Fragment set:html={hojaDeIconos()} />}
   <script>import '../../../scripts/copiar-enlace.ts';</script>
   {hayTts && <ListenBar />}
   {hayTts && <script>import '../../../scripts/tts-ui.ts';</script>}
@@ -165,7 +167,9 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
   })();
 </script>
 
-<style>
+<style is:global>
+  /* Global, so that not every paragraph carries Astro's scoping mark: only this page has these classes (np-)
+     outside styles/global.css. */
   .np-fecha { color: var(--highlight); }
   .np-vecinos { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin: 0; }
   .np { display: flex; flex-wrap: wrap; gap: 2rem; align-items: flex-start; }

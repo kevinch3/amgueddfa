@@ -74,8 +74,13 @@ Decisions without a test, and what may be done without asking: `docs/decisiones.
    real limit (GitHub Pages; it counts no files). `npm run build` prints the size per folder, and
    fails over budget, naming the folders with the most files. Past 700 MB or 20,000 files it only
    warns: 20,000 is Cloudflare Pages' limit, so staying under it keeps that host open as a
-   fallback, and the old-address forwarding pages (about 8,000 files) go after 2027-06.
-   Test: the build itself (`scripts/presupuesto.mjs`), `tests-js/presupuesto.test.ts`,
+   fallback, and the old addresses (about 7,200 files: 5,515 forwarding pages and 1,667 copies of
+   `.md` and `.json` files, only 13 MB in all) go after 2027-06.
+   What repeats on thousands of pages is stored once: the list of contributed sources is one file
+   (`/fuente/aportes.json`, asked for only when a live contribution needs it: `loadSources` in
+   `src/lib/fuentes.ts`), and a press issue draws the icon of its buttons once (`src/lib/iconos.ts`)
+   and has no scoped `<style>`, which would mark every paragraph.
+   Test: the build itself (`scripts/presupuesto.mjs`), `tests-js/presupuesto.test.ts`, `tests-js/fuentes.test.ts`,
    `tests-js/build.test.ts` ("size budget").
 
 ## Captures of the cited web pages

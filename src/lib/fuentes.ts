@@ -165,25 +165,62 @@ export function sourceRef(c: Pick<Contribution, 'payload' | 'display_name'>, kno
   return page ? { label: t('fuentes.comunidad'), href: page, own: false } : null;
 }
 
+/** An address of this site. */
+const OWN = /^https?:\/\/(www\.)?amgueddfa\.org\//;
+
 /**
  * Where the small "fuente" link of a fact goes: its source page, which keeps what the cited page said and links to it.
  * A document or article of this site opens directly; so does a cited page without a source page yet (a live row).
  */
 export function compactTarget(ref: SourceRef): { href: string; external: boolean } | null {
-  const own = ref.original && /^https?:\/\/(www\.)?amgueddfa\.org\//.test(ref.original);
+  const own = ref.original && OWN.test(ref.original);
   const href = own ? ref.original! : ref.href ?? ref.original;
   return href ? { href, external: !own && href === ref.original } : null;
 }
 
-/** Browser side: the source pages the build made for contributions (#fuentes-data), read once. */
-let knownCache: Set<string> | null = null;
-export function knownSources(doc: Pick<Document, 'getElementById'> = document): Set<string> {
-  if (knownCache) return knownCache;
-  try {
-    const v = JSON.parse(doc.getElementById('fuentes-data')?.textContent ?? '[]');
-    knownCache = new Set(Array.isArray(v) ? v.map(String) : []);
-  } catch {
-    knownCache = new Set();
+/** Address of the list of source pages contributions point to (src/pages/fuente/aportes.json.ts). */
+export const SOURCES_PATH = 'fuente/aportes.json';
+
+/** Browser side: the source pages known so far (`loadSources`). */
+const known = new Set<string>();
+let listed: Promise<boolean> | null = null;
+export const knownSources = (): ReadonlySet<string> => known;
+
+type LoadOpts = { doc?: Pick<Document, 'querySelectorAll'>; fetchFn?: (u: string, init?: RequestInit) => Promise<Response>; timeoutMs?: number };
+
+/**
+ * Browser side: what `knownSources` must hold before these rows are drawn. The page's own "Fuente: …" links
+ * already name their source pages, so the site's list is asked for only when a row (one approved after the
+ * last build, usually) cites something else. When it does not arrive, the rows the page already showed keep
+ * their links, and a new one links to what it cites; the next call asks again. Never throws.
+ */
+export async function loadSources(rows: Pick<Contribution, 'type' | 'payload' | 'display_name'>[], { doc = document, fetchFn = (u, init) => fetch(u, init), timeoutMs = 5000 }: LoadOpts = {}): Promise<void> {
+  for (const a of doc.querySelectorAll<HTMLAnchorElement>('a[href*="/fuente/"]')) {
+    const slug = a.getAttribute('href')?.match(/\/fuente\/([0-9a-f]{14})\//)?.[1];
+    if (slug) known.add(slug);
   }
-  return knownCache;
+  const unknown = rows.some((c) => {
+    if (!SHOWN_TYPES.has(c.type)) return false;
+    const key = contributionSourceKey(c);
+    // A fact that cites a page of this site opens it directly, whatever the list says (compactTarget).
+    return key && !(c.type === 'fact' && OWN.test(key)) && !known.has(sourceSlug(key));
+  });
+  if (!unknown) return;
+  listed ??= (async () => {
+    // Not AbortSignal.timeout(): an older browser lacks it, and would never get the list.
+    const stop = new AbortController();
+    const timer = setTimeout(() => stop.abort(), timeoutMs);
+    try {
+      const r = await fetchFn(url(SOURCES_PATH), { signal: stop.signal });
+      const v: unknown = r.ok ? await r.json() : null;
+      if (!Array.isArray(v)) return false;
+      for (const s of v) known.add(String(s));
+      return true;
+    } catch {
+      return false;
+    } finally {
+      clearTimeout(timer);
+    }
+  })();
+  if (!(await listed)) listed = null;
 }

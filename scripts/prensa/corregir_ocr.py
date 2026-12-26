@@ -29,7 +29,7 @@ from collections import Counter
 from pathlib import Path
 
 from scripts.prensa import transcribir as T
-from scripts.prensa.checker import desconocidas, lexico, words
+from scripts.prensa.checker import desconocidas, lexico
 from scripts.prensa.numero import Articulo, from_markdown, load, to_markdown
 
 MODEL, EFFORT = "claude-sonnet-5-6", "medium"
@@ -40,6 +40,7 @@ MIN_RUIDO = 0.4  # the same, when the machine's reading is no word at all («hDt
 MAX_DESCONOCIDAS = 0.12  # share of words nobody else printed, after the repair, above which an article is held
 MAX_RECHAZOS = 0.03  # refused repairs per word above which the reply is not a repair of this text
 MAX_TITULO = 100  # characters of heading kept as the headline; the rest opens the text
+SIN_TITULO = 150  # a first sentence longer than this is no heading at all
 PARRAFOS = {"type": "object", "additionalProperties": False, "required": ["titulo", "parrafos"],
             "properties": {"titulo": {"type": "string"}, "parrafos": {"type": "array", "items": {"type": "string"}}}}
 _PAL = re.compile(r"[^\W\d_]+")
@@ -152,7 +153,7 @@ def pedir(prompt: str, pregunta: str, folder: Path) -> dict:
         return json.loads(kept.read_text(encoding="utf-8"))
     folder.mkdir(parents=True, exist_ok=True)
     argv = ["claude", "-p", "--model", MODEL, "--effort", EFFORT, "--tools", "", "--strict-mcp-config", "--mcp-config", '{"mcpServers": {}}',
-            "--no-session-persistence", "--output-format", "json", "--system-prompt-file", str(fichero), "--json-schema", json.dumps(PARRAFOS), pregunta]
+            "--no-session-persistence", "--output-format", "json", "--system-prompt-file", str(fichero), "--json-schema", json.dumps(PARRAFOS), "--", pregunta]  # «--»: an article may start with a dash
     cp = T._run_claude(argv, str(folder))
     if cp.returncode != 0:
         raise T.ModelError(f"claude exited {cp.returncode}: {(cp.stderr or cp.stdout)[-300:]}")
@@ -165,12 +166,20 @@ _FRASE = re.compile(r"(?<=[^\W\d_]{4}[.)\]])(?<!Parch\.)(?<!PARCH\.)(?<!Will\.)\
 
 
 def partir_titulo(titulo: str, maximo: int = MAX_TITULO) -> tuple[str, str]:
-    """The headline, and the summary the paper printed under it («Priodi a Marw—Cloch Llanllyfni—Manion»)."""
+    """The headline, and the summary the paper printed under it («Priodi a Marw—Cloch Llanllyfni—Manion»).
+    A note printed with no headline comes whole as its title: it is text."""
     frases = _FRASE.split(titulo)
+    if len(frases[0]) > SIN_TITULO:
+        return "[sin título]", titulo
     n = 1
     while n < len(frases) and len(" ".join(frases[:n + 1])) <= maximo:
         n += 1
     return " ".join(frases[:n]), " ".join(frases[n:])
+
+
+def ajenas(texto: str, lex: set[str]) -> float:
+    """The share of words nobody else printed, names aside: a list of passengers is all surnames and streets."""
+    return desconocidas([w.lower() for w in _PAL.findall(texto) if w.islower()], lex)
 
 
 def cifras(s: str) -> Counter:
@@ -224,7 +233,7 @@ def main(argv=None) -> int:
         r = T.preguntar(lambda: pedir("ocr_prompt.md", original, folder), numero)
         cy, cambios = reparar(original, r["parrafos"] if _liso(" ".join(r["parrafos"]))[:12] == _liso(r["titulo"])[:12] else [r["titulo"], *r["parrafos"]], nombres, lex)
         no = [c for c in cambios if c["motivo"]]
-        antes, despues = desconocidas(words(original), lex), desconocidas(words(" ".join(cy)), lex)
+        antes, despues = ajenas(_guiones(original).replace("-", ""), lex), ajenas(" ".join(cy), lex)
         informe = f"{numero}: {len(cambios) - len(no)} repairs, {len(no)} refused, unknown words {antes:.0%} → {despues:.0%}"
         if a.ver:
             print(informe)

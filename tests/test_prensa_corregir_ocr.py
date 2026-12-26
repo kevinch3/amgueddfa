@@ -1,5 +1,5 @@
 """The automatic repair of a machine reading: what the code lets the model change."""
-from scripts.prensa.corregir_ocr import motivo_rechazo, nombres_impresos, partir_titulo, pendientes, reparar, revisar_traduccion
+from scripts.prensa.corregir_ocr import ajenas, motivo_rechazo, nombres_impresos, partir_titulo, pendientes, reparar, revisar_traduccion
 
 NOMBRES = {"prichard", "madryn"}
 COMUNES = {"llythyr", "chwech", "wythnos", "dyffryn", "fintai", "aeth", "newyddion", "iawn"}
@@ -78,3 +78,9 @@ def test_a_long_heading_keeps_its_headline_and_gives_the_summary_to_the_text():
     t = "LLITH O PATAGONIA. ODDIWRTH EIN GOHEBYDD W. H. WILLIAMS. Priodi a Marw—Mintai yr Andes—Cloch Llanllyfni—Manion."
     assert partir_titulo(t) == ("LLITH O PATAGONIA. ODDIWRTH EIN GOHEBYDD W. H. WILLIAMS.", "Priodi a Marw—Mintai yr Andes—Cloch Llanllyfni—Manion.")
     assert partir_titulo("Y WLADFA GYMREIG. LLYTHYR ODDIWRTH Y PARCH. M. D. JONES.") == ("Y WLADFA GYMREIG. LLYTHYR ODDIWRTH Y PARCH. M. D. JONES.", "")
+    assert partir_titulo("YMDDENGYS oddiwrth lythyr " * 8 + "ddoe. Hwyliasant.")[0] == "[sin título]"
+
+
+def test_names_do_not_count_as_damage():
+    assert ajenas("Philip Jones, 24 Fforchaman Road", {"dyffryn"}) == 0
+    assert ajenas("dyffryn hdti Fforchaman", {"dyffryn"}) == 0.5

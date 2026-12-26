@@ -45,7 +45,7 @@ const jsonLd = ldGraph(
 
     <nav class="ct-tira" aria-labelledby="ct-tira-t">
       <h2 id="ct-tira-t">{t('cartas.tira_titulo')}</h2>
-      <p>{t('cartas.tira_ayuda')}</p>
+      <p>{t(cartas.every(leible) ? 'cartas.tira_ayuda_todas' : 'cartas.tira_ayuda')}</p>
       <ol class="ct-anios">
         {tira.map(({ y, junto, cartas: suyas }) => (
           <li class:list={[junto && 'ct-tramo']} aria-hidden={suyas.length ? undefined : 'true'}>

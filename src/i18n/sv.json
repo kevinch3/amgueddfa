@@ -1509,6 +1509,7 @@
     "entrar": "Läs breven",
     "tira_titulo": "Breven, år för år",
     "tira_ayuda": "Varje blad är ett brev, på det år då det skrevs. De med streckad kant är under arbete. Tryck på ett blad för att gå till brevet.",
+    "tira_ayuda_todas": "Varje blad är ett brev, på det år då det skrevs. Tryck på ett blad för att gå till brevet.",
     "ordenar": "Sortera breven",
     "por_persona": "Efter person",
     "por_ano": "Efter år",

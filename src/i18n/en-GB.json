@@ -1509,6 +1509,7 @@
     "entrar": "Read the letters",
     "tira_titulo": "The letters, year by year",
     "tira_ayuda": "Each sheet is a letter, in the year it was written. Those with a dashed edge are in preparation. Tap one to go to it.",
+    "tira_ayuda_todas": "Each sheet is a letter, in the year it was written. Tap one to go to it.",
     "ordenar": "Order the letters",
     "por_persona": "By person",
     "por_ano": "By year",

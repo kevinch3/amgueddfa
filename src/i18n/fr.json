@@ -1509,6 +1509,7 @@
     "entrar": "Lire les lettres",
     "tira_titulo": "Les lettres, année par année",
     "tira_ayuda": "Chaque feuille est une lettre, à l’année où elle a été écrite. Celles au bord en pointillés sont en préparation. Touchez-en une pour aller à la lettre.",
+    "tira_ayuda_todas": "Chaque feuille est une lettre, à l’année où elle a été écrite. Touchez-en une pour aller à la lettre.",
     "ordenar": "Classer les lettres",
     "por_persona": "Par personne",
     "por_ano": "Par année",

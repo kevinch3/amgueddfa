@@ -1509,6 +1509,7 @@
     "entrar": "Leggi le lettere",
     "tira_titulo": "Le lettere, anno per anno",
     "tira_ayuda": "Ogni foglio è una lettera, nell’anno in cui fu scritta. Quelli con il bordo tratteggiato sono in preparazione. Tocca un foglio per andare alla lettera.",
+    "tira_ayuda_todas": "Ogni foglio è una lettera, nell’anno in cui fu scritta. Tocca un foglio per andare alla lettera.",
     "ordenar": "Ordina le lettere",
     "por_persona": "Per persona",
     "por_ano": "Per anno",

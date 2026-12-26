@@ -1509,6 +1509,7 @@
     "entrar": "Leer las cartas",
     "tira_titulo": "Las cartas, año por año",
     "tira_ayuda": "Cada hoja es una carta, en el año en que se escribió. Las de borde cortado están en preparación. Tocá una para ir a ella.",
+    "tira_ayuda_todas": "Cada hoja es una carta, en el año en que se escribió. Tocá una para ir a ella.",
     "ordenar": "Ordenar las cartas",
     "por_persona": "Por persona",
     "por_ano": "Por año",

@@ -1509,6 +1509,7 @@
     "entrar": "Leer las cartas",
     "tira_titulo": "Las cartas, año por año",
     "tira_ayuda": "Cada hoja es una carta, en el año en que se escribió. Las de borde cortado están en preparación. Tocá una para ir a ella.",
+    "tira_ayuda_todas": "Cada hoja es una carta, en el año en que se escribió. Tocá una para ir a ella.",
     "ordenar": "Ordenar las cartas",
     "por_persona": "Por persona",
     "por_ano": "Por año",
@@ -1539,6 +1540,7 @@
       "john-jones": "Vino en el Mimosa en 1865. En 1867 se fue al río Negro y vivió allí casi treinta años.",
       "gutyn-ebrill": "Griffith Griffiths, poeta y constructor de puentes. Llegó en enero de 1882.",
       "t-g-prichard": "Poeta. Llegó en enero de 1876, desde Estados Unidos. Años después se fue como maestro a Cwm Hyfryd, en la cordillera, según cuenta Williams en febrero de 1896.",
+      "sallwg": "Firmaba con seudónimo y no sabemos su nombre completo: en una carta de 1915 cuenta que su padre le puso «Wil». Sus cartas muestran una colonia que se recupera de la inundación y, años después, prospera.",
       "de-paso": "Visitantes, pastores y vecinos de los que conocemos una carta o un solo viaje."
     },
     "resumen": {
@@ -1569,6 +1571,8 @@
       "ebrill-1889": "El trigo del Chubut en la Exposición de París.",
       "prichard-1876-05": "La llegada, el hambre y la desilusión.",
       "prichard-1880-11": "Cuenta que ganó el primer sillón bárdico de la colonia.",
+      "sallwg-1900-09": "Después de la inundación: un capellán galés, casas nuevas y el río todavía alto.",
+      "sallwg-1917-05": "La Compañía Mercantil en su mejor momento, y ayuda para la Cruz Roja.",
       "w-r-jones-1875": "Vino en el Mimosa. Los primeros días, y la muerte de dos de sus hijas.",
       "w-williams-1881-05": "El pastor metodista cuenta el viaje del barco al valle, de noche.",
       "jones-rees-1882": "Dos pastores de Gales cuentan su visita a la colonia.",

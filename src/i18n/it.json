@@ -1509,6 +1509,7 @@
     "entrar": "Leggi le lettere",
     "tira_titulo": "Le lettere, anno per anno",
     "tira_ayuda": "Ogni foglio è una lettera, nell’anno in cui fu scritta. Quelli con il bordo tratteggiato sono in preparazione. Tocca un foglio per andare alla lettera.",
+    "tira_ayuda_todas": "Ogni foglio è una lettera, nell’anno in cui fu scritta. Tocca un foglio per andare alla lettera.",
     "ordenar": "Ordina le lettere",
     "por_persona": "Per persona",
     "por_ano": "Per anno",
@@ -1539,6 +1540,7 @@
       "john-jones": "Arrivò sul Mimosa nel 1865. Nel 1867 se ne andò al Río Negro e vi visse quasi trent’anni.",
       "gutyn-ebrill": "Griffith Griffiths, poeta e costruttore di ponti. Arrivò nel gennaio del 1882.",
       "t-g-prichard": "Poeta. Arrivò nel gennaio del 1876, dagli Stati Uniti. Anni dopo andò come maestro a Cwm Hyfryd, sulle Ande, come racconta Williams nel febbraio del 1896.",
+      "sallwg": "Uno pseudonimo: non sappiamo il suo nome completo, ma in una lettera del 1915 dice che suo padre lo chiamò «Wil». Le sue lettere mostrano una colonia che si riprende dall’alluvione e, anni dopo, prospera.",
       "de-paso": "Visitatori, pastori e vicini di cui conosciamo una lettera o un solo viaggio."
     },
     "resumen": {
@@ -1569,6 +1571,8 @@
       "ebrill-1889": "Il grano del Chubut all’Esposizione di Parigi.",
       "prichard-1876-05": "L’arrivo, la fame e la delusione.",
       "prichard-1880-11": "Racconta di aver vinto la prima sedia bardica della colonia.",
+      "sallwg-1900-09": "Dopo l’alluvione: un cappellano gallese, case nuove e il fiume ancora alto.",
+      "sallwg-1917-05": "La Compañía Mercantil al suo apice, e un aiuto alla Croce Rossa.",
       "w-r-jones-1875": "Arrivò sul Mimosa. I primi giorni, e la morte di due delle sue figlie.",
       "w-williams-1881-05": "Il pastore metodista racconta il viaggio dalla nave alla valle, di notte.",
       "jones-rees-1882": "Due pastori del Galles raccontano la loro visita alla colonia.",

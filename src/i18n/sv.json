@@ -1509,6 +1509,7 @@
     "entrar": "Läs breven",
     "tira_titulo": "Breven, år för år",
     "tira_ayuda": "Varje blad är ett brev, på det år då det skrevs. De med streckad kant är under arbete. Tryck på ett blad för att gå till brevet.",
+    "tira_ayuda_todas": "Varje blad är ett brev, på det år då det skrevs. Tryck på ett blad för att gå till brevet.",
     "ordenar": "Sortera breven",
     "por_persona": "Efter person",
     "por_ano": "Efter år",
@@ -1539,6 +1540,7 @@
       "john-jones": "Han kom med Mimosa 1865. År 1867 flyttade han till Río Negro och bodde där i nästan trettio år.",
       "gutyn-ebrill": "Griffith Griffiths, poet och brobyggare. Han kom i januari 1882.",
       "t-g-prichard": "Poet. Han kom i januari 1876, från USA. Flera år senare for han som skollärare till Cwm Hyfryd, vid Anderna, berättar Williams i februari 1896.",
+      "sallwg": "En pseudonym: vi vet inte hans fullständiga namn, men i ett brev från 1915 säger han att hans far gav honom namnet ”Wil”. Hans brev visar en koloni som reser sig efter översvämningen och som många år senare blomstrar.",
       "de-paso": "Besökare, pastorer och grannar som vi känner genom ett enda brev eller en enda resa."
     },
     "resumen": {
@@ -1569,6 +1571,8 @@
       "ebrill-1889": "Vetet från Chubut på världsutställningen i Paris.",
       "prichard-1876-05": "Ankomsten, hungern och besvikelsen.",
       "prichard-1880-11": "Han berättar att han vann kolonins första bardstol.",
+      "sallwg-1900-09": "Efter översvämningen: en walesisk skeppspräst, nya hus och floden som ännu står högt.",
+      "sallwg-1917-05": "Compañía Mercantil på sin höjdpunkt, och hjälp till Röda korset.",
       "w-r-jones-1875": "Han kom med Mimosa. De första dagarna, och två av hans döttrars död.",
       "w-williams-1881-05": "Den metodistiske pastorn berättar om resan från skeppet till dalen, om natten.",
       "jones-rees-1882": "Två pastorer från Wales berättar om sitt besök i kolonin.",

@@ -1509,6 +1509,7 @@
     "entrar": "Read the letters",
     "tira_titulo": "The letters, year by year",
     "tira_ayuda": "Each sheet is a letter, in the year it was written. Those with a dashed edge are in preparation. Tap one to go to it.",
+    "tira_ayuda_todas": "Each sheet is a letter, in the year it was written. Tap one to go to it.",
     "ordenar": "Order the letters",
     "por_persona": "By person",
     "por_ano": "By year",
@@ -1539,6 +1540,7 @@
       "john-jones": "He came on the Mimosa in 1865. In 1867 he left for the Río Negro and lived there for almost thirty years.",
       "gutyn-ebrill": "Griffith Griffiths, poet and bridge builder. He arrived in January 1882.",
       "t-g-prichard": "A poet. He arrived in January 1876, from the United States. Years later he went to Cwm Hyfryd, in the Andes, as a schoolmaster, as Williams tells in February 1896.",
+      "sallwg": "A pen name: we do not know his full name, but in a letter of 1915 he says his father called him “Wil”. His letters show a colony recovering from the flood and, years later, prospering.",
       "de-paso": "Visitors, ministers and neighbours of whom we know one letter or a single journey."
     },
     "resumen": {
@@ -1569,6 +1571,8 @@
       "ebrill-1889": "Chubut wheat at the Paris Exhibition.",
       "prichard-1876-05": "The arrival, the hunger and the disappointment.",
       "prichard-1880-11": "He tells how he won the settlement’s first bardic chair.",
+      "sallwg-1900-09": "After the flood: a Welsh chaplain, new houses and the river still high.",
+      "sallwg-1917-05": "The Compañía Mercantil at its height, and help for the Red Cross.",
       "w-r-jones-1875": "He came on the Mimosa. The first days, and the death of two of his daughters.",
       "w-williams-1881-05": "The Methodist minister tells of the journey from the ship to the valley, by night.",
       "jones-rees-1882": "Two ministers from Wales tell of their visit to the settlement.",

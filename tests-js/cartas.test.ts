@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import datosRaw from '../src/data/cartas.json';
-import { anosSinCarta, armar, cita, citaDe, cuando, diaCarta, enlaceParte, firma, leible, mismaFuente, personas, rotuloSerie, serieDe, type CartasDatos } from '../src/lib/cartas';
+import { anosSinCarta, armar, cita, citaDe, cuando, diaCarta, enlaceParte, firma, leible, mismaFuente, personas, rotuloSerie, serieDe, tramos, type CartasDatos } from '../src/lib/cartas';
 import { numeros } from '../src/lib/catalog';
 import { COLECCIONES, coleccion } from '../src/lib/colecciones';
 import { LOCALES, setLocale, t } from '../src/lib/i18n';
@@ -160,10 +160,18 @@ describe('src/data/cartas.json', () => {
 
   it('every clipping signed by someone of the series is one of their letters', () => {
     const dichos = new Set(personas().flatMap((p) => p.lista.flatMap((c) => c.partes.map((x) => x?.numero))));
-    const FIRMAS = /(hugh williams|w\. ?h\. williams|gutyn ebrill|t\. ?g\. ?prichard)/i;
+    const FIRMAS = /(hugh williams|w\. ?h\. williams|gutyn ebrill|t\. ?g\. ?prichard|sallwg)/i;
     const sueltas = numeros('recortes').filter((i) => i.cabecera === 'Y Drych' && !dichos.has(i.numero!)
-      && legibles(textoDe('recortes', i.numero!)).some((a) => FIRMAS.test(a.titulo) || FIRMAS.test(a.texto.at(-1)?.slice(-40) ?? '')));
+      && legibles(textoDe('recortes', i.numero!)).some((a) => FIRMAS.test(a.titulo) || (a.texto[0].length < 90 && FIRMAS.test(a.texto[0])) || FIRMAS.test(a.texto.at(-1)?.slice(-40) ?? '')));
     expect(sueltas.map((i) => i.numero)).toEqual([]);
+  });
+
+  it('the strip joins a stretch of 5 or more years without letters, and only that', () => {
+    const s = (l: number[]) => tramos(l).map((c) => (c.desde === c.hasta ? `${c.desde}` : `${c.desde}–${c.hasta}`));
+    expect(s([1900, 1902])).toEqual(['1900', '1901', '1902']);
+    expect(s([1900, 1905])).toEqual(['1900', '1901', '1902', '1903', '1904', '1905']);
+    expect(s([1900, 1906])).toEqual(['1900', '1901–1905', '1906']);
+    expect(s([1900])).toEqual(['1900']);
   });
 
   it('the quotation is found as soon as its letter can be read, in both languages', () => {

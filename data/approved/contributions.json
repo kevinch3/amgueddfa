@@ -2233,6 +2233,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "20eeeefb-82a2-4a2f-992b-9bb06a8a2c2c",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 2023,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa del Eisteddfod de Trevelin 2024, competencia 92 (archivo): https://amgueddfa.org/item/2b36b8738541/",
+      "lote": "b084006d-b667-4e97-b003-9dc50c173662",
+      "value": "Poesía ganadora: «Mientras te pienso», de Federico Barilá Jenkins."
+    },
+    "created_at": "2026-12-26T11:56:13.543126+00:00",
+    "reviewed_at": "2026-12-26T11:56:13.543126+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "215fc744-d681-4643-a890-3155b75ac87d",
     "type": "fact",
     "coleccion": "juventud",

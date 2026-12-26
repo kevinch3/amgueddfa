@@ -221,7 +221,16 @@ what has two possible readings stays `[ilegible]`. The issue page says the text 
 image shows what was printed; the letter-by-letter reading and every edit are kept in the store.
 Test: `tests/test_prensa_corregir.py`.
 
-Machine text is never printed (maintainer, 2026-12-09: it read as garbage). It stays in the file
+A paper whose page images the museum does not hold (Y Drych, from the National Library of Wales's
+site; maintainer, 2026-12-26) goes into «Recortes» as text alone, only its articles about the
+colony. `python3 -m scripts.prensa.corregir_ocr` repairs the machine reading kept as `original.txt`
+and translates it into Spanish. Code refuses a repair that changes a figure, brings in a name
+printed nowhere else or adds or drops words, and holds an article that stays too damaged. The page
+says of each text that a program made it and nobody has checked it (`corregido`, `traducido`), and
+links the original page; a person who checks one marks it `revisado`, and it is not touched again.
+Test: `tests/test_prensa_corregir_ocr.py`.
+
+Machine text as it came is never printed (maintainer, 2026-12-09: it read as garbage). It stays in the file
 for search and for the checker, but the issue page, its `.md` twin and the year cards show only
 `transcrito`/`revisado` articles (`legibles()` in `src/lib/prensa.ts`); a page still waiting is
 listed as «Página N: transcripción pendiente» and read in its image, and a search hit in machine

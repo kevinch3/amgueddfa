@@ -12,7 +12,7 @@ import { isPublic } from './visibilidad';
 
 export { diaDe, fechaCorta, fechaLarga, mesNombre } from './fechas-prensa';
 
-export const ESTADOS = ['ocr', 'transcrito', 'revisado'] as const;
+export const ESTADOS = ['ocr', 'corregido', 'traducido', 'transcrito', 'revisado'] as const;
 export type Estado = (typeof ESTADOS)[number];
 export const TIPOS_ARTICULO = ['noticia', 'aviso', 'lista', 'familia'] as const;
 export type TipoArticulo = (typeof TIPOS_ARTICULO)[number];
@@ -157,8 +157,9 @@ function titularLegible(titulo: string): boolean {
   return (s.match(/[\p{L}\p{N}]/gu)?.length ?? 0) >= s.length * 0.8;
 }
 
-/** Whether an article's text is shown: only a reading from the page image (transcribed or
- *  reviewed). The Library's automatic text stays in the file, for search and for the checker, but
+/** Whether an article's text is shown: a reading from the page image (transcribed or reviewed), or
+ *  the repaired machine reading of a paper whose pages we do not hold and its translation, which
+ *  say that nobody has checked them (maintainer, 2026-12-26). The Library's automatic text as it came stays in the file, for search and for the checker, but
  *  is never printed: until an issue is read again it is read in its page images. */
 export const legible = (a: Articulo): boolean => a.estado !== 'ocr';
 

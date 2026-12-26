@@ -159,7 +159,7 @@
    "parrafos": [
     "El capitán, George Pepperell, tenía 25 años. El médico, Thomas Greene, 21.",
     "Frente a Holyhead los agarró un temporal. Salió el bote salvavidas a rogarles que entraran al puerto, y el capitán no quiso. Después supieron por qué: llevaba mercadería sin declarar, para venderla en otros puertos.",
-    "En una carta escrita dos días después de desembarcar, un pasajero dijo que el capitán los había tratado como a perros."
+    "En una carta escrita dos días después de desembarcar, John Davies, de Mountain Ash, dijo que el capitán los había tratado como a perros."
    ],
    "fuentes": [
     {
@@ -304,6 +304,10 @@
      "url": "https://newspapers.library.wales/view/3147579/3147589"
     },
     {
+     "texto": "La misma carta en Baner ac Amserau Cymru, 24 de junio de 1874",
+     "url": "https://newspapers.library.wales/view/4291988/4292002"
+    },
+    {
      "texto": "Carta de D. S. Davies, 1874",
      "url": "https://www.peoplescollection.wales/items/617781"
     },
@@ -327,6 +331,10 @@
     {
      "texto": "Diario de Robert Owens, Baner ac Amserau Cymru, 25 de julio de 1874",
      "url": "https://newspapers.library.wales/view/4292109/4292116"
+    },
+    {
+     "texto": "Lista de pasajeros, Baner ac Amserau Cymru, 8 de julio de 1874",
+     "url": "https://newspapers.library.wales/view/4292040/4292054"
     },
     {
      "texto": "Abraham Matthews, 1894",
@@ -356,6 +364,81 @@
     {
      "texto": "Y Drafod, 10 de julio de 1914",
      "url": "/prensa/y-drafod/1914-07-10/#a30"
+    }
+   ]
+  },
+  {
+   "id": "maskelyne",
+   "nombre": "Maskelyne",
+   "anio": 1875,
+   "tipo": "vapor",
+   "largo": 106.8,
+   "dibujo": "vesta",
+   "ruta": "Liverpool a Buenos Aires",
+   "tiempo": null,
+   "gente": "49 galeses, casi todos de Aberaman y Cwmaman",
+   "fuentes": [
+    {
+     "texto": "Baner ac Amserau Cymru, 25 de septiembre de 1875 (en galés)",
+     "url": "https://newspapers.library.wales/view/4293696/4293703"
+    },
+    {
+     "texto": "Y Goleuad, 2 de octubre de 1875",
+     "url": "https://newspapers.library.wales/view/4493530/4493537"
+    },
+    {
+     "texto": "Tyne Built Ships",
+     "url": "https://www.tynebuiltships.co.uk/M-Ships/maskelyne1874.html"
+    }
+   ]
+  },
+  {
+   "id": "archimedes",
+   "nombre": "Archimedes",
+   "anio": 1875,
+   "tipo": "vapor",
+   "largo": 82.6,
+   "dibujo": "vesta",
+   "ruta": "Liverpool a Buenos Aires",
+   "tiempo": null,
+   "gente": "49 galeses, del valle de Rhondda, Dowlais y el norte",
+   "fuentes": [
+    {
+     "texto": "Baner ac Amserau Cymru, 25 de septiembre de 1875 (en galés)",
+     "url": "https://newspapers.library.wales/view/4293696/4293703"
+    },
+    {
+     "texto": "Y Goleuad, 2 de octubre de 1875",
+     "url": "https://newspapers.library.wales/view/4493530/4493537"
+    },
+    {
+     "texto": "Aberdeen Built Ships",
+     "url": "https://emuseum.aberdeencity.gov.uk/objects/100867/archimedes"
+    }
+   ]
+  },
+  {
+   "id": "olbers",
+   "nombre": "Olbers",
+   "anio": 1875,
+   "tipo": "vapor",
+   "largo": 96.4,
+   "dibujo": "vesta",
+   "ruta": "Liverpool a Buenos Aires",
+   "tiempo": null,
+   "gente": "50 galeses, casi todos de Aberdare y el valle de Rhondda",
+   "fuentes": [
+    {
+     "texto": "Baner ac Amserau Cymru, 25 de septiembre de 1875 (en galés)",
+     "url": "https://newspapers.library.wales/view/4293696/4293703"
+    },
+    {
+     "texto": "Y Goleuad, 2 de octubre de 1875",
+     "url": "https://newspapers.library.wales/view/4493530/4493537"
+    },
+    {
+     "texto": "Tyne Built Ships",
+     "url": "https://www.tynebuiltships.co.uk/O-Ships/olbers1870.html"
     }
    ]
   },
@@ -507,11 +590,15 @@
   {
    "id": "electric-spark",
    "nombre": "Electric Spark",
-   "nota": "Y Drafod contó en 1917 que habían llegado todos. Pero una carta escrita en Brasil a las pocas semanas cuenta la muerte de dos mujeres. El recorrido dibujado es aproximado.",
+   "nota": "Y Drafod contó en 1917 que habían llegado todos. Pero una carta escrita en Brasil a las pocas semanas cuenta la muerte de dos mujeres, sin dar sus nombres. Una pudo ser la esposa de Zechariah Jones: otra carta, de 1889, dice que murió poco después del naufragio. El recorrido dibujado es aproximado.",
    "fuentes": [
     {
      "texto": "Carta de D. S. Davies, Y Dydd, 3 de julio de 1874 (en galés)",
      "url": "https://newspapers.library.wales/view/3147579/3147589"
+    },
+    {
+     "texto": "La misma carta en Baner ac Amserau Cymru, 24 de junio de 1874",
+     "url": "https://newspapers.library.wales/view/4291988/4292002"
     },
     {
      "texto": "Carta de D. S. Davies, 1874",
@@ -528,6 +615,10 @@
     {
      "texto": "Lewis Jones, 1898",
      "url": "https://cy.wikisource.org/wiki/Cymru_Newydd,_Hanes_Y_Wladva_Gymreig_(testun_cyfansawdd)"
+    },
+    {
+     "texto": "Carta de Gutyn Ebrill, Y Drych, 28 de noviembre de 1889",
+     "url": "https://newspapers.library.wales/view/3539784/3539787"
     }
    ],
    "pasos": [
@@ -591,6 +682,101 @@
    ]
   },
   {
+   "id": "hipparchus",
+   "nombre": "Hipparchus",
+   "nota": "Lo contó Robert Owens en un diario que mandó a sus tíos. El recorrido dibujado es aproximado.",
+   "fuentes": [
+    {
+     "texto": "Diario de Robert Owens, Baner ac Amserau Cymru, 25 de julio de 1874 (en galés)",
+     "url": "https://newspapers.library.wales/view/4292109/4292116"
+    },
+    {
+     "texto": "Lista de pasajeros, Baner ac Amserau Cymru, 8 de julio de 1874",
+     "url": "https://newspapers.library.wales/view/4292040/4292054"
+    },
+    {
+     "texto": "Carta de M. D. Jones, Baner ac Amserau Cymru, 12 de agosto de 1874",
+     "url": "https://newspapers.library.wales/view/4292170/4292183"
+    }
+   ],
+   "pasos": [
+    {
+     "lat": 53.4,
+     "lon": -3.2,
+     "cuando": "20 de abril de 1874",
+     "titulo": "Salen de Liverpool",
+     "texto": "Zarpan a las doce y media, con lindo tiempo. Al otro día ya hay varios descompuestos. En el barco comen 226 personas."
+    },
+    {
+     "lat": 38.6,
+     "lon": -9.4,
+     "cuando": "24 y 25 de abril",
+     "titulo": "Lisboa",
+     "texto": "Cargan vino, aceite, papas, higos y naranjas. Suben 105 portugueses que van a Río de Janeiro."
+    },
+    {
+     "lat": 32.7,
+     "lon": -16.9,
+     "cuando": "27 de abril",
+     "titulo": "Temporal cerca de Madeira",
+     "texto": "Pasan la isla al mediodía. A la tarde el mar se pone bravo, y el temporal dura tres horas."
+    },
+    {
+     "lat": 0,
+     "lon": -29.5,
+     "cuando": "6 de mayo",
+     "titulo": "Cruzan el ecuador",
+     "texto": "Lo pasan a las nueve de la mañana. Esos días ven peces voladores. Los domingos predican los pastores que van a la colonia."
+    },
+    {
+     "lat": -23,
+     "lon": -43.1,
+     "cuando": "12 al 15 de mayo",
+     "titulo": "Río de Janeiro",
+     "texto": "Owens dice que es casi el puerto más lindo del mundo. También ve a muchos esclavos trabajando, y le da pena."
+    },
+    {
+     "lat": -35,
+     "lon": -56.2,
+     "cuando": "21 al 27 de mayo",
+     "titulo": "Una semana sin poder bajar",
+     "texto": "En Montevideo no los dejan bajar a tierra, porque en Río hay peste. Los que descargan el correo no quieren tocar las cartas sin mojarlas antes."
+    },
+    {
+     "lat": -35.1,
+     "lon": -57.8,
+     "cuando": "28 de mayo",
+     "titulo": "Buenos Aires",
+     "texto": "Los alojan en una casa enorme, con comida y sin pagar. Ahí se enteran de que el Electric Spark se perdió, y esperan a su gente."
+    },
+    {
+     "lat": -43.3,
+     "lon": -65,
+     "cuando": "Mediados de 1874",
+     "titulo": "Al Chubut, en dos barcos",
+     "texto": "Los dos grupos salen juntos para la colonia. Veinticinco personas van en el Irene, con el equipaje. Los demás viajan en un barco del Gobierno."
+    }
+   ],
+   "por": [
+    [
+     46,
+     -8
+    ],
+    [
+     15,
+     -25
+    ],
+    [
+     -12,
+     -35
+    ],
+    [
+     -39,
+     -59
+    ]
+   ]
+  },
+  {
    "id": "luzerne",
    "nombre": "Luzerne",
    "nota": "Lo contó el capitán, William J. Rogers, en una carta. El recorrido dibujado es aproximado.",
@@ -621,7 +807,7 @@
      "lon": -60,
      "cuando": "Septiembre y octubre",
      "titulo": "Viento de más y de menos",
-     "texto": "Una tormenta les rompe las velas. Después pasan muchos días sin viento, y empiezan a faltar el agua y la comida."
+     "texto": "Un día sacan las velas para que el viento no las destroce. Otros días no sopla nada. Pasan así dos meses, y empiezan a faltar el agua y la comida."
     },
     {
      "lat": -5.1,
@@ -642,7 +828,7 @@
      "lon": -65,
      "cuando": "25 de diciembre de 1875",
      "titulo": "Navidad frente al Chubut",
-     "texto": "Llegan después de 117 días, todos sanos, y desembarcan al día siguiente. Lewis Jones cuenta que de comida solo les quedaba almidón."
+     "texto": "Llegan después de 117 días, todos sanos, y desembarcan al día siguiente, a las nueve de la mañana. Lewis Jones cuenta que de comida solo les quedaba almidón."
     }
    ],
    "por": [
@@ -885,6 +1071,10 @@
   [
    "Luzerne",
    "las medidas, una imagen y cuántos venían"
+  ],
+  [
+   "Maskelyne, Archimedes y Olbers",
+   "cuánto tardaron, y en qué barcos siguió la gente hasta el Chubut"
   ],
   [
    "Vesta",

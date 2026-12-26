@@ -1,0 +1,334 @@
+{
+ "listas": [
+  {
+   "id": "hipparchus",
+   "titulo": "En el Hipparchus, 1874",
+   "parrafos": [
+    "Salieron de Liverpool el 20 de abril y llegaron a Buenos Aires el 28 de mayo. Un diario de Buenos Aires publicó estos 54 nombres al día siguiente.",
+    "No todos venían a la colonia: el mismo artículo lo aclara, pero no dice quiénes."
+   ],
+   "fuentes": [
+    {
+     "texto": "Lista de pasajeros, Baner ac Amserau Cymru, 8 de julio de 1874",
+     "url": "https://newspapers.library.wales/view/4292040/4292054"
+    }
+   ],
+   "nota": "Los nombres están como se publicaron, en inglés y en el mismo orden. Los agrupamos por apellido, sin saber si eran familia. «Egris» es Egryn Evans.",
+   "grupos": [
+    {
+     "apellido": "Campion",
+     "nombres": [
+      "Miss Campion"
+     ]
+    },
+    {
+     "apellido": "Whittle",
+     "nombres": [
+      "Mr. Whittle"
+     ]
+    },
+    {
+     "apellido": "Tomkinson",
+     "nombres": [
+      "C. Tomkinson"
+     ]
+    },
+    {
+     "apellido": "Salvanach",
+     "nombres": [
+      "Dr. J. Salvanach"
+     ]
+    },
+    {
+     "apellido": "Benyon",
+     "nombres": [
+      "Thomas M. Benyon"
+     ]
+    },
+    {
+     "apellido": "Mathews",
+     "nombres": [
+      "Rev. Abraham Mathews"
+     ]
+    },
+    {
+     "apellido": "Owens",
+     "nombres": [
+      "Edward Owens"
+     ]
+    },
+    {
+     "apellido": "Jones",
+     "nombres": [
+      "Edward Jones",
+      "Elizabeth Jones",
+      "Miss E. Jones",
+      "William Jones",
+      "John Jones"
+     ]
+    },
+    {
+     "apellido": "Lloyd Jones",
+     "nombres": [
+      "Rev. David Lloyd Jones",
+      "Mrs. D. L. Jones",
+      "Arthur Jones",
+      "David Jones",
+      "Lily Jones",
+      "Luther Jones",
+      "Mary Jones"
+     ]
+    },
+    {
+     "apellido": "Evans",
+     "nombres": [
+      "Rev. J. Evans",
+      "Mrs. Evans",
+      "Miss Evans",
+      "Gildas Evans",
+      "Egris Evans"
+     ]
+    },
+    {
+     "apellido": "Jones",
+     "nombres": [
+      "John Jones",
+      "Mrs. Jones",
+      "John Jones",
+      "Mary Jones"
+     ]
+    },
+    {
+     "apellido": "Parry",
+     "nombres": [
+      "Mr. W. Parry",
+      "Mrs. W. Parry",
+      "John Parry",
+      "Margaret Parry",
+      "William Parry"
+     ]
+    },
+    {
+     "apellido": "Jones",
+     "nombres": [
+      "John Thomas Jones",
+      "James Jones"
+     ]
+    },
+    {
+     "apellido": "Evans",
+     "nombres": [
+      "Lewis Evans",
+      "Mary Evans",
+      "un bebé"
+     ]
+    },
+    {
+     "apellido": "Hudies",
+     "nombres": [
+      "H. Jones Hudies"
+     ]
+    },
+    {
+     "apellido": "Morgan",
+     "nombres": [
+      "Evan Morgan"
+     ]
+    },
+    {
+     "apellido": "Thomas",
+     "nombres": [
+      "William Thomas"
+     ]
+    },
+    {
+     "apellido": "Williams",
+     "nombres": [
+      "Griffith Williams",
+      "John Williams"
+     ]
+    },
+    {
+     "apellido": "Owens",
+     "nombres": [
+      "Robert Owens"
+     ]
+    },
+    {
+     "apellido": "James",
+     "nombres": [
+      "Mr. Thomas James",
+      "Mrs. Thomas James",
+      "Jane James",
+      "un bebé"
+     ]
+    },
+    {
+     "apellido": "Thomas",
+     "nombres": [
+      "David Thomas",
+      "Mrs. Mary Thomas",
+      "Hannah Thomas",
+      "Margaret Thomas",
+      "Thomas Thomas"
+     ]
+    },
+    {
+     "apellido": "Mendes Simoes",
+     "nombres": [
+      "Maria Mendes Simoes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cynon",
+   "titulo": "Del valle de Cynon, 1875",
+   "parrafos": [
+    "Eran vecinos de Cwmaman, Aberaman y Aberdare, en el sur de Gales. Salieron de su casa el lunes 30 de agosto.",
+    "El diario no dice en qué barco cruzaron. Pudo ser el Maskelyne, que zarpó el viernes de esa semana con 49 personas, casi todas de esos pueblos."
+   ],
+   "fuentes": [
+    {
+     "texto": "Y Drych, 30 de septiembre de 1875 (en galés)",
+     "url": "https://newspapers.library.wales/view/3534831/3534839"
+    }
+   ],
+   "nota": "El diario dice que eran 44, pero da 43 nombres. La dirección es la que tenían al salir.",
+   "grupos": [
+    {
+     "apellido": "Griffiths",
+     "lugar": "25 Incline Row, Cwmaman",
+     "nombres": [
+      "W. Griffiths",
+      "Mary Griffiths",
+      "Thomas Griffiths"
+     ]
+    },
+    {
+     "apellido": "Evans",
+     "lugar": "1 Aman Street",
+     "nombres": [
+      "Daniel Evans"
+     ]
+    },
+    {
+     "apellido": "Jones",
+     "lugar": "24 Fforchaman Road",
+     "nombres": [
+      "Philip Jones",
+      "Ann Jones",
+      "Morgan Jones",
+      "Margaret Jones"
+     ]
+    },
+    {
+     "apellido": "Rees",
+     "lugar": "38 Fforchaman Road",
+     "nombres": [
+      "John Rees",
+      "Hannah Rees",
+      "D. Rees",
+      "Benj. Rees",
+      "Margaret Rees"
+     ]
+    },
+    {
+     "apellido": "Rees",
+     "lugar": "54 Fforchaman Road",
+     "nombres": [
+      "Thomas Rees",
+      "John Rees",
+      "Mary Rees",
+      "J. P. Rees"
+     ]
+    },
+    {
+     "apellido": "Watkin",
+     "lugar": "5 Market Street, Aberdare",
+     "nombres": [
+      "W. W. Watkin"
+     ]
+    },
+    {
+     "apellido": "Jones",
+     "lugar": "Railway Row, Cwmaman",
+     "nombres": [
+      "Thos. Jones",
+      "Mary Jones",
+      "Gwenllian Jones",
+      "Caroline Jones",
+      "Morgan Jones",
+      "Mary Jones",
+      "Llewelyn Jones",
+      "Thos. Jones",
+      "Margaret Jones",
+      "John Jones",
+      "Philip Jones"
+     ]
+    },
+    {
+     "apellido": "Thomas",
+     "lugar": "4 Ynyslwyd Terrace",
+     "nombres": [
+      "Rees Thomas",
+      "Sarah Thomas"
+     ]
+    },
+    {
+     "apellido": "Edwards",
+     "nombres": [
+      "Evan Edwards",
+      "Mary Ann Edwards",
+      "Cecilia Edwards"
+     ]
+    },
+    {
+     "apellido": "Powell",
+     "lugar": "24 Regent Street",
+     "nombres": [
+      "Morgan Powell"
+     ]
+    },
+    {
+     "apellido": "Harris",
+     "lugar": "2 Gambling Place",
+     "nombres": [
+      "James Harris"
+     ]
+    },
+    {
+     "apellido": "Jones",
+     "lugar": "Gwawr Street",
+     "nombres": [
+      "W. Jones",
+      "Ada Jones"
+     ]
+    },
+    {
+     "apellido": "Hughes",
+     "lugar": "25 David Street",
+     "nombres": [
+      "Cynfelyn Hughes"
+     ]
+    },
+    {
+     "apellido": "Nicholl",
+     "lugar": "13 Kiln Street",
+     "nombres": [
+      "John Nicholl",
+      "Letitia Nicholl",
+      "Richard Nicholl"
+     ]
+    },
+    {
+     "apellido": "Evans",
+     "lugar": "Bury Street, Aberaman",
+     "nombres": [
+      "Thomas Evans"
+     ]
+    }
+   ]
+  }
+ ]
+}

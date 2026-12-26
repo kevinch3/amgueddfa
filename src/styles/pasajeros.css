@@ -1,0 +1,31 @@
+/* The two passengers pages of Barcos. */
+.pasajeros .lead { max-width: var(--measure); }
+.pasajeros > section { margin-top: 2.75rem; }
+.pasajeros .buscar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 1.5rem 0 1rem; }
+.pasajeros .buscar label { flex: 1 0 100%; font: 600 1.15rem/1.3 var(--sans); }
+.pasajeros .buscar input { flex: 0 1 28rem; min-width: 0; min-height: 3.25rem; font: 1.25rem/1.2 var(--sans); color: var(--ink); background: var(--paper-hi); border: 2px solid var(--edge); border-radius: 4px; padding: 0.4rem 0.9rem; }
+.pasajeros .buscar input:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; border-color: var(--ink); }
+.pasajeros .buscar span { font: 1.05rem/1.4 var(--sans); }
+.familias, .familias ul, .esperaban { list-style: none; margin: 0; padding: 0; }
+.familias > li { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 0.35rem 1.75rem; border-top: 1px solid var(--rule); padding-block: 1rem; }
+.familias > li[hidden] { display: none; }
+.casa :is(h2, h3) { margin: 0; font-size: 1.45rem; line-height: 1.2; }
+.casa p { margin: 0.1rem 0 0; font: 1rem/1.4 var(--sans); color: var(--ink-soft); }
+.pasajeros [data-persona] { max-width: 44rem; padding: 0.15rem 0 0.15rem 0.75rem; border-left: 4px solid transparent; }
+.pasajeros [data-persona] + [data-persona] { margin-top: 0.7rem; }
+.pasajeros section [data-persona] + [data-persona]:not(.esperaban > *) { margin-top: 0.2rem; }
+.pasajeros [data-persona][data-hallada] { border-left-color: var(--highlight); }
+.pasajeros [data-persona] p { margin: 0.1rem 0; }
+.pasajeros .quien { font-size: 1.15rem; }
+.pasajeros .de-donde { font: 0.95rem/1.45 var(--sans); color: var(--ink-soft); }
+.familias .de-donde a, .esperaban .de-donde a { color: inherit; }
+.familias > li > div > .de-donde { margin: 0.4rem 0 0 0.95rem; max-width: 42rem; }
+.pasajeros figure { margin: 1rem 0; max-width: 60rem; }
+.pasajeros figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+.pasajeros figcaption { margin-top: 0.5rem; max-width: var(--measure); }
+.pasajeros summary { font: 600 1.05rem/2.75rem var(--sans); cursor: pointer; }
+.nombres { columns: 17rem; column-gap: 2rem; padding-left: 2.25rem; }
+.nombres li { break-inside: avoid; }
+.pasajeros .barcos-fuente { font: 0.95rem/1.45 var(--sans); color: var(--ink-soft); overflow-wrap: anywhere; }
+.pasajeros .barcos-fuente a { color: inherit; }
+@media (max-width: 760px) { .familias > li { grid-template-columns: minmax(0, 1fr); } }

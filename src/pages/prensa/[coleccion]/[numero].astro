@@ -5,6 +5,7 @@
 import Base from '../../../layouts/Base.astro';
 import ListenBar from '../../../components/ListenBar.astro';
 import ListenButton from '../../../components/ListenButton.astro';
+import { cuando, enlaceParte, personas, rotuloSerie, serieDe, type Paso } from '../../../lib/cartas';
 import { numeros, pageUrls, thumbUrl } from '../../../lib/catalog';
 import { coleccion as coleccionDe } from '../../../lib/colecciones';
 import { copiarEnlaceHtml } from '../../../lib/copiar-enlace';
@@ -37,6 +38,15 @@ const pendientes = paginasPendientes(texto);
 const pages = pageUrls(item);
 const { antes, despues } = vecinos(col.id, numero);
 const lang = (l: string) => contentLang(l);
+// A letter of «Cartas de la colonia»: its place in the series over the text, the ones before and after under it.
+const serie = serieDe(personas(), col.id, numero).map((s) => ({
+  rotulo: rotuloSerie(s),
+  href: `${url('prensa/cartas/')}#${s.carta.id}`,
+  pasos: ([['antes', s.antes], ['despues', s.despues]] as [string, Paso | null][]).flatMap(([lado, p]) => (p ? [{
+    lado, href: enlaceParte(p.parte), dia: cuando(p.carta),
+    rotulo: t(`cartas.${p.tipo === 'parte' ? 'parte_' : ''}${lado === 'antes' ? 'anterior' : 'siguiente'}`),
+  }] : [])),
+}));
 // An article the source left unnamed is called by its kind, in the page's language.
 const sin = (a: Articulo) => sinTitulo(a.titulo);
 const nombreDe = (a: Articulo) => (sin(a) ? (a.tipo === 'noticia' ? t('prensa.sin_titulo') : t(`prensa.tipo.${a.tipo}`)) : titular(a.titulo));
@@ -112,6 +122,7 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
         <div class="restricted"><h2>{t('item.restringido')}</h2><p>{t('prensa.restringido_ayuda')}</p></div>
       ) : articulos.length === 0 ? <p>{t(pendientes.length || (!texto && item.pages > 0) ? 'prensa.en_curso' : 'prensa.sin_texto')}</p> : (
         <>
+          {serie.map((s) => <p class="np-serie"><a href={s.href}>{s.rotulo}</a></p>)}
           <h2 id="indice">{t('prensa.en_este_numero')}</h2>
           <ol class="np-indice">
             {articulos.filter((a) => a.tipo !== 'aviso').map((a) => (
@@ -139,6 +150,11 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
                 <a href={`${url('contacto/')}?pagina=${encodeURIComponent(`${url(`${col.id}/${numero}/`, 'es')}#a${a.n}`)}`}>{t('prensa.error')}</a>
               </p>
             </article>
+          ))}
+          {serie.map((s) => s.pasos.length > 0 && (
+            <nav class="np-pasos" aria-label={s.rotulo}>
+              {s.pasos.map((p) => <a class={`np-${p.lado}`} href={p.href} rel={p.lado === 'antes' ? 'prev' : 'next'}><span>{p.rotulo}</span><strong>{p.dia}</strong></a>)}
+            </nav>
           ))}
         </>
       )}
@@ -180,6 +196,13 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
   .np-paginas figcaption { text-align: center; padding: 0.25rem; }
   .np-botones { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; margin: 0.6rem 0 0; }
   .np-texto { flex: 999 1 24rem; min-width: 0; max-width: var(--measure); }
+  .np-serie { margin: 0 0 1rem; border-left: 4px solid var(--highlight); padding-left: 0.8rem; }
+  .np-serie a { display: inline-flex; align-items: center; min-height: 2.75rem; font: 600 1.05rem/1.3 var(--sans); }
+  .np-pasos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 0.75rem; margin: 1.25rem 0 0; font: 1rem/1.35 var(--sans); }
+  .np-pasos a { display: block; min-height: 2.75rem; padding: 0.75rem 0.9rem; border: 1px solid var(--edge); border-radius: 4px; background: var(--paper-hi); text-decoration: none; }
+  .np-pasos a:hover strong { text-decoration: underline; }
+  .np-pasos span { display: block; color: var(--ink-soft); }
+  .np-despues { text-align: right; }
   .np-indice { margin: 0 0 1rem; padding-left: 1.4rem; line-height: 1.5; }
   .np-articulo { border-top: 1px solid var(--rule); padding: 1.3rem 0 0.4rem; scroll-margin-top: 1rem; }
   .np-articulo h3 { font-size: 1.4rem; margin-bottom: 0.4rem; }

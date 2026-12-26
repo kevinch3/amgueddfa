@@ -1,0 +1,196 @@
+---
+// «Cartas de la colonia»: the letters the Welsh papers printed, person by person or year by year.
+// Everything is in the HTML (all the letters, the strip as links); scripts/cartas.ts only shortens a long
+// list and reorders it. What can be read is worked out in lib/cartas.ts; the letters stay in Recortes.
+import Base from '../../layouts/Base.astro';
+import { anosSinCarta, cita as citaEn, cuando, diaCarta, enlaceParte, firma, leible, personas } from '../../lib/cartas';
+import { contentLang, formatList, locale, t } from '../../lib/i18n';
+import { rootUrl, url } from '../../lib/paths';
+import { absUrl, breadcrumbJsonLd, ldGraph } from '../../lib/seo';
+
+/** Letters of one person shown before «Ver las N cartas». */
+const PRIMERAS = 6;
+/** Each person's colour, on the strip and over their letters: a help, never the only sign (every sheet says its name). */
+const COLORES: Record<string, string> = { 'w-hugh-williams': 'var(--highlight)', 'john-jones': 'var(--accent)', 'gutyn-ebrill': 'var(--gold)', 't-g-prichard': 'var(--valance)' };
+const color = (id: string) => `--c:${COLORES[id] ?? '#8c7fa3'}`;
+
+const gente = personas().map((p) => ({ ...p, titulo: p.nombre ?? t('cartas.de_paso'), bio: t(`cartas.personas.${p.id}`), leibles: p.lista.filter(leible).length }));
+const cartas = gente.flatMap((p) => p.lista).sort((a, b) => diaCarta(a).localeCompare(diaCarta(b)));
+const orden = new Map(cartas.map((c, k) => [c.id, k]));
+const [desde, hasta] = [cartas[0].ano, cartas[cartas.length - 1].ano];
+const anos = Array.from({ length: hasta - desde + 1 }, (_, k) => desde + k).map((y) => ({ y, cartas: cartas.filter((c) => c.ano === y) }));
+const cuantas = (n: number) => (n === 1 ? t('cartas.una_carta') : t('cartas.n_cartas', { n }));
+const cita = citaEn(locale() === 'cy' ? 'cy' : 'es');
+const aqui = url('prensa/cartas/');
+const title = t('cartas.titulo');
+const jsonLd = ldGraph(
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url: absUrl(aqui), description: t('cartas.lema'), isAccessibleForFree: true },
+  breadcrumbJsonLd([{ name: t('prensa.titulo'), url: absUrl(url('prensa/')) }, { name: title }]),
+);
+---
+<Base title={title} description={t('cartas.lema')} jsonLd={jsonLd} current="prensa" searchable>
+  <nav class="crumbs" aria-label={t('comun.miga')}>
+    <ol>
+      <li><a href={rootUrl()}>{t('sitio.nombre')}</a></li>
+      <li><a href={url('prensa/')}>{t('prensa.titulo')}</a></li>
+      <li aria-current="page">{title}</li>
+    </ol>
+  </nav>
+  <div class="cartas" data-cartas>
+    <header class="cover">
+      <h1 class="cartel">{title}</h1>
+      <p class="lead measure">{t('cartas.lema')}</p>
+      <p class="muted">{t('cartas.cuenta', { total: cartas.length, desde, hasta, n: cartas.filter(leible).length })}</p>
+    </header>
+
+    <nav class="ct-tira" aria-labelledby="ct-tira-t">
+      <h2 id="ct-tira-t">{t('cartas.tira_titulo')}</h2>
+      <p>{t('cartas.tira_ayuda')}</p>
+      <ol class="ct-anios">
+        {anos.map(({ y, cartas: suyas }) => (
+          <li aria-hidden={suyas.length ? undefined : 'true'}>
+            {suyas.map((c) => {
+              const nombre = `${firma(c)}, ${cuando(c)}${leible(c) ? '' : `, ${t('cartas.en_preparacion')}`}`;
+              return <a class:list={['ct-hoja', !leible(c) && 'ct-falta']} href={`#${c.id}`} style={color(c.persona.id)} title={nombre} aria-label={nombre}></a>;
+            })}
+            <span class:list={['ct-ano', !suyas.length && 'ct-nada']}>{y}</span>
+          </li>
+        ))}
+      </ol>
+      <ul class="ct-clave">
+        {gente.map((p) => <li><a href={`#${p.id}`} data-persona style={color(p.id)}><i aria-hidden="true"></i>{p.titulo}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="ct-avisos">
+      <p>{t('cartas.traduccion')}</p>
+      <p>{t('cartas.epoca')}</p>
+    </div>
+
+    <div class="ct-modo" role="group" aria-label={t('cartas.ordenar')}>
+      <button type="button" data-ver="persona" aria-pressed="true">{t('cartas.por_persona')}</button>
+      <button type="button" data-ver="ano" aria-pressed="false">{t('cartas.por_ano')}</button>
+    </div>
+
+    <ol class="ct-lista ct-por-ano" data-por-ano></ol>
+    {gente.map((p) => (
+      <section class="ct-quien" id={p.id} aria-labelledby={`${p.id}-t`} style={color(p.id)}>
+        <div>
+          <h2 id={`${p.id}-t`}>{p.titulo}</h2>
+          <p>{p.bio}</p>
+          {p.anual && anosSinCarta(p).length > 0 && <p>{t('cartas.faltan', { anos: formatList(anosSinCarta(p).map(String)) })}</p>}
+          <p class="ct-f">{cuantas(p.lista.length)} · {p.leibles ? t('cartas.para_leer', { n: p.leibles }) : t('cartas.en_preparacion')}</p>
+        </div>
+        <div>
+          <ol class="ct-lista">
+            {p.lista.map((c, k) => (
+              <li id={c.id} data-orden={orden.get(c.id)} data-resto={k >= PRIMERAS ? '' : undefined} tabindex="-1">
+                <strong class="ct-y">{c.ano}</strong>
+                <div>
+                  {/* Who wrote it: always for those who wrote once; for the others only in the list by year. */}
+                  <p class:list={['ct-firma', !c.autor && 'ct-solo-ano']}>{firma(c)}</p>
+                  <p>{t(`cartas.resumen.${c.id}`)}</p>
+                  <p class="ct-f">{cuando(c)}</p>
+                  {!leible(c) ? <p class="ct-f ct-prep">{t('cartas.en_preparacion')}</p> : (
+                    <p class="ct-leer">
+                      {c.partes.map((x, i) => x && (
+                        <a href={enlaceParte(x)}>{c.partes.length > 1 ? t('cartas.leer_parte', { n: i + 1 }) : t('cartas.leer')}<span class="sr-only">: {firma(c)}, {cuando(c)}</span></a>
+                      ))}
+                    </p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+          {p.lista.length > PRIMERAS && <button type="button" class="btn btn-quiet ct-mas" data-mas>{t('cartas.ver_todas', { n: p.lista.length })}</button>}
+        </div>
+      </section>
+    ))}
+
+    {cita && (
+      <figure class="ct-cita">
+        <blockquote lang={contentLang(cita.lang)}><p>«{cita.texto}»</p></blockquote>
+        <figcaption>{t('cartas.cita_pie')}{cita.traducida && <> {t('prensa.estado.traducido')}{t('comun.punto')}</>} <a href={enlaceParte(cita.parte)}>{t('cartas.leer')}</a></figcaption>
+      </figure>
+    )}
+
+    <section class="ct-familias" aria-labelledby="ct-familias-t">
+      <div>
+        <h2 id="ct-familias-t">{t('cartas.familias_titulo')}</h2>
+        <p>{t('cartas.familias_texto')}</p>
+      </div>
+      <a class="btn" href={`${url('contacto/')}?pagina=${encodeURIComponent(url('prensa/cartas/', 'es'))}`}>{t('prensa.linea.escribinos')}</a>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import '../../scripts/cartas.ts';
+</script>
+
+<style>
+  .cartas h2 { margin: 0 0 0.4rem; }
+  .ct-f { font: 1rem/1.4 var(--sans); color: var(--ink-soft); }
+
+  .ct-f::first-letter { text-transform: uppercase; }
+
+  /* The strip: a cell per year, wide enough for a finger; on a narrow screen it runs over several rows. */
+  .ct-tira { background: var(--paper-hi); border: 1px solid var(--rule); border-top: 3px solid var(--valance); padding: 1.1rem 1rem 0.75rem; margin: 0 0 1.5rem; }
+  .ct-tira > p { margin: 0 0 1rem; max-width: var(--measure); }
+  .ct-anios { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr)); gap: 0.75rem 0.1rem; }
+  .ct-anios li { display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; margin: 0; }
+  .ct-hoja { display: grid; place-items: center; height: 2.75rem; }
+  .ct-hoja::before {
+    content: ''; width: 1.9rem; height: 2.4rem; border: 1.5px solid var(--ink);
+    background: linear-gradient(var(--c), var(--c)) 0 0 / 100% 0.65rem no-repeat, repeating-linear-gradient(var(--paper-hi) 0 4px, var(--rule) 4px 5px);
+  }
+  .ct-falta::before { border-style: dashed; background: linear-gradient(var(--c), var(--c)) 0 0 / 100% 0.65rem no-repeat, var(--paper-hi); }
+  .ct-hoja:hover::before { outline: 2px solid var(--ink); }
+  .ct-ano { border-top: 2px solid var(--ink); padding-top: 0.25rem; margin-top: 0.25rem; text-align: center; font: 0.95rem/1.3 var(--sans); }
+  .ct-nada { color: var(--ink-soft); }
+  .ct-clave { list-style: none; display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: 0.75rem 0 0; padding: 0; font: 1rem/1.3 var(--sans); }
+  .ct-clave li { margin: 0; }
+  .ct-clave a { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; }
+  .ct-clave i { flex: none; width: 0.95rem; height: 0.95rem; background: var(--c); border: 1.5px solid var(--ink); }
+
+  .ct-avisos { border-left: 4px solid var(--gold); padding: 0.1rem 0 0.1rem 1rem; margin: 0 0 1.5rem; max-width: 46rem; }
+  .ct-avisos p { margin: 0.35rem 0; }
+
+  /* Without the script there is nothing to switch or to unfold: every letter shows, person by person. */
+  .ct-modo, .ct-mas, .ct-por-ano { display: none; }
+  .cartas[data-modo] .ct-modo { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.25rem; }
+  .ct-modo button { min-height: 3rem; padding: 0.5rem 1.25rem; font: 600 1.05rem/1.2 var(--sans); color: var(--ink); background: var(--paper-hi); border: 1px solid var(--edge); border-radius: 4px; cursor: pointer; }
+  .ct-modo button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--highlight-ink); }
+  @media screen { .ct-quien[data-corta] [data-resto] { display: none; } } /* on paper, all of them */
+  .ct-quien[data-corta] .ct-mas { display: inline-flex; margin-top: 1rem; }
+  .cartas[data-modo='ano'] .ct-por-ano { display: block; }
+  .cartas[data-modo='ano'] .ct-quien { display: none; }
+  .ct-quien .ct-solo-ano { display: none; }
+
+  .ct-quien { border-top: 4px solid var(--c); padding: 1.1rem 0 2rem; display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; scroll-margin-top: 1rem; }
+  /* Side by side while both fit at the reader's own text size; else one under the other. */
+  .ct-quien > div { flex: 1 1 15rem; min-width: 0; }
+  .ct-quien > div + div { flex: 4 1 26rem; }
+  .ct-quien > div > p { margin: 0 0 0.6rem; }
+  .ct-lista { list-style: none; margin: 0; padding: 0; }
+  .ct-por-ano { border-top: 4px solid var(--ink); padding: 0.4rem 0 2rem; max-width: 46rem; }
+  .ct-lista li { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: 0 1rem; padding: 0.75rem 0.5rem; margin: 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 1rem; }
+  .ct-lista li:target { background: color-mix(in srgb, var(--gold) 22%, var(--paper-hi)); outline: 2px solid var(--gold-ink); }
+  .ct-lista p { margin: 0; }
+  .ct-y { font-size: 1.45rem; line-height: 1.2; font-variant-numeric: lining-nums; }
+  .ct-firma { font-weight: 600; }
+  .ct-lista .ct-prep { padding: 0.4rem 0; font-style: italic; }
+  .ct-leer { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+  .ct-leer a { display: inline-flex; align-items: center; min-height: 2.75rem; font: 600 1.05rem/1.2 var(--sans); color: var(--highlight); }
+
+  .ct-cita { background: var(--accent); color: var(--highlight-ink); margin: 0.5rem 0 0; padding: clamp(1.25rem, 4vw, 2.25rem); }
+  .ct-cita blockquote { margin: 0; font-size: 1.4rem; line-height: 1.4; max-width: 46rem; }
+  .ct-cita figcaption { font: 1.05rem/1.5 var(--sans); }
+  .ct-cita a { display: inline-flex; align-items: center; min-height: 2.75rem; color: inherit; }
+  .ct-cita a:focus-visible { outline-color: currentColor; }
+
+  .ct-familias { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.25rem; align-items: center; padding: 2.25rem 0 0; }
+  .ct-familias p { margin: 0; max-width: var(--measure); }
+  @media (forced-colors: active) { .ct-hoja::before, .ct-clave i { forced-color-adjust: none; border-color: CanvasText; } }
+  @media print { .ct-tira, .ct-modo, .ct-familias, .ct-quien .ct-mas { display: none !important; } }
+</style>

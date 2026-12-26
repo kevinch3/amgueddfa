@@ -30,3 +30,10 @@ export function mesNombre(month: number, locales: string[], short = false): stri
   const s = new Date(Date.UTC(2001, month - 1, 1)).toLocaleDateString(locales, { month: short ? 'short' : 'long', timeZone: 'UTC' }).replace(/\.$/, '');
   return short ? s : s.charAt(0).toLocaleUpperCase(locales) + s.slice(1);
 }
+
+/** "12 de abril de 1881": the day a letter was written; "junio de 1883" or "1889" when the day or month is unknown. */
+export function fechaCarta(dia: string, locales: string[]): string {
+  const d = diaDe(dia);
+  if (d.month === 0 || d.day === 0) return fechaLarga(dia, locales);
+  return new Date(Date.UTC(d.year, d.month - 1, d.day)).toLocaleDateString(locales, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+}

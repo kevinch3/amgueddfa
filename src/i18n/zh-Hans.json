@@ -1472,6 +1472,9 @@
         "primer-numero": "创刊号",
         "funda-evan-thomas": "埃万·托马斯创办",
         "retoma-donald-thomas": "唐纳德·托马斯复刊"
+      },
+      "notas": {
+        "y-drafod-1894": "1894年6月的一封信说，Y Drafod已经停刊。我们不知道它何时复刊：到1896年10月，它已重新出版。"
       }
     },
     "tabla": "按年份和月份查看各期",

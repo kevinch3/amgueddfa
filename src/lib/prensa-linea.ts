@@ -5,7 +5,9 @@
  */
 import epocasRaw from '../data/prensa-epocas.json';
 
-export type Epoca = { desde: string; hasta: string | null; dudoso?: boolean };
+/** Why a period is in doubt: its text (prensa.linea.notas.<id>) and the papers that say it. */
+export type Nota = { id: string; fuentes: { titulo: string; fecha: string; url: string }[] };
+export type Epoca = { desde: string; hasta: string | null; dudoso?: boolean; nota?: Nota };
 export type Hito = { ano: number; id: string };
 type Titulo = { epocas: Epoca[]; hitos: Hito[] };
 const DATOS = epocasRaw as unknown as { desde: number; hitos: Hito[]; titulos: Record<string, Titulo> };
@@ -28,7 +30,7 @@ export function tramos(anos: Iterable<number>): [number, number][] {
 
 export type Barra = { col: number; n: number; ano: number; mes: number | null; alto: number; rotulo: boolean };
 export type Banda = { col: number; fin: number; dudoso: boolean };
-export type Linea = { unidad: 'ano' | 'mes'; desde: number; hasta: number; columnas: number; barras: Barra[]; bandas: Banda[]; marcas: { col: number; ano: number; mes: number | null }[]; hitos: (Hito & { col: number })[] };
+export type Linea = { unidad: 'ano' | 'mes'; desde: number; hasta: number; columnas: number; barras: Barra[]; bandas: Banda[]; marcas: { col: number; ano: number; mes: number | null }[]; hitos: (Hito & { col: number })[]; notas: Nota[] };
 
 /** A paper that ran this many years or fewer is drawn by month: by year it would be two blocks. */
 export const POCOS_ANOS = 8;
@@ -66,6 +68,7 @@ export function linea(numeros: string[], { epocas, hitos }: Titulo, hoy: number,
     unidad, desde, hasta, columnas, barras,
     bandas: epocas.map((e) => ({ col: col(e.desde), fin: e.hasta ? col(e.hasta, true) : columnas, dudoso: e.dudoso === true })),
     marcas,
+    notas: epocas.flatMap((e) => (e.nota ? [e.nota] : [])),
     hitos: [...generales, ...hitos].filter((h) => h.ano >= desde && h.ano <= hasta).sort((a, b) => a.ano - b.ano).map((h) => ({ ...h, col: (h.ano - desde) * porAno + 1 })),
   };
 }

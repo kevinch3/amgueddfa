@@ -4,6 +4,7 @@ import { rootUrl, url } from '../lib/paths';
 import { absUrl } from '../lib/seo';
 import { articulos } from '../lib/articulos-data';
 import { numeros } from '../lib/catalog';
+import { leible, personas } from '../lib/cartas';
 import { prensaAbierta } from '../lib/prensa';
 import { festivalSummary, type EditionRow } from '../lib/festival';
 import type { Contribution } from '../lib/contrib';
@@ -28,7 +29,9 @@ export async function GET(): Promise<Response> {
     : '';
   // Only once a press collection is open.
   const prensa = prensaAbierta().map((c) => `- [${t(`festivales.${c.id}`)}](${absUrl(url(`${c.id}/`, 'es'))}): ${numeros(c.id).length} números; cada número tiene sus páginas, el texto de cada artículo transcripto desde la imagen (\`transcrito\` o \`revisado\`; mientras tanto el número se lee en sus páginas) y una versión .md, por ejemplo ${absUrl(url(`${c.id}/${numeros(c.id)[0].numero}.md`, 'es'))}`);
-  const prensaText = prensa.length ? `\n## Prensa\n\nPeriódicos de la colonia galesa, número por número (${absUrl(url('prensa/', 'es'))}).\n\n${prensa.join('\n')}\n` : '';
+  const cartas = personas().flatMap((p) => p.lista);
+  const cartasText = `- [${t('cartas.titulo')}](${absUrl(url('prensa/cartas/', 'es'))}): ${cartas.length} cartas de colonos y visitantes galeses que imprimieron los diarios, por persona y por año; ${cartas.filter(leible).length} se pueden leer, en galés y en castellano.`;
+  const prensaText = prensa.length ? `\n## Prensa\n\nPeriódicos de la colonia galesa, número por número (${absUrl(url('prensa/', 'es'))}).\n\n${prensa.join('\n')}\n${cartasText}\n` : '';
   const text = `# Amgueddfa
 
 > Museo digital de la historia de la colonia galesa en la Patagonia (Argentina), con cuatro secciones: el archivo del Eisteddfod (${absUrl(url('/', 'es'))}), con programas, bases, resultados, fotos y datos de cada edición, aportados y revisados por la comunidad; la prensa de la colonia (${absUrl(url('prensa/', 'es'))}); los lugares (${absUrl(url('lugares/', 'es'))}): capillas, cementerios y sitios en un mapa; y los barcos (${absUrl(url('barcos/', 'es'))}) en que cruzaron. Todo el contenido es abierto y se puede leer y reutilizar.

@@ -25,6 +25,8 @@ const osm = (l: Lugar) =>
     : `https://www.openstreetmap.org/?mlat=${l.lat}&mlon=${l.lon}#map=17/${l.lat}/${l.lon}`;
 /** A place's thumbnail: its 3D view's Frente (scripts/lugares_capturas.mjs --miniaturas). */
 const mini = (l: Lugar) => url(`lugares/miniaturas/${l.vista3d}.webp`);
+/** A source is a web page or an article of our press (site path). */
+const href = (u: string) => (u.startsWith('/') ? url(u.slice(1)) : u);
 const FILTROS = [
   ['todos', 'Todos'],
   ['capilla', '● Capillas'],
@@ -65,7 +67,7 @@ const FILTROS = [
                 </p>
                 {l.ver_tambien && <p><a href={url(l.ver_tambien.ruta)}>{l.ver_tambien.texto}</a></p>}
                 <SaberMas orgs={deLugar(l.slug)} breve />
-                <p class="lf-fuentes">Fuentes: {l.fuentes.map((f, i) => <>{i > 0 && ' · '}<a href={f.url} rel="noopener">{f.texto}</a></>)}</p>
+                <p class="lf-fuentes">Fuentes: {l.fuentes.map((f, i) => <>{i > 0 && ' · '}<a href={href(f.url)} rel={f.url.startsWith('/') ? undefined : 'noopener'}>{f.texto}</a></>)}</p>
               </div>
             </li>
           ))}

@@ -857,7 +857,7 @@
   {
    "id": "vesta",
    "nombre": "Vesta",
-   "nota": "El pastor Lewis Humphreys contó el viaje en cartas a un diario de Gales. Las fechas y las millas son suyas; el recorrido dibujado es aproximado.",
+   "nota": "El pastor Lewis Humphreys contó el viaje en cartas a un diario de Gales. Las fechas y las millas son suyas; el recorrido dibujado es aproximado. Los nacimientos y las casas los contó un vecino del valle, W. Hugh Williams.",
    "fuentes": [
     {
      "texto": "Y Celt, 2 de julio de 1886 (en galés)",
@@ -874,6 +874,10 @@
     {
      "texto": "Y Celt, 29 de octubre de 1886",
      "url": "https://newspapers.library.wales/view/3132894/3132898"
+    },
+    {
+     "texto": "Y Drych, 4 de noviembre de 1886",
+     "url": "https://newspapers.library.wales/view/3538672/3538673/4/"
     },
     {
      "texto": "El Chubut, 28 de julio de 2026 (texto de Meirion Griffiths; traducción del Museo Pueblo de Luis)",
@@ -942,7 +946,7 @@
      "lon": -64.9,
      "cuando": "26 de julio",
      "titulo": "Llegan al golfo Nuevo",
-     "texto": "En el último tramo murió otro chico. El desembarco empieza el 28, a 21 años justos del Mimosa. Dos de los pasajeros ya habían venido en aquel barco."
+     "texto": "En el último tramo murió otro chico. El desembarco empieza el 28, a 21 años justos del Mimosa. Dos de los pasajeros ya habían venido en aquel barco. El 28 nacen dos bebés. Del valle salen carros a buscar a las familias. Las alojan en casas viejas que los colonos habían dejado: no tienen muebles, y a muchas les faltan las puertas o las ventanas."
     },
     {
      "lat": -43.3,

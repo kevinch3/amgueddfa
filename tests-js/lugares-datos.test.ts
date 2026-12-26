@@ -1,4 +1,6 @@
 /** Checks over whatever src/data/lugares.json holds (never over fixed counts or names). */
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { LUGARES, VISTAS, validar } from '../src/lib/lugares/index';
 import { CARGAR } from '../src/lib/lugares/cargar';
@@ -6,6 +8,21 @@ import { bajoRecuadro, cajaDibujada, dibujar, proyectar } from '../src/lib/lugar
 
 describe('lugares.json', () => {
   it('is valid', () => expect(validar(LUGARES)).toEqual([]));
+
+  it('takes a source from the web or from our press, and nothing else', () => {
+    const con = (url: string) => validar([{ ...LUGARES[0], relacionado: undefined, fuentes: [{ texto: 'x', url }] }]);
+    expect(con('https://x.org/')).toEqual([]);
+    expect(con('/prensa/y-drafod/1917-09-21/#a15')).toEqual([]);
+    for (const mala of ['', 'http://x.org/', '/barcos/']) expect(con(mala), mala).toEqual([`${LUGARES[0].slug}: fuente sin url`]);
+  });
+
+  it('links only to press articles that we have', () => {
+    for (const u of new Set(LUGARES.flatMap((l) => l.fuentes).map((f) => f.url).filter((x) => x.startsWith('/prensa/')))) {
+      const [, , col, num, ancla] = u.split('/'), file = join(__dirname, '..', 'src/data/prensa', col, num.slice(0, 4), `${num}.md`);
+      expect(existsSync(file), u).toBe(true);
+      expect(readFileSync(file, 'utf8'), u).toContain(`{${ancla}}`);
+    }
+  });
 
   it('has a 3D loader for every vista3d, and a vista3d for every loader', () => {
     expect([...VISTAS].sort()).toEqual(Object.keys(CARGAR).sort());

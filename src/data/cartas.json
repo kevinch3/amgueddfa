@@ -1,0 +1,265 @@
+{
+  "personas": [
+    {
+      "id": "w-hugh-williams",
+      "nombre": "W. Hugh Williams",
+      "anual": true,
+      "cartas": [
+        {
+          "id": "williams-1877-05",
+          "escrita": "1877-05-12",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1877-07-26", "fuente": "https://newspapers.library.wales/view/3535506/3535512/51/" },
+            { "coleccion": "recortes", "numero": "1877-08-02", "fuente": "https://newspapers.library.wales/view/3535515/3535521/53/" }
+          ]
+        },
+        {
+          "id": "williams-1878-04",
+          "escrita": "1878-04-15",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1878-06-27", "fuente": "https://newspapers.library.wales/view/3535839/3535840/3/" }
+          ]
+        },
+        {
+          "id": "williams-1881-04",
+          "escrita": "1881-04-12",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1881-06-30", "fuente": "https://newspapers.library.wales/view/3536278/3536279/3/" }
+          ]
+        },
+        {
+          "id": "williams-1884-03",
+          "escrita": "1884-03-15",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1884-05-29", "fuente": "https://newspapers.library.wales/view/3537556/3537557/3/" }
+          ]
+        },
+        {
+          "id": "williams-1885-01",
+          "escrita": "1885-01-10",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1885-03-26", "fuente": "https://newspapers.library.wales/view/3537943/3537944/3/" }
+          ]
+        },
+        {
+          "id": "williams-1885-12",
+          "escrita": "1885-12-07",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1886-02-04", "fuente": "https://newspapers.library.wales/view/3538330/3538331/5/" }
+          ]
+        },
+        {
+          "id": "williams-1886-02",
+          "escrita": "1886-02-16",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1886-05-13", "fuente": "https://newspapers.library.wales/view/3538456/3538457/4/" }
+          ]
+        },
+        {
+          "id": "williams-1886-08",
+          "escrita": "1886-08-20",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1886-11-04", "fuente": "https://newspapers.library.wales/view/3538672/3538673/4/" }
+          ]
+        },
+        {
+          "id": "williams-1889-04",
+          "escrita": "1889-04-15",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1889-06-13", "fuente": "https://newspapers.library.wales/view/3539568/3539576/93/" }
+          ]
+        },
+        {
+          "id": "williams-1889-12",
+          "escrita": "1889-12-10",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1890-03-20", "fuente": "https://newspapers.library.wales/view/3539928/3539930/11/" }
+          ]
+        },
+        {
+          "id": "williams-1890-08",
+          "escrita": "1890-08-24",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1890-10-09", "fuente": "https://newspapers.library.wales/view/3540180/3540181/6/" }
+          ]
+        },
+        {
+          "id": "williams-1890-10",
+          "escrita": "1890-10-18",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1890-12-18", "fuente": "https://newspapers.library.wales/view/3540261/3540262/3/" }
+          ]
+        },
+        {
+          "id": "williams-1891-09",
+          "escrita": "1891-09-29",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1891-12-10", "fuente": "https://newspapers.library.wales/view/3540720/3540722/14/" }
+          ]
+        },
+        {
+          "id": "williams-1892-05",
+          "escrita": "1892-05-05",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1892-07-07", "fuente": "https://newspapers.library.wales/view/3540990/3540992/15/" }
+          ]
+        },
+        {
+          "id": "williams-1892-12",
+          "escrita": "1892-12-01",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1893-03-02", "fuente": "https://newspapers.library.wales/view/3541296/3541298/13/" }
+          ]
+        },
+        {
+          "id": "williams-1894-06",
+          "escrita": "1894-06-18",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1894-08-16", "fuente": "https://newspapers.library.wales/view/3541962/3541963/6/" }
+          ]
+        },
+        {
+          "id": "williams-1894-09",
+          "escrita": "1894-09-18",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1894-12-06", "fuente": "https://newspapers.library.wales/view/3542106/3542107/5/" }
+          ]
+        },
+        {
+          "id": "williams-1895-01",
+          "escrita": "1895-01-19",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1895-04-11", "fuente": "https://newspapers.library.wales/view/3542268/3542269/6/" }
+          ]
+        },
+        {
+          "id": "williams-1896-02",
+          "escrita": "1896-02-12",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1896-04-30", "fuente": "https://newspapers.library.wales/view/3542754/3542755/3/" }
+          ]
+        },
+        {
+          "id": "williams-1896-10",
+          "escrita": "1896-10-16",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1896-12-17", "fuente": "https://newspapers.library.wales/view/3543033/3543035/15/" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "john-jones",
+      "nombre": "John Jones",
+      "cartas": [
+        {
+          "id": "jones-1895-09",
+          "escrita": "1895-09-08",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1895-11-21", "fuente": "https://newspapers.library.wales/view/3542547/3542548/" },
+            { "coleccion": "recortes", "numero": "1895-11-28", "fuente": "https://newspapers.library.wales/view/3542556/3542557/8/" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gutyn-ebrill",
+      "nombre": "Gutyn Ebrill",
+      "cartas": [
+        {
+          "id": "ebrill-1883-06",
+          "escrita": "1883-06-00",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1883-10-25", "fuente": "https://newspapers.library.wales/view/3537295/3537299/49/" }
+          ]
+        },
+        {
+          "id": "ebrill-1888-02",
+          "escrita": "1888-02-25",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1888-05-10", "fuente": "https://newspapers.library.wales/view/3539077/3539078/4/" }
+          ]
+        },
+        {
+          "id": "ebrill-1888-09",
+          "escrita": "1888-09-25",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1888-11-29", "fuente": "https://newspapers.library.wales/view/3539329/3539332/34/" }
+          ]
+        },
+        {
+          "id": "ebrill-1889",
+          "escrita": null,
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1889-11-28", "fuente": "https://newspapers.library.wales/view/3539784/3539787/38/" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t-g-prichard",
+      "nombre": "T. G. Prichard",
+      "cartas": [
+        {
+          "id": "prichard-1876-05",
+          "escrita": "1876-05-10",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1876-08-17", "fuente": "https://newspapers.library.wales/view/3535137/3535140/29/" }
+          ]
+        },
+        {
+          "id": "prichard-1880-11",
+          "escrita": "1880-11-17",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1881-02-03", "fuente": "https://newspapers.library.wales/view/3536089/3536097/" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de-paso",
+      "cartas": [
+        {
+          "id": "w-r-jones-1875",
+          "autor": ["W. R. Jones"],
+          "escrita": null,
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1875-02-18", "fuente": "https://newspapers.library.wales/view/3534702/3534707/46/" }
+          ]
+        },
+        {
+          "id": "w-williams-1881-05",
+          "autor": ["W. Williams"],
+          "escrita": "1881-05-20",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1881-08-18", "fuente": "https://newspapers.library.wales/view/3536332/3536337/70/" }
+          ]
+        },
+        {
+          "id": "jones-rees-1882",
+          "autor": ["M. D. Jones", "D. Rees"],
+          "escrita": null,
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1882-11-30", "fuente": "https://newspapers.library.wales/view/3536881/3536882/7/" },
+            { "coleccion": "recortes", "numero": "1882-12-07", "fuente": "https://newspapers.library.wales/view/3536890/3536891/7/" },
+            { "coleccion": "recortes", "numero": "1882-12-14", "fuente": "https://newspapers.library.wales/view/3536899/3536900/6/" },
+            { "coleccion": "recortes", "numero": "1882-12-21", "fuente": "https://newspapers.library.wales/view/3536908/3536909/5/" }
+          ]
+        },
+        {
+          "id": "t-o-roberts-1892",
+          "autor": ["T. O. Roberts"],
+          "escrita": null,
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1892-04-07", "fuente": "https://newspapers.library.wales/view/3540873/3540875/15/" }
+          ]
+        }
+      ]
+    }
+  ],
+  "cita": {
+    "carta": "jones-1895-09",
+    "es": ["En eso llegó mi madre a Puerto Madryn", "el tiempo estaba tormentoso"],
+    "cy": ["Gyda hyny cyraeddodd fy mam Borth Madryn", "y tywydd yn ystormus"]
+  }
+}

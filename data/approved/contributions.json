@@ -1183,6 +1183,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "12901ede-f9c0-42ad-a3c0-f4128afd6b29",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1901,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drych, 20/12/1900, p. 7: https://newspapers.library.wales/view/3544901/3544908/96/",
+      "lote": "df4b272f-6678-484a-9468-e449d39f3ba0",
+      "value": "Jurados anunciados: T. G. Pritchard (poesía); D. Lloyd Jones, pastor (ensayos); J. Carrog Jones y R. O. Jones (música); J. Hywel Jones (recitado); Hugh Davies, pastor (arte); la señora de T. E. Williams, de Gaiman (medias tejidas)."
+    },
+    "created_at": "2026-12-26T11:30:22.244216+00:00",
+    "reviewed_at": "2026-12-26T11:30:22.244216+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "1298fb82-e6f2-4e89-8879-3590cf8f56fb",
     "type": "fact",
     "coleccion": "chubut",
@@ -1908,6 +1924,22 @@
     "created_at": "2026-11-16T18:31:17.630618+00:00",
     "reviewed_at": "2026-11-16T18:31:17.630618+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "1d4ded3b-bf14-4283-916f-590f4216b74e",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1880,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drych, 3/2/1881, p. 8: https://newspapers.library.wales/view/3536089/3536097/",
+      "lote": "df4b272f-6678-484a-9468-e449d39f3ba0",
+      "value": "Thomas G. Pritchard contó el premio en una carta del 17 de noviembre de 1880: «una silla fuerte y hermosa», que valía 2 libras y 15 chelines, y 2 libras en efectivo. También ganó con unos englynion al río Chubut."
+    },
+    "created_at": "2026-12-26T11:30:22.244216+00:00",
+    "reviewed_at": "2026-12-26T11:30:22.244216+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "1d65cee0-07af-41eb-aba2-8cf214466d13",
@@ -5789,6 +5821,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "55b12d1a-e476-4da4-bd0f-5ab15980ef00",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1901,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drych, 20/12/1900, p. 7: https://newspapers.library.wales/view/3544901/3544908/96/",
+      "lote": "df4b272f-6678-484a-9468-e449d39f3ba0",
+      "value": "Tema anunciado para el Sillón: una pryddest en memoria de cinco colonos: Michael D. Jones, D. S. Davies, Abraham Matthews, Hugh Hughes (Cadfan Gwynedd) y Edwyn Cynrig Roberts. El premio era el sillón y $20."
+    },
+    "created_at": "2026-12-26T11:30:22.244216+00:00",
+    "reviewed_at": "2026-12-26T11:30:22.244216+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "55b1ce1b-c9ec-4a42-9b62-87a8989e52fb",
     "type": "fact",
     "coleccion": "chubut",
@@ -6666,6 +6714,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "620398e5-a286-41c0-8c76-5166cf3eab93",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1901,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drych, 20/12/1900, p. 7: https://newspapers.library.wales/view/3544901/3544908/96/",
+      "lote": "df4b272f-6678-484a-9468-e449d39f3ba0",
+      "value": "Se anunció para el 1 de enero de 1901, en Gaiman. Todavía no encontramos una fuente que diga si se hizo."
+    },
+    "created_at": "2026-12-26T11:30:22.244216+00:00",
+    "reviewed_at": "2026-12-26T11:30:22.244216+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "620f2790-9193-4db9-8804-424dab67b007",
     "type": "fact",
     "coleccion": "chubut",
@@ -7272,6 +7336,22 @@
     "created_at": "2026-11-16T18:39:27.894079+00:00",
     "reviewed_at": "2026-11-16T18:39:27.894079+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "6a54d759-3c4a-4bba-aaba-81363e47a9eb",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1891,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drych, 10/12/1891, p. 2: https://newspapers.library.wales/view/3540720/3540722/14/",
+      "lote": "df4b272f-6678-484a-9468-e449d39f3ba0",
+      "value": "Compitieron tres coros, con «Yr Awel Fwyn» y otras piezas. Ganó el coro de Moriah; el premio era de $100."
+    },
+    "created_at": "2026-12-26T11:30:22.244216+00:00",
+    "reviewed_at": "2026-12-26T11:30:22.244216+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "6ab2862f-8cdf-44dd-804c-3cf5f8668daf",
@@ -10072,6 +10152,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "8dceac68-d700-464c-b15b-535c629e252c",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1891,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drych, 10/12/1891, p. 2: https://newspapers.library.wales/view/3540720/3540722/14/",
+      "lote": "df4b272f-6678-484a-9468-e449d39f3ba0",
+      "value": "Condujo Griffith Griffiths (Gutyn Ebrill)."
+    },
+    "created_at": "2026-12-26T11:30:22.244216+00:00",
+    "reviewed_at": "2026-12-26T11:30:22.244216+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "8e0b2bb4-846f-455f-9a94-691b402be002",
     "type": "fact",
     "coleccion": "dolavon",
@@ -11175,6 +11271,22 @@
     "created_at": "2026-12-21T13:26:16.648421+00:00",
     "reviewed_at": "2026-12-21T13:26:16.648421+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "9a31778e-681b-4101-9aff-1696e0a67391",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1891,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drych, 10/12/1891, p. 2: https://newspapers.library.wales/view/3540720/3540722/14/",
+      "lote": "df4b272f-6678-484a-9468-e449d39f3ba0",
+      "value": "Jurado de los coros: R. A. Davies, R. R. Jones (de Newborough, Anglesey) y W. R. Jones (Gwaenydd)."
+    },
+    "created_at": "2026-12-26T11:30:22.244216+00:00",
+    "reviewed_at": "2026-12-26T11:30:22.244216+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "9a3716d7-4bd3-4897-9d29-0503591ac9ba",
@@ -12873,6 +12985,22 @@
     },
     "created_at": "2026-12-23T23:09:17.098879+00:00",
     "reviewed_at": "2026-12-23T23:09:17.098879+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "ae476022-5325-422e-a859-3f5dfd3effd6",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1891,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drafod, copiado en Y Drych, 31/12/1891, p. 2: https://newspapers.library.wales/view/3540747/3540749/21/",
+      "lote": "df4b272f-6678-484a-9468-e449d39f3ba0",
+      "value": "Público: el 21 de agosto entraron 400 adultos, a $1, y 278 chicos, a mitad de precio. En otra función, 140 adultos y 87 chicos."
+    },
+    "created_at": "2026-12-26T11:30:22.244216+00:00",
+    "reviewed_at": "2026-12-26T11:30:22.244216+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -16122,6 +16250,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "dd3dc522-f535-480a-a862-2cdab364d1d3",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1901,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drych, 20/12/1900, p. 7: https://newspapers.library.wales/view/3544901/3544908/96/",
+      "lote": "df4b272f-6678-484a-9468-e449d39f3ba0",
+      "value": "Tema anunciado para el ensayo principal: la importancia, para la colonia, de conservar y cultivar los rasgos nacionales de los galeses. Premio: $25."
+    },
+    "created_at": "2026-12-26T11:30:22.244216+00:00",
+    "reviewed_at": "2026-12-26T11:30:22.244216+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "dd5c1012-be9a-4815-a8ec-de274908602e",
     "type": "fact",
     "coleccion": "chubut",
@@ -18521,6 +18665,22 @@
     },
     "created_at": "2026-11-20T10:11:33.301197+00:00",
     "reviewed_at": "2026-11-20T10:11:33.301197+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "ff0ae50a-9cf5-45ff-adee-2015e068a4ee",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1891,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Y Drych, 10/12/1891, p. 2: https://newspapers.library.wales/view/3540720/3540722/14/",
+      "lote": "df4b272f-6678-484a-9468-e449d39f3ba0",
+      "value": "1891-08-21"
+    },
+    "created_at": "2026-12-26T11:30:22.244216+00:00",
+    "reviewed_at": "2026-12-26T11:30:22.244216+00:00",
     "display_name": "Kevin Roberts"
   },
   {

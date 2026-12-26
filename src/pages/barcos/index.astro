@@ -1,6 +1,6 @@
 ---
 /**
- * Barcos: how the Welsh crossed to Chubut. The Mimosa in 3D, the six known ships at one scale, four voyages step by
+ * Barcos: how the Welsh crossed to Chubut. The Mimosa in 3D, the known ships at one scale, five voyages step by
  * step and life on board (docs/superpowers/specs/2026-12-25-barcos-mimosa-design.md). Its texts are Spanish, like Lugares (#312).
  */
 import Fuentes from '../../components/barcos/Fuentes.astro';
@@ -14,6 +14,11 @@ import { rootUrl, url } from '../../lib/paths';
 const errores = validar(BARCOS);
 if (errores.length) throw new Error(`src/data/barcos.json:\n${errores.join('\n')}`);
 const { partes, flota, viajes, abordo, falta } = BARCOS;
+const MAS = [
+  { texto: 'Y Drych, 24 de marzo de 1881', url: 'https://newspapers.library.wales/view/3536152/3536157' },
+  { texto: 'Y Drych, 28 de julio de 1881', url: 'https://newspapers.library.wales/view/3536305/3536310' },
+  { texto: 'Y Drych, 29 de mayo de 1890', url: 'https://newspapers.library.wales/view/3540018/3540020' },
+];
 const mayor = Math.max(...abordo.origen.map(([, n]) => n));
 const may = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 ---
@@ -26,7 +31,7 @@ const may = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
   </nav>
   <article class="barcos" lang="es" data-barcos>
     <h1>Los barcos</h1>
-    <p class="lead">Cómo cruzaron el mar los galeses que fueron al Chubut, en qué barcos y qué les pasó en el camino. El primero fue el Mimosa, en 1865. <a href={url('barcos/pasajeros')}>¿Quiénes vinieron en el Mimosa?</a></p>
+    <p class="lead">Cómo cruzaron el mar los galeses que fueron al Chubut, en qué barcos y qué les pasó en el camino. El primero fue el Mimosa, en 1865. <a href={url('barcos/pasajeros')}>¿Quiénes vinieron en el Mimosa?</a> · <a href={url('barcos/pasajeros-1874-1875')}>¿Y en 1874 y 1875?</a></p>
 
     <section class="barco" data-barco aria-label="El Mimosa en 3D">
       <div class="barco-escena" data-escena>
@@ -58,7 +63,7 @@ const may = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
     <p class="barcos-fuente measure">El casco tiene las medidas del registro y la forma de la <a href="https://commons.wikimedia.org/wiki/File:Velero_Mimosa,_Y_Wladfa.jpg" rel="noopener">única pintura que se conoce</a>. Las citas son de un pasajero, que contó el viaje en Y Drafod en 1919.</p>
 
     <section aria-labelledby="flota-t">
-      <h2 class="marca" id="flota-t">Seis barcos, a la misma escala</h2>
+      <h2 class="marca" id="flota-t">Nueve barcos, a la misma escala</h2>
       <p class="measure">El Mimosa medía 43 metros. El Orita, el de 1911, medía 148 y tenía lugar para más de 800 pasajeros.</p>
       <ul class="flota">
         {flota.map((b) => (
@@ -72,7 +77,14 @@ const may = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
           </li>
         ))}
       </ul>
-      <p class="barcos-fuente measure">La línea cortada quiere decir que no conocemos las medidas. Las siluetas del Hipparchus y del Vesta siguen sus medidas y los vapores de esos años; no son retratos.</p>
+      <p class="barcos-fuente measure">La línea cortada quiere decir que no conocemos las medidas. Las siluetas del Vesta y de los vapores de 1874 y 1875 siguen sus medidas y los vapores de esos años; no son retratos.</p>
+      <h3>Hubo más barcos</h3>
+      <p class="measure">En 1875 llegaron tantos grupos que no los conocemos a todos. Casi siempre el vapor los dejaba en Buenos Aires, y de ahí seguían al Chubut en otro barco. También trajeron gente:</p>
+      <ul class="falta">
+        <li>El <b>Leibnitz</b>, que salió de Liverpool en marzo de 1881 con 32 personas, y el <b>Galileo</b>, en julio del mismo año, con 49.</li>
+        <li>El <b>Gulf of Trinidad</b>, en mayo de 1890, con una docena. Entre ellos volvía el pastor Abraham Matthews, que había venido en el Mimosa.</li>
+      </ul>
+      <Fuentes fuentes={MAS} />
     </section>
 
     <section class="viajes" data-viajes aria-labelledby="viajes-t">

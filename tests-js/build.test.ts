@@ -29,6 +29,7 @@ import { AJUSTES, OPCIONES } from '../src/lib/lectura';
 import { CABECERA_KEY, dibujarCabecera } from '../src/lib/cabecera';
 import { LUGARES, VISTAS } from '../src/lib/lugares';
 import { BARCOS } from '../src/lib/barcos';
+import { LISTAS_DIARIOS } from '../src/lib/barcos/listas';
 import { PASAJEROS } from '../src/lib/barcos/pasajeros';
 import { deLugar, ORGANIZACIONES, telHref } from '../src/lib/organizaciones';
 import { loadEnv } from 'vite';
@@ -754,7 +755,7 @@ describe('static build', () => {
   });
 
   it('a box that only works with JavaScript is in the page from the start, so nothing moves when it wakes, and is hidden without it', () => {
-    for (const [p, marca] of [['index.html', 'data-album-menus'], ['barcos/pasajeros/index.html', 'data-buscar']]) {
+    for (const [p, marca] of [['index.html', 'data-album-menus'], ['barcos/pasajeros/index.html', 'data-buscar'], ['barcos/pasajeros-1874-1875/index.html', 'data-buscar']]) {
       const html = read(p);
       expect(html.match(new RegExp(`<form [^>]*${marca}[^>]*>`))?.[0], p).not.toMatch(/ hidden/);
       expect(html.split('</head>')[0], p).toMatch(/<noscript><style>[^<]*display: none/);
@@ -775,6 +776,15 @@ describe('static build', () => {
       expect(existsSync(join(DIST, dir, 'index.html')), dir).toBe(true);
       if (ancla) expect(readFileSync(join(DIST, dir, 'index.html'), 'utf8'), `${dir}#${ancla}`).toContain(`id="${ancla}"`);
     }
+  });
+
+  it('the 1874 and 1875 passengers page has every name without JavaScript, and is linked from Barcos, the Mimosa page, the sitemap and llms.txt', () => {
+    const html = read('barcos/pasajeros-1874-1875/index.html'), bloque = html.split('data-pasajeros')[1].split('</article>')[0];
+    expect(html).toContain('data-pagefind-body');
+    for (const p of ['barcos/index.html', 'barcos/pasajeros/index.html']) expect(read(p), p).toContain('href="/barcos/pasajeros-1874-1875');
+    for (const p of ['sitemap.xml', 'llms.txt']) expect(read(p), p).toContain('/barcos/pasajeros-1874-1875/');
+    expect(bloque.split('data-persona=').length - 1).toBe(LISTAS_DIARIOS.flatMap((l) => l.grupos).flatMap((g) => g.nombres).length);
+    expect(bloque).not.toMatch(/<li[^>]* hidden/); // hiding is the script's job
   });
 
   it('a Lugares 3D view shows the chosen-square legend only for a cemetery, and no mock data anywhere', () => {

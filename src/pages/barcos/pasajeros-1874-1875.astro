@@ -1,0 +1,60 @@
+---
+/** Who came later: the names two newspapers printed in 1874 and 1875, with the search box of the Mimosa page. Its texts are Spanish, like Barcos (#312). */
+import Fuentes from '../../components/barcos/Fuentes.astro';
+import Base from '../../layouts/Base.astro';
+import { LISTAS_DIARIOS, validarListas } from '../../lib/barcos/listas';
+import { t } from '../../lib/i18n';
+import { rootUrl, url } from '../../lib/paths';
+import '../../styles/pasajeros.css';
+
+const errores = validarListas(LISTAS_DIARIOS);
+if (errores.length) throw new Error(`src/data/barcos-listas.json:\n${errores.join('\n')}`);
+const total = LISTAS_DIARIOS.flatMap((l) => l.grupos).reduce((n, g) => n + g.nombres.length, 0);
+---
+<Base title="Quiénes vinieron en 1874 y 1875" description="Nombres de galeses que viajaron al Chubut después del Mimosa, en 1874 y 1875, como los publicaron los diarios de la época. Con buscador por apellido." image={url('barcos/mimosa.jpg')} searchable>
+  <nav class="crumbs" aria-label={t('comun.miga')} data-pagefind-ignore="all">
+    <ol>
+      <li><a href={rootUrl()}>{t('sitio.nombre')}</a></li>
+      <li lang="es"><a href={url('barcos')}>Los barcos</a></li>
+      <li aria-current="page" lang="es">Quiénes vinieron en 1874 y 1875</li>
+    </ol>
+  </nav>
+  <noscript slot="head"><style is:inline>.pasajeros .buscar { display: none !important; }</style></noscript>
+  <article class="pasajeros" lang="es" data-pasajeros>
+    <h1>Quiénes vinieron en 1874 y 1875</h1>
+    <p class="lead">Nueve años después del Mimosa volvieron a llegar grupos grandes. Acá están los {total} nombres de dos listas que salieron en los diarios. Faltan muchos: de los otros barcos todavía no encontramos ninguna lista.</p>
+    <p>¿Buscás a alguien de 1865? <a href={url('barcos/pasajeros')}>Quiénes vinieron en el Mimosa</a>.</p>
+
+    <form class="buscar" data-buscar role="search">
+      <label for="q">Buscá un apellido o un nombre</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" />
+      <span data-cuenta role="status"></span>
+    </form>
+    <p data-nada hidden>No hay nadie con ese nombre en estas dos listas. Probá con otra forma de escribirlo.</p>
+
+    {LISTAS_DIARIOS.map((l) => (
+      <section id={l.id} aria-labelledby={`${l.id}-t`}>
+        <h2 id={`${l.id}-t`}>{l.titulo}</h2>
+        {l.parrafos.map((x) => <p class="measure">{x}</p>)}
+        <ul class="familias">
+          {l.grupos.map((g) => (
+            <li data-familia={[g.apellido, g.lugar].filter(Boolean).join(' ')}>
+              <div class="casa"><h3>{g.apellido}</h3>{g.lugar && <p>{g.lugar}</p>}</div>
+              <ul>{g.nombres.map((n) => <li data-persona={n}><p class="quien">{n}</p></li>)}</ul>
+            </li>
+          ))}
+        </ul>
+        <Fuentes fuentes={l.fuentes} nota={l.nota} />
+      </section>
+    ))}
+
+    <section class="measure" aria-labelledby="familia-t">
+      <h2 id="familia-t">¿Es alguien de tu familia?</h2>
+      <p>Si sabés qué fue de uno de ellos, o en qué barco vino, <a href={url('contacto')}>escribinos</a>. También si ves un error.</p>
+    </section>
+  </article>
+</Base>
+
+<script>
+  import '../../scripts/pasajeros.ts';
+</script>

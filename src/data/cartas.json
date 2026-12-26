@@ -217,6 +217,26 @@
       ]
     },
     {
+      "id": "sallwg",
+      "nombre": "Sallwg",
+      "cartas": [
+        {
+          "id": "sallwg-1900-09",
+          "escrita": "1900-09-01",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1900-11-08", "fuente": "https://newspapers.library.wales/view/3544847/3544848/8/" }
+          ]
+        },
+        {
+          "id": "sallwg-1917-05",
+          "escrita": "1917-05-15",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1917-07-05", "fuente": "https://newspapers.library.wales/view/3777050/3777057/50/" }
+          ]
+        }
+      ]
+    },
+    {
       "id": "de-paso",
       "cartas": [
         {

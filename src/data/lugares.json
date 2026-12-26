@@ -594,8 +594,12 @@
     "precision": "osm",
     "fuente_posicion": "w459834498",
     "zona": "valle",
-    "resumen": "El cementerio junto a la capilla Moriah, donde descansan colonos llegados en el Mimosa.",
+    "resumen": "El cementerio junto a la capilla Moriah, donde descansan colonos llegados en el Mimosa. En abril de 1892 enterraron acá a un oficial de un buque de guerra inglés anclado en Puerto Madryn: murió de insolación cuando quiso llegar a pie hasta el valle, 40 millas sin agua. Fueron 20 soldados de casaca roja, 20 marineros y varios oficiales, y dispararon 60 tiros sobre la tumba.",
     "fuentes": [
+      {
+        "texto": "Y Drych, 7 de julio de 1892",
+        "url": "https://newspapers.library.wales/view/3540990/3540992/15/"
+      },
       {
         "texto": "OpenStreetMap",
         "url": "https://www.openstreetmap.org/way/459834498"

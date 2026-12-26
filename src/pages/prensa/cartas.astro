@@ -11,7 +11,7 @@ import { absUrl, breadcrumbJsonLd, ldGraph } from '../../lib/seo';
 /** Letters of one person shown before «Ver las N cartas». */
 const PRIMERAS = 6;
 /** Each person's colour, on the strip and over their letters: a help, never the only sign (every sheet says its name). */
-const COLORES: Record<string, string> = { 'w-hugh-williams': 'var(--highlight)', 'john-jones': 'var(--accent)', 'gutyn-ebrill': 'var(--gold)', 't-g-prichard': 'var(--valance)' };
+const COLORES: Record<string, string> = { 'w-hugh-williams': 'var(--highlight)', 'john-jones': 'var(--accent)', 'gutyn-ebrill': 'var(--gold)', 't-g-prichard': 'var(--valance)', sallwg: 'var(--green)' };
 const color = (id: string) => `--c:${COLORES[id] ?? '#8c7fa3'}`;
 
 const gente = personas().map((p) => ({ ...p, titulo: p.nombre ?? t('cartas.de_paso'), bio: t(`cartas.personas.${p.id}`), leibles: p.lista.filter(leible).length }));
@@ -19,6 +19,12 @@ const cartas = gente.flatMap((p) => p.lista).sort((a, b) => diaCarta(a).localeCo
 const orden = new Map(cartas.map((c, k) => [c.id, k]));
 const [desde, hasta] = [cartas[0].ano, cartas[cartas.length - 1].ano];
 const anos = Array.from({ length: hasta - desde + 1 }, (_, k) => desde + k).map((y) => ({ y, cartas: cartas.filter((c) => c.ano === y) }));
+/** A long stretch without letters takes one cell («1901–1916»), not one per year. */
+const tira = anos.reduce<{ y: string; cartas: typeof cartas }[]>((l, a, k) => {
+  const vacios = (d: number) => { let n = 0; while (anos[k + d * n] && !anos[k + d * n].cartas.length) n++; return n; };
+  if (a.cartas.length || vacios(1) + vacios(-1) - 1 < 5) return [...l, { y: String(a.y), cartas: a.cartas }];
+  return vacios(-1) > 1 ? l : [...l, { y: `${a.y}–${a.y + vacios(1) - 1}`, cartas: [] }];
+}, []);
 const cuantas = (n: number) => (n === 1 ? t('cartas.una_carta') : t('cartas.n_cartas', { n }));
 const cita = citaEn(locale() === 'cy' ? 'cy' : 'es');
 const aqui = url('prensa/cartas/');
@@ -47,7 +53,7 @@ const jsonLd = ldGraph(
       <h2 id="ct-tira-t">{t('cartas.tira_titulo')}</h2>
       <p>{t('cartas.tira_ayuda')}</p>
       <ol class="ct-anios">
-        {anos.map(({ y, cartas: suyas }) => (
+        {tira.map(({ y, cartas: suyas }) => (
           <li aria-hidden={suyas.length ? undefined : 'true'}>
             {suyas.map((c) => {
               const nombre = `${firma(c)}, ${cuando(c)}${leible(c) ? '' : `, ${t('cartas.en_preparacion')}`}`;

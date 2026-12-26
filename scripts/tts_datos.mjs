@@ -99,7 +99,7 @@ export function todasLasLetras(n = 16, sep = ' ') {
   return out;
 }
 
-/** The dictionaries a voice opens, over every character there is. */
+/** The dictionaries a voice opens to read these texts. */
 export async function alcance(paquete, voz, textos, lote = 64) {
   const out = new Set();
   for (let i = 0; i < textos.length; i += lote) for (const l of (await fonemas(paquete, voz, textos.slice(i, i + lote))).abiertos) out.add(l);

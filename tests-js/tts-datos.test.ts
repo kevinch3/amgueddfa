@@ -56,8 +56,10 @@ describe('read-aloud data', () => {
   });
 
   it('no character of any script asks for a dictionary left out', async () => {
-    const pedidos = await alcance(entero, 'es', todasLasLetras());
-    expect(pedidos).toContain('en');
-    expect(pedidos.filter((l) => !DICCIONARIOS.includes(l))).toEqual([]);
+    for (const voz of DE_LAS_VOCES) {
+      const pedidos = await alcance(entero, voz, todasLasLetras());
+      expect(pedidos, voz).toEqual(expect.arrayContaining([voz, 'en']));
+      expect(pedidos.filter((l) => !DICCIONARIOS.includes(l)), voz).toEqual([]);
+    }
   }, 120_000);
 });

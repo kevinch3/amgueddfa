@@ -17,7 +17,8 @@ export const LIMITS = { bytes: 1_000_000_000 };
  * files, 13 MB in all, counted 2026-12-26); they are dropped after 2027-06.
  */
 // 2026-11-27: 149 MB and 13,321 files once deep pages were built once (345 MB and 30,470 before).
-// 2026-12-26: 455 MB and 21,060 files, in the MB printed here (1024 × 1024 bytes); `du` says more, it counts whole disk blocks.
+// 2026-12-26: 455 MB and 21,060 files, before what repeats on thousands of pages was stored once (docs/reglas.md, rule 6).
+// In the MB printed here (1024 × 1024 bytes); `du` says more, it counts whole disk blocks.
 export const WARNINGS = { bytes: 700 * 1024 * 1024, files: 20000 };
 
 function walk(dir) {

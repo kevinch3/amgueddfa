@@ -1438,8 +1438,8 @@
     "numero_siguiente": "Rhifyn nesaf",
     "estado": {
       "ocr": "Testun awtomatig, heb ei wirio",
-      "corregido": "Wedi'i ddarllen a'i gywiro gan raglen, heb ei wirio",
-      "traducido": "Cyfieithiad awtomatig, heb ei wirio",
+      "corregido": "Wedi'i ddarllen a'i gywiro gan raglen, yn cael ei adolygu",
+      "traducido": "Cyfieithiad awtomatig, yn cael ei adolygu",
       "transcrito": "Wedi'i drawsgrifio o'r dudalen",
       "revisado": "Wedi'i wirio gan berson"
     },
@@ -1521,7 +1521,7 @@
     "leer_parte": "Darllen rhan {n}",
     "en_preparacion": "Wrthi'n cael ei baratoi",
     "faltan": "Dan ni heb ddod o hyd i lythyrau ganddo wedi'u cyhoeddi yn {anos}.",
-    "traduccion": "Rhaglen gyfrifiadurol gywirodd y testun Cymraeg a'i gyfieithu i'r Sbaeneg. Mae pob llythyr yn dweud a oes rhywun wedi'i wirio eto.",
+    "traduccion": "Cyfieithiad awtomatig, yn cael ei adolygu. Oes rhywbeth i'w gywiro? Sgwennwch aton ni o'r llythyr ei hun.",
     "epoca": "Mae rhai llythyrau'n sôn am y bobloedd frodorol efo dirmyg eu hoes. Dan ni'n eu cyhoeddi fel y cawson nhw eu sgwennu.",
     "cita_pie": "John Jones yn cofio, ym 1895, sut y gadawodd y Wladfa ym mis Mai 1867.",
     "familias_titulo": "Oes gan eich teulu chi hen lythyrau?",

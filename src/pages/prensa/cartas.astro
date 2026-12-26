@@ -63,7 +63,6 @@ const jsonLd = ldGraph(
     </nav>
 
     <div class="ct-avisos">
-      <p>{t('cartas.traduccion')}</p>
       <p>{t('cartas.epoca')}</p>
     </div>
 
@@ -114,6 +113,8 @@ const jsonLd = ldGraph(
       </figure>
     )}
 
+    <p class="ct-f ct-pie">{t('cartas.traduccion')}</p>
+
     <section class="ct-familias" aria-labelledby="ct-familias-t">
       <div>
         <h2 id="ct-familias-t">{t('cartas.familias_titulo')}</h2>
@@ -153,8 +154,9 @@ const jsonLd = ldGraph(
   .ct-clave a { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; }
   .ct-clave i { flex: none; width: 0.95rem; height: 0.95rem; background: var(--c); border: 1.5px solid var(--ink); }
 
-  .ct-avisos { border-left: 4px solid var(--gold); padding: 0.1rem 0 0.1rem 1rem; margin: 0 0 1.5rem; max-width: 46rem; }
-  .ct-avisos p { margin: 0.35rem 0; }
+  .ct-avisos { margin: 0 0 1.5rem; max-width: 46rem; }
+  .ct-avisos p { margin: 0; font: 1rem/1.45 var(--sans); color: var(--ink-soft); }
+  .ct-pie { margin: 0 0 1.5rem; }
 
   /* Without the script there is nothing to switch or to unfold: every letter shows, person by person. */
   .ct-modo, .ct-mas, .ct-por-ano { display: none; }

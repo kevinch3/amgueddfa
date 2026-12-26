@@ -1438,8 +1438,8 @@
     "numero_siguiente": "Número siguiente",
     "estado": {
       "ocr": "Texto automático, sin revisar",
-      "corregido": "Leído y corregido por un programa, sin revisar",
-      "traducido": "Traducción automática, sin revisar",
+      "corregido": "Leído y corregido por un programa, en revisión",
+      "traducido": "Traducción automática, en revisión",
       "transcrito": "Transcrito de la página",
       "revisado": "Revisado por una persona"
     },
@@ -1521,7 +1521,7 @@
     "leer_parte": "Leer la parte {n}",
     "en_preparacion": "En preparación",
     "faltan": "No encontramos cartas suyas publicadas en {anos}.",
-    "traduccion": "Un programa corrigió el texto galés y lo tradujo al castellano. Cada carta dice si ya la revisó una persona.",
+    "traduccion": "Traducción automática, en revisión. ¿Ves algo para corregir? Escribinos desde la misma carta.",
     "epoca": "Algunas cartas hablan de los pueblos originarios con el desprecio de su época. Se publican como se escribieron.",
     "cita_pie": "John Jones recuerda en 1895 su partida de la colonia, en mayo de 1867.",
     "familias_titulo": "¿Tu familia guarda cartas?",

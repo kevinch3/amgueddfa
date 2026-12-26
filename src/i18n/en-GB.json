@@ -1438,8 +1438,8 @@
     "numero_siguiente": "Next issue",
     "estado": {
       "ocr": "Machine text, not reviewed",
-      "corregido": "Read and corrected by a program, not reviewed",
-      "traducido": "Automatic translation, not reviewed",
+      "corregido": "Read and corrected by a program, under review",
+      "traducido": "Automatic translation, under review",
       "transcrito": "Transcribed from the page",
       "revisado": "Reviewed by a person"
     },
@@ -1521,7 +1521,7 @@
     "leer_parte": "Read part {n}",
     "en_preparacion": "In preparation",
     "faltan": "We have not found letters of his published in {anos}.",
-    "traduccion": "A computer program corrected the Welsh text and translated it into Spanish. Each letter says whether a person has checked it yet.",
+    "traduccion": "Automatic translation, under review. Is there something to correct? Write to us from the letter itself.",
     "epoca": "Some letters speak of the indigenous peoples with the contempt of their time. They are published as they were written.",
     "cita_pie": "John Jones, in 1895, remembers leaving the settlement in May 1867.",
     "familias_titulo": "Does your family keep letters?",

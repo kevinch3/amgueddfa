@@ -1438,8 +1438,8 @@
     "numero_siguiente": "Numero successivo",
     "estado": {
       "ocr": "Testo automatico, non rivisto",
-      "corregido": "Letto e corretto da un programma, non rivisto",
-      "traducido": "Traduzione automatica, non rivista",
+      "corregido": "Letto e corretto da un programma, in revisione",
+      "traducido": "Traduzione automatica, in revisione",
       "transcrito": "Trascritto dalla pagina",
       "revisado": "Rivisto da una persona"
     },
@@ -1521,7 +1521,7 @@
     "leer_parte": "Leggi la parte {n}",
     "en_preparacion": "In preparazione",
     "faltan": "Non abbiamo trovato sue lettere pubblicate nel {anos}.",
-    "traduccion": "Un programma ha corretto il testo gallese e lo ha tradotto in spagnolo. Ogni lettera dice se una persona l’ha già rivista.",
+    "traduccion": "Traduzione automatica, in revisione. C’è qualcosa da correggere? Scrivici dalla lettera stessa.",
     "epoca": "Alcune lettere parlano dei popoli originari con il disprezzo della loro epoca. Si pubblicano come furono scritte.",
     "cita_pie": "John Jones ricorda nel 1895 la sua partenza dalla colonia, nel maggio del 1867.",
     "familias_titulo": "La tua famiglia conserva delle lettere?",

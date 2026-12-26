@@ -1438,8 +1438,8 @@
     "numero_siguiente": "Nästa nummer",
     "estado": {
       "ocr": "Maskinläst text, inte granskad",
-      "corregido": "Läst och rättad av ett program, inte granskad",
-      "traducido": "Automatisk översättning, inte granskad",
+      "corregido": "Läst och rättad av ett program, under granskning",
+      "traducido": "Automatisk översättning, under granskning",
       "transcrito": "Transkriberad från sidan",
       "revisado": "Granskad av en person"
     },
@@ -1521,7 +1521,7 @@
     "leer_parte": "Läs del {n}",
     "en_preparacion": "Under arbete",
     "faltan": "Vi har inte hittat några brev av honom publicerade {anos}.",
-    "traduccion": "Ett datorprogram rättade den walesiska texten och översatte den till spanska. Vid varje brev står det om någon människa har granskat det.",
+    "traduccion": "Automatisk översättning, under granskning. Ser du något att rätta? Skriv till oss från själva brevet.",
     "epoca": "Några brev talar om ursprungsfolken med sin tids förakt. De publiceras som de skrevs.",
     "cita_pie": "John Jones minns 1895 hur han lämnade kolonin i maj 1867.",
     "familias_titulo": "Har din familj sparat brev?",

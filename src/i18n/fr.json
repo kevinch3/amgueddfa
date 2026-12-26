@@ -1438,8 +1438,8 @@
     "numero_siguiente": "Numéro suivant",
     "estado": {
       "ocr": "Texte automatique, non relu",
-      "corregido": "Lu et corrigé par un programme, non relu",
-      "traducido": "Traduction automatique, non relue",
+      "corregido": "Lu et corrigé par un programme, en cours de relecture",
+      "traducido": "Traduction automatique, en cours de relecture",
       "transcrito": "Transcrit d'après la page",
       "revisado": "Relu par une personne"
     },
@@ -1521,7 +1521,7 @@
     "leer_parte": "Lire la partie {n}",
     "en_preparacion": "En préparation",
     "faltan": "Nous n’avons pas trouvé de lettres de lui publiées en {anos}.",
-    "traduccion": "Un programme a corrigé le texte gallois et l’a traduit en espagnol. Chaque lettre indique si une personne l’a déjà relue.",
+    "traduccion": "Traduction automatique, en cours de relecture. Quelque chose à corriger ? Écrivez-nous depuis la lettre elle-même.",
     "epoca": "Certaines lettres parlent des peuples autochtones avec le mépris de leur époque. Elles sont publiées telles qu’elles ont été écrites.",
     "cita_pie": "John Jones se souvient en 1895 de son départ de la colonie, en mai 1867.",
     "familias_titulo": "Votre famille garde-t-elle des lettres ?",

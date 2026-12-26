@@ -38,9 +38,9 @@ export async function GET(): Promise<Response> {
   const arts = await articulos();
   if (arts.length) pages.push('articulos/', ...arts.map((g) => `articulos/${g.slug}/`));
   for (const i of items()) if (isPublic(i)) pages.push(`item/${i.id}/`);
-  // The press, once a collection is open: its hub, each title, its years and every public issue.
+  // The press, once a collection is open: its hub, the letters, each title, its years and every public issue.
   const prensa = prensaAbierta();
-  if (prensa.length) pages.push('prensa/');
+  if (prensa.length) pages.push('prensa/', 'prensa/cartas/');
   for (const c of prensa) {
     pages.push(`${c.id}/`, ...anosDe(c.id).map((a) => `${c.id}/${a.year}/`));
     for (const i of numeros(c.id)) if (isPublic(i)) pages.push(`${c.id}/${i.numero}/`);

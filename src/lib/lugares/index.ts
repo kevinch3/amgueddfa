@@ -36,7 +36,7 @@ export interface Lugar {
   desplazamiento?: [number, number];
   anio?: number;
   congregacion?: string;
-  /** One or two sentences in our own Spanish. */
+  /** A few sentences in our own Spanish. The first says what the place is: it opens the page's description. */
   resumen: string;
   fuentes: Fuente[];
   /** Slug of the 3D page that shows this place (/lugares/<vista3d>/). */
@@ -69,7 +69,7 @@ export function validar(lugares: Lugar[]): string[] {
     else if (!dentro(l.zona, l.lon, l.lat)) errores.push(`${s}: posición fuera de su zona (${l.zona})`);
     else if (l.zona === 'valle' && bajoRecuadro(...dibujar('valle', l.lon, l.lat))) errores.push(`${s}: queda bajo un recuadro del mapa`);
     if (!l.fuentes?.length) errores.push(`${s}: sin fuentes`);
-    for (const f of l.fuentes ?? []) if (!f.texto?.trim() || !/^https:\/\//.test(f.url ?? '')) errores.push(`${s}: fuente sin url`);
+    for (const f of l.fuentes ?? []) if (!f.texto?.trim() || !/^(https:\/\/|\/prensa\/)/.test(f.url ?? '')) errores.push(`${s}: fuente sin url`);
     for (const r of l.relacionado ?? []) if (!slugs.has(r)) errores.push(`${s}: relacionado desconocido (${r})`);
   }
   return errores;

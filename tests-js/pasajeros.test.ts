@@ -12,7 +12,7 @@ describe('barcos-pasajeros.json', () => {
   it('is valid', () => expect(validarPasajeros(PASAJEROS)).toEqual([]));
 
   it('links only to press articles that we have', () => {
-    const fuentes = [...PASAJEROS.listas, PASAJEROS.vivos, ...PASAJEROS.familias.flatMap((x) => x.personas).concat(PASAJEROS.esperaban).flatMap((p) => p.fuentes ?? [])];
+    const fuentes = [...PASAJEROS.listas, PASAJEROS.vivos, ...(PASAJEROS.foto.nota?.fuentes ?? []), ...PASAJEROS.familias.flatMap((x) => x.personas).concat(PASAJEROS.esperaban).flatMap((p) => p.fuentes ?? [])];
     for (const u of new Set(fuentes.map((x) => x.url).filter((x) => x.startsWith('/prensa/')))) {
       const [, , col, num, ancla] = u.split('/'), file = join(__dirname, '..', 'src/data/prensa', col, num.slice(0, 4), `${num}.md`);
       expect(existsSync(file), u).toBe(true);
@@ -28,6 +28,9 @@ describe('validarPasajeros', () => {
     expect(validarPasajeros(datos(persona({ listas: [] })))).toEqual(['Ann: ninguna lista lo nombra']);
     expect(validarPasajeros(datos(persona({ listas: ['1900'] })))).toEqual(['Ann: lista desconocida']);
     expect(validarPasajeros(datos(persona({ foto: 1 }), persona({ foto: 1 }), persona({ foto: 3 })))).toEqual(['Ann: número de foto inválido', 'Ann: número de foto inválido']);
+    const conNota = (fuentes: typeof f[]) => { const d = datos(persona()); return { ...d, foto: { ...d.foto, nota: { texto: 'algo', fuentes } } }; };
+    expect(validarPasajeros(conNota([f]))).toEqual([]);
+    expect(validarPasajeros(conNota([]))).toEqual(['foto: la nota va con su fuente']);
     expect(validarPasajeros(datos())).toEqual(['Jones: familia incompleta']);
   });
 });

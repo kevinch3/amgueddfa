@@ -67,6 +67,19 @@
   "fuente": {
    "texto": "Lewis Jones, 1898",
    "url": "https://cy.wikisource.org/wiki/Cymru_Newydd,_Hanes_Y_Wladva_Gymreig_(testun_cyfansawdd)"
+  },
+  "nota": {
+   "texto": "Rhys Williams y su esposa (números 28 y 6) no vinieron en el Mimosa: eran de un grupo galés que se había instalado en Brasil, y llegaron unos años después.",
+   "fuentes": [
+    {
+     "texto": "Y Drych, 16 de agosto de 1894",
+     "url": "https://newspapers.library.wales/view/3541962/3541963/6/"
+    },
+    {
+     "texto": "Y Drafod, 26 de febrero de 1915",
+     "url": "/prensa/y-drafod/1915-02-26/#a8"
+    }
+   ]
   }
  },
  "vivos": {
@@ -219,7 +232,14 @@
       "1999"
      ],
      "alias": "Hannah Jones",
-     "foto": 4
+     "foto": 4,
+     "vida": "Poco después de llegar se casó con Richard Jones, de Mountain Ash, que también vino en el barco. Tuvieron una familia grande.",
+     "fuentes": [
+      {
+       "texto": "Y Drych, 28 de noviembre de 1895",
+       "url": "https://newspapers.library.wales/view/3542556/3542557/8/"
+      }
+     ]
     },
     {
      "nombre": "Elizabeth Davies",
@@ -404,6 +424,17 @@
      "listas": [
       "1894",
       "1999"
+     ],
+     "vida": "Dos cartas lo dan como de Llanuwchllyn, cerca de Bala. Murió poco después de llegar.",
+     "fuentes": [
+      {
+       "texto": "Y Drych, 4 de febrero de 1886",
+       "url": "/prensa/recortes/1886-02-04/#a2"
+      },
+      {
+       "texto": "Y Drych, 20 de marzo de 1890",
+       "url": "https://newspapers.library.wales/view/3539928/3539930/11/"
+      }
      ]
     },
     {
@@ -439,7 +470,18 @@
       "1894",
       "1999"
      ],
-     "vivo": "en Canadá"
+     "vivo": "en Canadá",
+     "vida": "Al morir su padre lo crió la familia de Thomas Davies, de Dyffryn Dreiniog. En octubre de 1885 salió con la expedición de Fontana.",
+     "fuentes": [
+      {
+       "texto": "Y Drych, 20 de marzo de 1890",
+       "url": "https://newspapers.library.wales/view/3539928/3539930/11/"
+      },
+      {
+       "texto": "Y Drych, 4 de febrero de 1886",
+       "url": "/prensa/recortes/1886-02-04/#a2"
+      }
+     ]
     },
     {
      "nombre": "John Davies",
@@ -627,6 +669,13 @@
       "1894",
       "1914",
       "1999"
+     ],
+     "vida": "Murió entre 1885 y 1887, según contó su cuñado John Jones en una carta de 1895.",
+     "fuentes": [
+      {
+       "texto": "Y Drych, 28 de noviembre de 1895, página 2",
+       "url": "https://newspapers.library.wales/view/3542556/3542558/9/"
+      }
      ]
     },
     {
@@ -638,7 +687,18 @@
       "1914",
       "1999"
      ],
-     "foto": 19
+     "foto": 19,
+     "vida": "Era hija de John y Elizabeth Jones, que también vinieron en el barco, y madre de John Daniel Evans. En 1895 ya era viuda.",
+     "fuentes": [
+      {
+       "texto": "Y Drych, 28 de noviembre de 1895, página 2",
+       "url": "https://newspapers.library.wales/view/3542556/3542558/9/"
+      },
+      {
+       "texto": "Y Drych, 4 de febrero de 1886",
+       "url": "/prensa/recortes/1886-02-04/#a2"
+      }
+     ]
     },
     {
      "nombre": "Elizabeth Evans",
@@ -893,11 +953,15 @@
      ],
      "alias": "Cadfan, Cadvan",
      "foto": 26,
-     "vida": "Lo llamaban Cadfan. Dirigió el canto cuando el barco salió de Liverpool.",
+     "vida": "Lo llamaban Cadfan. Dirigió el canto cuando el barco salió de Liverpool. En abril de 1898 una carta ya daba la noticia de su muerte.",
      "fuentes": [
       {
        "texto": "Y Drafod, 10 de octubre de 1919",
        "url": "/prensa/y-drafod/1919-10-10/#a12"
+      },
+      {
+       "texto": "Y Drych, 14 de julio de 1898",
+       "url": "https://newspapers.library.wales/view/3543762/3543765/39/"
       }
      ]
     },
@@ -1682,6 +1746,15 @@
       "1894",
       "1914",
       "1999"
+     ],
+     "alias": "Ann Roberts",
+     "foto": 21,
+     "vida": "Se casó con Edwyn Cynrig Roberts, uno de los que esperaban en la costa. Tuvieron muchos hijos. Él murió durante una visita a Gales, y en 1895 ella vivía allá. Es la «Sra. de Edwyn Roberts, Mountain Ash» de la foto de 1890.",
+     "fuentes": [
+      {
+       "texto": "Y Drych, 28 de noviembre de 1895",
+       "url": "https://newspapers.library.wales/view/3542556/3542557/8/"
+      }
      ]
     },
     {
@@ -1694,8 +1767,16 @@
       "1999"
      ],
      "alias": "Margaret Jenkins",
-     "vida": "Casi seguro es Margaret Jenkins, que murió en 1914. Quedó viuda de un hombre asesinado y crió sola a siete hijos.",
+     "vida": "Se casó con Aaron Jenkins, que había venido en el barco con su primera esposa, Rachel. Quedó viuda cuando mataron a su marido, y crió a siete hijos. Murió en agosto de 1914. Lo del casamiento lo contó su hermano John en una carta de 1895.",
      "fuentes": [
+      {
+       "texto": "Y Drych, 28 de noviembre de 1895",
+       "url": "https://newspapers.library.wales/view/3542556/3542557/8/"
+      },
+      {
+       "texto": "Y Drych, 28 de noviembre de 1895, página 2",
+       "url": "https://newspapers.library.wales/view/3542556/3542558/9/"
+      },
       {
        "texto": "Y Drafod, 4 de septiembre de 1914",
        "url": "/prensa/y-drafod/1914-09-04/#a10"
@@ -1718,15 +1799,19 @@
      ],
      "alias": "John Jones, Río Negro",
      "vivo": "en Río Negro",
-     "vida": "Hijo de John y Elizabeth. En 1867 la familia se quedó en Patagones.",
+     "vida": "Hijo de John y Elizabeth. El 9 de mayo de 1867 dejó la colonia por mar, casi seguro con Watcyn ap Mair Gwilym y sus hermanos. Se instalaron a unas cien millas del mar, río Negro arriba. Sus padres y hermanos se quedaron en el Chubut. En 1895 seguía allá, en Boca de la Travesía, y le contó su historia por carta a un primo.",
      "fuentes": [
+      {
+       "texto": "Y Drych, 21 de noviembre de 1895",
+       "url": "https://newspapers.library.wales/view/3542547/3542548"
+      },
+      {
+       "texto": "Y Drych, 28 de noviembre de 1895",
+       "url": "https://newspapers.library.wales/view/3542556/3542557/8/"
+      },
       {
        "texto": "Lewis Jones, 1898",
        "url": "https://cy.wikisource.org/wiki/Cymru_Newydd,_Hanes_Y_Wladva_Gymreig_(testun_cyfansawdd)"
-      },
-      {
-       "texto": "Wikipedia: Mimosa",
-       "url": "https://en.wikipedia.org/wiki/Mimosa_(ship)"
       }
      ]
     },
@@ -1994,6 +2079,13 @@
       "1894",
       "1914",
       "1999"
+     ],
+     "vida": "Probablemente es el Edward Price que se instaló en el río Negro hacia 1868. Era carpintero, herrero y mecánico. Lo mataron allá en 1876.",
+     "fuentes": [
+      {
+       "texto": "Y Drych, 21 de noviembre de 1895",
+       "url": "https://newspapers.library.wales/view/3542547/3542548"
+      }
      ]
     },
     {
@@ -2759,11 +2851,15 @@
     "1999"
    ],
    "foto": 20,
-   "vida": "Esperó en Puerto Madryn mientras se levantaban los primeros refugios.",
+   "vida": "Esperó en Puerto Madryn mientras se levantaban los primeros refugios. Se casó con Ann Jones, que vino en el barco. Murió en Gales antes de septiembre de 1895.",
    "fuentes": [
     {
      "texto": "Y Drafod, 24 de octubre de 1919",
      "url": "/prensa/y-drafod/1919-10-24/#a7"
+    },
+    {
+     "texto": "Y Drych, 28 de noviembre de 1895",
+     "url": "https://newspapers.library.wales/view/3542556/3542557/8/"
     }
    ]
   }

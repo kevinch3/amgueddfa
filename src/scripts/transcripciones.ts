@@ -1,5 +1,6 @@
 import { contentLang } from '../lib/i18n';
 import { approvedNotes, approvedTranscriptions, mergeApproved, type Contribution, type Kind } from '../lib/contrib';
+import { loadSources } from '../lib/fuentes';
 import { sourceNode } from './fuente-ref';
 import type { LiveResult } from '../lib/live';
 
@@ -41,6 +42,7 @@ async function hydrate(mountId: string, type: Kind, load: (item: string) => Prom
   const live = await load(item);
   if (live.offline) return; // the static build already shows the exported ones
   const all = mergeApproved(readStatic(`${mountId}-data`), live.data).filter((c) => c.type === type && c.item_id === item);
+  await loadSources(all);
   renderQuotes(mount, all);
   const section = mount.closest<HTMLElement>('[data-transcripciones]');
   if (section) section.hidden = all.length === 0;

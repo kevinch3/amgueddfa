@@ -19,6 +19,7 @@ import { applyTags } from '../src/lib/tags';
 import type { FestivalSlug, Item } from '../src/lib/types';
 import { MEDIA_BASE, collectionPrefix } from '../src/lib/paths';
 import { isDeep } from '../src/lib/pagina-unica';
+import { cuando, enlaceParte, leible, personas } from '../src/lib/cartas';
 import { legibles, paginasPendientes, textoDe } from '../src/lib/prensa';
 import { itemHref } from '../src/lib/enlace';
 import { deepPages, readDict, translateHtml } from '../scripts/paginas_unicas.mjs';
@@ -881,8 +882,13 @@ describe('static build', () => {
         for (const n of names) expect(html, `${f} ${y}`).not.toContain(`Aportó ${n}`);
       }
     }
-    const all = readdirSync(distPath('fuente')).map((d) => read(`fuente/${d}/index.html`)).join('\n');
+    const all = readdirSync(distPath('fuente')).filter((d) => existsSync(distPath('fuente', d, 'index.html'))).map((d) => read(`fuente/${d}/index.html`)).join('\n');
     for (const n of names) expect(all).toContain(n);
+    // The source pages of contributions are listed once, for the live ones; no page carries the list.
+    const listed = JSON.parse(read('fuente/aportes.json')) as string[];
+    expect(listed.length).toBeGreaterThan(0);
+    for (const s of listed) expect(existsSync(distPath('fuente', s, 'index.html')), s).toBe(true);
+    for (const p of [`item/${pub[0].id}/index.html`, `${FESTIVALS[0]}/${range(FESTIVALS[0])[1]}/index.html`]) expect(read(p), p).not.toContain('fuentes-data');
   });
 
   it('game pages exist and the tasks feed carries only public year_inferred images', () => {
@@ -1268,6 +1274,10 @@ describe('static build', () => {
       expect(issue).toMatch(/<article id="a\d+" class="np-articulo/);
       expect(issue).toContain('np-estado-');
       expect(issue).toMatch(/data-copiar-enlace="a\d+" aria-describedby="a\d+-titulo"/);
+      // a long issue stays light: each icon drawn once, and no scoping mark on its paragraphs
+      for (const ico of ['copiar', 'escuchar']) expect(issue.split(`<symbol id="ico-${ico}"`)).toHaveLength(2);
+      expect(issue).toContain('<use href="#ico-copiar"');
+      expect(issue).not.toMatch(/<p[^>]*data-astro-cid-/);
     } else expect(issue).not.toContain('class="np-articulo');
     for (const a of texto.articulos.filter((x) => x.estado === 'ocr')) {
       const words = a.texto.join(' ').match(/[A-Za-z]{4,}(?: [A-Za-z]{4,}){3}/)?.[0];
@@ -1364,6 +1374,32 @@ describe('static build', () => {
     // the old addresses forward to the article; the edition keeps a card that opens it
     expect(raw('eisteddfod/item/7787ba3d410d/index.html')).toContain('location.replace("/prensa/recortes/2010-00-00/"');
     expect(read('trevelin/2010/index.html')).toContain('href="/prensa/recortes/2010-00-00/#a1"');
+  });
+
+  it('«Cartas de la colonia»: every letter in the HTML, linked when its clipping is here; the clipping leads back', () => {
+    const raw = (p: string) => readFileSync(join(DIST, p), 'utf8');
+    const cartas = personas().flatMap((p) => p.lista);
+    if (!cartas.some(leible)) return;
+    for (const l of ['', 'cy/', 'en/', 'zh/', 'it/', 'fr/', 'sv/']) {
+      const page = raw(`${l}prensa/cartas/index.html`);
+      expect(page.match(/data-orden="/g), l).toHaveLength(cartas.length);
+      expect(page.match(/class="ct-hoja[ "]/g), l).toHaveLength(cartas.length);
+      expect(raw(`${l}prensa/index.html`)).toContain(`href="/${l}prensa/cartas/"`);
+      expect(raw(`${l}prensa/recortes/index.html`)).toContain(`href="/${l}prensa/cartas/"`);
+      expect(raw('sitemap.xml')).toContain(`https://amgueddfa.org/${l}prensa/cartas/<`);
+    }
+    const page = raw('prensa/cartas/index.html');
+    for (const c of cartas) {
+      expect(page).toContain(`id="${c.id}"`);
+      expect(page).toContain(cuando(c));
+      for (const parte of c.partes) {
+        if (!parte) continue;
+        expect(page, c.id).toContain(`href="${enlaceParte(parte)}"`);
+        expect(raw(`prensa/${parte.coleccion}/${parte.numero}/index.html`), c.id).toContain(`href="/prensa/cartas/#${c.id}"`);
+      }
+    }
+    expect(page).toContain('href="/contacto/?pagina=%2Fprensa%2Fcartas%2F"');
+    expect(raw('llms.txt')).toContain('https://amgueddfa.org/prensa/cartas/');
   });
 
   it('legal pages exist, are linked from every page footer and the sitemap, and state the licences', () => {

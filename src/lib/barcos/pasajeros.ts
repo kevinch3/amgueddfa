@@ -10,7 +10,7 @@ export const LISTAS = ['1894', '1914', '1999'] as const;
 /** `listas`: the lists that name the person. `foto`: their number in the 1890 photograph. `vivo`: where they lived in 1916. */
 export interface Persona { nombre: string; edad?: number | string; rol?: string; listas: string[]; alias?: string; foto?: number; vivo?: string; vida?: string; fuentes?: Fuente[] }
 export interface Familia { apellido: string; lugar: string; personas: Persona[]; nota?: string }
-export interface Pasajeros { listas: Fuente[]; foto: { nombres: string[]; fuente: Fuente }; vivos: Fuente; familias: Familia[]; esperaban: Persona[] }
+export interface Pasajeros { listas: Fuente[]; foto: { nombres: string[]; fuente: Fuente; nota?: { texto: string; fuentes: Fuente[] } }; vivos: Fuente; familias: Familia[]; esperaban: Persona[] }
 
 export const PASAJEROS = datos as unknown as Pasajeros;
 
@@ -19,6 +19,8 @@ export function validarPasajeros(d: Pasajeros): string[] {
   const e: string[] = [], fotos = new Set<number>();
   const buenas = (fs: Fuente[]) => fs.every((f) => f.texto?.trim() && /^(https:\/\/|\/prensa\/)/.test(f.url ?? ''));
   if (d.listas.length !== LISTAS.length || !buenas([...d.listas, d.vivos, d.foto.fuente])) e.push('listas: fuente inválida');
+  const nota = d.foto.nota;
+  if (nota && (!nota.texto?.trim() || !nota.fuentes?.length || !buenas(nota.fuentes))) e.push('foto: la nota va con su fuente');
   for (const p of [...d.familias.flatMap((f) => f.personas), ...d.esperaban]) {
     if (!p.nombre?.trim()) e.push('persona sin nombre');
     if (p.listas.some((l) => !(LISTAS as readonly string[]).includes(l))) e.push(`${p.nombre}: lista desconocida`);

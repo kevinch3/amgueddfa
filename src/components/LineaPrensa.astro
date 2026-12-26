@@ -3,7 +3,7 @@
 // paper together. With one, that paper's own line: a bar per year (or month), as tall as the issues held,
 // over the years it came out. Drawn from the catalog on every build; see lib/prensa-linea.ts.
 import { numeros } from '../lib/catalog';
-import { intlLocales, t } from '../lib/i18n';
+import { formatDate, intlLocales, t } from '../lib/i18n';
 import { rootUrl, url } from '../lib/paths';
 import { mesNombre, prensaAbierta } from '../lib/prensa';
 import { DESDE, HITOS, epocasDe, linea, tramos } from '../lib/prensa-linea';
@@ -19,6 +19,7 @@ const partes = tramos(anos);
 const l = coleccion && !mini ? linea(numeros(coleccion).map((i) => i.numero!), epocasDe(coleccion), hoy) : null;
 const decadas = Array.from({ length: total }, (_, k) => DESDE + k).filter((y) => y % 20 === 0);
 const cuenta = (n: number) => (n === 1 ? t('prensa.un_numero') : t('prensa.n_numeros', { n }));
+const dia = (iso: string) => formatDate(new Date(`${iso}T12:00:00Z`), 'long', 'UTC');
 const tramo = ([a, b]: [number, number]) => (a === b ? String(a) : `${a}–${b}`);
 ---
 {mini && (
@@ -60,6 +61,7 @@ const tramo = ([a, b]: [number, number]) => (a === b ? String(a) : `${a}–${b}`
       {l.bandas.some((b) => !b.dudoso) && <li><i class="lp-falta"></i>{t('prensa.linea.falta')}</li>}
       {l.bandas.some((b) => b.dudoso) && <li><i class="lp-dudoso"></i>{t('prensa.linea.dudoso')}</li>}
     </ul>
+    {l.notas.map((n) => <p class="lp-nota">{t(`prensa.linea.notas.${n.id}`)} ({n.fuentes.map((f, i) => <>{i > 0 && ' · '}<a href={f.url} rel="noopener">{f.titulo}, {dia(f.fecha)}</a></>)})</p>)}
     {l.bandas.length > 0 && <p class="lp-pie">{t('prensa.linea.pedido')} <a href={`${rootUrl()}contacto/`}>{t('prensa.linea.escribinos')}</a></p>}
   </section>
 )}
@@ -93,6 +95,7 @@ const tramo = ([a, b]: [number, number]) => (a === b ? String(a) : `${a}–${b}`
   .lp-leyenda { list-style: none; display: flex; flex-wrap: wrap; gap: 0.2rem 1.4rem; margin: 0.4rem 0; padding: 0; font: 0.9rem/1.5 var(--sans); }
   .lp-leyenda i { display: inline-block; width: 0.9rem; height: 0.9rem; margin-right: 0.45rem; vertical-align: -0.1rem; outline: 1px solid var(--rule); }
   .lp-si { background: var(--accent); }
+  .lp > .lp-nota { margin: 0 0 0.4rem; font-size: 1rem; }
   .lp > .lp-pie { margin: 0; font-size: 1rem; }
   @media (max-width: 44rem) {
     .lp { padding: 1rem 0.9rem; }

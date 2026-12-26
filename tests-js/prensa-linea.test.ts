@@ -25,6 +25,13 @@ describe('press timeline', () => {
     expect(l.marcas.map((m) => [m.ano, m.mes])).toEqual([[1914, 1], [1914, 4], [1914, 7], [1914, 10], [1915, 1], [1915, 4], [1915, 7], [1915, 10]]);
   });
 
+  it('a period in doubt can cut the line of a paper, and keeps the years around it', () => {
+    const nota = { id: 'x', fuentes: [] };
+    const l = linea(['1913-01-03'], { epocas: [{ desde: '1891', hasta: '1894-05' }, { desde: '1894-06', hasta: '1896-09', dudoso: true, nota }, { desde: '1896-10', hasta: null }], hitos: [] }, 2026, [])!;
+    expect(l.bandas).toEqual([{ col: 1, fin: 4, dudoso: false }, { col: 4, fin: 6, dudoso: true }, { col: 6, fin: 136, dudoso: false }]);
+    expect(l.notas).toEqual([nota]);
+  });
+
   it('only the fullest bar of a run carries its number, and one issue still shows', () => {
     const l = linea([...Array(3).fill('1972-01-01'), ...Array(5).fill('1973-01-01'), '1982-01-01'], { epocas: [], hitos: [] }, 2026, [])!;
     expect(l.barras.map((b) => b.rotulo)).toEqual([false, true, true]);
@@ -42,6 +49,11 @@ describe('press timeline', () => {
       for (const [i, e] of epocas.entries()) {
         expect(e.desde).toMatch(/^\d{4}(-\d\d)?$/);
         if (e.hasta) expect(e.hasta >= e.desde, id).toBe(true);
+        if (e.nota) {
+          expect((es.prensa.linea.notas as Record<string, string>)[e.nota.id], id).toBeTruthy();
+          expect(e.nota.fuentes.length, id).toBeGreaterThan(0);
+          for (const f of e.nota.fuentes) { expect(f.titulo).toBeTruthy(); expect(f.fecha).toMatch(/^\d{4}-\d\d-\d\d$/); expect(f.url).toMatch(/^https:\/\//); }
+        }
         if (i) expect(epocas[i - 1].hasta! < e.desde, id).toBe(true);
       }
     }

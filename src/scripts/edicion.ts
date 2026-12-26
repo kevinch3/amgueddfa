@@ -1,6 +1,7 @@
 import staticEditions from '../../data/approved/editions.json';
 import { approvedForEdition, factDisplay, factInOriginal, forEdition, mergeApproved, ownPending, pendingView, sortFacts, type Contribution } from '../lib/contrib';
 import { contentLang, t, tAround } from '../lib/i18n';
+import { loadSources } from '../lib/fuentes';
 import { sourceNode } from './fuente-ref';
 import { liveQuery } from '../lib/live';
 import { raiseStates, refreshStates, relabel } from './states';
@@ -235,11 +236,14 @@ async function hydrateEdition(): Promise<void> {
   const live = await approvedForEdition(coleccion, year);
   if (live.offline) {
     // Keep what the static build rendered; only say we could not check for news.
-    if (aportes) renderUploads(aportes, forEdition(readStatic(), coleccion, year, 'upload'), true);
+    const uploads = forEdition(readStatic(), coleccion, year, 'upload');
+    await loadSources(uploads);
+    if (aportes) renderUploads(aportes, uploads, true);
     await renderDrafts(coleccion, year, { hechos, recuerdos, aportes });
     return;
   }
   const all = mergeApproved(readStatic(), live.data);
+  await loadSources(all);
   if (hechos) renderFacts(hechos, forEdition(all, coleccion, year, 'fact'));
   if (recuerdos) renderMemories(recuerdos, forEdition(all, coleccion, year, 'memory'));
   if (aportes) renderUploads(aportes, forEdition(all, coleccion, year, 'upload'), false);

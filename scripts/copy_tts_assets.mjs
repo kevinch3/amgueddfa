@@ -4,6 +4,7 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { recortar } from './tts_datos.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'public', 'tts');
@@ -16,12 +17,12 @@ export function copyTtsAssets() {
   for (const f of ['ort-wasm-simd-threaded.mjs', 'ort-wasm-simd-threaded.wasm']) {
     copyFileSync(join(ortDist, f), join(out, f));
   }
-  for (const f of ['piper_phonemize.wasm', 'piper_phonemize.data']) {
-    copyFileSync(join(piperBuild, f), join(out, f));
-  }
+  copyFileSync(join(piperBuild, 'piper_phonemize.wasm'), join(out, 'piper_phonemize.wasm'));
+  // Only the dictionaries the site's voices can reach (18 MB → 2 MB).
+  const { js, data } = recortar(readFileSync(join(piperBuild, 'piper_phonemize.js'), 'utf8'), readFileSync(join(piperBuild, 'piper_phonemize.data')));
+  writeFileSync(join(out, 'piper_phonemize.data'), data);
   // Expose Emscripten's factory as an ES module default export for module Web Workers.
-  const raw = readFileSync(join(piperBuild, 'piper_phonemize.js'), 'utf8');
-  writeFileSync(join(out, 'piper_phonemize.mjs'), `${raw}\nexport default createPiperPhonemize;\n`, 'utf8');
+  writeFileSync(join(out, 'piper_phonemize.mjs'), `${js}\nexport default createPiperPhonemize;\n`, 'utf8');
   return true;
 }
 

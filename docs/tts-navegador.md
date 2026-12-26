@@ -5,7 +5,8 @@ Los artículos editoriales (`/eisteddfod/articulos/…`) y los artículos de pre
 ## Arquitectura
 
 - **Motor de inferencia**: `onnxruntime-web` (`1.21.0`, licencia MIT), ejecutado en un Web Worker dedicado (`src/workers/tts.worker.ts`) usando exclusivamente el backend WASM SIMD en un hilo (`numThreads = 1`), compatible con GitHub Pages (sin cabeceras COOP/COEP) y sin requerir WebGPU.
-- **Fonetización**: `@diffusionstudio/piper-wasm` (`1.0.0`, licencia MIT, que empaqueta `piper_phonemize` y `espeak-ng` bajo GPL-3.0). Los binarios WASM y `piper_phonemize.data` se copian a `public/tts/` en `postinstall` y `build` mediante `scripts/copy_tts_assets.mjs` (~31 MB en total).
+- **Fonetización**: `@diffusionstudio/piper-wasm` (`1.0.0`, licencia MIT, que empaqueta `piper_phonemize` y `espeak-ng` bajo GPL-3.0). Los binarios WASM y `piper_phonemize.data` se copian a `public/tts/` en `postinstall` y `build` mediante `scripts/copy_tts_assets.mjs` (~16 MB en total).
+- **Diccionarios** (`scripts/tts_datos.mjs`): el paquete trae los de todos los idiomas (18 MB) y se copian solo los que un texto en castellano o en galés puede pedir (2,3 MB): `es`, `cy` y otros 14. No alcanza con los dos de las voces: una letra griega o un «ł» en medio de un texto se leen con el diccionario de su idioma o con el inglés, y si falta, el motor se rompe y no lee nada más. La lista sale de pasarle al motor todos los caracteres que existen (`node scripts/tts_datos.mjs --alcance`); `tests-js/tts-datos.test.ts` comprueba que el recorte dice lo mismo que el paquete entero.
 - **Preprocesamiento de texto** (`src/lib/tts-texto.ts`): extrae títulos y párrafos omitiendo tarjetas incrustadas y metadatos, normaliza tipografía histórica (comillas, rayas, saltos de línea, abreviaturas) y divide el texto en oraciones cortas (≤ 200 caracteres) para síntesis progresiva con buffer anticipado de un fragmento.
 - **Almacenamiento persistente** (`src/lib/tts-cache.ts`): descarga los modelos bajo demanda al pulsar el botón de escucha, verifica su SHA-256 mediante `crypto.subtle.digest` antes de guardarlos en IndexedDB (`amgueddfa-tts`). Se borran desde la página de privacidad.
 - **Reproducción** (`src/scripts/tts-motor.ts`): genera WAV PCM de 16 bits a 22 050 Hz y los reproduce con `HTMLAudioElement` (`preservesPitch = true`, velocidad única de 0,85: `VELOCIDAD_TTS`), liberando cada `Blob` URL al terminar y exponiendo controles en `navigator.mediaSession`.
@@ -28,7 +29,7 @@ Solo se distribuyen e infieren artefactos `.onnx` y `.onnx.json`. Los checkpoint
 | `es` (Argentina) | `es_AR-daniela-high` (`rhasspy/piper-voices`) | único | 114,2 MB | `7ceb1fc0dab349418c5b54a639ae9ee595212d7c9ea422220d8419163d5cc985` | CC BY-SA 4.0 |
 | `cy` (Galés) | `cy_GB-bu_tts` (`techiaith/cy_GB-bu_tts`) | `0` (`benyw-gogledd-pro`, galés del norte) | 77,1 MB | `13511d46f195733c36f5e443be34c0c0dcaf3f43c7e0f8ecd9a1808107e44ac9` | CC0-1.0 |
 
-Para agregar un idioma o voz en el futuro, basta añadir una entrada en `VOCES_TTS` en `src/lib/tts-voces.ts` y subir su `.onnx` + `.onnx.json` a `media.amgueddfa.org/tts/`.
+Para agregar un idioma o voz en el futuro, basta añadir una entrada en `VOCES_TTS` en `src/lib/tts-voces.ts` y subir su `.onnx` + `.onnx.json` a `media.amgueddfa.org/tts/`. Si es otro idioma, agregarlo también a `DE_LAS_VOCES` y `VOCES_ESPEAK` en `scripts/tts_datos.mjs` y volver a correr `--alcance` (también al cambiar de versión el paquete).
 
 ## Alojamiento en R2 y CORS
 

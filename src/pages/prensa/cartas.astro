@@ -3,7 +3,7 @@
 // Everything is in the HTML (all the letters, the strip as links); scripts/cartas.ts only shortens a long
 // list and reorders it. What can be read is worked out in lib/cartas.ts; the letters stay in Recortes.
 import Base from '../../layouts/Base.astro';
-import { anosSinCarta, cita as citaEn, cuando, diaCarta, enlaceParte, firma, leible, personas } from '../../lib/cartas';
+import { anosSinCarta, cita as citaEn, cuando, diaCarta, enlaceParte, firma, leible, personas, tramos } from '../../lib/cartas';
 import { contentLang, formatList, locale, t } from '../../lib/i18n';
 import { rootUrl, url } from '../../lib/paths';
 import { absUrl, breadcrumbJsonLd, ldGraph } from '../../lib/seo';
@@ -11,20 +11,14 @@ import { absUrl, breadcrumbJsonLd, ldGraph } from '../../lib/seo';
 /** Letters of one person shown before «Ver las N cartas». */
 const PRIMERAS = 6;
 /** Each person's colour, on the strip and over their letters: a help, never the only sign (every sheet says its name). */
-const COLORES: Record<string, string> = { 'w-hugh-williams': 'var(--highlight)', 'john-jones': 'var(--accent)', 'gutyn-ebrill': 'var(--gold)', 't-g-prichard': 'var(--valance)', sallwg: 'var(--green)' };
+const COLORES: Record<string, string> = { 'w-hugh-williams': 'var(--highlight)', 'john-jones': 'var(--accent)', 'gutyn-ebrill': 'var(--gold)', 't-g-prichard': 'var(--valance)', sallwg: '#6b2f5c' };
 const color = (id: string) => `--c:${COLORES[id] ?? '#8c7fa3'}`;
 
 const gente = personas().map((p) => ({ ...p, titulo: p.nombre ?? t('cartas.de_paso'), bio: t(`cartas.personas.${p.id}`), leibles: p.lista.filter(leible).length }));
 const cartas = gente.flatMap((p) => p.lista).sort((a, b) => diaCarta(a).localeCompare(diaCarta(b)));
 const orden = new Map(cartas.map((c, k) => [c.id, k]));
 const [desde, hasta] = [cartas[0].ano, cartas[cartas.length - 1].ano];
-const anos = Array.from({ length: hasta - desde + 1 }, (_, k) => desde + k).map((y) => ({ y, cartas: cartas.filter((c) => c.ano === y) }));
-/** A long stretch without letters takes one cell («1901–1916»), not one per year. */
-const tira = anos.reduce<{ y: string; cartas: typeof cartas }[]>((l, a, k) => {
-  const vacios = (d: number) => { let n = 0; while (anos[k + d * n] && !anos[k + d * n].cartas.length) n++; return n; };
-  if (a.cartas.length || vacios(1) + vacios(-1) - 1 < 5) return [...l, { y: String(a.y), cartas: a.cartas }];
-  return vacios(-1) > 1 ? l : [...l, { y: `${a.y}–${a.y + vacios(1) - 1}`, cartas: [] }];
-}, []);
+const tira = tramos(cartas.map((c) => c.ano)).map((r) => ({ y: r.desde === r.hasta ? `${r.desde}` : `${r.desde}–${r.hasta}`, junto: r.desde !== r.hasta, cartas: cartas.filter((c) => c.ano >= r.desde && c.ano <= r.hasta) }));
 const cuantas = (n: number) => (n === 1 ? t('cartas.una_carta') : t('cartas.n_cartas', { n }));
 const cita = citaEn(locale() === 'cy' ? 'cy' : 'es');
 const aqui = url('prensa/cartas/');
@@ -53,8 +47,8 @@ const jsonLd = ldGraph(
       <h2 id="ct-tira-t">{t('cartas.tira_titulo')}</h2>
       <p>{t('cartas.tira_ayuda')}</p>
       <ol class="ct-anios">
-        {tira.map(({ y, cartas: suyas }) => (
-          <li aria-hidden={suyas.length ? undefined : 'true'}>
+        {tira.map(({ y, junto, cartas: suyas }) => (
+          <li class:list={[junto && 'ct-tramo']} aria-hidden={suyas.length ? undefined : 'true'}>
             {suyas.map((c) => {
               const nombre = `${firma(c)}, ${cuando(c)}${leible(c) ? '' : `, ${t('cartas.en_preparacion')}`}`;
               return <a class:list={['ct-hoja', !leible(c) && 'ct-falta']} href={`#${c.id}`} style={color(c.persona.id)} title={nombre} aria-label={nombre}></a>;
@@ -141,11 +135,12 @@ const jsonLd = ldGraph(
 
   .ct-f::first-letter { text-transform: uppercase; }
 
-  /* The strip: a cell per year, wide enough for a finger; on a narrow screen it runs over several rows. */
+  /* The strip: a cell per year (a long stretch without letters takes one, two columns wide), wide enough for a finger; on a narrow screen it runs over several rows. */
   .ct-tira { background: var(--paper-hi); border: 1px solid var(--rule); border-top: 3px solid var(--valance); padding: 1.1rem 1rem 0.75rem; margin: 0 0 1.5rem; }
   .ct-tira > p { margin: 0 0 1rem; max-width: var(--measure); }
   .ct-anios { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr)); gap: 0.75rem 0.1rem; }
   .ct-anios li { display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; margin: 0; }
+  .ct-anios .ct-tramo { grid-column: span 2; white-space: nowrap; }
   .ct-hoja { display: grid; place-items: center; height: 2.75rem; }
   .ct-hoja::before {
     content: ''; width: 1.9rem; height: 2.4rem; border: 1.5px solid var(--ink);

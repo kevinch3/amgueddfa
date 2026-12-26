@@ -127,6 +127,16 @@ export function anosSinCarta(p: PersonaDato): number[] {
   return Array.from({ length: b - a + 1 }, (_, k) => a + k).filter((y) => !con.has(y));
 }
 
+/** The strip's cells: one per year, but a stretch of 5 or more years without letters takes a single one. */
+export function tramos(conCarta: number[]): { desde: number; hasta: number }[] {
+  const con = [...new Set(conCarta)].sort((a, b) => a - b);
+  return con.flatMap((y, k) => {
+    const n = k ? y - con[k - 1] - 1 : 0;
+    const vacios = n >= 5 ? [{ desde: y - n, hasta: y - 1 }] : Array.from({ length: n }, (_, i) => ({ desde: y - n + i, hasta: y - n + i }));
+    return [...vacios, { desde: y, hasta: y }];
+  });
+}
+
 export interface Paso { tipo: 'carta' | 'parte'; carta: Carta; parte: Parte }
 export interface EnSerie { carta: Carta; k: number; antes: Paso | null; despues: Paso | null }
 

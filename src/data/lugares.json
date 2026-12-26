@@ -61,11 +61,11 @@
       },
       {
         "texto": "Y Drych, 9 de octubre de 1890",
-        "url": "https://newspapers.library.wales/view/3540180/3540182/7/"
+        "url": "/prensa/recortes/1890-10-09/#a2"
       },
       {
         "texto": "Y Drych, 11 de abril de 1895",
-        "url": "https://newspapers.library.wales/view/3542268/3542269/6/"
+        "url": "/prensa/recortes/1895-04-11/#a2"
       }
     ],
     "vista3d": "capilla-moriah",
@@ -199,7 +199,7 @@
       },
       {
         "texto": "Y Drych, 20 de marzo de 1890",
-        "url": "https://newspapers.library.wales/view/3539928/3539930/11/"
+        "url": "/prensa/recortes/1890-03-20/#a2"
       }
     ],
     "vista3d": "capilla-tabernacl"
@@ -470,11 +470,11 @@
       },
       {
         "texto": "Y Drych, 16 de agosto de 1894",
-        "url": "https://newspapers.library.wales/view/3541962/3541963/6/"
+        "url": "/prensa/recortes/1894-08-16/#a2"
       },
       {
         "texto": "Y Drych, 30 de abril de 1896",
-        "url": "https://newspapers.library.wales/view/3542754/3542755/3/"
+        "url": "/prensa/recortes/1896-04-30/#a2"
       },
       {
         "texto": "Y Drafod, 26 de diciembre de 1919",
@@ -594,11 +594,11 @@
     "precision": "osm",
     "fuente_posicion": "w459834498",
     "zona": "valle",
-    "resumen": "El cementerio junto a la capilla Moriah, donde descansan colonos llegados en el Mimosa. En abril de 1892 enterraron acá a un oficial de un buque de guerra inglés anclado en Puerto Madryn: murió de insolación cuando quiso llegar a pie hasta el valle, 40 millas sin agua. Fueron 20 soldados de casaca roja, 20 marineros y varios oficiales, y dispararon 60 tiros sobre la tumba.",
+    "resumen": "El cementerio junto a la capilla Moriah, donde descansan colonos llegados en el Mimosa. Una carta de 1892 cuenta que en abril de ese año enterraron acá a un oficial de un buque de guerra inglés anclado en Puerto Madryn: había salido a pie hacia el valle con otros dos, 40 millas sin agua, y murió de insolación. Al entierro fueron 20 soldados de casaca roja, 20 marineros y varios oficiales, y se dispararon 60 tiros sobre la tumba.",
     "fuentes": [
       {
         "texto": "Y Drych, 7 de julio de 1892",
-        "url": "https://newspapers.library.wales/view/3540990/3540992/15/"
+        "url": "/prensa/recortes/1892-07-07/#a2"
       },
       {
         "texto": "OpenStreetMap",
@@ -700,7 +700,7 @@
       },
       {
         "texto": "Y Drych, 20 de marzo de 1890",
-        "url": "https://newspapers.library.wales/view/3539928/3539930/11/"
+        "url": "/prensa/recortes/1890-03-20/#a2"
       }
     ],
     "vista3d": "cementerio-gaiman",
@@ -962,7 +962,7 @@
       },
       {
         "texto": "Y Drych, 9 de octubre de 1890",
-        "url": "https://newspapers.library.wales/view/3540180/3540182/7/"
+        "url": "/prensa/recortes/1890-10-09/#a2"
       }
     ],
     "vista3d": "valle-de-los-martires"

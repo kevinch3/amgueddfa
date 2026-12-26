@@ -41,7 +41,7 @@
     "zona": "valle",
     "anio": 1880,
     "congregacion": "Iglesia Protestante Independiente",
-    "resumen": "Su culto inaugural fue el 4 de enero de 1880, con el reverendo Abraham Matthews. Junto a ella está el cementerio donde descansan colonos llegados en el Mimosa.",
+    "resumen": "Su culto inaugural fue el 4 de enero de 1880, con el reverendo Abraham Matthews. Junto a ella está el cementerio donde descansan colonos llegados en el Mimosa. Acá también se festejaba la Fiesta del Desembarco (Gŵyl y Glaniad): hay noticias de 1886, 1890 y 1894. En 1886 hubo té, bara brith, discursos, canto y poesía.",
     "fuentes": [
       {
         "texto": "OpenStreetMap",
@@ -54,6 +54,18 @@
       {
         "texto": "Wikipedia: Anexo:Capillas galesas en el valle inferior del río Chubut",
         "url": "https://es.wikipedia.org/wiki/Anexo:Capillas_galesas_en_el_valle_inferior_del_r%C3%ADo_Chubut"
+      },
+      {
+        "texto": "Y Drych, 4 de noviembre de 1886",
+        "url": "https://newspapers.library.wales/view/3538672/3538673/4/"
+      },
+      {
+        "texto": "Y Drych, 9 de octubre de 1890",
+        "url": "https://newspapers.library.wales/view/3540180/3540182/7/"
+      },
+      {
+        "texto": "Y Drych, 11 de abril de 1895",
+        "url": "https://newspapers.library.wales/view/3542268/3542269/6/"
       }
     ],
     "vista3d": "capilla-moriah",
@@ -171,7 +183,7 @@
     "zona": "valle",
     "anio": 1889,
     "congregacion": "Iglesia Protestante Metodista",
-    "resumen": "En la calle Belgrano, en el centro de Trelew. Abrió sus puertas en 1889 y es el edificio en pie más antiguo de la ciudad.",
+    "resumen": "En la calle Belgrano, en el centro de Trelew. Abrió sus puertas en 1889 y es el edificio en pie más antiguo de la ciudad. El 4 de diciembre de 1889 los metodistas de Trelew, que ya tenían su capilla, hicieron un concierto con té. Al día siguiente hubo una Cymanfa Ganu, un encuentro de canto, dirigida por John Hop Jones. Todavía no tenían pastor.",
     "fuentes": [
       {
         "texto": "OpenStreetMap",
@@ -184,6 +196,10 @@
       {
         "texto": "Wikipedia: Anexo:Capillas galesas en el valle inferior del río Chubut",
         "url": "https://es.wikipedia.org/wiki/Anexo:Capillas_galesas_en_el_valle_inferior_del_r%C3%ADo_Chubut"
+      },
+      {
+        "texto": "Y Drych, 20 de marzo de 1890",
+        "url": "https://newspapers.library.wales/view/3539928/3539930/11/"
       }
     ],
     "vista3d": "capilla-tabernacl"
@@ -426,7 +442,7 @@
     "zona": "valle",
     "anio": 1917,
     "congregacion": "Iglesia Anglicana",
-    "resumen": "La capilla anglicana de la colonia, de 1917, en la zona rural de Maesteg.",
+    "resumen": "Capilla anglicana de 1917, en la zona rural de Maesteg. La levantaron para reconstruir una anterior, Llanddewi. Hubo otra iglesia anglicana en Trelew: una carta de febrero de 1896 cuenta que la había inaugurado el obispo Stirling y que oficiaba el pastor D. G. Davies.",
     "fuentes": [
       {
         "texto": "OpenStreetMap",
@@ -435,6 +451,26 @@
       {
         "texto": "Wikipedia: Anexo:Capillas galesas en el valle inferior del río Chubut",
         "url": "https://es.wikipedia.org/wiki/Anexo:Capillas_galesas_en_el_valle_inferior_del_r%C3%ADo_Chubut"
+      },
+      {
+        "texto": "Y Drafod, 2 de julio de 1915",
+        "url": "/prensa/y-drafod/1915-07-02/#a16"
+      },
+      {
+        "texto": "Y Drafod, 21 de septiembre de 1917",
+        "url": "/prensa/y-drafod/1917-09-21/#a15"
+      },
+      {
+        "texto": "Y Drych, 16 de agosto de 1894",
+        "url": "https://newspapers.library.wales/view/3541962/3541963/6/"
+      },
+      {
+        "texto": "Y Drych, 30 de abril de 1896",
+        "url": "https://newspapers.library.wales/view/3542754/3542755/3/"
+      },
+      {
+        "texto": "Y Drafod, 26 de diciembre de 1919",
+        "url": "/prensa/y-drafod/1919-12-26/#a8"
       }
     ],
     "vista3d": "capilla-san-david",
@@ -489,7 +525,7 @@
     "fuente_posicion": "w1194044943",
     "zona": "cordillera",
     "anio": 1897,
-    "resumen": "La primera capilla del valle 16 de Octubre: la de 1897, de madera y paja, junto al río Percy; el edificio de ladrillo de enfrente se terminó en 1910.",
+    "resumen": "La primera capilla del valle 16 de Octubre: la de 1897, de madera y paja, junto al río Percy; el edificio de ladrillo de enfrente se terminó en 1910. En enero de 1892, antes de tener un edificio, los colonos de Cwm Hyfryd ya habían empezado una escuela dominical que iba de casa en casa. Lo contó John Daniel Evans en una carta.",
     "fuentes": [
       {
         "texto": "OpenStreetMap",
@@ -498,6 +534,10 @@
       {
         "texto": "Wikipedia: Capilla Bethel (Trevelin)",
         "url": "https://es.wikipedia.org/wiki/Capilla_Bethel_(Trevelin)"
+      },
+      {
+        "texto": "Y Drych, 5 de mayo de 1892",
+        "url": "https://newspapers.library.wales/view/3540909/3540911/17/"
       }
     ],
     "vista3d": "capilla-bethel-trevelin",
@@ -636,7 +676,7 @@
     "precision": "osm",
     "fuente_posicion": "w125111283",
     "zona": "valle",
-    "resumen": "La mayoría de quienes descansan aquí fueron colonos galeses o sus descendientes; muchas lápidas llevan inscripciones en galés. Reúne tumbas trasladadas de cementerios más antiguos del pueblo.",
+    "resumen": "La mayoría de quienes descansan aquí fueron colonos galeses o sus descendientes; muchas lápidas llevan inscripciones en galés. Reúne tumbas trasladadas de cementerios más antiguos del pueblo. Gaiman ya tenía cementerio a fines de 1889: una carta lo llama el de más arriba del valle. No sabemos si era este o uno de los más antiguos.",
     "fuentes": [
       {
         "texto": "OpenStreetMap",
@@ -645,6 +685,10 @@
       {
         "texto": "Codeseira: Historia, religión y ritos funerarios (Revista Cruz del Sur, 2014)",
         "url": "https://www.revistacruzdelsur.ar/Numeros_001-010/RHCZDS-00804-Codeseira-Historia_Religion_ritos_funerarios.pdf"
+      },
+      {
+        "texto": "Y Drych, 20 de marzo de 1890",
+        "url": "https://newspapers.library.wales/view/3539928/3539930/11/"
       }
     ],
     "vista3d": "cementerio-gaiman",
@@ -890,7 +934,7 @@
     "precision": "wikidata",
     "fuente_posicion": "coordenadas de Wikipedia",
     "zona": "meseta",
-    "resumen": "Dyffryn y Merthyron: aquí, en marzo de 1884, fueron muertos tres compañeros de John Daniel Evans, que se salvó por el salto de su caballo Malacara.",
+    "resumen": "Dyffryn y Merthyron: aquí, en marzo de 1884, fueron muertos tres compañeros de John Daniel Evans, que se salvó por el salto de su caballo Malacara. Los tres eran John Hughes, de Brithdir (Dolgellau); Richard Davies, de cerca de Llanelli, y John Rowland Parry, un joven nacido en Rhuddlan. Los enterraron en una misma tumba, y Lewis Jones leyó el oficio. Una carta de 1890 ya llama al lugar Dyffryn y Merthyron, el Valle de los Mártires.",
     "fuentes": [
       {
         "texto": "Wikipedia: Valle de los Mártires",
@@ -899,6 +943,14 @@
       {
         "texto": "Wikipedia: Malacara (caballo)",
         "url": "https://es.wikipedia.org/wiki/Malacara_(caballo)"
+      },
+      {
+        "texto": "Y Drych, 29 de mayo de 1884",
+        "url": "https://newspapers.library.wales/view/3537556/3537557/3/"
+      },
+      {
+        "texto": "Y Drych, 9 de octubre de 1890",
+        "url": "https://newspapers.library.wales/view/3540180/3540182/7/"
       }
     ],
     "vista3d": "valle-de-los-martires"

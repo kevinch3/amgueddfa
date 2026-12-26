@@ -127,6 +127,13 @@ describe('loadSources: the list of source pages, asked for only when a live row 
     expect(m.sourceRef(nuevo, m.knownSources())).toBeNull();
   });
 
+  it('gets the list in a browser without AbortSignal.timeout', async () => {
+    const spy = vi.spyOn(AbortSignal, 'timeout').mockImplementation(() => { throw new TypeError('AbortSignal.timeout is not a function'); });
+    await m.loadSources([nuevo], { doc: doc(), fetchFn: answers([slug('persona:Ana')]) });
+    spy.mockRestore();
+    expect(m.sourceRef(nuevo, m.knownSources())!.href).toBe(page('persona:Ana'));
+  });
+
   it('asks for nothing for a fact that opens a page of this site, or a row no page shows', async () => {
     const fetchFn = answers([]);
     const own = contrib({ payload: { fuente: 'Programa: https://amgueddfa.org/item/abc/' } });

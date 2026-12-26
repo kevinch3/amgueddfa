@@ -207,14 +207,19 @@ export async function loadSources(rows: Pick<Contribution, 'type' | 'payload' | 
   });
   if (!unknown) return;
   listed ??= (async () => {
+    // Not AbortSignal.timeout(): an older browser lacks it, and would never get the list.
+    const stop = new AbortController();
+    const timer = setTimeout(() => stop.abort(), timeoutMs);
     try {
-      const r = await fetchFn(url(SOURCES_PATH), { signal: AbortSignal.timeout(timeoutMs) });
+      const r = await fetchFn(url(SOURCES_PATH), { signal: stop.signal });
       const v: unknown = r.ok ? await r.json() : null;
       if (!Array.isArray(v)) return false;
       for (const s of v) known.add(String(s));
       return true;
     } catch {
       return false;
+    } finally {
+      clearTimeout(timer);
     }
   })();
   if (!(await listed)) listed = null;

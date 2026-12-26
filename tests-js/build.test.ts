@@ -19,6 +19,7 @@ import { applyTags } from '../src/lib/tags';
 import type { FestivalSlug, Item } from '../src/lib/types';
 import { MEDIA_BASE, collectionPrefix } from '../src/lib/paths';
 import { isDeep } from '../src/lib/pagina-unica';
+import { cuando, enlaceParte, leible, personas } from '../src/lib/cartas';
 import { legibles, paginasPendientes, textoDe } from '../src/lib/prensa';
 import { itemHref } from '../src/lib/enlace';
 import { deepPages, readDict, translateHtml } from '../scripts/paginas_unicas.mjs';
@@ -1364,6 +1365,32 @@ describe('static build', () => {
     // the old addresses forward to the article; the edition keeps a card that opens it
     expect(raw('eisteddfod/item/7787ba3d410d/index.html')).toContain('location.replace("/prensa/recortes/2010-00-00/"');
     expect(read('trevelin/2010/index.html')).toContain('href="/prensa/recortes/2010-00-00/#a1"');
+  });
+
+  it('«Cartas de la colonia»: every letter in the HTML, linked when its clipping is here; the clipping leads back', () => {
+    const raw = (p: string) => readFileSync(join(DIST, p), 'utf8');
+    const cartas = personas().flatMap((p) => p.lista);
+    if (!cartas.some(leible)) return;
+    for (const l of ['', 'cy/', 'en/', 'zh/', 'it/', 'fr/', 'sv/']) {
+      const page = raw(`${l}prensa/cartas/index.html`);
+      expect(page.match(/data-orden="/g), l).toHaveLength(cartas.length);
+      expect(page.match(/class="ct-hoja[ "]/g), l).toHaveLength(cartas.length);
+      expect(raw(`${l}prensa/index.html`)).toContain(`href="/${l}prensa/cartas/"`);
+      expect(raw(`${l}prensa/recortes/index.html`)).toContain(`href="/${l}prensa/cartas/"`);
+      expect(raw('sitemap.xml')).toContain(`https://amgueddfa.org/${l}prensa/cartas/<`);
+    }
+    const page = raw('prensa/cartas/index.html');
+    for (const c of cartas) {
+      expect(page).toContain(`id="${c.id}"`);
+      expect(page).toContain(cuando(c));
+      for (const parte of c.partes) {
+        if (!parte) continue;
+        expect(page, c.id).toContain(`href="${enlaceParte(parte)}"`);
+        expect(raw(`prensa/${parte.coleccion}/${parte.numero}/index.html`), c.id).toContain(`href="/prensa/cartas/#${c.id}"`);
+      }
+    }
+    expect(page).toContain('href="/contacto/?pagina=%2Fprensa%2Fcartas%2F"');
+    expect(raw('llms.txt')).toContain('https://amgueddfa.org/prensa/cartas/');
   });
 
   it('legal pages exist, are linked from every page footer and the sitemap, and state the licences', () => {

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { conEnlaces } from '../src/lib/copiar-enlace';
+import { conEnlaces, copiarEnlaceHtml } from '../src/lib/copiar-enlace';
+import { hojaDeIconos, iconoHtml } from '../src/lib/iconos';
 import { agrupar, hechosVigentes, lineasAntesDelCuerpo, shortcodesComoEnlaces, deAnio, parseShortcode, parseTime, readingMinutes, renderArticulo, version, type ArchivoCtx, type Articulo, type ArticuloData, type Lang } from '../src/lib/articulos';
 // @ts-expect-error plain JS script
 import { lotes } from '../scripts/articulo_hechos.mjs';
@@ -210,5 +211,19 @@ describe('section links', () => {
     const html = renderArticulo('## Quince años **sin** «Eisteddfod»\n\nA.\n\n## Quince años sin Eisteddfod\n\nB.', 'a.md', ctx);
     expect([...html.matchAll(/<h2 id="([^"]+)">/g)].map((m) => m[1])).toEqual(['s-quince-anos-sin-eisteddfod', 's-quince-anos-sin-eisteddfod-2']);
     expect(conEnlaces(html)).toMatch(/<\/h2><button[^>]+data-copiar-enlace="s-quince-anos-sin-eisteddfod" aria-describedby="s-quince-anos-sin-eisteddfod"/);
+  });
+
+  it('draws its icon in place, or points to the drawing the page has once', () => {
+    expect(copiarEnlaceHtml({ heading: 'h' })).toContain('<path d="M10 14');
+    const comun = copiarEnlaceHtml({ heading: 'h', iconoComun: true });
+    expect(comun).not.toContain('<path');
+    const hoja = hojaDeIconos();
+    for (const i of ['copiar', 'escuchar'] as const) {
+      const id = iconoHtml(i, true).match(/<use href="#([^"]+)"/)![1];
+      expect(hoja).toContain(`<symbol id="${id}" viewBox="0 0 24 24"`);
+      // the same drawing either way
+      expect(hoja).toContain(iconoHtml(i).match(/<path[^>]*>/)![0]);
+    }
+    expect(comun).toContain(iconoHtml('copiar', true));
   });
 });

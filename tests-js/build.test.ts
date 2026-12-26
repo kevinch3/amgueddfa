@@ -1273,6 +1273,10 @@ describe('static build', () => {
       expect(issue).toMatch(/<article id="a\d+" class="np-articulo/);
       expect(issue).toContain('np-estado-');
       expect(issue).toMatch(/data-copiar-enlace="a\d+" aria-describedby="a\d+-titulo"/);
+      // a long issue stays light: each icon drawn once, and no scoping mark on its paragraphs
+      for (const ico of ['copiar', 'escuchar']) expect(issue.split(`<symbol id="ico-${ico}"`)).toHaveLength(2);
+      expect(issue).toContain('<use href="#ico-copiar"');
+      expect(issue).not.toMatch(/<p[^>]*data-astro-cid-/);
     } else expect(issue).not.toContain('class="np-articulo');
     for (const a of texto.articulos.filter((x) => x.estado === 'ocr')) {
       const words = a.texto.join(' ').match(/[A-Za-z]{4,}(?: [A-Za-z]{4,}){3}/)?.[0];

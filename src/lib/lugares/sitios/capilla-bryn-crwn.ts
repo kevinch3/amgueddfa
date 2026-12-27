@@ -8,6 +8,7 @@ import * as THREE from 'three';
 import { desdeArriba, marco, sur, type Punto } from '../geo';
 import { nave } from '../capilla';
 import type { Contexto } from '../motor-escena';
+import { SOL } from '../sol';
 import type { Sitio } from '../tipos';
 
 const A = (href: string, txt: string) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
@@ -65,6 +66,7 @@ export default function construir(c: Contexto): Sitio {
   });
 
   return {
+    sol: SOL, eje: 43.4, ambiente: { zona: 'valle' },
     toca: 'Tocá la capilla.',
     vistas: {
       frente: { target: V(x1, 3, 0), pos: V(x1 + 22, 4, 8) },

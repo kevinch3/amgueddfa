@@ -17,6 +17,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { dibujarColonia } from './bandera-colonia';
 import { fundir } from '../lugares/fundir';
+import { aves } from '../lugares/aves';
 import { mar } from '../lugares/mar';
 import { ALTA_MAR, mecer } from '../lugares/olas';
 import { haciaElSol, type Sol } from '../lugares/sol';
@@ -185,11 +186,12 @@ export function montar(stage: HTMLElement, tocar: (id: string) => void): Escena 
   /* ---- sea ---- */
   // the ship stands still and the water runs by: about five knots, slowed as the swell is
   const agua = mar({ olas: ALTA_MAR, cielo: 0xe9eee9, avance: 2.6, casco: { eslora: L, manga: 2 * B } }); scene.add(agua.grupo);
+  const pajaros = aves({ zona: 'altamar', centro: [0, 9, 0], radio: 150 }); scene.add(pajaros.grupo);
 
   /* ---- camera, opening, touch ---- */
   for (const g of [...Object.values(G), estribor, boteEstribor]) fundir(g, { vivos: banderas.map((b) => b.o) }); // hundreds of shapes, a few dozen draws
   let abierto = false, vuelo: { t0: number; a0: V3; b0: V3; a: V3; b: V3 } | null = null;
-  const abrir = (v: boolean) => { abierto = v; estribor.visible = boteEstribor.visible = agua.grupo.visible = !v; scene.background = v ? PAPEL : CIELO; };
+  const abrir = (v: boolean) => { abierto = v; estribor.visible = boteEstribor.visible = agua.grupo.visible = pajaros.grupo.visible = !v; scene.background = v ? PAPEL : CIELO; };
   function ir(vista: string, ya = false) {
     const [t, p] = VISTAS[vista] ?? VISTAS.barco, a = V(t[0], t[1], t[2]), b = V(p[0], p[1], p[2]).sub(a).multiplyScalar(Math.max(1, 1.45 / cam.aspect)).add(a);
     abrir(ADENTRO.has(vista));
@@ -213,7 +215,7 @@ export function montar(stage: HTMLElement, tocar: (id: string) => void): Escena 
     // it rides the swell it is drawn on; cut open, or for who asked for less motion, it stands still
     const s = quieto ? 0 : t / 1000, m = abierto || quieto ? null : mecer(ALTA_MAR, L, 2 * B, s);
     ship.position.y = m?.alza ?? 0; ship.rotation.set((m?.balanceo ?? 0) + INCLINA * Number(!abierto), 0, m?.cabeceo ?? 0); agua.mover(s);
-    if (!quieto) for (const b of banderas) b.ondear(s);
+    if (!quieto) { for (const b of banderas) b.ondear(s); pajaros.mover(s); }
     ctl.update(); ren.render(scene, cam);
   });
   const acercar = (f: number) => { const a = ctl.target.clone(), d = cam.position.clone().sub(a), l = T.MathUtils.clamp(d.length() * f, ctl.minDistance, ctl.maxDistance); vuelo = { t0: performance.now() - (quieto ? 1100 : 600), a0: a, b0: cam.position.clone(), a, b: a.clone().add(d.setLength(l)) }; };

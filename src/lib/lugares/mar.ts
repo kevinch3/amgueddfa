@@ -15,6 +15,8 @@ export interface OpcionesMar {
   cielo?: number;
   /** How fast the scene's ship moves towards +x, metres a second: the water runs the other way. */
   avance?: number;
+  /** Water that is not a disc (a bay): its own flat shape, already in place, and where a point is wet. The swell is then only drawn, not raised. */
+  forma?: { geo: THREE.BufferGeometry; y: number; moja: (x: number, z: number) => boolean; centro: [number, number] };
   /** The hull that parts the water: draws its foam and wake. */
   casco?: { eslora: number; manga: number };
 }
@@ -24,7 +26,7 @@ export interface Mar { grupo: THREE.Group; mover: (t: number) => void }
 let semilla = 11;
 const azar = () => (semilla = (semilla * 16807) % 2147483647) / 2147483647;
 
-export function mar({ olas = ALTA_MAR, radio = 420, tintas = [0x97b8ba, 0xa9c6c6, 0xc3d9d6], trazo = 0x7aa0a3, cielo = 0xe9eee9, avance = 0, casco }: OpcionesMar = {}): Mar {
+export function mar({ olas = ALTA_MAR, radio = 420, tintas = [0x97b8ba, 0xa9c6c6, 0xc3d9d6], trazo = 0x7aa0a3, cielo = 0xe9eee9, avance = 0, casco, forma }: OpcionesMar = {}): Mar {
   semilla = 11;
   const grupo = new THREE.Group(), tiempo = { value: 0 };
   // the same sum as alturaDelAgua: the ship and the water must agree
@@ -32,7 +34,7 @@ export function mar({ olas = ALTA_MAR, radio = 420, tintas = [0x97b8ba, 0xa9c6c6
     float lejos(vec2 p){ return smoothstep(${(radio * 0.3).toFixed(1)}, ${(radio * 0.96).toFixed(1)}, length(p)); }`;
   const tope = olas.reduce((s, o) => s + o.alto / 2, 0) || 1;
   const pintura = (extra: Record<string, THREE.IUniform>, vertexShader: string, fragmentShader: string, o: THREE.ShaderMaterialParameters = {}) =>
-    new THREE.ShaderMaterial({ uniforms: { t: tiempo, cielo: { value: new THREE.Color(cielo) }, ...extra }, vertexShader: OLA + vertexShader, fragmentShader, ...o });
+    new THREE.ShaderMaterial({ uniforms: { t: tiempo, cielo: { value: new THREE.Color(cielo) }, ...extra }, vertexShader: OLA + vertexShader, fragmentShader: OLA + fragmentShader, ...o });
   const poner = <O extends THREE.Object3D>(o: O) => { o.frustumCulled = false; grupo.add(o); return o; };
 
   /* ---- the surface: rings that are close together near the middle ---- */
@@ -43,23 +45,24 @@ export function mar({ olas = ALTA_MAR, radio = 420, tintas = [0x97b8ba, 0xa9c6c6
   for (let i = 1; i < anillos; i++) for (let j = 0; j < gajos; j++) ix.push(id(i, j), id(i, j + 1), id(i + 1, j), id(i, j + 1), id(i + 1, j + 1), id(i + 1, j));
   const geo = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(ix);
   const [hondo, medio, cresta] = tintas.map((c) => ({ value: new THREE.Color(c) }));
-  poner(new THREE.Mesh(geo, pintura({ hondo, medio, cresta },
-    'varying float h, k; void main(){ vec3 p = position; k = lejos(p.xz); h = ola(p.xz); p.y += h * (1.0 - k); gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); }',
+  poner(new THREE.Mesh(forma?.geo ?? geo, pintura({ hondo, medio, cresta },
+    `varying float k; varying vec2 q; void main(){ vec3 p = position; q = p.xz; k = ${forma ? '0.0' : 'lejos(p.xz)'}; p.y += ${forma ? forma.y.toFixed(3) : 'ola(p.xz) * (1.0 - k)'}; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); }`,
     // four flat tints with a soft edge, like washes of ink
-    `uniform vec3 hondo, medio, cresta, cielo; varying float h, k; void main(){ float v = clamp(h / ${tope.toFixed(3)} * 0.5 + 0.5, 0.0, 1.0) * 4.0, e = floor(v) + smoothstep(0.75, 1.0, fract(v)); v = e / 4.0;
+    `uniform vec3 hondo, medio, cresta, cielo; varying float k; varying vec2 q; void main(){ float cerca = clamp(1.6 - length(fwidth(q)) * ${(11 / Math.min(...olas.map((o) => o.largo))).toFixed(3)}, 0.0, 1.0), v = clamp(cerca * ola(q${forma ? ' + 2.6 * sin(q.yx * 0.17 + 1.3) + 5.0 * sin(q.yx * 0.043)' : ''}) / ${tope.toFixed(3)} * 0.5 + 0.5, 0.0, 1.0) * 4.0, e = floor(v) + smoothstep(0.75, 1.0, fract(v)); v = e / 4.0;
       vec3 c = v < 0.5 ? mix(hondo, medio, v * 2.0) : mix(medio, cresta, v * 2.0 - 1.0); gl_FragColor = vec4(mix(c, cielo, k * 0.85), 1.0);\n#include <colorspace_fragment>
-    }`, { polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 })));
+    }`, forma ? {} : { polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 })));
 
   /* ---- ink strokes that ride the swell and drift astern ---- */
-  const R = Math.min(radio * 0.55, 170), c0: number[] = [], d0: number[] = [], cuantos = 900;
+  const R = Math.min(radio * 0.55, 170), [ox, oz] = forma?.centro ?? [0, 0], c0: number[] = [], d0: number[] = [], cuantos = 900;
   for (let i = 0; i < cuantos; i++) {
     const x = (azar() * 2 - 1) * R, z = (azar() * 2 - 1) * R * (0.25 + 0.75 * azar()), w = 0.5 + azar() * 1.7, q = 0.1 + azar() * 0.16;
-    for (const [dx, dz] of [[-w, 0], [0, q], [0, q], [w, 0]]) { c0.push(x, 0, z); d0.push(dx, dz); }
+    if (forma && !(forma.moja(ox + x - w, oz + z) && forma.moja(ox + x + w, oz + z))) continue;
+    for (const [dx, dz] of [[-w, 0], [0, q], [0, q], [w, 0]]) { c0.push(ox + x, 0, oz + z); d0.push(dx, dz); }
   }
-  const correr = `mod(position.x - ${avance.toFixed(3)} * t + ${R.toFixed(1)}, ${(2 * R).toFixed(1)}) - ${R.toFixed(1)}`;
+  const correr = !avance ? 'position.x' : `mod(position.x - ${avance.toFixed(3)} * t + ${R.toFixed(1)}, ${(2 * R).toFixed(1)}) - ${R.toFixed(1)}`;
   const gt = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(c0, 3)).setAttribute('d', new THREE.Float32BufferAttribute(d0, 2));
   poner(new THREE.LineSegments(gt, pintura({ tinta: { value: new THREE.Color(trazo) } },
-    `attribute vec2 d; varying float a; void main(){ vec2 c = vec2(${correr}, position.z), p = c + d; a = 1.0 - smoothstep(${(R * 0.55).toFixed(1)}, ${R.toFixed(1)}, length(c)); gl_Position = projectionMatrix * modelViewMatrix * vec4(p.x, ola(p) * (1.0 - lejos(p)) + 0.04, p.y, 1.0); }`,
+    `attribute vec2 d; varying float a; void main(){ vec2 c = vec2(${correr}, position.z), p = c + d; a = 1.0 - smoothstep(${(R * 0.55).toFixed(1)}, ${R.toFixed(1)}, length(c - vec2(${ox.toFixed(1)}, ${oz.toFixed(1)}))); gl_Position = projectionMatrix * modelViewMatrix * vec4(p.x, ${forma ? (forma.y + 0.02).toFixed(3) : 'ola(p) * (1.0 - lejos(p)) + 0.04'}, p.y, 1.0); }`,
     'uniform vec3 tinta; varying float a; void main(){ gl_FragColor = vec4(tinta, a * 0.9);\n#include <colorspace_fragment>\n }', { transparent: true, depthWrite: false })));
 
   /* ---- foam: patches born along the hull that spread, shrink and are left behind ---- */

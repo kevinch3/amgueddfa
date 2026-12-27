@@ -69265,6 +69265,45 @@
    "cabecera": "Y Drych"
   },
   {
+   "id": "b8160fd58466",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1878,
+    "inferred": false,
+    "undated": false,
+    "month": 1,
+    "day": 3
+   },
+   "tipo": "prensa",
+   "title": "Y Drych 1878-01-03",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1878/1878-01-03_y-drych/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3535659/3535664/43/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-27",
+   "note_public": "Página 5 de «Y Drych», el semanario de los galeses de Estados Unidos. Traducción automática, transcrita de la imagen de la página y en revisión. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Drych, Estados Unidos (1878) · derechos desconocidos según la Biblioteca Nacional de Gales",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "b8160fd58466/thumb.webp",
+   "page_paths": [
+    "b8160fd58466/p01.webp"
+   ],
+   "page_size": [
+    373,
+    464
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1878-01-03",
+   "cabecera": "Y Drych"
+  },
+  {
    "id": "4e0b32d11f4d",
    "coleccion": "recortes",
    "fecha": {
@@ -69501,6 +69540,45 @@
    "text_excerpt": null,
    "table": null,
    "numero": "1881-08-18",
+   "cabecera": "Y Drych"
+  },
+  {
+   "id": "c125ac1efbe5",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1881,
+    "inferred": false,
+    "undated": false,
+    "month": 9,
+    "day": 8
+   },
+   "tipo": "prensa",
+   "title": "Y Drych 1881-09-08",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1881/1881-09-08_y-drych/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3536350/3536352/12/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-27",
+   "note_public": "Página 2 de «Y Drych», el semanario de los galeses de Estados Unidos. Traducción automática, transcrita de la imagen de la página y en revisión. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Drych, Estados Unidos (1881) · derechos desconocidos según la Biblioteca Nacional de Gales",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "c125ac1efbe5/thumb.webp",
+   "page_paths": [
+    "c125ac1efbe5/p01.webp"
+   ],
+   "page_size": [
+    375,
+    499
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1881-09-08",
    "cabecera": "Y Drych"
   },
   {
@@ -69830,6 +69908,84 @@
    "text_excerpt": null,
    "table": null,
    "numero": "1882-12-21",
+   "cabecera": "Y Drych"
+  },
+  {
+   "id": "65ab8643e402",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1883,
+    "inferred": false,
+    "undated": false,
+    "month": 2,
+    "day": 15
+   },
+   "tipo": "prensa",
+   "title": "Y Drych 1883-02-15",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1883/1883-02-15_y-drych/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3536980/3536984/58/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-27",
+   "note_public": "Página 4 de «Y Drych», el semanario de los galeses de Estados Unidos. Traducción automática, transcrita de la imagen de la página y en revisión. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Drych, Estados Unidos (1883) · derechos desconocidos según la Biblioteca Nacional de Gales",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "65ab8643e402/thumb.webp",
+   "page_paths": [
+    "65ab8643e402/p01.webp"
+   ],
+   "page_size": [
+    395,
+    628
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1883-02-15",
+   "cabecera": "Y Drych"
+  },
+  {
+   "id": "7582ca0d55c9",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1883,
+    "inferred": false,
+    "undated": false,
+    "month": 3,
+    "day": 15
+   },
+   "tipo": "prensa",
+   "title": "Y Drych 1883-03-15",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1883/1883-03-15_y-drych/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3537016/3537020/45/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-27",
+   "note_public": "Página 4 de «Y Drych», el semanario de los galeses de Estados Unidos. Michael D. Jones promovía la emigración a la colonia y escribe para convencer a los galeses de ir. Un mes antes, el mismo diario había publicado una carta de la colonia que hablaba del dique roto y del temor a otro año de hambre. Traducción automática, transcrita de la imagen de la página y en revisión. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Drych, Estados Unidos (1883) · derechos desconocidos según la Biblioteca Nacional de Gales",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "7582ca0d55c9/thumb.webp",
+   "page_paths": [
+    "7582ca0d55c9/p01.webp"
+   ],
+   "page_size": [
+    404,
+    621
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1883-03-15",
    "cabecera": "Y Drych"
   },
   {
@@ -72030,6 +72186,84 @@
    "cabecera": "Y Drych"
   },
   {
+   "id": "2cd55413f5a7",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1899,
+    "inferred": false,
+    "undated": false,
+    "month": 3,
+    "day": 2
+   },
+   "tipo": "prensa",
+   "title": "Y Drych 1899-03-02",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1899/1899-03-02_y-drych/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3544059/3544062/32/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-27",
+   "note_public": "Página 3 de «Y Drych», el semanario de los galeses de Estados Unidos. El autor habla de los colonos como «ellos» y opina desde afuera, con dureza hacia el gobierno argentino. El «viva España» del final no corresponde a la Argentina, que ya era un país independiente. Traducción automática, transcrita de la imagen de la página y en revisión. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Drych, Estados Unidos (1899) · derechos desconocidos según la Biblioteca Nacional de Gales",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "2cd55413f5a7/thumb.webp",
+   "page_paths": [
+    "2cd55413f5a7/p01.webp"
+   ],
+   "page_size": [
+    414,
+    644
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1899-03-02",
+   "cabecera": "Y Drych"
+  },
+  {
+   "id": "8958d0217ed4",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1899,
+    "inferred": false,
+    "undated": false,
+    "month": 5,
+    "day": 25
+   },
+   "tipo": "prensa",
+   "title": "Y Drych 1899-05-25",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1899/1899-05-25_y-drych/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3544163/3544166/19/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-27",
+   "note_public": "Página 3 de «Y Drych», el semanario de los galeses de Estados Unidos. Traducción automática, transcrita de la imagen de la página y en revisión. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Drych, Estados Unidos (1899) · derechos desconocidos según la Biblioteca Nacional de Gales",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "8958d0217ed4/thumb.webp",
+   "page_paths": [
+    "8958d0217ed4/p01.webp"
+   ],
+   "page_size": [
+    404,
+    180
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1899-05-25",
+   "cabecera": "Y Drych"
+  },
+  {
    "id": "54e6675f0f52",
    "coleccion": "recortes",
    "fecha": {
@@ -72226,6 +72460,45 @@
    "text_excerpt": null,
    "table": null,
    "numero": "1900-03-15",
+   "cabecera": "Y Drych"
+  },
+  {
+   "id": "60825d207125",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1900,
+    "inferred": false,
+    "undated": false,
+    "month": 11,
+    "day": 1
+   },
+   "tipo": "prensa",
+   "title": "Y Drych 1900-11-01",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1900/1900-11-01_y-drych/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3544838/3544842/69/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-27",
+   "note_public": "Página 4 de «Y Drych», el semanario de los galeses de Estados Unidos. Traducción automática, transcrita de la imagen de la página y en revisión. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Drych, Estados Unidos (1900) · derechos desconocidos según la Biblioteca Nacional de Gales",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "60825d207125/thumb.webp",
+   "page_paths": [
+    "60825d207125/p01.webp"
+   ],
+   "page_size": [
+    352,
+    238
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1900-11-01",
    "cabecera": "Y Drych"
   },
   {

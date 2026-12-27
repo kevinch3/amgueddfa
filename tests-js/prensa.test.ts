@@ -153,6 +153,8 @@ describe('the press', () => {
     expect(resumenClaves(1, 1)).toEqual([{ key: 'prensa.una_pagina' }, { key: 'prensa.un_articulo' }]);
     expect(resumenClaves(2, 0)).toEqual([{ key: 'prensa.n_paginas', vars: { n: 2 } }, { key: 'prensa.transcripcion_en_curso' }]);
     expect(resumenClaves(0, 1)).toEqual([{ key: 'prensa.resumen_sin_paginas' }]);
+    expect(resumenClaves(1, 2, true)[0]).toEqual({ key: 'prensa.una_imagen' });
+    expect(resumenClaves(3, 2, true)[0]).toEqual({ key: 'prensa.n_imagenes', vars: { n: 3 } });
   });
 });
 

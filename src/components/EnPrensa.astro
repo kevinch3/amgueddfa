@@ -15,7 +15,7 @@ const filas = articulos.map(({ item, a }) => {
     sin,
     diario: item.cabecera ?? t(`festivales.${item.coleccion}`),
     fecha: item.fecha.inferred ? t('prensa.hacia', { fecha: fechaLarga(item.numero!, intlLocales()) }) : fechaLarga(item.numero!, intlLocales()),
-    pagina: item.pages > 1 ? t('prensa.pagina', { n: a.p }) : null,
+    pagina: item.pages > 1 ? t(item.cabecera ? 'prensa.imagen' : 'prensa.pagina', { n: a.p }) : null,
     comienzo: comienzo(a),
   };
 });

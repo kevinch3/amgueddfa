@@ -8,6 +8,7 @@ import * as THREE from 'three';
 import { asentar } from './relieve';
 import { fundir } from './fundir';
 import { sombras } from './sombras';
+import { haciaElSol } from './sol';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { conjuntoDe, cuadros, type Punto } from './geo';
 import { COLOR, crearContexto, type Contexto, type ObjetoEscena } from './motor-escena';
@@ -23,6 +24,7 @@ export function montar(stage: HTMLElement, panel: HTMLElement, construir: Constr
   const ctx = crearContexto(stage);
   const { renderer, scene, camera, world, V, ruleLine, polyline, rotulo, objetos } = ctx;
   const sitio = construir(ctx);
+  if (sitio.sol) ctx.sol.position.set(...haciaElSol(sitio.sol, sitio.eje ?? sitio.relieve?.eje ?? 0)).multiplyScalar(60);
   if (sitio.relieve) { // a place with real ground gets room to zoom out to the whole block
     const L = sitio.relieve.lado;
     sitio.distancia = [sitio.distancia[0], Math.max(sitio.distancia[1], L * 1.1)];

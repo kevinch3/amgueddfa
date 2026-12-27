@@ -4,6 +4,7 @@
  * docs/superpowers/specs/2026-12-14-lugares-design.md.
  */
 import type { Punto } from './geo';
+import type { Sol } from './sol';
 
 export interface Vec3Like { x: number; y: number; z: number }
 
@@ -84,6 +85,10 @@ export interface Sitio {
   inicio: () => string;
   /** Real ground; without it the place stands on flat paper. */
   relieve?: Relieve;
+  /** Where the sun stands (sol.ts), so that light and shadows fall as they would there; left out, the engine's old fixed light. */
+  sol?: Sol;
+  /** The frame's turn, as given to `marco`: north for the sun. A place with `relieve` has it there already. */
+  eje?: number;
   /** Called once a frame (the Moriah flags turn to face the camera). */
   animar?: () => void;
   /** The groups `animar` turns or moves: the engine joins everything else by material (fundir.ts) and must leave these whole. */

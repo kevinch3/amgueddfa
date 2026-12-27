@@ -231,7 +231,7 @@ export function crearContexto(stage: HTMLElement) {
   const FUENTES = (lista: string[]) => `<p class="fuente">Fuentes: ${lista.join(' · ')}</p>`;
 
   return {
-    THREE, renderer, scene, camera, world, V,
+    THREE, renderer, scene, sol, camera, world, V,
     wallMat, roofMat, baseMat, glassMat, doorMat, inkLine, softLine, ruleLine, linea,
     outlined, polyline, SL, T, ext, house, parapet, chevron, roundArch, pointedArch, circle, opening, anchor, plaque, place,
     casita, arbol, senda, rotulo, flagTex, mallas, objetos, objeto, FUENTES, papel,

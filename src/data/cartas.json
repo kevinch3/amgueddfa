@@ -188,11 +188,25 @@
       "nombre": "John Jones",
       "cartas": [
         {
+          "id": "jones-1895-04",
+          "escrita": null,
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1895-04-11", "fuente": "https://newspapers.library.wales/view/3542268/3542270/18/" }
+          ]
+        },
+        {
           "id": "jones-1895-09",
           "escrita": "1895-09-08",
           "recortes": [
             { "coleccion": "recortes", "numero": "1895-11-21", "fuente": "https://newspapers.library.wales/view/3542547/3542548/" },
             { "coleccion": "recortes", "numero": "1895-11-28", "fuente": "https://newspapers.library.wales/view/3542556/3542557/8/" }
+          ]
+        },
+        {
+          "id": "jones-1899-08",
+          "escrita": null,
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1899-08-03", "fuente": "https://newspapers.library.wales/view/3544253/3544256/30/" }
           ]
         }
       ]

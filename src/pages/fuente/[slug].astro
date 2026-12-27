@@ -55,6 +55,8 @@ const extracto = escrito && textExcerpt(escrito)?.replace(/^([\s\S]{500,})\s\S*$
 const video = cita?.tipo === 'video' ? cita : null;
 // A book, a letter, a conversation: there is no page of it to show.
 const sinPagina = !source.url && !cita && source.items.length === 0;
+// Every document taken from here is held back (a child, rights still to be asked): the page says so instead of looking empty.
+const reservada = source.items.length > 0 && source.items.every((i) => !isPublic(i));
 const where = (c: Contribution) =>
   c.item_id ? url(`item/${c.item_id}/`) : c.coleccion && c.year ? url(`${c.coleccion}/${c.year}/`) : null;
 const whereLabel = (c: Contribution) =>
@@ -134,7 +136,7 @@ const contributions = [...source.contributions].sort((a, b) =>
           <figcaption class="muted">{t('fuentes.captura_video')}{video.segundo !== null && <>{' '}{t('fuentes.captura_minuto', { minuto: minuto(video.segundo) })}</>}</figcaption>
         </figure>
       ) : !web && (
-        <p class="muted">{t(sinPagina ? 'fuentes.sin_pagina' : 'fuentes.sin_captura')}</p>
+        <p class="muted">{t(sinPagina ? 'fuentes.sin_pagina' : reservada ? 'fuentes.reservada' : 'fuentes.sin_captura')}</p>
       )}
     </section>}
 

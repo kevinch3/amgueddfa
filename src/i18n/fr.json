@@ -1322,6 +1322,7 @@
     "captura_video": "L’image que YouTube affiche pour la vidéo.",
     "captura_minuto": "L’information se trouve à la minute {minuto}.",
     "sin_pagina": "C’est un livre, une lettre, une conversation ou un document non publié : il n’y a pas de page à montrer. Ses données et ce que les archives en ont tiré figurent ci-dessous.",
+    "reservada": "Le musée conserve cette image ou ce document mais ne le montre pas : il peut y avoir des enfants, des données personnelles ou des droits que nous n’avons pas encore pu demander. S’il est à vous, ou si vous connaissez la personne qui l’a publié, écrivez-nous.",
     "datos_titulo": "Données de la source",
     "tipo": "Type",
     "original": "Adresse d'origine",

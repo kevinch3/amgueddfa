@@ -276,3 +276,20 @@ def test_page_one_size_is_recorded_even_when_fresh(tmp_path):
     Image.new("RGB", (2000, 3000), "red").save(arch / "a.jpg")
     assert derive(mk("a.jpg", "image"), arch, out).page_size == [800, 1200]
     assert derive(mk("a.jpg", "image"), arch, out).page_size == [800, 1200]  # skipped (fresh), still known
+
+
+def test_press_strip_keeps_its_width(tmp_path):
+    """A clipping cut to its column stays readable: its height is not squeezed, and its thumbnail is its top."""
+    arch, out = tmp_path / "a", tmp_path / "m"
+    arch.mkdir()
+    Image.new("RGB", (400, 3000), "white").save(arch / "tira.png")
+    Image.new("RGB", (1600, 5000), "white").save(arch / "ancha.png")
+    Image.new("RGB", (2600, 4000), "white").save(arch / "pagina.png")
+    sizes = {}
+    for name in ("tira", "ancha", "pagina"):
+        it = Item(id=name, coleccion="recortes", year=1890, undated=False, tipo="prensa", title="t", formato="image",
+                  src_path=f"{name}.png", src_pages=[f"{name}.png"], numero="1890-01-01")
+        sizes[name] = derive(it, arch, out).page_size
+    assert sizes == {"tira": [400, 3000], "ancha": [1200, 3750], "pagina": [1300, 2000]}
+    with Image.open(out / "tira" / "thumb.webp") as im:
+        assert im.width > 200

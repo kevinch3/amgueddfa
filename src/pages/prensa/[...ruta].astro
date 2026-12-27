@@ -176,7 +176,7 @@ const jsonLd = ldGraph(
                 <div>
                   <h3><a href={url(`${col.id}/${c.item.numero}/`)}>{c.item.cabecera ? `${c.item.cabecera}, ${c.fecha}` : c.fecha}</a></h3>
                   {c.dia.nth > 1 && <p class="muted small">{t('prensa.otro_del_dia', { n: c.dia.nth })}</p>}
-                  <p class="muted small">{resumenClaves(c.item.pages, c.n).map((r) => t(r.key, r.vars)).join(' · ')}</p>
+                  <p class="muted small">{resumenClaves(c.item.pages, c.n, Boolean(c.item.cabecera)).map((r) => t(r.key, r.vars)).join(' · ')}</p>
                   {c.heads.length > 0 && <ul class="pr-heads">{c.heads.map((a) => <li lang={contentLang(a.lang)}><a href={`${url(`${col.id}/${c.item.numero}/`)}#a${a.n}`}>{titular(a.titulo)}</a></li>)}</ul>}
                   {c.eisteddfod && <p><span class="badge pr-eis">{t('prensa.con_eisteddfod')}</span></p>}
                 </div>

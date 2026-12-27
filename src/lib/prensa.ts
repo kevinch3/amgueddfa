@@ -128,10 +128,12 @@ export function porMes(coleccion: string, year: number): { month: number; numero
 
 /** What an issue holds, for its card and its page, as labels to join with « · »: its pages (one or
  *  many) and its articles read, or that the reading is under way; a web note is text alone. */
-export function resumenClaves(pages: number, articulos: number): { key: string; vars?: Record<string, number> }[] {
+export function resumenClaves(pages: number, articulos: number, recorte = false): { key: string; vars?: Record<string, number> }[] {
   const cuenta = (n: number, uno: string, varios: string) => (n === 1 ? { key: uno } : { key: varios, vars: { n } });
   if (pages === 0) return [{ key: 'prensa.resumen_sin_paginas' }];
-  return [cuenta(pages, 'prensa.una_pagina', 'prensa.n_paginas'), articulos ? cuenta(articulos, 'prensa.un_articulo', 'prensa.n_articulos') : { key: 'prensa.transcripcion_en_curso' }];
+  // A clipping's images are pieces of a page, not pages.
+  const imagenes = recorte ? cuenta(pages, 'prensa.una_imagen', 'prensa.n_imagenes') : cuenta(pages, 'prensa.una_pagina', 'prensa.n_paginas');
+  return [imagenes, articulos ? cuenta(articulos, 'prensa.un_articulo', 'prensa.n_articulos') : { key: 'prensa.transcripcion_en_curso' }];
 }
 
 /** The ISO date of an issue as far as it is known ("1954-11-26", "2016-08", "2011"): for JSON-LD and the .md twin. */

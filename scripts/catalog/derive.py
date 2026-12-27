@@ -16,6 +16,9 @@ from .model import Item
 PAGE_LONG, PAGE_Q = 1200, 70
 # A newspaper page is dense small type: unreadable at 1200 px (the press, docs/reglas.md).
 PRESS_LONG = 2000
+# A clipping cut to its column is a strip, many times taller than wide: 2000 px of height would
+# leave its type unreadable, so its width is what is limited.
+STRIP_RATIO, STRIP_WIDTH = 2.5, 1200
 THUMB_LONG, THUMB_Q = 320, 60
 PDF_DPI = 110
 EXCERPT_LEN = 600
@@ -36,6 +39,16 @@ def _save(im: Image.Image, dest: Path, long_side: int, quality: int) -> None:
     im = im.copy()
     im.thumbnail((long_side, long_side), Image.LANCZOS)
     im.save(dest, "WEBP", quality=quality, method=6)
+
+
+def _save_press(im: Image.Image, page: Path, thumb: Path | None) -> None:
+    im = ImageOps.exif_transpose(im)
+    strip = im.height > STRIP_RATIO * im.width
+    if strip and im.width > STRIP_WIDTH:
+        im = im.resize((STRIP_WIDTH, round(im.height * STRIP_WIDTH / im.width)), Image.LANCZOS)
+    _save(im, page, im.height if strip else PRESS_LONG, PAGE_Q)
+    if thumb:  # a strip's thumbnail is its top, where the headline is
+        _save(im.crop((0, 0, im.width, round(im.width * 1.5))) if strip else im, thumb, THUMB_LONG, THUMB_Q)
 
 
 def _excerpt(text: str) -> str:
@@ -238,9 +251,7 @@ def derive(item: Item, archive: Path, out_root: Path) -> Item:
             try:
                 for n, s in enumerate(srcs, 1):
                     with Image.open(s) as im:
-                        _save(im, tmp / f"p{n:02d}.webp", PRESS_LONG, PAGE_Q)
-                        if n == 1:
-                            _save(im, tmp / "thumb.webp", THUMB_LONG, THUMB_Q)
+                        _save_press(im, tmp / f"p{n:02d}.webp", tmp / "thumb.webp" if n == 1 else None)
                 shutil.rmtree(out, ignore_errors=True)
                 tmp.rename(out)
             finally:

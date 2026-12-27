@@ -36,6 +36,8 @@ const texto = isPublic(item) ? textoDe(col.id, numero) : null;
 const articulos = legibles(texto);
 const pendientes = paginasPendientes(texto);
 const pages = pageUrls(item);
+// A clipping (an entry with its own paper) shows pieces of a page: they are called images, not pages.
+const rotulo = item.cabecera ? 'imagen' : 'pagina';
 const { antes, despues } = vecinos(col.id, numero);
 const lang = (l: string) => contentLang(l);
 // A letter of «Cartas de la colonia»: its place in the series over the text, the ones before and after under it.
@@ -53,7 +55,7 @@ const nombreDe = (a: Articulo) => (sin(a) ? (a.tipo === 'noticia' ? t('prensa.si
 const puedeEscucharse = (a: Articulo) => a.tipo !== 'aviso' && esIdiomaTts(a.lang);
 const hayTts = isPublic(item) && articulos.some(puedeEscucharse);
 const titulo = `${cabecera}, ${fecha}`;
-const resumen = resumenClaves(item.pages, articulos.length).map((r) => t(r.key, r.vars)).join(' · ');
+const resumen = resumenClaves(item.pages, articulos.length, Boolean(item.cabecera)).map((r) => t(r.key, r.vars)).join(' · ');
 const here = url(`${col.id}/${numero}/`);
 const derechos = derechosDe(item);
 const jsonLd = !isPublic(item) ? null : ldGraph(
@@ -98,14 +100,14 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
     </p>
   </header>
 
-  <div class="np">
+  <div class:list={["np", item.cabecera && "np-de-recorte"]}>
     {pages.length > 0 && (
       <div class="np-visor">
-        <div class="np-paginas" id="np-paginas" tabindex="0" role="group" aria-label={t('prensa.pagina_de', { n: 1, total: pages.length })}>
+        <div class="np-paginas" id="np-paginas" tabindex="0" role="group" aria-label={t(`prensa.${rotulo}_de`, { n: 1, total: pages.length })}>
           {pages.map((src, k) => (
             <figure id={`p${k + 1}`}>
-              <a href={src} aria-label={t('prensa.abrir_imagen')}><img src={src} alt={t('prensa.pagina_alt', { titulo: cabecera, n: k + 1 })} loading={k === 0 ? 'eager' : 'lazy'} decoding="async" width={item.page_size?.[0]} height={item.page_size?.[1]} /></a>
-              <figcaption class="small muted">{t('prensa.pagina_de', { n: k + 1, total: pages.length })}</figcaption>
+              <a href={src} aria-label={t(item.cabecera ? 'prensa.abrir_recorte' : 'prensa.abrir_imagen')}><img src={src} alt={t(`prensa.${rotulo}_alt`, { titulo: cabecera, n: k + 1 })} loading={k === 0 ? 'eager' : 'lazy'} decoding="async" width={item.page_size?.[0]} height={k === 0 || !item.cabecera ? item.page_size?.[1] : undefined} /></a>
+              <figcaption class="small muted">{t(`prensa.${rotulo}_de`, { n: k + 1, total: pages.length })}</figcaption>
             </figure>
           ))}
         </div>
@@ -126,7 +128,7 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
           <h2 id="indice">{t('prensa.en_este_numero')}</h2>
           <ol class="np-indice">
             {articulos.filter((a) => a.tipo !== 'aviso').map((a) => (
-              <li><a href={`#a${a.n}`} lang={sin(a) ? undefined : lang(a.lang)}>{nombreDe(a)}</a>{item.pages > 1 && <> <span class="small muted">{t('prensa.pagina', { n: a.p })}</span></>}</li>
+              <li><a href={`#a${a.n}`} lang={sin(a) ? undefined : lang(a.lang)}>{nombreDe(a)}</a>{item.pages > 1 && <> <span class="small muted">{t(`prensa.${rotulo}`, { n: a.p })}</span></>}</li>
             ))}
             {pendientes.map((p) => (
               <li>{pages.length > 0 ? <a href={`#p${p}`}>{t('prensa.pagina_pendiente', { n: p })}</a> : t('prensa.pagina_pendiente', { n: p })}</li>
@@ -137,7 +139,7 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
               <h3 id={`a${a.n}-titulo`} lang={sin(a) ? undefined : lang(a.lang)}>{nombreDe(a)}</h3>
               <p class="np-meta small">
                 <span class="badge">{t(`prensa.tipo.${a.tipo}`)}</span>
-                {pages.length > 0 ? <a class="badge" href={`#p${a.p}`}>{t('prensa.pagina', { n: a.p })}</a> : item.pages > 0 && <span class="badge">{t('prensa.pagina', { n: a.p })}</span>}
+                {pages.length > 0 ? <a class="badge" href={`#p${a.p}`}>{t(`prensa.${rotulo}`, { n: a.p })}</a> : item.pages > 0 && <span class="badge">{t(`prensa.${rotulo}`, { n: a.p })}</span>}
                 <span class={`badge np-estado-${a.estado}`}>{t(`prensa.estado.${a.estado}`)}</span>
                 {puedeEscucharse(a) && <ListenButton target={`a${a.n}`} lang={a.lang} heading={`a${a.n}-titulo`} iconoComun />}
                 <Fragment set:html={copiarEnlaceHtml({ id: `a${a.n}`, heading: `a${a.n}-titulo`, iconoComun: true })} />
@@ -191,6 +193,8 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
   .np { display: flex; flex-wrap: wrap; gap: 2rem; align-items: flex-start; }
   .np-visor { flex: 1 1 22rem; min-width: 0; max-width: 34rem; position: sticky; top: 0.75rem; }
   .np-paginas { max-height: calc(100vh - 6.5rem - var(--tts-alto, 0px)); overflow-y: auto; border: 1px solid var(--rule); background: var(--paper-hi); scroll-snap-type: y proximity; }
+  /* A column strip is many screens tall: on a phone, where it comes before the text, it takes half of one. */
+  @media (max-width: 48rem) { .np-de-recorte .np-paginas { max-height: 50vh; } }
   .np-paginas figure { margin: 0; padding: 0 0 0.25rem; scroll-snap-align: start; border-bottom: 1px solid var(--rule); }
   .np-paginas img { width: 100%; }
   .np-paginas figcaption { text-align: center; padding: 0.25rem; }

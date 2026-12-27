@@ -2,15 +2,19 @@
 import { isPublic } from '../../lib/visibilidad';
 import Base from '../../layouts/Base.astro';
 import ItemCard from '../../components/ItemCard.astro';
-import { pageUrls } from '../../lib/catalog';
+import { allItems, numeros, pageUrls, referencias, textExcerpt } from '../../lib/catalog';
 import { factDisplay, factInOriginal, type Contribution } from '../../lib/contrib';
 import { captura, capturaUrl } from '../../lib/capturas';
+import { citaDe, imagenPropia, minuto } from '../../lib/fuente-imagen';
 import { waybackLookup, type Source } from '../../lib/fuentes';
 import { siteSources } from '../../lib/fuentes-site';
 import { contentLang, intlLocales, t } from '../../lib/i18n';
 import { url, rootUrl } from '../../lib/paths';
+import { mismaFuente } from '../../lib/cartas';
+import { textoDe } from '../../lib/prensa';
 import { docCount, festivalName } from '../../lib/site';
 import type { FestivalSlug } from '../../lib/types';
+import { videoThumb } from '../../lib/videos';
 
 // One page per source (#185): how it looked when we kept it, its metadata, and
 // who contributed through it — the only place contributor names show (#184).
@@ -33,6 +37,24 @@ const shots = source.items
 const lookup = waybackLookup(source);
 // The cited web page as it was (#197), so a dead link is never the end.
 const web = captura(source.slug);
+// A source that is a page of this site, or a video, has an image already (#458).
+const cita = shots.length > 0 || web ? null : citaDe(source.url, source.label);
+const propia = cita && imagenPropia(cita, [...allItems(), ...referencias(), ...numeros()].filter((i) => isPublic(i)), pageUrls,
+  (i, a) => textoDe(i.coleccion, i.numero!)?.articulos.find((x) => x.n === a)?.p ?? null,
+  (u) => {
+    for (const item of numeros().filter((i) => isPublic(i) && i.pages > 0)) {
+      const a = textoDe(item.coleccion, item.numero!)?.articulos.find((x) => mismaFuente(x.fuente, u));
+      if (a) return { item, p: a.p };
+    }
+    return null;
+  });
+const verPropia = propia && (propia.item.numero ? url(`${propia.item.coleccion}/${propia.item.numero}/`) : cita?.tipo === 'documento' && propia.item.prensa ? url(`${propia.item.prensa.coleccion}/${propia.item.prensa.numero}/`) : url(`item/${propia.item.id}/`));
+// A document kept as a Word file or a saved web page has no image: its first words stand for it.
+const escrito = cita?.tipo === 'documento' && !propia ? allItems().find((i) => i.id === cita.id && isPublic(i)) ?? null : null;
+const extracto = escrito && textExcerpt(escrito)?.replace(/^([\s\S]{500,})\s\S*$/, '$1…');
+const video = cita?.tipo === 'video' ? cita : null;
+// A book, a letter, a conversation: there is no page of it to show.
+const sinPagina = !source.url && !cita && source.items.length === 0;
 const where = (c: Contribution) =>
   c.item_id ? url(`item/${c.item_id}/`) : c.coleccion && c.year ? url(`${c.coleccion}/${c.year}/`) : null;
 const whereLabel = (c: Contribution) =>
@@ -96,8 +118,23 @@ const contributions = [...source.contributions].sort((a, b) =>
             ))}
           </ul>
         </>
+      ) : propia ? (
+        <figure class="captura-web">
+          <a href={verPropia!}><img src={propia.img} alt={t('item.miniatura_alt', { titulo: propia.item.title })} decoding="async" /></a>
+          <figcaption class="muted">{t('fuentes.captura_propia')}</figcaption>
+        </figure>
+      ) : extracto ? (
+        <div class="captura">
+          <p class="captura-texto" lang={contentLang()}>{extracto}</p>
+          <p class="small"><a href={url(`item/${escrito!.id}/`)}>{t('fuentes.ver_documento')}</a></p>
+        </div>
+      ) : video ? (
+        <figure class="captura-web">
+          <img src={videoThumb(video.id)} width="320" height="180" alt={t('fuentes.captura_video')} decoding="async" />
+          <figcaption class="muted">{t('fuentes.captura_video')}{video.segundo !== null && <>{' '}{t('fuentes.captura_minuto', { minuto: minuto(video.segundo) })}</>}</figcaption>
+        </figure>
       ) : !web && (
-        <p class="muted">{t('fuentes.sin_captura')}</p>
+        <p class="muted">{t(sinPagina ? 'fuentes.sin_pagina' : 'fuentes.sin_captura')}</p>
       )}
     </section>}
 

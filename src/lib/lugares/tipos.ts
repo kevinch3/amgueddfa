@@ -86,7 +86,7 @@ export interface Sitio {
   inicio: () => string;
   /** Real ground; without it the place stands on flat paper. */
   relieve?: Relieve;
-  /** Where the sun stands (sol.ts), so that light and shadows fall as they would there; left out, the engine's old fixed light. */
+  /** Where the sun stands (sol.ts), so that light and shadows fall as they would there; left out, an hour that lights the opening view. */
   sol?: Sol;
   /** The frame's turn, as given to `marco`: north for the sun. A place with `relieve` has it there already. */
   eje?: number;

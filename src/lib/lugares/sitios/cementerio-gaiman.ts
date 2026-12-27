@@ -85,6 +85,7 @@ export default function construir(c: Contexto): Sitio {
   });
 
   return {
+    ambiente: { zona: 'valle', alrededor: true },
     toca: 'Tocá un cuadro o la rotonda.',
     cementerio: {
       poligono: P, celda: 15, filas: 'ABCDEFGHIJKLMNO', x1: 110.2, z0: -106.8, ncol: 15, nrow: 15, grilla: 'provisoria', rotulo: 5,

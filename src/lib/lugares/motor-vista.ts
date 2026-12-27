@@ -10,7 +10,7 @@ import { entorno } from './entorno';
 import { asentar } from './relieve';
 import { fundir } from './fundir';
 import { sombras } from './sombras';
-import { haciaElSol } from './sol';
+import { azimutDe, haciaElSol, solDeFrente } from './sol';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { conjuntoDe, cuadros, type Punto } from './geo';
 import { COLOR, crearContexto, type Contexto, type ObjetoEscena } from './motor-escena';
@@ -26,9 +26,10 @@ export function montar(stage: HTMLElement, panel: HTMLElement, construir: Constr
   const ctx = crearContexto(stage);
   const { renderer, scene, camera, world, V, ruleLine, polyline, rotulo, objetos } = ctx;
   const sitio = construir(ctx);
-  if (sitio.sol) ctx.sol.position.set(...haciaElSol(sitio.sol, sitio.eje ?? sitio.relieve?.eje ?? 0)).multiplyScalar(60);
+  { const eje = sitio.eje ?? sitio.relieve?.eje ?? 0, { target: q, pos: p } = sitio.vistas.frente;
+    ctx.sol.position.set(...haciaElSol(sitio.sol ?? solDeFrente(azimutDe(p.x - q.x, p.z - q.z, eje)), eje)).multiplyScalar(60); }
   // trees now, so that the ground is laid under them; grass and birds once it is
-  const amb = sitio.ambiente ? entorno(ctx, sitio.ambiente, sitio.vistas.frente) : null, quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const amb = sitio.ambiente ? entorno(ctx, sitio.ambiente, [sitio.vistas.frente, sitio.vistas.conjunto ?? conjuntoDe(sitio.vistas.frente, sitio.vistas.planta)], sitio.cementerio?.poligono) : null, quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (sitio.relieve) { // a place with real ground gets room to zoom out to the whole block
     const L = sitio.relieve.lado;
     sitio.distancia = [sitio.distancia[0], Math.max(sitio.distancia[1], L * 1.1)];

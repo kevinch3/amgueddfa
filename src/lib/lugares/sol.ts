@@ -20,8 +20,25 @@ export function solEn(dia: number, hora: number, latitud = -43.3): Sol {
   return { azimut: ((Math.atan2(este, norte) / RAD) + 360) % 360, altura: alto / RAD };
 }
 
-/** A sun every place can take when nothing asks for another: mid-morning, early in the summer. */
-export const SOL: Sol = solEn(330, 9.5);
+/**
+ * The sun a place takes when it asks for none: an early summer day, at the hour between half past seven and half past five
+ * when it best lights what the opening view looks at, a little from one side so that the walls keep their relief. `hacia` is
+ * the direction (azimuth) in which that front looks: one to the south only ever gets the low sun of the morning or evening.
+ */
+export function solDeFrente(hacia: number, dia = 330): Sol {
+  let mejor: Sol = solEn(dia, 9.5), falta = Infinity;
+  for (let h = 7.5; h <= 17.5; h += 0.25) {
+    const s = solEn(dia, h), d = Math.abs(((s.azimut - hacia + 540) % 360) - 180), f = Math.abs(d - 38) + (h < 9 || h > 16 ? 4 : 0);
+    if (f < falta) { falta = f; mejor = s; }
+  }
+  return mejor;
+}
+
+/** The azimuth of a direction given in a scene's frame: the inverse of `haciaElSol` on the ground. */
+export function azimutDe(x: number, z: number, eje = 0): number {
+  const e = eje * RAD, E = x * Math.cos(e) + z * Math.sin(e), N = x * Math.sin(e) - z * Math.cos(e);
+  return ((Math.atan2(E, N) / RAD) + 360) % 360;
+}
 
 /**
  * The unit direction towards the sun, in the local frame of a scene whose x axis is turned `eje` degrees

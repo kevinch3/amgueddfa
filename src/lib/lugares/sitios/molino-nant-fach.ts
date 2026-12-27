@@ -151,6 +151,7 @@ export default function construir(c: Contexto): Sitio {
   });
 
   return {
+    ambiente: { zona: 'cordillera' },
     toca: 'Tocá el molino o la rueda.',
     vistas: {
       frente: { target: V(0.5, 3.4, 2), pos: V(-7, 6, 30) },

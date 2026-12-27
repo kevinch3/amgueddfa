@@ -154,6 +154,7 @@ export default function construir(c: Contexto): Sitio {
   });
 
   return {
+    ambiente: { zona: 'valle' },
     animar: fluye,
     toca: 'Tocá la capilla.',
     vistas: {

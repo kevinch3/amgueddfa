@@ -190,6 +190,7 @@ export default function construir(c: Contexto): Sitio {
   });
 
   return {
+    ambiente: { zona: 'valle' },
     toca: 'Tocá la casa o el parque.',
     vistas: {
       frente: { target: V(0, 1.6, 0), pos: V(11, 3.6, 22) },

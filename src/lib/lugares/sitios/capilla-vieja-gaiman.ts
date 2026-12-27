@@ -155,6 +155,7 @@ export default function construir(c: Contexto): Sitio {
   });
 
   return {
+    ambiente: { zona: 'valle' },
     toca: 'Tocá una de las dos capillas.',
     vistas: {
       frente: { target: V(16, 3, 28), pos: V(88, 11, 54) }, // from the ENE: the new front, the old chapel behind on the right

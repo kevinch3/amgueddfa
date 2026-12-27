@@ -377,6 +377,7 @@ export default function construir(c: Contexto): Sitio {
   });
 
   return {
+    eje: EJE, ambiente: { zona: 'valle', pueblo: true },
     toca: 'Tocá el salón o una de las dos oficinas.',
     vistas: {
       frente: { target: V(XF, 5.6, Z0 + 1), pos: V(XF + 36, 3.6, Z0 + 1.5) },

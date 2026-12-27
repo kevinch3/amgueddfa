@@ -13,7 +13,6 @@ import { mar } from '../mar';
 import { aEN, marco, desdeArriba, sur, inside, alturaEn, rng } from '../geo';
 import { dibujarGales } from '../bandera-gales';
 import type { Contexto } from '../motor-escena';
-import { SOL } from '../sol';
 import type { Sitio } from '../tipos';
 import terreno from '../terrenos/punta-cuevas.json';
 
@@ -454,7 +453,7 @@ export default function construir(c: Contexto): Sitio {
 
   const yM = Y(93, 18);
   return {
-    sol: SOL, eje: 0, ambiente: { zona: 'costa', centro: L([110, -45]), radio: 125, suelos: loma, altura: (x, z) => { const [e, n] = aEN(0, [-80, -25])([x, z]); return inside([e, n], TIERRA) && pie(e, n).d > 2.5 ? Y(e, n) : null; } },
+    eje: 0, ambiente: { zona: 'costa', centro: L([110, -45]), radio: 125, suelos: loma, altura: (x, z) => { const [e, n] = aEN(0, [-80, -25])([x, z]); return inside([e, n], TIERRA) && pie(e, n).d > 2.5 ? Y(e, n) : null; } },
     toca: 'Tocá la barranca, las cuevas, el museo, el Indio o un monumento.',
     vistas: {
       frente: { target: pt(88, 30, 6), pos: pt(60, 135, 16) },

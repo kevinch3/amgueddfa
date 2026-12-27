@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { marco } from '../src/lib/lugares/geo';
 import { ALTA_MAR, alturaDelAgua, mecer } from '../src/lib/lugares/olas';
-import { haciaElSol, SOL, solEn } from '../src/lib/lugares/sol';
+import { azimutDe, haciaElSol, solDeFrente, solEn } from '../src/lib/lugares/sol';
 
 describe('solEn', () => {
   it('puts the midday sun of Chubut to the north, high in December and low in June', () => {
@@ -15,8 +15,15 @@ describe('solEn', () => {
     expect(t.azimut).toBeCloseTo(360 - m.azimut, 5);
     expect(solEn(355, 1).altura).toBeLessThan(0);
   });
-  it('gives every place a daylight sun by default', () => {
-    expect(SOL.altura).toBeGreaterThan(30);
+  it('lights the front of a place, from one side, in daylight', () => {
+    for (const hacia of [0, 45, 90, 270, 315]) {
+      const s = solDeFrente(hacia), d = Math.abs(((s.azimut - hacia + 540) % 360) - 180);
+      expect(d, String(hacia)).toBeGreaterThan(15); expect(d, String(hacia)).toBeLessThan(75); expect(s.altura).toBeGreaterThan(15);
+    }
+    expect(solDeFrente(180).altura).toBeGreaterThan(10);
+  });
+  it('reads back the azimuth of a direction of the scene', () => {
+    for (const eje of [0, 48, -120]) for (const a of [10, 95, 200, 300]) { const [x, , z] = haciaElSol({ azimut: a, altura: 0 }, eje); expect(azimutDe(x, z, eje)).toBeCloseTo(a, 6); }
   });
 });
 

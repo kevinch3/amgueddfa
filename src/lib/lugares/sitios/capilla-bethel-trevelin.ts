@@ -9,7 +9,6 @@ import * as THREE from 'three';
 import { marco, desdeArriba, sur } from '../geo';
 import { detalles } from '../detalle';
 import type { Contexto } from '../motor-escena';
-import { SOL } from '../sol';
 import type { Sitio } from '../tipos';
 import terreno from '../terrenos/capilla-bethel-trevelin.json';
 
@@ -168,7 +167,7 @@ export default function construir(c: Contexto): Sitio {
 
   const [pcx, pcz] = aLocal([26, 4]); // the plot's middle
   return {
-    sol: SOL, ambiente: { zona: 'cordillera' },
+    ambiente: { zona: 'cordillera' },
     toca: 'Tocá la capilla o la escultura.',
     vistas: {
       frente: { target: V(0, 3.5, 0), pos: V(34, 5, 12) },

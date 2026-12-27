@@ -5,13 +5,15 @@
  * Which species flies where follows the GBIF records of each zone (counted on 2026-12-27, gbif.org): lower valley of the
  * Chubut: lapwing 1354, kelp gull 1324, flamingo 763, ibis 208, upland goose 105, burrowing parrot 81; coast of the Golfo
  * Nuevo: kelp gull 3186, giant petrel 1037, flamingo 633, parrot 519, black-browed albatross 124; Trevelin and Esquel:
- * lapwing 2134, ibis 1771, upland goose 1301, condor 465. The condor has no record in the valley or on the coast: it only
- * flies in the mountains.
+ * lapwing 2134, ibis 1771, upland goose 1301, condor 465. Inland steppe
+ * around the Valle de los Mártires: ibis 35, lapwing 33, parrot 13, upland goose 12, black-chested buzzard-eagle 11. The
+ * condor has no record in the valley on the coast or in that steppe: it
+ * only flies in the mountains.
  */
 import * as THREE from 'three';
 import { rng as azar } from './geo';
 
-export type Zona = 'valle' | 'costa' | 'cordillera' | 'altamar';
+export type Zona = 'valle' | 'costa' | 'cordillera' | 'estepa' | 'altamar';
 
 interface Especie {
   /** Wingspan and speed (m, m/s), wing beats a second, and how much it glides between them (0–1). */
@@ -35,6 +37,7 @@ export const ESPECIES: Record<string, Especie> = {
   'bandurria austral': { ancho: 1.25, vel: 8, aleteo: 2.4, planea: 0.25, grupo: [2, 5], aparte: 2.4, alto: [10, 20], cuerpo: 0xd9b27a, ala: 0x9b9c99, punta: 0x33302f, cuello: 0.2 },
   tero: { ancho: 0.85, vel: 8, aleteo: 2.6, planea: 0.1, grupo: [2, 3], aparte: 2, alto: [5, 11], cuerpo: 0x8f8b80, ala: 0xf2efe6, punta: 0x2b3033 },
   'loro barranquero': { ancho: 0.62, vel: 11, aleteo: 4.2, planea: 0.05, grupo: [7, 14], aparte: 1.3, alto: [9, 17], cuerpo: 0x9a9455, ala: 0x68805a, punta: 0x4b6d86, patas: 0.34 },
+  'águila mora': { ancho: 1.8, vel: 8, aleteo: 0.6, planea: 0.95, grupo: [1, 2], aparte: 9, alto: [22, 36], cuerpo: 0xdad6cb, ala: 0x6d7378, punta: 0x33373a, ronda: true },
   cóndor: { ancho: 3, vel: 9, aleteo: 0.3, planea: 1, grupo: [1, 2], aparte: 16, alto: [34, 55], cuerpo: 0x2f3032, ala: 0x37393b, punta: 0x1f2122, ronda: true },
 };
 
@@ -42,6 +45,7 @@ export const POR_ZONA: Record<Zona, (keyof typeof ESPECIES)[]> = {
   valle: ['gaviota cocinera', 'tero', 'bandurria austral', 'flamenco austral', 'cauquén común', 'loro barranquero'],
   costa: ['gaviota cocinera', 'gaviota cocinera', 'petrel gigante', 'flamenco austral', 'loro barranquero'],
   cordillera: ['cóndor', 'bandurria austral', 'cauquén común', 'tero'],
+  estepa: ['águila mora', 'bandurria austral', 'tero', 'loro barranquero', 'cauquén común'],
   altamar: ['albatros de ceja negra', 'petrel gigante', 'gaviota cocinera'],
 };
 

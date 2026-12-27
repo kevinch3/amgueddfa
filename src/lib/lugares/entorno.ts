@@ -5,15 +5,19 @@
  */
 import * as THREE from 'three';
 import type { Contexto } from './motor-escena';
-import { rng as azar } from './geo';
+import { inside, rng as azar, type Punto } from './geo';
 import { piezas } from './piezas';
 
 export interface Ambiente {
-  zona: 'valle' | 'costa' | 'cordillera';
+  zona: 'valle' | 'costa' | 'cordillera' | 'estepa';
   /** Metres around the origin that are planted. */
   radio?: number;
   /** How many trees at most (0 for none). Left out: what suits the zone. */
   arboles?: number;
+  /** In a town: a smaller patch, no shrubs and few trees. */
+  pueblo?: boolean;
+  /** Around a cemetery: outside its wall, all the way round. */
+  alrededor?: boolean;
   /** The middle of what is planted, when it is not the origin. */
   centro?: [number, number];
   /** For a scene that lays its own ground: its height, or null where nothing grows (sea, cliff), and the meshes of that ground, which are not in the way. */
@@ -24,6 +28,7 @@ export interface Ambiente {
 const ZONAS = {
   valle: { pasto: [0xc9cc9c, 0xb4bf8d, 0xd9d2a6], tierra: 0xdadfb9, mata: [0x8f9c78, 0xa3a981], matas: 90, arboles: 16 },
   costa: { pasto: [0xdbd1a6, 0xcdc497, 0xbfbf98], tierra: 0xe4dcba, mata: [0x9aa388, 0xaeae8d], matas: 170, arboles: 0 },
+  estepa: { pasto: [0xdbd1a6, 0xcdc497, 0xbfbf98], tierra: 0xe4dcba, mata: [0x9aa388, 0xaeae8d], matas: 220, arboles: 0 },
   cordillera: { pasto: [0xbac791, 0xa3b67f, 0xccd09c], tierra: 0xcfddb2, mata: [0x7f946b, 0x97a57a], matas: 110, arboles: 22 },
 } as const;
 
@@ -91,15 +96,17 @@ export interface Entorno {
 
 /**
  * Plants the trees now (before the ground is laid under the place) and the rest with `sembrar`. `mira` is the opening view,
- * from where to where: nothing tall grows between a visitor and what they came to see.
+ * from where to where, and the wide one: nothing tall grows between a visitor and what they came to see. Nothing at all grows
+ * inside `tumbas`, a cemetery's outline.
  */
-export function entorno(c: Contexto, a: Ambiente, mira?: { target: { x: number; z: number }; pos: { x: number; z: number } }): Entorno {
-  const z0 = ZONAS[a.zona], R = a.radio ?? 75, [cx, cz] = a.centro ?? [0, 0], m = ocupado(c, R, [cx, cz], a.suelos ?? [], a.altura), r = azar(31), tiempo = { value: 0 }, P = piezas(c);
-  const aLaVista = (x: number, z: number, margen: number) => {
-    if (!mira) return false;
-    const { pos: p, target: q } = mira, dx = q.x - p.x, dz = q.z - p.z, u = Math.max(-0.1, Math.min(1, ((x - p.x) * dx + (z - p.z) * dz) / (dx * dx + dz * dz || 1)));
+export function entorno(c: Contexto, a: Ambiente, miras: { target: { x: number; z: number }; pos: { x: number; z: number } }[] = [], tumbas?: Punto[]): Entorno {
+  const z0 = ZONAS[a.zona], caja = tumbas && a.alrededor ? [0, 1].map((k) => [Math.min(...tumbas.map((p) => p[k])), Math.max(...tumbas.map((p) => p[k]))]) : null;
+  const R = a.radio ?? (caja ? Math.hypot(caja[0][1] - caja[0][0], caja[1][1] - caja[1][0]) / 2 + 30 : a.pueblo ? 34 : 75), [cx, cz] = a.centro ?? (caja ? [(caja[0][0] + caja[0][1]) / 2, (caja[1][0] + caja[1][1]) / 2] : [0, 0]), mira = miras[0], m = ocupado(c, R, [cx, cz], a.suelos ?? [], a.altura), r = azar(31), tiempo = { value: 0 }, P = piezas(c);
+  if (tumbas) for (let x = -R; x < R; x += m.paso) for (let z = -R; z < R; z += m.paso) if (inside([x + cx, z + cz], tumbas)) m.marcar(x, z, 1);
+  const aLaVista = (x: number, z: number, margen: number, de = miras) => de.some(({ pos: p, target: q }) => {
+    const dx = q.x - p.x, dz = q.z - p.z, u = Math.max(-0.1, Math.min(1, ((x - p.x) * dx + (z - p.z) * dz) / (dx * dx + dz * dz || 1)));
     return Math.hypot(x - p.x - dx * u, z - p.z - dz * u) < margen + 5 * u;
-  };
+  });
   /** A free point, in the scene's own metres. */
   const sitio = (margen: number, cerca: number, vista = 0): [number, number] | null => {
     for (let k = 0; k < 14; k++) {
@@ -109,8 +116,8 @@ export function entorno(c: Contexto, a: Ambiente, mira?: { target: { x: number; 
     return null;
   };
   // trees stand back, so that none hides the place from its three views
-  for (let i = 0, n = a.arboles ?? z0.arboles; i < n; i++) {
-    const w = r() * 6.28, d = R * (0.6 + 0.36 * r()), x = d * Math.cos(w), z = d * Math.sin(w); if (!m.libre(x, z, 2.5) || aLaVista(x + cx, z + cz, 6)) continue;
+  for (let i = 0, n = a.arboles ?? (a.pueblo ? 5 : a.alrededor ? 34 : z0.arboles); i < n; i++) {
+    const w = r() * 6.28, d = R * ((a.alrededor ? 0.45 : 0.6) + (a.alrededor ? 0.51 : 0.36) * r()), x = d * Math.cos(w), z = d * Math.sin(w); if (!m.libre(x, z, 2.5) || aLaVista(x + cx, z + cz, 6)) continue;
     const y = a.altura?.(x + cx, z + cz) ?? 0;
     if (a.zona === 'cordillera') { const k = 7 + r() * 6; if (r() < 0.7) P.poner(c.world, P.pino(i), x + cx, y, z + cz, r() * 6, k); else P.poner(c.world, P.copa(i), x + cx, y, z + cz, r() * 6, 0.9 + r() * 0.4); }
     else if (r() < 0.6) for (let j = 0; j < 5; j++) { const px = x + j * 2.4 * Math.cos(w + 1.57), pz = z + j * 2.4 * Math.sin(w + 1.57); if (m.libre(px, pz, 1.2)) { P.poner(c.world, P.alamo(i + j), px + cx, y, pz + cz, r() * 6, 10 + r() * 4); m.marcar(px, pz, 1.2); } }
@@ -138,9 +145,10 @@ export function entorno(c: Contexto, a: Ambiente, mira?: { target: { x: number; 
       const hierba = new THREE.ShaderMaterial({ uniforms: { t: tiempo }, side: THREE.DoubleSide,
         vertexShader: 'attribute vec3 tinte; varying vec3 k; uniform float t; void main(){ k = tinte; vec4 p = instanceMatrix * vec4(position, 1.0); float v = position.y * position.y * 1.6; p.x += v * (sin(t * 1.3 + p.x * 0.21 + p.z * 0.13) + 0.4 * sin(t * 3.1 + p.x)); p.z += v * 0.4 * sin(t * 1.1 + p.z * 0.3); gl_Position = projectionMatrix * modelViewMatrix * p; }',
         fragmentShader: 'varying vec3 k; void main(){ gl_FragColor = vec4(k, 1.0);\n#include <colorspace_fragment>\n}' });
+      const cortita = mira && Math.hypot(mira.pos.x - mira.target.x, mira.pos.z - mira.target.z) < 10; // a small thing seen from close by: no blade across it
       const total = Math.round(Math.min(9000, R * R * 1.7));
-      for (let v = 0; v < 3; v++) { const l: [number, number, number][] = []; for (let i = 0; i < total / 3; i++) { const s = sitio(0.15, 0.72); if (s && !(mira && Math.hypot(s[0] - mira.pos.x, s[1] - mira.pos.z) < 4)) l.push([...s, 0.7 + r() * 0.8]); } poner(new THREE.InstancedMesh(mechon(z0.pasto, v), hierba, l.length || 1), l); }
-      z0.mata.forEach((color, v) => { const l: [number, number, number][] = []; for (let i = 0; i < z0.matas / 2; i++) { const s = sitio(0.9, 0.5, 4); if (s) l.push([...s, 0.35 + r() * 0.5]); }
+      for (let v = 0; v < 3; v++) { const l: [number, number, number][] = []; for (let i = 0; i < total / 3; i++) { const s = sitio(0.15, 0.72); if (s && !(mira && Math.hypot(s[0] - mira.pos.x, s[1] - mira.pos.z) < 4) && !(cortita && aLaVista(...s, -3.6, [mira]))) l.push([...s, 0.7 + r() * 0.8]); } poner(new THREE.InstancedMesh(mechon(z0.pasto, v), hierba, l.length || 1), l); }
+      z0.mata.forEach((color, v) => { const l: [number, number, number][] = []; for (let i = 0; i < (a.pueblo ? 0 : z0.matas / 2); i++) { const s = sitio(0.9, 0.5, 4); if (s) l.push([...s, 0.35 + r() * 0.5]); }
         const b = new THREE.IcosahedronGeometry(1, 1), s = b.attributes.position, w = azar(v + 3), corre = new Map<string, number>(); for (let i = 0; i < s.count; i++) { const id = [s.getX(i), s.getY(i), s.getZ(i)].map((e) => e.toFixed(3)).join(); if (!corre.has(id)) corre.set(id, 0.8 + w() * 0.4); const k = corre.get(id)!; s.setXYZ(i, s.getX(i) * k, Math.max(0, 0.35 + s.getY(i) * 0.62 * k), s.getZ(i) * k); } b.computeVertexNormals();
         poner(new THREE.InstancedMesh(b, new THREE.MeshLambertMaterial({ color, flatShading: true }), l.length || 1), l); });
     },

@@ -520,6 +520,7 @@ export default function construir(c: Contexto): Sitio {
   });
 
   return {
+    ambiente: { zona: 'valle' },
     toca: 'Tocá la estación, el andén, la locomotora, el patio, los carros o la plaza.',
     vistas: {
       frente: { target: V(-2.5, 1, 18), pos: V(-22, 16, 54) },

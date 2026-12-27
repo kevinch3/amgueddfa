@@ -104,6 +104,7 @@ export default function construir(c: Contexto): Sitio {
   });
 
   return {
+    eje: 133.9, ambiente: { zona: 'valle' },
     toca: 'Tocá la capilla.',
     vistas: {
       frente: { target: V(x1, 2.3, 0), pos: V(x1 + 13, 2.6, 3.2) },

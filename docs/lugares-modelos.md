@@ -37,6 +37,9 @@ paper-coloured ground, so that nobody takes it for a photograph. Three things fo
 | A chapel's body: walls, plinth, gable roof (`nave`) | `src/lib/lugares/capilla.ts` |
 | The flag of Wales (`dibujarGales`), shared by every scene that flies it | `src/lib/lugares/bandera-gales.ts` |
 | Detail helpers, from `detalles(c)`: ground patches, tree crowns, shrubs, wall courses, fences, signs, panels, water flow | `src/lib/lugares/detalle.ts` |
+| The sun (`Sitio.sol`: azimuth and height; left out, the hour that best lights the Frente view) and its geometry | `src/lib/lugares/sol.ts` |
+| Water: the swell as numbers, shared by what floats on it, and its drawing (open sea with wake and foam, or a bay) | `src/lib/lugares/olas.ts`, `src/lib/lugares/mar.ts` |
+| Grass, shrubs and trees around a place (`Sitio.ambiente`), and the native birds of its zone | `src/lib/lugares/entorno.ts`, `src/lib/lugares/aves.ts` |
 | Real ground under a place (`asentar`) | `src/lib/lugares/relieve.ts` |
 | One scene per place | `src/lib/lugares/sitios/<slug>.ts` |
 | Height grids (and a place's own OSM extract) | `src/lib/lugares/terrenos/<slug>.json` |
@@ -53,6 +56,21 @@ when the place stands on real ground, a `relieve`. Once the scene is built the e
 material (`fundir.ts`): a scene that turns or moves something in `animar` lists those groups in
 `vivos`, or they stop moving. `sitios/capilla-glan-alaw.ts` is the shortest
 complete example; read it before writing a new one.
+
+## Sun, water, plants and birds
+
+Every place has a sun, plants and birds since 2026-12-27 (#463); all of it is setting, not a record of the place.
+
+- **Sun.** `sol: solEn(day, hour)` or `{ azimut, altura }` in the `Sitio`; there is no control for the visitor. North is
+  known from `eje` (or `relieve.eje`), so a place turned with `marco` must give it. Shadows follow.
+- **Plants.** `ambiente: { zona }`, with `zona` valle, costa, estepa or cordillera. A mask of everything the scene has built
+  keeps them off buildings, roads and graves, and nothing tall grows between the first two views and the place. `pueblo` for a
+  small patch in a town, `alrededor` for a cemetery (only outside its wall), `radio`, `arboles`, `centro` to tune. A road
+  drawn by hand is told with `c.sendas.push`; a scene with ground of its own gives `altura` and `suelos` (Punta Cuevas).
+- **Birds.** One flock every 20 to 60 seconds, of the species GBIF records in that zone (counts in `aves.ts`). A new species
+  needs records there first.
+- **Less motion.** With `prefers-reduced-motion` the grass is still, the water is one moment of itself and no bird flies. The
+  pictures of `lugares_capturas.mjs` are taken so, which is why no bird is in a thumbnail.
 
 ## Building a new model
 

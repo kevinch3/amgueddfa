@@ -137,6 +137,7 @@ export default function construir(c: Contexto): Sitio {
   }
   world.add(polyline([V(25, 0.02, -7), V(25, 0.02, 24), V(-8.5, 0.02, 24)], softLine)); // plot edges
   for (const x of [27, 35]) world.add(polyline([V(x, 0.02, -105), V(x, 0.02, 40)], inkLine)); // calle Rivadavia
+  c.sendas.push({ pts: [[31, -105], [31, 40]], w: 8 }); // the whole width of the street stays bare
   for (let z = -104; z < 40; z += 6) world.add(polyline([V(31, 0.02, z), V(31, 0.02, z + 3)], softLine));
   { const r = rotulo('calle Rivadavia', 31, 0, 1.0, true); r.position.y = 0.3; r.material.opacity = 0.7; }
   { // the chapel's plot: a lawn, a concrete path to the door, the white wall with pillars and railings on the street
@@ -194,6 +195,7 @@ export default function construir(c: Contexto): Sitio {
   });
 
   return {
+    eje: 48, ambiente: { zona: 'valle' },
     toca: 'Tocá un cuadro o la capilla.',
     cementerio: {
       poligono, celda: 8, filas: 'ABCDEFGHIJ', x1: 24, z0: -56, ncol: 8, nrow: 10, grilla: 'provisoria', rotulo: 3,

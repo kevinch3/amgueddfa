@@ -2,7 +2,9 @@
 // page, without photos. Works offline.
 //   node scripts/fuentes/recortar.mjs <private folder> <output folder> [--solo <slug>]
 // Which lines: <private folder>/recortes.json, { "<slug>": { "fragmentos": ["…"], "titulo"?: "…" } }, written by hand
-// after reading the page (they must support the fact, and never name a child). Writes <output>/<slug>.webp and
+// after reading the page (they must support the fact, and never name a child). Two options for old pages: "lineas": true
+// when the page parts its lines with <br> (each one is then cut by itself), and "oscuro": true when its text is light,
+// made for a dark background. Writes <output>/<slug>.webp and
 // src/data/fuentes-capturas.json.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -27,13 +29,25 @@ for (const [slug, cut] of cuts) {
   await page.goto(`file://${path.resolve(dir, slug, 'pagina.mhtml')}`, { waitUntil: 'load' });
   const res = await page.evaluate(({ cut, BYLINE }) => {
     const clean = (s) => s.replace(/\s+/g, ' ').trim();
+    if (cut.lineas) for (const br of document.querySelectorAll('br')) {
+      const line = document.createElement('span');
+      const inline = (n) => n && n.nodeName !== 'BR' && (n.nodeType !== 1 || (getComputedStyle(n).display.startsWith('inline') && !n.querySelector('br')));
+      while (inline(br.previousSibling)) line.prepend(br.previousSibling);
+      if (clean(line.textContent)) br.before(line); else line.remove();
+      const run = [];
+      for (let n = br.nextSibling; inline(n); n = n.nextSibling) run.push(n);
+      if ((run.at(-1) ?? br).nextSibling?.nodeName === 'BR' || !run.length) continue; // that <br> closes its own line
+      const last = document.createElement('span');
+      br.after(last);
+      last.append(...run);
+    }
     const all = [...document.querySelectorAll('body *')].filter((e) => !['SCRIPT', 'STYLE', 'NOSCRIPT'].includes(e.tagName));
     const smallest = (text) => {
       const has = all.filter((e) => clean(e.textContent).includes(clean(text)) && e.getClientRects().length);
       return has.find((e) => ![...e.children].some((c) => has.includes(c)));
     };
     // A blog's own name is an h1 too, so the entry's title goes first.
-    const title = cut.titulo ? smallest(cut.titulo) : [...document.querySelectorAll('h1.entry-title'), ...document.querySelectorAll('h1')].find((e) => clean(e.innerText).length > 15);
+    const title = cut.titulo ? smallest(cut.titulo) : [...document.querySelectorAll('h1.entry-title'), ...document.querySelectorAll('h1')].find((e) => clean(e.innerText).length > 15) ?? [...document.querySelectorAll('h2')].find((e) => clean(e.innerText).length > 15);
     const keep = new Set(title ? [title] : []);
     const top = title?.getBoundingClientRect().top ?? 0;
     for (const e of document.querySelectorAll(BYLINE)) if (Math.abs(e.getBoundingClientRect().top - top) < 1500) keep.add(e);
@@ -61,10 +75,11 @@ for (const [slug, cut] of cuts) {
       keep.add(e);
     }
     const kept = [...keep];
-    if (cut.titulo) { // a catalogue card: its name is printed white on a coloured band
+    if (cut.titulo && title) { // a catalogue card: its name is printed white on a coloured band
       title.textContent = clean(title.textContent);
       title.style.setProperty('color', '#222', 'important');
     }
+    if (cut.oscuro) for (const e of kept) e.style.setProperty('color', '#222', 'important');
     // Text of the page that sits beside a kept line, in the same block.
     for (const e of all) if (e.isConnected && kept.some((k) => e !== k && e.contains(k))) for (const n of [...e.childNodes]) if (n.nodeType === 3 && n.textContent.trim()) n.remove();
     for (const e of all) {
@@ -78,7 +93,9 @@ for (const [slug, cut] of cuts) {
     document.head.append(Object.assign(document.createElement('style'), { textContent: '*::before,*::after{display:none!important}' }));
     document.documentElement.style.cssText += ';background:#fff!important;height:auto!important;min-height:0!important';
     document.body.style.cssText += ';background:#fff!important;height:auto!important;min-height:0!important;padding:18px 18px 6px!important;margin:0!important;width:420px!important;box-sizing:border-box!important';
-    return { missing, titulo: clean(title?.innerText ?? ''), h: Math.ceil(document.body.getBoundingClientRect().height) };
+    // Without a doctype the body always fills the window: there the last kept line says where the page ends.
+    const h = document.compatMode === 'BackCompat' ? Math.max(...kept.map((e) => e.getBoundingClientRect().bottom)) + 18 : document.body.getBoundingClientRect().height;
+    return { missing, titulo: clean(title?.innerText ?? ''), h: Math.ceil(h) };
   }, { cut, BYLINE });
   if (res.missing.length || !res.titulo || res.h < 60 || res.h > 2500) { bad++; console.log('CHECK', slug, res, meta.url); }
   const png = await page.screenshot({ clip: { x: 0, y: 0, width: 420, height: Math.min(res.h, 2500) }, fullPage: true });

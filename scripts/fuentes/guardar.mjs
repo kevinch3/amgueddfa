@@ -1,6 +1,7 @@
 // Private copies of the web pages the facts cite (#197): one MHTML and one full-page image per page, in a folder
 // outside the repository. The public crop is cut from these copies (recortar.mjs), so a site is asked once.
-//   node scripts/fuentes/guardar.mjs <private folder> [--solo <text in the URL>]
+//   node scripts/fuentes/guardar.mjs <private folder> [--solo <text in the URL> | --lista <file, one address per line>]
+// --lista takes addresses the facts do not cite by themselves, or that are archives already (web.archive.org).
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright-core';
@@ -9,7 +10,7 @@ import { citedPages, sourceSlug } from './paginas.mjs';
 const [dir, flag, only] = process.argv.slice(2);
 if (!dir) throw new Error('usage: guardar.mjs <private folder> [--solo <text>]');
 const PAUSE = 11000; // between two requests to the same site (elchubut.com.ar asks for 10 s in its robots.txt)
-const pages = citedPages().filter((u) => flag !== '--solo' || u.includes(only));
+const pages = flag === '--lista' ? fs.readFileSync(only, 'utf8').split('\n').map((l) => l.trim()).filter(Boolean) : citedPages().filter((u) => flag !== '--solo' || u.includes(only));
 const last = new Map();
 const browser = await chromium.launch({ executablePath: process.env.CHROME ?? '/usr/bin/google-chrome', headless: true });
 const context = await browser.newContext({ viewport: { width: 420, height: 900 }, deviceScaleFactor: 2, locale: 'es-AR' });

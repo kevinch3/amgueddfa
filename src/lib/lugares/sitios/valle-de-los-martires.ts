@@ -104,6 +104,7 @@ export default function construir(c: Contexto): Sitio {
   });
 
   return {
+    eje: 0, ambiente: { zona: 'estepa' },
     toca: 'Tocá el valle, el río o el punto rojo.',
     vistas: {
       frente: { target: V(-300, 10, -650), pos: V(900, 160, 200) },

@@ -8,7 +8,9 @@
  * Museum footprint, roads, lawn and every point feature from OpenStreetMap. No cemetery.
  */
 import * as THREE from 'three';
-import { marco, desdeArriba, sur, inside, alturaEn, rng } from '../geo';
+import { AGUA_MANSA } from '../olas';
+import { mar } from '../mar';
+import { aEN, marco, desdeArriba, sur, inside, alturaEn, rng } from '../geo';
 import { dibujarGales } from '../bandera-gales';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
@@ -61,7 +63,7 @@ export default function construir(c: Contexto): Sitio {
   const L = marco(0, [-80, -25]);
   const Y = alturaPuntaCuevas;
   const P = (e: number, n: number, dy = 0) => { const [x, z] = L([e, n]); return V(x, Y(e, n) + dy, z); };
-  const azar = rng(1865);
+  const azar = rng(1865), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const FUENTE = FUENTES([
     `Wikipedia en español, «${A('https://es.wikipedia.org/wiki/Punta_Cuevas_(Chubut)', 'Punta Cuevas (Chubut)')}», «${A('https://es.wikipedia.org/wiki/Museo_del_Desembarco', 'Museo del Desembarco')}», «${A('https://es.wikipedia.org/wiki/Puerto_Madryn', 'Puerto Madryn')}» y «${A('https://es.wikipedia.org/wiki/Velero_Mimosa', 'Velero Mimosa')}» (CC BY-SA 4.0), resumidos`,
     `costa, restinga, pie de la barranca, edificios, caminos y monumentos: ${A('https://www.openstreetmap.org/node/3202808367', 'OpenStreetMap')} (ODbL)`,
@@ -76,12 +78,16 @@ export default function construir(c: Contexto): Sitio {
     const geo = new THREE.ShapeGeometry(new THREE.Shape(en.map(L).map(([x, z]) => new THREE.Vector2(x, -z)))).rotateX(-Math.PI / 2);
     const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color })); m.position.y = y; world.add(m); return m; // each layer at its own height, well apart: layers a few millimetres apart flicker from far away
   };
-  plano([...costa, [-400, -295.3], [-400, 420], [420, 420], [420, -8.6]], 0xdde5e6, 0.1); // the sea, tinted
+  const MAR: EN[] = [...costa, [-400, -295.3], [-400, 420], [420, 420], [420, -8.6]]; // the sea, tinted, with the short swell of the gulf
+  const agua = mar({ olas: AGUA_MANSA, tintas: [0xcfdcde, 0xd9e3e4, 0xe3eaea], trazo: 0xa9bfc3, forma: {
+    geo: new THREE.ShapeGeometry(new THREE.Shape(MAR.map(L).map(([x, z]) => new THREE.Vector2(x, -z)))).rotateX(-Math.PI / 2), y: 0.1, moja: (x, z) => inside(aEN(0, [-80, -25])([x, z]), MAR), centro: L([80, 90]) } });
+  world.add(agua.grupo);
   plano([...costa, [342, -300], [342, -8.6]], 0xdfe0d2, 0.19); // the shelf the tide uncovers (restinga)
   plano([[-0.5, -77], [0.7, -98.1], [0.7, -121.8], [-0.4, -158.2], [0.1, -201], [3.7, -227.4], [-1.4, -235.8], [-6.2, -248.4], [-10.1, -276.3], [-11.3, -295.3], [-27.3, -295.3], [-26.4, -272.6], [-24.5, -233], [-18.3, -212.1], [-15.3, -193.4], [-15.3, -166.9], [-18.3, -133.8], [-20.5, -97.6], [-20.5, -84.4]], 0xece3cd, 0.27); // the beach of bahía Galeses
   world.add(polyline(costa.map(L).map(([x, z]) => V(x, 0.21, z)), inkLine)); // the waterline
 
   /* ---------- the ground behind the cliff: a grid cut along the cliff foot ---------- */
+  const loma: THREE.Object3D[] = [];
   const barranca = new THREE.Group(), barrancaLine = c.linea();
   world.add(barranca);
   {
@@ -111,7 +117,7 @@ export default function construir(c: Contexto): Sitio {
     }
     geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
     const suelo = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2 }));
-    world.add(suelo);
+    world.add(suelo); loma.push(suelo);
     // contour lines every 2 m, cut through the triangles; every fifth one inked
     const fina: THREE.Vector3[] = [], gruesa: THREE.Vector3[] = [];
     for (let t = 0; t < idx.length; t += 3) {
@@ -447,6 +453,7 @@ export default function construir(c: Contexto): Sitio {
 
   const yM = Y(93, 18);
   return {
+    eje: 0, ambiente: { zona: 'costa', centro: L([110, -45]), radio: 125, suelos: loma, altura: (x, z) => { const [e, n] = aEN(0, [-80, -25])([x, z]); return inside([e, n], TIERRA) && pie(e, n).d > 2.5 ? Y(e, n) : null; } },
     toca: 'Tocá la barranca, las cuevas, el museo, el Indio o un monumento.',
     vistas: {
       frente: { target: pt(88, 30, 6), pos: pt(60, 135, 16) },
@@ -455,7 +462,7 @@ export default function construir(c: Contexto): Sitio {
     },
     intro: { target: pt(70, 10, 6), pos: pt(-180, 200, 90) },
     limites: { x: [-150, 280], z: [-140, 290], y: [0, 26] }, distancia: [8, 620], enfoque: { d: 25, h: 14 },
-    animar: () => { for (const f of banderas) f.lookAt(camera.position.x, f.position.y, camera.position.z); }, vivos: banderas,
+    animar: () => { if (!quieto) agua.mover(performance.now() / 1000); for (const f of banderas) f.lookAt(camera.position.x, f.position.y, camera.position.z); }, vivos: [...banderas, agua.grupo],
     inicio: () => `<div class="kicker">Lugar · Puerto Madryn, Chubut</div><h1>Punta Cuevas</h1>
   <p>Cabo del golfo Nuevo al sur de Puerto Madryn (en galés, Penrhyn yr Ogofâu). Aquí desembarcaron del velero <i>Mimosa</i> los colonos galeses el 28 de julio de 1865, y aquí estuvo su primer asentamiento, en chozas y en cuevas de la barranca. Hoy es el Parque Histórico Punta Cuevas, con el Museo del Desembarco.</p>
   <p>Al oeste queda la bahía Galeses; al este, El Golfito. En lo alto de la loma está «el Indio», el monumento al tehuelche de 1965.</p>

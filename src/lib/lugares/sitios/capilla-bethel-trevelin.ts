@@ -167,6 +167,7 @@ export default function construir(c: Contexto): Sitio {
 
   const [pcx, pcz] = aLocal([26, 4]); // the plot's middle
   return {
+    ambiente: { zona: 'cordillera' },
     toca: 'Tocá la capilla o la escultura.',
     vistas: {
       frente: { target: V(0, 3.5, 0), pos: V(34, 5, 12) },

@@ -17,6 +17,10 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { dibujarColonia } from './bandera-colonia';
 import { fundir } from '../lugares/fundir';
+import { aves } from '../lugares/aves';
+import { mar } from '../lugares/mar';
+import { ALTA_MAR, mecer } from '../lugares/olas';
+import { haciaElSol, type Sol } from '../lugares/sol';
 
 type V3 = THREE.Vector3;
 type Curva = (a: number, b: number) => V3;
@@ -30,6 +34,10 @@ const VISTAS: Record<string, [number[], number[]]> = {
   barco: [[4.5, 13.5, 0], [44, 13, 88]], velas: [[0, 19, 0], [46, 26, 50]], bandera: [[-3, 33, 0], [10, 33, 25]], cubierta: [[-3.5, 2.4, 0], [-1, 12.5, 25]], cocina: [[6.6, 2.7, 0.4], [3.6, 5.2, 14]], botes: [[-6, 3, 2], [-1, 9, 21]], popa: [[-16, 2.2, 0], [-28, 9.5, 19]],
   abierto: [[0.8, 4.6, -1], [2, 9, 60]], entrepuente: [[-3.4, 0.5, -1.4], [-1.2, 2.6, 16.5]], bodega: [[-4, -1.5, -1], [-1.5, 0, 16.5]],
 };
+/** Afternoon sun over the starboard quarter, the ship heading south-west down the Atlantic: the side one sees is lit. */
+const SOL_MIMOSA: Sol = { azimut: 318, altura: 44 }, RUMBO = 215;
+/** The wind heels her a little to port, away from who looks (radians). */
+const INCLINA = -0.035;
 const ADENTRO = new Set(['abierto', 'entrepuente', 'bodega']);
 
 /** Builds the ship in `stage` and lets it be turned; `tocar` is told which part was touched. */
@@ -41,7 +49,7 @@ export function montar(stage: HTMLElement, tocar: (id: string) => void): Escena 
   const cam = new T.PerspectiveCamera(30, 1, 0.5, 900), ctl = new OrbitControls(cam, ren.domElement);
   Object.assign(ctl, { enableDamping: true, minDistance: 6, maxDistance: 170, maxPolarAngle: 1.72, enablePan: false, enableZoom: false }); // the wheel and a vertical swipe belong to the page; buttons bring it closer
   ren.domElement.style.touchAction = 'pan-y';
-  scene.add(new T.AmbientLight(0xffffff, 1.95)); const sol = new T.DirectionalLight(0xfff4e0, 1.55); sol.position.set(20, 50, 45); scene.add(sol);
+  scene.add(new T.AmbientLight(0xffffff, 1.95)); const sol = new T.DirectionalLight(0xfff4e0, 1.55); sol.position.set(...haciaElSol(SOL_MIMOSA, 90 - RUMBO)).multiplyScalar(70); scene.add(sol);
   const ship = new T.Group(); scene.add(ship);
   const G = Object.fromEntries(GRUPOS.map((k) => { const g = new T.Group(); g.userData.id = k; ship.add(g); return [k, g]; })) as Record<(typeof GRUPOS)[number], THREE.Group>;
   const estribor = new T.Group(), boteEstribor = new T.Group(); boteEstribor.userData.id = 'botes'; ship.add(estribor, boteEstribor); // what comes off to look inside
@@ -115,7 +123,8 @@ export function montar(stage: HTMLElement, tocar: (id: string) => void): Escena 
   vela(G.velas, (a, k) => { const v = bz.clone().lerp(be, a * 0.96).lerp(gz.clone().lerp(ge, a * 0.96), k); v.x -= 0.25; v.z += 0.9 * Math.sin(Math.PI * k) * Math.sin(Math.PI * Math.min(1, a * 1.05)); return v; });
 
   /* ---- flags: the colony's, with the dragon, at the main; the ensign at the spanker's peak ---- */
-  const flag = (w: number, h: number, draw: (k: CanvasRenderingContext2D, w: number, h: number) => void, a: V3) => { const c = document.createElement('canvas'); c.width = 512; c.height = Math.round(512 * h / w); draw(c.getContext('2d')!, c.width, c.height); const geo = new T.PlaneGeometry(w, h, 16, 1).translate(-w / 2, 0, 0), q = geo.attributes.position, uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, 1 - uv.getX(i)); /* the hoist, where the canton is and where the dragon looks, is at the mast */ for (let i = 0; i < q.count; i++) q.setZ(i, 0.28 * Math.sin(q.getX(i) * 2.1) * Math.min(1, -q.getX(i))); const o = new T.Mesh(geo, new T.MeshBasicMaterial({ map: Object.assign(new T.CanvasTexture(c), { colorSpace: T.SRGBColorSpace }), side: T.DoubleSide })); o.rotation.y = -0.25; o.position.copy(a); G.bandera.add(o); return o; };
+  const banderas: { o: THREE.Mesh; ondear: (t: number) => void }[] = [];
+  const flag = (w: number, h: number, draw: (k: CanvasRenderingContext2D, w: number, h: number) => void, a: V3) => { const c = document.createElement('canvas'); c.width = 512; c.height = Math.round(512 * h / w); draw(c.getContext('2d')!, c.width, c.height); const geo = new T.PlaneGeometry(w, h, 16, 1).translate(-w / 2, 0, 0), q = geo.attributes.position, uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, 1 - uv.getX(i)); /* the hoist, where the canton is and where the dragon looks, is at the mast */ for (let i = 0; i < q.count; i++) q.setZ(i, 0.28 * Math.sin(q.getX(i) * 2.1) * Math.min(1, -q.getX(i))); const o = new T.Mesh(geo, new T.MeshBasicMaterial({ map: Object.assign(new T.CanvasTexture(c), { colorSpace: T.SRGBColorSpace }), side: T.DoubleSide })); o.rotation.y = -0.25; o.position.copy(a); G.bandera.add(o); banderas.push({ o, ondear: (t) => { for (let i = 0; i < q.count; i++) q.setZ(i, 0.28 * Math.sin(q.getX(i) * 2.1 + t * 4.2) * Math.min(1, -q.getX(i))); q.needsUpdate = true; } }); return o; };
   flag(4.4, 2.93, dibujarColonia, V(tope[1].x, tope[1].y + 0.6, 0)); palo(G.bandera, tope[1].clone(), V(tope[1].x, tope[1].y + 2.3, 0), 0.05, 0.04);
   flag(3.6, 1.9, (k, w, h) => { k.fillStyle = '#b3261e'; k.fillRect(0, 0, w, h); const W = w / 2, H = h / 2; k.fillStyle = '#223a70'; k.fillRect(0, 0, W, H); const X = (c: string, s: number) => { k.strokeStyle = c; k.lineWidth = s; k.beginPath(); k.moveTo(0, 0); k.lineTo(W, H); k.moveTo(W, 0); k.lineTo(0, H); k.stroke(); }, C = (c: string, s: number) => { k.fillStyle = c; k.fillRect(W / 2 - s / 2, 0, s, H); k.fillRect(0, H / 2 - s / 2, W, s); }; k.save(); k.beginPath(); k.rect(0, 0, W, H); k.clip(); X('#fff', H * 0.2); X('#b3261e', H * 0.07); C('#fff', H * 0.34); C('#b3261e', H * 0.2); k.restore(); }, V(ge.x, ge.y + 0.2, ge.z));
   
@@ -175,13 +184,14 @@ export function montar(stage: HTMLElement, tocar: (id: string) => void): Escena 
   for (let i = 0; i < 14; i++) put(H, new T.SphereGeometry(0.42, 10, 7).scale(1.15, 0.6, 0.8).translate(9.3 + (i % 5) * 0.75, HY + 0.26 + Math.floor(i / 10) * 0.42, 0 - (Math.floor(i / 5) % 2) * 0.75), 0xe4d8ba, false);
 
   /* ---- sea ---- */
-  const mar = new T.Group(); scene.add(mar); const agua = new T.Mesh(new T.CircleGeometry(420, 64).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: 0xa9c4c4 })); mar.add(agua);
-  { const p: V3[] = []; for (let i = 0; i < 520; i++) { const a = rnd() * 6.28, r = 8 + 150 * rnd() ** 1.4, x = Math.cos(a) * r, z = Math.sin(a) * r, w = 0.6 + rnd() * 2.4; if (Math.abs(z) < 5 && Math.abs(x) < 24) continue; p.push(V(x - w, 0.03, z), V(x, 0.03, z + 0.14), V(x, 0.03, z + 0.14), V(x + w, 0.03, z)); } mar.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(p), tinta(0x7ea3a5))); const e: V3[] = []; for (const s of [-1, 1]) for (let k = 0; k < 4; k++) e.push(...[0, 1, 2, 3, 4, 5].flatMap((i) => [V(20 - i * 8 - k * 2, 0.05, s * (0.6 + i * 1.5 + k * 1.1)), V(20 - (i + 0.7) * 8 - k * 2, 0.05, s * (0.6 + (i + 0.7) * 1.5 + k * 1.1))])); mar.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(e), tinta(0xeef4f1))); }
+  // the ship stands still and the water runs by: about five knots, slowed as the swell is
+  const agua = mar({ olas: ALTA_MAR, cielo: 0xe9eee9, avance: 2.6, casco: { eslora: L, manga: 2 * B } }); scene.add(agua.grupo);
+  const pajaros = aves({ zona: 'altamar', centro: [0, 9, 0], radio: 150 }); scene.add(pajaros.grupo);
 
   /* ---- camera, opening, touch ---- */
-  for (const g of [...Object.values(G), estribor, boteEstribor, mar]) fundir(g); // hundreds of shapes, a few dozen draws
+  for (const g of [...Object.values(G), estribor, boteEstribor]) fundir(g, { vivos: banderas.map((b) => b.o) }); // hundreds of shapes, a few dozen draws
   let abierto = false, vuelo: { t0: number; a0: V3; b0: V3; a: V3; b: V3 } | null = null;
-  const abrir = (v: boolean) => { abierto = v; estribor.visible = boteEstribor.visible = mar.visible = !v; scene.background = v ? PAPEL : CIELO; };
+  const abrir = (v: boolean) => { abierto = v; estribor.visible = boteEstribor.visible = agua.grupo.visible = pajaros.grupo.visible = !v; scene.background = v ? PAPEL : CIELO; };
   function ir(vista: string, ya = false) {
     const [t, p] = VISTAS[vista] ?? VISTAS.barco, a = V(t[0], t[1], t[2]), b = V(p[0], p[1], p[2]).sub(a).multiplyScalar(Math.max(1, 1.45 / cam.aspect)).add(a);
     abrir(ADENTRO.has(vista));
@@ -202,7 +212,10 @@ export function montar(stage: HTMLElement, tocar: (id: string) => void): Escena 
   ren.setAnimationLoop((t) => {
     if (!cerca) return;
     if (vuelo) { const k = Math.min(1, (t - vuelo.t0) / 1100), e = k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2; ctl.target.lerpVectors(vuelo.a0, vuelo.a, e); cam.position.lerpVectors(vuelo.b0, vuelo.b, e); if (k >= 1) vuelo = null; }
-    const balanceo = !abierto && !quieto; ship.rotation.x = balanceo ? 0.022 * Math.sin(t / 1900) : 0; ship.rotation.z = balanceo ? 0.009 * Math.sin(t / 2600) : 0;
+    // it rides the swell it is drawn on; cut open, or for who asked for less motion, it stands still
+    const s = quieto ? 0 : t / 1000, m = abierto || quieto ? null : mecer(ALTA_MAR, L, 2 * B, s);
+    ship.position.y = m?.alza ?? 0; ship.rotation.set((m?.balanceo ?? 0) + INCLINA * Number(!abierto), 0, m?.cabeceo ?? 0); agua.mover(s);
+    if (!quieto) { for (const b of banderas) b.ondear(s); pajaros.mover(s); }
     ctl.update(); ren.render(scene, cam);
   });
   const acercar = (f: number) => { const a = ctl.target.clone(), d = cam.position.clone().sub(a), l = T.MathUtils.clamp(d.length() * f, ctl.minDistance, ctl.maxDistance); vuelo = { t0: performance.now() - (quieto ? 1100 : 600), a0: a, b0: cam.position.clone(), a, b: a.clone().add(d.setLength(l)) }; };

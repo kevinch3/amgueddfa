@@ -108,6 +108,7 @@ export default function construir(c: Contexto): Sitio {
   });
 
   return {
+    ambiente: { zona: 'cordillera' },
     toca: 'Tocá la tumba o el museo.',
     vistas: {
       frente: { target: V(0, 0.8, 0.3), pos: V(-5.2, 1.7, 1.2) },

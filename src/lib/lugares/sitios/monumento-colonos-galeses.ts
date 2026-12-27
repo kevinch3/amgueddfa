@@ -161,6 +161,7 @@ export default function construir(c: Contexto): Sitio {
   });
 
   return {
+    eje: 0, ambiente: { zona: 'costa' },
     toca: 'Tocá el monumento.',
     vistas: {
       frente: { target: V(1.5, 4.5, 0), pos: V(-23, 5, 17) },

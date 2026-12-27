@@ -192,7 +192,9 @@ export function crearContexto(stage: HTMLElement) {
     const c = outlined(new THREE.ConeGeometry(alto * 0.17, alto - 1, 6), wallMat, inkLine, 30);
     c.position.set(x, 1 + (alto - 1) / 2, z); world.add(c);
   }
+  const sendas: { pts: [number, number][]; w: number }[] = [];
   function senda(pts: [number, number][], w = 1.2, mat = softLine) {
+    sendas.push({ pts, w });
     for (let i = 0; i < pts.length - 1; i++) {
       const a = V(pts[i][0], 0.035, pts[i][1]), b = V(pts[i + 1][0], 0.035, pts[i + 1][1]);
       const n = V(-(b.z - a.z), 0, b.x - a.x).normalize().multiplyScalar(w / 2);
@@ -231,9 +233,9 @@ export function crearContexto(stage: HTMLElement) {
   const FUENTES = (lista: string[]) => `<p class="fuente">Fuentes: ${lista.join(' · ')}</p>`;
 
   return {
-    THREE, renderer, scene, camera, world, V,
+    THREE, renderer, scene, sol, camera, world, V,
     wallMat, roofMat, baseMat, glassMat, doorMat, inkLine, softLine, ruleLine, linea,
     outlined, polyline, SL, T, ext, house, parapet, chevron, roundArch, pointedArch, circle, opening, anchor, plaque, place,
-    casita, arbol, senda, rotulo, flagTex, mallas, objetos, objeto, FUENTES, papel,
+    casita, arbol, senda, sendas, rotulo, flagTex, mallas, objetos, objeto, FUENTES, papel,
   };
 }

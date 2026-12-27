@@ -104,6 +104,7 @@ export default function construir(c: Contexto): Sitio {
   });
 
   return {
+    ambiente: { zona: 'cordillera', pueblo: true },
     toca: 'Tocá la capilla.',
     vistas: {
       frente: { target: V(x1, 2.6, 0), pos: V(x1 + 17, 3.4, 7) },

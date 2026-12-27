@@ -291,6 +291,7 @@ export default function construir(c: Contexto): Sitio {
   });
 
   return {
+    ambiente: { zona: 'valle' },
     toca: 'Tocá la estación, la galería o el galpón.',
     vistas: {
       frente: { target: V(BX, 2.6, BZ - 1), pos: V(BX + 1, 5, BZ - 36) },

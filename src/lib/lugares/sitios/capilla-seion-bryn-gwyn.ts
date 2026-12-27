@@ -137,6 +137,7 @@ export default function construir(c: Contexto): Sitio {
   });
 
   return {
+    eje: -45.5, ambiente: { zona: 'valle' },
     toca: 'Tocá la capilla o el edificio vecino.',
     vistas: {
       frente: { target: V(CX + 1, 1.8, CZ + 1), pos: V(CX + 16, 5.5, CZ + 30) }, // from the road, as the photo: the road end and the door wall

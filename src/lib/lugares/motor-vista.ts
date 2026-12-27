@@ -5,9 +5,12 @@
  * [data-volver] and [data-toca] inside it) and the panel.
  */
 import * as THREE from 'three';
+import { aves } from './aves';
+import { entorno } from './entorno';
 import { asentar } from './relieve';
 import { fundir } from './fundir';
 import { sombras } from './sombras';
+import { azimutDe, haciaElSol, solDeFrente } from './sol';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { conjuntoDe, cuadros, type Punto } from './geo';
 import { COLOR, crearContexto, type Contexto, type ObjetoEscena } from './motor-escena';
@@ -23,6 +26,10 @@ export function montar(stage: HTMLElement, panel: HTMLElement, construir: Constr
   const ctx = crearContexto(stage);
   const { renderer, scene, camera, world, V, ruleLine, polyline, rotulo, objetos } = ctx;
   const sitio = construir(ctx);
+  { const eje = sitio.eje ?? sitio.relieve?.eje ?? 0, { target: q, pos: p } = sitio.vistas.frente;
+    ctx.sol.position.set(...haciaElSol(sitio.sol ?? solDeFrente(azimutDe(p.x - q.x, p.z - q.z, eje)), eje)).multiplyScalar(60); }
+  // trees now, so that the ground is laid under them; grass and birds once it is
+  const amb = sitio.ambiente ? entorno(ctx, sitio.ambiente, [sitio.vistas.frente, sitio.vistas.conjunto ?? conjuntoDe(sitio.vistas.frente, sitio.vistas.planta)], sitio.cementerio?.poligono) : null, quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (sitio.relieve) { // a place with real ground gets room to zoom out to the whole block
     const L = sitio.relieve.lado;
     sitio.distancia = [sitio.distancia[0], Math.max(sitio.distancia[1], L * 1.1)];
@@ -70,10 +77,12 @@ export function montar(stage: HTMLElement, panel: HTMLElement, construir: Constr
   }
   for (const sp of [...Object.values(rotFila), ...Object.values(rotCol)]) sp.material.opacity = 0;
   // real ground, when the place names a height grid: laid last, under everything built so far
-  const suelo = sitio.relieve ? asentar(ctx, sitio.relieve, CM ? [CM.poligono.map(([x, z]) => [x, z] as Punto)] : []).suelo : undefined;
+  const terreno = sitio.relieve ? asentar(ctx, sitio.relieve, CM ? [CM.poligono.map(([x, z]) => [x, z] as Punto)] : []) : undefined, suelo = terreno?.suelo;
   // everything still is joined by material: the same picture in a few dozen draws (fundir.ts)
   const vivos = (sitio.vivos ?? []) as THREE.Object3D[];
   fundir(world, { objetos, vivos, fuera: [ctx.papel, ...(suelo ? [suelo] : [])] });
+  amb?.sembrar(terreno?.h);
+  const pajaros = amb && !quieto ? aves({ zona: sitio.ambiente!.zona, radio: 130, centro: [sitio.ambiente!.centro?.[0] ?? 0, sitio.vistas.frente.target.y, sitio.ambiente!.centro?.[1] ?? 0] }) : null, abre = performance.now(); if (pajaros) scene.add(pajaros.grupo);
   // shadows, off unless the visitor ticks the box; the choice is kept for the next place
   const verSombras = sombras(ctx, { suelo, vivos }), caja = stage.querySelector<HTMLInputElement>('[data-sombras]'), CLAVE = 'lugares:sombras';
   const guardadas = () => { try { return localStorage.getItem(CLAVE) === '1'; } catch { return false; } };
@@ -211,12 +220,14 @@ export function montar(stage: HTMLElement, panel: HTMLElement, construir: Constr
   new ResizeObserver(resize).observe(stage);
   resize();
   // opening: a short glide that slows down gently (none if the visitor asked for less motion)
-  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches, V0 = VISTAS[INICIAL];
+  const V0 = VISTAS[INICIAL];
   camera.position.copy(v3(quieto ? V0.pos : sitio.intro.pos));
   controls.target.copy(v3(quieto ? V0.target : sitio.intro.target));
   controls.update();
   if (!quieto) irVista(INICIAL, 1.8, easeOut);
+  let cerca = true; new IntersectionObserver(([x]) => { cerca = x.isIntersecting; }).observe(stage); // off screen it rests
   renderer.setAnimationLoop(() => {
+    if (!cerca) return;
     if (vuelo) {
       const u = Math.min(1, (performance.now() - vuelo.t0) / vuelo.dur), k = (vuelo.curva ?? ease)(u);
       controls.target.lerpVectors(vuelo.fromT, vuelo.toT, k);
@@ -225,6 +236,7 @@ export function montar(stage: HTMLElement, panel: HTMLElement, construir: Constr
     }
     controls.update();
     sitio.animar?.();
+    if (!quieto) { const s = (performance.now() - abre) / 1000; amb?.mover(s); pajaros?.mover(s); }
     volverBtn.hidden = !(selSq || selObj);
     const act = hoverSq ?? selSq, f = act?.fila, c = act?.col; // letters and numbers fade
     for (const [k, sp] of Object.entries(rotFila)) { const m = sp.material; m.opacity += ((k === f ? 0.5 : 0) - m.opacity) * 0.15; }

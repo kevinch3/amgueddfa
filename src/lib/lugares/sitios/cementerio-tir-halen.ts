@@ -122,6 +122,7 @@ export default function construir(c: Contexto): Sitio {
   });
 
   return {
+    ambiente: { zona: 'valle', alrededor: true },
     toca: 'Tocá un cuadro, la entrada o el cartel.',
     cementerio: {
       poligono: P, celda: 12.5, filas: 'ABCDEFGHIJK', x1: 93, z0: -69.4, ncol: 15, nrow: 11, grilla: 'provisoria', rotulo: 4.5,

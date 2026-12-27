@@ -1323,6 +1323,9 @@
     "captura_minuto": "Uppgiften finns vid minut {minuto}.",
     "sin_pagina": "Det är en bok, ett brev, ett samtal eller ett dokument som inte publiceras: det finns ingen sida att visa. Nedan finns uppgifterna om den och det arkivet har hämtat ur den.",
     "reservada": "Museet förvarar den här bilden eller handlingen men visar den inte: det kan finnas barn, personuppgifter eller rättigheter som vi ännu inte har kunnat fråga om. Om den är din, eller om du känner den som lade ut den, skriv till oss.",
+    "frases_titulo": "Vad inlägget säger",
+    "frases_ayuda": "Vi återger bara den mening som stöder uppgiften. Vi visar inte fotona eller de andra kommentarerna.",
+    "frase_comentario": "i en kommentar",
     "datos_titulo": "Om källan",
     "tipo": "Typ",
     "original": "Ursprunglig adress",
@@ -1516,6 +1519,81 @@
     "hacia": "omkring {fecha}",
     "resumen_sin_paginas": "Endast text, utan bild av sidan",
     "restringido_ayuda": "Det här klippet kan innehålla personuppgifter eller rättigheter som vi ännu inte har granskat, därför visas varken bild eller text."
+  },
+  "colonia1882": {
+    "titulo": "Kolonin 1882 i siffror",
+    "lema": "Sjutton år efter Mimosa räknade en av regeringens tjänstemän allt: människorna, husen, djuren och till och med breven.",
+    "entrar": "Se siffrorna",
+    "gente_titulo": "De var {personas} personer i {familias} familjer",
+    "gente_texto": "Varje figur står för ungefär tio personer. Var tredje var redan född i kolonin.",
+    "nacidos": {
+      "gales": "var födda i Wales",
+      "colonia": "var födda i kolonin",
+      "otros": "kom från andra platser"
+    },
+    "edades_titulo": "En koloni full av barn",
+    "edades_texto": "Mer än var tredje hade inte fyllt tio år.",
+    "edades": {
+      "0-10": "Under 10 år",
+      "10-20": "10 till 20 år",
+      "20-40": "20 till 40 år",
+      "40-80": "40 till 80 år"
+    },
+    "ano_titulo": "Vad som hände på ett år",
+    "ano": {
+      "casamientos": "bröllop",
+      "nacimientos": "födda",
+      "muertes": "döda",
+      "llegadas": "personer som kom hit"
+    },
+    "casas_titulo": "Så bodde de",
+    "casas_texto": "Varje ritat hus står för ungefär fem. Husen av bränt tegel var redan lika många som husen av lera.",
+    "casas": {
+      "ladrillo": "av bränt tegel",
+      "barro": "av lera",
+      "adobe": "av obränt tegel"
+    },
+    "animales_titulo": "Djuren",
+    "animales": {
+      "vacunos": "Nötkreatur",
+      "aves": "Fjäderfän",
+      "ovejas": "Får",
+      "caballos": "Hästar och ston",
+      "cerdos": "Grisar"
+    },
+    "escuela_titulo": "Barnen och skolan",
+    "escuela_texto": "Av {n} barn mellan 5 och 15 år gick mer än hälften inte i någon skola.",
+    "escuela": {
+      "galesas": "i tre walesiska skolor",
+      "nacional": "i den statliga skolan, som inte undervisade i walesiska",
+      "sin_escuela": "utan skola"
+    },
+    "oficios_titulo": "Affärer och yrken",
+    "oficios": {
+      "almacen": "handelsbodar",
+      "carpintero": "snickare",
+      "herrero": "smeder",
+      "carros": "vagnmakare",
+      "taberna": "krogar",
+      "panadero": "bagare",
+      "zapatero": "skomakare",
+      "sastre": "skräddare",
+      "carnicero": "slaktare",
+      "hojalatero": "bleckslagare",
+      "impresor": "boktryckare",
+      "billar": "biljardsalong"
+    },
+    "ademas_titulo": "Och dessutom",
+    "ademas": {
+      "alamos": "planterade popplar, och 310 fruktträd",
+      "cartas": "brev skickades från kolonin, och 1 149 kom dit",
+      "barcos": "fartyg kom under året; ett av dem var ett ångfartyg",
+      "lluvia": "regndagar på hela året: utan bevattning blev det ingen skörd",
+      "indigenas": "personer ur ursprungsfolken kom för att sälja hudar och köpa tyger och mat; ”det fanns inte det minsta klagomål på deras uppförande”",
+      "molinos": "handkvarnar, och dessutom en vattenkvarn, en väderkvarn och fyra ångkvarnar"
+    },
+    "pie": "Siffrorna kommer från den officiella rapporten för 1882, så som Y Drych publicerade dem den 26 april 1883. Den skrevs av en tjänsteman från regeringen, Finoquetto, och inte av nybyggarna, som det året vägrade att skicka sina barn till den nationella skolan. Ursprungsfolken är inte medräknade: rapporten nämner bara dem som kom för att handla.",
+    "leer": "Läs hela rapporten"
   },
   "cartas": {
     "titulo": "Brev från kolonin",

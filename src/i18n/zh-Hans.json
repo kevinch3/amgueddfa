@@ -1323,6 +1323,9 @@
     "captura_minuto": "相关内容位于 {minuto}。",
     "sin_pagina": "这是一本书、一封信、一次谈话或未公开的文件，没有可展示的页面。下方是其信息以及档案从中采用的内容。",
     "reservada": "本馆保存了这张图片或文件，但暂不展示：其中可能有儿童、个人信息，或尚未征询的权利。如果它属于您，或您认识发布者，请写信给我们。",
+    "frases_titulo": "帖子里是怎么说的",
+    "frases_ayuda": "我们只摘录能证明这条资料的那句话，不展示照片，也不展示其他评论。",
+    "frase_comentario": "见于一条评论",
     "datos_titulo": "来源信息",
     "tipo": "类型",
     "original": "原始地址",
@@ -1516,6 +1519,81 @@
     "hacia": "约{fecha}",
     "resumen_sin_paginas": "仅有文字，无版面图像",
     "restringido_ayuda": "这份剪报可能含有我们尚未审核的个人信息或版权，因此暂不显示其图片和文字。"
+  },
+  "colonia1882": {
+    "titulo": "数字里的1882年移民地",
+    "lema": "Mimosa 号到来十七年后，一位政府官员把一切都数了一遍：人口、房屋、牲畜，连信件也没有漏掉。",
+    "entrar": "查看这些数字",
+    "gente_titulo": "这里有 {personas} 人，{familias} 户人家",
+    "gente_texto": "每个小人代表大约十个人。每三个人中，就有一个是在移民地出生的。",
+    "nacidos": {
+      "gales": "人出生在威尔士",
+      "colonia": "人出生在移民地",
+      "otros": "人来自其他地方"
+    },
+    "edades_titulo": "孩子很多的移民地",
+    "edades_texto": "超过三分之一的人还不满十岁。",
+    "edades": {
+      "0-10": "10岁以下",
+      "10-20": "10至20岁",
+      "20-40": "20至40岁",
+      "40-80": "40至80岁"
+    },
+    "ano_titulo": "这一年里发生的事",
+    "ano": {
+      "casamientos": "对新人结婚",
+      "nacimientos": "个孩子出生",
+      "muertes": "人去世",
+      "llegadas": "人来到这里"
+    },
+    "casas_titulo": "他们住在哪里",
+    "casas_texto": "图中每座房子代表大约五座。烧制砖盖的房子，已经和泥土房差不多一样多了。",
+    "casas": {
+      "ladrillo": "座烧制砖房",
+      "barro": "座泥土房",
+      "adobe": "座未烧制的土砖房"
+    },
+    "animales_titulo": "牲畜和家禽",
+    "animales": {
+      "vacunos": "牛",
+      "aves": "家禽",
+      "ovejas": "绵羊",
+      "caballos": "马（包括母马）",
+      "cerdos": "猪"
+    },
+    "escuela_titulo": "孩子与学校",
+    "escuela_texto": "在 {n} 名5至15岁的孩子中，一半以上没有上任何学校。",
+    "escuela": {
+      "galesas": "人在三所威尔士语学校上学",
+      "nacional": "人在国立学校上学，那里不教威尔士语",
+      "sin_escuela": "人没有上学"
+    },
+    "oficios_titulo": "店铺与手艺",
+    "oficios": {
+      "almacen": "家商店",
+      "carpintero": "名木匠",
+      "herrero": "名铁匠",
+      "carros": "名造车匠",
+      "taberna": "家酒馆",
+      "panadero": "名面包师",
+      "zapatero": "名鞋匠",
+      "sastre": "名裁缝",
+      "carnicero": "名肉贩",
+      "hojalatero": "名白铁匠",
+      "impresor": "名印刷匠",
+      "billar": "家台球室"
+    },
+    "ademas_titulo": "此外还有",
+    "ademas": {
+      "alamos": "棵种下的杨树，还有310棵果树",
+      "cartas": "封信从移民地寄出，另有1,149封寄到这里",
+      "barcos": "艘船在这一年到来，其中一艘是蒸汽船",
+      "lluvia": "天下雨，这就是全年的雨日：没有灌溉，就没有收成",
+      "indigenas": "位原住民前来出售皮革，并购买布料和食物；“对他们的行为，没有丝毫怨言”",
+      "molinos": "台手推磨，另有一座水磨、一座风车磨坊和四座蒸汽磨坊"
+    },
+    "pie": "这些数字出自1882年的官方报告，以《Y Drych》1883年4月26日刊登的内容为准。报告由政府官员菲诺凯托（Finoquetto）撰写，而不是出自移民之手；那一年，移民拒绝送孩子去国立学校上学。原住民没有计算在内：报告只提到前来做买卖的那些人。",
+    "leer": "阅读完整报告"
   },
   "cartas": {
     "titulo": "来自威尔士移民地的信",

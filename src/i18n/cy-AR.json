@@ -1323,6 +1323,9 @@
     "captura_minuto": "Mae'r ffaith ar y munud {minuto}.",
     "sin_pagina": "Llyfr, llythyr, sgwrs neu ddogfen nas cyhoeddir yw hon: nid oes tudalen i'w dangos. Isod mae ei manylion a'r hyn a gymerodd yr archif ohoni.",
     "reservada": "Mae'r amgueddfa'n cadw'r llun neu'r ddogfen hon ond nid yw'n ei dangos: gall fod plant ynddi, manylion personol, neu hawliau nad ydym eto wedi gallu holi amdanynt. Os chi biau hi, neu os ydych yn adnabod y sawl a'i cyhoeddodd, ysgrifennwch atom.",
+    "frases_titulo": "Be mae'r neges yn ei ddweud",
+    "frases_ayuda": "Dim ond y frawddeg sy'n cefnogi'r ffaith dan ni'n ei chopïo. Dan ni ddim yn dangos y lluniau na'r sylwadau eraill.",
+    "frase_comentario": "mewn sylw",
     "datos_titulo": "Am y ffynhonnell",
     "tipo": "Math",
     "original": "Cyfeiriad gwreiddiol",
@@ -1516,6 +1519,81 @@
     "hacia": "tua {fecha}",
     "resumen_sin_paginas": "Testun yn unig, heb ddelwedd o'r dudalen",
     "restringido_ayuda": "Gall y toriad hwn gynnwys data personol neu hawliau nad ydym wedi'u hadolygu eto, felly nid ydym yn dangos ei ddelwedd na'i destun."
+  },
+  "colonia1882": {
+    "titulo": "Y Wladfa ym 1882, mewn rhifau",
+    "lema": "Ddwy flynedd ar bymtheg ar ôl y Mimosa, mi gyfrodd un o swyddogion y Llywodraeth bob dim: y bobl, y tai, yr anifeiliaid a hyd yn oed y llythyrau.",
+    "entrar": "Gweld y rhifau",
+    "gente_titulo": "Roedd yno {personas} o bobl, mewn {familias} o deuluoedd",
+    "gente_texto": "Mae pob ffigwr yn sefyll am ryw ddeg o bobl. Roedd un o bob tri wedi'u geni yn y Wladfa yn barod.",
+    "nacidos": {
+      "gales": "wedi'u geni yng Nghymru",
+      "colonia": "wedi'u geni yn y Wladfa",
+      "otros": "yn dod o lefydd eraill"
+    },
+    "edades_titulo": "Gwladfa lawn plant",
+    "edades_texto": "Roedd mwy nag un o bob tri o dan ddeg oed.",
+    "edades": {
+      "0-10": "Dan 10 oed",
+      "10-20": "O 10 i 20",
+      "20-40": "O 20 i 40",
+      "40-80": "O 40 i 80"
+    },
+    "ano_titulo": "Be ddigwyddodd mewn blwyddyn",
+    "ano": {
+      "casamientos": "priodas",
+      "nacimientos": "genedigaeth",
+      "muertes": "marwolaeth",
+      "llegadas": "o bobl yn cyrraedd"
+    },
+    "casas_titulo": "Lle roedden nhw'n byw",
+    "casas_texto": "Mae pob tŷ yn y llun yn sefyll am ryw bump. Erbyn hynny roedd 'na gynifer o dai o frics wedi'u crasu ag o dai pridd.",
+    "casas": {
+      "ladrillo": "o dai o frics wedi'u crasu",
+      "barro": "o dai pridd",
+      "adobe": "o dai o frics heb eu crasu"
+    },
+    "animales_titulo": "Yr anifeiliaid",
+    "animales": {
+      "vacunos": "Gwartheg",
+      "aves": "Dofednod",
+      "ovejas": "Defaid",
+      "caballos": "Ceffylau a chesig",
+      "cerdos": "Moch"
+    },
+    "escuela_titulo": "Y plant a'r ysgol",
+    "escuela_texto": "O'r {n} o blant rhwng 5 a 15 oed, doedd dros eu hanner ddim yn mynd i unrhyw ysgol.",
+    "escuela": {
+      "galesas": "mewn tair ysgol Gymraeg",
+      "nacional": "yn yr ysgol genedlaethol, lle doedd dim Cymraeg yn cael ei dysgu",
+      "sin_escuela": "heb ysgol"
+    },
+    "oficios_titulo": "Busnesau a chrefftau",
+    "oficios": {
+      "almacen": "siop nwyddau",
+      "carpintero": "saer coed",
+      "herrero": "gof",
+      "carros": "saer troliau",
+      "taberna": "dafarn",
+      "panadero": "pobydd",
+      "zapatero": "crydd",
+      "sastre": "teiliwr",
+      "carnicero": "cigydd",
+      "hojalatero": "gof tun",
+      "impresor": "argraffydd",
+      "billar": "ystafell filiards"
+    },
+    "ademas_titulo": "Ac ar ben hynny",
+    "ademas": {
+      "alamos": "o goed poplys wedi'u plannu, a 310 o goed ffrwythau",
+      "cartas": "o lythyrau'n gadael y Wladfa, a 1,149 yn cyrraedd",
+      "barcos": "o longau'n cyrraedd yn ystod y flwyddyn; llong stêm oedd un ohonyn nhw",
+      "lluvia": "o ddyddiau glawog mewn blwyddyn gyfan: heb ddyfrhau, doedd dim cynhaeaf",
+      "indigenas": "o bobl frodorol yn dod i werthu crwyn ac i brynu defnyddiau a bwyd, heb y gŵyn leiaf am eu hymddygiad",
+      "molinos": "o felinau llaw, yn ogystal ag un felin ddŵr, un felin wynt a phedair melin stêm"
+    },
+    "pie": "Daw'r rhifau o adroddiad swyddogol 1882, fel y cyhoeddodd Y Drych nhw ar 26 Ebrill 1883. Un o swyddogion y Llywodraeth, Finoquetto, sgwennodd o, nid y gwladfawyr, a wrthododd y flwyddyn honno anfon eu plant i'r ysgol genedlaethol. Dydy'r bobloedd brodorol ddim wedi'u cyfri: dim ond am y rhai ddaeth i fasnachu mae'r adroddiad yn sôn.",
+    "leer": "Darllen yr adroddiad cyfan"
   },
   "cartas": {
     "titulo": "Llythyrau o'r Wladfa",

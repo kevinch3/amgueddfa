@@ -6,6 +6,8 @@ import Base from '../../layouts/Base.astro';
 import LineaPrensa from '../../components/LineaPrensa.astro';
 import PrensaSearch from '../../components/PrensaSearch.astro';
 import { leible, personas } from '../../lib/cartas';
+import { RECORTE } from '../../lib/colonia-1882';
+import { isPublic } from '../../lib/visibilidad';
 import { numeros, thumbUrl } from '../../lib/catalog';
 import type { Coleccion } from '../../lib/colecciones';
 import { contentLang, intlLocales, t } from '../../lib/i18n';
@@ -44,6 +46,8 @@ const titulos = col ? [] : prensaAbierta().map((c) => {
 const cartas = personas().flatMap((p) => p.lista);
 const hayCartas = cartas.some(leible) && (!col || cartas.some((c) => c.recortes[0].coleccion === col.id));
 const cartasAnos = cartas.map((c) => c.ano);
+/** «La colonia en 1882, en números» is drawn from this clipping. */
+const hayRecorte1882 = numeros('recortes').some((i) => i.numero === RECORTE.numero && isPublic(i));
 const cartasCuenta = t('cartas.cuenta', { total: cartas.length, desde: Math.min(...cartasAnos), hasta: Math.max(...cartasAnos), n: cartas.filter(leible).length });
 // A title: how many issues each month of each year has.
 const tabla = col && year === null ? anos.map(({ year: y, n }) => ({ y, n, meses: new Map(porMes(col.id, y).map((m) => [m.month, m.numeros.length])) })) : [];
@@ -97,6 +101,15 @@ const jsonLd = ldGraph(
             <p class="muted">{cartasCuenta}</p>
           </div>
           <a class="btn" href={url('prensa/cartas/')}>{t('cartas.entrar')}</a>
+        </section>
+      )}
+      {hayRecorte1882 && (
+        <section class="pr-cartas" aria-labelledby="pr-1882-t">
+          <div>
+            <h2 id="pr-1882-t"><a href={url('prensa/colonia-1882/')}>{t('colonia1882.titulo')}</a></h2>
+            <p>{t('colonia1882.lema')}</p>
+          </div>
+          <a class="btn" href={url('prensa/colonia-1882/')}>{t('colonia1882.entrar')}</a>
         </section>
       )}
       <LineaPrensa />

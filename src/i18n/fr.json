@@ -1323,6 +1323,9 @@
     "captura_minuto": "L’information se trouve à la minute {minuto}.",
     "sin_pagina": "C’est un livre, une lettre, une conversation ou un document non publié : il n’y a pas de page à montrer. Ses données et ce que les archives en ont tiré figurent ci-dessous.",
     "reservada": "Le musée conserve cette image ou ce document mais ne le montre pas : il peut y avoir des enfants, des données personnelles ou des droits que nous n’avons pas encore pu demander. S’il est à vous, ou si vous connaissez la personne qui l’a publié, écrivez-nous.",
+    "frases_titulo": "Ce que dit la publication",
+    "frases_ayuda": "Nous copions seulement la phrase qui appuie l’information. Nous ne montrons ni les photos ni les autres commentaires.",
+    "frase_comentario": "dans un commentaire",
     "datos_titulo": "Données de la source",
     "tipo": "Type",
     "original": "Adresse d'origine",
@@ -1516,6 +1519,81 @@
     "hacia": "vers {fecha}",
     "resumen_sin_paginas": "Texte seul, sans image de la page",
     "restringido_ayuda": "Cette coupure peut contenir des données personnelles ou des droits que nous n’avons pas encore vérifiés ; son image et son texte ne sont donc pas affichés."
+  },
+  "colonia1882": {
+    "titulo": "La colonie en 1882, en chiffres",
+    "lema": "Dix-sept ans après le Mimosa, un fonctionnaire du gouvernement a tout compté : les gens, les maisons, les animaux et même les lettres.",
+    "entrar": "Voir les chiffres",
+    "gente_titulo": "Ils étaient {personas} personnes, en {familias} familles",
+    "gente_texto": "Chaque silhouette représente environ dix personnes. Une sur trois était déjà née dans la colonie.",
+    "nacidos": {
+      "gales": "étaient nés au pays de Galles",
+      "colonia": "étaient nés dans la colonie",
+      "otros": "venaient d’ailleurs"
+    },
+    "edades_titulo": "Une colonie pleine d’enfants",
+    "edades_texto": "Plus d’une personne sur trois n’avait pas encore dix ans.",
+    "edades": {
+      "0-10": "Moins de 10 ans",
+      "10-20": "De 10 à 20 ans",
+      "20-40": "De 20 à 40 ans",
+      "40-80": "De 40 à 80 ans"
+    },
+    "ano_titulo": "Ce qui s’est passé en un an",
+    "ano": {
+      "casamientos": "mariages",
+      "nacimientos": "naissances",
+      "muertes": "décès",
+      "llegadas": "personnes arrivées"
+    },
+    "casas_titulo": "Où ils vivaient",
+    "casas_texto": "Chaque maison dessinée en représente environ cinq. Celles en brique cuite étaient déjà aussi nombreuses que celles en terre.",
+    "casas": {
+      "ladrillo": "en brique cuite",
+      "barro": "en terre",
+      "adobe": "en brique crue"
+    },
+    "animales_titulo": "Les animaux",
+    "animales": {
+      "vacunos": "Bovins",
+      "aves": "Volailles",
+      "ovejas": "Moutons",
+      "caballos": "Chevaux et juments",
+      "cerdos": "Cochons"
+    },
+    "escuela_titulo": "Les enfants et l’école",
+    "escuela_texto": "Sur {n} enfants de 5 à 15 ans, plus de la moitié n’allaient à aucune école.",
+    "escuela": {
+      "galesas": "dans trois écoles galloises",
+      "nacional": "à l’école nationale, qui n’enseignait pas le gallois",
+      "sin_escuela": "sans école"
+    },
+    "oficios_titulo": "Commerces et métiers",
+    "oficios": {
+      "almacen": "magasins",
+      "carpintero": "charpentiers",
+      "herrero": "forgerons",
+      "carros": "fabricants de chariots",
+      "taberna": "tavernes",
+      "panadero": "boulanger",
+      "zapatero": "cordonnier",
+      "sastre": "tailleur",
+      "carnicero": "boucher",
+      "hojalatero": "ferblantier",
+      "impresor": "imprimeur",
+      "billar": "salle de billard"
+    },
+    "ademas_titulo": "Et aussi",
+    "ademas": {
+      "alamos": "peupliers plantés, et 310 arbres fruitiers",
+      "cartas": "lettres sont parties de la colonie, et 1 149 y sont arrivées",
+      "barcos": "navires sont arrivés dans l’année, dont un à vapeur",
+      "lluvia": "jours de pluie dans toute l’année : sans irrigation, pas de récolte",
+      "indigenas": "autochtones sont venus vendre des peaux et acheter des tissus et des vivres ; « il n’y eut pas la moindre plainte sur leur conduite »",
+      "molinos": "moulins à bras, en plus d’un moulin à eau, d’un moulin à vent et de quatre à vapeur"
+    },
+    "pie": "Les chiffres viennent du rapport officiel de 1882, tel que Y Drych l’a publié le 26 avril 1883. Il a été écrit par un fonctionnaire du gouvernement, Finoquetto, et non par les colons, qui refusèrent cette année-là d’envoyer leurs enfants à l’école nationale. Les peuples autochtones ne sont pas comptés : le rapport ne mentionne que ceux qui sont venus faire du commerce.",
+    "leer": "Lire le rapport complet"
   },
   "cartas": {
     "titulo": "Lettres de la colonie",

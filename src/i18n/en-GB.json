@@ -1323,6 +1323,9 @@
     "captura_minuto": "The fact is at minute {minuto}.",
     "sin_pagina": "It is a book, a letter, a conversation or a document that is not published: there is no page to show. Its details, and what the archive took from it, are below.",
     "reservada": "The museum keeps this picture or document but does not show it: there may be children, personal details, or rights we have not yet been able to ask about. If it is yours, or you know who posted it, write to us.",
+    "frases_titulo": "What the post says",
+    "frases_ayuda": "We copy only the sentence that supports the fact. We do not show the photos or the other comments.",
+    "frase_comentario": "in a comment",
     "datos_titulo": "About the source",
     "tipo": "Type",
     "original": "Original address",
@@ -1516,6 +1519,81 @@
     "hacia": "c. {fecha}",
     "resumen_sin_paginas": "Text only, without a page image",
     "restringido_ayuda": "This cutting may contain personal data or rights we have not reviewed yet, so its image and text are not shown."
+  },
+  "colonia1882": {
+    "titulo": "The Welsh settlement in 1882, in numbers",
+    "lema": "Seventeen years after the Mimosa, a government official counted everything: the people, the houses, the animals and even the letters.",
+    "entrar": "See the numbers",
+    "gente_titulo": "They were {personas} people, in {familias} families",
+    "gente_texto": "Each figure stands for about ten people. One in three had already been born in the settlement.",
+    "nacidos": {
+      "gales": "had been born in Wales",
+      "colonia": "had been born in the settlement",
+      "otros": "were from other places"
+    },
+    "edades_titulo": "A settlement of children",
+    "edades_texto": "More than one in three had not yet turned ten.",
+    "edades": {
+      "0-10": "Under 10",
+      "10-20": "10 to 20",
+      "20-40": "20 to 40",
+      "40-80": "40 to 80"
+    },
+    "ano_titulo": "What happened in a year",
+    "ano": {
+      "casamientos": "weddings",
+      "nacimientos": "births",
+      "muertes": "deaths",
+      "llegadas": "people who arrived"
+    },
+    "casas_titulo": "Where they lived",
+    "casas_texto": "Each house drawn stands for about five. By then there were as many of fired brick as of mud.",
+    "casas": {
+      "ladrillo": "of fired brick",
+      "barro": "of mud",
+      "adobe": "of unfired brick"
+    },
+    "animales_titulo": "The animals",
+    "animales": {
+      "vacunos": "Cattle",
+      "aves": "Poultry",
+      "ovejas": "Sheep",
+      "caballos": "Horses and mares",
+      "cerdos": "Pigs"
+    },
+    "escuela_titulo": "The children and school",
+    "escuela_texto": "Of {n} children aged 5 to 15, more than half did not go to any school.",
+    "escuela": {
+      "galesas": "at three Welsh schools",
+      "nacional": "at the national school, which did not teach Welsh",
+      "sin_escuela": "without a school"
+    },
+    "oficios_titulo": "Businesses and trades",
+    "oficios": {
+      "almacen": "general stores",
+      "carpintero": "carpenters",
+      "herrero": "blacksmiths",
+      "carros": "cart makers",
+      "taberna": "taverns",
+      "panadero": "baker",
+      "zapatero": "shoemaker",
+      "sastre": "tailor",
+      "carnicero": "butcher",
+      "hojalatero": "tinsmith",
+      "impresor": "printer",
+      "billar": "billiard saloon"
+    },
+    "ademas_titulo": "And also",
+    "ademas": {
+      "alamos": "poplars planted, and 310 fruit trees",
+      "cartas": "letters left the settlement, and 1,149 arrived",
+      "barcos": "ships arrived during the year; one was a steamer",
+      "lluvia": "days of rain in the whole year: without irrigation there was no harvest",
+      "indigenas": "indigenous people came to sell hides and to buy cloth and food; “there was not the least complaint about their conduct”",
+      "molinos": "hand mills, as well as one watermill, one windmill and four steam mills"
+    },
+    "pie": "The numbers come from the official report for 1882, as Y Drych published them on 26 April 1883. It was written by a government official, Finoquetto, and not by the settlers, who that year refused to send their children to the national school. The indigenous peoples are not counted: the report mentions only those who came to trade.",
+    "leer": "Read the full report"
   },
   "cartas": {
     "titulo": "Letters from the Welsh settlement",

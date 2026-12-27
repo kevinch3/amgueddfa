@@ -1,0 +1,13 @@
+{
+  "familias": 266,
+  "hombres": 755,
+  "mujeres": 531,
+  "nacidos": { "gales": [460, 331], "colonia": [253, 179] },
+  "edades": { "0-10": [253, 218], "10-20": [120, 100], "20-40": [288, 151], "40-80": [94, 62] },
+  "ano": { "casamientos": 18, "nacimientos": 56, "muertes": 34, "llegadas": 48 },
+  "casas": { "ladrillo": 145, "barro": 141, "adobe": 39 },
+  "animales": { "vacunos": 6408, "aves": 4000, "ovejas": 3055, "caballos": 1903, "cerdos": 227 },
+  "escuela": { "galesas": 120, "nacional": 30, "sin_escuela": 189 },
+  "oficios": { "almacen": 16, "carpintero": 5, "herrero": 3, "carros": 3, "taberna": 2, "panadero": 1, "zapatero": 1, "sastre": 1, "carnicero": 1, "hojalatero": 1, "impresor": 1, "billar": 1 },
+  "ademas": { "alamos": 22635, "cartas": 1165, "barcos": 14, "lluvia": 50, "indigenas": 385, "molinos": 66 }
+}

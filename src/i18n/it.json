@@ -1323,6 +1323,9 @@
     "captura_minuto": "Il dato è al minuto {minuto}.",
     "sin_pagina": "È un libro, una lettera, una conversazione o un documento non pubblicato: non c’è una pagina da mostrare. Sotto ci sono i suoi dati e ciò che l’archivio ne ha tratto.",
     "reservada": "Il museo conserva questa immagine o documento ma non lo mostra: possono esserci bambini, dati personali o diritti che non abbiamo ancora potuto chiedere. Se è tuo, o conosci chi l’ha pubblicato, scrivici.",
+    "frases_titulo": "Che cosa dice il post",
+    "frases_ayuda": "Copiamo solo la frase che sostiene il dato. Non mostriamo le foto né gli altri commenti.",
+    "frase_comentario": "in un commento",
     "datos_titulo": "Dati della fonte",
     "tipo": "Tipo",
     "original": "Indirizzo originale",
@@ -1516,6 +1519,81 @@
     "hacia": "circa {fecha}",
     "resumen_sin_paginas": "Solo testo, senza immagine della pagina",
     "restringido_ayuda": "Questo ritaglio può contenere dati personali o diritti non ancora verificati, perciò non ne mostriamo l’immagine né il testo."
+  },
+  "colonia1882": {
+    "titulo": "La colonia nel 1882, in numeri",
+    "lema": "Diciassette anni dopo il Mimosa, un funzionario del governo contò tutto: le persone, le case, gli animali e perfino le lettere.",
+    "entrar": "Vedi i numeri",
+    "gente_titulo": "Erano {personas} persone, in {familias} famiglie",
+    "gente_texto": "Ogni figura rappresenta circa dieci persone. Una su tre era già nata nella colonia.",
+    "nacidos": {
+      "gales": "erano nati in Galles",
+      "colonia": "erano nati nella colonia",
+      "otros": "venivano da altri luoghi"
+    },
+    "edades_titulo": "Una colonia piena di bambini",
+    "edades_texto": "Più di una persona su tre non aveva ancora compiuto dieci anni.",
+    "edades": {
+      "0-10": "Meno di 10 anni",
+      "10-20": "Da 10 a 20",
+      "20-40": "Da 20 a 40",
+      "40-80": "Da 40 a 80"
+    },
+    "ano_titulo": "Che cosa successe in un anno",
+    "ano": {
+      "casamientos": "matrimoni",
+      "nacimientos": "nascite",
+      "muertes": "morti",
+      "llegadas": "persone arrivate"
+    },
+    "casas_titulo": "Dove vivevano",
+    "casas_texto": "Ogni casa disegnata ne rappresenta circa cinque. Quelle di mattoni cotti erano ormai tante quanto quelle di fango.",
+    "casas": {
+      "ladrillo": "di mattoni cotti",
+      "barro": "di fango",
+      "adobe": "di mattoni crudi"
+    },
+    "animales_titulo": "Gli animali",
+    "animales": {
+      "vacunos": "Bovini",
+      "aves": "Pollame",
+      "ovejas": "Pecore",
+      "caballos": "Cavalli e cavalle",
+      "cerdos": "Maiali"
+    },
+    "escuela_titulo": "I bambini e la scuola",
+    "escuela_texto": "Su {n} bambini e ragazzi da 5 a 15 anni, più della metà non andava a nessuna scuola.",
+    "escuela": {
+      "galesas": "in tre scuole gallesi",
+      "nacional": "nella scuola nazionale, che non insegnava il gallese",
+      "sin_escuela": "senza scuola"
+    },
+    "oficios_titulo": "Negozi e mestieri",
+    "oficios": {
+      "almacen": "empori",
+      "carpintero": "falegnami",
+      "herrero": "fabbri",
+      "carros": "costruttori di carri",
+      "taberna": "taverne",
+      "panadero": "fornaio",
+      "zapatero": "calzolaio",
+      "sastre": "sarto",
+      "carnicero": "macellaio",
+      "hojalatero": "lattoniere",
+      "impresor": "tipografo",
+      "billar": "sala da biliardo"
+    },
+    "ademas_titulo": "E inoltre",
+    "ademas": {
+      "alamos": "pioppi piantati, e 310 alberi da frutto",
+      "cartas": "lettere partirono dalla colonia, e ne arrivarono 1149",
+      "barcos": "navi arrivarono durante l’anno; una era a vapore",
+      "lluvia": "giorni di pioggia in tutto l’anno: senza irrigazione non c’era raccolto",
+      "indigenas": "indigeni vennero a vendere pelli e a comprare stoffe e alimenti; «non ci fu la minima lamentela per la loro condotta»",
+      "molinos": "mulini a mano, oltre a uno ad acqua, uno a vento e quattro a vapore"
+    },
+    "pie": "I numeri vengono dal rapporto ufficiale del 1882, come lo pubblicò Y Drych il 26 aprile 1883. Lo scrisse un funzionario del governo, Finoquetto, e non i coloni, che quell’anno si rifiutarono di mandare i figli alla scuola nazionale. I popoli originari non sono contati: il rapporto nomina solo quelli che vennero a commerciare.",
+    "leer": "Leggi il rapporto completo"
   },
   "cartas": {
     "titulo": "Lettere dalla colonia",

@@ -28,6 +28,20 @@
           ]
         },
         {
+          "id": "williams-1882-05",
+          "escrita": "1882-05-30",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1882-08-24", "fuente": "https://newspapers.library.wales/view/3536764/3536765/3/" }
+          ]
+        },
+        {
+          "id": "williams-1883-03",
+          "escrita": "1883-03-22",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1883-08-09", "fuente": "https://newspapers.library.wales/view/3537196/3537197/3/" }
+          ]
+        },
+        {
           "id": "williams-1884-03",
           "escrita": "1884-03-15",
           "recortes": [
@@ -154,6 +168,13 @@
           ]
         },
         {
+          "id": "williams-1896-08",
+          "escrita": "1896-08-06",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1896-10-15", "fuente": "https://newspapers.library.wales/view/3542961/3542967/90/" }
+          ]
+        },
+        {
           "id": "williams-1896-10",
           "escrita": "1896-10-16",
           "recortes": [
@@ -246,6 +267,13 @@
           "escrita": "1899-04-24",
           "recortes": [
             { "coleccion": "recortes", "numero": "1899-07-13", "fuente": "https://newspapers.library.wales/view/3544226/3544227/3/" }
+          ]
+        },
+        {
+          "id": "sallwg-1899-12",
+          "escrita": "1899-12-20",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1900-03-15", "fuente": "https://newspapers.library.wales/view/3544541/3544542/3/" }
           ]
         },
         {

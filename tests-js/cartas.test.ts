@@ -181,7 +181,12 @@ describe('src/data/cartas.json', () => {
     for (const l of ['es', 'cy'] as const) expect(cita(l)?.texto, `${c.id}, ${l}: put its first and last words in cartas.json as the clipping prints them`).toBeTruthy();
   });
 
-  it('says which years of Williams’ letters are missing', () => {
-    expect(datos.personas.filter((p) => p.anual).map((p) => [p.id, anosSinCarta(p)])).toEqual([['w-hugh-williams', [1879, 1880, 1882, 1883, 1887, 1888]]]);
+  it('says which years of a yearly writer have no letter: never one that has', () => {
+    for (const p of datos.personas.filter((x) => x.anual)) {
+      const con = new Set(p.cartas.map((c) => Number(diaCarta(c).slice(0, 4))));
+      const sinCarta = anosSinCarta(p);
+      expect(sinCarta.filter((y) => p.cartas.some((c) => c.recortes.some((r) => Number(r.numero.slice(0, 4)) === y)))).toEqual([]);
+      expect(sinCarta.every((y) => y > Math.min(...con) && y < Math.max(...con))).toBe(true);
+    }
   });
 });

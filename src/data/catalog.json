@@ -69582,6 +69582,48 @@
    "cabecera": "Y Drych"
   },
   {
+   "id": "5c7a1c74b012",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1882,
+    "inferred": false,
+    "undated": false,
+    "month": 8,
+    "day": 24
+   },
+   "tipo": "prensa",
+   "title": "Y Drych 1882-08-24",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1882/1882-08-24_y-drych/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3536764/3536765/3/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-27",
+   "note_public": "Página 1 de «Y Drych», el semanario de los galeses de Estados Unidos. El autor llama «paganos» a los indígenas y dice que adoran al Walichio como a un dios. Es la mirada de un colono religioso de 1882, no una descripción fiel de sus creencias: el gualicho era para ellos, sobre todo, un espíritu dañino. También habla con recelo de los matrimonios con personas de otros pueblos. Traducción automática, transcrita de la imagen de la página y en revisión. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Drych, Estados Unidos (1882) · derechos desconocidos según la Biblioteca Nacional de Gales",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 4,
+   "thumb": "5c7a1c74b012/thumb.webp",
+   "page_paths": [
+    "5c7a1c74b012/p01.webp",
+    "5c7a1c74b012/p02.webp",
+    "5c7a1c74b012/p03.webp",
+    "5c7a1c74b012/p04.webp"
+   ],
+   "page_size": [
+    362,
+    1685
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1882-08-24",
+   "cabecera": "Y Drych"
+  },
+  {
    "id": "f5a488721639",
    "coleccion": "recortes",
    "fecha": {
@@ -69825,6 +69867,87 @@
    "text_excerpt": null,
    "table": null,
    "numero": "1883-03-22",
+   "cabecera": "Y Drych"
+  },
+  {
+   "id": "dc211b340d33",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1883,
+    "inferred": false,
+    "undated": false,
+    "month": 4,
+    "day": 26
+   },
+   "tipo": "prensa",
+   "title": "Y Drych 1883-04-26",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1883/1883-04-26_y-drych/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3537070/3537074/56/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-27",
+   "note_public": "Página 4 de «Y Drych», el semanario de los galeses de Estados Unidos. Traducción automática, transcrita de la imagen de la página y en revisión. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Drych, Estados Unidos (1883) · derechos desconocidos según la Biblioteca Nacional de Gales",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 2,
+   "thumb": "dc211b340d33/thumb.webp",
+   "page_paths": [
+    "dc211b340d33/p01.webp",
+    "dc211b340d33/p02.webp"
+   ],
+   "page_size": [
+    392,
+    2696
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1883-04-26",
+   "cabecera": "Y Drych"
+  },
+  {
+   "id": "26f02970909e",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1883,
+    "inferred": false,
+    "undated": false,
+    "month": 8,
+    "day": 9
+   },
+   "tipo": "prensa",
+   "title": "Y Drych 1883-08-09",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1883/1883-08-09_y-drych/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3537196/3537197/3/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-27",
+   "note_public": "Páginas 1 y 4 de «Y Drych», el semanario de los galeses de Estados Unidos. La carta cuenta que soldados argentinos perseguían y mataban a los indígenas en 1883, en tiempos de las campañas militares en la Patagonia. El autor se compadece de ellos, pero también los nombra con menosprecio, y ataca con insultos a la Iglesia católica y al Gobierno argentino. Son sus opiniones y se conservan como están. Traducción automática, transcrita de la imagen de la página y en revisión. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Drych, Estados Unidos (1883) · derechos desconocidos según la Biblioteca Nacional de Gales",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 3,
+   "thumb": "26f02970909e/thumb.webp",
+   "page_paths": [
+    "26f02970909e/p01.webp",
+    "26f02970909e/p02.webp",
+    "26f02970909e/p03.webp"
+   ],
+   "page_size": [
+    345,
+    1480
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1883-08-09",
    "cabecera": "Y Drych"
   },
   {
@@ -71068,6 +71191,45 @@
    "cabecera": "Y Drych"
   },
   {
+   "id": "fb3e37473726",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1892,
+    "inferred": false,
+    "undated": false,
+    "month": 9,
+    "day": 15
+   },
+   "tipo": "prensa",
+   "title": "Y Drych 1892-09-15",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1892/1892-09-15_y-drych/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3541080/3541087/110/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-27",
+   "note_public": "Página 7 de «Y Drych», el semanario de los galeses de Estados Unidos. El texto reproduce opiniones e insultos de su época. Llama «chusma» y «piara» a personas acusadas de robo, desprecia a los comerciantes italianos y acusa con nombre y apellido a vecinos de Gaiman. Es la versión del periódico: aquí no consta el resultado de ningún juicio. Traducción automática, transcrita de la imagen de la página y en revisión. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Drych, Estados Unidos (1892) · derechos desconocidos según la Biblioteca Nacional de Gales",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "fb3e37473726/thumb.webp",
+   "page_paths": [
+    "fb3e37473726/p01.webp"
+   ],
+   "page_size": [
+    412,
+    3467
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1892-09-15",
+   "cabecera": "Y Drych"
+  },
+  {
    "id": "9bc99f4f6ada",
    "coleccion": "recortes",
    "fecha": {
@@ -71387,6 +71549,46 @@
    "cabecera": "Y Drych"
   },
   {
+   "id": "5ff3205f34fa",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1896,
+    "inferred": false,
+    "undated": false,
+    "month": 10,
+    "day": 15
+   },
+   "tipo": "prensa",
+   "title": "Y Drych 1896-10-15",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1896/1896-10-15_y-drych/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3542961/3542967/90/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-27",
+   "note_public": "Página 6 de «Y Drych», el semanario de los galeses de Estados Unidos. El autor cuenta desde un solo lado las peleas por el agua, los impuestos y la nueva mensura de las chacras. Habla con desprecio de los policías que no eran galeses y trata a Llwyd ap Iwan de agrimensor no autorizado: son opiniones suyas, no hechos comprobados. Traducción automática, transcrita de la imagen de la página y en revisión. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Drych, Estados Unidos (1896) · derechos desconocidos según la Biblioteca Nacional de Gales",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 2,
+   "thumb": "5ff3205f34fa/thumb.webp",
+   "page_paths": [
+    "5ff3205f34fa/p01.webp",
+    "5ff3205f34fa/p02.webp"
+   ],
+   "page_size": [
+    368,
+    3085
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1896-10-15",
+   "cabecera": "Y Drych"
+  },
+  {
    "id": "b4ac0ffb93c4",
    "coleccion": "recortes",
    "fecha": {
@@ -71545,6 +71747,86 @@
    "text_excerpt": null,
    "table": null,
    "numero": "1899-12-14",
+   "cabecera": "Y Drych"
+  },
+  {
+   "id": "4de70bd8dfa7",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1900,
+    "inferred": false,
+    "undated": false,
+    "month": 1,
+    "day": 25
+   },
+   "tipo": "prensa",
+   "title": "Y Drych 1900-01-25",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1900/1900-01-25_y-drych/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3544478/3544479/4/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-27",
+   "note_public": "Página 1 de «Y Drych», el semanario de los galeses de Estados Unidos. Traducción automática, transcrita de la imagen de la página y en revisión. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Drych, Estados Unidos (1900) · derechos desconocidos según la Biblioteca Nacional de Gales",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 2,
+   "thumb": "4de70bd8dfa7/thumb.webp",
+   "page_paths": [
+    "4de70bd8dfa7/p01.webp",
+    "4de70bd8dfa7/p02.webp"
+   ],
+   "page_size": [
+    390,
+    2395
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1900-01-25",
+   "cabecera": "Y Drych"
+  },
+  {
+   "id": "5731957e096b",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1900,
+    "inferred": false,
+    "undated": false,
+    "month": 3,
+    "day": 15
+   },
+   "tipo": "prensa",
+   "title": "Y Drych 1900-03-15",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1900/1900-03-15_y-drych/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3544541/3544542/3/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-27",
+   "note_public": "Página 1 de «Y Drych», el semanario de los galeses de Estados Unidos. Traducción automática, transcrita de la imagen de la página y en revisión. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Drych, Estados Unidos (1900) · derechos desconocidos según la Biblioteca Nacional de Gales",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 2,
+   "thumb": "5731957e096b/thumb.webp",
+   "page_paths": [
+    "5731957e096b/p01.webp",
+    "5731957e096b/p02.webp"
+   ],
+   "page_size": [
+    370,
+    1329
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1900-03-15",
    "cabecera": "Y Drych"
   },
   {

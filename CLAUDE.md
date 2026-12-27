@@ -72,6 +72,9 @@ public.
   `python3 -m scripts.build_catalog --only <id>`
   uploads its media, then check `p01.webp` and `thumb.webp` for a 200. Merge and deploy do
   not upload media.
+- **A deploy that times out in `deploy-pages`** (it normally takes 30 seconds): GitHub names a Pages
+  deployment by its commit, so running the job or the workflow again on the same commit stays stuck.
+  Merge any small commit; the site keeps serving the last good version meanwhile.
 - **Mockups opened in a browser are self-contained**: inline the CSS; a linked stylesheet
   beside the file does not load.
 - **Findings are never dropped**: a bug or an improvement found along the way gets an issue,

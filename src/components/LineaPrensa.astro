@@ -76,8 +76,10 @@ const tramo = ([a, b]: [number, number]) => (a === b ? String(a) : `${a}–${b}`
   .lp-hitos { list-style: none; position: relative; height: 3rem; margin: 0 0 0.35rem; padding: 0; font: 0.8rem/1.25 var(--sans); color: var(--ink-soft); }
   .lp-hitos li { position: absolute; left: var(--x); bottom: 0; height: 100%; width: 7rem; padding-left: 0.4rem; border-left: 1px solid var(--edge); }
   .lp-hitos strong { display: block; color: var(--ink); }
-  .lp-dos { height: 6rem; }
-  .lp-dos li:nth-child(even) { height: 50%; }
+  /* three heights in turn: marks a year or two apart keep their words clear of each other */
+  .lp-dos { height: 9rem; }
+  .lp-dos li:nth-child(3n+2) { height: 66.6%; }
+  .lp-dos li:nth-child(3n) { height: 33.3%; }
   .lp-eje { font: 0.78rem var(--sans); color: var(--ink-soft); padding-top: 0.2rem; }
   .lp-eje span { white-space: nowrap; border-left: 1px solid var(--edge); padding-left: 0.25rem; width: 0; }
   .lp-pista { height: 6.5rem; align-items: end; border-bottom: 1px solid var(--edge); }
@@ -101,7 +103,7 @@ const tramo = ([a, b]: [number, number]) => (a === b ? String(a) : `${a}–${b}`
     .lp { padding: 1rem 0.9rem; }
     /* No room above the line: the marks are read as a list, under the heading. */
     .lp-hitos, .lp-dos { height: auto; display: flex; flex-wrap: wrap; gap: 0 1rem; margin-bottom: 0.7rem; font-size: 0.88rem; line-height: 1.5; }
-    .lp-hitos li, .lp-dos li:nth-child(even) { position: static; height: auto; width: auto; padding: 0; border: 0; }
+    .lp-hitos li, .lp-dos li:nth-child(3n+2), .lp-dos li:nth-child(3n) { position: static; height: auto; width: auto; padding: 0; border: 0; }
     .lp-hitos strong { display: inline; }
     .lp-pista i { margin-right: 0; }
     .lp-dos + .lp-pista { margin-top: 1.4rem; }

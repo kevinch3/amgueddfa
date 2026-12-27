@@ -1481,11 +1481,14 @@
         "provincia": "Chubut yn dalaith",
         "malvinas": "Rhyfel y Malvinas",
         "primer-numero": "Rhifyn cyntaf",
+        "eluned-morgan": "Eluned Morgan yn olygydd",
         "funda-evan-thomas": "Sefydlwyd gan Evan Thomas",
         "retoma-donald-thomas": "Ailgychwynnwyd gan Donald Thomas"
       },
       "notas": {
-        "y-drafod-1894": "Ym mis Mehefin 1894 mae llythyr yn dweud bod Y Drafod wedi peidio ag ymddangos. Ni wyddom pryd yr ailgychwynnodd: erbyn mis Hydref 1896 roedd yn ymddangos eto."
+        "y-drafod-1891": "Ym mis Mai 1885 roedd llythyr yn dweud bod Lewis Jones wedi cyflogi gwŷr y wasg i gyhoeddi papur newydd yn y Wladfa. Ym mis Ionawr 1891 cyhoeddodd llythyr arall fod Y Drafod ar ddod: papur wythnosol gan Lewis Jones, am 25 sent yr wythnos neu ddoler y mis.",
+        "y-drafod-1894": "Ym mis Mehefin 1894 mae llythyr yn dweud bod Y Drafod wedi peidio ag ymddangos, am nad oedd pobl yn talu amdano. Ni wyddom pryd yr ailgychwynnodd: yn ôl llythyr dyddiedig 6 Awst 1896, roedd yn ymddangos eto, unwaith yr wythnos, ac Abraham Matthews yn olygydd.",
+        "y-drafod-1899": "Bu farw Abraham Matthews ar 1 Ebrill 1899. Mae llythyr o'r mis hwnnw'n dweud bod y cwmni argraffu wedi penodi Eluned Morgan, merch ieuengaf Lewis Jones, yn ei le."
       }
     },
     "tabla": "Rhifynnau fesul blwyddyn a mis",
@@ -1548,10 +1551,10 @@
     "parte_siguiente": "Rhan nesaf",
     "de_paso": "Llythyrau unigol",
     "personas": {
-      "w-hugh-williams": "Chwarelwr o Ffestiniog. Cyrhaeddodd Chubut ar 28 Mehefin 1875, yn 55 oed, efo'i wraig, pedwar o blant a 13 swllt a 6 cheiniog yn ei boced. Mi sgwennodd at Y Drych bron bob blwyddyn, weithiau'n flin ac weithiau'n ddoniol iawn, o'i ffarm, Rhyd William.",
-      "john-jones": "Daeth ar y Mimosa ym 1865. Ym 1867 aeth i afon Negro, a bu'n byw yno am bron i ddeng mlynedd ar hugain.",
-      "gutyn-ebrill": "Griffith Griffiths, bardd ac adeiladwr pontydd. Cyrhaeddodd ym mis Ionawr 1882.",
-      "t-g-prichard": "Bardd. Cyrhaeddodd ym mis Ionawr 1876, o'r Unol Daleithiau. Flynyddoedd wedyn aeth yn ysgolfeistr i Gwm Hyfryd, wrth droed yr Andes, fel mae Williams yn dweud ym mis Chwefror 1896.",
+      "w-hugh-williams": "Chwarelwr o Ffestiniog, a gyrhaeddodd Chubut ar 28 Mehefin 1875, yn 55 oed, efo'i wraig, pedwar o blant a 13 swllt a 6 cheiniog yn ei boced. Mi sgwennodd at Y Drych bron bob blwyddyn, weithiau'n flin ac weithiau'n ddoniol iawn, o'i ffarm, Rhyd William. Mae'n dweud bod ganddo tua 1,500 o goed poplys ger y tŷ, ac mai yno roedd picnic y Flwyddyn Newydd.",
+      "john-jones": "Daeth ar y Mimosa ym 1865; cyn hynny roedd o wedi byw yn Mountain Ash, yng Nghymru. Ym 1867 aeth i afon Negro, ac ym 1899 roedd o'n dal i sgwennu oddi yno. Roedd o'n arwyddo hefyd fel Ifan ab Shon, ac mewn un llythyr mae'n enwi ei blant: Morgan, Gwenhwyfar, Arthur, Rhonilla, Emrys, Dyfnwal, Brit a Caron.",
+      "gutyn-ebrill": "Griffith Griffiths, bardd, saer ac adeiladwr pontydd. Cyrhaeddodd ym mis Ionawr 1882, ar ôl taith o 51 diwrnod o Lerpwl; yn ôl llythyrau Williams, mi adawodd ym 1884 ac roedd o yn ei ôl erbyn mis Awst 1886. Mi gododd lanfa ym Mhorth Madryn, arwain Eisteddfod Rawson ym 1891 a thrwsio pont Rawson ar ôl llifogydd.",
+      "t-g-prichard": "Bardd ac athro, a gyrhaeddodd ym mis Ionawr 1876, o'r Unol Daleithiau. Mewn llythyr ym 1880 mae'n dweud iddo gadw ysgol yn y wlad ac wedyn yn Rawson, ac iddo ennill cadair farddol gynta'r Wladfa y flwyddyn honno. Flynyddoedd wedyn aeth yn ysgolfeistr i Gwm Hyfryd, wrth droed yr Andes, fel mae Williams yn dweud ym mis Chwefror 1896.",
       "sallwg": "Ffugenw ydy Sallwg, a dan ni ddim yn gwybod ei enw llawn: mewn llythyr ym 1915 mae'n dweud mai «Wil» oedd enw ei dad arno. Mae ei lythyrau'n dangos gwladfa'n dod ati'i hun ar ôl y gorlif ac, flynyddoedd wedyn, yn ffynnu.",
       "de-paso": "Ymwelwyr, gweinidogion a chymdogion: dim ond un llythyr neu un daith ganddyn nhw dan ni'n gwybod amdani."
     },

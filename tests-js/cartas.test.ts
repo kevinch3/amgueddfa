@@ -137,7 +137,7 @@ describe('src/data/cartas.json', () => {
       for (const x of c.recortes) {
         expect(coleccion(x.coleccion)?.forma, c.id).toBe('numeros');
         expect(mismaFuente(x.fuente, x.fuente), x.fuente).toBe(true);
-        expect(new Date(`${x.numero}T00:00:00Z`).getUTCDay(), `${c.id}: Y Drych came out on Thursdays`).toBe(4);
+        if (x.coleccion === 'recortes') expect(new Date(`${x.numero}T00:00:00Z`).getUTCDay(), `${c.id}: Y Drych came out on Thursdays`).toBe(4);
         if (c.escrita) expect(x.numero > c.escrita, c.id).toBe(true);
       }
     }

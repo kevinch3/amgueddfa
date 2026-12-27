@@ -69951,6 +69951,86 @@
    "cabecera": "Y Drych"
   },
   {
+   "id": "bccda3515c09",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1884,
+    "inferred": false,
+    "undated": false,
+    "month": 10,
+    "day": 16
+   },
+   "tipo": "prensa",
+   "title": "Y Drych 1884-10-16",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1884/1884-10-16_y-drych/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3537736/3537737/5/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-27",
+   "note_public": "Página 1 de «Y Drych», el semanario de los galeses de Estados Unidos. Traducción automática, transcrita de la imagen de la página y en revisión. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Drych, Estados Unidos (1884) · derechos desconocidos según la Biblioteca Nacional de Gales",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 2,
+   "thumb": "bccda3515c09/thumb.webp",
+   "page_paths": [
+    "bccda3515c09/p01.webp",
+    "bccda3515c09/p02.webp"
+   ],
+   "page_size": [
+    378,
+    2688
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1884-10-16",
+   "cabecera": "Y Drych"
+  },
+  {
+   "id": "0b1482672567",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1884,
+    "inferred": false,
+    "undated": false,
+    "month": 12,
+    "day": 18
+   },
+   "tipo": "prensa",
+   "title": "Y Drych 1884-12-18",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1884/1884-12-18_y-drych/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3537817/3537818/6/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-27",
+   "note_public": "Página 1 de «Y Drych», el semanario de los galeses de Estados Unidos. Esta carta es parte de una pelea en los diarios y da solo la versión de su autor, contrario a la colonia. William Hugh Williams acusa a John Parry (Ioan Dderwen), a M. D. Jones y a D. S. Davies de insultarlo o de tergiversar lo que dijo; aquí no se leen las respuestas de ellos. La carta habla de la matanza, la prisión y el destierro de los indígenas, y los nombra una vez con una expresión hoy ofensiva («piel roja»). Traducción automática, transcrita de la imagen de la página y en revisión. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Drych, Estados Unidos (1884) · derechos desconocidos según la Biblioteca Nacional de Gales",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 2,
+   "thumb": "0b1482672567/thumb.webp",
+   "page_paths": [
+    "0b1482672567/p01.webp",
+    "0b1482672567/p02.webp"
+   ],
+   "page_size": [
+    374,
+    2686
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1884-12-18",
+   "cabecera": "Y Drych"
+  },
+  {
    "id": "d3da59c67c68",
    "coleccion": "recortes",
    "fecha": {
@@ -70631,6 +70711,46 @@
    "cabecera": "Y Drych"
   },
   {
+   "id": "e979fb92a05a",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1891,
+    "inferred": false,
+    "undated": false,
+    "month": 4,
+    "day": 2
+   },
+   "tipo": "prensa",
+   "title": "Y Drych 1891-04-02",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1891/1891-04-02_y-drych/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3540396/3540398/10/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-27",
+   "note_public": "Página 2 de «Y Drych», el semanario de los galeses de Estados Unidos. Traducción automática, transcrita de la imagen de la página y en revisión. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Drych, Estados Unidos (1891) · derechos desconocidos según la Biblioteca Nacional de Gales",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 2,
+   "thumb": "e979fb92a05a/thumb.webp",
+   "page_paths": [
+    "e979fb92a05a/p01.webp",
+    "e979fb92a05a/p02.webp"
+   ],
+   "page_size": [
+    395,
+    3507
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1891-04-02",
+   "cabecera": "Y Drych"
+  },
+  {
    "id": "51bc1c53a88a",
    "coleccion": "recortes",
    "fecha": {
@@ -71303,6 +71423,89 @@
    "text_excerpt": null,
    "table": null,
    "numero": "1896-12-17",
+   "cabecera": "Y Drych"
+  },
+  {
+   "id": "8eab524cb3af",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1898,
+    "inferred": false,
+    "undated": false,
+    "month": 12,
+    "day": 22
+   },
+   "tipo": "prensa",
+   "title": "Y Drych 1898-12-22",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1898/1898-12-22_y-drych/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3543969/3543970/5/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-27",
+   "note_public": "Página 1 de «Y Drych», el semanario de los galeses de Estados Unidos. El autor escribe enojado porque obligaban a los jóvenes a hacer la instrucción militar en domingo. Su carta insulta a los españoles, a los argentinos, a los turcos y a los católicos, y llama salvajes a los indígenas. Son opiniones suyas, y sus acusaciones contra jueces, soldados y funcionarios no traen pruebas. Traducción automática, transcrita de la imagen de la página y en revisión. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Drych, Estados Unidos (1898) · derechos desconocidos según la Biblioteca Nacional de Gales",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 5,
+   "thumb": "8eab524cb3af/thumb.webp",
+   "page_paths": [
+    "8eab524cb3af/p01.webp",
+    "8eab524cb3af/p02.webp",
+    "8eab524cb3af/p03.webp",
+    "8eab524cb3af/p04.webp",
+    "8eab524cb3af/p05.webp"
+   ],
+   "page_size": [
+    390,
+    331
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1898-12-22",
+   "cabecera": "Y Drych"
+  },
+  {
+   "id": "54e6675f0f52",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1899,
+    "inferred": false,
+    "undated": false,
+    "month": 7,
+    "day": 13
+   },
+   "tipo": "prensa",
+   "title": "Y Drych 1899-07-13",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1899/1899-07-13_y-drych/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3544226/3544227/3/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-27",
+   "note_public": "Página 1 de «Y Drych», el semanario de los galeses de Estados Unidos. La carta presenta como seguros algunos planes y esperanzas de 1899, como el ferrocarril hasta los Andes y la riqueza en oro. El ferrocarril del Chubut nunca llegó a los Andes. Traducción automática, transcrita de la imagen de la página y en revisión. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Drych, Estados Unidos (1899) · derechos desconocidos según la Biblioteca Nacional de Gales",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 2,
+   "thumb": "54e6675f0f52/thumb.webp",
+   "page_paths": [
+    "54e6675f0f52/p01.webp",
+    "54e6675f0f52/p02.webp"
+   ],
+   "page_size": [
+    384,
+    1326
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1899-07-13",
    "cabecera": "Y Drych"
   },
   {

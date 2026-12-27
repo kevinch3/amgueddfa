@@ -35,6 +35,13 @@
           ]
         },
         {
+          "id": "williams-1884-09",
+          "escrita": "1884-09-26",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1884-12-18", "fuente": "https://newspapers.library.wales/view/3537817/3537818/6/" }
+          ]
+        },
+        {
           "id": "williams-1885-01",
           "escrita": "1885-01-10",
           "recortes": [
@@ -88,6 +95,13 @@
           "escrita": "1890-10-18",
           "recortes": [
             { "coleccion": "recortes", "numero": "1890-12-18", "fuente": "https://newspapers.library.wales/view/3540261/3540262/3/" }
+          ]
+        },
+        {
+          "id": "williams-1891-01",
+          "escrita": "1891-01-19",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1891-04-02", "fuente": "https://newspapers.library.wales/view/3540396/3540398/10/" }
           ]
         },
         {
@@ -174,6 +188,13 @@
           ]
         },
         {
+          "id": "ebrill-1884-07",
+          "escrita": "1884-07-24",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1884-10-16", "fuente": "https://newspapers.library.wales/view/3537736/3537737/5/" }
+          ]
+        },
+        {
           "id": "ebrill-1888-02",
           "escrita": "1888-02-25",
           "recortes": [
@@ -220,6 +241,13 @@
       "id": "sallwg",
       "nombre": "Sallwg",
       "cartas": [
+        {
+          "id": "sallwg-1899-04",
+          "escrita": "1899-04-24",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1899-07-13", "fuente": "https://newspapers.library.wales/view/3544226/3544227/3/" }
+          ]
+        },
         {
           "id": "sallwg-1900-09",
           "escrita": "1900-09-01",
@@ -280,13 +308,27 @@
           "recortes": [
             { "coleccion": "recortes", "numero": "1892-04-07", "fuente": "https://newspapers.library.wales/view/3540873/3540875/15/" }
           ]
+        },
+        {
+          "id": "w-t-williams-1898",
+          "autor": ["William T. Williams"],
+          "escrita": "1898-09-15",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1898-12-22", "fuente": "https://newspapers.library.wales/view/3543969/3543970/5/" }
+          ]
         }
       ]
     }
   ],
   "cita": {
     "carta": "jones-1895-09",
-    "es": ["En eso llegó mi madre a Puerto Madryn", "el tiempo estaba tormentoso"],
-    "cy": ["Gyda hyny cyraeddodd fy mam Borth Madryn", "y tywydd yn ystormus"]
+    "es": [
+      "En eso llegó mi madre a Puerto Madryn",
+      "el tiempo estaba tormentoso"
+    ],
+    "cy": [
+      "Gyda hyny cyraeddodd fy mam Borth Madryn",
+      "y tywydd yn ystormus"
+    ]
   }
 }

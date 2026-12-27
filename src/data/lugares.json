@@ -41,7 +41,7 @@
     "zona": "valle",
     "anio": 1880,
     "congregacion": "Iglesia Protestante Independiente",
-    "resumen": "Su culto inaugural fue el 4 de enero de 1880, con el reverendo Abraham Matthews. Junto a ella está el cementerio donde descansan colonos llegados en el Mimosa. Acá también se festejaba la Fiesta del Desembarco (Gŵyl y Glaniad): hay noticias de 1886, 1890 y 1894. En 1886 hubo té, bara brith, discursos, canto y poesía.",
+    "resumen": "Su culto inaugural fue el 4 de enero de 1880, con el reverendo Abraham Matthews. Dos pastores de Gales que visitaron la colonia en 1882 hablan de la capilla de Matthews, que llaman Glyn Du: era de ladrillos cocidos y tenía una escuela pegada a un extremo, con clases en galés. En abril de 1888 empezó a enseñar acá William James, un maestro del sur de Gales. Junto a la capilla está el cementerio donde descansan colonos llegados en el Mimosa. Acá también se festejaba la Fiesta del Desembarco (Gŵyl y Glaniad): hay noticias de 1886, 1890, 1894 y 1896. En 1886 hubo té, bara brith, discursos, canto y poesía. En 1896 hubo concursos: leer un texto sin puntuación, deletrear y cantar en grupo.",
     "fuentes": [
       {
         "texto": "OpenStreetMap",
@@ -66,6 +66,18 @@
       {
         "texto": "Y Drych, 11 de abril de 1895",
         "url": "/prensa/recortes/1895-04-11/#a2"
+      },
+      {
+        "texto": "Y Drych, 14 de diciembre de 1882",
+        "url": "/prensa/recortes/1882-12-14/#a2"
+      },
+      {
+        "texto": "Y Drych, 30 de mayo de 1889",
+        "url": "/prensa/recortes/1889-05-30/#a2"
+      },
+      {
+        "texto": "Y Drych, 15 de octubre de 1896",
+        "url": "/prensa/recortes/1896-10-15/#a2"
       }
     ],
     "vista3d": "capilla-moriah",
@@ -90,7 +102,7 @@
     "zona": "valle",
     "anio": 1880,
     "congregacion": "Congregación Protestante Independiente",
-    "resumen": "La primera capilla Bethel de Gaiman (Bethel Vieja), de 1880. A su lado se levantó en 1913 la Bethel Nueva, que la reemplazó.",
+    "resumen": "La primera capilla Bethel de Gaiman (Bethel Vieja), de 1880. A su lado se levantó en 1913 la Bethel Nueva, que la reemplazó. Dos pastores de Gales que visitaron la colonia en 1882 describieron la capilla que había en Gaiman, que parece ser esta. Tenía paredes de piedra arenisca de la zona y un cementerio al lado, y era más grande que las otras de los independientes. Pero la carpintería era bastante pobre, y algunos de la congregación querían tener pronto una mejor. Al frente de la capilla estaba J. C. Evans.",
     "fuentes": [
       {
         "texto": "OpenStreetMap",
@@ -103,6 +115,10 @@
       {
         "texto": "Wikipedia: Capilla Bethel Nueva",
         "url": "https://es.wikipedia.org/wiki/Capilla_Bethel"
+      },
+      {
+        "texto": "Y Drych, 14 de diciembre de 1882",
+        "url": "/prensa/recortes/1882-12-14/#a2"
       }
     ],
     "relacionado": [
@@ -127,7 +143,7 @@
     "zona": "valle",
     "anio": 1881,
     "congregacion": "Congregación Protestante Metodista Calvinista",
-    "resumen": "Capilla galesa de Rawson, la primera población de la colonia, construida en 1881.",
+    "resumen": "Capilla galesa de Rawson, la primera población de la colonia. La lista de capillas la fecha en 1881, pero una carta de noviembre de 1880 cuenta que los metodistas ya tenían ahí una linda capilla de ladrillos cocidos, con techo de fieltro. No sabemos si era esta misma.",
     "fuentes": [
       {
         "texto": "OpenStreetMap",
@@ -136,6 +152,10 @@
       {
         "texto": "Wikipedia: Anexo:Capillas galesas en el valle inferior del río Chubut",
         "url": "https://es.wikipedia.org/wiki/Anexo:Capillas_galesas_en_el_valle_inferior_del_r%C3%ADo_Chubut"
+      },
+      {
+        "texto": "Y Drych, 3 de febrero de 1881",
+        "url": "/prensa/recortes/1881-02-03/#a2"
       }
     ],
     "vista3d": "capilla-berwyn"
@@ -153,7 +173,7 @@
     "zona": "valle",
     "anio": 1887,
     "congregacion": "Congregación Protestante Metodista Calvinista",
-    "resumen": "Capilla rural de 1887 en la zona de Glan Alaw, al oeste de Gaiman.",
+    "resumen": "Capilla rural de 1887 en la zona de Glan Alaw, al oeste de Gaiman. En una charla que dio en Gales en 1897, el colono David Stephen Jones la nombró entre las seis iglesias de los metodistas. Contó que para todas había un solo ministro, el reverendo Robert Jones.",
     "fuentes": [
       {
         "texto": "OpenStreetMap",
@@ -162,6 +182,10 @@
       {
         "texto": "Wikipedia: Anexo:Capillas galesas en el valle inferior del río Chubut",
         "url": "https://es.wikipedia.org/wiki/Anexo:Capillas_galesas_en_el_valle_inferior_del_r%C3%ADo_Chubut"
+      },
+      {
+        "texto": "Y Drych, 19 de agosto de 1897",
+        "url": "/prensa/recortes/1897-08-19/#a2"
       }
     ],
     "vista3d": "capilla-glan-alaw",
@@ -183,7 +207,7 @@
     "zona": "valle",
     "anio": 1889,
     "congregacion": "Iglesia Protestante Metodista",
-    "resumen": "En la calle Belgrano, en el centro de Trelew. Abrió sus puertas en 1889 y es el edificio en pie más antiguo de la ciudad. El 4 de diciembre de 1889 los metodistas de Trelew, que ya tenían su capilla, hicieron un concierto con té. Al día siguiente hubo una Cymanfa Ganu, un encuentro de canto, dirigida por John Hop Jones. Todavía no tenían pastor.",
+    "resumen": "En la calle Belgrano, en el centro de Trelew. Abrió sus puertas en 1889 y es el edificio en pie más antiguo de la ciudad. A comienzos de ese año los metodistas todavía no habían empezado a construir la capilla: hacían el culto en una sala de la compañía del ferrocarril. El 4 de diciembre de 1889 los metodistas de Trelew, que ya tenían su capilla, hicieron un concierto con té. Al día siguiente hubo una Cymanfa Ganu, un encuentro de canto, dirigida por John Hop Jones. Todavía no tenían pastor. Según una carta, el 10 de diciembre de 1899 el almirante Garcia y sus oficiales escucharon un sermón en galés en la capilla metodista de Trelew, y a la tarde él visitó la escuela dominical.",
     "fuentes": [
       {
         "texto": "OpenStreetMap",
@@ -200,6 +224,14 @@
       {
         "texto": "Y Drych, 20 de marzo de 1890",
         "url": "/prensa/recortes/1890-03-20/#a2"
+      },
+      {
+        "texto": "Y Drych, 30 de mayo de 1889",
+        "url": "/prensa/recortes/1889-05-30/#a2"
+      },
+      {
+        "texto": "Y Drych, 15 de marzo de 1900",
+        "url": "/prensa/recortes/1900-03-15/#a2"
       }
     ],
     "vista3d": "capilla-tabernacl"
@@ -217,7 +249,7 @@
     "zona": "valle",
     "anio": 1891,
     "congregacion": "Congregación Protestante Metodista Calvinista",
-    "resumen": "Capilla rural de 1891 en Drofa Dulog, entre Trelew y Gaiman.",
+    "resumen": "Capilla rural de 1891 en Drofa Dulog, entre Trelew y Gaiman. Hoy figura como metodista, pero en una charla que dio en Gales en 1897 el colono David Stephen Jones la nombró entre las iglesias de los independientes.",
     "fuentes": [
       {
         "texto": "OpenStreetMap",
@@ -226,6 +258,10 @@
       {
         "texto": "Wikipedia: Anexo:Capillas galesas en el valle inferior del río Chubut",
         "url": "https://es.wikipedia.org/wiki/Anexo:Capillas_galesas_en_el_valle_inferior_del_r%C3%ADo_Chubut"
+      },
+      {
+        "texto": "Y Drych, 19 de agosto de 1897",
+        "url": "/prensa/recortes/1897-08-19/#a2"
       }
     ],
     "vista3d": "capilla-nazareth"
@@ -353,7 +389,7 @@
     "zona": "valle",
     "anio": 1904,
     "congregacion": "Congregación Protestante Independiente",
-    "resumen": "Capilla rural de 1904 en la zona de Bethesda, entre Gaiman y Dolavon.",
+    "resumen": "Capilla rural de 1904 en la zona de Bethesda, entre Gaiman y Dolavon. La congregación parece anterior al edificio: en una charla que dio en Gales en 1897, el colono David Stephen Jones ya nombró a Bethesda entre las iglesias de los independientes.",
     "fuentes": [
       {
         "texto": "OpenStreetMap",
@@ -362,6 +398,10 @@
       {
         "texto": "Wikipedia: Anexo:Capillas galesas en el valle inferior del río Chubut",
         "url": "https://es.wikipedia.org/wiki/Anexo:Capillas_galesas_en_el_valle_inferior_del_r%C3%ADo_Chubut"
+      },
+      {
+        "texto": "Y Drych, 19 de agosto de 1897",
+        "url": "/prensa/recortes/1897-08-19/#a2"
       }
     ],
     "vista3d": "capilla-bethesda"
@@ -442,7 +482,7 @@
     "zona": "valle",
     "anio": 1917,
     "congregacion": "Iglesia Anglicana",
-    "resumen": "Capilla anglicana de 1917, en la zona rural de Maesteg. La levantaron para reconstruir una anterior, Llanddewi, inaugurada el 10 de septiembre de 1891, que tenía una campana traída de Llanllyfni, en Gales. Hubo otra iglesia anglicana en Trelew: una carta de febrero de 1896 cuenta que la había inaugurado el obispo Stirling y que oficiaba el pastor D. G. Davies.",
+    "resumen": "Capilla anglicana de 1917, en la zona rural de Maesteg. En 1882 los anglicanos de la colonia no tenían iglesia ni pastor: se reunían en Brynantur, la casa de Edwin Roberts. San David se levantó para reconstruir una capilla anterior, Llanddewi, inaugurada el 10 de septiembre de 1891, que tenía una campana traída de Llanllyfni, en Gales. Llanddewi era de estilo gótico, medía unos 14 metros por 6 y medio y tenía asientos para 120 personas. Hubo otra iglesia anglicana en Trelew: una carta de febrero de 1896 cuenta que la había inaugurado el obispo Stirling y que oficiaba el pastor D. G. Davies.",
     "fuentes": [
       {
         "texto": "OpenStreetMap",
@@ -479,6 +519,10 @@
       {
         "texto": "Y Drafod, 26 de diciembre de 1919",
         "url": "/prensa/y-drafod/1919-12-26/#a8"
+      },
+      {
+        "texto": "Y Drych, 14 de diciembre de 1882",
+        "url": "/prensa/recortes/1882-12-14/#a2"
       }
     ],
     "vista3d": "capilla-san-david",
@@ -594,7 +638,7 @@
     "precision": "osm",
     "fuente_posicion": "w459834498",
     "zona": "valle",
-    "resumen": "El cementerio junto a la capilla Moriah, donde descansan colonos llegados en el Mimosa. Una carta de 1892 cuenta que en abril de ese año enterraron acá a un oficial de un buque de guerra inglés anclado en Puerto Madryn: había salido a pie hacia el valle con otros dos, 40 millas sin agua, y murió de insolación. Al entierro fueron 20 soldados de casaca roja, 20 marineros y varios oficiales, y se dispararon 60 tiros sobre la tumba.",
+    "resumen": "El cementerio junto a la capilla Moriah, donde descansan colonos llegados en el Mimosa. Uno es el reverendo Abraham Matthews, que murió en Trelew el 1 de abril de 1899 y había sido pastor de Moriah durante 25 años. Una carta de 1892 cuenta que en abril de ese año enterraron acá a un oficial de un buque de guerra inglés anclado en Puerto Madryn: había salido a pie hacia el valle con otros dos, 40 millas sin agua, y murió de insolación. Al entierro fueron 20 soldados de casaca roja, 20 marineros y varios oficiales, y se dispararon 60 tiros sobre la tumba. En 1894 enterraron acá a Jane Roberts, esposa de W. Hugh Williams. Él escribía para el diario Y Drych y contó que el cortejo medía cerca de una milla.",
     "fuentes": [
       {
         "texto": "Y Drych, 7 de julio de 1892",
@@ -611,6 +655,14 @@
       {
         "texto": "Pelegrin y Forgione: Patrimonio fúnebre vivencial de cementerios galeses del valle (Anuario de Investigación USAL, 2016)",
         "url": "https://p3.usal.edu.ar/index.php/anuarioinvestigacion/article/view/3585"
+      },
+      {
+        "texto": "Y Drych, 6 de diciembre de 1894",
+        "url": "/prensa/recortes/1894-12-06/#a2"
+      },
+      {
+        "texto": "Y Drych, 13 de julio de 1899",
+        "url": "/prensa/recortes/1899-07-13/#a2"
       }
     ],
     "vista3d": "capilla-moriah",
@@ -688,7 +740,7 @@
     "precision": "osm",
     "fuente_posicion": "w125111283",
     "zona": "valle",
-    "resumen": "La mayoría de quienes descansan aquí fueron colonos galeses o sus descendientes; muchas lápidas llevan inscripciones en galés. Reúne tumbas trasladadas de cementerios más antiguos del pueblo. Gaiman ya tenía cementerio a fines de 1889: una carta lo llama el de más arriba del valle. No sabemos si era este o uno de los más antiguos.",
+    "resumen": "La mayoría de quienes descansan aquí fueron colonos galeses o sus descendientes; muchas lápidas llevan inscripciones en galés. Reúne tumbas trasladadas de cementerios más antiguos del pueblo. Dos pastores de Gales vieron en 1882 un cementerio junto a la capilla de Gaiman. Otra carta, de fines de 1889, habla del cementerio de más arriba del valle, en Gaiman. En diciembre de 1891 enterraron en Gaiman al señor Williams, de Mostyn: se dijo que fueron 60 carruajes y 200 caballos. A comienzos de 1892 un aviso en Y Drafod prohibía cavar tumbas en el cementerio de Gaiman sin instrucciones del carpintero Robert Edwards. No sabemos si estas noticias hablan de este cementerio o de uno de los más antiguos.",
     "fuentes": [
       {
         "texto": "OpenStreetMap",
@@ -701,6 +753,18 @@
       {
         "texto": "Y Drych, 20 de marzo de 1890",
         "url": "/prensa/recortes/1890-03-20/#a2"
+      },
+      {
+        "texto": "Y Drych, 14 de diciembre de 1882",
+        "url": "/prensa/recortes/1882-12-14/#a2"
+      },
+      {
+        "texto": "Y Drych, 31 de marzo de 1892",
+        "url": "/prensa/recortes/1892-03-31/#a2"
+      },
+      {
+        "texto": "Y Drych, 7 de abril de 1892",
+        "url": "/prensa/recortes/1892-04-07/#a2"
       }
     ],
     "vista3d": "cementerio-gaiman",
@@ -890,7 +954,7 @@
     "fuente_posicion": "w187760864",
     "zona": "valle",
     "anio": 1889,
-    "resumen": "La vieja estación del Ferrocarril Central del Chubut, alrededor de la cual nació Trelew; desde 1968 es el museo regional de la ciudad. Su locomotora de 1936 está en restauración desde 2026.",
+    "resumen": "La vieja estación del Ferrocarril Central del Chubut, alrededor de la cual nació Trelew; desde 1968 es el museo regional de la ciudad. Una carta de febrero de 1888 cuenta que el ferrocarril todavía no estaba terminado. El 1 de marzo de 1889, Día de San David, ya hubo un paseo en tren a Puerto Madryn. Su locomotora de 1936 está en restauración desde 2026.",
     "fuentes": [
       {
         "texto": "OpenStreetMap",
@@ -899,6 +963,14 @@
       {
         "texto": "Wikipedia: Museo regional Pueblo de Luis",
         "url": "https://es.wikipedia.org/wiki/Museo_regional_Pueblo_de_Luis"
+      },
+      {
+        "texto": "Y Drych, 10 de mayo de 1888",
+        "url": "/prensa/recortes/1888-05-10/#a2"
+      },
+      {
+        "texto": "Y Drych, 30 de mayo de 1889",
+        "url": "/prensa/recortes/1889-05-30/#a2"
       }
     ],
     "vista3d": "estacion-trelew",
@@ -918,7 +990,7 @@
     "precision": "osm",
     "fuente_posicion": "n7891738673",
     "zona": "valle",
-    "resumen": "Dolavon tuvo el primer molino harinero de la zona y conserva una noria del canal de riego que los galeses construyeron a fines del siglo XIX.",
+    "resumen": "Según la historia del pueblo, Dolavon tuvo el primer molino harinero de su zona. Conserva una noria del canal de riego que los galeses construyeron a fines del siglo XIX. En el valle ya se molía trigo en 1882: un informe con datos de ese año cuenta un molino de agua, uno de viento, cuatro de vapor y 66 de mano. En 1889 los molinos chicos de las chacras dejaban lugar a tres grandes.",
     "fuentes": [
       {
         "texto": "OpenStreetMap",
@@ -927,6 +999,14 @@
       {
         "texto": "Wikipedia: Dolavon",
         "url": "https://es.wikipedia.org/wiki/Dolavon"
+      },
+      {
+        "texto": "Y Drych, 26 de abril de 1883",
+        "url": "/prensa/recortes/1883-04-26/#a2"
+      },
+      {
+        "texto": "Y Drych, 30 de mayo de 1889",
+        "url": "/prensa/recortes/1889-05-30/#a2"
       }
     ],
     "vista3d": "molino-norias-dolavon",

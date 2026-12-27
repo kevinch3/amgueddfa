@@ -1481,11 +1481,14 @@
         "provincia": "Il Chubut diventa provincia",
         "malvinas": "Guerra delle Malvine",
         "primer-numero": "Primo numero",
+        "eluned-morgan": "Eluned Morgan, direttrice",
         "funda-evan-thomas": "Fondato da Evan Thomas",
         "retoma-donald-thomas": "Ripreso da Donald Thomas"
       },
       "notas": {
-        "y-drafod-1894": "Nel giugno 1894 una lettera racconta che Y Drafod aveva smesso di uscire. Non sappiamo quando sia tornato: nell'ottobre 1896 usciva di nuovo."
+        "y-drafod-1891": "Nel maggio 1885 una lettera raccontava che Lewis Jones aveva assunto dei tipografi per pubblicare un giornale nella colonia. Nel gennaio 1891 un’altra lettera annunciò Y Drafod: un settimanale di Lewis Jones, a 25 centesimi la settimana o un dollaro al mese.",
+        "y-drafod-1894": "Nel giugno 1894 una lettera racconta che Y Drafod aveva smesso di uscire, perché la gente non lo pagava. Non sappiamo quando sia tornato: secondo una lettera del 6 agosto 1896, usciva di nuovo, una volta alla settimana, diretto da Abraham Matthews.",
+        "y-drafod-1899": "Abraham Matthews morì il 1° aprile 1899. Una lettera di quel mese racconta che la compagnia tipografica nominò al suo posto Eluned Morgan, la figlia minore di Lewis Jones."
       }
     },
     "tabla": "Numeri per anno e mese",
@@ -1548,10 +1551,10 @@
     "parte_siguiente": "Parte successiva",
     "de_paso": "Scrissero di passaggio",
     "personas": {
-      "w-hugh-williams": "Cavatore di Ffestiniog. Arrivò nel Chubut il 28 giugno 1875, a 55 anni, con la moglie, quattro figli e 13 scellini e 6 pence in tasca. Scrisse a Y Drych quasi ogni anno, a volte arrabbiato e a volte con molto umorismo, dalla sua fattoria, Rhyd William.",
-      "john-jones": "Arrivò sul Mimosa nel 1865. Nel 1867 se ne andò al Río Negro e vi visse quasi trent’anni.",
-      "gutyn-ebrill": "Griffith Griffiths, poeta e costruttore di ponti. Arrivò nel gennaio del 1882.",
-      "t-g-prichard": "Poeta. Arrivò nel gennaio del 1876, dagli Stati Uniti. Anni dopo andò come maestro a Cwm Hyfryd, sulle Ande, come racconta Williams nel febbraio del 1896.",
+      "w-hugh-williams": "Cavatore di Ffestiniog, arrivò nel Chubut il 28 giugno 1875, a 55 anni, con la moglie, quattro figli e 13 scellini e 6 pence in tasca. Scrisse a Y Drych quasi ogni anno, a volte arrabbiato e a volte con molto umorismo, dalla sua fattoria, Rhyd William. Racconta che accanto alla casa aveva circa 1.500 pioppi, e che lì si faceva il picnic di Capodanno.",
+      "john-jones": "Arrivò sul Mimosa nel 1865; prima aveva vissuto a Mountain Ash, in Galles. Nel 1867 se ne andò al Río Negro, e nel 1899 scriveva ancora da lì. Firmava anche Ifan ab Shon, e in una lettera nomina i suoi figli: Morgan, Gwenhwyfar, Arthur, Rhonilla, Emrys, Dyfnwal, Brit e Caron.",
+      "gutyn-ebrill": "Griffith Griffiths, poeta, carpentiere e costruttore di ponti. Arrivò nel gennaio del 1882, dopo 51 giorni di viaggio da Liverpool; secondo le lettere di Williams, partì nel 1884 e nell’agosto del 1886 era già tornato. Costruì un pontile a Puerto Madryn, condusse l’Eisteddfod di Rawson del 1891 e riparò il ponte di Rawson dopo alcune inondazioni.",
+      "t-g-prichard": "Poeta e maestro, arrivò nel gennaio del 1876, dagli Stati Uniti. In una lettera del 1880 racconta di aver insegnato in campagna e poi a Rawson, e di aver vinto quell’anno la prima sedia bardica della colonia. Anni dopo andò come maestro a Cwm Hyfryd, sulle Ande, come racconta Williams nel febbraio del 1896.",
       "sallwg": "Uno pseudonimo: non sappiamo il suo nome completo, ma in una lettera del 1915 dice che suo padre lo chiamò «Wil». Le sue lettere mostrano una colonia che si riprende dall’alluvione e, anni dopo, prospera.",
       "de-paso": "Visitatori, pastori e vicini di cui conosciamo una lettera o un solo viaggio."
     },

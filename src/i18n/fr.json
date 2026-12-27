@@ -1481,11 +1481,14 @@
         "provincia": "Chubut devient province",
         "malvinas": "Guerre des Malouines",
         "primer-numero": "Premier numéro",
+        "eluned-morgan": "Eluned Morgan, directrice",
         "funda-evan-thomas": "Fondé par Evan Thomas",
         "retoma-donald-thomas": "Repris par Donald Thomas"
       },
       "notas": {
-        "y-drafod-1894": "En juin 1894, une lettre raconte que Y Drafod avait cessé de paraître. Nous ne savons pas quand il est revenu : en octobre 1896, il paraissait de nouveau."
+        "y-drafod-1891": "En mai 1885, une lettre racontait que Lewis Jones avait engagé des ouvriers d’imprimerie pour publier un journal dans la colonie. En janvier 1891, une autre lettre annonça Y Drafod : un hebdomadaire de Lewis Jones, à 25 cents par semaine ou un dollar par mois.",
+        "y-drafod-1894": "En juin 1894, une lettre raconte que Y Drafod avait cessé de paraître, parce que les gens ne le payaient pas. Nous ne savons pas quand il est revenu : selon une lettre du 6 août 1896, il paraissait de nouveau, une fois par semaine, dirigé par Abraham Matthews.",
+        "y-drafod-1899": "Abraham Matthews mourut le 1er avril 1899. Une lettre de ce mois-là raconte que la compagnie d’imprimerie nomma à sa place Eluned Morgan, la plus jeune fille de Lewis Jones."
       }
     },
     "tabla": "Numéros par année et par mois",
@@ -1548,10 +1551,10 @@
     "parte_siguiente": "Partie suivante",
     "de_paso": "Ils ont écrit en passant",
     "personas": {
-      "w-hugh-williams": "Carrier de Ffestiniog. Il arriva au Chubut le 28 juin 1875, à 55 ans, avec sa femme, quatre enfants et 13 shillings et 6 pence en poche. Il écrivit à Y Drych presque chaque année, parfois en colère et parfois avec beaucoup d’humour, depuis sa ferme, Rhyd William.",
-      "john-jones": "Il vint sur le Mimosa en 1865. En 1867, il partit pour le Río Negro et y vécut près de trente ans.",
-      "gutyn-ebrill": "Griffith Griffiths, poète et constructeur de ponts. Il arriva en janvier 1882.",
-      "t-g-prichard": "Poète. Il arriva en janvier 1876, des États-Unis. Des années plus tard, il partit comme maître d’école à Cwm Hyfryd, dans les Andes, comme le raconte Williams en février 1896.",
+      "w-hugh-williams": "Carrier de Ffestiniog, il arriva au Chubut le 28 juin 1875, à 55 ans, avec sa femme, quatre enfants et 13 shillings et 6 pence en poche. Il écrivit à Y Drych presque chaque année, parfois en colère et parfois avec beaucoup d’humour, depuis sa ferme, Rhyd William. Il raconte qu’il avait environ 1 500 peupliers près de la maison, et que le pique-nique du Nouvel An se tenait là.",
+      "john-jones": "Il vint sur le Mimosa en 1865 ; auparavant, il avait vécu à Mountain Ash, au pays de Galles. En 1867, il partit pour le Río Negro, et en 1899 il écrivait encore de là-bas. Il signait aussi Ifan ab Shon, et dans une lettre il nomme ses enfants : Morgan, Gwenhwyfar, Arthur, Rhonilla, Emrys, Dyfnwal, Brit et Caron.",
+      "gutyn-ebrill": "Griffith Griffiths, poète, charpentier et constructeur de ponts. Il arriva en janvier 1882, après 51 jours de voyage depuis Liverpool ; selon les lettres de Williams, il partit en 1884 et était de retour en août 1886. Il construisit un débarcadère à Puerto Madryn, anima l’Eisteddfod de Rawson de 1891 et répara le pont de Rawson après des inondations.",
+      "t-g-prichard": "Poète et maître d’école, il arriva en janvier 1876, des États-Unis. Dans une lettre de 1880, il raconte qu’il a enseigné à la campagne puis à Rawson, et qu’il a gagné cette année-là la première Chaise bardique de la colonie. Des années plus tard, il partit comme maître d’école à Cwm Hyfryd, dans les Andes, comme le raconte Williams en février 1896.",
       "sallwg": "Un pseudonyme : nous ne savons pas son nom complet, mais dans une lettre de 1915 il dit que son père l’avait appelé « Wil ». Ses lettres montrent une colonie qui se relève de l’inondation puis, des années plus tard, prospère.",
       "de-paso": "Visiteurs, pasteurs et voisins dont nous connaissons une lettre ou un seul voyage."
     },

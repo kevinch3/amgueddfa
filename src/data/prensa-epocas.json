@@ -1,5 +1,5 @@
 {
-  "_": "When each paper came out and what to mark on the press timelines (src/lib/prensa-linea.ts). The bars come from the catalog by themselves; only this is kept by hand. Dates are YYYY or YYYY-MM; `hasta: null` is today. `dudoso`: not known whether it came out then; its `nota` says why, with its sources. Texts: prensa.linea.hitos and prensa.linea.notas in src/i18n.",
+  "_": "When each paper came out and what to mark on the press timelines (src/lib/prensa-linea.ts). The bars come from the catalog by themselves; only this is kept by hand. Dates are YYYY or YYYY-MM; `hasta: null` is today. `dudoso`: not known whether it came out then. `nota`: a text under the line, with its sources (in a `dudoso` period, why it is in doubt). Texts: prensa.linea.hitos and prensa.linea.notas in src/i18n.",
   "desde": 1865,
   "hitos": [
     { "ano": 1865, "id": "desembarco" },
@@ -10,20 +10,38 @@
   "titulos": {
     "y-drafod": {
       "epocas": [
-        { "desde": "1891", "hasta": "1894-05" },
         {
-          "desde": "1894-06", "hasta": "1896-09", "dudoso": true,
+          "desde": "1891", "hasta": "1894-05",
+          "nota": {
+            "id": "y-drafod-1891",
+            "fuentes": [
+              { "titulo": "Y Drych", "fecha": "1885-06-11", "url": "https://newspapers.library.wales/view/3538042/3538047/67/" },
+              { "titulo": "Y Drych", "fecha": "1891-04-02", "url": "https://newspapers.library.wales/view/3540396/3540398/10/" }
+            ]
+          }
+        },
+        {
+          "desde": "1894-06", "hasta": "1896-07", "dudoso": true,
           "nota": {
             "id": "y-drafod-1894",
             "fuentes": [
               { "titulo": "Y Drych", "fecha": "1894-08-16", "url": "https://newspapers.library.wales/view/3541962/3541963/6/" },
+              { "titulo": "Y Drych", "fecha": "1896-10-15", "url": "https://newspapers.library.wales/view/3542961/3542967/90/" },
               { "titulo": "Y Drych", "fecha": "1896-12-17", "url": "https://newspapers.library.wales/view/3543033/3543035/15/" }
             ]
           }
         },
-        { "desde": "1896-10", "hasta": null }
+        {
+          "desde": "1896-08", "hasta": null,
+          "nota": {
+            "id": "y-drafod-1899",
+            "fuentes": [
+              { "titulo": "Y Drych", "fecha": "1899-07-13", "url": "https://newspapers.library.wales/view/3544226/3544227/3/" }
+            ]
+          }
+        }
       ],
-      "hitos": [{ "ano": 1891, "id": "primer-numero" }]
+      "hitos": [{ "ano": 1891, "id": "primer-numero" }, { "ano": 1899, "id": "eluned-morgan" }]
     },
     "golfo-nuevo": { "epocas": [{ "desde": "1914-05", "hasta": "1915-01" }], "hitos": [] },
     "el-regional": {

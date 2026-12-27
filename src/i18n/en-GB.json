@@ -1481,11 +1481,14 @@
         "provincia": "Chubut, a province",
         "malvinas": "Falklands/Malvinas War",
         "primer-numero": "First issue",
+        "eluned-morgan": "Eluned Morgan, editor",
         "funda-evan-thomas": "Founded by Evan Thomas",
         "retoma-donald-thomas": "Restarted by Donald Thomas"
       },
       "notas": {
-        "y-drafod-1894": "In June 1894 a letter says that Y Drafod had stopped coming out. We do not know when it returned: by October 1896 it was coming out again."
+        "y-drafod-1891": "In May 1885 a letter said that Lewis Jones had hired printing workers to bring out a newspaper in the settlement. In January 1891 another letter announced Y Drafod: a weekly by Lewis Jones, at 25 cents a week or a dollar a month.",
+        "y-drafod-1894": "In June 1894 a letter says that Y Drafod had stopped coming out, because people did not pay for it. We do not know when it returned: according to a letter of 6 August 1896, it was coming out again, once a week, edited by Abraham Matthews.",
+        "y-drafod-1899": "Abraham Matthews died on 1 April 1899. A letter of that month says that the printing company appointed Eluned Morgan, Lewis Jones’s youngest daughter, in his place."
       }
     },
     "tabla": "Issues by year and month",
@@ -1548,10 +1551,10 @@
     "parte_siguiente": "Next part",
     "de_paso": "They wrote just once",
     "personas": {
-      "w-hugh-williams": "A quarryman from Ffestiniog. He reached Chubut on 28 June 1875, aged 55, with his wife, four children and 13 shillings and sixpence in his pocket. He wrote to Y Drych almost every year, sometimes angry and sometimes very funny, from his farm, Rhyd William.",
-      "john-jones": "He came on the Mimosa in 1865. In 1867 he left for the Río Negro and lived there for almost thirty years.",
-      "gutyn-ebrill": "Griffith Griffiths, poet and bridge builder. He arrived in January 1882.",
-      "t-g-prichard": "A poet. He arrived in January 1876, from the United States. Years later he went to Cwm Hyfryd, in the Andes, as a schoolmaster, as Williams tells in February 1896.",
+      "w-hugh-williams": "A quarryman from Ffestiniog, he reached Chubut on 28 June 1875, aged 55, with his wife, four children and 13 shillings and sixpence in his pocket. He wrote to Y Drych almost every year, sometimes angry and sometimes very funny, from his farm, Rhyd William. He says he had some 1,500 poplars by the house, and that the New Year picnic was held there.",
+      "john-jones": "He came on the Mimosa in 1865; before that he had lived in Mountain Ash, in Wales. In 1867 he left for the Río Negro, and in 1899 he was still writing from there. He also signed as Ifan ab Shon, and in one letter he names his children: Morgan, Gwenhwyfar, Arthur, Rhonilla, Emrys, Dyfnwal, Brit and Caron.",
+      "gutyn-ebrill": "Griffith Griffiths, poet, carpenter and bridge builder. He arrived in January 1882, after a journey of 51 days from Liverpool; according to Williams’s letters, he left in 1884 and was back by August 1886. He built a landing stage at Puerto Madryn, conducted the Rawson Eisteddfod of 1891 and repaired the Rawson bridge after some floods.",
+      "t-g-prichard": "A poet and schoolmaster, he arrived in January 1876, from the United States. In a letter of 1880 he says that he taught in the countryside and then in Rawson, and that he won the settlement’s first bardic chair that year. Years later he went to Cwm Hyfryd, in the Andes, as a schoolmaster, as Williams tells in February 1896.",
       "sallwg": "A pen name: we do not know his full name, but in a letter of 1915 he says his father called him “Wil”. His letters show a colony recovering from the flood and, years later, prospering.",
       "de-paso": "Visitors, ministers and neighbours of whom we know one letter or a single journey."
     },

@@ -289,6 +289,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "03ee201d-5e6c-417f-92e0-32aa5bd74299",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1880,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drych, 03/02/1881: https://amgueddfa.org/prensa/recortes/1881-02-03/#a2",
+      "lote": "bd25d933-ea2a-41ac-853b-d6ae75d72607",
+      "value": "En noviembre de 1880 Pritchard era maestro en Rawson y pensaba competir por otro sillón en Navidad, «para conseguir algunos muebles» para su casa de soltero."
+    },
+    "created_at": "2026-12-27T13:21:00.857434+00:00",
+    "reviewed_at": "2026-12-27T13:21:00.857434+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "04003a75-fef7-4cb6-9723-0ae1aa441129",
     "type": "fact",
     "coleccion": "chubut",
@@ -2639,6 +2655,22 @@
     "display_name": "Raúl Horacio Comes"
   },
   {
+    "id": "26a3ac5c-f48a-4739-a91e-83a5f1af2e66",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1901,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drych, 20/12/1900: https://amgueddfa.org/prensa/recortes/1900-12-20/#a2",
+      "lote": "bd25d933-ea2a-41ac-853b-d6ae75d72607",
+      "value": "Solos anunciados para el concurso de canto: «Yn Iach i ti Gymru» (Adiós a ti, Gales), «Gogoniant i Gymru» (Gloria a Gales) y «Anwyl yw Gwalia fy Ngwlad» (Querida es Gales, mi país)."
+    },
+    "created_at": "2026-12-27T13:21:00.857434+00:00",
+    "reviewed_at": "2026-12-27T13:21:00.857434+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "26dcf1d7-25fe-4c51-8866-ca5f86735f85",
     "type": "tag",
     "coleccion": "chubut",
@@ -2985,7 +3017,7 @@
     "item_id": null,
     "payload": {
       "field": "ganador_silla",
-      "fuente": "Comentarios de Claudio D. Manzolillo y un sobrino de K. Evans, grupo de Facebook «Recuerdos del valle inferior del Río Chubut»: https://www.facebook.com/groups/recuerdosdelvalleinferior/posts/10159228",
+      "fuente": "Comentarios de Claudio D. Manzolillo y un sobrino de K. Evans, grupo de Facebook «Recuerdos del valle inferior del Río Chubut»: https://www.facebook.com/groups/recuerdosdelvalleinferior/posts/10159228470614920/",
       "lote": "a7b413e3-e71a-4c8e-9701-8dc1c0221021",
       "value": "Dic Jones, de Gales (lo representó Kenneth Evans)"
     },
@@ -6218,6 +6250,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "5a97db4b-58cc-413b-baf9-c51ed8374230",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1892,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drych, 02/06/1892: https://amgueddfa.org/prensa/recortes/1892-06-02/#a2",
+      "lote": "bd25d933-ea2a-41ac-853b-d6ae75d72607",
+      "value": "Y Drafod contó una fiesta parecida en Trelew, el Día de San David (1 de marzo) de 1892: de día se expusieron papas, repollos, uvas, quesos y caballos, y a la noche hubo un certamen con premios para R. O. Jones (estrofas), D. Rees (englyn), H. Williams (canto), G. Pugh (recitado) y el Coro Morfa. La nota no lo llama Eisteddfod ni habla de un sillón: no sabemos si es esta misma edición."
+    },
+    "created_at": "2026-12-27T13:21:00.857434+00:00",
+    "reviewed_at": "2026-12-27T13:21:00.857434+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -16776,6 +16824,19 @@
     "created_at": "2026-12-04T09:12:48.025754+00:00",
     "reviewed_at": "2026-12-04T09:12:48.025754+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "e3291be0-bf23-4acb-97ad-e73d324b97fb",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": 1990,
+    "item_id": "f0bf76bbdf5b",
+    "payload": {
+      "year": 1990
+    },
+    "created_at": "2026-12-27T12:28:34.166003+00:00",
+    "reviewed_at": "2026-12-27T12:28:34.166003+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "e3559114-bfe0-4571-87cb-6485cd1e2b6d",

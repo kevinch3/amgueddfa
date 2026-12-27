@@ -1410,7 +1410,7 @@ describe('static build', () => {
     for (const l of ['', 'cy/', 'en/', 'zh/', 'it/', 'fr/', 'sv/']) {
       const page = raw(`${l}prensa/colonia-1882/index.html`);
       expect(page, l).not.toMatch(/colonia1882\.|\{\w+\}(?=[^<]*<\/(?:h2|p)>)/);
-      expect(page, l).toMatch(/href="[^"]*recortes\/1883-04-26\/#a\d"/);
+      expect(page, l).toMatch(/href="[^"]*recortes\/1883-04-26\/(?:\?l=\w+)?#a\d"/);
       for (const from of ['prensa/', 'prensa/cartas/']) expect(raw(`${l}${from}index.html`), l + from).toContain(`href="/${l}prensa/colonia-1882/"`);
       expect(raw('sitemap.xml')).toContain(`https://amgueddfa.org/${l}prensa/colonia-1882/<`);
     }

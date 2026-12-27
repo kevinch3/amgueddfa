@@ -1,3 +1,4 @@
+import { siteSources } from '../src/lib/fuentes-site';
 import { describe, expect, it } from 'vitest';
 import data from '../src/data/fuentes-capturas.json';
 import { captura, capturaUrl, type Captura } from '../src/lib/capturas';
@@ -14,8 +15,9 @@ describe('captures of cited pages (#197)', () => {
     }
   });
 
-  it('every capture belongs to a cited page and says what it shows', () => {
-    const cited = new Set([...(citations() as Map<string, any[]>).keys()].map(scriptSlug));
+  it('every capture belongs to a source page and says what it shows', () => {
+    // a page the facts cite, one the archive took a document from, or an archived copy (guardar.mjs --lista)
+    const cited = siteSources();
     expect(Object.keys(all).length).toBeGreaterThan(80);
     for (const [slug, c] of Object.entries(all)) {
       expect(cited.has(slug), slug).toBe(true);

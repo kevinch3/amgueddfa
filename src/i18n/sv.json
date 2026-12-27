@@ -1481,11 +1481,14 @@
         "provincia": "Chubut blir provins",
         "malvinas": "Falklandskriget",
         "primer-numero": "Första numret",
+        "eluned-morgan": "Eluned Morgan, redaktör",
         "funda-evan-thomas": "Grundas av Evan Thomas",
         "retoma-donald-thomas": "Återupptas av Donald Thomas"
       },
       "notas": {
-        "y-drafod-1894": "I juni 1894 berättar ett brev att Y Drafod hade slutat komma ut. Vi vet inte när den kom tillbaka: i oktober 1896 kom den ut igen."
+        "y-drafod-1891": "I maj 1885 berättade ett brev att Lewis Jones hade anställt tryckeriarbetare för att ge ut en tidning i kolonin. I januari 1891 tillkännagav ett annat brev Y Drafod: en veckotidning av Lewis Jones, för 25 cent i veckan eller en dollar i månaden.",
+        "y-drafod-1894": "I juni 1894 berättar ett brev att Y Drafod hade slutat komma ut, eftersom folk inte betalade för den. Vi vet inte när den kom tillbaka: enligt ett brev från den 6 augusti 1896 kom den ut igen, en gång i veckan, med Abraham Matthews som redaktör.",
+        "y-drafod-1899": "Abraham Matthews dog den 1 april 1899. Ett brev från samma månad berättar att tryckeribolaget utsåg Eluned Morgan, Lewis Jones yngsta dotter, till hans efterträdare."
       }
     },
     "tabla": "Nummer per år och månad",
@@ -1548,10 +1551,10 @@
     "parte_siguiente": "Nästa del",
     "de_paso": "De skrev i förbigående",
     "personas": {
-      "w-hugh-williams": "Stenbrottsarbetare från Ffestiniog. Han kom till Chubut den 28 juni 1875, 55 år gammal, med hustru, fyra barn och 13 shilling och 6 pence i fickan. Han skrev till Y Drych nästan varje år, ibland arg och ibland mycket rolig, från sin gård, Rhyd William.",
-      "john-jones": "Han kom med Mimosa 1865. År 1867 flyttade han till Río Negro och bodde där i nästan trettio år.",
-      "gutyn-ebrill": "Griffith Griffiths, poet och brobyggare. Han kom i januari 1882.",
-      "t-g-prichard": "Poet. Han kom i januari 1876, från USA. Flera år senare for han som skollärare till Cwm Hyfryd, vid Anderna, berättar Williams i februari 1896.",
+      "w-hugh-williams": "Stenbrottsarbetare från Ffestiniog som kom till Chubut den 28 juni 1875, 55 år gammal, med hustru, fyra barn och 13 shilling och 6 pence i fickan. Han skrev till Y Drych nästan varje år, ibland arg och ibland mycket rolig, från sin gård, Rhyd William. Han berättar att han hade omkring 1 500 popplar vid huset och att nyårspicknicken hölls där.",
+      "john-jones": "Han kom med Mimosa 1865; dessförinnan hade han bott i Mountain Ash i Wales. År 1867 flyttade han till Río Negro, och 1899 skrev han fortfarande därifrån. Han skrev också under som Ifan ab Shon, och i ett brev nämner han sina barn: Morgan, Gwenhwyfar, Arthur, Rhonilla, Emrys, Dyfnwal, Brit och Caron.",
+      "gutyn-ebrill": "Griffith Griffiths, poet, snickare och brobyggare. Han kom i januari 1882, efter 51 dagars resa från Liverpool; enligt Williams brev gav han sig av 1884 och var tillbaka i augusti 1886. Han byggde en landningsbrygga i Puerto Madryn, ledde Eisteddfod i Rawson 1891 och reparerade bron i Rawson efter några översvämningar.",
+      "t-g-prichard": "Poet och skollärare som kom i januari 1876, från USA. I ett brev från 1880 berättar han att han undervisade på landet och sedan i Rawson, och att han det året vann kolonins första bardstol. Flera år senare for han som skollärare till Cwm Hyfryd, vid Anderna, berättar Williams i februari 1896.",
       "sallwg": "En pseudonym: vi vet inte hans fullständiga namn, men i ett brev från 1915 säger han att hans far gav honom namnet ”Wil”. Hans brev visar en koloni som reser sig efter översvämningen och som många år senare blomstrar.",
       "de-paso": "Besökare, pastorer och grannar som vi känner genom ett enda brev eller en enda resa."
     },

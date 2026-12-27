@@ -69,7 +69,7 @@
    "url": "https://cy.wikisource.org/wiki/Cymru_Newydd,_Hanes_Y_Wladva_Gymreig_(testun_cyfansawdd)"
   },
   "nota": {
-   "texto": "Rhys Williams y su esposa (números 28 y 6) no vinieron en el Mimosa: eran de un grupo galés que se había instalado en Brasil, y llegaron unos años después.",
+   "texto": "Rhys Williams y su esposa (números 28 y 6) no vinieron en el Mimosa: eran de un grupo galés que se había instalado en Brasil, y llegaron unos años después. Según una carta de 1890, John Murray Thomas fotografió ese año, en la Fiesta del Desembarco, a los que quedaban del primer grupo. Estaban junto a la vieja fortificación de Rawson, donde se habían alojado hasta hacer sus casas. Es muy probable que sea esta foto, aunque la carta no la describe.",
    "fuentes": [
     {
      "texto": "Y Drych, 16 de agosto de 1894",
@@ -78,6 +78,10 @@
     {
      "texto": "Y Drafod, 26 de febrero de 1915",
      "url": "/prensa/y-drafod/1915-02-26/#a8"
+    },
+    {
+     "texto": "Y Drych, 9 de octubre de 1890",
+     "url": "/prensa/recortes/1890-10-09/#a2"
     }
    ]
   }
@@ -102,8 +106,24 @@
      "alias": "T. T. Awstin, Austin",
      "foto": 32,
      "vivo": "en el Chubut",
-     "vida": "En 1919 volvió de Buenos Aires, donde gestionaba tierras para los 29 que quedaban del Mimosa.",
+     "vida": "Fue elegido concejal en Rawson en 1890 y en 1892. A fines de 1892 una carta contó que había vendido la chacra y se preparaba para irse a Canadá. En 1896 estaba en la colonia: presidió la Fiesta del Desembarco en Moriah. En 1919 volvió de Buenos Aires, donde gestionaba tierras para los 29 que quedaban del Mimosa.",
      "fuentes": [
+      {
+       "texto": "Y Drych, 9 de octubre de 1890",
+       "url": "/prensa/recortes/1890-10-09/#a2"
+      },
+      {
+       "texto": "Y Drych, 1 de septiembre de 1892",
+       "url": "/prensa/recortes/1892-09-01/#a2"
+      },
+      {
+       "texto": "Y Drych, 2 de marzo de 1893",
+       "url": "/prensa/recortes/1893-03-02/#a2"
+      },
+      {
+       "texto": "Y Drych, 15 de octubre de 1896",
+       "url": "/prensa/recortes/1896-10-15/#a2"
+      },
       {
        "texto": "Y Drafod, 5 de diciembre de 1919",
        "url": "/prensa/y-drafod/1919-12-05/#a3"
@@ -182,11 +202,23 @@
      ],
      "alias": "Thomas Dafydd, Davydd",
      "foto": 43,
-     "vida": "Era el que sabía trabajar con bueyes. Hizo arar un pedazo de tierra cerca del puerto apenas llegaron.",
+     "vida": "Era el que sabía trabajar con bueyes. Hizo arar un pedazo de tierra cerca del puerto apenas llegaron. Vivió en Dyffryn Dreiniog. Según una carta de 1876, la familia invitaba a pasar a todos los que desembarcaban. En septiembre de 1891, ya anciano, salió hacia los Andes con el grupo de William J. Jones, «Kansas», que iba a instalarse allá. La esposa de Jones era su hija Ann, aunque la carta que cuenta ese viaje dice que él era el abuelo.",
      "fuentes": [
       {
        "texto": "Abraham Matthews, 1894",
        "url": "https://cy.wikisource.org/wiki/Hanes_y_Wladfa_Gymreig_yn_Patagonia/Y_Glaniad_a'r_Byw_yn_Porth_Madryn"
+      },
+      {
+       "texto": "Y Drych, 17 de agosto de 1876",
+       "url": "/prensa/recortes/1876-08-17/#a2"
+      },
+      {
+       "texto": "Y Drych, 20 de marzo de 1890",
+       "url": "/prensa/recortes/1890-03-20/#a2"
+      },
+      {
+       "texto": "Y Drych, 10 de diciembre de 1891",
+       "url": "/prensa/recortes/1891-12-10/#a2"
       }
      ]
     },
@@ -262,11 +294,15 @@
      "alias": "Ann Jones, Kansas",
      "foto": 11,
      "vivo": "en la cordillera",
-     "vida": "Se casó con William J. Jones, «Kansas», y vivió en la cordillera.",
+     "vida": "Se casó con William J. Jones, «Kansas», y vivió en la cordillera. Su marido salió hacia allá con cinco hijos en septiembre de 1891.",
      "fuentes": [
       {
        "texto": "Y Drafod, 11 de agosto de 1916",
        "url": "/prensa/y-drafod/1916-08-11/#a2"
+      },
+      {
+       "texto": "Y Drych, 10 de diciembre de 1891",
+       "url": "/prensa/recortes/1891-12-10/#a2"
       }
      ]
     },
@@ -330,8 +366,12 @@
       "1999"
      ],
      "foto": 47,
-     "vida": "Murió en julio de 1916. Era el último en la colonia de los hombres que llegaron casados.",
+     "vida": "Era talabartero. Murió en julio de 1916. Era el último en la colonia de los hombres que llegaron casados.",
      "fuentes": [
+      {
+       "texto": "Y Drych, 4 de febrero de 1886",
+       "url": "/prensa/recortes/1886-02-04/#a2"
+      },
       {
        "texto": "Y Drafod, 28 de julio de 1916",
        "url": "/prensa/y-drafod/1916-07-28/#a2"
@@ -359,11 +399,15 @@
       "1999"
      ],
      "vivo": "en el Chubut",
-     "vida": "Quizás viajó recién nacido: en abril de 1915 le festejaron los 50 años.",
+     "vida": "Quizás viajó recién nacido: en abril de 1915 le festejaron los 50 años. En octubre de 1885 salió con la expedición de Fontana hacia la cordillera.",
      "fuentes": [
       {
        "texto": "Y Drafod, 7 de mayo de 1915",
        "url": "/prensa/y-drafod/1915-05-07/#a23"
+      },
+      {
+       "texto": "Y Drych, 4 de febrero de 1886",
+       "url": "/prensa/recortes/1886-02-04/#a2"
       }
      ]
     }
@@ -709,7 +753,28 @@
       "1914",
       "1999"
      ],
-     "vivo": "en el Chubut"
+     "alias": "Elizabeth Jones, Williams",
+     "foto": 18,
+     "vivo": "en el Chubut",
+     "vida": "Se casó con Zechariah Jones, que había venido de Estados Unidos en el Electric Spark. Quedó viuda, y hacia 1889 se casó con Robert Williams, de Bethesda. Es la «Sra. de Zecaria Jones, Mountain Ash» de la foto de 1890.",
+     "fuentes": [
+      {
+       "texto": "Y Drych, 20 de marzo de 1890",
+       "url": "/prensa/recortes/1890-03-20/#a2"
+      },
+      {
+       "texto": "Y Drych, 28 de noviembre de 1889",
+       "url": "/prensa/recortes/1889-11-28/#a2"
+      },
+      {
+       "texto": "Y Drafod, 28 de julio de 1916",
+       "url": "/prensa/y-drafod/1916-07-28/#a4"
+      },
+      {
+       "texto": "Y Drafod, 11 de agosto de 1916",
+       "url": "/prensa/y-drafod/1916-08-11/#a2"
+      }
+     ]
     },
     {
      "nombre": "John Daniel Evans",
@@ -723,11 +788,19 @@
      "alias": "J. D. Evans, Malacara",
      "foto": 34,
      "vivo": "en la cordillera",
-     "vida": "En 1884 se salvó de un ataque gracias al salto de su caballo, el Malacara. Fue el baqueano de la expedición de Fontana.",
+     "vida": "En 1884 se salvó de un ataque gracias al salto de su caballo, el Malacara. Fue el baqueano de la expedición de Fontana. En diciembre de 1889 salió hacia los Andes con un ingeniero, y en febrero subieron a una cumbre desde la que se veía Cwm Hyfryd. En septiembre de 1891 se fue con su familia a vivir a la cordillera.",
      "fuentes": [
       {
        "texto": "El Regional, 9 de mayo de 1976",
        "url": "/prensa/el-regional/1976-05-09/#a51"
+      },
+      {
+       "texto": "Y Drych, 9 de octubre de 1890",
+       "url": "/prensa/recortes/1890-10-09/#a2"
+      },
+      {
+       "texto": "Y Drych, 10 de diciembre de 1891",
+       "url": "/prensa/recortes/1891-12-10/#a2"
       }
      ]
     }
@@ -1178,11 +1251,23 @@
      ],
      "alias": "Maurice",
      "foto": 13,
-     "vida": "Lewis era su hermano mellizo.",
+     "vida": "Lewis era su hermano mellizo. En 1882 era el que más ovejas tenía en la colonia. En 1890 fue el más votado para el concejo de Rawson, con 232 votos. Su hijo Edward era comisario en Gaiman en 1891.",
      "fuentes": [
       {
        "texto": "Y Celt, 29 de octubre de 1886",
        "url": "https://newspapers.library.wales/view/3132894/3132898"
+      },
+      {
+       "texto": "Y Drych, 7 de diciembre de 1882",
+       "url": "/prensa/recortes/1882-12-07/#a2"
+      },
+      {
+       "texto": "Y Drych, 9 de octubre de 1890",
+       "url": "/prensa/recortes/1890-10-09/#a2"
+      },
+      {
+       "texto": "Y Drych, 2 de abril de 1891",
+       "url": "/prensa/recortes/1891-04-02/#a2"
       }
      ]
     },
@@ -1196,11 +1281,23 @@
       "1999"
      ],
      "foto": 15,
-     "vida": "Tuvo a su hija Mary en Puerto Madryn, poco después de llegar. Por la beba llamaron Bryniau Mary a unas lomas en el camino al valle.",
+     "vida": "Tuvo a su hija Mary en Puerto Madryn, poco después de llegar. Por la beba llamaron Bryniau Mary a unas lomas en el camino al valle. Mary, la primera nena nacida en la colonia, se casó con el comerciante R. Adna Davies, que en 1891 tenía por lo menos cuatro tiendas. En abril de 1889, según una carta, Elizabeth Harriet estaba por viajar a Gales.",
      "fuentes": [
       {
        "texto": "Abraham Matthews, 1894",
        "url": "https://cy.wikisource.org/wiki/Hanes_y_Wladfa_Gymreig_yn_Patagonia/Symud_i_Ddyffryn_y_Camwy"
+      },
+      {
+       "texto": "Y Drych, 2 de abril de 1891",
+       "url": "/prensa/recortes/1891-04-02/#a2"
+      },
+      {
+       "texto": "El Regional, 20 de abril de 1974",
+       "url": "/prensa/el-regional/1974-04-20/#a42"
+      },
+      {
+       "texto": "Y Drych, 13 de junio de 1889",
+       "url": "/prensa/recortes/1889-06-13/#a2"
       }
      ]
     },
@@ -1309,7 +1406,7 @@
       "1914",
       "1999"
      ],
-     "vida": "En noviembre de 1867 abrió una zanja desde el río para regar su trigo. Así supieron que el valle daba buenas cosechas. Años después lo mató un preso al que llevaba detenido.",
+     "vida": "En noviembre de 1867 abrió una zanja desde el río para regar su trigo. Así supieron que el valle daba buenas cosechas. En diciembre de 1876 exploró unas 250 millas hacia el noroeste con Lewis Jones y Richard Jones. Según una carta de 1877, quizás nadie de la colonia había llegado tan lejos. Años después lo mató un preso al que llevaba detenido. Su hija Eironwy se casó hacia 1894 con Richard H. Williams, hijo de W. Hugh Williams, que mandaba cartas de la colonia al periódico Y Drych.",
      "fuentes": [
       {
        "texto": "Abraham Matthews, 1894",
@@ -1318,6 +1415,14 @@
       {
        "texto": "otro capítulo",
        "url": "https://cy.wikisource.org/wiki/Hanes_y_Wladfa_Gymreig_yn_Patagonia/Adolygiad_ar_y_Cyfnod_Diweddaf_o_1874_i_1881"
+      },
+      {
+       "texto": "Y Drych, 2 de agosto de 1877",
+       "url": "/prensa/recortes/1877-08-02/#a2"
+      },
+      {
+       "texto": "Y Drych, 11 de abril de 1895",
+       "url": "/prensa/recortes/1895-04-11/#a2"
       }
      ]
     },
@@ -1472,7 +1577,26 @@
       "1999"
      ],
      "alias": "Bedol",
-     "foto": 40
+     "foto": 40,
+     "vida": "Había nacido en la zona de Mawddwy. Fue sastre, y después vendió té. En una carta contó que perdió a dos hijas antes de las tres semanas de llegar, y que una vez se perdió en el desierto y pasó tres días y medio sin comer ni beber. Cuando la escribió, hacia 1874, vivía de la chacra y tenía 17 vacunos y seis hijos. Su hijo Robert, según otra carta, fue el primer varón que les nació a los galeses en la colonia. Robert salió en 1885 con la expedición de Fontana.",
+     "fuentes": [
+      {
+       "texto": "Y Drych, 18 de febrero de 1875",
+       "url": "/prensa/recortes/1875-02-18/#a2"
+      },
+      {
+       "texto": "Y Drych, 29 de noviembre de 1888",
+       "url": "/prensa/recortes/1888-11-29/#a2"
+      },
+      {
+       "texto": "Y Drych, 4 de febrero de 1886",
+       "url": "/prensa/recortes/1886-02-04/#a2"
+      },
+      {
+       "texto": "El Regional, 25 de mayo de 1946",
+       "url": "/prensa/el-regional/1946-05-25/#a11"
+      }
+     ]
     },
     {
      "nombre": "Catherine Jones",
@@ -1485,8 +1609,16 @@
      ],
      "alias": "Bedol",
      "foto": 14,
-     "vida": "Murió en octubre de 1915, a los 82 años. Seis nietas llevaron el cajón desde la casa.",
+     "vida": "Después de las dos nenas que perdieron al llegar tuvo otra hija, que murió hacia julio de 1888, a los 18 años más o menos. Su hijo Rhydderch Iwan se casó con Mary Hughes el 25 de diciembre de 1891. Catherine murió en octubre de 1915, a los 82 años. Seis nietas llevaron el cajón desde la casa.",
      "fuentes": [
+      {
+       "texto": "Y Drych, 29 de noviembre de 1888",
+       "url": "/prensa/recortes/1888-11-29/#a2"
+      },
+      {
+       "texto": "Y Drych, 31 de marzo de 1892",
+       "url": "/prensa/recortes/1892-03-31/#a2"
+      },
       {
        "texto": "Y Drafod, 15 de octubre de 1915",
        "url": "/prensa/y-drafod/1915-10-15/#a6"
@@ -1702,6 +1834,17 @@
       "1894",
       "1914",
       "1999"
+     ],
+     "vida": "Era un viejo minero de Cwm Penar. Según una carta de su hijo John, cosechó el primer trigo de la colonia, y mandaron una muestra al Gobierno para probar que ahí se podía cultivar. Enviudó hacia 1877, se casó de nuevo y tuvo cuatro hijos más. Su hijo cuenta que murió unos diez años después.",
+     "fuentes": [
+      {
+       "texto": "Y Drych, 21 de noviembre de 1895",
+       "url": "/prensa/recortes/1895-11-21/#a2"
+      },
+      {
+       "texto": "Y Drych, 28 de noviembre de 1895",
+       "url": "/prensa/recortes/1895-11-28/#a2"
+      }
      ]
     },
     {
@@ -1712,6 +1855,17 @@
       "1894",
       "1914",
       "1999"
+     ],
+     "vida": "En mayo de 1867 cruzó el desierto hasta Puerto Madryn, sin agua ni comida en el camino, para despedirse de su hijo John, que se iba al río Negro. Él ya estaba en el barco, y por la tormenta no pudo bajar: no llegaron a hablarse. Lo contó él en una carta de 1895. Ella murió hacia 1877.",
+     "fuentes": [
+      {
+       "texto": "Y Drych, 21 de noviembre de 1895",
+       "url": "/prensa/recortes/1895-11-21/#a2"
+      },
+      {
+       "texto": "Y Drych, 28 de noviembre de 1895",
+       "url": "/prensa/recortes/1895-11-28/#a2"
+      }
      ]
     },
     {
@@ -1726,8 +1880,16 @@
      "alias": "Richard Jones, Glyn Du",
      "foto": 44,
      "vivo": "en el Chubut",
-     "vida": "En 1919 contó el viaje en Y Drafod. De ahí salen las citas de la página del barco.",
+     "vida": "Una vez caminó unas 300 millas por el desierto para ver a su hermano John en el río Negro, pero John estaba en Buenos Aires y no se vieron. Hacia 1891 se casaron dos hijas suyas, una con James Williams y otra con William Coslett Thomas. En 1919 contó el viaje del Mimosa en Y Drafod. De ahí salen las citas de la página del barco.",
      "fuentes": [
+      {
+       "texto": "Y Drych, 28 de noviembre de 1895",
+       "url": "/prensa/recortes/1895-11-28/#a2"
+      },
+      {
+       "texto": "Y Drych, 10 de diciembre de 1891",
+       "url": "/prensa/recortes/1891-12-10/#a2"
+      },
       {
        "texto": "Y Drafod, 3 de octubre de 1919",
        "url": "/prensa/y-drafod/1919-10-03/#a6"
@@ -1799,7 +1961,7 @@
      ],
      "alias": "John Jones, Río Negro",
      "vivo": "en Río Negro",
-     "vida": "Hijo de John y Elizabeth. El 9 de mayo de 1867 dejó la colonia por mar, casi seguro con Watcyn ap Mair Gwilym y sus hermanos. Se instalaron a unas cien millas del mar, río Negro arriba. Sus padres y hermanos se quedaron en el Chubut. En 1895 seguía allá, en Boca de la Travesía, y le contó su historia por carta a un primo.",
+     "vida": "Hijo de John y Elizabeth. El 9 de mayo de 1867 dejó la colonia por mar, casi seguro con Watcyn ap Mair Gwilym y sus hermanos. Se instalaron a unas cien millas del mar, río Negro arriba. Sus padres y hermanos se quedaron en el Chubut. En 1895 seguía allá, en Boca de la Travesía, y le contó su historia por carta a un primo. Escribió que, sin el valor de su esposa, no se habría podido quedar. Ese año tenía unas quince millas cuadradas de tierra, con escritura, y ocho hijos: Morgan, Gwenhwyfar, Arthur, Rhonilla, Emrys, Dyfnwal, Brit y Caron. Firmaba Ifan ab Shon.",
      "fuentes": [
       {
        "texto": "Y Drych, 21 de noviembre de 1895",
@@ -1812,6 +1974,10 @@
       {
        "texto": "Lewis Jones, 1898",
        "url": "https://cy.wikisource.org/wiki/Cymru_Newydd,_Hanes_Y_Wladva_Gymreig_(testun_cyfansawdd)"
+      },
+      {
+       "texto": "Y Drych, 11 de abril de 1895",
+       "url": "/prensa/recortes/1895-04-11/#a4"
       }
      ]
     },
@@ -1831,11 +1997,15 @@
      "listas": [
       "1914"
      ],
-     "vida": "Nació en el viaje.",
+     "vida": "Nació en el viaje. En 1895 su padre lo nombró en una carta, entre sus ocho hijos.",
      "fuentes": [
       {
        "texto": "Wikipedia: Mimosa",
        "url": "https://en.wikipedia.org/wiki/Mimosa_(ship)"
+      },
+      {
+       "texto": "Y Drych, 11 de abril de 1895",
+       "url": "/prensa/recortes/1895-04-11/#a4"
       }
      ]
     }
@@ -1913,7 +2083,7 @@
      "alias": "R. J. Berwyn",
      "foto": 7,
      "vivo": "en el Chubut",
-     "vida": "Fue maestro, secretario, registrador y jefe de correos de la colonia. Murió la Navidad de 1917.",
+     "vida": "Fue maestro, secretario, registrador y jefe de correos de la colonia. A comienzos de 1883 él y Lewis Jones estuvieron presos unos días en Rawson, y después una noche y un día en Buenos Aires, por un choque con el funcionario que hacía el censo. En mayo los dos ya estaban de vuelta en la colonia. Murió la Navidad de 1917.",
      "fuentes": [
       {
        "texto": "Diccionario Biográfico Galés",
@@ -1922,6 +2092,14 @@
       {
        "texto": "Y Drafod, 4 de enero de 1918",
        "url": "/prensa/y-drafod/1918-01-04/#a3"
+      },
+      {
+       "texto": "Y Drych, 22 de marzo de 1883",
+       "url": "/prensa/recortes/1883-03-22/#a2"
+      },
+      {
+       "texto": "Y Drych, 9 de agosto de 1883",
+       "url": "/prensa/recortes/1883-08-09/#a2"
       }
      ]
     }
@@ -1952,7 +2130,7 @@
       "1914",
       "1999"
      ],
-     "vida": "Pastor. Escribió una historia de la colonia y publicó en ella la lista de los que viajaron. Murió en 1899; su monumento está en Moriah.",
+     "vida": "Pastor. Escribió una historia de la colonia y publicó en ella la lista de los que viajaron. Murió en su casa de Trelew el 1 de abril de 1899, después de unas dos semanas de enfermedad. En esos años dirigía Y Drafod. Está enterrado en Moriah, cerca de la capilla donde fue pastor 25 años, y ahí tiene un monumento.",
      "fuentes": [
       {
        "texto": "Lista de Abraham Matthews, 1894",
@@ -1961,6 +2139,10 @@
       {
        "texto": "El Regional, 24 de julio de 1972",
        "url": "/prensa/el-regional/1972-07-24/#a18"
+      },
+      {
+       "texto": "Y Drych, 13 de julio de 1899",
+       "url": "/prensa/recortes/1899-07-13/#a2"
       }
      ]
     },
@@ -2459,7 +2641,7 @@
       "1999"
      ],
      "vivo": "en el Chubut",
-     "vida": "Fue comerciante y explorador, y sacó la foto de 1890. Su nombre está en el pasaje de los Matthews.",
+     "vida": "Fue comerciante y explorador, y sacó la foto de 1890. Su nombre está en el pasaje de los Matthews. En pleno invierno de 1877 llegó, con otros cuatro, a un gran lago del que hablaban los indígenas, a unas 200 millas al sudoeste de la colonia. En 1882 era uno de los dueños de la goleta Monte Leon, que iba y venía de Buenos Aires. En 1892 lo eligieron juez, con 104 votos contra 2.",
      "fuentes": [
       {
        "texto": "Lewis Jones, 1898",
@@ -2468,6 +2650,18 @@
       {
        "texto": "El Regional, 24 de julio de 1972",
        "url": "/prensa/el-regional/1972-07-24/#a18"
+      },
+      {
+       "texto": "Y Drych, 3 de enero de 1878",
+       "url": "/prensa/recortes/1878-01-03/#a2"
+      },
+      {
+       "texto": "Y Drych, 30 de noviembre de 1882",
+       "url": "/prensa/recortes/1882-11-30/#a2"
+      },
+      {
+       "texto": "Y Drych, 1 de septiembre de 1892",
+       "url": "/prensa/recortes/1892-09-01/#a2"
       }
      ]
     }
@@ -2822,8 +3016,20 @@
     "1999"
    ],
    "alias": "Plas Hedd",
-   "vida": "Fundó Y Drafod en 1891.",
+   "vida": "A comienzos de 1883 él y Richard Berwyn estuvieron presos unos días en Rawson, y después una noche y un día en Buenos Aires, por un choque con el funcionario que hacía el censo. En mayo los dos ya estaban de vuelta en la colonia. Él y sus amigos consiguieron la concesión para el ferrocarril de Puerto Madryn al valle, y en 1885 fue uno de los cinco directores de la compañía. Fundó Y Drafod en 1891.",
    "fuentes": [
+    {
+     "texto": "Y Drych, 22 de marzo de 1883",
+     "url": "/prensa/recortes/1883-03-22/#a2"
+    },
+    {
+     "texto": "Y Drych, 9 de agosto de 1883",
+     "url": "/prensa/recortes/1883-08-09/#a2"
+    },
+    {
+     "texto": "Y Drych, 11 de junio de 1885",
+     "url": "/prensa/recortes/1885-06-11/#a2"
+    },
     {
      "texto": "Diccionario Biográfico Galés",
      "url": "https://biography.wales/article/s-JONE-LEW-1836"
@@ -2851,7 +3057,7 @@
     "1999"
    ],
    "foto": 20,
-   "vida": "Esperó en Puerto Madryn mientras se levantaban los primeros refugios. Se casó con Ann Jones, que vino en el barco. Murió en Gales antes de septiembre de 1895.",
+   "vida": "Esperó en Puerto Madryn mientras se levantaban los primeros refugios. Se casó con Ann Jones, que vino en el barco. En septiembre de 1890 salió hacia los Andes con seis compañeros a buscar minerales, y en enero de 1891 volvió con una bolsa de oro. En 1892 vendió su chacra por 2.000 libras y se fue a Gales con su familia. Murió en Gales antes de septiembre de 1895.",
    "fuentes": [
     {
      "texto": "Y Drafod, 24 de octubre de 1919",
@@ -2860,6 +3066,14 @@
     {
      "texto": "Y Drych, 28 de noviembre de 1895",
      "url": "https://newspapers.library.wales/view/3542556/3542557/8/"
+    },
+    {
+     "texto": "Y Drych, 2 de abril de 1891",
+     "url": "/prensa/recortes/1891-04-02/#a2"
+    },
+    {
+     "texto": "Y Drych, 1 de septiembre de 1892",
+     "url": "/prensa/recortes/1892-09-01/#a2"
     }
    ]
   }

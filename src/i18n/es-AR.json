@@ -1481,11 +1481,14 @@
         "provincia": "Chubut, provincia",
         "malvinas": "Guerra de Malvinas",
         "primer-numero": "Primer número",
+        "eluned-morgan": "Eluned Morgan, directora",
         "funda-evan-thomas": "Lo funda Evan Thomas",
         "retoma-donald-thomas": "Lo retoma Donald Thomas"
       },
       "notas": {
-        "y-drafod-1894": "En junio de 1894 una carta cuenta que Y Drafod había dejado de salir. No sabemos cuándo volvió: en octubre de 1896 ya salía de nuevo."
+        "y-drafod-1891": "En mayo de 1885 una carta contaba que Lewis Jones había contratado gente de imprenta para sacar un periódico en la colonia. En enero de 1891 otra carta anunció Y Drafod: un semanario de Lewis Jones, a 25 centavos por semana o un dólar por mes.",
+        "y-drafod-1894": "En junio de 1894 una carta cuenta que Y Drafod había dejado de salir, porque la gente no lo pagaba. No sabemos cuándo volvió: según una carta del 6 de agosto de 1896, ya salía de nuevo, una vez por semana, dirigido por Abraham Matthews.",
+        "y-drafod-1899": "Abraham Matthews murió el 1 de abril de 1899. Una carta de ese mes cuenta que la compañía impresora nombró en su lugar a Eluned Morgan, la hija menor de Lewis Jones."
       }
     },
     "tabla": "Números por año y mes",
@@ -1548,10 +1551,10 @@
     "parte_siguiente": "Parte siguiente",
     "de_paso": "Escribieron de paso",
     "personas": {
-      "w-hugh-williams": "Cantero de Ffestiniog. Llegó al Chubut el 28 de junio de 1875, con 55 años, su esposa, cuatro hijos y 13 chelines y 6 peniques en el bolsillo. Escribió a Y Drych casi todos los años, a veces enojado y a veces con mucha gracia, desde su chacra, Rhyd William.",
-      "john-jones": "Vino en el Mimosa en 1865. En 1867 se fue al río Negro y vivió allí casi treinta años.",
-      "gutyn-ebrill": "Griffith Griffiths, poeta y constructor de puentes. Llegó en enero de 1882.",
-      "t-g-prichard": "Poeta. Llegó en enero de 1876, desde Estados Unidos. Años después se fue como maestro a Cwm Hyfryd, en la cordillera, según cuenta Williams en febrero de 1896.",
+      "w-hugh-williams": "Cantero de Ffestiniog, llegó al Chubut el 28 de junio de 1875, con 55 años, su esposa, cuatro hijos y 13 chelines y 6 peniques en el bolsillo. Escribió a Y Drych casi todos los años, a veces enojado y a veces con mucha gracia, desde su chacra, Rhyd William. Cuenta que junto a la casa tenía unos 1.500 álamos, y que ahí se hacía el picnic de Año Nuevo.",
+      "john-jones": "Vino en el Mimosa en 1865; antes había vivido en Mountain Ash, en Gales. En 1867 se fue al río Negro, y en 1899 seguía escribiendo desde allí. También firmaba Ifan ab Shon, y en una carta nombra a sus hijos: Morgan, Gwenhwyfar, Arthur, Rhonilla, Emrys, Dyfnwal, Brit y Caron.",
+      "gutyn-ebrill": "Griffith Griffiths, poeta, carpintero y constructor de puentes. Llegó en enero de 1882, después de 51 días de viaje desde Liverpool; según las cartas de Williams, se fue en 1884 y en agosto de 1886 ya estaba de vuelta. Hizo un desembarcadero en Puerto Madryn, condujo el Eisteddfod de Rawson de 1891 y reparó el puente de Rawson después de unas inundaciones.",
+      "t-g-prichard": "Poeta y maestro, llegó en enero de 1876, desde Estados Unidos. En una carta de 1880 cuenta que enseñó en el campo y después en Rawson, y que ese año ganó el primer sillón bárdico de la colonia. Años después se fue como maestro a Cwm Hyfryd, en la cordillera, según cuenta Williams en febrero de 1896.",
       "sallwg": "Firmaba con seudónimo y no sabemos su nombre completo: en una carta de 1915 cuenta que su padre le puso «Wil». Sus cartas muestran una colonia que se recupera de la inundación y, años después, prospera.",
       "de-paso": "Visitantes, pastores y vecinos de los que conocemos una carta o un solo viaje."
     },

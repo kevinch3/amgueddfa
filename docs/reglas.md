@@ -132,6 +132,25 @@ who wrote each, when, and the clippings that print it; the sentence about each l
   names fails the test.
 - Tests: `tests-js/cartas.test.ts` and the «Cartas de la colonia» case of `tests-js/build.test.ts`.
 
+## La colonia en 1882, en números
+
+`/prensa/colonia-1882/` draws the government's report for 1882, as Y Drych printed it. The numbers are in
+`src/data/colonia-1882.json`, the words in the 7 files of `src/i18n/` (`colonia1882`).
+
+- **Only what the report says**, and each number is in the clipping the page links to. Sums and ratios are worked out in
+  `src/lib/colonia-1882.ts`; a figure in a picture always has its number written beside it.
+- It says who wrote the report and who it leaves out.
+- Tests: `tests-js/colonia-1882.test.ts` and its case of `tests-js/build.test.ts`.
+
+## Sentences quoted from social networks
+
+A source page of a Facebook post quotes, in `src/data/fuentes-frases.json`, the sentence that supports the fact, word for
+word (its spelling too), with its author and day.
+
+- **Never a picture of the post**: it would show photos held back and other people's comments.
+- Only sentences read in the post itself. No names of children, and no more than the fact needs. If the author asks for it, it goes.
+- Tests: `tests-js/frases.test.ts` and the build test.
+
 ## Organisations: «Para saber más»
 
 `src/data/organizaciones.json` says who runs each festival and who answers for each place today; its block

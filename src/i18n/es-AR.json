@@ -1323,6 +1323,9 @@
     "captura_minuto": "El dato está en el minuto {minuto}.",
     "sin_pagina": "Es un libro, una carta, una conversación o un documento que no se publica: no hay una página que mostrar. Abajo están sus datos y lo que el archivo tomó de ella.",
     "reservada": "El museo guarda esta imagen o documento, pero no lo muestra: puede haber chicos, datos personales o derechos que todavía no pudimos consultar. Si es tuyo o conocés a quien lo publicó, escribinos.",
+    "frases_titulo": "Lo que dice la publicación",
+    "frases_ayuda": "Copiamos solo la frase que apoya el dato. No mostramos las fotos ni los demás comentarios.",
+    "frase_comentario": "en un comentario",
     "datos_titulo": "Datos de la fuente",
     "tipo": "Tipo",
     "original": "Dirección original",
@@ -1516,6 +1519,81 @@
     "hacia": "hacia {fecha}",
     "resumen_sin_paginas": "Solo texto, sin imagen de página",
     "restringido_ayuda": "Este recorte puede tener datos personales o derechos que todavía no revisamos, por eso no mostramos su imagen ni su texto."
+  },
+  "colonia1882": {
+    "titulo": "La colonia en 1882, en números",
+    "lema": "Diecisiete años después del Mimosa, un funcionario del Gobierno contó todo: la gente, las casas, los animales y hasta las cartas.",
+    "entrar": "Ver los números",
+    "gente_titulo": "Eran {personas} personas, en {familias} familias",
+    "gente_texto": "Cada figura son unas diez personas. Una de cada tres ya había nacido en la colonia.",
+    "nacidos": {
+      "gales": "habían nacido en Gales",
+      "colonia": "habían nacido en la colonia",
+      "otros": "eran de otros lugares"
+    },
+    "edades_titulo": "Una colonia de chicos",
+    "edades_texto": "Más de uno de cada tres no había cumplido diez años.",
+    "edades": {
+      "0-10": "Menos de 10 años",
+      "10-20": "De 10 a 20",
+      "20-40": "De 20 a 40",
+      "40-80": "De 40 a 80"
+    },
+    "ano_titulo": "Lo que pasó en un año",
+    "ano": {
+      "casamientos": "casamientos",
+      "nacimientos": "nacimientos",
+      "muertes": "muertes",
+      "llegadas": "personas que llegaron"
+    },
+    "casas_titulo": "Dónde vivían",
+    "casas_texto": "Cada casa dibujada son unas cinco. Las de ladrillo cocido ya eran tantas como las de barro.",
+    "casas": {
+      "ladrillo": "de ladrillo cocido",
+      "barro": "de barro",
+      "adobe": "de ladrillo sin cocer"
+    },
+    "animales_titulo": "Los animales",
+    "animales": {
+      "vacunos": "Vacunos",
+      "aves": "Aves de corral",
+      "ovejas": "Ovejas",
+      "caballos": "Caballos y yeguas",
+      "cerdos": "Cerdos"
+    },
+    "escuela_titulo": "Los chicos y la escuela",
+    "escuela_texto": "De {n} chicos de 5 a 15 años, más de la mitad no iba a ninguna escuela.",
+    "escuela": {
+      "galesas": "en tres escuelas galesas",
+      "nacional": "en la escuela nacional, que no enseñaba galés",
+      "sin_escuela": "sin escuela"
+    },
+    "oficios_titulo": "Negocios y oficios",
+    "oficios": {
+      "almacen": "almacenes",
+      "carpintero": "carpinteros",
+      "herrero": "herreros",
+      "carros": "fabricantes de carros",
+      "taberna": "tabernas",
+      "panadero": "panadero",
+      "zapatero": "zapatero",
+      "sastre": "sastre",
+      "carnicero": "carnicero",
+      "hojalatero": "hojalatero",
+      "impresor": "impresor",
+      "billar": "salón de billar"
+    },
+    "ademas_titulo": "Y además",
+    "ademas": {
+      "alamos": "álamos plantados, y 310 árboles frutales",
+      "cartas": "cartas salieron de la colonia, y llegaron 1.149",
+      "barcos": "barcos llegaron en el año; uno era de vapor",
+      "lluvia": "días de lluvia en todo el año: sin riego no había cosecha",
+      "indigenas": "indígenas vinieron a vender cueros y a comprar telas y alimentos; «no hubo la menor queja por su conducta»",
+      "molinos": "molinos de mano, además de uno de agua, uno de viento y cuatro de vapor"
+    },
+    "pie": "Los números son del informe oficial de 1882, como los publicó Y Drych el 26 de abril de 1883. Lo escribió un funcionario del Gobierno, Finoquetto, y no los colonos, que ese año se negaron a mandar a sus hijos a la escuela nacional. Los pueblos originarios no están contados: el informe solo nombra a los que vinieron a comerciar.",
+    "leer": "Leer el informe completo"
   },
   "cartas": {
     "titulo": "Cartas de la colonia",

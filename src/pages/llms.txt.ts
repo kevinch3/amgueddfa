@@ -30,7 +30,7 @@ export async function GET(): Promise<Response> {
   // Only once a press collection is open.
   const prensa = prensaAbierta().map((c) => `- [${t(`festivales.${c.id}`)}](${absUrl(url(`${c.id}/`, 'es'))}): ${numeros(c.id).length} números; cada número tiene sus páginas, el texto de cada artículo transcripto desde la imagen (\`transcrito\` o \`revisado\`; mientras tanto el número se lee en sus páginas) y una versión .md, por ejemplo ${absUrl(url(`${c.id}/${numeros(c.id)[0].numero}.md`, 'es'))}`);
   const cartas = personas().flatMap((p) => p.lista);
-  const cartasText = `- [${t('cartas.titulo')}](${absUrl(url('prensa/cartas/', 'es'))}): ${cartas.length} cartas de colonos y visitantes galeses que imprimieron los diarios, por persona y por año; ${cartas.filter(leible).length} se pueden leer, en galés y en castellano.`;
+  const cartasText = `- [${t('cartas.titulo')}](${absUrl(url('prensa/cartas/', 'es'))}): ${cartas.length} cartas de colonos y visitantes galeses que imprimieron los diarios, por persona y por año; ${cartas.filter(leible).length} se pueden leer, en galés y en castellano.\n- [${t('colonia1882.titulo')}](${absUrl(url('prensa/colonia-1882/', 'es'))}): el informe oficial de 1882, como lo publicó Y Drych: población, edades, casas, animales, escuelas y oficios.`;
   const prensaText = prensa.length ? `\n## Prensa\n\nPeriódicos de la colonia galesa, número por número (${absUrl(url('prensa/', 'es'))}).\n\n${prensa.join('\n')}\n${cartasText}\n` : '';
   const text = `# Amgueddfa
 

@@ -28,6 +28,9 @@ import { DEFAULT_LOCALE, LOCALES, LOCALE_INFO, setLocale, t } from '../src/lib/i
 import { CLAIM, EVALUATED, WCAG } from '../src/lib/accesibilidad';
 import { AJUSTES, OPCIONES } from '../src/lib/lectura';
 import { CABECERA_KEY, dibujarCabecera } from '../src/lib/cabecera';
+import { frasesDe } from '../src/lib/frases';
+import { siteSources } from '../src/lib/fuentes-site';
+import { isPublic } from '../src/lib/visibilidad';
 import { LUGARES, VISTAS } from '../src/lib/lugares';
 import { BARCOS } from '../src/lib/barcos';
 import { LISTAS_DIARIOS } from '../src/lib/barcos/listas';
@@ -1400,6 +1403,27 @@ describe('static build', () => {
     }
     expect(page).toContain('href="/contacto/?pagina=%2Fprensa%2Fcartas%2F"');
     expect(raw('llms.txt')).toContain('https://amgueddfa.org/prensa/cartas/');
+  });
+
+  it('«La colonia en 1882, en números»: in every language, linked from Prensa, the letters and the ships', () => {
+    const raw = (p: string) => readFileSync(join(DIST, p), 'utf8');
+    for (const l of ['', 'cy/', 'en/', 'zh/', 'it/', 'fr/', 'sv/']) {
+      const page = raw(`${l}prensa/colonia-1882/index.html`);
+      expect(page, l).not.toMatch(/colonia1882\.|\{\w+\}(?=[^<]*<\/(?:h2|p)>)/);
+      expect(page, l).toMatch(/href="[^"]*recortes\/1883-04-26\/#a\d"/);
+      for (const from of ['prensa/', 'prensa/cartas/']) expect(raw(`${l}${from}index.html`), l + from).toContain(`href="/${l}prensa/colonia-1882/"`);
+      expect(raw('sitemap.xml')).toContain(`https://amgueddfa.org/${l}prensa/colonia-1882/<`);
+    }
+    expect(raw('barcos/index.html')).toContain('href="/prensa/colonia-1882/"');
+    expect(raw('llms.txt')).toContain('https://amgueddfa.org/prensa/colonia-1882/');
+  });
+
+  it('a source page quotes the sentence of a post, with its author', () => {
+    for (const s of siteSources().values()) {
+      if (!s.url || !frasesDe(s.url).length || s.items.some((i) => isPublic(i))) continue;
+      const page = readFileSync(join(DIST, 'fuente', s.slug, 'index.html'), 'utf8');
+      expect(page.match(/class="fuente-frase"/g), s.slug).toHaveLength(frasesDe(s.url).length);
+    }
   });
 
   it('legal pages exist, are linked from every page footer and the sitemap, and state the licences', () => {

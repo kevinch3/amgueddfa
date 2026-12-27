@@ -1,0 +1,146 @@
+---
+// «La colonia en 1882, en números»: the government's report for 1882, drawn. Large type, every figure with its
+// number written beside it; the pictures only help. Numbers: src/data/colonia-1882.json; words: i18n `colonia1882`.
+import Base from '../../layouts/Base.astro';
+import { COLONIA, RECORTE, edades, enEdadEscolar, figuras, largos, nacidos, personas } from '../../lib/colonia-1882';
+import { formatNumber, locale, t } from '../../lib/i18n';
+import { rootUrl, url } from '../../lib/paths';
+import { absUrl, breadcrumbJsonLd, ldGraph } from '../../lib/seo';
+
+const k = (key: string, vars?: Record<string, string | number>) => t(`colonia1882.${key}`, vars);
+const n = formatNumber;
+/** People and houses each figure stands for. */
+const GENTE = 10;
+const CASAS = 5;
+const title = k('titulo');
+const { casas, animales, ano, oficios, ademas, escuela, familias } = COLONIA;
+const origen = Object.entries(nacidos);
+const barrasEdad = largos(edades.map((e) => e.n));
+const barrasAnimal = largos(Object.values(animales));
+const recorte = `${url(`recortes/${RECORTE.numero}/`)}#${locale() === 'cy' ? RECORTE.cy : RECORTE.es}`;
+const jsonLd = ldGraph(
+  { '@context': 'https://schema.org', '@type': 'WebPage', name: title, url: absUrl(url('prensa/colonia-1882/')), description: k('lema'), isAccessibleForFree: true },
+  breadcrumbJsonLd([{ name: t('prensa.titulo'), url: absUrl(url('prensa/')) }, { name: title }]),
+);
+---
+<Base title={title} description={k('lema')} jsonLd={jsonLd} current="prensa" searchable>
+  <nav class="crumbs" aria-label={t('comun.miga')}>
+    <ol>
+      <li><a href={rootUrl()}>{t('sitio.nombre')}</a></li>
+      <li><a href={url('prensa/')}>{t('prensa.titulo')}</a></li>
+      <li aria-current="page">{title}</li>
+    </ol>
+  </nav>
+  <svg width="0" height="0" class="cn-moldes" aria-hidden="true">
+    <symbol id="cn-persona" viewBox="0 0 20 44"><circle cx="10" cy="7" r="5.5" /><path d="M3 42V22a7 7 0 0 1 14 0v20z" /></symbol>
+    <symbol id="cn-ladrillo" viewBox="0 0 36 36"><path d="M2 18 18 4l16 14z" fill="#8c3f2b" /><path d="M5 18h26v16H5z" fill="#c4694c" /><path d="M15 34V24h6v10z" fill="#5b2f22" /><path d="M5 23h9M22 23h9M5 28h9M22 28h9" stroke="#8c3f2b" /></symbol>
+    <symbol id="cn-barro" viewBox="0 0 36 36"><path d="M3 20q15-14 30 0z" fill="#a08c5c" /><path d="M6 20h24v14H6z" fill="#b5a27c" /><path d="M15 34V25h6v9z" fill="#5e5138" /></symbol>
+    <symbol id="cn-adobe" viewBox="0 0 36 36"><path d="M2 18 18 7l16 11z" fill="#8a7a55" /><path d="M5 18h26v16H5z" fill="#d3b98a" /><path d="M15 34V24h6v10z" fill="#6e5b3a" /></symbol>
+  </svg>
+  <div class="numeros">
+    <header class="cover">
+      <h1 class="cartel">{title}</h1>
+      <p class="lead measure">{k('lema')}</p>
+    </header>
+
+    <section aria-labelledby="cn-gente">
+      <h2 id="cn-gente">{k('gente_titulo', { personas: n(personas), familias: n(familias) })}</h2>
+      <p>{k('gente_texto')}</p>
+      <div class="cn-gente" aria-hidden="true">{origen.map(([id, v]) => Array.from({ length: figuras(v, GENTE) }, () => <svg class={`cn-${id}`}><use href="#cn-persona" /></svg>))}</div>
+      <ul class="cn-clave">{origen.map(([id, v]) => <li><i class={`cn-${id}`}></i><span><strong>{n(v)}</strong> {k(`nacidos.${id}`)}</span></li>)}</ul>
+    </section>
+
+    <div class="cn-par">
+      <section aria-labelledby="cn-edades">
+        <h2 id="cn-edades">{k('edades_titulo')}</h2>
+        <p>{k('edades_texto')}</p>
+        <dl class="cn-barras">{edades.map((e, i) => <div><dt>{k(`edades.${e.id}`)}</dt><dd><i class="cn-gales" style={`--l:${barrasEdad[i]}%`}></i><strong>{n(e.n)}</strong></dd></div>)}</dl>
+      </section>
+      <section aria-labelledby="cn-ano">
+        <h2 id="cn-ano">{k('ano_titulo')}</h2>
+        <ul class="cn-grandes">{Object.entries(ano).map(([id, v]) => <li><b>{n(v)}</b> {k(`ano.${id}`)}</li>)}</ul>
+      </section>
+    </div>
+
+    <section aria-labelledby="cn-casas">
+      <h2 id="cn-casas">{k('casas_titulo')}</h2>
+      <p>{k('casas_texto')}</p>
+      {Object.entries(casas).map(([id, v]) => (
+        <div class="cn-casas">
+          <p><strong>{n(v)}</strong> {k(`casas.${id}`)}</p>
+          <div aria-hidden="true">{Array.from({ length: figuras(v, CASAS) }, () => <svg><use href={`#cn-${id}`} /></svg>)}</div>
+        </div>
+      ))}
+    </section>
+
+    <div class="cn-par">
+      <section aria-labelledby="cn-animales">
+        <h2 id="cn-animales">{k('animales_titulo')}</h2>
+        <dl class="cn-barras">{Object.entries(animales).map(([id, v], i) => <div><dt>{k(`animales.${id}`)}</dt><dd><i class="cn-colonia" style={`--l:${barrasAnimal[i]}%`}></i><strong>{n(v)}</strong></dd></div>)}</dl>
+      </section>
+      <section aria-labelledby="cn-escuela">
+        <h2 id="cn-escuela">{k('escuela_titulo')}</h2>
+        <p>{k('escuela_texto', { n: n(enEdadEscolar) })}</p>
+        <div class="cn-tira" aria-hidden="true">{Object.entries(escuela).map(([id, v]) => <i class={`cn-${id}`} style={`flex-grow:${v}`}></i>)}</div>
+        <ul class="cn-clave">{Object.entries(escuela).map(([id, v]) => <li><i class={`cn-${id}`}></i><span><strong>{n(v)}</strong> {k(`escuela.${id}`)}</span></li>)}</ul>
+      </section>
+    </div>
+
+    <section aria-labelledby="cn-oficios">
+      <h2 id="cn-oficios">{k('oficios_titulo')}</h2>
+      <ul class="cn-oficios">{Object.entries(oficios).map(([id, v]) => <li><b>{n(v)}</b> {k(`oficios.${id}`)}</li>)}</ul>
+    </section>
+
+    <section aria-labelledby="cn-ademas">
+      <h2 id="cn-ademas">{k('ademas_titulo')}</h2>
+      <ul class="cn-ademas">{Object.entries(ademas).map(([id, v]) => <li><b>{n(v)}</b> {k(`ademas.${id}`)}</li>)}</ul>
+    </section>
+
+    <footer class="cn-pie">
+      <p>{k('pie')}</p>
+      <p><a class="btn" href={recorte}>{k('leer')}</a></p>
+      <p><a href={url('prensa/cartas/')}>{t('cartas.titulo')}</a> · <a href={url('barcos')}>{t('hub.barcos_titulo')}</a></p>
+    </footer>
+  </div>
+</Base>
+
+<style>
+  .cn-moldes { position: absolute; }
+  .numeros { --azul: #0e6f96; font-size: 1.1em; }
+  .numeros section { background: var(--paper-hi); border: 1px solid var(--rule); border-top: 3px solid var(--highlight); padding: 1.25rem clamp(1rem, 3vw, 1.5rem); margin: 0 0 1.4rem; min-width: 0; }
+  .numeros h2 { margin: 0 0 0.35rem; }
+  .numeros section > p { margin: 0 0 0.75rem; max-width: var(--measure); }
+  .cn-par { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 0 1.4rem; }
+  .numeros ul { list-style: none; margin: 0.6rem 0 0; padding: 0; }
+  .numeros li { margin: 0; }
+  .numeros b { color: var(--highlight); font-variant-numeric: lining-nums; }
+  .cn-gales { --c: var(--azul); } .cn-colonia { --c: var(--highlight); } .cn-otros { --c: var(--gold); }
+  .cn-galesas { --c: var(--azul); } .cn-nacional { --c: var(--gold); } .cn-sin_escuela { --c: #b9b2a2; }
+  .cn-gente { display: flex; flex-wrap: wrap; gap: 0.35rem 0.28rem; margin: 0.6rem 0; }
+  .cn-gente svg { width: 1.07rem; height: 2.35rem; fill: var(--c); }
+  .cn-clave { display: grid; gap: 0.35rem; }
+  .cn-clave li { display: flex; gap: 0.6rem; align-items: baseline; }
+  .cn-clave i { flex: none; width: 1.05rem; height: 1.05rem; border-radius: 3px; background: var(--c); transform: translateY(0.12rem); }
+  .cn-barras { margin: 0.6rem 0 0; }
+  .cn-barras > div { margin: 0 0 0.7rem; }
+  .cn-barras dt { font-weight: inherit; line-height: 1.3; }
+  .cn-barras dd { margin: 0; display: flex; align-items: center; gap: 0.6rem; padding-right: 4.5rem; }
+  .cn-barras i { flex: none; width: max(var(--l), 0.35rem); height: 1.25rem; border-radius: 0 4px 4px 0; background: var(--c); }
+  .cn-grandes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .cn-grandes b { display: block; font-size: 2.6rem; line-height: 1.05; }
+  .cn-casas { margin: 0 0 0.9rem; }
+  .cn-casas p { margin: 0 0 0.25rem; }
+  .cn-casas div { display: flex; flex-wrap: wrap; gap: 0.15rem; }
+  .cn-casas svg { width: 2.1rem; height: 2.1rem; }
+  .cn-tira { display: flex; gap: 2px; height: 2.2rem; margin: 0.6rem 0; }
+  .cn-tira i { flex: 0 1 0; background: var(--c); }
+  .cn-tira i:last-child { border-radius: 0 4px 4px 0; }
+  .cn-oficios { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(12rem, 100%), 1fr)); gap: 0.5rem 1.25rem; }
+  .cn-oficios li { border-bottom: 1px solid var(--rule); padding-bottom: 0.3rem; }
+  .cn-oficios b { font-size: 1.5rem; margin-right: 0.15rem; }
+  .cn-ademas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 1rem 1.6rem; }
+  .cn-ademas b { display: block; font-size: 2rem; line-height: 1.15; }
+  .cn-pie { max-width: 46rem; }
+  @media (forced-colors: active) { .cn-gente svg, .cn-clave i, .cn-barras i, .cn-tira i { forced-color-adjust: none; } }
+  @media print { .numeros section { break-inside: avoid; } .cn-gente svg, .cn-clave i, .cn-barras i, .cn-tira i { print-color-adjust: exact; } }
+</style>

@@ -5,6 +5,7 @@ import ItemCard from '../../components/ItemCard.astro';
 import { allItems, numeros, pageUrls, referencias, textExcerpt } from '../../lib/catalog';
 import { factDisplay, factInOriginal, type Contribution } from '../../lib/contrib';
 import { captura, capturaUrl } from '../../lib/capturas';
+import { frasesDe } from '../../lib/frases';
 import { citaDe, imagenPropia, minuto } from '../../lib/fuente-imagen';
 import { waybackLookup, type Source } from '../../lib/fuentes';
 import { siteSources } from '../../lib/fuentes-site';
@@ -53,6 +54,8 @@ const verPropia = propia && (propia.item.numero ? url(`${propia.item.coleccion}/
 const escrito = cita?.tipo === 'documento' && !propia ? allItems().find((i) => i.id === cita.id && isPublic(i)) ?? null : null;
 const extracto = escrito && textExcerpt(escrito)?.replace(/^([\s\S]{500,})\s\S*$/, '$1…');
 const video = cita?.tipo === 'video' ? cita : null;
+// A post in a social network: the sentence that supports the fact, never a picture of the post.
+const frases = shots.length > 0 || web ? [] : frasesDe(source.url);
 // A book, a letter, a conversation: there is no page of it to show.
 const sinPagina = !source.url && !cita && source.items.length === 0;
 // Every document taken from here is held back (a child, rights still to be asked): the page says so instead of looking empty.
@@ -91,7 +94,7 @@ const contributions = [...source.contributions].sort((a, b) =>
 
   <div class="fuente-cuerpo">
     {!persona && <section class="fuente-captura" aria-labelledby="captura-t">
-      <h2 id="captura-t">{t('fuentes.captura_titulo')}</h2>
+      <h2 id="captura-t">{t(frases.length ? 'fuentes.frases_titulo' : 'fuentes.captura_titulo')}</h2>
       {web?.rota ? (
         <p class="fuente-rota">{t('fuentes.rota')}{web.wayback && <>{' '}<a href={web.wayback} rel="noopener noreferrer nofollow">{t('fuentes.rota_copia')}</a></>}</p>
       ) : source.url && (
@@ -119,6 +122,16 @@ const contributions = [...source.contributions].sort((a, b) =>
               </li>
             ))}
           </ul>
+        </>
+      ) : frases.length ? (
+        <>
+          {frases.map((f) => (
+            <figure class="fuente-frase">
+              <blockquote lang={contentLang(f.lang)}><p>«{f.texto}»</p></blockquote>
+              <figcaption><span lang={contentLang()}>{f.autor}</span>, {fmt(f.fecha)}{f.comentario && <> · <span>{t('fuentes.frase_comentario')}</span></>}</figcaption>
+            </figure>
+          ))}
+          <p class="muted small">{t('fuentes.frases_ayuda')}</p>
         </>
       ) : propia ? (
         <figure class="captura-web">
@@ -185,3 +198,9 @@ const contributions = [...source.contributions].sort((a, b) =>
     </section>
   )}
 </Base>
+
+<style>
+  .fuente-frase { margin: 0 0 1.1rem; }
+  .fuente-frase blockquote { margin: 0 0 0.35rem; padding: 0 0 0 1rem; border: 0; border-left: 4px solid var(--gold); font-size: 1.25rem; line-height: 1.45; }
+  .fuente-frase blockquote p { margin: 0; }
+</style>

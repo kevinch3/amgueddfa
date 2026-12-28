@@ -10,6 +10,8 @@
 import * as THREE from 'three';
 import { AGUA_MANSA } from '../olas';
 import { mar } from '../mar';
+import { fondeo, type Fondeo } from '../fondeo';
+import { colorear } from '../../barcos/mimosa';
 import { aEN, marco, desdeArriba, sur, inside, alturaEn, rng, distanciaA } from '../geo';
 import type { AguaDeBallenas } from '../ballenas';
 import { dibujarGales } from '../bandera-gales';
@@ -52,15 +54,40 @@ const suave = (t: number) => { const u = Math.min(1, Math.max(0, t)); return u *
 /** Ground height: the shore outside the cliff foot; inside, the cliff top rising to the open heights over 35 m. */
 // OSM coastline: land on the left of the line's direction
 const costa: EN[] = [[298.2, -8.6], [287.2, 1.2], [266.4, 12.8], [249.0, 15.9], [236.9, 14.9], [227.3, 18.3], [218.4, 17.0], [213.7, 26.7], [205.0, 29.5], [178.9, 32.0], [161.5, 44.9], [149.0, 44.5], [139.0, 46.5], [140.0, 51.9], [136.3, 55.7], [116.3, 53.3], [104.4, 53.8], [87.7, 49.5], [82.6, 52.0], [74.2, 49.9], [73.7, 57.4], [66.8, 57.3], [63.4, 49.9], [58.0, 53.5], [50.2, 53.3], [44.8, 48.8], [40.4, 49.7], [37.5, 56.6], [28.1, 49.2], [21.9, 41.5], [13.2, 38.0], [10.3, 45.6], [7.1, 42.2], [-2.8, 44.4], [-8.2, 57.5], [-13.9, 54.3], [-16.8, 48.9], [-11.7, 19.5], [-3.4, -11.0], [-2.3, -21.5], [-6.5, -43.4], [-18.5, -71.5], [-20.5, -97.6], [-18.3, -133.8], [-15.3, -166.9], [-15.3, -193.4], [-18.3, -212.1], [-24.5, -233.0], [-26.4, -272.6], [-27.3, -295.3]];
-const MAR: EN[] = [...costa, [-400, -295.3], [-400, 420], [420, 420], [420, -8.6]]; // the sea, tinted, with the short swell of the gulf
+
+/**
+ * Where the Mimosa anchored and where her boats came ashore, in 1865. Unknown: see #475. Set both, with their source, to
+ * show the ship, her boats and the distance; while null nothing of it is built. Metres east and north in this place's frame.
+ */
+export const FONDEO_MIMOSA: { fondeo: EN; desembarco: EN; fuente: string } | null = null;
+/** How far the sea reaches: 420 m, or about 1,300 m when the ship is out there. */
+const LEJOS = FONDEO_MIMOSA ? 1300 : 420;
+const MAR: EN[] = [...costa, [-LEJOS, -295.3], [-LEJOS, LEJOS], [LEJOS, LEJOS], [LEJOS, -8.6]]; // the sea, tinted, with the short swell of the gulf
 
 /** The gulf for the whale (ballenas.ts), in the scene's x and z: wet inside the sea's outline, and metres to the waterline. */
+/** Conjunto with the ship in it: from the side of the line point–ship nearer the usual Conjunto, so both are in frame. */
+function encuadrar(f: Fondeo, punta: THREE.Vector3, antes: THREE.Vector3) {
+  const b = f.barco.ship.position, mitad = punta.clone().lerp(b, 0.5), lejos = punta.distanceTo(b);
+  const lado = new THREE.Vector3(-(b.z - punta.z), 0, b.x - punta.x).normalize();
+  if (lado.dot(antes.clone().sub(mitad)) < 0) lado.negate();
+  return { target: mitad, pos: mitad.clone().addScaledVector(lado, lejos * 1.3).setY(lejos * 0.6) }; // a 30° lens: the whole line fits a wide screen at 1.3 times its length; a phone pans
+}
+/** The target may wander over the point and out to the ship. */
+function alcance(f: Fondeo): { x: [number, number]; z: [number, number]; y: [number, number] } {
+  const b = f.barco.ship.position;
+  return { x: [Math.min(-150, b.x - 80), Math.max(280, b.x + 80)], z: [Math.min(-140, b.z - 80), Math.max(290, b.z + 80)], y: [0, 26] };
+}
+
+/** The ship at anchor, once built: the whale keeps away from her and her boats. */
+let barcoFondeado: Fondeo | null = null;
+
 export function aguaPuntaCuevas(): AguaDeBallenas {
   const L = marco(0, [-80, -25]), aqui = aEN(0, [-80, -25]), esquinas = MAR.map(L);
   return {
     moja: (x, z) => inside(aqui([x, z]), MAR),
     orilla: (x, z) => distanciaA(aqui([x, z]), costa),
     y: 0.1,
+    evitar: () => barcoFondeado?.evitar() ?? [],
     caja: [[Math.min(...esquinas.map((p) => p[0])), Math.max(...esquinas.map((p) => p[0]))], [Math.min(...esquinas.map((p) => p[1])), Math.max(...esquinas.map((p) => p[1]))]],
   };
 }
@@ -473,18 +500,50 @@ export default function construir(c: Contexto): Sitio {
   ${FUENTE}<p class="fuente">La bandera mapuche-tehuelche: ${A('https://es.wikipedia.org/wiki/Bandera_mapuche', 'Wikipedia en español, «Bandera mapuche»')} (CC BY-SA 4.0) y ${CM('Tehuelche flag.svg', 'Wikimedia Commons')} (dominio público).</p>`,
   });
 
+  /* ---------- the Mimosa at anchor: built only once FONDEO_MIMOSA is known (#475) ---------- */
+  barcoFondeado = null;
+  const F = FONDEO_MIMOSA;
+  if (F) {
+    const f = fondeo({ fondeo: L(F.fondeo), desembarco: L(F.desembarco), y: 0.1, quieto });
+    barcoFondeado = f; world.add(f.grupo);
+    const metros = Math.round(f.distancia / 50) * 50;
+    // the page works out the address (language, base) at build time: paths.ts would bring i18n into the scene's bundle
+    const barcos = (typeof document !== 'undefined' && document.querySelector<HTMLElement>('[data-barcos]')?.dataset.barcos) || '/barcos/';
+    objeto({
+      id: 'mimosa', tipo: 'monumento', nombre: 'El Mimosa, fondeado', linea: c.linea(), hits: mallas(f.barco.ship), vuelo: { target: f.cubierta.target.clone(), pos: f.cubierta.pos.clone() },
+      ficha: () => `<div class="kicker">Barco · reconstrucción</div><h1>El <i>Mimosa</i>, fondeado</h1>
+  <dl class="datos"><dt>Llegó</dt><dd>golfo Nuevo, 28 de julio de 1865</dd><dt>Viaje</dt><dd>61 días desde Liverpool</dd><dt>Pasajeros</dt><dd>153</dd><dt>Distancia</dt><dd>unos ${metros} m (aproximada)</dd></dl>
+  <p>El velero fondeó en la bahía y los colonos bajaron a tierra en los botes del barco, en varios viajes. Dónde fondeó exactamente y dónde tocaron tierra los botes no se sabe con certeza: el barco, los botes y la línea están en un lugar aproximado.</p>
+  <p>Los botes son ilustrativos: no se sabe cuántos eran, y aquí reman mucho más rápido que en la realidad, un cruce cada minuto y medio.</p>
+  <p><a href="${barcos}">Ver el barco por dentro →</a></p>
+  ${FUENTE}<p class="fuente">Dónde fondeó: ${F.fuente}</p>`,
+    });
+  }
+
   const yM = Y(93, 18);
+  const FRENTE = { target: pt(88, 30, 6), pos: pt(60, 135, 16) };
   return {
     eje: 0, mar: aguaPuntaCuevas(), ambiente: { zona: 'costa', centro: L([110, -45]), radio: 125, suelos: loma, altura: (x, z) => { const [e, n] = aEN(0, [-80, -25])([x, z]); return inside([e, n], TIERRA) && pie(e, n).d > 2.5 ? Y(e, n) : null; } },
     toca: 'Tocá la barranca, las cuevas, el museo, el Indio o un monumento.',
     vistas: {
-      frente: { target: pt(88, 30, 6), pos: pt(60, 135, 16) },
-      conjunto: { target: pt(95, -20, yM), pos: pt(-70, 190, 150) },
+      frente: FRENTE,
+      conjunto: barcoFondeado ? encuadrar(barcoFondeado, pt(95, -20, yM), pt(-70, 190, 150)) : { target: pt(95, -20, yM), pos: pt(-70, 190, 150) },
       planta: desdeArriba(L([95, -30]), 520, sur()),
     },
     intro: { target: pt(70, 10, 6), pos: pt(-180, 200, 90) },
-    limites: { x: [-150, 280], z: [-140, 290], y: [0, 26] }, distancia: [8, 620], enfoque: { d: 25, h: 14 },
-    animar: () => { if (!quieto) agua.mover(performance.now() / 1000); for (const f of banderas) f.lookAt(camera.position.x, f.position.y, camera.position.z); }, vivos: [...banderas, agua.grupo],
+    limites: barcoFondeado ? alcance(barcoFondeado) : { x: [-150, 280], z: [-140, 290], y: [0, 26] }, distancia: [8, barcoFondeado ? 1400 : 620], enfoque: { d: 25, h: 14 },
+    animar: () => {
+      const t = performance.now() / 1000;
+      if (!quieto) agua.mover(t);
+      for (const f of banderas) f.lookAt(camera.position.x, f.position.y, camera.position.z);
+      if (barcoFondeado) {
+        barcoFondeado.mover(t);
+        barcoFondeado.medida.visible = camera.position.distanceTo(FRENTE.pos) > 5; // in Frente the line would cut across the cliff
+        const cerca = camera.position.distanceTo(barcoFondeado.barco.ship.position); // her true colours come back as one comes aboard
+        colorear(barcoFondeado.barco, cerca < 60 ? 1 : cerca > 160 ? 0 : (160 - cerca) / 100);
+      }
+    },
+    vivos: [...banderas, agua.grupo, ...(barcoFondeado ? [barcoFondeado.grupo] : [])],
     inicio: () => `<div class="kicker">Lugar · Puerto Madryn, Chubut</div><h1>Punta Cuevas</h1>
   <p>Cabo del golfo Nuevo al sur de Puerto Madryn (en galés, Penrhyn yr Ogofâu). Aquí desembarcaron del velero <i>Mimosa</i> los colonos galeses el 28 de julio de 1865, y aquí estuvo su primer asentamiento, en chozas y en cuevas de la barranca. Hoy es el Parque Histórico Punta Cuevas, con el Museo del Desembarco.</p>
   <p>Al oeste queda la bahía Galeses; al este, El Golfito. En lo alto de la loma está «el Indio», el monumento al tehuelche de 1965.</p>

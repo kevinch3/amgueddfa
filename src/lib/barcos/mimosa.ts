@@ -47,13 +47,12 @@ const PAPEL_PALIDO = new THREE.Color(0xe3e6e0);
 /** A colour 60% of the way to the paper: the ship drawn as from another time. */
 const palido = (c: number) => new THREE.Color(c).lerp(PAPEL_PALIDO, 0.6).getHex();
 
-/** Gives a pale ship her true colours back, k from 0 (pale) to 1 (true), and her ink. */
+/** Gives a pale ship her true colours back, k from 0 (pale) to 1 (true), ink included. Kept opaque: fundir joins only opaque materials. */
 export function colorear(m: Mimosa, k: number): void {
   m.ship.traverse((o) => {
     const x = (o as THREE.Mesh).material as THREE.MeshBasicMaterial | undefined;
     if (!x) return;
     if (x.userData.color !== undefined) x.color.set(palido(x.userData.color)).lerp(new THREE.Color(x.userData.color), k);
-    if (x.userData.tinta && x.transparent) x.opacity = 0.7 + 0.3 * k;
   });
 }
 
@@ -62,7 +61,7 @@ export function construirMimosa({ velas, interior, palida = false }: { velas: 'i
   const G = Object.fromEntries(GRUPOS.map((k) => { const g = new T.Group(); g.userData.id = k; ship.add(g); return [k, g]; })) as Record<(typeof GRUPOS)[number], THREE.Group>;
   const estribor = new T.Group(), boteEstribor = new T.Group(); boteEstribor.userData.id = 'botes'; ship.add(estribor, boteEstribor); // what comes off to look inside
   const mats = new Map<number, THREE.Material>(), lam = (c: number) => { if (!mats.has(c)) mats.set(c, Object.assign(new T.MeshLambertMaterial({ color: palida ? palido(c) : c, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }), { userData: { color: c } })); return mats.get(c)!; };
-  const tintas = new Map<number, THREE.LineBasicMaterial>(), tinta = (c: number) => { if (!tintas.has(c)) tintas.set(c, Object.assign(new T.LineBasicMaterial({ color: c, transparent: palida, opacity: palida ? 0.7 : 1 }), { userData: { tinta: true } })); return tintas.get(c)!; };
+  const tintas = new Map<number, THREE.LineBasicMaterial>(), tinta = (c: number) => { if (!tintas.has(c)) tintas.set(c, Object.assign(new T.LineBasicMaterial({ color: palida ? palido(c) : c }), { userData: { color: c } })); return tintas.get(c)!; };
   const lineM = tinta(INK), soft = tinta(0x8b8f86), rope = tinta(0x55534a);
   const put = (g: THREE.Group, geo: THREE.BufferGeometry, color: number, edges = true, m = lineM) => { const o = new T.Mesh(geo, lam(color)); g.add(o); if (edges) g.add(new T.LineSegments(new T.EdgesGeometry(geo, 28), m)); return o; };
   const box = (g: THREE.Group, w: number, h: number, d: number, x: number, y: number, z: number, c: number, m = lineM) => put(g, new T.BoxGeometry(w, h, d).translate(x, y, z), c, true, m);

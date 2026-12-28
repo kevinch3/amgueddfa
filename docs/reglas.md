@@ -274,6 +274,11 @@ Baner ac Amserau Cymru and Yr Herald Cymraeg (maintainer, 2026-12-28) come the s
 is read from the article image by a vision model, since the Library's own reading of them is poor:
 that reading is the `original.txt`, and the image is the entry's `p01.png`.
 
+Caras y Caretas (maintainer, 2026-12-28), a Spanish weekly, comes the same way, cut from the Internet Archive's
+copy: the Archive's own reading of the words inside the cut is the `original.txt`, and the text shown is that reading
+with its obvious slips corrected by a program (`corregido`, `lang=es`, no translation). Its rights line says
+«derechos desconocidos» and names the Biblioteca Nacional de España, whose digitisation it is.
+
 Machine text as it came is never printed (maintainer, 2026-12-09: it read as garbage). It stays in the file
 for search and for the checker, but the issue page, its `.md` twin and the year cards show only
 `transcrito`/`revisado` articles (`legibles()` in `src/lib/prensa.ts`); a page still waiting is

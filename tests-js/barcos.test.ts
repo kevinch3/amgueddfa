@@ -54,3 +54,41 @@ it('spreads the children evenly, and exactly', () => {
   expect(repartidos(153, 40).filter(Boolean)).toHaveLength(40);
   expect(repartidos(4, 2)).toEqual([false, true, false, true]);
 });
+
+describe('construirMimosa', async () => {
+  const THREE = await import('three');
+  const { construirMimosa, colorear } = await import('../src/lib/barcos/mimosa');
+  const triangulos = (g: import('three').Object3D) => { let n = 0; g.traverse((o) => { const m = o as import('three').Mesh; if (m.isMesh) n += (m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count) / 3; }); return n; };
+  it('keeps the register\'s sizes', () => {
+    const m = construirMimosa({ velas: 'izadas', interior: true });
+    expect(m.eslora).toBeCloseTo(42.6, 5);
+    expect(m.manga).toBeCloseTo(7.8, 5);
+    const largo = new THREE.Box3().setFromObject(m.G.casco).getSize(new THREE.Vector3()).x;
+    expect(largo).toBeGreaterThan(42.6);
+    expect(largo).toBeLessThan(50); // the clipper bow rakes forward and the rudder hangs aft of the register's length
+  });
+  it('furls the sails at anchor: much less cloth than under way', () => {
+    const tela = (g: import('three').Object3D) => { let area = 0; const t = new THREE.Triangle(), p = new THREE.Vector3(), q = new THREE.Vector3(), r = new THREE.Vector3();
+      g.traverse((o) => { const m = o as import('three').Mesh; if (!m.isMesh || (m.material as import('three').Material).userData.color !== 0xf7f1e2) return;
+        const pos = m.geometry.attributes.position, ix = m.geometry.index, n = ix ? ix.count : pos.count, at = (k: number) => (ix ? ix.getX(k) : k);
+        for (let k = 0; k < n; k += 3) { t.set(p.fromBufferAttribute(pos, at(k)), q.fromBufferAttribute(pos, at(k + 1)), r.fromBufferAttribute(pos, at(k + 2))); area += t.getArea(); } });
+      return area; };
+    const izadas = tela(construirMimosa({ velas: 'izadas', interior: false }).G.velas);
+    const aferradas = tela(construirMimosa({ velas: 'aferradas', interior: false }).G.velas);
+    expect(izadas).toBeGreaterThan(500);
+    expect(aferradas).toBeLessThan(izadas * 0.25);
+  });
+  it('leaves the inside out when nobody will look in', () => {
+    const m = construirMimosa({ velas: 'aferradas', interior: false });
+    expect(m.G.entrepuente.children.length).toBe(0);
+    expect(m.G.bodega.children.length).toBe(0);
+  });
+  it('draws her pale, and gives her true colours back', () => {
+    const m = construirMimosa({ velas: 'aferradas', interior: false, palida: true }), mats: import('three').MeshLambertMaterial[] = [];
+    m.ship.traverse((o) => { const x = (o as import('three').Mesh).material as import('three').MeshLambertMaterial; if (x?.color && x.userData?.color !== undefined && !mats.includes(x)) mats.push(x); });
+    expect(mats.length).toBeGreaterThan(5);
+    expect(mats.some((x) => x.color.getHex() !== x.userData.color)).toBe(true);
+    colorear(m, 1);
+    for (const x of mats) expect(x.color.getHex()).toBe(x.userData.color);
+  });
+});

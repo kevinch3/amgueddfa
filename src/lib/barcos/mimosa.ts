@@ -40,21 +40,29 @@ const SOL_MIMOSA: Sol = { azimut: 318, altura: 44 }, RUMBO = 215;
 const INCLINA = -0.035;
 const ADENTRO = new Set(['abierto', 'entrepuente', 'bodega']);
 
-/** Builds the ship in `stage` and lets it be turned; `tocar` is told which part was touched. */
-export function montar(stage: HTMLElement, tocar: (id: string) => void): Escena {
-  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const ren = new T.WebGLRenderer({ antialias: true }); ren.setPixelRatio(Math.min(devicePixelRatio, 2)); stage.prepend(ren.domElement);
-  const CIELO = new T.Color(0xe9eee9), PAPEL = new T.Color(0xf3efe6);
-  const scene = new T.Scene(); scene.background = CIELO;
-  const cam = new T.PerspectiveCamera(30, 1, 0.5, 900), ctl = new OrbitControls(cam, ren.domElement);
-  Object.assign(ctl, { enableDamping: true, minDistance: 6, maxDistance: 170, maxPolarAngle: 1.72, enablePan: false, enableZoom: false }); // the wheel and a vertical swipe belong to the page; buttons bring it closer
-  ren.domElement.style.touchAction = 'pan-y';
-  scene.add(new T.AmbientLight(0xffffff, 1.95)); const sol = new T.DirectionalLight(0xfff4e0, 1.55); sol.position.set(...haciaElSol(SOL_MIMOSA, 90 - RUMBO)).multiplyScalar(70); scene.add(sol);
-  const ship = new T.Group(); scene.add(ship);
+/** The ship as a group, without scene or camera: `/barcos/` sails her with her sails set and her inside; Punta Cuevas anchors her furled, closed and pale. */
+export interface Mimosa { ship: THREE.Group; G: Record<(typeof GRUPOS)[number], THREE.Group>; estribor: THREE.Group; boteEstribor: THREE.Group; banderas: { o: THREE.Mesh; ondear: (t: number) => void }[]; eslora: number; manga: number }
+
+const PAPEL_PALIDO = new THREE.Color(0xe3e6e0);
+/** A colour 60% of the way to the paper: the ship drawn as from another time. */
+const palido = (c: number) => new THREE.Color(c).lerp(PAPEL_PALIDO, 0.6).getHex();
+
+/** Gives a pale ship her true colours back, k from 0 (pale) to 1 (true), and her ink. */
+export function colorear(m: Mimosa, k: number): void {
+  m.ship.traverse((o) => {
+    const x = (o as THREE.Mesh).material as THREE.MeshBasicMaterial | undefined;
+    if (!x) return;
+    if (x.userData.color !== undefined) x.color.set(palido(x.userData.color)).lerp(new THREE.Color(x.userData.color), k);
+    if (x.userData.tinta && x.transparent) x.opacity = 0.7 + 0.3 * k;
+  });
+}
+
+export function construirMimosa({ velas, interior, palida = false }: { velas: 'izadas' | 'aferradas'; interior: boolean; palida?: boolean }): Mimosa {
+  const ship = new T.Group();
   const G = Object.fromEntries(GRUPOS.map((k) => { const g = new T.Group(); g.userData.id = k; ship.add(g); return [k, g]; })) as Record<(typeof GRUPOS)[number], THREE.Group>;
   const estribor = new T.Group(), boteEstribor = new T.Group(); boteEstribor.userData.id = 'botes'; ship.add(estribor, boteEstribor); // what comes off to look inside
-  const mats = new Map<number, THREE.Material>(), lam = (c: number) => { if (!mats.has(c)) mats.set(c, new T.MeshLambertMaterial({ color: c, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 })); return mats.get(c)!; };
-  const tintas = new Map<number, THREE.LineBasicMaterial>(), tinta = (c: number) => { if (!tintas.has(c)) tintas.set(c, new T.LineBasicMaterial({ color: c })); return tintas.get(c)!; };
+  const mats = new Map<number, THREE.Material>(), lam = (c: number) => { if (!mats.has(c)) mats.set(c, Object.assign(new T.MeshLambertMaterial({ color: palida ? palido(c) : c, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }), { userData: { color: c } })); return mats.get(c)!; };
+  const tintas = new Map<number, THREE.LineBasicMaterial>(), tinta = (c: number) => { if (!tintas.has(c)) tintas.set(c, Object.assign(new T.LineBasicMaterial({ color: c, transparent: palida, opacity: palida ? 0.7 : 1 }), { userData: { tinta: true } })); return tintas.get(c)!; };
   const lineM = tinta(INK), soft = tinta(0x8b8f86), rope = tinta(0x55534a);
   const put = (g: THREE.Group, geo: THREE.BufferGeometry, color: number, edges = true, m = lineM) => { const o = new T.Mesh(geo, lam(color)); g.add(o); if (edges) g.add(new T.LineSegments(new T.EdgesGeometry(geo, 28), m)); return o; };
   const box = (g: THREE.Group, w: number, h: number, d: number, x: number, y: number, z: number, c: number, m = lineM) => put(g, new T.BoxGeometry(w, h, d).translate(x, y, z), c, true, m);
@@ -90,7 +98,9 @@ export function montar(stage: HTMLElement, tocar: (id: string) => void): Escena 
   /* ---- masts, yards, sails ---- */
   const proa = P(1, 1, 0), bot = V(proa.x + 11.5, proa.y + 3.9, 0);
   palo(G.velas, V(proa.x - 3, proa.y - 0.7, 0), bot, 0.3, 0.12);
-  const vela = (g: THREE.Group, f: Curva, n = 8) => { const geo = grid(f, n, 8); put(g, geo, 0xf7f1e2, false); const e: V3[] = []; for (let i = 0; i <= 16; i++) e.push(f(i / 16, 0)); for (let i = 0; i <= 16; i++) e.push(f(1, i / 16)); for (let i = 16; i >= 0; i--) e.push(f(i / 16, 1)); for (let i = 16; i >= 0; i--) e.push(f(0, i / 16)); line(g, e); for (let i = 1; i < 8; i++) line(g, Array.from({ length: 9 }, (_, j) => f(i / 8, j / 8)), tinta(0xcfc4a6)); };
+  const vela = (g: THREE.Group, f: Curva, n = 8, cuadra = false) => {
+    if (velas === 'aferradas') { if (cuadra) put(g, new T.TubeGeometry(new T.CatmullRomCurve3(Array.from({ length: 9 }, (_, i) => f(i / 8, 1).add(V(0.05, -0.12, 0)))), 8, 0.2, 5), 0xf7f1e2, false); return; } // furled: a roll of cloth on its yard; jibs and spanker stowed
+    const geo = grid(f, n, 8); put(g, geo, 0xf7f1e2, false); const e: V3[] = []; for (let i = 0; i <= 16; i++) e.push(f(i / 16, 0)); for (let i = 0; i <= 16; i++) e.push(f(1, i / 16)); for (let i = 16; i >= 0; i--) e.push(f(i / 16, 1)); for (let i = 16; i >= 0; i--) e.push(f(0, i / 16)); line(g, e); for (let i = 1; i < 8; i++) line(g, Array.from({ length: 9 }, (_, j) => f(i / 8, j / 8)), tinta(0xcfc4a6)); };
   const MASTS = [{ x: 11.6, h: 31, k: 0.96, c: 1 }, { x: -1.6, h: 34, k: 1.04, c: 1 }, { x: -13, h: 27, k: 0.78, c: 0 }], tope: V3[] = [];
   const enPalo = (m: { x: number }, h: number) => V(m.x - (h - deckY(U(m.x))) * 0.035, h, 0); // on a mast, which rakes aft
   for (const [mi, m] of MASTS.entries()) {
@@ -106,13 +116,13 @@ export function montar(stage: HTMLElement, tocar: (id: string) => void): Escena 
       if (mi > 0) for (const s of [-1, 1]) segs(G.velas, [V(m.x + d * Math.cos(-0.6) + s * w * 0.47 * Math.sin(-0.6), h, -d * Math.sin(-0.6) + s * w * 0.47 * Math.cos(-0.6)), enPalo(MASTS[mi - 1], h - 3.2).setZ(s * 0.1)]); // braces
     }
     const tela = (h1: number, w1: number, h0: number, w0: number, b: number): Curva => (a, k) => { const w = w0 + (w1 - w0) * k, h = h0 + (h1 - h0) * k; return V(inc(h) - m.x + 0.55 + b * Math.sin(Math.PI * (0.12 + k * 0.88)) * (1 - (2 * a - 1) ** 2 * 0.55), h - (k < 0.01 ? -0.5 * Math.sin(Math.PI * a) : 0), (a - 0.5) * w * 0.97); };
-    const pano = (...q: Parameters<typeof tela>) => vela(verga, tela(...q));
+    const pano = (...q: Parameters<typeof tela>) => vela(verga, tela(...q), 8, true);
     if (m.c) pano(YA[0][0] - 0.2, YA[0][1], y0 + 3.1, YA[0][1] * 0.95, 1.9);
     const gavia = tela(YA[1][0] - 0.15, YA[1][1], YA[0][0] + 0.25, YA[0][1], 1.7), alto = YA[1][0] - YA[0][0] - 0.4;
-    vela(verga, gavia); pano(YA[2][0] - 0.12, YA[2][1], YA[1][0] + 0.2, YA[1][1], 1.1); pano(YA[3][0] - 0.1, YA[3][1], YA[2][0] + 0.15, YA[2][1], 0.7);
+    vela(verga, gavia, 8, true); pano(YA[2][0] - 0.12, YA[2][1], YA[1][0] + 0.2, YA[1][1], 1.1); pano(YA[3][0] - 0.1, YA[3][1], YA[2][0] + 0.15, YA[2][1], 0.7);
     // reef points: short cords sewn to the topsail, so each hangs from its band on the cloth's own curve, on both faces
-    for (const cara of [-0.03, 0.03]) for (const dk of [0, 0.3]) line(verga, Array.from({ length: 17 }, (_, i) => { const v = gavia(i / 16, 1 - (1.2 + dk) / alto); v.x += cara; return v; }), tinta(0xcfc4a6)); // the reef band, sewn across the sail
-    for (const cara of [-0.03, 0.03]) segs(verga, Array.from({ length: 22 }, (_, i) => { const v = gavia(0.05 + Math.floor(i / 2) * 0.09, 1 - (1.35 + (i % 2) * 0.42) / alto); v.x += cara; return v; }), soft);
+    if (velas === 'izadas') for (const cara of [-0.03, 0.03]) for (const dk of [0, 0.3]) line(verga, Array.from({ length: 17 }, (_, i) => { const v = gavia(i / 16, 1 - (1.2 + dk) / alto); v.x += cara; return v; }), tinta(0xcfc4a6)); // the reef band, sewn across the sail
+    if (velas === 'izadas') for (const cara of [-0.03, 0.03]) segs(verga, Array.from({ length: 22 }, (_, i) => { const v = gavia(0.05 + Math.floor(i / 2) * 0.09, 1 - (1.35 + (i % 2) * 0.42) / alto); v.x += cara; return v; }), soft);
     for (const s of [-1, 1]) { // shrouds and ratlines
       const g = s > 0 ? estribor : G.velas, foot = (i: number) => { const x = m.x - 0.2 - i * 0.62, u = U(x); return P(u, 1, s); }, head = at(y(0.375)); const p: V3[] = [], n = 5; head.z = s * 0.4;
       for (let i = 0; i <= n; i++) p.push(foot(i), head); for (let r = 1; r < 22; r++) { const f = r / 23; p.push(foot(0).lerp(head, f), foot(n).lerp(head, f)); } segs(g, p);
@@ -128,7 +138,7 @@ export function montar(stage: HTMLElement, tocar: (id: string) => void): Escena 
 
   /* ---- flags: the colony's, with the dragon, at the main; the ensign at the spanker's peak ---- */
   const banderas: { o: THREE.Mesh; ondear: (t: number) => void }[] = [];
-  const flag = (w: number, h: number, draw: (k: CanvasRenderingContext2D, w: number, h: number) => void, a: V3) => { const c = document.createElement('canvas'); c.width = 512; c.height = Math.round(512 * h / w); draw(c.getContext('2d')!, c.width, c.height); const geo = new T.PlaneGeometry(w, h, 16, 1).translate(-w / 2, 0, 0), q = geo.attributes.position, uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, 1 - uv.getX(i)); /* the hoist, where the canton is and where the dragon looks, is at the mast */ for (let i = 0; i < q.count; i++) q.setZ(i, 0.28 * Math.sin(q.getX(i) * 2.1) * Math.min(1, -q.getX(i))); const o = new T.Mesh(geo, new T.MeshBasicMaterial({ map: Object.assign(new T.CanvasTexture(c), { colorSpace: T.SRGBColorSpace }), side: T.DoubleSide })); o.rotation.y = -0.25; o.position.copy(a); G.bandera.add(o); banderas.push({ o, ondear: (t) => { for (let i = 0; i < q.count; i++) q.setZ(i, 0.28 * Math.sin(q.getX(i) * 2.1 + t * 4.2) * Math.min(1, -q.getX(i))); q.needsUpdate = true; } }); return o; };
+  const flag = (w: number, h: number, draw: (k: CanvasRenderingContext2D, w: number, h: number) => void, a: V3) => { const c = typeof document === 'undefined' ? null : document.createElement('canvas'); if (c) { c.width = 512; c.height = Math.round(512 * h / w); draw(c.getContext('2d')!, c.width, c.height); } const geo = new T.PlaneGeometry(w, h, 16, 1).translate(-w / 2, 0, 0), q = geo.attributes.position, uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, 1 - uv.getX(i)); /* the hoist, where the canton is and where the dragon looks, is at the mast */ for (let i = 0; i < q.count; i++) q.setZ(i, 0.28 * Math.sin(q.getX(i) * 2.1) * Math.min(1, -q.getX(i))); const o = new T.Mesh(geo, Object.assign(new T.MeshBasicMaterial({ map: c ? Object.assign(new T.CanvasTexture(c), { colorSpace: T.SRGBColorSpace }) : null, color: palida ? palido(0xffffff) : 0xffffff, side: T.DoubleSide }), { userData: { color: 0xffffff } })); o.rotation.y = -0.25; o.position.copy(a); G.bandera.add(o); banderas.push({ o, ondear: (t) => { for (let i = 0; i < q.count; i++) q.setZ(i, 0.28 * Math.sin(q.getX(i) * 2.1 + t * 4.2) * Math.min(1, -q.getX(i))); q.needsUpdate = true; } }); return o; };
   flag(4.4, 2.93, dibujarColonia, V(tope[1].x, tope[1].y + 0.6, 0)); palo(G.bandera, tope[1].clone(), V(tope[1].x, tope[1].y + 2.3, 0), 0.05, 0.04);
   flag(3.6, 1.9, (k, w, h) => { k.fillStyle = '#b3261e'; k.fillRect(0, 0, w, h); const W = w / 2, H = h / 2; k.fillStyle = '#223a70'; k.fillRect(0, 0, W, H); const X = (c: string, s: number) => { k.strokeStyle = c; k.lineWidth = s; k.beginPath(); k.moveTo(0, 0); k.lineTo(W, H); k.moveTo(W, 0); k.lineTo(0, H); k.stroke(); }, C = (c: string, s: number) => { k.fillStyle = c; k.fillRect(W / 2 - s / 2, 0, s, H); k.fillRect(0, H / 2 - s / 2, W, s); }; k.save(); k.beginPath(); k.rect(0, 0, W, H); k.clip(); X('#fff', H * 0.2); X('#b3261e', H * 0.07); C('#fff', H * 0.34); C('#b3261e', H * 0.2); k.restore(); }, V(ge.x, ge.y + 0.2, ge.z));
   
@@ -164,6 +174,7 @@ export function montar(stage: HTMLElement, tocar: (id: string) => void): Escena 
   bote(G.botes, 6.4, D(6.4) + 2.15, 0.0); { const z = -(half(-7, rail(U(-7))) + 0.9); bote(G.botes, -7, rail(U(-7)) + 0.5, z); for (const x of [-9.4, -4.6]) { line(G.botes, [V(x, rail(U(x)), z + 1), V(x, rail(U(x)) + 2.2, z + 0.7), V(x, rail(U(x)) + 2.5, z)]); line(G.botes, [V(x, rail(U(x)) + 2.5, z), V(x, rail(U(x)) + 1.2, z)], rope); } }
   { const z = half(-7, rail(U(-7))) + 0.9, g = boteEstribor; bote(g, -7, rail(U(-7)) + 0.5, z); for (const x of [-9.4, -4.6]) { line(g, [V(x, rail(U(x)), z - 1), V(x, rail(U(x)) + 2.2, z - 0.7), V(x, rail(U(x)) + 2.5, z)]); line(g, [V(x, rail(U(x)) + 2.5, z), V(x, rail(U(x)) + 1.2, z)], rope); } }
 
+  if (interior) {
   /* ---- 'tween decks: two tiers of berths, tables and benches ---- */
   const E = G.entrepuente, FY = -1.15, piso = (g: THREE.Group, y: number, a: number, b: number, c: number) => put(g, grid((i, k) => { const x = a + (b - a) * i; return V(x, y, (k * 2 - 1) * half(x, y) * 0.95); }, 40, 1), c, false);
   piso(E, FY, -19, 17.5, 0xcdb68a); line(E, Array.from({ length: 41 }, (_, i) => { const x = -19 + i / 40 * 36.5; return V(x, FY + 0.01, half(x, FY) * 0.95); }));
@@ -186,6 +197,21 @@ export function montar(stage: HTMLElement, tocar: (id: string) => void): Escena 
   for (let i = 0; i < 90; i++) { const a = rnd(), r = rnd(); put(H, new T.IcosahedronGeometry(0.2 + 0.16 * rnd(), 0).translate(-1.6 + (a - 0.5) * 3.8, HY + 0.15 + 0.95 * (1 - Math.abs(a - 0.5) * 2) * r, 0.2 - rnd() * 2.3), 0x3a3d3e, false); }
   for (let i = 0; i < 12; i++) box(H, 1.0 + 0.4 * rnd(), 0.62, 0.8, 3 + (i % 4) * 1.55, HY + 0.32 + Math.floor(i / 8) * 0.64, -0.2 - (Math.floor(i / 4) % 2) * 0.95, [0xc4a26c, 0xb18a58, 0x94714a][i % 3]);
   for (let i = 0; i < 14; i++) put(H, new T.SphereGeometry(0.42, 10, 7).scale(1.15, 0.6, 0.8).translate(9.3 + (i % 5) * 0.75, HY + 0.26 + Math.floor(i / 10) * 0.42, 0 - (Math.floor(i / 5) % 2) * 0.75), 0xe4d8ba, false);
+  }
+  return { ship, G, estribor, boteEstribor, banderas, eslora: L, manga: 2 * B };
+}
+
+/** Builds the ship in `stage` and lets it be turned; `tocar` is told which part was touched. */
+export function montar(stage: HTMLElement, tocar: (id: string) => void): Escena {
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ren = new T.WebGLRenderer({ antialias: true }); ren.setPixelRatio(Math.min(devicePixelRatio, 2)); stage.prepend(ren.domElement);
+  const CIELO = new T.Color(0xe9eee9), PAPEL = new T.Color(0xf3efe6);
+  const scene = new T.Scene(); scene.background = CIELO;
+  const cam = new T.PerspectiveCamera(30, 1, 0.5, 900), ctl = new OrbitControls(cam, ren.domElement);
+  Object.assign(ctl, { enableDamping: true, minDistance: 6, maxDistance: 170, maxPolarAngle: 1.72, enablePan: false, enableZoom: false }); // the wheel and a vertical swipe belong to the page; buttons bring it closer
+  ren.domElement.style.touchAction = 'pan-y';
+  scene.add(new T.AmbientLight(0xffffff, 1.95)); const sol = new T.DirectionalLight(0xfff4e0, 1.55); sol.position.set(...haciaElSol(SOL_MIMOSA, 90 - RUMBO)).multiplyScalar(70); scene.add(sol);
+  const { ship, G, estribor, boteEstribor, banderas, eslora: L, manga } = construirMimosa({ velas: 'izadas', interior: true }), B = manga / 2; scene.add(ship);
 
   /* ---- sea ---- */
   // the ship stands still and the water runs by: about five knots, slowed as the swell is

@@ -64,7 +64,7 @@ export default function construir(c: Contexto): Sitio {
     const cara = { axis: 'z', at: s * W / 2, sign: s } as const;
     for (const x of [-7, -4.2, -1.4, 1.4, 4.2, 7]) place(capilla, ab({ w: 0.6, h: 2.0, kind: 'rect' }), cara, s * x, 1.3);
     for (const x of [x0, -5.6, -2.8, 0, 2.8, 5.6]) {
-      const p = outlined(new THREE.BoxGeometry(0.35, ALERO, 0.2), ladrilloB, linea); p.position.set(x, ALERO / 2, s * (W / 2 + 0.08)); capilla.add(p);
+      const p = outlined(new THREE.BoxGeometry(0.35, ALERO - 0.03, 0.2), ladrilloB, linea); p.position.set(x, (ALERO - 0.03) / 2, s * (W / 2 + 0.08)); capilla.add(p);
     }
   }
   { // the concrete apron in front and along the sides

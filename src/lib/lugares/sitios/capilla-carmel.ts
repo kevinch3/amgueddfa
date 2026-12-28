@@ -57,14 +57,14 @@ export default function construir(c: Contexto): Sitio {
   const tabla = (k: Cara, u: number, w: number, y0: number, h: number, mat: THREE.Material) => add(k === 'N' ? new THREE.BoxGeometry(w, h, 0.08).translate(u, y0 + h / 2, ZF - 0.07) : new THREE.BoxGeometry(0.08, h, w).translate((k === 'E' ? 1 : -1) * (W / 2 + 0.07), y0 + h / 2, u), mat, capilla, marcoL);
   const ventana = (k: Cara, u: number, w: number, y0: number, h: number, arco: boolean) => {
     tabla(k, u, w, y0, h, vidrio);
-    if (arco) capilla.add(polyline(Array.from({ length: 9 }, (_, i) => { const t = i / 8; return pt(k, u - w / 2 - 0.1 + (w + 0.2) * t, y0 + h + 0.08 + 0.22 * (1 - (2 * t - 1) ** 2)); }), marcoL)); // the low brick arch over it
+    if (arco) capilla.add(polyline(Array.from({ length: 9 }, (_, i) => { const t = i / 8; return pt(k, u - w / 2 - 0.1 + (w + 0.2) * t, y0 + h + 0.08 + 0.22 * (1 - (2 * t - 1) ** 2), 0.03); }), marcoL)); // the low brick arch over it, on the wall itself
     for (let i = 1; i < 4; i++) capilla.add(polyline([pt(k, u - w / 2 + (w * i) / 4, y0), pt(k, u - w / 2 + (w * i) / 4, y0 + h)], softLine)); // its iron grille
     for (let i = 1; i < 5; i++) capilla.add(polyline([pt(k, u - w / 2, y0 + (h * i) / 5), pt(k, u + w / 2, y0 + (h * i) / 5)], softLine));
   };
   const puerta = (k: Cara, u: number, w: number, h: number) => {
     tabla(k, u, w, 0.25, h, puertaM);
     for (let i = 1; i < 5; i++) capilla.add(polyline([pt(k, u - w / 2 + (w * i) / 5, 0.25), pt(k, u - w / 2 + (w * i) / 5, 0.25 + h)], marcoL)); // planks
-    capilla.add(polyline([pt(k, u - w / 2 - 0.15, 0.25 + h + 0.1), pt(k, u + w / 2 + 0.15, 0.25 + h + 0.1)], marcoL)); // the lintel
+    capilla.add(polyline([pt(k, u - w / 2 - 0.15, 0.25 + h + 0.1, 0.03), pt(k, u + w / 2 + 0.15, 0.25 + h + 0.1, 0.03)], marcoL)); // the lintel
     capilla.add(polyline([pt(k, u - w / 2 + 0.08, 1.25), pt(k, u - w / 2 + 0.2, 1.25)], inkLine)); // the latch
   };
   ventana('N', -2.9, 1.1, 1.35, 1.75, true); ventana('N', 2.9, 1.1, 1.35, 1.75, true); puerta('N', 0.3, 0.95, 2.1);

@@ -64,7 +64,7 @@ export default function construir(c: Contexto): Sitio {
   geo.computeVertexNormals();
   const suelo = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: 0xe9dec8, side: THREE.DoubleSide }));
   const barda = new THREE.Group(); // scenery only: clicks go through it to the tunnel
-  barda.add(suelo); world.add(barda);
+  barda.add(suelo); world.add(barda); c.papel.position.y = -1; // the lowest ground is at 0, the paper's own height
   for (let nivel = 5; nivel <= 40; nivel += 5) {
     const pts: THREE.Vector3[] = [];
     for (const [[ea, na], [eb, nb]] of curvas(T, nivel)) if (Math.abs(hs(ea, na) - nivel) < 0.6 && Math.abs(hs(eb, nb) - nivel) < 0.6) pts.push(V(ea, nivel + 0.25, -na), V(eb, nivel + 0.25, -nb));

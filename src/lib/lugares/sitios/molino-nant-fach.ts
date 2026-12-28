@@ -107,7 +107,7 @@ export default function construir(c: Contexto): Sitio {
     const cauce = (pts: [number, number][]) => { for (const d of [-0.5, 0.5]) world.add(polyline(pts.map(([x, z]) => V(x + d * 0.3, 0.05, z + d)), new THREE.LineBasicMaterial({ color: 0x7fa3ad }))); };
     cauce([[RX, RZ], [RX - 2, RZ + 5], [RX - 8, RZ + 11], [RX - 18, RZ + 16], [RX - 32, RZ + 19], [RX - 50, RZ + 26]]);
     cauce([[x1 + 15, RZ], [x1 + 24, RZ - 2], [x1 + 36, RZ - 8], [x1 + 52, RZ - 12], [x1 + 70, RZ - 20]]);
-    const DT = detalles(c), azul = { color: 0x7fa3ad, fuerza: 0.55, paso: 5 };
+    const DT = detalles(c), azul = { y: 0.08, color: 0x7fa3ad, fuerza: 0.55, paso: 5 };
     fluyen.push(DT.corriente(world, [[x1 + 70, RZ - 20], [x1 + 52, RZ - 12], [x1 + 36, RZ - 8], [x1 + 24, RZ - 2], [x1 + 15, RZ]], 0.7, azul)); // towards the flume
     fluyen.push(DT.corriente(world, [[RX, RZ], [RX - 2, RZ + 5], [RX - 8, RZ + 11], [RX - 18, RZ + 16], [RX - 32, RZ + 19], [RX - 50, RZ + 26]], 0.7, azul)); // and away downhill
     fluyen.push(DT.corriente(rueda, [[x1 + 15, RZ], [RX + 0.5, RZ]], 0.4, { y: RY + R + 0.56, paso: 3, largo: 0.5 })); // along the flume

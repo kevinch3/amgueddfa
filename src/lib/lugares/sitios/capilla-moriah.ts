@@ -74,7 +74,7 @@ export default function construir(c: Contexto): Sitio {
   anexo.position.set(A.xNE - A.W / 2, 0, A.z0 + A.L / 2); anexo.rotation.y = -Math.PI / 2; chapel.add(anexo);
   {
     nave(c, anexo, chapelLine, { largo: A.L, ancho: A.W, alero: A.eave, cumbrera: A.ridge, zocalo: A.base, muro: ladrillo, techo: chapa, zocaloMat: gris, vuelo: 0.1 });
-    add(ext(parapet(A.W, A.eave + 0.25, A.ridge + 0.4, 0.5), 0.3).rotateY(Math.PI / 2).translate(A.L / 2 - 0.3, 0, 0), gris, anexo); // the end wall, rendered, rising above the roof
+    add(ext(parapet(A.W, A.eave + 0.25, A.ridge + 0.4, 0.5), 0.34).rotateY(Math.PI / 2).translate(A.L / 2 - 0.3, 0, 0), gris, anexo); // the end wall, rendered, rising above the roof
     P.techo(anexo, chapelLine, { x0: -A.L / 2 - 2.2, x1: A.L / 2 - 0.4, ancho: A.W, alero: A.eave, cumbrera: A.ridge, vuelo: 0.2 }); // it runs on into the nave's roof
     for (const s of [1, -1] as const) P.piel(anexo, { axis: 'z', at: (s * A.W) / 2, sign: s }, [[-A.L / 2, A.base], [A.L / 2, A.base], [A.L / 2, A.eave], [-A.L / 2, A.eave]]);
   }

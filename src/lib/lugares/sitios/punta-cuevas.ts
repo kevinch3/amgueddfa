@@ -89,6 +89,7 @@ export default function construir(c: Contexto): Sitio {
   /* ---------- the ground behind the cliff: a grid cut along the cliff foot ---------- */
   const loma: THREE.Object3D[] = [];
   const barranca = new THREE.Group(), barrancaLine = c.linea();
+  let dibujado: (e: number, n: number) => number | null = () => null; // the height of the drawn ground, away from the cliff edge
   world.add(barranca);
   {
     const E0 = -24, N0 = -294, PASO = 3, NI = Math.floor((339 - E0) / PASO) + 1, NJ = Math.floor((63 - N0) / PASO) + 1;
@@ -100,6 +101,12 @@ export default function construir(c: Contexto): Sitio {
       else { const p = pie(e, n); e = p.e; n = p.n; y = p.h; } // an outside corner is pulled onto the cliff edge
       const [x, z] = L([e, n]); pos[k * 3] = x; pos[k * 3 + 1] = y; pos[k * 3 + 2] = z;
     }
+    dibujado = (e, n) => {
+      const u = (e - E0) / PASO, v = (n - N0) / PASO, i = Math.floor(u), j = Math.floor(v), a = j * NI + i, fu = u - i, fv = v - j;
+      if (i < 0 || j < 0 || i >= NI - 1 || j >= NJ - 1 || ![a, a + 1, a + NI, a + NI + 1].every((k) => dentro[k])) return null;
+      const [ya, yb, yd, ye] = [a, a + 1, a + NI, a + NI + 1].map((k) => pos[k * 3 + 1]); // the cell's two triangles meet along b-d
+      return fu + fv <= 1 ? ya + (yb - ya) * fu + (yd - ya) * fv : ye + (yd - ye) * (1 - fu) + (yb - ye) * (1 - fv);
+    };
     const idx: number[] = [];
     for (let j = 0; j < NJ - 1; j++) for (let i = 0; i < NI - 1; i++) {
       const a = j * NI + i, b = a + 1, d = a + NI, e = d + 1;
@@ -229,6 +236,7 @@ export default function construir(c: Contexto): Sitio {
       const e = -10 + azar() * 240, n = -110 + azar() * 165;
       if (!inside([e, n], TIERRA)) continue;
       const b = P(e, n), r = 0.4 + azar() * 0.5;
+      b.y = dibujado(e, n) ?? b.y; // on the ground as drawn: its 3 m grid cuts across the steps of the real one
       for (const a of [-0.7, 0, 0.7]) matas.push(b, b.clone().add(V(Math.sin(a) * r, r, 0)));
     }
     world.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(matas), new THREE.LineBasicMaterial({ color: 0x8d8a6c, transparent: true, opacity: 0.7 })));
@@ -328,10 +336,11 @@ export default function construir(c: Contexto): Sitio {
     const en = (g: THREE.BufferGeometry, m: THREE.Material, x: number, y: number, z: number, rz = 0, rx = 0) => { const o = outlined(g, m, tehLine, 30); o.position.set(b.x + x, b.y + y, b.z + z); o.rotation.z = rz; o.rotation.x = rx; tehuelche.add(o); return o; };
     const HC = 4.5; // the cairn of piled stones (height from a photo, approximate)
     en(new THREE.CylinderGeometry(0.95, 2.3, HC, 9, 4), roca, 0, HC / 2, 0);
+    const LADO = (2 * Math.PI) / 9; // the cairn has nine flat sides: a stone is drawn on them, not on the circle round them
+    const enMojon = (a: number, y: number) => { const g = (((Math.PI / 2 - a) % LADO) + LADO) % LADO, r = ((2.3 - (1.35 * y) / HC) * Math.cos(LADO / 2)) / Math.cos(g - LADO / 2) + 0.03; return V(b.x + r * Math.cos(a), b.y + y, b.z + r * Math.sin(a)); };
     for (let k = 0; k < 46; k++) { // its stones
-      const a = azar() * Math.PI * 2, f = azar(), r = 2.3 - 1.35 * f + 0.04, y = f * HC, w = 0.25 + azar() * 0.3, t = V(-Math.sin(a), 0, Math.cos(a));
-      const o = V(b.x + r * Math.cos(a), b.y + y, b.z + r * Math.sin(a));
-      tehuelche.add(polyline([o.clone().addScaledVector(t, -w), o.clone().addScaledVector(t, -w * 0.4).add(V(0, 0.22, 0)), o.clone().addScaledVector(t, w * 0.5).add(V(0, 0.2, 0)), o.clone().addScaledVector(t, w)], softLine));
+      const a = azar() * Math.PI * 2, f = azar(), y = f * HC, w = (0.25 + azar() * 0.3) / (2.3 - 1.35 * f);
+      tehuelche.add(polyline([[-1, 0], [-0.4, 0.22], [0.5, 0.2], [1, 0]].map(([u, dy]) => enMojon(a + u * w, Math.min(HC, y + dy))), softLine));
     }
     // the figure, about 3.2 m: standing, looking out to the gulf (north), a long bow in the left hand
     en(new THREE.CylinderGeometry(0.75, 0.9, 0.2, 8), bronce, 0, HC + 0.1, 0);

@@ -99,7 +99,7 @@ export default function construir(c: Contexto): Sitio {
       for (const sx of [-1, 1]) { addN(new THREE.BoxGeometry(0.22, EJE + 0.35, 0.22).translate(sx * 2.05, (EJE + 0.35) / 2, z)); addN(new THREE.BoxGeometry(0.16, EJE + 0.2, 0.16).rotateX(0.45).translate(sx * 2.05, (EJE + 0.1) / 2, z + 0.55)); } // a post and a brace on each bank
       // the timber trough: beside the wheel, under where the tins spill, from the top on along the side that comes down
       const yt = EJE + RN - 0.85;
-      addN(new THREE.BoxGeometry(0.6, 0.3, 3.4).translate(1.2, yt, z - 1.1)); addN(new THREE.BoxGeometry(0.44, 0.04, 3.2).translate(1.2, yt + 0.13, z - 1.1), noria, DT.mat(0xbcd5db));
+      addN(new THREE.BoxGeometry(0.6, 0.3, 3.4).translate(1.2, yt, z - 1.1)); addN(new THREE.BoxGeometry(0.44, 0.04, 3.2).translate(1.2, yt + 0.14, z - 1.1), noria, DT.mat(0xbcd5db));
       addN(new THREE.BoxGeometry(3.4, 0.22, 0.4).translate(3.0, yt - 0.22, z - 2.6)); // its spout over the bank, towards the plots
       for (const [x, zz] of [[1.2, z + 0.4], [1.2, z - 2.6], [4.5, z - 2.6]]) addN(new THREE.BoxGeometry(0.14, yt - 0.1, 0.14).translate(x, (yt - 0.1) / 2, zz));
       for (const dz of [-0.15, -0.5, -0.9]) noria.add(polyline([V(0.8, EJE + RN - 0.1 + dz * 0.25, z + dz), V(1.1, yt + 0.15, z + dz - 0.15)], aguaL)); // water falling from the tins into it

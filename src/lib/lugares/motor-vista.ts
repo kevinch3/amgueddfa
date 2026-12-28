@@ -6,6 +6,7 @@
  */
 import * as THREE from 'three';
 import { aves } from './aves';
+import { ballenas } from './ballenas';
 import { entorno } from './entorno';
 import { asentar } from './relieve';
 import { fundir } from './fundir';
@@ -83,6 +84,7 @@ export function montar(stage: HTMLElement, panel: HTMLElement, construir: Constr
   fundir(world, { objetos, vivos, fuera: [ctx.papel, ...(suelo ? [suelo] : [])] });
   amb?.sembrar(terreno?.h);
   const pajaros = amb && !quieto ? aves({ zona: sitio.ambiente!.zona, radio: 130, centro: [sitio.ambiente!.centro?.[0] ?? 0, sitio.vistas.frente.target.y, sitio.ambiente!.centro?.[1] ?? 0] }) : null, abre = performance.now(); if (pajaros) scene.add(pajaros.grupo);
+  const cetaceo = sitio.mar && !quieto ? ballenas({ agua: sitio.mar }) : null; if (cetaceo) scene.add(cetaceo.grupo);
   // shadows, off unless the visitor ticks the box; the choice is kept for the next place
   const verSombras = sombras(ctx, { suelo, vivos }), caja = stage.querySelector<HTMLInputElement>('[data-sombras]'), CLAVE = 'lugares:sombras';
   const guardadas = () => { try { return localStorage.getItem(CLAVE) === '1'; } catch { return false; } };
@@ -236,7 +238,7 @@ export function montar(stage: HTMLElement, panel: HTMLElement, construir: Constr
     }
     controls.update();
     sitio.animar?.();
-    if (!quieto) { const s = (performance.now() - abre) / 1000; amb?.mover(s); pajaros?.mover(s); }
+    if (!quieto) { const s = (performance.now() - abre) / 1000; amb?.mover(s); pajaros?.mover(s); cetaceo?.mover(s, camera); }
     volverBtn.hidden = !(selSq || selObj);
     const act = hoverSq ?? selSq, f = act?.fila, c = act?.col; // letters and numbers fade
     for (const [k, sp] of Object.entries(rotFila)) { const m = sp.material; m.opacity += ((k === f ? 0.5 : 0) - m.opacity) * 0.15; }

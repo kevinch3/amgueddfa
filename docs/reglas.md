@@ -270,6 +270,10 @@ says of each text that a program made it and nobody has checked it (`corregido`,
 links the original page; a person who checks one marks it `revisado`, and it is not touched again.
 Test: `tests/test_prensa_corregir_ocr.py`.
 
+Baner ac Amserau Cymru and Yr Herald Cymraeg (maintainer, 2026-12-28) come the same way, but their text
+is read from the article image by a vision model, since the Library's own reading of them is poor:
+that reading is the `original.txt`, and the image is the entry's `p01.png`.
+
 Machine text as it came is never printed (maintainer, 2026-12-09: it read as garbage). It stays in the file
 for search and for the checker, but the issue page, its `.md` twin and the year cards show only
 `transcrito`/`revisado` articles (`legibles()` in `src/lib/prensa.ts`); a page still waiting is

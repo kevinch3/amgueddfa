@@ -83,6 +83,7 @@
     "gaiman": "盖曼迷你艺术节",
     "juventud": "青年艺术节",
     "mimosa": "马德林港 Mimosa 艺术节",
+    "trelew": "特雷利乌竞赛聚会（Cwrdd Cystadleuol）",
     "trevelin": "特雷韦林艺术节",
     "otros": "其他艺术节",
     "mundo": "世界各地的艾斯特福德",
@@ -97,6 +98,7 @@
     "gaiman": "盖曼",
     "juventud": "青年",
     "mimosa": "Mimosa",
+    "trelew": "特雷利乌",
     "trevelin": "特雷韦林"
   },
   "festivales_cy": {
@@ -105,6 +107,7 @@
     "gaiman": "Minieisteddfod Gaiman",
     "juventud": "Eisteddfod yr Ieuenctid",
     "mimosa": "Eisteddfod Mimosa Porth Madryn",
+    "trelew": "Cwrdd Cystadleuol Trelew",
     "trevelin": "Eisteddfod Trevelin",
     "otros": "Eisteddfodau eraill",
     "mundo": "Eisteddfodau'r byd",
@@ -784,6 +787,10 @@
     "archivista-mimosa": {
       "nombre": "Mimosa 档案员",
       "descripcion": "为 Mimosa 艺术节所作的贡献已有 10 项通过审核。"
+    },
+    "archivista-trelew": {
+      "nombre": "特雷利乌档案员",
+      "descripcion": "特雷利乌竞赛聚会的 10 项已批准贡献。"
     },
     "archivista-trevelin": {
       "nombre": "特雷韦林档案员",

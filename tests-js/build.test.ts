@@ -45,7 +45,7 @@ const catalog = everything.filter((i) => !i.numero);
 // Where items sit once approved corrections (tags) apply, as the pages see them.
 const placed = applyTags(catalog, approved as any[]);
 const FESTIVALS: FestivalSlug[] = [...FESTIVAL_IDS];
-const festivalName: Record<FestivalSlug, string> = { chubut: 'Eisteddfod del Chubut', dolavon: 'Eisteddfod de Dolavon', gaiman: 'Minieisteddfod de Gaiman', juventud: 'Eisteddfod de la Juventud', mimosa: 'Eisteddfod Mimosa Porth Madryn', trevelin: 'Eisteddfod de Trevelin' };
+const festivalName: Record<FestivalSlug, string> = { chubut: 'Eisteddfod del Chubut', dolavon: 'Eisteddfod de Dolavon', gaiman: 'Minieisteddfod de Gaiman', juventud: 'Eisteddfod de la Juventud', mimosa: 'Eisteddfod Mimosa Porth Madryn', trelew: 'Cwrdd Cystadleuol de Trelew', trevelin: 'Eisteddfod de Trevelin' };
 /**
  * Where a page or file of the Eisteddfod archive is built since it moved under
  * /eisteddfod/ (#189): "chubut/1937/index.html" → "eisteddfod/chubut/1937/index.html",

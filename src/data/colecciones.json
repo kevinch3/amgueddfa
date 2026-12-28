@@ -179,6 +179,37 @@
       "abierta": "2026-11-13"
     },
     {
+      "id": "trelew",
+      "grupo": "eisteddfod",
+      "forma": "ediciones",
+      "familia": "otros",
+      "carpeta": "Cwrdd_Cystadleuol_Trelew",
+      "pais": "AR",
+      "region": "Chubut",
+      "idiomas": [
+        "es",
+        "cy"
+      ],
+      "desde": 1865,
+      "tipos": [
+        "programa",
+        "programa-del-dia",
+        "preliminares",
+        "bases",
+        "resultados",
+        "otros",
+        "video"
+      ],
+      "ganadores_publicos": true,
+      "texto_de_videos": false,
+      "derechos_por_defecto": {
+        "licencia": "titulares-originales",
+        "titular": "La asociación organizadora u otros"
+      },
+      "visibilidad_por_defecto": "publico",
+      "abierta": "2026-12-28"
+    },
+    {
       "id": "trevelin",
       "grupo": "eisteddfod",
       "forma": "ediciones",

@@ -83,6 +83,7 @@
     "gaiman": "Mini eisteddfod di Gaiman",
     "juventud": "Eisteddfod della Gioventù",
     "mimosa": "Eisteddfod Mimosa di Porth Madryn",
+    "trelew": "Cwrdd Cystadleuol di Trelew",
     "trevelin": "Eisteddfod di Trevelin",
     "otros": "Altri eisteddfodau",
     "mundo": "Eisteddfodau nel mondo",
@@ -97,6 +98,7 @@
     "gaiman": "Gaiman",
     "juventud": "Gioventù",
     "mimosa": "Mimosa",
+    "trelew": "Trelew",
     "trevelin": "Trevelin"
   },
   "festivales_cy": {
@@ -105,6 +107,7 @@
     "gaiman": "Minieisteddfod Gaiman",
     "juventud": "Eisteddfod yr Ieuenctid",
     "mimosa": "Eisteddfod Mimosa Porth Madryn",
+    "trelew": "Cwrdd Cystadleuol Trelew",
     "trevelin": "Eisteddfod Trevelin",
     "otros": "Eisteddfodau eraill",
     "mundo": "Eisteddfodau'r byd",
@@ -784,6 +787,10 @@
     "archivista-mimosa": {
       "nombre": "Archivista della Mimosa",
       "descripcion": "10 contributi approvati dell'Eisteddfod Mimosa."
+    },
+    "archivista-trelew": {
+      "nombre": "Archivista di Trelew",
+      "descripcion": "10 contributi approvati del Cwrdd Cystadleuol di Trelew."
     },
     "archivista-trevelin": {
       "nombre": "Archivista di Trevelin",

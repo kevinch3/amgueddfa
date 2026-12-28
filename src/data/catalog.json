@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T20:14:39+00:00",
+ "generated": "2026-12-28T21:16:00+00:00",
  "items": [
   {
    "id": "84b01d326cbc",
@@ -83731,6 +83731,111 @@
    "table": null,
    "numero": "2019-10-21",
    "cabecera": "Chubut Cultural"
+  },
+  {
+   "id": "78faac53ed70",
+   "coleccion": "trelew",
+   "fecha": {
+    "year": 1959,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "otros",
+   "title": "Jornada 1959-10 p7 reverdecieron los laureles de san david",
+   "formato": "image",
+   "src_path": "Cwrdd_Cystadleuol_Trelew/1959/Prensa/Jornada_1959-10_p7_reverdecieron_los_laureles_de_san_david.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-28",
+   "note_public": "Jornada: «Reverdecieron los laureles de San David».",
+   "rights": "© Jornada, 1959; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "78faac53ed70/thumb.webp",
+   "page_paths": [
+    "78faac53ed70/p01.webp"
+   ],
+   "page_size": [
+    540,
+    450
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "cd3fbe40ffa9",
+   "coleccion": "trelew",
+   "fecha": {
+    "year": 1959,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "programa",
+   "title": "Cwrdd Cystadleuol Trelew 1959-10-24 rhaglen",
+   "formato": "image",
+   "src_path": "Cwrdd_Cystadleuol_Trelew/1959/Programa/Cwrdd_Cystadleuol_Trelew_1959-10-24_rhaglen.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-28",
+   "note_public": "«Cwrdd Cystadleuol Trelew. — Hydref 24, 1959»: lista de competencias con sus premios.",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "cd3fbe40ffa9/thumb.webp",
+   "page_paths": [
+    "cd3fbe40ffa9/p01.webp"
+   ],
+   "page_size": [
+    885,
+    1110
+   ],
+   "text_excerpt": null,
+   "table": null
+  },
+  {
+   "id": "9681e5cd6ee6",
+   "coleccion": "trelew",
+   "fecha": {
+    "year": 1959,
+    "inferred": false,
+    "undated": false
+   },
+   "tipo": "resultados",
+   "title": "Cwrdd Cystadleuol Trelew 1959 informe y ganadores",
+   "formato": "image",
+   "src_path": "Cwrdd_Cystadleuol_Trelew/1959/Resultados/Cwrdd_Cystadleuol_Trelew_1959_informe_y_ganadores.jpg",
+   "alt_paths": [],
+   "source_url": null,
+   "source_label": "Copia en papel facilitada por Meirion Griffiths, Archivo Personal",
+   "retrieved": "2026-12-28",
+   "note_public": "",
+   "rights": "© sus autores o propietarios; copia facilitada por Meirion Griffiths, Archivo Personal",
+   "restricted": true,
+   "visibilidad": "solo_ficha",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "9681e5cd6ee6/thumb.webp",
+   "page_paths": [
+    "9681e5cd6ee6/p01.webp"
+   ],
+   "page_size": [
+    685,
+    700
+   ],
+   "text_excerpt": null,
+   "table": null
   },
   {
    "id": "cbb6d76715a6",

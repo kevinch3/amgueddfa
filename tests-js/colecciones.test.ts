@@ -68,8 +68,8 @@ describe('collection list', () => {
 
   it('the coleccion lists of the site and the scripts all come from it', () => {
     expect(FESTIVALS).toEqual(FESTIVAL_IDS);
-    expect(FESTIVAL_IDS).toEqual(['chubut', 'dolavon', 'gaiman', 'juventud', 'mimosa', 'trevelin']);
-    expect([...PUBLIC_WINNERS]).toEqual(['chubut', 'trevelin']);
+    expect(FESTIVAL_IDS).toEqual(['chubut', 'dolavon', 'gaiman', 'juventud', 'mimosa', 'trelew', 'trevelin']);
+    expect([...PUBLIC_WINNERS]).toEqual(['chubut', 'trelew', 'trevelin']);
     expect(WINNERS_EXPORT).toEqual([...PUBLIC_WINNERS]);
     expect([...EDITABLE_FESTIVALS]).toEqual([...VIDEO_TEXT_FESTIVALS]);
     for (const f of FESTIVAL_IDS) expect(EISTEDDFOD_SEGMENTS.has(f), f).toBe(true);

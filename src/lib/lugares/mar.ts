@@ -16,7 +16,11 @@ export interface OpcionesMar {
   /** How fast the scene's ship moves towards +x, metres a second: the water runs the other way. */
   avance?: number;
   /** Water that is not a disc (a bay): its own flat shape, already in place, and where a point is wet. The swell is then only drawn, not raised. */
-  forma?: { geo: THREE.BufferGeometry; y: number; moja: (x: number, z: number) => boolean; centro: [number, number] };
+  forma?: {
+    geo: THREE.BufferGeometry; y: number; moja: (x: number, z: number) => boolean; centro: [number, number];
+    /** The waterline (x, z): a band of foam is drawn along it, on the wet side, that comes and goes over about 7 s. */
+    orilla?: [number, number][];
+  };
   /** The hull that parts the water: draws its foam and wake. */
   casco?: { eslora: number; manga: number };
 }
@@ -24,6 +28,26 @@ export interface OpcionesMar {
 export interface Mar { grupo: THREE.Group; mover: (t: number) => void }
 
 let semilla = 11;
+
+/**
+ * A bay's water as a grid of `lado`-metre cells, so that the swell can raise it: every cell with a wet corner or a wet
+ * middle is kept (each corner tested once). Cells that spill onto the land stay under the shore's own layers (the water stays below them). A grid
+ * costs a few milliseconds; cutting the bay's own triangles finer cost about a hundred.
+ */
+export function mallaDeBahia(geo: THREE.BufferGeometry, lado: number, moja: (x: number, z: number) => boolean): THREE.BufferGeometry {
+  geo.computeBoundingBox(); const { min, max } = geo.boundingBox!;
+  const ni = Math.ceil((max.x - min.x) / lado), nj = Math.ceil((max.z - min.z) / lado), pos: number[] = [], ix: number[] = [], id = new Map<number, number>();
+  const vertice = (i: number, j: number) => { const k = j * (ni + 1) + i; let v = id.get(k); if (v === undefined) { v = pos.length / 3; id.set(k, v); pos.push(min.x + i * lado, 0, min.z + j * lado); } return v; };
+  const esquina = new Uint8Array((ni + 1) * (nj + 1)); // each corner is tested once: 1 dry, 2 wet
+  const mojada = (i: number, j: number) => { const k = j * (ni + 1) + i; if (!esquina[k]) esquina[k] = moja(min.x + i * lado, min.z + j * lado) ? 2 : 1; return esquina[k] === 2; };
+  for (let j = 0; j < nj; j++) for (let i = 0; i < ni; i++) {
+    if (!(mojada(i, j) || mojada(i + 1, j) || mojada(i, j + 1) || mojada(i + 1, j + 1) || moja(min.x + (i + 0.5) * lado, min.z + (j + 0.5) * lado))) continue;
+    const a = vertice(i, j), b = vertice(i + 1, j), c = vertice(i, j + 1), d = vertice(i + 1, j + 1);
+    ix.push(a, c, b, b, c, d);
+  }
+  const g = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(ix);
+  return g;
+}
 const azar = () => (semilla = (semilla * 16807) % 2147483647) / 2147483647;
 
 export function mar({ olas = ALTA_MAR, radio = 420, tintas = [0x97b8ba, 0xa9c6c6, 0xc3d9d6], trazo = 0x7aa0a3, cielo = 0xe9eee9, avance = 0, casco, forma }: OpcionesMar = {}): Mar {
@@ -45,8 +69,8 @@ export function mar({ olas = ALTA_MAR, radio = 420, tintas = [0x97b8ba, 0xa9c6c6
   for (let i = 1; i < anillos; i++) for (let j = 0; j < gajos; j++) ix.push(id(i, j), id(i, j + 1), id(i + 1, j), id(i, j + 1), id(i + 1, j + 1), id(i + 1, j));
   const geo = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(ix);
   const [hondo, medio, cresta] = tintas.map((c) => ({ value: new THREE.Color(c) }));
-  poner(new THREE.Mesh(forma?.geo ?? geo, pintura({ hondo, medio, cresta },
-    `varying float k; varying vec2 q; void main(){ vec3 p = position; q = p.xz; k = ${forma ? '0.0' : 'lejos(p.xz)'}; p.y += ${forma ? forma.y.toFixed(3) : 'ola(p.xz) * (1.0 - k)'}; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); }`,
+  poner(new THREE.Mesh(forma ? mallaDeBahia(forma.geo, 12, forma.moja) : geo, pintura({ hondo, medio, cresta },
+    `varying float k; varying vec2 q; void main(){ vec3 p = position; q = p.xz; k = ${forma ? '0.0' : 'lejos(p.xz)'}; p.y += ${forma ? `${forma.y.toFixed(3)} + ola(p.xz)` : 'ola(p.xz) * (1.0 - k)'}; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); }`,
     // four flat tints with a soft edge, like washes of ink
     `uniform vec3 hondo, medio, cresta, cielo; varying float k; varying vec2 q; void main(){ float cerca = clamp(1.6 - length(fwidth(q)) * ${(11 / Math.min(...olas.map((o) => o.largo))).toFixed(3)}, 0.0, 1.0), v = clamp(cerca * ola(q${forma ? ' + 2.6 * sin(q.yx * 0.17 + 1.3) + 5.0 * sin(q.yx * 0.043)' : ''}) / ${tope.toFixed(3)} * 0.5 + 0.5, 0.0, 1.0) * 4.0, e = floor(v) + smoothstep(0.75, 1.0, fract(v)); v = e / 4.0;
       vec3 c = v < 0.5 ? mix(hondo, medio, v * 2.0) : mix(medio, cresta, v * 2.0 - 1.0); gl_FragColor = vec4(mix(c, cielo, k * 0.85), 1.0);\n#include <colorspace_fragment>
@@ -59,11 +83,31 @@ export function mar({ olas = ALTA_MAR, radio = 420, tintas = [0x97b8ba, 0xa9c6c6
     if (forma && !(forma.moja(ox + x - w, oz + z) && forma.moja(ox + x + w, oz + z))) continue;
     for (const [dx, dz] of [[-w, 0], [0, q], [0, q], [w, 0]]) { c0.push(ox + x, 0, oz + z); d0.push(dx, dz); }
   }
-  const correr = !avance ? 'position.x' : `mod(position.x - ${avance.toFixed(3)} * t + ${R.toFixed(1)}, ${(2 * R).toFixed(1)}) - ${R.toFixed(1)}`;
+  // in a bay the strokes sway a little to and fro, each on its own beat
+  const correr = !avance ? (forma ? 'position.x + 1.2 * sin(0.25 * t + position.z * 0.05 + position.x * 0.031)' : 'position.x') : `mod(position.x - ${avance.toFixed(3)} * t + ${R.toFixed(1)}, ${(2 * R).toFixed(1)}) - ${R.toFixed(1)}`;
   const gt = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(c0, 3)).setAttribute('d', new THREE.Float32BufferAttribute(d0, 2));
   poner(new THREE.LineSegments(gt, pintura({ tinta: { value: new THREE.Color(trazo) } },
-    `attribute vec2 d; varying float a; void main(){ vec2 c = vec2(${correr}, position.z), p = c + d; a = 1.0 - smoothstep(${(R * 0.55).toFixed(1)}, ${R.toFixed(1)}, length(c - vec2(${ox.toFixed(1)}, ${oz.toFixed(1)}))); gl_Position = projectionMatrix * modelViewMatrix * vec4(p.x, ${forma ? (forma.y + 0.02).toFixed(3) : 'ola(p) * (1.0 - lejos(p)) + 0.04'}, p.y, 1.0); }`,
+    `attribute vec2 d; varying float a; void main(){ vec2 c = vec2(${correr}, position.z), p = c + d; a = 1.0 - smoothstep(${(R * 0.55).toFixed(1)}, ${R.toFixed(1)}, length(c - vec2(${ox.toFixed(1)}, ${oz.toFixed(1)}))); gl_Position = projectionMatrix * modelViewMatrix * vec4(p.x, ${forma ? `${(forma.y + 0.02).toFixed(3)} + ola(p)` : 'ola(p) * (1.0 - lejos(p)) + 0.04'}, p.y, 1.0); }`,
     'uniform vec3 tinta; varying float a; void main(){ gl_FragColor = vec4(tinta, a * 0.9);\n#include <colorspace_fragment>\n }', { transparent: true, depthWrite: false })));
+
+  /* ---- a bay's foam: a band along the waterline, on the wet side, that comes and goes ---- */
+  if (forma?.orilla && forma.orilla.length > 1) {
+    const o = forma.orilla, pos: number[] = [], borde: number[] = [], ix: number[] = [];
+    let s = 0;
+    for (let i = 0; i < o.length; i++) {
+      const [ax, az] = o[Math.max(0, i - 1)], [bx, bz] = o[Math.min(o.length - 1, i + 1)], l = Math.hypot(bx - ax, bz - az) || 1;
+      let nx = -(bz - az) / l, nz = (bx - ax) / l; const [x, z] = o[i];
+      if (!forma.moja(x + nx * 3, z + nz * 3)) { nx = -nx; nz = -nz; } // the band lies on the water
+      if (i) s += Math.hypot(x - o[i - 1][0], z - o[i - 1][1]);
+      pos.push(x + nx * 0.4, s, z + nz * 0.4, x + nx * 2.4, s, z + nz * 2.4); borde.push(1, 0);
+      if (i) { const b = 2 * i; ix.push(b - 2, b - 1, b, b - 1, b + 1, b); }
+    }
+    const g = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)).setAttribute('borde', new THREE.Float32BufferAttribute(borde, 1)); g.setIndex(ix);
+    // y carries the distance along the shore, so that the foam swells in a slow run along it; the outer edge fades
+    poner(new THREE.Mesh(g, pintura({},
+      `attribute float borde; varying float a; void main(){ a = (0.35 + 0.65 * (0.5 + 0.5 * sin(0.9 * t - position.y * 0.035))) * 0.95 * borde; gl_Position = projectionMatrix * modelViewMatrix * vec4(position.x, ${(forma.y + 0.1).toFixed(3)}, position.z, 1.0); }`,
+      'varying float a; void main(){ gl_FragColor = vec4(vec3(0.97, 0.985, 0.98), a);\n#include <colorspace_fragment>\n }', { transparent: true, depthWrite: false, side: THREE.DoubleSide })));
+  }
 
   /* ---- foam: patches born along the hull that spread, shrink and are left behind ---- */
   if (casco && avance > 0) {

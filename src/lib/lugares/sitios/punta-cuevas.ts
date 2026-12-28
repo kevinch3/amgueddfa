@@ -80,7 +80,7 @@ export default function construir(c: Contexto): Sitio {
   };
   const MAR: EN[] = [...costa, [-400, -295.3], [-400, 420], [420, 420], [420, -8.6]]; // the sea, tinted, with the short swell of the gulf
   const agua = mar({ olas: AGUA_MANSA, tintas: [0xcfdcde, 0xd9e3e4, 0xe3eaea], trazo: 0xa9bfc3, forma: {
-    geo: new THREE.ShapeGeometry(new THREE.Shape(MAR.map(L).map(([x, z]) => new THREE.Vector2(x, -z)))).rotateX(-Math.PI / 2), y: 0.1, moja: (x, z) => inside(aEN(0, [-80, -25])([x, z]), MAR), centro: L([80, 90]) } });
+    geo: new THREE.ShapeGeometry(new THREE.Shape(MAR.map(L).map(([x, z]) => new THREE.Vector2(x, -z)))).rotateX(-Math.PI / 2), y: 0.1, moja: (x, z) => inside(aEN(0, [-80, -25])([x, z]), MAR), centro: L([80, 90]), orilla: costa.map(L) } });
   world.add(agua.grupo);
   plano([...costa, [342, -300], [342, -8.6]], 0xdfe0d2, 0.19); // the shelf the tide uncovers (restinga)
   plano([[-0.5, -77], [0.7, -98.1], [0.7, -121.8], [-0.4, -158.2], [0.1, -201], [3.7, -227.4], [-1.4, -235.8], [-6.2, -248.4], [-10.1, -276.3], [-11.3, -295.3], [-27.3, -295.3], [-26.4, -272.6], [-24.5, -233], [-18.3, -212.1], [-15.3, -193.4], [-15.3, -166.9], [-18.3, -133.8], [-20.5, -97.6], [-20.5, -84.4]], 0xece3cd, 0.27); // the beach of bahía Galeses

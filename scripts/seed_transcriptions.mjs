@@ -61,9 +61,19 @@ async function main() {
   }
   const { createClient } = await import('@supabase/supabase-js');
   const client = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
-  const { data, error } = await client.from('transcriptions').upsert(rows, { onConflict: 'id', ignoreDuplicates: true }).select('id');
-  if (error) throw new Error(`seed: ${error.message}`);
-  console.log(`seed: ${data.length} inserted, ${rows.length - data.length} already there`);
+  // Send only documents not yet in the table: the winners trigger runs before ON CONFLICT,
+  // so a stored row whose item left the catalog (collection unknown here) would fail it.
+  const { data: had, error: e1 } = await client.from('transcriptions').select('id').in('id', rows.map((r) => r.id));
+  if (e1) throw new Error(`seed: ${e1.message}`);
+  const stored = new Set(had.map((r) => r.id));
+  const fresh = rows.filter((r) => !stored.has(r.id));
+  let inserted = 0;
+  if (fresh.length) {
+    const { data, error } = await client.from('transcriptions').upsert(fresh, { onConflict: 'id', ignoreDuplicates: true }).select('id');
+    if (error) throw new Error(`seed: ${error.message}`);
+    inserted = data.length;
+  }
+  console.log(`seed: ${inserted} inserted, ${rows.length - inserted} already there`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

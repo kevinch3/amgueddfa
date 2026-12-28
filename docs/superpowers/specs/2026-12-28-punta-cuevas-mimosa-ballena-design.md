@@ -62,7 +62,10 @@ nobody here could correct it (already ruled out for `/barcos/`). (c) **Chosen**:
 'aferradas', tinta })`), used by `/barcos/` and Punta Cuevas alike. `/barcos/` must look exactly as before.
 
 **Off until known.** (a) Comment the code out: it stops being type-checked and tested, and rots. (b) **Chosen**: one
-constant in the scene, `FONDEO_MIMOSA: EN | null = null`, with a comment pointing at #475. While it is `null`, nothing of
+constant in the scene, `FONDEO_MIMOSA: { fondeo: EN; desembarco: EN } | null = null`, with a comment pointing at
+#475: where she anchored and where the boats came ashore, both unknown (the first search, 2026-12-28, found the anchorage
+only in words, «the farthest corner of the bay», «the south-western corner», and one account puts the landing near a
+pond behind the town's later railway station, not by the caves). While it is `null`, nothing of
 the ship, the boats, the distance line or the bigger sea and camera limits is built. A unit test builds the ship's
 part with a test point, so the code stays working. Switching on = setting the point and adding its source.
 
@@ -76,6 +79,9 @@ Timing and choice of spot are pure functions, tested; the drawing is a few meshe
 swell would not be seen), and add the shoreline foam as a band that pulses in the same shader.
 
 ## Decided
+
+- The boats' landing point is a parameter too, not fixed at the caves: no source found names the caves as where the
+  boats came ashore (#475, first search).
 
 - Anchoring placeholder, for the code and the tests only: about 800 m north-west of the point (proposal, option B).
   It is never shown while `FONDEO_MIMOSA` is `null`.

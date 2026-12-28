@@ -10,7 +10,8 @@
 import * as THREE from 'three';
 import { AGUA_MANSA } from '../olas';
 import { mar } from '../mar';
-import { aEN, marco, desdeArriba, sur, inside, alturaEn, rng } from '../geo';
+import { aEN, marco, desdeArriba, sur, inside, alturaEn, rng, distanciaA } from '../geo';
+import type { AguaDeBallenas } from '../ballenas';
 import { dibujarGales } from '../bandera-gales';
 import type { Contexto } from '../motor-escena';
 import type { Sitio } from '../tipos';
@@ -49,6 +50,21 @@ function pie(e: number, n: number) {
 }
 const suave = (t: number) => { const u = Math.min(1, Math.max(0, t)); return u * u * (3 - 2 * u); };
 /** Ground height: the shore outside the cliff foot; inside, the cliff top rising to the open heights over 35 m. */
+// OSM coastline: land on the left of the line's direction
+const costa: EN[] = [[298.2, -8.6], [287.2, 1.2], [266.4, 12.8], [249.0, 15.9], [236.9, 14.9], [227.3, 18.3], [218.4, 17.0], [213.7, 26.7], [205.0, 29.5], [178.9, 32.0], [161.5, 44.9], [149.0, 44.5], [139.0, 46.5], [140.0, 51.9], [136.3, 55.7], [116.3, 53.3], [104.4, 53.8], [87.7, 49.5], [82.6, 52.0], [74.2, 49.9], [73.7, 57.4], [66.8, 57.3], [63.4, 49.9], [58.0, 53.5], [50.2, 53.3], [44.8, 48.8], [40.4, 49.7], [37.5, 56.6], [28.1, 49.2], [21.9, 41.5], [13.2, 38.0], [10.3, 45.6], [7.1, 42.2], [-2.8, 44.4], [-8.2, 57.5], [-13.9, 54.3], [-16.8, 48.9], [-11.7, 19.5], [-3.4, -11.0], [-2.3, -21.5], [-6.5, -43.4], [-18.5, -71.5], [-20.5, -97.6], [-18.3, -133.8], [-15.3, -166.9], [-15.3, -193.4], [-18.3, -212.1], [-24.5, -233.0], [-26.4, -272.6], [-27.3, -295.3]];
+const MAR: EN[] = [...costa, [-400, -295.3], [-400, 420], [420, 420], [420, -8.6]]; // the sea, tinted, with the short swell of the gulf
+
+/** The gulf for the whale (ballenas.ts), in the scene's x and z: wet inside the sea's outline, and metres to the waterline. */
+export function aguaPuntaCuevas(): AguaDeBallenas {
+  const L = marco(0, [-80, -25]), aqui = aEN(0, [-80, -25]), esquinas = MAR.map(L);
+  return {
+    moja: (x, z) => inside(aqui([x, z]), MAR),
+    orilla: (x, z) => distanciaA(aqui([x, z]), costa),
+    y: 0.1,
+    caja: [[Math.min(...esquinas.map((p) => p[0])), Math.max(...esquinas.map((p) => p[0]))], [Math.min(...esquinas.map((p) => p[1])), Math.max(...esquinas.map((p) => p[1]))]],
+  };
+}
+
 export function alturaPuntaCuevas(e: number, n: number): number {
   if (!inside([e, n], TIERRA)) return ORILLA;
   const p = pie(e, n);
@@ -72,13 +88,10 @@ export default function construir(c: Contexto): Sitio {
   ]);
 
   /* ---------- the sea, the rock shelf and the beach ---------- */
-  // OSM coastline: land on the left of the line's direction
-  const costa: EN[] = [[298.2, -8.6], [287.2, 1.2], [266.4, 12.8], [249.0, 15.9], [236.9, 14.9], [227.3, 18.3], [218.4, 17.0], [213.7, 26.7], [205.0, 29.5], [178.9, 32.0], [161.5, 44.9], [149.0, 44.5], [139.0, 46.5], [140.0, 51.9], [136.3, 55.7], [116.3, 53.3], [104.4, 53.8], [87.7, 49.5], [82.6, 52.0], [74.2, 49.9], [73.7, 57.4], [66.8, 57.3], [63.4, 49.9], [58.0, 53.5], [50.2, 53.3], [44.8, 48.8], [40.4, 49.7], [37.5, 56.6], [28.1, 49.2], [21.9, 41.5], [13.2, 38.0], [10.3, 45.6], [7.1, 42.2], [-2.8, 44.4], [-8.2, 57.5], [-13.9, 54.3], [-16.8, 48.9], [-11.7, 19.5], [-3.4, -11.0], [-2.3, -21.5], [-6.5, -43.4], [-18.5, -71.5], [-20.5, -97.6], [-18.3, -133.8], [-15.3, -166.9], [-15.3, -193.4], [-18.3, -212.1], [-24.5, -233.0], [-26.4, -272.6], [-27.3, -295.3]];
   const plano = (en: EN[], color: number, y: number) => {
     const geo = new THREE.ShapeGeometry(new THREE.Shape(en.map(L).map(([x, z]) => new THREE.Vector2(x, -z)))).rotateX(-Math.PI / 2);
     const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color })); m.position.y = y; world.add(m); return m; // each layer at its own height, well apart: layers a few millimetres apart flicker from far away
   };
-  const MAR: EN[] = [...costa, [-400, -295.3], [-400, 420], [420, 420], [420, -8.6]]; // the sea, tinted, with the short swell of the gulf
   const agua = mar({ olas: AGUA_MANSA, tintas: [0xcfdcde, 0xd9e3e4, 0xe3eaea], trazo: 0xa9bfc3, forma: {
     geo: new THREE.ShapeGeometry(new THREE.Shape(MAR.map(L).map(([x, z]) => new THREE.Vector2(x, -z)))).rotateX(-Math.PI / 2), y: 0.1, moja: (x, z) => inside(aEN(0, [-80, -25])([x, z]), MAR), centro: L([80, 90]), orilla: costa.map(L) } });
   world.add(agua.grupo);
@@ -462,7 +475,7 @@ export default function construir(c: Contexto): Sitio {
 
   const yM = Y(93, 18);
   return {
-    eje: 0, ambiente: { zona: 'costa', centro: L([110, -45]), radio: 125, suelos: loma, altura: (x, z) => { const [e, n] = aEN(0, [-80, -25])([x, z]); return inside([e, n], TIERRA) && pie(e, n).d > 2.5 ? Y(e, n) : null; } },
+    eje: 0, mar: aguaPuntaCuevas(), ambiente: { zona: 'costa', centro: L([110, -45]), radio: 125, suelos: loma, altura: (x, z) => { const [e, n] = aEN(0, [-80, -25])([x, z]); return inside([e, n], TIERRA) && pie(e, n).d > 2.5 ? Y(e, n) : null; } },
     toca: 'Tocá la barranca, las cuevas, el museo, el Indio o un monumento.',
     vistas: {
       frente: { target: pt(88, 30, 6), pos: pt(60, 135, 16) },

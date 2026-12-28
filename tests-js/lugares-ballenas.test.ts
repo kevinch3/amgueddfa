@@ -24,11 +24,19 @@ describe('elegirLugar', () => {
       expect(Math.hypot(x - barco[0], z - barco[1])).toBeGreaterThanOrEqual(LEJOS_BARCO);
     }
   });
+  it('draws its candidates from the sampler when it has one (points in the camera\'s frame)', () => {
+    const p = elegirLugar(rng(5), mar(), siempre, 60, () => [123, -456]);
+    expect(p).toEqual([123, -456]);
+  });
   it('gives up when the camera sees none of the water', () => {
     expect(elegirLugar(rng(3), mar(), () => false)).toBeNull();
   });
+  it('lets a whale come as close as right whales do off Puerto Madryn: 40 m out is far enough', () => {
+    const cerca: AguaDeBallenas = { ...mar(), moja: (_x, z) => z < 0 && z > -40, caja: [[-2000, 2000], [-40, 0]] };
+    expect(elegirLugar(rng(3), cerca, siempre)).not.toBeNull();
+  });
   it('gives up on water that is never far enough from the shore', () => {
-    const estrecho: AguaDeBallenas = { ...mar(), moja: (_x, z) => z < 0 && z > -100, caja: [[-2000, 2000], [-100, 0]] };
+    const estrecho: AguaDeBallenas = { ...mar(), moja: (_x, z) => z < 0 && z > -25, caja: [[-2000, 2000], [-25, 0]] };
     expect(elegirLugar(rng(3), estrecho, siempre)).toBeNull();
   });
 });
@@ -68,5 +76,19 @@ describe('ballenas over a long afternoon', () => {
       expect(hueco).toBeGreaterThanOrEqual(ESPERA_BALLENA[0] + DURA + HUELLA - 0.5);
       expect(hueco).toBeLessThanOrEqual(ESPERA_BALLENA[1] + DURA + HUELLA + SOPLO_ANTES + 0.5);
     }
+  });
+});
+
+describe('the water of Punta Cuevas', () => {
+  it('is the gulf, not the land, and knows how far the shore is', async () => {
+    const { aguaPuntaCuevas } = await import('../src/lib/lugares/sitios/punta-cuevas');
+    const { marco } = await import('../src/lib/lugares/geo');
+    const L = marco(0, [-80, -25]), agua = aguaPuntaCuevas();
+    const lejos = L([0, 400]), museo = L([11, -86]), playa = L([-70, -150]);
+    expect(agua.moja(...lejos)).toBe(true);
+    expect(agua.orilla(...lejos)).toBeGreaterThan(300);
+    expect(agua.moja(...museo)).toBe(false);
+    expect(agua.moja(...playa)).toBe(true);
+    expect(agua.orilla(...playa)).toBeLessThan(60);
   });
 });

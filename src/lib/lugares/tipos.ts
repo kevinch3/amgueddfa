@@ -6,6 +6,7 @@
 import type { Ambiente } from './entorno';
 import type { Punto } from './geo';
 import type { Sol } from './sol';
+import type { AguaDeBallenas } from './ballenas';
 
 export interface Vec3Like { x: number; y: number; z: number }
 
@@ -92,6 +93,8 @@ export interface Sitio {
   eje?: number;
   /** Grass, shrubs, trees and native birds of its zone, around what the scene draws (entorno.ts, aves.ts). */
   ambiente?: Ambiente;
+  /** Water a whale may surface in (ballenas.ts): only places with open sea. */
+  mar?: AguaDeBallenas;
   /** Called once a frame (the Moriah flags turn to face the camera). */
   animar?: () => void;
   /** The groups `animar` turns or moves: the engine joins everything else by material (fundir.ts) and must leave these whole. */

@@ -60,7 +60,7 @@ export function fondeo({ fondeo: F, desembarco: D, y, quieto, lado = 1 }: { fond
 
   const distancia = Math.hypot(D[0] - F[0], D[1] - F[1]), hacia: XZ = [(D[0] - F[0]) / distancia, (D[1] - F[1]) / distancia];
   const costado: XZ = [F[0] + hacia[0] * 6, F[1] + hacia[1] * 6]; // the boats leave from her side facing the beach
-  const botes = [bote(), bote()]; for (const b of botes) grupo.add(b);
+  const botes = [bote(), bote()]; for (const b of botes) { b.visible = !quieto; grupo.add(b); } // still boats would read as a fact: with less motion, none
   const anillo = new THREE.Mesh(new THREE.RingGeometry(2.2, 2.8, 32).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false }));
   anillo.position.set(D[0], y + 0.12, D[1]); grupo.add(anillo);
 

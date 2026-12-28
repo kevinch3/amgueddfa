@@ -60,23 +60,28 @@ const costa: EN[] = [[298.2, -8.6], [287.2, 1.2], [266.4, 12.8], [249.0, 15.9], 
  * show the ship, her boats and the distance; while null nothing of it is built. Metres east and north in this place's frame.
  */
 export const FONDEO_MIMOSA: { fondeo: EN; desembarco: EN; fuente: string } | null = null;
-/** How far the sea reaches: 420 m, or about 1,300 m when the ship is out there. */
-const LEJOS = FONDEO_MIMOSA ? 1300 : 420;
+/** How far the sea reaches: 420 m, or well past the ship when she is out there (at least 1,300 m). */
+const LEJOS = FONDEO_MIMOSA ? Math.max(1300, 1.5 * Math.hypot(...FONDEO_MIMOSA.fondeo)) : 420;
 const MAR: EN[] = [...costa, [-LEJOS, -295.3], [-LEJOS, LEJOS], [LEJOS, LEJOS], [LEJOS, -8.6]]; // the sea, tinted, with the short swell of the gulf
 
 /** The gulf for the whale (ballenas.ts), in the scene's x and z: wet inside the sea's outline, and metres to the waterline. */
 /** Conjunto with the ship in it: from the side of the line point–ship nearer the usual Conjunto, so both are in frame. */
-function encuadrar(f: Fondeo, punta: THREE.Vector3, antes: THREE.Vector3) {
+export function encuadrar(f: Fondeo, punta: THREE.Vector3, antes: THREE.Vector3) {
   const b = f.barco.ship.position, mitad = punta.clone().lerp(b, 0.5), lejos = punta.distanceTo(b);
   const lado = new THREE.Vector3(-(b.z - punta.z), 0, b.x - punta.x).normalize();
   if (lado.dot(antes.clone().sub(mitad)) < 0) lado.negate();
   return { target: mitad, pos: mitad.clone().addScaledVector(lado, lejos * 1.3).setY(lejos * 0.6) }; // a 30° lens: the whole line fits a wide screen at 1.3 times its length; a phone pans
 }
 /** The target may wander over the point and out to the ship. */
-function alcance(f: Fondeo): { x: [number, number]; z: [number, number]; y: [number, number] } {
+export function alcance(f: Fondeo): { x: [number, number]; z: [number, number]; y: [number, number] } {
   const b = f.barco.ship.position;
   return { x: [Math.min(-150, b.x - 80), Math.max(280, b.x + 80)], z: [Math.min(-140, b.z - 80), Math.max(290, b.z + 80)], y: [0, 26] };
 }
+
+/** How far the camera may pull back with the ship on: Conjunto stands about 1.43 times her distance from the middle of the line. */
+export const alejarHasta = (distancia: number) => Math.max(1400, 1.5 * distancia);
+/** Her colours by the camera's distance to her: true within 60 m (the deck view), pale beyond 160 m. */
+export const colorDeCerca = (d: number) => (d < 60 ? 1 : d > 160 ? 0 : (160 - d) / 100);
 
 /** The ship at anchor, once built: the whale keeps away from her and her boats. */
 let barcoFondeado: Fondeo | null = null;
@@ -531,7 +536,7 @@ export default function construir(c: Contexto): Sitio {
       planta: desdeArriba(L([95, -30]), 520, sur()),
     },
     intro: { target: pt(70, 10, 6), pos: pt(-180, 200, 90) },
-    limites: barcoFondeado ? alcance(barcoFondeado) : { x: [-150, 280], z: [-140, 290], y: [0, 26] }, distancia: [8, barcoFondeado ? 1400 : 620], enfoque: { d: 25, h: 14 },
+    limites: barcoFondeado ? alcance(barcoFondeado) : { x: [-150, 280], z: [-140, 290], y: [0, 26] }, distancia: [8, barcoFondeado ? alejarHasta(barcoFondeado.distancia) : 620], enfoque: { d: 25, h: 14 },
     animar: () => {
       const t = performance.now() / 1000;
       if (!quieto) agua.mover(t);
@@ -540,7 +545,7 @@ export default function construir(c: Contexto): Sitio {
         barcoFondeado.mover(t);
         barcoFondeado.medida.visible = camera.position.distanceTo(FRENTE.pos) > 5; // in Frente the line would cut across the cliff
         const cerca = camera.position.distanceTo(barcoFondeado.barco.ship.position); // her true colours come back as one comes aboard
-        colorear(barcoFondeado.barco, cerca < 60 ? 1 : cerca > 160 ? 0 : (160 - cerca) / 100);
+        colorear(barcoFondeado.barco, colorDeCerca(cerca));
       }
     },
     vivos: [...banderas, agua.grupo, ...(barcoFondeado ? [barcoFondeado.grupo] : [])],

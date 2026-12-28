@@ -36,11 +36,11 @@ export function nave(c: Contexto, grupo: THREE.Group, linea: THREE.LineBasicMate
   const o = n.vuelo ?? 0.3, x0 = -L / 2, x1 = L / 2;
   const add = (geo: THREE.BufferGeometry, mat: THREE.Material) => { const m = outlined(geo, mat, linea); grupo.add(m); return m; };
 
-  // walls, and a gable triangle at each gabled end
+  // walls, and a gable triangle at each gabled end, its slopes 2 cm under the roof's plane: in it, wall and iron flicker
   add(new THREE.BoxGeometry(L, alero, W).translate(0, alero / 2, 0), wallMat);
   for (const [extremo, x, s] of [[e0, x0, -1], [e1, x1, 1]] as [Extremo, number, number][]) {
     if (extremo !== 'hastial') continue;
-    const tri = new THREE.Shape([new THREE.Vector2(-W / 2, alero), new THREE.Vector2(W / 2, alero), new THREE.Vector2(0, cumbrera)]);
+    const baja = 0.02, m = (W / 2) * (1 - baja / (cumbrera - alero)), tri = new THREE.Shape([new THREE.Vector2(-m, alero), new THREE.Vector2(m, alero), new THREE.Vector2(0, cumbrera - baja)]);
     add(new THREE.ExtrudeGeometry(tri, { depth: 0.2, bevelEnabled: false }).translate(0, 0, -0.1).rotateY(Math.PI / 2).translate(x - s * 0.1, 0, 0), wallMat);
   }
   if (n.zocalo) add(new THREE.BoxGeometry(L + 0.06, n.zocalo, W + 0.06).translate(0, n.zocalo / 2, 0), baseMat);

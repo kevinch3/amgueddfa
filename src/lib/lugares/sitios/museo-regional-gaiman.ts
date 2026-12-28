@@ -110,11 +110,11 @@ export default function construir(c: Contexto): Sitio {
   cuerpo.add(outlined(ext(chevron(W, HE, HR, VO), L + 2 * VG).rotateY(Math.PI / 2).translate(xW - VG, 0.03, 0), verde, lineaE));
   d.costillas(cuerpo, xW - VG, xE + VG, W, HE, HR, VO, 0.45);
   const sl = (HR - HE) / (W / 2), ye = HE - sl * VO; // the roof's pitch and the height of its edge
-  for (const s of [-1, 1]) { const t = tira(tabla, L + 2 * VG, CEN, TAB); t.position.set(0, ye + 0.05, s * (W / 2 + VO)); cuerpo.add(t); } // along both eaves
+  for (const s of [-1, 1]) { const t = tira(tabla, L + 2 * VG, CEN, TAB); t.position.set(0, ye + 0.05, s * (W / 2 + VO + 0.015)); cuerpo.add(t); } // along both eaves
   for (const x of [xW - VG, xE + VG]) { // up both gables, smaller, and a finial at the top
     const a = W / 2 + VO, len = Math.hypot(a, HR - ye), th = Math.atan2(HR - ye, a), g = new THREE.Group();
     for (const s of [-1, 1]) { const t = tira(tabla, len, 0.25, 0.1); t.position.set((s * a) / 2, (HR + ye) / 2 + 0.2, 0); t.rotation.z = -s * th; g.add(t); }
-    g.rotation.y = Math.PI / 2; g.position.x = x; cuerpo.add(g);
+    g.rotation.y = Math.PI / 2; g.position.x = x + Math.sign(x - (xW + xE) / 2) * 0.015; cuerpo.add(g); // in front of the roof's edge
     caja(cuerpo, x - 0.04, x + 0.04, HR + 0.1, HR + 0.75, -0.04, 0.04, blanco, softLine);
   }
 
@@ -213,7 +213,7 @@ export default function construir(c: Contexto): Sitio {
     k.fillRect(0, 50, 24, 9); k.fillRect(0, 150, 24, 9);
     const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.anisotropy = 8;
     const estaca = new THREE.MeshBasicMaterial({ map: t, alphaTest: 0.4, side: THREE.DoubleSide });
-    const x0 = BX + xE, z = BZ + zN, xg = x0 + 1.4, x1 = x0 + 25;
+    const x0 = BX + xE, z = BZ + zN + 0.015, xg = x0 + 1.4, x1 = x0 + 25;
     const pg = tira(estaca, 1.4, 1.15, 0.12); pg.position.set(x0 + 0.7, 1.2, z); world.add(pg);
     world.add(polyline([V(x0 + 0.05, 0.25, z - 0.03), V(xg - 0.05, 1.0, z - 0.03)], softLine)); // the gate's brace
     const pf = tira(estaca, x1 - xg, 1.0, 0.12); pf.position.set((xg + x1) / 2, 1.05, z); world.add(pf);

@@ -48,7 +48,7 @@ paper-coloured ground, so that nobody takes it for a photograph. Three things fo
 | Fetch scripts, run by hand | `scripts/lugares_terreno.py`, `scripts/lugares_base.py` |
 | Pictures of every view of every place, and what each costs to draw | `scripts/lugares_capturas.mjs` |
 | Each place's thumbnail (the list, the front page) and share image, made from its Frente view | `public/lugares/miniaturas/<slug>.webp` and `.jpg` |
-| Tests | `tests-js/lugares*.test.ts`, `tests/test_lugares_*.py`, and the Lugares block of `tests-js/build.test.ts` |
+| Tests | `tests-js/lugares*.test.ts`, `tests-js/dibujo-3d.test.ts` (every scene, and the Mimosa: no stroke in the air, no two faces in one plane), `tests/test_lugares_*.py`, and the Lugares block of `tests-js/build.test.ts` |
 
 A scene file exports one function, `construir(c)`, which adds shapes to `c.world` and returns a
 `Sitio`: the view buttons, the opening glide, the camera limits, the panel's opening text and,
@@ -219,6 +219,8 @@ flattening a pad under each building.
 | White or pale strokes on pale water or paper do not show | Use a muted colour a step darker than the ground |
 | A stroke or patch at the same height as the surface under it flickers or disappears | Lift it a few centimetres, or build it in short pieces that follow the ground |
 | Outlined spheres for trees look like lollipops at close range | Small, muted, without edge lines |
+| A stroke set in front of what it belongs to «so that it shows» (the king post of the Trelew gables, 32 cm out), or along a straight line or a circle when the surface is curved or flat-sided (the Mimosa's reef points, the cairn at Punta Cuevas). A line is one pixel wide at any distance, so from the front it looks right and from any other side it is a black scratch in the air | Take the points from the surface itself (the function that draws the sail) plus 1–3 cm; a timber is a thin box, not a line. `tests-js/dibujo-3d.test.ts` finds what nothing holds |
+| A coping, a band, a plinth or a roof sheet that ends exactly level with the wall it covers (`caja(…, 7.6, 7.8)` over a wall 7.8 high): two colours in one plane, a comb of stripes that crawls as the view turns | What covers stands out on **every** side, its top and back too, by 1–2 cm at least. The same test finds it |
 | A hollow shape (tunnel, monument opening) drawn as a tube inside a solid reads as a tube | Model the inside surface only, seen from inside, and keep the outside solid |
 | A size taken from an object in front of the wall (a car, a person), or one scale used for a whole front seen at an angle | Do the proportion check: per-column scale, a yardstick on the wall itself |
 | The same flag drawn again in each scene | `flagTex(dibujarGales, 600, 360)` from `bandera-gales.ts` |

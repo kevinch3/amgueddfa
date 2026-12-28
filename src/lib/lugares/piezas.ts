@@ -189,7 +189,7 @@ export function piezas(c: Contexto) {
       for (const [y0, y1] of [[m, corte - m / 2], [corte + m / 2, alto - m]]) t.solido(new THREE.BoxGeometry(an - 2 * m, y1 - y0, 0.02).translate(cx, (y0 + y1) / 2, 0.066), M.maderaO, inkLine);
     }
     for (const sx of doble ? [-1, 1] : [1]) t.solido(new THREE.SphereGeometry(0.03, 6, 5).translate(doble ? sx * 0.08 : r - 0.1, 1.0, 0.09), M.hierro);
-    t.solido(new THREE.BoxGeometry(w + 0.5, 0.12, 0.5).translate(0, -0.06, 0.25), M.piedra, inkLine); // the step
+    t.solido(new THREE.BoxGeometry(w + 0.5, 0.11, 0.49).translate(0, -0.065, 0.255), M.piedra, inkLine); // the step, a centimetre clear of the frame's foot and back
   });
 
   /* ---------- walls and roofs ---------- */

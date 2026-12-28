@@ -94,9 +94,9 @@ export default function construir(c: Contexto): Sitio {
     for (const [u, door] of [[-8.9, false], [-6, true], [-2.5, false], [1, true], [4.3, false], [8, true]] as [number, boolean][]) { // the rail side, under the canopy
       if (door) place(estacion, ab({ w: 1.1, h: 2.4, kind: 'rect', door: true }), andenCara, -u, 0.1); else ventana(u, ZN, 1.5, -1);
     }
-    for (const x of [-8.9, 4.3]) { // the two gables over the platform: a king post and a collar under the bargeboards
-      const yc = alero + 1.2, m = ((cumG - yc) / (cumG - alero)) * 2.6, z = ZN - 0.62;
-      estacion.add(polyline([V(x - m, yc, z), V(x + m, yc, z)], linea)); estacion.add(polyline([V(x, yc - 0.25, z), V(x, cumG + 0.45, z)], linea));
+    for (const x of [-8.9, 4.3]) { // the two gables over the platform: under the roof's overhang, a collar and a king post that ends in a short finial (photo)
+      const yc = alero + 1.2, m = ((cumG - yc) / (cumG - alero)) * 2.6, z = ZN - 0.24, cima = cumG + 0.45; // between the bargeboards, in their thickness
+      add(new THREE.BoxGeometry(2 * m + 0.2, 0.1, 0.08).translate(x, yc, z), teja); add(new THREE.BoxGeometry(0.1, cima - yc + 0.25, 0.1).translate(x, (yc - 0.25 + cima) / 2, z - 0.02), teja);
     }
     const frente: [number, number, number, [number, number][]][] = [[-11.5, -6.3, ZG, [[-8.9, 1.9]]], [-6.3, -4, ZF, [[-5.15, 1.1]]], [-0.6, 1.7, ZF, [[0.55, 1.1]]], [1.7, 6.9, ZG, [[4.3, 1.9]]], [6.9, 11.1, ZF, [[9, 1.6]]]];
     for (const [x0, x1, z, huecos] of frente) {
@@ -132,7 +132,7 @@ export default function construir(c: Contexto): Sitio {
       for (let i = 0; i < n; i++) { const h = new THREE.Path(); h.absarc((i + 0.5) * w, -21 * k, 2.2 * k, 0, Math.PI * 2, true); sh.holes.push(h); }
       const mapa = (g: THREE.BufferGeometry) => { const q = g.attributes.position; for (let i = 0; i < q.count; i++) { const v = pone(q.getX(i), q.getY(i)); q.setXYZ(i, v.x, v.y, v.z); } return g; };
       anden.add(new THREE.Mesh(mapa(new THREE.ShapeGeometry(sh, 5)), tablas));
-      anden.add(new THREE.Mesh(mapa(new THREE.PlaneGeometry(largo, 0.05).translate(largo / 2, 0.015, 0)), liston));
+      anden.add(new THREE.Mesh(mapa(new THREE.PlaneGeometry(largo, 0.05).translate(largo / 2, 0.027, 0)), liston));
       anden.add(polyline(sh.getPoints(5).map((q2) => pone(q2.x, q2.y)), softLine));
     };
     valance(xb - xa, (u, v) => V(xa + u, y2 + v, zf - 0.02));
@@ -163,7 +163,7 @@ export default function construir(c: Contexto): Sitio {
     const t = sub(anden, 2.3, ZN - 2.6, 0.5, 0.3);
     add(new THREE.BoxGeometry(1.7, 0.07, 0.5).rotateZ(0.42).translate(0, 0.45, 0), gris, t, lineaA);
     for (const dz of [-0.3, 0.3]) ruedaRayos(t, lineaA, 0.62, 0.24, dz, 0.24, baseMat, false, 6);
-    for (let k = 0; k < 4; k++) t.add(polyline([V(-0.6 + 0.4 * k, 0.24 + 0.17 * (3 - k) + 0.02, -0.25), V(-0.6 + 0.4 * k, 0.24 + 0.17 * (3 - k) + 0.02, 0.25)], lineaA));
+    for (let k = 0; k < 4; k++) { const x = -0.6 + 0.4 * k, y = 0.45 + x * Math.tan(0.42) + 0.05; t.add(polyline([V(x, y, -0.25), V(x, y, 0.25)], lineaA)); } // its rungs, on the sloping bed
   }
 
   /* ---------- the train bed: a short narrow-gauge track on gravel, beside the platform ---------- */
@@ -347,7 +347,7 @@ export default function construir(c: Contexto): Sitio {
     const tapa = new THREE.Mesh(new THREE.CircleGeometry(RT - 0.25, 40).rotateX(-Math.PI / 2).translate(TX, 0.066, ZT), adoquin); plaza.add(tapa);
     baranda(Array.from({ length: 11 }, (_, i) => { const a = (i * Math.PI) / 10; return [TX + (RT - 0.2) * Math.cos(a), ZT + (RT - 0.2) * Math.sin(a)] as [number, number]; }), 0.06);
     for (const [xa, xb] of [[xw + 0.1, TX - RT - 0.5], [TX + RT + 0.5, xe - 0.1]]) for (let k = 0; k < 6; k++) {
-      const top = (-HON / 6) * k, pie = -HON - 0.02;
+      const top = (-HON / 6) * k + 0.02, pie = -HON - 0.02;
       add(new THREE.BoxGeometry(xb - xa, top - pie, 0.36).translate((xa + xb) / 2, (top + pie) / 2, ZT + 0.18 + 0.36 * k), ladrillo, plaza, lineaP);
     }
     for (const dx of [-3.1, -1.2, 1.2, 3.1]) arbustoBajo(TX + dx, ZT + Math.sqrt(RT * RT - dx * dx) + 0.6);

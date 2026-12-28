@@ -44,7 +44,7 @@ export default function construir(c: Contexto): Sitio {
     addV(ext(house(ALA.W, ALA.eave, ALA.ridge), ALA.z1 - ALA.z0).translate(ALA.xc, 0, ALA.z0));
     const zIn = H.zc + (H.ridge - ALA.ridge) / SL; // where the wing's ridge meets the hall's roof
     addV(ext(chevron(ALA.W, ALA.eave, ALA.ridge, 0.3), ALA.z1 + 0.3 - zIn).translate(ALA.xc, 0.03, zIn), roofMat);
-    const a = addV(new THREE.BoxGeometry(ALA.W + 0.04, 0.5, ALA.z1 - ALA.z0), baseMat); a.position.set(ALA.xc, 0.25, (ALA.z0 + ALA.z1) / 2);
+    const a = addV(new THREE.BoxGeometry(ALA.W + 0.04, 0.5, ALA.z1 - ALA.z0 + 0.02), baseMat); a.position.set(ALA.xc, 0.25, (ALA.z0 + ALA.z1) / 2 + 0.01);
     for (let x = 0.3; x < H.L; x += 0.6) for (const s of [-1, 1]) vieja.add(polyline([V(x, H.eave - 0.05, H.zc + s * (H.W / 2 + 0.3)), V(x, H.ridge + 0.05, H.zc)], softLine));
     D.hiladas(vieja, { axis: 'x', at: H.L, sign: 1 }, 0.4, H.W, 0.6, H.ridge, 110, junta, 8, [[H.zc, 1.6, 0, 3]], (u) => H.eave + (H.ridge - H.eave) * (1 - Math.abs(u - H.zc) / (H.W / 2)));
     D.hiladas(vieja, { axis: 'z', at: H.W, sign: 1 }, 12.2, H.L, 0.6, H.eave - 0.1, 90, junta, 12, [[14.2, 0.9, 1, 2.8], [19.2, 0.9, 1, 2.8], [21.9, 0.9, 1, 2.8], [16.7, 1.1, 0, 2.3]]);

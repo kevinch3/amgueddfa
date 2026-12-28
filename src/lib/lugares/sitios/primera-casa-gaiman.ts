@@ -141,7 +141,7 @@ export default function construir(c: Contexto): Sitio {
       const x = -95 + al() * 170, z = -14 - al() * 115, r = 0.5 + al() * 0.75, tipo = al();
       const y = nivelEn(x, z);
       if (y < 3.2 || (x > 1 && x < 25 && z > -21)) continue; // on the slope only, and clear of the building behind
-      monte.add(tipo < 0.22 ? outlined(new THREE.DodecahedronGeometry(r * 1.2, 0).scale(1, 0.7, 1).translate(x, y + r * 0.5, z), roca, softLine) : outlined(new THREE.SphereGeometry(r, 6, 4).scale(1, 0.65, 1).translate(x, y + r * 0.45, z), mata[k % 2], softLine));
+      monte.add(tipo < 0.22 ? outlined(new THREE.DodecahedronGeometry(r * 1.2, 0).scale(1, 0.7, 1).translate(x, y + r * 0.5, z), roca, softLine) : outlined(new THREE.SphereGeometry(r, 6, 4).rotateY(k).scale(1, 0.65, 1).translate(x, y + r * 0.45, z), mata[k % 2], softLine));
     }
   }
 

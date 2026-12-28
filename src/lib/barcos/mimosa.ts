@@ -92,6 +92,7 @@ export function montar(stage: HTMLElement, tocar: (id: string) => void): Escena 
   palo(G.velas, V(proa.x - 3, proa.y - 0.7, 0), bot, 0.3, 0.12);
   const vela = (g: THREE.Group, f: Curva, n = 8) => { const geo = grid(f, n, 8); put(g, geo, 0xf7f1e2, false); const e: V3[] = []; for (let i = 0; i <= 16; i++) e.push(f(i / 16, 0)); for (let i = 0; i <= 16; i++) e.push(f(1, i / 16)); for (let i = 16; i >= 0; i--) e.push(f(i / 16, 1)); for (let i = 16; i >= 0; i--) e.push(f(0, i / 16)); line(g, e); for (let i = 1; i < 8; i++) line(g, Array.from({ length: 9 }, (_, j) => f(i / 8, j / 8)), tinta(0xcfc4a6)); };
   const MASTS = [{ x: 11.6, h: 31, k: 0.96, c: 1 }, { x: -1.6, h: 34, k: 1.04, c: 1 }, { x: -13, h: 27, k: 0.78, c: 0 }], tope: V3[] = [];
+  const enPalo = (m: { x: number }, h: number) => V(m.x - (h - deckY(U(m.x))) * 0.035, h, 0); // on a mast, which rakes aft
   for (const [mi, m] of MASTS.entries()) {
     const y0 = deckY(U(m.x)), y = (f: number) => y0 + f * m.h, inc = (h: number) => m.x - (h - y0) * 0.035, at = (h: number) => V(inc(h), h, 0);
     palo(G.velas, V(m.x + 0.12, KEEL + 0.4, 0), at(y(0.42)), 0.34, 0.27, 0xe9dfc6); palo(G.velas, at(y(0.38)), at(y(0.7)), 0.22, 0.16); palo(G.velas, at(y(0.67)), at(y(1)), 0.14, 0.06);
@@ -101,14 +102,17 @@ export function montar(stage: HTMLElement, tocar: (id: string) => void): Escena 
     const yard = (h: number, w: number) => { const d = inc(h) - m.x + 0.45; palo(verga, V(d, h, 0), V(d, h, w / 2), 0.15, 0.07); palo(verga, V(d, h, 0), V(d, h, -w / 2), 0.15, 0.07); };
     for (const [i, [h, w]] of YA.entries()) {
       yard(h, w); const d = inc(h) - m.x + 0.45;
-      for (const s of [-1, 1]) { line(verga, [0.1, 0.3, 0.5, 0.7, 0.92].map((f, j) => V(d - 0.1, h - (j % 2 ? 0.75 : 0.35) * (w / 15), s * f * w / 2)), rope); segs(verga, [V(d, h + (i < 3 ? 1.6 : 0.7), 0), V(d, h, s * w * 0.47)]); } // footropes and lifts
-      if (mi > 0) for (const s of [-1, 1]) segs(G.velas, [V(m.x + d * Math.cos(-0.6) + s * w * 0.47 * Math.sin(-0.6), h, s * w * 0.47 * Math.cos(-0.6)), V(MASTS[mi - 1].x - 0.6, h - 3.2, s * 0.2)]); // braces
+      for (const s of [-1, 1]) { line(verga, [0.03, 0.1, 0.3, 0.5, 0.7, 0.92, 0.97].map((f, j) => V(d - 0.1, h - (j % 6 ? (j % 2 ? 0.35 : 0.75) * (w / 15) : 0), s * f * w / 2)), rope); segs(verga, [V(d, h + (i < 3 ? 1.6 : 0.7), 0), V(d, h, s * w * 0.47)]); } // footropes and lifts
+      if (mi > 0) for (const s of [-1, 1]) segs(G.velas, [V(m.x + d * Math.cos(-0.6) + s * w * 0.47 * Math.sin(-0.6), h, -d * Math.sin(-0.6) + s * w * 0.47 * Math.cos(-0.6)), enPalo(MASTS[mi - 1], h - 3.2).setZ(s * 0.1)]); // braces
     }
-    const pano = (h1: number, w1: number, h0: number, w0: number, b: number) => vela(verga, (a, k) => { const w = w0 + (w1 - w0) * k, h = h0 + (h1 - h0) * k; return V(inc(h) - m.x + 0.55 + b * Math.sin(Math.PI * (0.12 + k * 0.88)) * (1 - (2 * a - 1) ** 2 * 0.55), h - (k < 0.01 ? -0.5 * Math.sin(Math.PI * a) : 0), (a - 0.5) * w * 0.97); });
-    const rizos = (h: number, w: number) => segs(verga, Array.from({ length: 22 }, (_, i) => V(inc(h) - m.x + 1.35, h - (i % 2) * 0.42, (Math.floor(i / 2) / 10 - 0.5) * w * 0.9)), soft); // reef points
-    rizos(YA[1][0] - 1.5, YA[1][1]);
+    const tela = (h1: number, w1: number, h0: number, w0: number, b: number): Curva => (a, k) => { const w = w0 + (w1 - w0) * k, h = h0 + (h1 - h0) * k; return V(inc(h) - m.x + 0.55 + b * Math.sin(Math.PI * (0.12 + k * 0.88)) * (1 - (2 * a - 1) ** 2 * 0.55), h - (k < 0.01 ? -0.5 * Math.sin(Math.PI * a) : 0), (a - 0.5) * w * 0.97); };
+    const pano = (...q: Parameters<typeof tela>) => vela(verga, tela(...q));
     if (m.c) pano(YA[0][0] - 0.2, YA[0][1], y0 + 3.1, YA[0][1] * 0.95, 1.9);
-    pano(YA[1][0] - 0.15, YA[1][1], YA[0][0] + 0.25, YA[0][1], 1.7); pano(YA[2][0] - 0.12, YA[2][1], YA[1][0] + 0.2, YA[1][1], 1.1); pano(YA[3][0] - 0.1, YA[3][1], YA[2][0] + 0.15, YA[2][1], 0.7);
+    const gavia = tela(YA[1][0] - 0.15, YA[1][1], YA[0][0] + 0.25, YA[0][1], 1.7), alto = YA[1][0] - YA[0][0] - 0.4;
+    vela(verga, gavia); pano(YA[2][0] - 0.12, YA[2][1], YA[1][0] + 0.2, YA[1][1], 1.1); pano(YA[3][0] - 0.1, YA[3][1], YA[2][0] + 0.15, YA[2][1], 0.7);
+    // reef points: short cords sewn to the topsail, so each hangs from its band on the cloth's own curve, on both faces
+    for (const cara of [-0.03, 0.03]) for (const dk of [0, 0.3]) line(verga, Array.from({ length: 17 }, (_, i) => { const v = gavia(i / 16, 1 - (1.2 + dk) / alto); v.x += cara; return v; }), tinta(0xcfc4a6)); // the reef band, sewn across the sail
+    for (const cara of [-0.03, 0.03]) segs(verga, Array.from({ length: 22 }, (_, i) => { const v = gavia(0.05 + Math.floor(i / 2) * 0.09, 1 - (1.35 + (i % 2) * 0.42) / alto); v.x += cara; return v; }), soft);
     for (const s of [-1, 1]) { // shrouds and ratlines
       const g = s > 0 ? estribor : G.velas, foot = (i: number) => { const x = m.x - 0.2 - i * 0.62, u = U(x); return P(u, 1, s); }, head = at(y(0.375)); const p: V3[] = [], n = 5; head.z = s * 0.4;
       for (let i = 0; i <= n; i++) p.push(foot(i), head); for (let r = 1; r < 22; r++) { const f = r / 23; p.push(foot(0).lerp(head, f), foot(n).lerp(head, f)); } segs(g, p);

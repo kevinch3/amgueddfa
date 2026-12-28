@@ -271,8 +271,8 @@ export default function construir(c: Contexto): Sitio {
   {
     const z0 = HW, z1 = HW + 2.8, XA = XF - 0.15, fa = frente(XA), u = -(z0 + z1) / 2;
     caja(XA - 6, XA, 0, 7.8, z0, z1, muro);
-    caja(XA - 6, XA + 0.05, 0, ZOC, z0, z1 + 0.02, zocalo);
-    caja(XA - 6, XA + 0.08, 7.6, 7.8, z0, z1 + 0.05, moldura);
+    caja(XA - 6.02, XA + 0.05, 0, ZOC, z0 - 0.02, z1 + 0.02, zocalo);
+    caja(XA - 6.05, XA + 0.08, 7.62, 7.82, z0 - 0.02, z1 + 0.05, moldura); // it stands out from the wall on every side, its top too: level with it, brick and coping flicker
     sobre(fa, u, 3.62, lleno(recto(1.05, 3.36), glassMat, -0.01), borde(recto(1.05, 3.36)), rejilla(1.05, 3.36, 2, 8)); // the tall grid window
     const hoja = d.mat(0xa6a9a7); // the service door at the far left, one leaf, straight under the tall window
     sobre(frente(XA + 0.07), u, 0, lleno(recto(1.05, 2.2), hoja, -0.01), borde(recto(1.05, 2.2)),

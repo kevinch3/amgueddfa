@@ -34,6 +34,12 @@ describe('«Otros eisteddfodau»: small festivals grouped under one collection p
     expect(url('gaiman/1982/', 'es')).toBe('/eisteddfod/otros/gaiman/1982/');
   });
 
+  it('the Cwrdd Cystadleuol de Trelew joins with public winners (2026-12-28)', () => {
+    expect(familiaDe('trelew')).toBe('otros');
+    expect(miembros('otros')).toEqual(expect.arrayContaining(['dolavon', 'gaiman', 'trelew']));
+    expect(url('trelew/1959/', 'es')).toBe('/eisteddfod/otros/trelew/1959/');
+  });
+
   it('every group page is listed, with its kind; a collection only joins a listed one', () => {
     for (const f of FAMILIA_LIST) {
       expect(['grupo', 'pais'], f.id).toContain(f.clase);

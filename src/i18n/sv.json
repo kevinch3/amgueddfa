@@ -83,6 +83,7 @@
     "gaiman": "Minieisteddfoden i Gaiman",
     "juventud": "Ungdomens eisteddfod",
     "mimosa": "Eisteddfod Mimosa i Porth Madryn",
+    "trelew": "Cwrdd Cystadleuol i Trelew",
     "trevelin": "Eisteddfoden i Trevelin",
     "otros": "Andra eisteddfodau",
     "mundo": "Eisteddfodau i världen",
@@ -97,6 +98,7 @@
     "gaiman": "Gaiman",
     "juventud": "Ungdom",
     "mimosa": "Mimosa",
+    "trelew": "Trelew",
     "trevelin": "Trevelin"
   },
   "festivales_cy": {
@@ -105,6 +107,7 @@
     "gaiman": "Minieisteddfod Gaiman",
     "juventud": "Eisteddfod yr Ieuenctid",
     "mimosa": "Eisteddfod Mimosa Porth Madryn",
+    "trelew": "Cwrdd Cystadleuol Trelew",
     "trevelin": "Eisteddfod Trevelin",
     "otros": "Eisteddfodau eraill",
     "mundo": "Eisteddfodau'r byd",
@@ -784,6 +787,10 @@
     "archivista-mimosa": {
       "nombre": "Mimosas arkivarie",
       "descripcion": "10 godkända bidrag till Eisteddfod Mimosa."
+    },
+    "archivista-trelew": {
+      "nombre": "Trelews arkivarie",
+      "descripcion": "10 godkända bidrag till Cwrdd Cystadleuol i Trelew."
     },
     "archivista-trevelin": {
       "nombre": "Trevelins arkivarie",

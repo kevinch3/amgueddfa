@@ -69,8 +69,19 @@ Every place has a sun, plants and birds since 2026-12-27 (#463); all of it is se
   drawn by hand is told with `c.sendas.push`; a scene with ground of its own gives `altura` and `suelos` (Punta Cuevas).
 - **Birds.** One flock every 20 to 60 seconds, of the species GBIF records in that zone (counts in `aves.ts`). A new species
   needs records there first.
-- **Less motion.** With `prefers-reduced-motion` the grass is still, the water is one moment of itself and no bird flies. The
-  pictures of `lugares_capturas.mjs` are taken so, which is why no bird is in a thumbnail.
+- **Water that moves.** A bay drawn with `mar({ forma })` swells on a 12 m grid of its own (`mallaDeBahia`), its strokes sway,
+  and `forma.orilla` (the coastline, in scene metres) adds a band of foam that breathes along the shore (Punta Cuevas, 2026-12-28).
+- **A whale.** A place with open sea gives `mar: { moja, orilla, y, caja, evitar? }` in the `Sitio`, and now and then a southern
+  right whale shows its back, lifts its black tail broadside to the camera and dives, leaving a pale footprint (`ballenas.ts`):
+  the first after 25 s, then every 90 to 240 s, only where the camera looks, at least 30 m from shore and 120 m from what
+  `evitar` names. 30 m because the views see almost no water further out; right whales do come that close at Puerto Madryn.
+- **The Mimosa at anchor.** `fondeo.ts` anchors the ship (pale, sails furled, built by `construirMimosa` in
+  `src/lib/barcos/mimosa.ts`), rows two boats to the beach and back and draws the distance, with a deck view and a panel.
+  It is switched off: `FONDEO_MIMOSA` in `sitios/punta-cuevas.ts` is `null` until #475 says where she anchored and where
+  the boats landed, with a source. Never set it to a guess.
+- **Less motion.** With `prefers-reduced-motion` the grass is still, the water is one moment of itself and no bird flies,
+  no whale surfaces and no boat rows. The pictures of `lugares_capturas.mjs` are taken so, which is why no bird, whale or
+  boat is in a thumbnail.
 
 ## Building a new model
 
@@ -232,6 +243,8 @@ flattening a pad under each building.
 | A lawn, a pavement or water that should take a shadow is lit (`MeshLambertMaterial`), or a wall is unlit | Unlit shapes only take shadows, lit ones cast and take them: ground is unlit (`D.plano`, `MeshBasicMaterial`), anything standing is lit |
 | A wheel or a flag that `animar` moves stands still | List its group in the `Sitio`'s `vivos`: the engine joins everything else by material |
 | A see-through or hidden shape is expected to be joined, or a joined one to be found by name later | `fundir` leaves see-through, hidden, dashed and instanced things alone, and replaces the rest: keep no reference to a still shape for later use |
+| A touchable `objeto` given a group in `hits` | The engine's picking is not recursive: give `mallas(group)`, after anything that joins the group's shapes |
+| A paled or faded shape made see-through to look lighter: hundreds of draws, because `fundir` leaves see-through things alone | Lighten the colour instead (`colorear` in `mimosa.ts`) |
 
 ## After a merge
 

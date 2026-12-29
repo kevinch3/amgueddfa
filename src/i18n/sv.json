@@ -1150,7 +1150,7 @@
     "escuchar_limites": "Tidningarnas radannonser och texter på andra språk läses inte upp. Walesiska namn i en spansk text kan låta fel. Om telefonens skärm låses kan uppläsningen stanna. Om du använder en skärmläsare är det bäst att pausa den medan du lyssnar.",
     "escuchar_instalar_titulo": "Så installerar du en spansk röst",
     "escuchar_instalar_android": "Android: Inställningar, Tillgänglighet, Text till tal; i talmotorns inställningar väljer du att installera röstdata och sedan spanska.",
-    "escuchar_instalar_ios": "iPhone, iPad och Mac: de har redan en spansk röst. För att lägga till fler går du till Inställningar, Hjälpmedel, och letar efter rösterna i avsnittet om läsning och uppläst innehåll.",
+    "escuchar_instalar_ios": "iPhone, iPad och Mac: de har redan en spansk röst. För att lägga till fler går du till Inställningar, Hjälpmedel, och letar efter rösterna i avsnittet om läsning och uppläst innehåll. Om inget hörs, höj volymen eller stäng av ljudlöst läge.",
     "escuchar_instalar_windows": "Windows: Inställningar, Tid och språk, Tal, Lägg till röster. Stäng sedan webbläsaren och öppna den igen.",
     "escuchar_instalar_app": "Om du öppnade sidan från en annan app, till exempel Facebook eller Instagram, öppna den i din webbläsare: i sådana appar kan det saknas röster.",
     "normas_titulo": "Standarder vi följer",
@@ -1836,6 +1836,7 @@
     "sin_voz": "Vi hittade ingen spansk röst installerad på den här enheten.",
     "rechazada": "Du valde att inte använda internetrösten, och det finns ingen annan spansk röst på den här enheten.",
     "cambiar": "Ändra mitt svar",
+    "mudo": "Hörs inget? Höj volymen eller stäng av ljudlöst läge.",
     "sin_lectura": "Den här webbläsaren kan inte läsa upp text. Öppna sidan i Chrome, Safari eller Firefox.",
     "ayuda": "Så installerar du en röst"
   },

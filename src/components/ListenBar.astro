@@ -12,6 +12,7 @@ const ttsBase = url('tts/piper_phonemize.wasm').replace(/[^/]+$/, '');
     <div class="tts-info">
       <p class="tts-titulo" id="tts-titulo" data-tts-titulo></p>
       <p class="tts-estado" data-tts-estado tabindex="-1"></p>
+      <p class="tts-mudo" data-tts-mudo hidden>{t('tts.mudo')}</p>
       <p class="tts-ayuda" data-tts-ayuda hidden><a href={url('accesibilidad/#escuchar')}>{t('tts.ayuda')}</a></p>
       <p class="tts-pregunta" data-tts-pregunta hidden>
         <button type="button" class="btn" value="si">{t('tts.usar_internet')}</button>

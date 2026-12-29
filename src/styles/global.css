@@ -1009,6 +1009,7 @@ body { padding-bottom: var(--tts-alto, 0px); }
 .tts-bar[data-estado="ask"] { max-height: 94vh; }
 .tts-bar[data-estado="ask"] .tts-titulo { display: none; }
 .tts-estado:empty, .tts-info > [hidden] { display: none; }
+.tts-mudo { font-size: 0.875rem; }
 .tts-ayuda a { display: inline-block; padding: 0.6rem 0; }
 .tts-pregunta { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.4rem 0; }
 .tts-pregunta .btn, .tts-menu .btn { min-height: 44px; }

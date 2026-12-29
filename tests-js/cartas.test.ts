@@ -131,13 +131,15 @@ describe('src/data/cartas.json', () => {
   });
 
   it('points to a press collection, to a page at the source, and to a day after the letter was written', () => {
-    const fuentes = cartas.flatMap((c) => c.recortes.map((x) => x.fuente));
+    // One printed piece may hold letters by several writers (a paper printed them together), never one writer twice.
+    const fuentes = datos.personas.flatMap((p) => p.cartas.flatMap((c) => c.recortes.map((x) => `${x.fuente} ${c.autor?.join('|') ?? p.id}`)));
     expect(new Set(fuentes).size).toBe(fuentes.length);
+    const cabecera = new Map(numeros('recortes').map((i) => [i.numero!.slice(0, 10), i.cabecera]));
     for (const c of cartas) {
       for (const x of c.recortes) {
         expect(coleccion(x.coleccion)?.forma, c.id).toBe('numeros');
         expect(mismaFuente(x.fuente, x.fuente), x.fuente).toBe(true);
-        if (x.coleccion === 'recortes') expect(new Date(`${x.numero}T00:00:00Z`).getUTCDay(), `${c.id}: Y Drych came out on Thursdays`).toBe(4);
+        if (x.coleccion === 'recortes' && cabecera.get(x.numero) === 'Y Drych') expect(new Date(`${x.numero}T00:00:00Z`).getUTCDay(), `${c.id}: Y Drych came out on Thursdays`).toBe(4);
         if (c.escrita) expect(x.numero > c.escrita, c.id).toBe(true);
       }
     }
@@ -160,7 +162,7 @@ describe('src/data/cartas.json', () => {
 
   it('every clipping signed by someone of the series is one of their letters', () => {
     const dichos = new Set(personas().flatMap((p) => p.lista.flatMap((c) => c.partes.map((x) => x?.numero))));
-    const FIRMAS = /(hugh williams|w\. ?h\. williams|gutyn ebrill|t\. ?g\. ?prichard|sallwg)/i;
+    const FIRMAS = /(hugh williams|w\. ?h\. williams|gutyn ebrill|t\. ?g\. ?prichard|sallwg|lewis davies|edward owen)/i;
     const sueltas = numeros('recortes').filter((i) => i.cabecera === 'Y Drych' && !dichos.has(i.numero!)
       && legibles(textoDe('recortes', i.numero!)).some((a) => FIRMAS.test(a.titulo) || (a.texto[0].length < 90 && FIRMAS.test(a.texto[0])) || FIRMAS.test(a.texto.at(-1)?.slice(-40) ?? '')));
     expect(sueltas.map((i) => i.numero)).toEqual([]);

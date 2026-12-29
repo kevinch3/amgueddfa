@@ -130,6 +130,9 @@ who wrote each, when, and the clippings that print it; the sentence about each l
   the page then gives the day it was published.
 - A new letter is one entry and its sentence in the 7 languages. A clipping signed by someone of the series that no entry
   names fails the test.
+- A writer has a name of their own with 3 letters or more; one or two go under «Escribieron de paso» (`de-paso`, with
+  `autor`). A letter is listed once, at its first printing; a reprint, or a summary of someone else's letter, is not one.
+- One printed piece may hold letters by several writers: each letter points to it. The same writer never twice.
 - Tests: `tests-js/cartas.test.ts` and the «Cartas de la colonia» case of `tests-js/build.test.ts`.
 
 ## La colonia en 1882, en números

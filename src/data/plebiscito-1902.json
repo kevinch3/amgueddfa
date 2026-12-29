@@ -1,0 +1,214 @@
+{
+  "pasos": [
+    {
+      "id": "1881",
+      "boton": "1881",
+      "cuando": "23 de julio de 1881",
+      "titulo": "Una regla que eran dos",
+      "texto": "El tratado manda el límite por las cumbres más altas «que dividan las aguas». Al norte, las dos cosas suelen ir juntas. Acá se separan: las cumbres quedan al oeste, y la divisoria de aguas, al este.",
+      "capas": ["cumbres", "divisoria"],
+      "fuentes": [
+        {"texto": "Tratado de 1881", "url": "https://es.wikisource.org/wiki/Tratado_de_límites_entre_Chile_y_Argentina_1881"},
+        {"texto": "Informe del tribunal, párr. 12 a 14", "url": "https://legal.un.org/riaa/cases/vol_IX/29-49.pdf"}
+      ]
+    },
+    {
+      "id": "1893",
+      "boton": "1885–1893",
+      "cuando": "De 1885 a 1893",
+      "titulo": "La colonia nace sin límite",
+      "texto": "Los galeses se instalan en el valle que el gobernador Fontana recorrió en 1885. El valle está justo entre las cumbres y la divisoria. En 1893 un protocolo aclara la regla, pero acá nadie traza una línea.",
+      "capas": ["cumbres", "divisoria", "valle"],
+      "fuentes": [
+        {"texto": "Protocolo de 1893", "url": "https://es.wikisource.org/wiki/Protocolo_de_límites_entre_Chile_y_Argentina_1893"},
+        {"texto": "Alegato argentino de 1900 (en inglés)", "url": "https://archive.org/details/argentinechilian02arge_0"},
+        {"texto": "Y Drych, 29 de mayo de 1890", "url": "/prensa/recortes/1890-05-29/"}
+      ]
+    },
+    {
+      "id": "1898",
+      "boton": "1898",
+      "cuando": "Agosto y septiembre de 1898",
+      "titulo": "Dos países, dos líneas",
+      "texto": "Diego Barros Arana presenta la línea de Chile y Francisco P. Moreno, la de la Argentina. Lo rayado es lo que piden los dos. La colonia queda en el medio. El 22 de septiembre el caso va a Londres.",
+      "capas": ["disputa", "argentina", "chile", "valle"],
+      "fuentes": [
+        {"texto": "La frontera argentino-chilena, 1908, págs. 347 a 349, 374 y 375", "url": "https://archive.org/details/lafronteraargen00sngoog"},
+        {"texto": "Mapa general de 1902", "url": "https://archive.org/details/argentinechilian00arge"}
+      ]
+    },
+    {
+      "id": "abril",
+      "boton": "Abril de 1902",
+      "cuando": "30 de abril de 1902",
+      "titulo": "El árbitro mira el terreno",
+      "texto": "Thomas Holdich, del tribunal británico, recorre la colonia y visita la escuela. Según Hans Steffen, el asesor de Chile, ahí le leen una petición firmada. Ese día el mapa no cambia: el valle sigue en disputa.",
+      "capas": ["disputa", "argentina", "chile", "valle", "escuela"],
+      "fuentes": [
+        {"texto": "Holdich, 1904, págs. 340 a 344", "url": "https://archive.org/details/countrieskingsa00holdgoog"},
+        {
+          "texto": "Steffen, Viajes, según la guía de S. Caviglia",
+          "url": "https://www.slideshare.net/slideshow/30deabrilplebiscito1902240420104511pdf/267507964"
+        },
+        {"texto": "Caras y Caretas, 9 de agosto de 1902", "url": "/prensa/recortes/1902-08-09/"}
+      ]
+    },
+    {
+      "id": "laudo",
+      "boton": "Noviembre de 1902",
+      "cuando": "20 de noviembre de 1902",
+      "titulo": "Una línea entre las dos",
+      "texto": "Eduardo VII firma el laudo. La línea cruza los ríos en puntos fijos: cuenca alta para la Argentina, cuenca baja para Chile. La colonia queda del lado argentino.",
+      "capas": ["reparto", "argentina", "chile", "laudo", "valle"],
+      "fuentes": [
+        {"texto": "Laudo, art. III, e informe, párr. 22", "url": "https://legal.un.org/riaa/cases/vol_IX/29-49.pdf"},
+        {"texto": "Mapa general de 1902", "url": "https://archive.org/details/argentinechilian00arge"}
+      ]
+    },
+    {
+      "id": "hoy",
+      "boton": "Hoy",
+      "cuando": "1903, 1966 y hoy",
+      "titulo": "La misma línea, con un cambio",
+      "texto": "En 1903 se ponen los hitos. En 1966 otro laudo británico cambia un tramo, junto al río Encuentro. En esta zona, el resto sigue la línea de 1902.",
+      "capas": ["hoy", "valle"],
+      "fuentes": [
+        {"texto": "Laudo de 1966", "url": "https://www.dipublico.org/1838/argentine-chile-frontier-case-9-december-1966/"},
+        {"texto": "Caras y Caretas, 17 de enero de 1903", "url": "/prensa/recortes/1903-01-17/"}
+      ]
+    }
+  ],
+  "personas": {
+    "grupos": [
+      {
+        "titulo": "Argentina",
+        "gente": [
+          {"nombre": "Julio A. Roca", "texto": "Presidente en 1902."},
+          {"nombre": "Bernardo de Irigoyen", "texto": "Firmó el tratado de 1881."},
+          {"nombre": "Norberto Quirno Costa", "texto": "Firmó el protocolo de 1893 y el acuerdo de 1896, que nombró árbitro al gobierno británico."},
+          {"nombre": "Amancio Alcorta", "texto": "Ministro de Relaciones Exteriores en 1896."},
+          {"nombre": "Francisco P. Moreno", "texto": "Perito. Presentó la línea argentina en 1898 y defendió el caso en Londres."},
+          {"nombre": "Florencio Domínguez", "texto": "Representante argentino en Londres."}
+        ]
+      },
+      {
+        "titulo": "Chile",
+        "gente": [
+          {"nombre": "Germán Riesco", "texto": "Presidente en 1902."},
+          {"nombre": "Francisco de B. Echeverría", "texto": "Firmó el tratado de 1881."},
+          {"nombre": "Isidoro Errázuriz", "texto": "Firmó el protocolo de 1893."},
+          {"nombre": "Adolfo Guerrero", "texto": "Ministro de Relaciones Exteriores. Firmó el acuerdo de 1896."},
+          {"nombre": "Diego Barros Arana", "texto": "Perito. Presentó la línea chilena en 1898."},
+          {"nombre": "Domingo Gana", "texto": "Representante de Chile en Londres."},
+          {"nombre": "Hans Steffen y Alejandro Bertrand", "texto": "Expertos y asesores. Steffen recorrió la cordillera con Holdich."}
+        ]
+      },
+      {
+        "titulo": "Gran Bretaña",
+        "gente": [
+          {"nombre": "La reina Victoria", "texto": "El arbitraje empezó durante su reinado."},
+          {"nombre": "Eduardo VII", "texto": "Firmó el laudo."},
+          {"nombre": "Lord Macnaghten, John Ardagh y Thomas Holdich", "texto": "El tribunal que propuso la línea."},
+          {"nombre": "E. H. Hills", "texto": "Secretario del tribunal."},
+          {"nombre": "El capitán B. Dickson", "texto": "Puso los hitos del río Palena y del lago General Paz en 1903."}
+        ]
+      },
+      {
+        "titulo": "El valle",
+        "gente": [
+          {"nombre": "Martín Underwood", "texto": "Vecino. Alojó a Holdich."},
+          {
+            "nombre": "Owen Williams",
+            "texto": "Maestro de la escuela desde fines de 1900. Quizás fue quien leyó la petición; ninguna fuente que leímos lo nombra."
+          },
+          {"nombre": "Los Jones, los Williams y los Roberts", "texto": "Así, solo por el apellido, nombra Holdich a quienes salieron a recibirlo."},
+          {"nombre": "Los firmantes de la petición", "texto": "Todavía no sabemos quiénes fueron."}
+        ]
+      }
+    ],
+    "fuentes": [
+      {"texto": "Laudo, informe y tratados", "url": "https://legal.un.org/riaa/cases/vol_IX/29-49.pdf"},
+      {"texto": "Holdich, 1904", "url": "https://archive.org/details/countrieskingsa00holdgoog"},
+      {"texto": "Caras y Caretas, 29 de noviembre de 1902", "url": "/prensa/recortes/1902-11-29/"},
+      {"texto": "Y Drych, 20 de diciembre de 1900", "url": "/prensa/recortes/1900-12-20/"},
+      {"texto": "Jara y Mancilla, 2017", "url": "https://dialnet.unirioja.es/servlet/articulo?codigo=7716124"},
+      {"texto": "Laudo de 1966", "url": "https://www.dipublico.org/1838/argentine-chile-frontier-case-9-december-1966/"}
+    ]
+  },
+  "prensa": [
+    {
+      "pais": "Argentina",
+      "notas": [
+        {
+          "texto": "Caras y Caretas, 29 de noviembre de 1902",
+          "url": "/prensa/recortes/1902-11-29/",
+          "dice": "Los retratos de las dos partes y un mapa con las tres líneas."
+        },
+        {
+          "texto": "Caras y Caretas, 6 de diciembre de 1902",
+          "url": "/prensa/recortes/1902-12-06/",
+          "dice": "En la tapa, John Bull reparte una torta entre dos chicos: Chile y la Argentina."
+        },
+        {"texto": "Caras y Caretas, 3 de enero de 1903", "url": "/prensa/recortes/1903-01-03/", "dice": "Moreno vuelve con el laudo."}
+      ],
+      "falta": "La Prensa publicó el 26 de noviembre que el resultado favorecía a Chile. Lo citan Jara y Mancilla; el original no lo leímos."
+    },
+    {
+      "pais": "Gales",
+      "notas": [
+        {
+          "texto": "Evening Express, 17 de diciembre de 1901",
+          "url": "/prensa/recortes/1901-12-17/",
+          "dice": "Miedo a la guerra y a lo que le pasaría a la colonia."
+        },
+        {
+          "texto": "Weekly Mail, 29 de marzo de 1902",
+          "url": "/prensa/recortes/1902-03-29/",
+          "dice": "Su corresponsal se burla: una disputa «que nadie entiende»."
+        },
+        {
+          "texto": "Carnarvon and Denbigh Herald, 2 de mayo de 1902",
+          "url": "/prensa/recortes/1902-05-02/",
+          "dice": "A los galeses de Cwm Hyfryd les va bien, y venden ganado en Chile."
+        },
+        {"texto": "Y Cymro, 28 de agosto de 1902", "url": "/prensa/recortes/1902-08-28/", "dice": "Doscientos galeses viven en Cwm Hyfryd."}
+      ],
+      "falta": ""
+    },
+    {
+      "pais": "Chile",
+      "notas": [],
+      "falta": "Todavía no leímos diarios chilenos. El Mercurio de Santiago del 26 de noviembre de 1902 resumió así el criterio del árbitro, según Jara y Mancilla: «Se respetan las ocupaciones»."
+    },
+    {
+      "pais": "Gran Bretaña",
+      "notas": [
+        {
+          "texto": "The Geographical Journal, enero de 1903",
+          "url": "https://archive.org/details/sim_geographical-journal_1903-01_21_1",
+          "dice": "Explica el laudo a los lectores ingleses y nombra a la colonia galesa."
+        }
+      ],
+      "falta": "Faltan los diarios de Londres."
+    },
+    {"pais": "Otros países", "notas": [], "falta": "Todavía no tenemos nada. ¿Conocés una nota? Mandanos el enlace."}
+  ],
+  "falta": [
+    {"que": "La petición del 30 de abril", "dato": "el texto y las firmas. Es lo que más nos gustaría encontrar"},
+    {"que": "La Nación, 10 y 14 de mayo y 6 de junio de 1902", "dato": "las crónicas del día y la foto, en el original"},
+    {"que": "El relato completo de Steffen", "dato": "Viajes, tomo II, y su carta del 1 de mayo de 1902"},
+    {"que": "Los informes de Holdich al tribunal y sus actas", "dato": "ahí se podría ver cuánto pesó la opinión de los colonos"},
+    {"que": "El libro de Jorge Fiori y Gustavo De Vera", "dato": "1902: el protagonismo de los colonos galeses en la frontera argentino-chilena, publicado por la Municipalidad de Trevelin. Investigaron este tema antes que nosotros, y todavía no pudimos leerlo"},
+    {"que": "El folleto de la escuela, de 1945", "dato": "es el relato más viejo que conocemos de una consulta, y solo lo leímos citado"},
+    {"que": "Diarios de Chile", "dato": "El Mercurio, El Diario Ilustrado, Sucesos, El Magallanes y The Chilian Times, de abril a diciembre de 1902"},
+    {"que": "Diarios de Gran Bretaña", "dato": "los de Londres, en noviembre y diciembre de 1902"},
+    {"que": "Voces chilenas e indígenas del valle", "dato": "las que las fuentes que leímos dejan afuera"}
+  ],
+  "citas": [
+    {"texto": "fué triunfal", "numero": "recortes/1902-08-09"},
+    {"texto": "en letras enormes", "numero": "recortes/1902-08-09"},
+    {"texto": "poblado por la tribu del Foyel", "numero": "recortes/1902-05-10"},
+    {"texto": "que nadie entiende", "numero": "recortes/1902-03-29"},
+    {"texto": "manifestó su deseo", "numero": "el-regional/1982-04-00"}
+  ]
+}

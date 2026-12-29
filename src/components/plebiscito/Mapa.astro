@@ -1,0 +1,45 @@
+---
+/**
+ * The map: everything it can show is in the HTML, each layer marked with the steps it belongs to (`data-en`). Without
+ * the script it shows the award (SIN_JS); scripts/plebiscito.ts changes the step.
+ */
+import { SIN_JS, type Capa, type Paso } from '../../lib/plebiscito';
+import { ANCHO, RECUADRO, type Dibujo } from '../../lib/plebiscito/dibujo';
+interface Props { m: Dibujo; pasos: Paso[] }
+const { m, pasos } = Astro.props;
+const en = (c: Capa) => { const ids = pasos.filter((p) => p.capas.includes(c)).map((p) => p.id); return { 'data-en': ids.join(' '), hidden: !ids.includes(SIN_JS) || undefined }; };
+const LINEAS = [['divisoria', 'divisoria'], ['argentina', 'l-arg'], ['chile', 'l-chi'], ['laudo', 'l-lau'], ['hoy', 'l-hoy']] as const;
+/** A name on the map; `|` breaks the line. */
+const PAISES = [[38, 336, 'CHILE', 'pais', 'start'], [322, 392, 'ARGENTINA', 'pais', 'end'], [9, 474, 'Pacífico', 'agua', 'start'], [320, 180, 'río|Chubut', 'agua', 'end'], [170, 16, 'Nahuel Huapi', 'agua', 'middle']] as const;
+const NOMBRES = [
+  ['cumbres', 100, 205, 'cumbres|altas', 'end'], ['divisoria', 236, 338, 'divisoria|de aguas', 'start'], ['argentina', 84, 196, 'pedido|argentino', 'end'],
+  ['chile', 236, 338, 'pedido|chileno', 'start'], ['laudo', 84, 398, 'laudo|de 1902', 'end', 'M87 398L150 376'], ['hoy', 84, 398, 'cambio|de 1966', 'end', 'M87 394L158 366'], ['hoy', 100, 205, 'límite', 'end'],
+] as const;
+const { x, y, ancho, alto } = RECUADRO, caja = { x, y, width: ancho, height: alto };
+---
+<svg class="pb-mapa" viewBox={`0 0 ${ANCHO} ${m.alto}`} role="img" aria-labelledby="pb-mapa-t pb-mapa-d">
+  <title id="pb-mapa-t">Mapa de la cordillera entre 41° y 44,6° de latitud sur</title>
+  <desc id="pb-mapa-d">La línea que pedía la Argentina va por el oeste. La que pedía Chile, por el este. La colonia 16 de Octubre está entre las dos. La línea del laudo pasa por el medio y deja la colonia en la Argentina.</desc>
+  <defs>
+    <pattern id="pb-raya" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" class="p-f" /><path d="M0 0V7" class="p-l" /></pattern>
+    <clipPath id="pb-recorte"><rect {...caja} /></clipPath>
+  </defs>
+  <rect width={ANCHO} height={m.alto} class="mar" /><path d={m.tierra} class="tierra" />
+  <g {...en('disputa')}><path d={m.disputa} class="disputa" /></g>
+  <g {...en('reparto')}><path d={m.disputa} class="para-chile" /><path d={m.paraArgentina} class="para-arg" /></g>
+  <path d={m.rios} class="rio" /><path d={m.lagos} class="lago" />
+  <g {...en('cumbres')}><path d={m.picos} class="pico" /></g>
+  {LINEAS.map(([id, clase]) => <g {...en(id)}>{m.linea(id).map((t) => <path d={t.d} class:list={['l', clase, { inter: t.claro }]} />)}</g>)}
+  {PAISES.map(([tx, ty, texto, clase, ancla]) => <text x={tx} y={ty} class={clase} text-anchor={ancla}>{texto.split('|').map((l, i) => <tspan x={tx} dy={i ? '1.08em' : '0'}>{l}</tspan>)}</text>)}
+  {NOMBRES.map(([capa, tx, ty, texto, ancla, guia]) => (
+    <g {...en(capa)}>{guia && <path class="guia" d={guia} />}<text x={tx} y={ty} text-anchor={ancla}>{texto.split('|').map((l, i) => <tspan x={tx} dy={i ? '1.08em' : '0'}>{l}</tspan>)}</text></g>
+  ))}
+  <g {...en('valle')}><circle cx={m.colonia.x} cy={m.colonia.y} r="5" class="valle" /></g>
+  <g {...en('escuela')}><circle cx={m.colonia.x} cy={m.colonia.y} r="11" class="aro" /></g>
+  <g {...en('valle')}><text x={m.colonia.x + 11} y={m.colonia.y - 6} class="col">colonia</text></g>
+  <g aria-hidden="true">
+    <rect {...caja} class="r-mar" />
+    <g clip-path="url(#pb-recorte)"><path d={m.recuadro.tierra} class="tierra" /><path d={m.recuadro.borde} class="r-borde" /><rect {...m.recuadro.aqui} class="r-aqui" /></g>
+    <rect {...caja} class="r-marco" />
+  </g>
+</svg>

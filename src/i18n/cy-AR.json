@@ -1097,6 +1097,7 @@
       "letras_1": "Mae geiriau'r hyn sy'n cael ei ganu'n dod gan gynhaliwr yr archif a'r gymuned. Mae'r chwaraewr yn enwi pob darn efo'i awdur, ei hawliau a'i ffynhonnell. Os mai chi biau'r hawliau ar eiriau a dydach chi ddim isio iddyn nhw gael eu cyhoeddi, gwelwch",
       "letras_derechos": "Hawlfraint a thynnu cynnwys",
       "documentos_titulo": "Testun awtomatig y dogfennau",
+      "mapas_titulo": "Mapiau",
       "sitio_titulo": "Y wefan a'r data",
       "gracias_titulo": "Diolch",
       "gracias_1": "Diolch yn arbennig i Uned Technolegau Iaith Prifysgol Bangor am gyhoeddi eu model Cymraeg yn agored: hebddo, mi fyddai Cymraeg fideos y Wladfa'n dal heb destun.",
@@ -1117,7 +1118,10 @@
         "tts_cy": "Model llais Cymraeg ar gyfer darllen lleol yn y porwr (Prifysgol Bangor).",
         "tts_es": "Model llais Sbaeneg yr Ariannin (Piper) ar gyfer darllen lleol.",
         "onnxruntime": "Rhedeg modelau niwral yn lleol drwy WebAssembly.",
-        "piper_wasm": "Ffonemeiddio lleol yn y porwr ar gyfer Cymraeg a Sbaeneg."
+        "piper_wasm": "Ffonemeiddio lleol yn y porwr ar gyfer Cymraeg a Sbaeneg.",
+        "osm": "Safleoedd y lleoedd, a rhai pwyntiau ar fap ffin 1902. Cyhoeddir data'r map hwnnw dan yr un drwydded.",
+        "naturalearth": "Arfordiroedd, afonydd, llynnoedd a ffiniau. Parth cyhoeddus.",
+        "mapa1902": "Map swyddogol y cyflafareddiad, a argraffwyd yn Llundain. Ohono y darllenwyd y llinellau yr oedd yr Ariannin a Chile yn gofyn amdanynt."
       },
       "gracias_aportes": "Diolch i'r bobl sydd wedi cyfrannu ffeithiau a dogfennau i'r archif:",
       "tts_titulo": "Darllen yn uchel yn y porwr"
@@ -1601,6 +1605,12 @@
     },
     "pie": "Daw'r rhifau o adroddiad swyddogol 1882, fel y cyhoeddodd Y Drych nhw ar 26 Ebrill 1883. Un o swyddogion y Llywodraeth, Finoquetto, sgwennodd o, nid y gwladfawyr, a wrthododd y flwyddyn honno anfon eu plant i'r ysgol genedlaethol. Dydy'r bobloedd brodorol ddim wedi'u cyfri: dim ond am y rhai ddaeth i fasnachu mae'r adroddiad yn sôn.",
     "leer": "Darllen yr adroddiad cyfan"
+  },
+  "plebiscito": {
+    "titulo": "Pleidlais 1902",
+    "lema": "Yr hyn a wyddom am 30 Ebrill yn ysgol gwladfa 16 de Octubre, a sut y tynnwyd y ffin â Chile. Gyda map gam wrth gam.",
+    "entrar": "Darllen yr erthygl",
+    "idioma": "Mae'r erthygl yn Sbaeneg am y tro."
   },
   "cartas": {
     "titulo": "Llythyrau o'r Wladfa",

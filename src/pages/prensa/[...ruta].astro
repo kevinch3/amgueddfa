@@ -10,7 +10,7 @@ import { RECORTE } from '../../lib/colonia-1882';
 import { isPublic } from '../../lib/visibilidad';
 import { numeros, thumbUrl } from '../../lib/catalog';
 import type { Coleccion } from '../../lib/colecciones';
-import { contentLang, intlLocales, t } from '../../lib/i18n';
+import { DEFAULT_LOCALE, contentLang, intlLocales, locale, t } from '../../lib/i18n';
 import { rootUrl, url } from '../../lib/paths';
 import { anosDe, conEisteddfod, diaDe, fechaCorta, legibles, mesNombre, porMes, prensaAbierta, resumenClaves, textoDe, titular, titulares } from '../../lib/prensa';
 import { absUrl, breadcrumbJsonLd, ldGraph } from '../../lib/seo';
@@ -112,6 +112,14 @@ const jsonLd = ldGraph(
           <a class="btn" href={url('prensa/colonia-1882/')}>{t('colonia1882.entrar')}</a>
         </section>
       )}
+      <section class="pr-cartas" aria-labelledby="pr-1902-t">
+        <div>
+          <h2 id="pr-1902-t"><a href={url('plebiscito-1902/')}>{t('plebiscito.titulo')}</a></h2>
+          <p>{t('plebiscito.lema')}</p>
+          {locale() !== DEFAULT_LOCALE && <p class="muted">{t('plebiscito.idioma')}</p>}
+        </div>
+        <a class="btn" href={url('plebiscito-1902/')}>{t('plebiscito.entrar')}</a>
+      </section>
       <LineaPrensa />
       <ul class="colecciones">
         {titulos.map(({ c, n, desde, hasta, thumb }) => (

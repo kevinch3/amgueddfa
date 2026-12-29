@@ -1097,6 +1097,7 @@
       "letras_1": "Les paroles de ce qui est chanté sont fournies par le responsable de l'archive et par la communauté. Le lecteur indique pour chaque œuvre son auteur, ses droits et sa source. Si vous détenez les droits d'un texte et ne souhaitez pas qu'il soit publié, voir",
       "letras_derechos": "Droits d'auteur et retrait de contenu",
       "documentos_titulo": "Texte automatique des documents",
+      "mapas_titulo": "Cartes",
       "sitio_titulo": "Site et données",
       "gracias_titulo": "Remerciements",
       "gracias_1": "Merci tout particulièrement à l'Unité des technologies du langage de l'Université de Bangor d'avoir publié son modèle gallois en accès libre : sans lui, le gallois des vidéos de la Wladfa serait toujours sans texte.",
@@ -1117,7 +1118,10 @@
         "tts_cy": "Modèle vocal gallois pour la synthèse locale dans le navigateur (Bangor University).",
         "tts_es": "Modèle vocal en espagnol argentin (Piper) pour la lecture locale.",
         "onnxruntime": "Exécution locale de modèles neuronaux dans le navigateur via WebAssembly.",
-        "piper_wasm": "Phonétisation locale dans le navigateur pour le gallois et l'espagnol."
+        "piper_wasm": "Phonétisation locale dans le navigateur pour le gallois et l'espagnol.",
+        "osm": "Positions des lieux et de certains points de la carte de la frontière de 1902. Les données de cette carte sont publiées sous la même licence.",
+        "naturalearth": "Côtes, rivières, lacs et frontières. Domaine public.",
+        "mapa1902": "La carte officielle de l'arbitrage, imprimée à Londres. Nous y avons lu les lignes que demandaient l'Argentine et le Chili."
       },
       "gracias_aportes": "Merci aux personnes qui ont apporté des informations et des documents aux archives :",
       "tts_titulo": "Lecture vocale dans le navigateur"
@@ -1601,6 +1605,12 @@
     },
     "pie": "Les chiffres viennent du rapport officiel de 1882, tel que Y Drych l’a publié le 26 avril 1883. Il a été écrit par un fonctionnaire du gouvernement, Finoquetto, et non par les colons, qui refusèrent cette année-là d’envoyer leurs enfants à l’école nationale. Les peuples autochtones ne sont pas comptés : le rapport ne mentionne que ceux qui sont venus faire du commerce.",
     "leer": "Lire le rapport complet"
+  },
+  "plebiscito": {
+    "titulo": "Le plébiscite de 1902",
+    "lema": "Ce que nous savons du 30 avril à l'école de la colonie 16 de Octubre, et comment la frontière avec le Chili a été tracée. Avec une carte pas à pas.",
+    "entrar": "Lire l'article",
+    "idioma": "L'article est en espagnol pour l'instant."
   },
   "cartas": {
     "titulo": "Lettres de la colonie",

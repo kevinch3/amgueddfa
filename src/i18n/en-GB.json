@@ -1097,6 +1097,7 @@
       "letras_1": "The lyrics of what is sung are supplied by the archive's maintainer and the community. The player names each piece with its author, its rights and its source. If you hold the rights to a lyric and do not want it published, see",
       "letras_derechos": "Copyright and content removal",
       "documentos_titulo": "Automatic text of the documents",
+      "mapas_titulo": "Maps",
       "sitio_titulo": "Site and data",
       "gracias_titulo": "Thanks",
       "gracias_1": "Special thanks to Bangor University's Language Technologies Unit for publishing their Welsh model openly: without it, the Welsh in the Wladfa's videos would still have no text.",
@@ -1117,7 +1118,10 @@
         "tts_cy": "Welsh voice model for local browser speech synthesis (Bangor University).",
         "tts_es": "Argentine Spanish voice model (Piper) for local read-aloud.",
         "onnxruntime": "Local neural network inference in the browser via WebAssembly.",
-        "piper_wasm": "Local browser phonemisation for Welsh and Spanish."
+        "piper_wasm": "Local browser phonemisation for Welsh and Spanish.",
+        "osm": "Positions of the places, and of some points on the map of the 1902 border. That map's data are published under the same licence.",
+        "naturalearth": "Coasts, rivers, lakes and borders. Public domain.",
+        "mapa1902": "The official map of the arbitration, printed in London. We read from it the lines Argentina and Chile asked for."
       },
       "gracias_aportes": "Thank you to the people who have contributed facts and documents to the archive:",
       "tts_titulo": "Browser read-aloud"
@@ -1601,6 +1605,12 @@
     },
     "pie": "The numbers come from the official report for 1882, as Y Drych published them on 26 April 1883. It was written by a government official, Finoquetto, and not by the settlers, who that year refused to send their children to the national school. The indigenous peoples are not counted: the report mentions only those who came to trade.",
     "leer": "Read the full report"
+  },
+  "plebiscito": {
+    "titulo": "The plebiscite of 1902",
+    "lema": "What we know of 30 April at the school of the 16 de Octubre settlement, and how the border with Chile was drawn. With a step-by-step map.",
+    "entrar": "Read the article",
+    "idioma": "The article is in Spanish for now."
   },
   "cartas": {
     "titulo": "Letters from the Welsh settlement",

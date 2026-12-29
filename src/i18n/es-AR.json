@@ -1097,6 +1097,7 @@
       "letras_1": "Las letras de lo que se canta las aportan el mantenedor del archivo y la comunidad. El reproductor nombra cada obra con su autor, sus derechos y su fuente. Si sos titular de una letra y no querés que se publique, mirá",
       "letras_derechos": "Derechos de autor y retiro de contenido",
       "documentos_titulo": "Texto automático de los documentos",
+      "mapas_titulo": "Mapas",
       "sitio_titulo": "Sitio y datos",
       "gracias_titulo": "Agradecimientos",
       "gracias_1": "Gracias en especial a la Unidad de Tecnologías del Lenguaje de la Universidad de Bangor por publicar abiertamente su modelo de galés: sin él, el galés de los videos de la Wladfa seguiría sin texto.",
@@ -1117,7 +1118,10 @@
         "tts_cy": "Modelo de voz en galés para lectura local en el navegador (Bangor University).",
         "tts_es": "Modelo de voz en castellano rioplatense (Piper) para lectura local.",
         "onnxruntime": "Ejecución local de modelos neuronales mediante WebAssembly.",
-        "piper_wasm": "Fonetización local en el navegador para galés y castellano."
+        "piper_wasm": "Fonetización local en el navegador para galés y castellano.",
+        "osm": "Posiciones de los lugares y de algunos puntos del mapa del límite de 1902. Los datos de ese mapa se publican bajo la misma licencia.",
+        "naturalearth": "Costas, ríos, lagos y límites. Dominio público.",
+        "mapa1902": "El mapa oficial del arbitraje, impreso en Londres. De ahí leímos las líneas que pedían la Argentina y Chile."
       },
       "gracias_aportes": "Gracias a las personas que aportaron datos y documentos al archivo:",
       "tts_titulo": "Lectura en voz alta en el navegador"
@@ -1601,6 +1605,12 @@
     },
     "pie": "Los números son del informe oficial de 1882, como los publicó Y Drych el 26 de abril de 1883. Lo escribió un funcionario del Gobierno, Finoquetto, y no los colonos, que ese año se negaron a mandar a sus hijos a la escuela nacional. Los pueblos originarios no están contados: el informe solo nombra a los que vinieron a comerciar.",
     "leer": "Leer el informe completo"
+  },
+  "plebiscito": {
+    "titulo": "El plebiscito de 1902",
+    "lema": "Qué sabemos del 30 de abril en la escuela de la colonia 16 de Octubre, y cómo se trazó el límite con Chile. Con un mapa paso a paso.",
+    "entrar": "Leer el artículo",
+    "idioma": "El artículo está en castellano."
   },
   "cartas": {
     "titulo": "Cartas de la colonia",

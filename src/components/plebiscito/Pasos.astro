@@ -1,0 +1,53 @@
+---
+/** The line step by step: the map, its six moments and the key. Without JavaScript the six read one after the other. */
+import Fuentes from './Fuentes.astro';
+import Mapa from './Mapa.astro';
+import { SIN_JS, type Capa, type Paso } from '../../lib/plebiscito';
+import type { Dibujo } from '../../lib/plebiscito/dibujo';
+interface Props { m: Dibujo; pasos: Paso[] }
+const { m, pasos } = Astro.props;
+const ids = (c: Capa) => pasos.filter((p) => p.capas.includes(c)).map((p) => p.id);
+const LEYENDA: { capa: Capa; clase?: string; caja?: string; texto: string }[] = [
+  { capa: 'cumbres', texto: 'Cumbres más altas' }, { capa: 'divisoria', clase: 'divisoria', texto: 'Divisoria de aguas' },
+  { capa: 'argentina', clase: 'l-arg', texto: 'Línea que pedía la Argentina' }, { capa: 'chile', clase: 'l-chi', texto: 'Línea que pedía Chile' },
+  { capa: 'disputa', caja: 'disputa', texto: 'Zona que pedían los dos' }, { capa: 'laudo', clase: 'l-lau', texto: 'Línea del laudo' },
+  { capa: 'reparto', caja: 'para-arg', texto: 'Quedó para la Argentina' }, { capa: 'reparto', caja: 'para-chile', texto: 'Quedó para Chile' },
+  { capa: 'hoy', clase: 'l-hoy', texto: 'Límite actual' },
+];
+// the steps that draw a line with some lighter stretch
+const conClaros = pasos.filter((p) => (['argentina', 'chile', 'divisoria', 'laudo', 'hoy'] as const).some((c) => p.capas.includes(c) && m.linea(c).some((t) => t.claro))).map((p) => p.id);
+const oculta = (en: string[]) => (en.includes(SIN_JS) ? undefined : true);
+---
+<div class="pb-banda" data-pasos data-tts-ignore>
+  <div class="pb-fechas" role="group" aria-label="Elegí el momento">
+    {pasos.map((p) => <button type="button" data-ir={p.id}>{p.boton}</button>)}
+  </div>
+  <div class="pb-dos">
+    <div class="pb-banda-mapa">
+      <Mapa {m} {pasos} />
+      <p class="pb-sin-js">El mapa muestra noviembre de 1902.</p>
+    </div>
+    <div>
+      <div class="pb-mover"><button type="button" data-antes>Anterior</button><button type="button" data-sigue>Siguiente</button><span data-cuenta></span></div>
+      <ol aria-live="polite">
+        {pasos.map((p) => (
+          <li data-paso={p.id}>
+            <p class="cuando">{p.cuando}</p>
+            <h3>{p.titulo}</h3>
+            <p>{p.texto}</p>
+            <Fuentes fuentes={p.fuentes} />
+          </li>
+        ))}
+      </ol>
+      <ul class="pb-leyenda" aria-label="Referencias del mapa">
+        {LEYENDA.map((l) => (
+          <li data-en={ids(l.capa).join(' ')} hidden={oculta(ids(l.capa))}>
+            <svg viewBox="0 0 44 14" aria-hidden="true">{l.clase ? <path class={`l ${l.clase}`} d="M2 7H42" /> : l.caja ? <rect x="1" y="1" width="42" height="12" class={l.caja} /> : <path class="pico" d="M12 2l5 9h-10zM30 2l5 9h-10z" />}</svg><span>{l.texto}</span>
+          </li>
+        ))}
+        <li data-en={conClaros.join(' ')} hidden={oculta(conClaros)}><svg viewBox="0 0 44 14" aria-hidden="true"><path class="l l-lau inter" d="M2 7H42" /></svg><span>Más clara: por ahí el trazo no es seguro</span></li>
+      </ul>
+      <slot />
+    </div>
+  </div>
+</div>

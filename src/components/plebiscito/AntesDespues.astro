@@ -1,0 +1,27 @@
+---
+/** The article in two pictures: who claimed the valley before the award, and where the line went after it. */
+import type { Dibujo } from '../../lib/plebiscito/dibujo';
+interface Props { m: Dibujo }
+const { m } = Astro.props;
+const { x, y, width, height } = m.detalle;
+const caja = `${x} ${y} ${width} ${height}`;
+---
+<section class="pb-ad" aria-labelledby="pb-ad-t" data-tts-ignore>
+  <h2 id="pb-ad-t" class="sr-only">Antes y después</h2>
+  <figure>
+    <figcaption><b>Antes</b> <span>1898 a 1902</span></figcaption>
+    <svg class="pb-mini" viewBox={caja} role="img" aria-label="Antes del laudo: la colonia está dentro de la zona que piden los dos países.">
+      <rect {x} {y} {width} {height} class="mar" /><path d={m.tierra} class="tierra" /><path d={m.disputa} class="disputa" />
+      <path d={m.entera('argentina')} class="l l-arg" /><path d={m.entera('chile')} class="l l-chi" /><circle cx={m.colonia.x} cy={m.colonia.y} r="7" class="valle" />
+    </svg>
+    <p>Rayas: lo que pide la Argentina. Puntos: lo que pide Chile. La colonia <i class="punto"></i> está en el medio.</p>
+  </figure>
+  <figure>
+    <figcaption><b>Después</b> <span>Desde 1902</span></figcaption>
+    <svg class="pb-mini" viewBox={caja} role="img" aria-label="Después del laudo: la línea pasa al oeste de la colonia, que queda en la Argentina.">
+      <rect {x} {y} {width} {height} class="mar" /><path d={m.tierra} class="tierra" />
+      <path d={m.entera('laudo')} class="l l-lau" /><circle cx={m.colonia.x} cy={m.colonia.y} r="7" class="valle" />
+    </svg>
+    <p>La línea pasa al oeste. La colonia <i class="punto"></i> queda en la Argentina.</p>
+  </figure>
+</section>

@@ -46,6 +46,10 @@ ${prensaText}
 
 - [Lugares](${absUrl(url('lugares/', 'es'))}): las capillas galesas, los cementerios y los sitios del circuito galés del Chubut, en un mapa y una lista; cada uno con una vista en 3D para recorrer.
 
+## Historia
+
+- [El plebiscito de 1902](${absUrl(url('plebiscito-1902/', 'es'))}): cómo se trazó el límite entre la Argentina y Chile en la colonia 16 de Octubre (Cwm Hyfryd, hoy Trevelin): qué pasó el 30 de abril de 1902 según cada testigo, un mapa en seis pasos, el laudo, la prensa y lo que falta encontrar, con sus fuentes. Los datos del mapa tienen licencia ODbL.
+
 ## Barcos
 
 - [Los barcos](${absUrl(url('barcos/', 'es'))}): cómo cruzaron el mar los galeses que fueron al Chubut (Mimosa 1865, Electric Spark y Hipparchus 1874, Luzerne, Maskelyne, Archimedes y Olbers 1875, Vesta 1886, Orita 1911): el Mimosa en 3D, cinco viajes paso a paso y la vida a bordo, con sus fuentes.

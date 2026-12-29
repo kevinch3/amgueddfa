@@ -1,0 +1,190 @@
+---
+/**
+ * The plebiscite of 1902 and the line in the Andes: a long text with a map in steps
+ * (docs/superpowers/specs/2026-12-29-plebiscito-1902-design.md). Not an «artículo» of the Eisteddfod archive, but its
+ * text goes through the same renderer. Spanish only, like Lugares and Barcos (#312).
+ */
+import { getEntry } from 'astro:content';
+import AntesDespues from '../components/plebiscito/AntesDespues.astro';
+import Fuentes from '../components/plebiscito/Fuentes.astro';
+import Pasos from '../components/plebiscito/Pasos.astro';
+import ListenBar from '../components/ListenBar.astro';
+import ListenButton from '../components/ListenButton.astro';
+import Base from '../layouts/Base.astro';
+import { lineasAntesDelCuerpo, readingMinutes, renderArticulo } from '../lib/articulos';
+import { archivoCtx } from '../lib/articulos-data';
+import { numeros } from '../lib/catalog';
+import { conEnlaces, copiarEnlaceHtml } from '../lib/copiar-enlace';
+import { DEFAULT_LOCALE, formatDate, locale, t, tAround } from '../lib/i18n';
+import { rootUrl, url } from '../lib/paths';
+import { DATOS, MAPA, bloques, validar } from '../lib/plebiscito';
+import { dibujar } from '../lib/plebiscito/dibujo';
+import { textoDe } from '../lib/prensa';
+import { absUrl, breadcrumbJsonLd } from '../lib/seo';
+import { isPublic } from '../lib/visibilidad';
+import { readFileSync } from 'node:fs';
+
+const entrada = (await getEntry('historia', 'plebiscito-1902'))!;
+const { data, filePath } = entrada, cuerpo = entrada.body!;
+/** The words of a public issue of our press; null when the page does not exist. */
+const numero = (id: string): string | null => {
+  const [coleccion, n] = id.split('/');
+  if (!numeros(coleccion).some((i) => i.numero === n && isPublic(i))) return null;
+  return (textoDe(coleccion, n)?.articulos ?? []).map((a) => [a.titulo, ...a.texto].join('\n')).join('\n');
+};
+const errores = validar(DATOS, MAPA, cuerpo, numero);
+if (errores.length) throw new Error(`/plebiscito-1902/ (src/content/historia, src/data/plebiscito-1902*.json):\n${errores.join('\n')}`);
+
+const antesDelCuerpo = lineasAntesDelCuerpo(readFileSync(filePath!, 'utf8'), cuerpo);
+const html = (md: string, linea: number) => conEnlaces(renderArticulo(md, filePath!, archivoCtx(), antesDelCuerpo + linea))
+  .replace(/href="\/([^"]*)"/g, (_, u) => `href="${url(u)}"`)
+  .replace(/<p>(?=Fuentes?: )/g, '<p class="pb-fuente" data-tts-ignore>');
+const m = dibujar(MAPA);
+const enPagina = (u: string) => (u.startsWith('/') ? url(u.slice(1)) : u);
+const [titulo, bajada] = data.title.split(': ');
+// The head of a page cannot say that its words are in another language, so there they are translated.
+const cabeza = locale() === DEFAULT_LOCALE ? { title: data.title, description: data.resumen } : { title: t('plebiscito.titulo'), description: `${t('plebiscito.lema')} ${t('plebiscito.idioma')}` };
+const [porAntes, porDespues] = tAround('articulos.por', 'autor');
+const DATOS_DEL_MAPA = 'https://github.com/kevinch3/amgueddfa/blob/main/src/data/plebiscito-1902-mapa.json';
+const palabras = [cuerpo, ...DATOS.pasos.map((p) => p.texto), ...DATOS.personas.grupos.flatMap((g) => g.gente.map((x) => x.texto)), ...DATOS.prensa.flatMap((p) => [p.falta, ...p.notas.map((n) => n.dice)])].join(' ').replace(/\]\([^)]*\)/g, '');
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Article', headline: data.title, author: { '@type': 'Organization', name: data.autor, url: absUrl(rootUrl('es')) }, datePublished: data.fecha.toISOString().slice(0, 10), inLanguage: 'es', description: data.resumen, url: absUrl(url('plebiscito-1902/', 'es')) },
+    breadcrumbJsonLd([{ name: t('sitio.nombre'), url: absUrl(rootUrl()) }, { name: titulo }]),
+  ],
+};
+---
+<Base title={cabeza.title} description={cabeza.description} jsonLd={ld} searchable>
+  <nav class="crumbs" aria-label={t('comun.miga')} data-pagefind-ignore="all">
+    <ol>
+      <li><a href={rootUrl()}>{t('sitio.nombre')}</a></li>
+      <li aria-current="page" lang="es">{titulo}</li>
+    </ol>
+  </nav>
+  <article class="pb articulo" id="articulo">
+    <header class="art-head measure">
+      <h1 id="articulo-titulo" lang="es">{titulo}<span class="sr-only">: </span><span class="pb-bajada">{bajada.charAt(0).toUpperCase() + bajada.slice(1)}</span></h1>
+      <p class="art-meta">{porAntes}<strong>{data.autor}</strong>{porDespues} · {formatDate(data.fecha, 'long', 'UTC')} · {t('articulos.minutos', { n: readingMinutes(palabras) })}</p>
+      <p class="art-acciones">
+        <ListenButton target="articulo" lang="es" heading="articulo-titulo" />
+        <Fragment set:html={copiarEnlaceHtml({ heading: 'articulo-titulo' })} />
+      </p>
+    </header>
+    <div lang="es">
+      {bloques(cuerpo).map((b) => 'md' in b ? <div class="art-body measure" set:html={html(b.md, b.linea)} />
+        : b.marca === 'antes-despues' ? <AntesDespues {m} />
+        : b.marca === 'mapa' ? (
+          <Fragment>
+            <script is:inline>document.documentElement.classList.add('pb-js');</script>
+            <Pasos {m} pasos={DATOS.pasos}>
+              <details>
+                <summary>Cómo hicimos este mapa</summary>
+                <p>La línea que pedía Chile y la divisoria de aguas las leímos a ojo del mapa general que el gobierno argentino imprimió en Londres en 1902. Ese mapa puede errar unos 8 km. La del laudo es el límite de hoy, salvo en el río Encuentro. La de la Argentina la seguimos por ahí donde coinciden, y en el resto sale del mapa de 1902. La Argentina fue corrigiendo su propuesta durante el juicio: acá va la de 1898. Los ríos y lagos chicos son aproximados.</p>
+                <p>Datos: <a href={MAPA.fuentes.naturalearth.url} rel="noopener">Natural Earth</a> · <a href={MAPA.fuentes.mapa1902.url} rel="noopener">Mapa general de 1902</a> · <a href={MAPA.fuentes.wikidata.url} rel="noopener">Wikidata</a> · © colaboradores de <a href={MAPA.fuentes.osm.url} rel="noopener">OpenStreetMap</a>. Los <a href={DATOS_DEL_MAPA} rel="noopener">datos de este mapa</a> se pueden usar bajo la <a href={MAPA.licencia.url} rel="noopener license">Open Database License (ODbL)</a>.</p>
+              </details>
+            </Pasos>
+          </Fragment>
+        ) : b.marca === 'personas' ? (
+          <div data-tts-ignore>
+            <div class="pb-personas">
+              {DATOS.personas.grupos.map((g) => <section><h3>{g.titulo}</h3><dl>{g.gente.map((p) => <><dt>{p.nombre}</dt><dd>{p.texto}</dd></>)}</dl></section>)}
+            </div>
+            <Fuentes fuentes={DATOS.personas.fuentes} />
+          </div>
+        ) : b.marca === 'prensa' ? (
+          <div class="pb-prensa" data-tts-ignore>
+            {DATOS.prensa.map((p) => (
+              <section>
+                <h3>{p.pais}</h3>
+                {p.notas.length > 0 && <ul>{p.notas.map((n) => <li><a href={enPagina(n.url)} rel={n.url.startsWith('/') ? undefined : 'noopener'}>{n.texto}</a>. {n.dice}</li>)}</ul>}
+                {p.falta && <p class="hueco">{p.falta}</p>}
+              </section>
+            ))}
+          </div>
+        ) : <ul class="measure pb-falta">{DATOS.falta.map((f) => <li><b>{f.que}:</b> {f.dato}.</li>)}</ul>)}
+    </div>
+  </article>
+  <ListenBar />
+  <script>import '../scripts/copiar-enlace.ts';</script>
+  <script>import '../scripts/tts-ui.ts';</script>
+  <script>import '../scripts/plebiscito.ts';</script>
+</Base>
+
+<style is:global>
+  .pb { --mar: #3d6167; --tierra: #efe8d8; --banda: #2f4d52; }
+  .pb .pb-bajada { display: block; font-size: 1.3rem; font-weight: 400; color: var(--ink-soft); margin-top: 0.35rem; }
+  .pb-fuente { font: 0.9rem/1.5 var(--sans); color: var(--ink-soft); overflow-wrap: anywhere; }
+  .pb-fuente a { color: inherit; }
+  .pb .art-body h2 { font-size: 1.5rem; }
+  .pb .art-seccion { margin-top: 2.75rem; }
+  .pb .art-seccion h2::after { content: ''; display: block; width: 2.5rem; height: 3px; background: var(--highlight); margin-top: 0.45rem; }
+  .pb .art-body h3 { margin-top: 1.75rem; }
+  .pb :is(.art-body ul, .pb-falta) { padding-left: 1.2rem; }
+  .pb :is(.art-body, .pb-falta) li { margin: 0.45rem 0; }
+
+  .pb .mar { fill: var(--mar); } .pb .tierra { fill: var(--tierra); }
+  .pb .rio { fill: none; stroke: #8aa3a5; stroke-width: 1.3; stroke-linejoin: round; } .pb .lago { fill: #8aa3a5; }
+  .pb .l { fill: none; stroke: var(--ink); stroke-linejoin: round; }
+  .pb .l-arg { stroke-width: 2.2; stroke-dasharray: 9 4.5; }
+  .pb .l-chi { stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 0.1 5.6; }
+  .pb :is(.l-lau, .l-hoy) { stroke: var(--highlight); stroke-width: 3.2; stroke-linecap: round; }
+  .pb .divisoria { stroke-width: 2; stroke-linecap: round; stroke-dasharray: 0.1 4; }
+  .pb .inter { opacity: 0.42; }
+  .pb .pico { fill: var(--ink-soft); }
+  .pb .p-f { fill: #dfd5bd; } .pb .p-l { stroke: #8b8672; stroke-width: 1.6; }
+  .pb .disputa { fill: url(#pb-raya); } .pb .para-arg { fill: #dccfae; } .pb .para-chile { fill: #c3cfcb; }
+  .pb .valle { fill: var(--ink); stroke: #fff; stroke-width: 2; } .pb .aro { fill: none; stroke: var(--ink); stroke-width: 2; }
+  .pb .guia { stroke: var(--ink); stroke-width: 1; fill: none; }
+  .pb .r-mar { fill: #547479; } .pb .r-borde { fill: none; stroke: var(--ink-soft); stroke-width: 0.7; } .pb .r-marco { fill: none; stroke: #fff; stroke-width: 1.5; }
+  .pb .r-aqui { fill: var(--highlight); fill-opacity: 0.35; stroke: var(--highlight); stroke-width: 1.6; }
+  .pb-mapa { display: block; width: 100%; height: auto; }
+  .pb-mapa [hidden] { display: none; } /* the browser's own rule for `hidden` does not reach SVG elements */
+  .pb-mapa text { font: 600 14.6px/1 var(--sans); fill: var(--ink); paint-order: stroke; stroke: var(--tierra); stroke-width: 3.4px; stroke-linejoin: round; }
+  .pb-mapa .pais { font-weight: 700; letter-spacing: 0.08em; fill: #5d5a4e; } .pb-mapa .col { font-weight: 700; }
+  .pb-mapa .agua { font-weight: 400; font-style: italic; fill: #36565b; }
+
+  .pb-ad { margin: 1.5rem 0 2.5rem; max-width: 46rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 1.5rem; }
+  .pb-ad figure { margin: 0; min-width: 0; }
+  .pb-ad figcaption { font: 1rem/1.3 var(--sans); margin-bottom: 0.4rem; }
+  .pb-ad figcaption b { display: block; font-size: 1.25rem; } .pb-ad figcaption span { color: var(--ink-soft); }
+  .pb-mini { display: block; width: 100%; height: auto; border: 1px solid var(--edge); }
+  .pb-mini .l-arg { stroke-width: 3.2; stroke-dasharray: 12 6; } .pb-mini .l-chi { stroke-width: 4.4; stroke-dasharray: 0.1 8; } .pb-mini .l-lau { stroke-width: 4.6; }
+  .pb-ad figure p { font: 1rem/1.4 var(--sans); margin: 0.5rem 0 0; }
+  .pb-ad .punto { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--ink); }
+
+  .pb-banda { background: var(--banda); color: #f6f3ea; padding: 1.25rem 1rem 1.5rem; margin: 0 calc(-1 * var(--gutter)); }
+  .pb-banda :is(.pb-fuente, a, h3) { color: #f6f3ea; } .pb-banda :is(button, a, summary):focus-visible { outline-color: #fff; }
+  .pb-banda button { font: 600 1rem/1.2 var(--sans); min-height: 44px; min-width: 44px; padding: 0.5rem 0.8rem; border: 1px solid #c4d6d4; border-radius: 4px; background: transparent; color: #f6f3ea; cursor: pointer; }
+  .pb-banda button[aria-pressed='true'] { background: #f6f3ea; color: var(--banda); border-color: #f6f3ea; } .pb-banda button:disabled { opacity: 0.5; cursor: default; }
+  .pb-banda :is(.pb-fechas, .pb-mover) { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; } .pb-banda .pb-fechas { margin-bottom: 1rem; }
+  .pb-dos { display: grid; gap: 1rem; } .pb-banda-mapa { max-width: 34rem; }
+  .pb-banda ol { list-style: none; margin: 1rem 0 0; padding: 0; } .pb-banda ol li { margin-bottom: 1.5rem; } .pb-banda ol p { margin: 0.35rem 0; }
+  .pb-banda h3 { font-size: 1.5rem; margin: 0.15rem 0 0.3rem; } .pb-banda .cuando { font: 600 1rem/1.4 var(--sans); }
+  .pb-leyenda { list-style: none; margin: 0.75rem 0; padding: 0; display: grid; gap: 0.45rem; font: 1rem/1.35 var(--sans); }
+  .pb-leyenda li { display: flex; gap: 0.65rem; align-items: center; } .pb-leyenda li[hidden] { display: none; }
+  .pb-leyenda svg { width: 52px; height: 17px; flex: none; background: var(--tierra); }
+  .pb-banda summary { font: 600 1rem/1.4 var(--sans); min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; }
+  .pb-banda details p { font: 0.95rem/1.5 var(--sans); }
+  .pb-sin-js { font: 0.95rem/1.4 var(--sans); margin: 0.5rem 0 0; }
+  .pb-js .pb-sin-js, html:not(.pb-js) .pb-banda :is(.pb-fechas, .pb-mover) { display: none; }
+  /* until the script picks a step, only the first one: the page does not jump when it wakes */
+  .pb-js .pb-banda ol:not(:has([data-paso][hidden])) li:not(:first-child) { display: none; }
+  .pb-js .pb-banda ol { min-height: 19rem; }
+
+  .pb :is(.pb-personas, .pb-prensa) { display: grid; gap: 1.5rem 2.5rem; margin: 1rem 0; }
+  .pb :is(.pb-personas, .pb-prensa) section { border-top: 2px solid var(--ink); padding-top: 0.6rem; }
+  .pb-personas dl { margin: 0; } .pb-personas dt { font-weight: 600; } .pb-personas dd { margin: 0 0 0.6rem; color: var(--ink-soft); }
+  .pb-prensa ul { margin: 0; padding-left: 1.1rem; } .pb-prensa li { margin: 0.4rem 0; }
+  .pb-prensa .hueco { border-left: 3px dashed var(--edge); padding-left: 0.75rem; margin: 0.75rem 0 0; color: var(--ink-soft); }
+  @media (min-width: 40rem) { .pb-banda { margin: 0; padding: 1.75rem; } .pb :is(.pb-personas, .pb-prensa) { grid-template-columns: 1fr 1fr; } .pb .pb-bajada { font-size: 1.5rem; } }
+  @media (min-width: 56.25rem) {
+    .pb-dos { grid-template-columns: minmax(0, 47%) minmax(0, 1fr); gap: 2.25rem; align-items: start; }
+    .pb-mapa text { font-size: 11px; stroke-width: 2.8px; }
+    .pb .pb-personas { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  }
+  @media (prefers-contrast: more) { .pb .inter { opacity: 0.6; } .pb .rio { stroke: #55787c; } }
+  @media (forced-colors: active) { .pb :is(.pb-mapa, .pb-mini, .pb-leyenda svg) { forced-color-adjust: none; } }
+  @media print { .pb-banda :is(.pb-fechas, .pb-mover) { display: none; } }
+</style>

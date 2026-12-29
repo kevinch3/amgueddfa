@@ -13505,6 +13505,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "b3a6c9be-32ea-452b-94bc-2c018dcf86bc",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2027,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa 2027 (archivo): https://amgueddfa.org/item/111388c0b799/",
+      "lote": "c02505ba-0bce-4d54-ac42-cea02b0ade2a",
+      "value": "Semana del Eisteddfod: 25 al 31 de octubre de 2027, en el Salón San David de Trelew (según el programa)."
+    },
+    "created_at": "2026-12-29T07:18:06.891816+00:00",
+    "reviewed_at": "2026-12-29T07:18:06.891816+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "b3b5744a-0bcf-45d5-9a1c-cc86b50ec25d",
     "type": "upload",
     "coleccion": "chubut",
@@ -13924,6 +13940,22 @@
     },
     "created_at": "2026-11-14T16:22:32.048361+00:00",
     "reviewed_at": "2026-11-14T16:22:32.048361+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "b990b8ec-a5b1-4292-9092-b44399fe975e",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2027,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "Programa 2027 (archivo): https://amgueddfa.org/item/111388c0b799/",
+      "lote": "c02505ba-0bce-4d54-ac42-cea02b0ade2a",
+      "value": "Salón San David, Trelew"
+    },
+    "created_at": "2026-12-29T07:18:06.891816+00:00",
+    "reviewed_at": "2026-12-29T07:18:06.891816+00:00",
     "display_name": "Kevin Roberts"
   },
   {

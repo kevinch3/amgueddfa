@@ -81338,6 +81338,123 @@
    "cabecera": "Y Drych"
   },
   {
+   "id": "f7827f1c3662",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1882,
+    "inferred": false,
+    "undated": false,
+    "month": 7,
+    "day": 12
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1882-07-12",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1882/1882-07-12_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4272480/4272493/109/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-27",
+   "note_public": "Página 13 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1882) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "f7827f1c3662/thumb.webp",
+   "page_paths": [
+    "f7827f1c3662/p01.webp"
+   ],
+   "page_size": [
+    637,
+    1344
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1882-07-12",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
+   "id": "86a8881facb7",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1882,
+    "inferred": false,
+    "undated": false,
+    "month": 7,
+    "day": 26
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1882-07-26",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1882/1882-07-26_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4272532/4272545/110/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 13 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1882) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "86a8881facb7/thumb.webp",
+   "page_paths": [
+    "86a8881facb7/p01.webp"
+   ],
+   "page_size": [
+    653,
+    2623
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1882-07-26",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
+   "id": "616a9b27e146",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1882,
+    "inferred": false,
+    "undated": false,
+    "month": 7,
+    "day": 26
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1882-07-26 (2)",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1882/1882-07-26-2_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4272532/4272546/111/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 14 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1882) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "616a9b27e146/thumb.webp",
+   "page_paths": [
+    "616a9b27e146/p01.webp"
+   ],
+   "page_size": [
+    623,
+    584
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1882-07-26-2",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
    "id": "5c7a1c74b012",
    "coleccion": "recortes",
    "fecha": {
@@ -81380,6 +81497,45 @@
    "cabecera": "Y Drych"
   },
   {
+   "id": "5317a349212e",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1882,
+    "inferred": false,
+    "undated": false,
+    "month": 8,
+    "day": 30
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1882-08-30",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1882/1882-08-30_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4272662/4272673/81/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 11 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1882) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "5317a349212e/thumb.webp",
+   "page_paths": [
+    "5317a349212e/p01.webp"
+   ],
+   "page_size": [
+    612,
+    606
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1882-08-30",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
    "id": "f5a488721639",
    "coleccion": "recortes",
    "fecha": {
@@ -81418,6 +81574,201 @@
    "table": null,
    "numero": "1882-09-14",
    "cabecera": "Y Drych"
+  },
+  {
+   "id": "1c1e3d456857",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1882,
+    "inferred": false,
+    "undated": false,
+    "month": 10,
+    "day": 7
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1882-10-07",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1882/1882-10-07_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4272809/4272830/230/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 21 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1882) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "1c1e3d456857/thumb.webp",
+   "page_paths": [
+    "1c1e3d456857/p01.webp"
+   ],
+   "page_size": [
+    608,
+    2120
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1882-10-07",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
+   "id": "68c91d5d7595",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1882,
+    "inferred": false,
+    "undated": false,
+    "month": 10,
+    "day": 18
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1882-10-18",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1882/1882-10-18_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4272843/4272856/162/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 13 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1882) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "68c91d5d7595/thumb.webp",
+   "page_paths": [
+    "68c91d5d7595/p01.webp"
+   ],
+   "page_size": [
+    608,
+    559
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1882-10-18",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
+   "id": "f189c3b49aec",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1882,
+    "inferred": false,
+    "undated": false,
+    "month": 11,
+    "day": 1
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1882-11-01",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1882/1882-11-01_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4272895/4272908/120/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-27",
+   "note_public": "Página 13 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1882) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "f189c3b49aec/thumb.webp",
+   "page_paths": [
+    "f189c3b49aec/p01.webp"
+   ],
+   "page_size": [
+    664,
+    2053
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1882-11-01",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
+   "id": "b0a20a17515f",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1882,
+    "inferred": false,
+    "undated": false,
+    "month": 11,
+    "day": 8
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1882-11-08",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1882/1882-11-08_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4272921/4272935/141/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-27",
+   "note_public": "Página 14 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1882) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "b0a20a17515f/thumb.webp",
+   "page_paths": [
+    "b0a20a17515f/p01.webp"
+   ],
+   "page_size": [
+    1075,
+    2997
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1882-11-08",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
+   "id": "090440b9c0db",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1882,
+    "inferred": false,
+    "undated": false,
+    "month": 11,
+    "day": 15
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1882-11-15",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1882/1882-11-15_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4272947/4272961/135/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 14 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1882) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "090440b9c0db/thumb.webp",
+   "page_paths": [
+    "090440b9c0db/p01.webp"
+   ],
+   "page_size": [
+    1072,
+    3022
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1882-11-15",
+   "cabecera": "Baner ac Amserau Cymru"
   },
   {
    "id": "4f82b5aad4e8",
@@ -81460,6 +81811,45 @@
    "table": null,
    "numero": "1882-11-30",
    "cabecera": "Y Drych"
+  },
+  {
+   "id": "13a7613a753b",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1882,
+    "inferred": false,
+    "undated": false,
+    "month": 12,
+    "day": 6
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1882-12-06",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1882/1882-12-06_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4273025/4273029/15/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-27",
+   "note_public": "Página 4 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1882) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "13a7613a753b/thumb.webp",
+   "page_paths": [
+    "13a7613a753b/p01.webp"
+   ],
+   "page_size": [
+    1088,
+    2999
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1882-12-06",
+   "cabecera": "Baner ac Amserau Cymru"
   },
   {
    "id": "398249768613",
@@ -81505,6 +81895,45 @@
    "cabecera": "Y Drych"
   },
   {
+   "id": "bb74409e6ea3",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1882,
+    "inferred": false,
+    "undated": false,
+    "month": 12,
+    "day": 9
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1882-12-09",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1882/1882-12-09_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4273042/4273047/65/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 5 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1882) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "bb74409e6ea3/thumb.webp",
+   "page_paths": [
+    "bb74409e6ea3/p01.webp"
+   ],
+   "page_size": [
+    623,
+    1550
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1882-12-09",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
    "id": "d02c6cabc5ff",
    "coleccion": "recortes",
    "fecha": {
@@ -81544,6 +81973,45 @@
    "table": null,
    "numero": "1882-12-14",
    "cabecera": "Y Drych"
+  },
+  {
+   "id": "e5bca37f2810",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1882,
+    "inferred": false,
+    "undated": false,
+    "month": 12,
+    "day": 20
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1882-12-20",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1882/1882-12-20_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4273077/4273091/144/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 14 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1882) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "e5bca37f2810/thumb.webp",
+   "page_paths": [
+    "e5bca37f2810/p01.webp"
+   ],
+   "page_size": [
+    639,
+    1732
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1882-12-20",
+   "cabecera": "Baner ac Amserau Cymru"
   },
   {
    "id": "a6ac8c858d85",
@@ -81589,6 +82057,123 @@
    "cabecera": "Y Drych"
   },
   {
+   "id": "69c5371fbc21",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1883,
+    "inferred": false,
+    "undated": false,
+    "month": 2,
+    "day": 14
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1883-02-14",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1883/1883-02-14_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4298726/4298739/96/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 13 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1883) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "69c5371fbc21/thumb.webp",
+   "page_paths": [
+    "69c5371fbc21/p01.webp"
+   ],
+   "page_size": [
+    632,
+    2390
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1883-02-14",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
+   "id": "003bae97b5ad",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1883,
+    "inferred": false,
+    "undated": false,
+    "month": 2,
+    "day": 14
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1883-02-14 (2)",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1883/1883-02-14-2_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4298726/4298740/97/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 14 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1883) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "003bae97b5ad/thumb.webp",
+   "page_paths": [
+    "003bae97b5ad/p01.webp"
+   ],
+   "page_size": [
+    635,
+    936
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1883-02-14-2",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
+   "id": "8550db07fa1c",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1883,
+    "inferred": false,
+    "undated": false,
+    "month": 2,
+    "day": 14
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1883-02-14 (3)",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1883/1883-02-14-3_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4298726/4298740/99/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-27",
+   "note_public": "Página 14 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1883) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "8550db07fa1c/thumb.webp",
+   "page_paths": [
+    "8550db07fa1c/p01.webp"
+   ],
+   "page_size": [
+    624,
+    546
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1883-02-14-3",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
    "id": "65ab8643e402",
    "coleccion": "recortes",
    "fecha": {
@@ -81626,6 +82211,45 @@
    "table": null,
    "numero": "1883-02-15",
    "cabecera": "Y Drych"
+  },
+  {
+   "id": "d8c77275cbda",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1883,
+    "inferred": false,
+    "undated": false,
+    "month": 3,
+    "day": 14
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1883-03-14",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1883/1883-03-14_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4298830/4298843/91/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 13 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1883) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "d8c77275cbda/thumb.webp",
+   "page_paths": [
+    "d8c77275cbda/p01.webp"
+   ],
+   "page_size": [
+    668,
+    2090
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1883-03-14",
+   "cabecera": "Baner ac Amserau Cymru"
   },
   {
    "id": "7582ca0d55c9",
@@ -81746,6 +82370,162 @@
    "cabecera": "Y Drych"
   },
   {
+   "id": "3ea47008e852",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1883,
+    "inferred": false,
+    "undated": false,
+    "month": 4,
+    "day": 28
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1883-04-28",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1883/1883-04-28_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4299003/4299005/26/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 2 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1883) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "3ea47008e852/thumb.webp",
+   "page_paths": [
+    "3ea47008e852/p01.webp"
+   ],
+   "page_size": [
+    609,
+    1240
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1883-04-28",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
+   "id": "d3a30acd5dba",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1883,
+    "inferred": false,
+    "undated": false,
+    "month": 5,
+    "day": 2
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1883-05-02",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1883/1883-05-02_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4299012/4299017/14/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 5 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1883) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "d3a30acd5dba/thumb.webp",
+   "page_paths": [
+    "d3a30acd5dba/p01.webp"
+   ],
+   "page_size": [
+    629,
+    175
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1883-05-02",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
+   "id": "1fb22e7e0847",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1883,
+    "inferred": false,
+    "undated": false,
+    "month": 5,
+    "day": 2
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1883-05-02 (2)",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1883/1883-05-02-2_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4299012/4299026/81/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-27",
+   "note_public": "Página 14 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1883) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "1fb22e7e0847/thumb.webp",
+   "page_paths": [
+    "1fb22e7e0847/p01.webp"
+   ],
+   "page_size": [
+    1115,
+    2992
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1883-05-02-2",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
+   "id": "78fb4cbafdb5",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1883,
+    "inferred": false,
+    "undated": false,
+    "month": 5,
+    "day": 9
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1883-05-09",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1883/1883-05-09_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4299038/4299051/74/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 13 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1883) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "78fb4cbafdb5/thumb.webp",
+   "page_paths": [
+    "78fb4cbafdb5/p01.webp"
+   ],
+   "page_size": [
+    667,
+    1411
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1883-05-09",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
    "id": "96328f506345",
    "coleccion": "recortes",
    "fecha": {
@@ -81784,6 +82564,84 @@
    "table": null,
    "numero": "1883-05-31",
    "cabecera": "Y Drych"
+  },
+  {
+   "id": "903a71d22d8b",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1883,
+    "inferred": false,
+    "undated": false,
+    "month": 6,
+    "day": 30
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1883-06-30",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1883/1883-06-30_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4299237/4299244/72/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-27",
+   "note_public": "Página 7 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1883) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "903a71d22d8b/thumb.webp",
+   "page_paths": [
+    "903a71d22d8b/p01.webp"
+   ],
+   "page_size": [
+    676,
+    1801
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1883-06-30",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
+   "id": "5fc4a0ccc04a",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1883,
+    "inferred": false,
+    "undated": false,
+    "month": 7,
+    "day": 7
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1883-07-07",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1883/1883-07-07_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4299263/4299269/48/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 6 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1883) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "5fc4a0ccc04a/thumb.webp",
+   "page_paths": [
+    "5fc4a0ccc04a/p01.webp"
+   ],
+   "page_size": [
+    653,
+    1477
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1883-07-07",
+   "cabecera": "Baner ac Amserau Cymru"
   },
   {
    "id": "9ab0b6db2fa7",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { HITOS, TITULOS_CON_EPOCAS, epocasDe, linea, tramos } from '../src/lib/prensa-linea';
+import { HITOS, TITULOS_CON_EPOCAS, epocasDe, linea, tramos, type Nota } from '../src/lib/prensa-linea';
 import { COLECCIONES } from '../src/lib/colecciones';
 import es from '../src/i18n/es-AR.json';
 
@@ -32,6 +32,13 @@ describe('press timeline', () => {
     expect(l.notas).toEqual([nota]);
   });
 
+  it("a mark's note goes under every line the mark is drawn on", () => {
+    const nota = { id: 'p', fuentes: [{ titulo: 'T', fecha: '1902-03-07', url: 'recortes/1902-03-07/' }] };
+    const general = [{ ano: 1902, id: 'p', nota }];
+    expect(linea(['1901-01-01', '1903-01-01'], { epocas: [], hitos: [] }, 2026, general)!.notas).toEqual([nota]);
+    expect(linea(['1946-01-01'], { epocas: [], hitos: [] }, 2026, general)!.notas).toEqual([]); // the mark is not on this line
+  });
+
   it('only the fullest bar of a run carries its number, and one issue still shows', () => {
     const l = linea([...Array(3).fill('1972-01-01'), ...Array(5).fill('1973-01-01'), '1982-01-01'], { epocas: [], hitos: [] }, 2026, [])!;
     expect(l.barras.map((b) => b.rotulo)).toEqual([false, true, true]);
@@ -41,19 +48,22 @@ describe('press timeline', () => {
 
   it('the hand-kept file names press collections, ordered periods and marks with a text', () => {
     const textos = es.prensa.linea.hitos as Record<string, string>;
-    for (const h of HITOS) expect(textos[h.id], h.id).toBeTruthy();
+    const notas = es.prensa.linea.notas as Record<string, string>;
+    const nota = (n: Nota, id: string) => {
+      expect(notas[n.id], id).toBeTruthy();
+      expect(n.fuentes.length, id).toBeGreaterThan(0);
+      // a page elsewhere, or one of the museum's own, given to url()
+      for (const f of n.fuentes) { expect(f.titulo).toBeTruthy(); expect(f.fecha).toMatch(/^\d{4}-\d\d-\d\d$/); expect(f.url).toMatch(/^(https:\/\/|[a-z0-9-]+\/[\w-]+\/$)/); }
+    };
+    for (const h of HITOS) { expect(textos[h.id], h.id).toBeTruthy(); if (h.nota) nota(h.nota, h.id); }
     for (const id of TITULOS_CON_EPOCAS) {
       expect(COLECCIONES.find((c) => c.id === id)?.grupo, id).toBe('prensa');
       const { epocas, hitos } = epocasDe(id);
-      for (const h of hitos) expect(textos[h.id], h.id).toBeTruthy();
+      for (const h of hitos) { expect(textos[h.id], h.id).toBeTruthy(); if (h.nota) nota(h.nota, h.id); }
       for (const [i, e] of epocas.entries()) {
         expect(e.desde).toMatch(/^\d{4}(-\d\d)?$/);
         if (e.hasta) expect(e.hasta >= e.desde, id).toBe(true);
-        if (e.nota) {
-          expect((es.prensa.linea.notas as Record<string, string>)[e.nota.id], id).toBeTruthy();
-          expect(e.nota.fuentes.length, id).toBeGreaterThan(0);
-          for (const f of e.nota.fuentes) { expect(f.titulo).toBeTruthy(); expect(f.fecha).toMatch(/^\d{4}-\d\d-\d\d$/); expect(f.url).toMatch(/^https:\/\//); }
-        }
+        if (e.nota) nota(e.nota, id);
         if (i) expect(epocas[i - 1].hasta! < e.desde, id).toBe(true);
       }
     }

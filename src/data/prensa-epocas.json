@@ -1,9 +1,22 @@
 {
-  "_": "When each paper came out and what to mark on the press timelines (src/lib/prensa-linea.ts). The bars come from the catalog by themselves; only this is kept by hand. Dates are YYYY or YYYY-MM; `hasta: null` is today. `dudoso`: not known whether it came out then. `nota`: a text under the line, with its sources (in a `dudoso` period, why it is in doubt). Texts: prensa.linea.hitos and prensa.linea.notas in src/i18n.",
+  "_": "When each paper came out and what to mark on the press timelines (src/lib/prensa-linea.ts). The bars come from the catalog by themselves; only this is kept by hand. Dates are YYYY or YYYY-MM; `hasta: null` is today. `dudoso`: not known whether it came out then. `nota`: a text under the line, with its sources (in a `dudoso` period, why it is in doubt; on a mark, what it stands for, shown wherever the mark is drawn). A source's `url` is https://… or a page of the museum (\"recortes/1902-03-07/\"). Texts: prensa.linea.hitos and prensa.linea.notas in src/i18n.",
   "desde": 1865,
   "hitos": [
     { "ano": 1865, "id": "desembarco" },
-    { "ano": 1902, "id": "plebiscito" },
+    {
+      "ano": 1902, "id": "plebiscito",
+      "nota": {
+        "id": "plebiscito",
+        "fuentes": [
+          { "titulo": "Evening Express", "fecha": "1901-12-17", "url": "recortes/1901-12-17/" },
+          { "titulo": "Evening Express", "fecha": "1902-03-07", "url": "recortes/1902-03-07/" },
+          { "titulo": "Gwalia", "fecha": "1902-03-25", "url": "recortes/1902-03-25/" },
+          { "titulo": "Caras y Caretas", "fecha": "1902-08-09", "url": "recortes/1902-08-09/" },
+          { "titulo": "Caras y Caretas", "fecha": "1902-11-29", "url": "recortes/1902-11-29/" },
+          { "titulo": "Weekly Mail", "fecha": "1903-12-19", "url": "recortes/1903-12-19/" }
+        ]
+      }
+    },
     { "ano": 1955, "id": "provincia" },
     { "ano": 1982, "id": "malvinas" }
   ],

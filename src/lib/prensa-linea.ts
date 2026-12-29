@@ -5,10 +5,11 @@
  */
 import epocasRaw from '../data/prensa-epocas.json';
 
-/** Why a period is in doubt: its text (prensa.linea.notas.<id>) and the papers that say it. */
+/** Why a period is in doubt, or what a mark stands for: its text (prensa.linea.notas.<id>) and the papers that say it.
+ * A source's `url` is a page elsewhere (https://…) or one of the museum's own ("recortes/1902-03-07/", given to url()). */
 export type Nota = { id: string; fuentes: { titulo: string; fecha: string; url: string }[] };
 export type Epoca = { desde: string; hasta: string | null; dudoso?: boolean; nota?: Nota };
-export type Hito = { ano: number; id: string };
+export type Hito = { ano: number; id: string; nota?: Nota };
 type Titulo = { epocas: Epoca[]; hitos: Hito[] };
 const DATOS = epocasRaw as unknown as { desde: number; hitos: Hito[]; titulos: Record<string, Titulo> };
 
@@ -16,6 +17,8 @@ export const DESDE = DATOS.desde;
 export const HITOS = DATOS.hitos;
 export const epocasDe = (id: string): Titulo => DATOS.titulos[id] ?? { epocas: [], hitos: [] };
 export const TITULOS_CON_EPOCAS = Object.keys(DATOS.titulos);
+/** The notes of the marks on every paper's line: under the front page's strip. */
+export const NOTAS_GENERALES: Nota[] = HITOS.flatMap((h) => (h.nota ? [h.nota] : []));
 
 /** Consecutive years joined: [1946,1947,1969] → [[1946,1947],[1969,1969]]. */
 export function tramos(anos: Iterable<number>): [number, number][] {
@@ -64,11 +67,13 @@ export function linea(numeros: string[], { epocas, hitos }: Titulo, hoy: number,
   const paso = hasta - desde > 40 ? 10 : 5;
   const marcas = Array.from({ length: columnas }, (_, k) => ({ col: k + 1, ano: desde + Math.floor(k / porAno), mes: unidad === 'mes' ? (k % 12) + 1 : null }))
     .filter((m) => (m.mes ? m.mes % 3 === 1 : m.ano % paso === 0) && m.col <= columnas * 0.95);
+  const dibujados = [...generales, ...hitos].filter((h) => h.ano >= desde && h.ano <= hasta).sort((a, b) => a.ano - b.ano);
   return {
     unidad, desde, hasta, columnas, barras,
     bandas: epocas.map((e) => ({ col: col(e.desde), fin: e.hasta ? col(e.hasta, true) : columnas, dudoso: e.dudoso === true })),
     marcas,
-    notas: epocas.flatMap((e) => (e.nota ? [e.nota] : [])),
-    hitos: [...generales, ...hitos].filter((h) => h.ano >= desde && h.ano <= hasta).sort((a, b) => a.ano - b.ano).map((h) => ({ ...h, col: (h.ano - desde) * porAno + 1 })),
+    // a mark's note goes wherever the mark is drawn
+    notas: [...epocas.flatMap((e) => (e.nota ? [e.nota] : [])), ...dibujados.flatMap((h) => (h.nota ? [h.nota] : []))],
+    hitos: dibujados.map((h) => ({ ...h, col: (h.ano - desde) * porAno + 1 })),
   };
 }

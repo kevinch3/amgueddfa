@@ -9964,6 +9964,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "8810e64b-cac3-4f48-9925-14c35691f87f",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2027,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Programa 2027 (archivo), semana del 25 al 31/10: https://amgueddfa.org/item/111388c0b799/; días por el calendario habitual (viernes y sábado), según el mantenedor",
+      "lote": "30546fb9-03e0-4379-8c62-4dbcb00a59d8",
+      "value": "2027-10-29"
+    },
+    "created_at": "2026-12-29T08:56:16.382986+00:00",
+    "reviewed_at": "2026-12-29T08:56:16.382986+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "88123e6a-eb3b-426b-be8d-6cbca91241a4",
     "type": "tag",
     "coleccion": "chubut",
@@ -15744,6 +15760,22 @@
     "created_at": "2026-11-16T18:31:17.630618+00:00",
     "reviewed_at": "2026-11-16T18:31:17.630618+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "d1568d6f-691f-4d7d-8a65-3e0612799e06",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2027,
+    "item_id": null,
+    "payload": {
+      "field": "end_date",
+      "fuente": "Programa 2027 (archivo), semana del 25 al 31/10: https://amgueddfa.org/item/111388c0b799/; días por el calendario habitual (viernes y sábado), según el mantenedor",
+      "lote": "30546fb9-03e0-4379-8c62-4dbcb00a59d8",
+      "value": "2027-10-30"
+    },
+    "created_at": "2026-12-29T08:56:16.382986+00:00",
+    "reviewed_at": "2026-12-29T08:56:16.382986+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "d16a52e7-143c-4de3-81cc-93ab672c3369",

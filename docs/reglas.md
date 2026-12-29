@@ -277,6 +277,13 @@ Baner ac Amserau Cymru and Yr Herald Cymraeg (maintainer, 2026-12-28) come the s
 is read from the article image by a vision model, since the Library's own reading of them is poor:
 that reading is the `original.txt`, and the image is the entry's `p01.png`.
 
+Other papers of the Library's site come the same way (maintainer, 2026-12-29: the 1902 boundary round, from
+the Evening Express, the Weekly Mail and the Carnarvon and Denbigh Herald in English, and Gwalia, Y Cymro
+and Y Negesydd in Welsh). There the model reads the article again against its own image, with the vision
+model's reading only as a help, since that reading can skip a column or take in a neighbouring one; an
+article printed in two columns is cut into one. English text is `lang=en` and translated into Spanish like
+the Welsh. A copy of an article another paper printed first is left out, and the first one kept.
+
 Caras y Caretas (maintainer, 2026-12-28), a Spanish weekly, comes the same way, cut from the Internet Archive's
 copy: the Archive's own reading of the words inside the cut is the `original.txt`, and the text shown is that reading
 with its obvious slips corrected by a program (`corregido`, `lang=es`, no translation). Its rights line says

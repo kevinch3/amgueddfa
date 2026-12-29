@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T21:16:00+00:00",
+ "generated": "2026-12-29T23:51:08+00:00",
  "items": [
   {
    "id": "84b01d326cbc",
@@ -91060,6 +91060,557 @@
    "table": null,
    "numero": "1917-07-05",
    "cabecera": "Y Drych"
+  },
+  {
+   "id": "c83e8516957c",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1918,
+    "inferred": false,
+    "undated": false,
+    "month": 10,
+    "day": 5
+   },
+   "tipo": "prensa",
+   "title": "Caras y Caretas 1918-10-05",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1918/1918-10-05_caras_y_caretas/p01.png",
+   "alt_paths": [],
+   "source_url": "https://archive.org/details/Caras_y_Caretas_Buenos_Aires_1918-10-05_N_1044/page/n58/mode/1up",
+   "source_label": "archive.org",
+   "retrieved": "2026-12-30",
+   "note_public": "«Caras y Caretas», semanario ilustrado de Buenos Aires, n.º 1044, p. 59. Las fotografías son de Roberto Palacios, aficionado, que viajó con los diputados. El texto es la lectura automática del Internet Archive, corregida por un programa; nadie la revisó todavía. Imágenes de la Biblioteca Nacional de España (Hemeroteca Digital); la revista entera se ve en el Internet Archive.",
+   "rights": "Caras y Caretas (Buenos Aires), 5 de octubre de 1918, p. 59 · derechos desconocidos; digitalización © Biblioteca Nacional de España (Hemeroteca Digital), vía Internet Archive, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "c83e8516957c/thumb.webp",
+   "page_paths": [
+    "c83e8516957c/p01.webp"
+   ],
+   "page_size": [
+    1326,
+    2000
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1918-10-05",
+   "cabecera": "Caras y Caretas"
+  },
+  {
+   "id": "99fc02a89ec5",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1919,
+    "inferred": false,
+    "undated": false,
+    "month": 10,
+    "day": 25
+   },
+   "tipo": "prensa",
+   "title": "Caras y Caretas 1919-10-25",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1919/1919-10-25_caras_y_caretas/p01.png",
+   "alt_paths": [],
+   "source_url": "https://archive.org/details/Caras_y_Caretas_Buenos_Aires_1919-10-25_N_1099/page/n127/mode/1up",
+   "source_label": "archive.org",
+   "retrieved": "2026-12-30",
+   "note_public": "«Caras y Caretas», semanario ilustrado de Buenos Aires, n.º 1099, p. 128. La línea con el nombre del secretario salió mal impresa y su apellido es dudoso. El texto es la lectura automática del Internet Archive, corregida por un programa; nadie la revisó todavía. Imágenes de la Biblioteca Nacional de España (Hemeroteca Digital); la revista entera se ve en el Internet Archive.",
+   "rights": "Caras y Caretas (Buenos Aires), 25 de octubre de 1919, p. 128 · derechos desconocidos; digitalización © Biblioteca Nacional de España (Hemeroteca Digital), vía Internet Archive, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "99fc02a89ec5/thumb.webp",
+   "page_paths": [
+    "99fc02a89ec5/p01.webp"
+   ],
+   "page_size": [
+    1713,
+    1408
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1919-10-25",
+   "cabecera": "Caras y Caretas"
+  },
+  {
+   "id": "392b6af55f7a",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1919,
+    "inferred": false,
+    "undated": false,
+    "month": 12,
+    "day": 27
+   },
+   "tipo": "prensa",
+   "title": "Caras y Caretas 1919-12-27",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1919/1919-12-27_caras_y_caretas/p01.png",
+   "alt_paths": [],
+   "source_url": "https://archive.org/details/Caras_y_Caretas_Buenos_Aires_1919-12-27_N_1108/page/n243/mode/1up",
+   "source_label": "archive.org",
+   "retrieved": "2026-12-30",
+   "note_public": "«Caras y Caretas», semanario ilustrado de Buenos Aires, n.º 1108, p. 244. El texto es la lectura automática del Internet Archive, corregida por un programa; nadie la revisó todavía. Imágenes de la Biblioteca Nacional de España (Hemeroteca Digital); la revista entera se ve en el Internet Archive.",
+   "rights": "Caras y Caretas (Buenos Aires), 27 de diciembre de 1919, p. 244 · derechos desconocidos; digitalización © Biblioteca Nacional de España (Hemeroteca Digital), vía Internet Archive, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "392b6af55f7a/thumb.webp",
+   "page_paths": [
+    "392b6af55f7a/p01.webp"
+   ],
+   "page_size": [
+    1718,
+    1386
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1919-12-27",
+   "cabecera": "Caras y Caretas"
+  },
+  {
+   "id": "5c85493eb3c8",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1920,
+    "inferred": false,
+    "undated": false,
+    "month": 5,
+    "day": 29
+   },
+   "tipo": "prensa",
+   "title": "Caras y Caretas 1920-05-29",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1920/1920-05-29_caras_y_caretas/p01.png",
+   "alt_paths": [],
+   "source_url": "https://archive.org/details/Caras_y_Caretas_Buenos_Aires_1920-05-29_N_1130/page/n179/mode/1up",
+   "source_label": "archive.org",
+   "retrieved": "2026-12-30",
+   "note_public": "«Caras y Caretas», semanario ilustrado de Buenos Aires, n.º 1130, p. 180. Es un aviso comercial escrito como si fuera una nota: los elogios son del anunciante. En el epígrafe, el apellido «Digiorgio» tiene letras borradas y su lectura es dudosa. El texto es la lectura automática del Internet Archive, corregida por un programa; nadie la revisó todavía. Imágenes de la Biblioteca Nacional de España (Hemeroteca Digital); la revista entera se ve en el Internet Archive.",
+   "rights": "Caras y Caretas (Buenos Aires), 29 de mayo de 1920, p. 180 · derechos desconocidos; digitalización © Biblioteca Nacional de España (Hemeroteca Digital), vía Internet Archive, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "5c85493eb3c8/thumb.webp",
+   "page_paths": [
+    "5c85493eb3c8/p01.webp"
+   ],
+   "page_size": [
+    1712,
+    1373
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1920-05-29",
+   "cabecera": "Caras y Caretas"
+  },
+  {
+   "id": "2557aaecb266",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1923,
+    "inferred": false,
+    "undated": false,
+    "month": 5,
+    "day": 19
+   },
+   "tipo": "prensa",
+   "title": "Caras y Caretas 1923-05-19",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1923/1923-05-19_caras_y_caretas/p01.png",
+   "alt_paths": [],
+   "source_url": "https://archive.org/details/Caras_y_Caretas_Buenos_Aires_1923-05-19_N_1285/page/n142/mode/1up",
+   "source_label": "archive.org",
+   "retrieved": "2026-12-30",
+   "note_public": "«Caras y Caretas», semanario ilustrado de Buenos Aires, n.º 1285, p. 143. El texto es la lectura automática del Internet Archive, corregida por un programa; nadie la revisó todavía. Imágenes de la Biblioteca Nacional de España (Hemeroteca Digital); la revista entera se ve en el Internet Archive.",
+   "rights": "Caras y Caretas (Buenos Aires), 19 de mayo de 1923, p. 143 · derechos desconocidos; digitalización © Biblioteca Nacional de España (Hemeroteca Digital), vía Internet Archive, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "2557aaecb266/thumb.webp",
+   "page_paths": [
+    "2557aaecb266/p01.webp"
+   ],
+   "page_size": [
+    1692,
+    1361
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1923-05-19",
+   "cabecera": "Caras y Caretas"
+  },
+  {
+   "id": "b05bed0aabf7",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1924,
+    "inferred": false,
+    "undated": false,
+    "month": 6,
+    "day": 21
+   },
+   "tipo": "prensa",
+   "title": "Caras y Caretas 1924-06-21",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1924/1924-06-21_caras_y_caretas/p01.png",
+   "alt_paths": [],
+   "source_url": "https://archive.org/details/Caras_y_Caretas_Buenos_Aires_1924-06-21_N_1342/page/n159/mode/1up",
+   "source_label": "archive.org",
+   "retrieved": "2026-12-30",
+   "note_public": "«Caras y Caretas», semanario ilustrado de Buenos Aires, n.º 1342, p. 160. En el epígrafe, «Moreno, Burgos» es una sola persona: Juan Moreno Burgos. El colegio se inauguró a fines de abril de 1924 (El Regional, 27 de abril de 1974). El texto es la lectura automática del Internet Archive, corregida por un programa; nadie la revisó todavía. Imágenes de la Biblioteca Nacional de España (Hemeroteca Digital); la revista entera se ve en el Internet Archive.",
+   "rights": "Caras y Caretas (Buenos Aires), 21 de junio de 1924, p. 160 · derechos desconocidos; digitalización © Biblioteca Nacional de España (Hemeroteca Digital), vía Internet Archive, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "b05bed0aabf7/thumb.webp",
+   "page_paths": [
+    "b05bed0aabf7/p01.webp"
+   ],
+   "page_size": [
+    1690,
+    1379
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1924-06-21",
+   "cabecera": "Caras y Caretas"
+  },
+  {
+   "id": "ce3dfd08f4cf",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1926,
+    "inferred": false,
+    "undated": false,
+    "month": 9,
+    "day": 11
+   },
+   "tipo": "prensa",
+   "title": "Caras y Caretas 1926-09-11",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1926/1926-09-11_caras_y_caretas/p01.png",
+   "alt_paths": [],
+   "source_url": "https://archive.org/details/Caras_y_Caretas_Buenos_Aires_1926-09-11_N_1458/page/n141/mode/1up",
+   "source_label": "archive.org",
+   "retrieved": "2026-12-30",
+   "note_public": "«Caras y Caretas», semanario ilustrado de Buenos Aires, n.º 1458, p. 142. La revista no da los nombres de pila ni el pueblo. La imagen deja en blanco el lugar de otra foto de la misma página, ajena a esta. El texto es la lectura automática del Internet Archive, corregida por un programa; nadie la revisó todavía. Imágenes de la Biblioteca Nacional de España (Hemeroteca Digital); la revista entera se ve en el Internet Archive.",
+   "rights": "Caras y Caretas (Buenos Aires), 11 de septiembre de 1926, p. 142 · derechos desconocidos; digitalización © Biblioteca Nacional de España (Hemeroteca Digital), vía Internet Archive, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "ce3dfd08f4cf/thumb.webp",
+   "page_paths": [
+    "ce3dfd08f4cf/p01.webp"
+   ],
+   "page_size": [
+    1716,
+    819
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1926-09-11",
+   "cabecera": "Caras y Caretas"
+  },
+  {
+   "id": "a891bd6da480",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1928,
+    "inferred": false,
+    "undated": false,
+    "month": 3,
+    "day": 31
+   },
+   "tipo": "prensa",
+   "title": "Caras y Caretas 1928-03-31",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1928/1928-03-31_caras_y_caretas/p01.png",
+   "alt_paths": [],
+   "source_url": "https://archive.org/details/Caras_y_Caretas_Buenos_Aires_1928-03-31_N_1539/page/n93/mode/1up",
+   "source_label": "archive.org",
+   "retrieved": "2026-12-30",
+   "note_public": "«Caras y Caretas», semanario ilustrado de Buenos Aires, n.º 1539, p. 94. La foto de los profesores parece impresa al revés, como en un espejo: los nombres de los sentados coinciden si se leen de derecha a izquierda. «Juan Bois» es Juan Caillet Bois y «Mina G. de Natt Kemper» figura como María G. (El Regional, 27 de abril de 1974). El texto es la lectura automática del Internet Archive, corregida por un programa; nadie la revisó todavía. Imágenes de la Biblioteca Nacional de España (Hemeroteca Digital); la revista entera se ve en el Internet Archive.",
+   "rights": "Caras y Caretas (Buenos Aires), 31 de marzo de 1928, p. 94 · derechos desconocidos; digitalización © Biblioteca Nacional de España (Hemeroteca Digital), vía Internet Archive, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "a891bd6da480/thumb.webp",
+   "page_paths": [
+    "a891bd6da480/p01.webp"
+   ],
+   "page_size": [
+    1720,
+    1377
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1928-03-31",
+   "cabecera": "Caras y Caretas"
+  },
+  {
+   "id": "7064436ee824",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1933,
+    "inferred": false,
+    "undated": false,
+    "month": 1,
+    "day": 28
+   },
+   "tipo": "prensa",
+   "title": "Caras y Caretas 1933-01-28",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1933/1933-01-28_caras_y_caretas/p01.png",
+   "alt_paths": [],
+   "source_url": "https://archive.org/details/Caras_y_Caretas_Buenos_Aires_1933-01-28_N_1791/page/n82/mode/1up",
+   "source_label": "archive.org",
+   "retrieved": "2026-12-30",
+   "note_public": "«Caras y Caretas», semanario ilustrado de Buenos Aires, n.º 1791, p. 83. La foto salió sin título; el que lleva aquí es del museo. El texto es la lectura automática del Internet Archive, corregida por un programa; nadie la revisó todavía. Imágenes de la Biblioteca Nacional de España (Hemeroteca Digital); la revista entera se ve en el Internet Archive.",
+   "rights": "Caras y Caretas (Buenos Aires), 28 de enero de 1933, p. 83 · derechos desconocidos; digitalización © Biblioteca Nacional de España (Hemeroteca Digital), vía Internet Archive, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "7064436ee824/thumb.webp",
+   "page_paths": [
+    "7064436ee824/p01.webp"
+   ],
+   "page_size": [
+    1014,
+    649
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1933-01-28",
+   "cabecera": "Caras y Caretas"
+  },
+  {
+   "id": "a60cc560ea4f",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1933,
+    "inferred": false,
+    "undated": false,
+    "month": 11,
+    "day": 25
+   },
+   "tipo": "prensa",
+   "title": "Caras y Caretas 1933-11-25",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1933/1933-11-25_caras_y_caretas/p01.png",
+   "alt_paths": [],
+   "source_url": "https://archive.org/details/Caras_y_Caretas_Buenos_Aires_1933-11-25_N_1834/page/n104/mode/1up",
+   "source_label": "archive.org",
+   "retrieved": "2026-12-30",
+   "note_public": "«Caras y Caretas», semanario ilustrado de Buenos Aires, n.º 1834, p. 105. La foto salió sin título; el que lleva aquí es del museo. El texto es la lectura automática del Internet Archive, corregida por un programa; nadie la revisó todavía. Imágenes de la Biblioteca Nacional de España (Hemeroteca Digital); la revista entera se ve en el Internet Archive.",
+   "rights": "Caras y Caretas (Buenos Aires), 25 de noviembre de 1933, p. 105 · derechos desconocidos; digitalización © Biblioteca Nacional de España (Hemeroteca Digital), vía Internet Archive, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "a60cc560ea4f/thumb.webp",
+   "page_paths": [
+    "a60cc560ea4f/p01.webp"
+   ],
+   "page_size": [
+    278,
+    578
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1933-11-25",
+   "cabecera": "Caras y Caretas"
+  },
+  {
+   "id": "b30fd33564af",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1934,
+    "inferred": false,
+    "undated": false,
+    "month": 5,
+    "day": 5
+   },
+   "tipo": "prensa",
+   "title": "Caras y Caretas 1934-05-05",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1934/1934-05-05_caras_y_caretas/p01.png",
+   "alt_paths": [],
+   "source_url": "https://archive.org/details/Caras_y_Caretas_Buenos_Aires_1934-05-05_N_1857/page/n99/mode/1up",
+   "source_label": "archive.org",
+   "retrieved": "2026-12-30",
+   "note_public": "«Caras y Caretas», semanario ilustrado de Buenos Aires, n.º 1857, p. 100. El texto es la lectura automática del Internet Archive, corregida por un programa; nadie la revisó todavía. Imágenes de la Biblioteca Nacional de España (Hemeroteca Digital); la revista entera se ve en el Internet Archive.",
+   "rights": "Caras y Caretas (Buenos Aires), 5 de mayo de 1934, p. 100 · derechos desconocidos; digitalización © Biblioteca Nacional de España (Hemeroteca Digital), vía Internet Archive, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "b30fd33564af/thumb.webp",
+   "page_paths": [
+    "b30fd33564af/p01.webp"
+   ],
+   "page_size": [
+    1751,
+    1427
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1934-05-05",
+   "cabecera": "Caras y Caretas"
+  },
+  {
+   "id": "3d5ffba16ab5",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1934,
+    "inferred": false,
+    "undated": false,
+    "month": 11,
+    "day": 3
+   },
+   "tipo": "prensa",
+   "title": "Caras y Caretas 1934-11-03",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1934/1934-11-03_caras_y_caretas/p01.png",
+   "alt_paths": [],
+   "source_url": "https://archive.org/details/Caras_y_Caretas_Buenos_Aires_1934-11-03_N_1883/page/n115/mode/1up",
+   "source_label": "archive.org",
+   "retrieved": "2026-12-30",
+   "note_public": "«Caras y Caretas», semanario ilustrado de Buenos Aires, n.º 1883, p. 116. En 1914 su cargo era el de vicecónsul británico (Y Drafod, 2 de octubre de 1914). El texto es la lectura automática del Internet Archive, corregida por un programa; nadie la revisó todavía. Imágenes de la Biblioteca Nacional de España (Hemeroteca Digital); la revista entera se ve en el Internet Archive.",
+   "rights": "Caras y Caretas (Buenos Aires), 3 de noviembre de 1934, p. 116 · derechos desconocidos; digitalización © Biblioteca Nacional de España (Hemeroteca Digital), vía Internet Archive, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "3d5ffba16ab5/thumb.webp",
+   "page_paths": [
+    "3d5ffba16ab5/p01.webp"
+   ],
+   "page_size": [
+    554,
+    924
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1934-11-03",
+   "cabecera": "Caras y Caretas"
+  },
+  {
+   "id": "3c2a754ae8ec",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1937,
+    "inferred": false,
+    "undated": false,
+    "month": 7,
+    "day": 24
+   },
+   "tipo": "prensa",
+   "title": "Caras y Caretas 1937-07-24",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1937/1937-07-24_caras_y_caretas/p01.png",
+   "alt_paths": [],
+   "source_url": "https://archive.org/details/Caras_y_Caretas_Buenos_Aires_1937-07-24_N_2025/page/n103/mode/1up",
+   "source_label": "archive.org",
+   "retrieved": "2026-12-30",
+   "note_public": "«Caras y Caretas», semanario ilustrado de Buenos Aires, n.º 2025, pp. 104-106. La revista resume un libro de Willi Ortiz y trae errores, que se dejan como están. «Miguel Jones» es Michael D. Jones, pastor; «Love Parry Madryn» es Love Jones-Parry, de Madryn, en Gales; Rawson era ministro del Interior; el Mimosa avistó la costa el 26 de julio, según Susan Wilkinson; «Daniel Williams» es David Williams, y sus restos aparecieron años después; «Cynryn» es Cynrig; Fontana ya recorría el Chubut como gobernador en 1885; y los galeses de la colonia 16 de Octubre hablaron ante la comisión de límites en 1902, no en 1900. De los pueblos indígenas habla con los prejuicios de su época. El texto es la lectura automática del Internet Archive, corregida por un programa; nadie la revisó todavía. Imágenes de la Biblioteca Nacional de España (Hemeroteca Digital); la revista entera se ve en el Internet Archive.",
+   "rights": "Caras y Caretas (Buenos Aires), 24 de julio de 1937, pp. 104-106 · derechos desconocidos; digitalización © Biblioteca Nacional de España (Hemeroteca Digital), vía Internet Archive, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 3,
+   "thumb": "3c2a754ae8ec/thumb.webp",
+   "page_paths": [
+    "3c2a754ae8ec/p01.webp",
+    "3c2a754ae8ec/p02.webp",
+    "3c2a754ae8ec/p03.webp"
+   ],
+   "page_size": [
+    1297,
+    2000
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1937-07-24",
+   "cabecera": "Caras y Caretas"
+  },
+  {
+   "id": "eb8c6c0e8d79",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1938,
+    "inferred": false,
+    "undated": false,
+    "month": 9,
+    "day": 24
+   },
+   "tipo": "prensa",
+   "title": "Caras y Caretas 1938-09-24",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1938/1938-09-24_caras_y_caretas/p01.png",
+   "alt_paths": [],
+   "source_url": "https://archive.org/details/Caras_y_Caretas_Buenos_Aires_1938-09-24_N_2086/page/n17/mode/1up",
+   "source_label": "archive.org",
+   "retrieved": "2026-12-30",
+   "note_public": "«Caras y Caretas», semanario ilustrado de Buenos Aires, n.º 2086, pp. 20-22 (18-20 de la copia digital). Aquí está sólo lo que trata de la colonia: la presentación, el valle del río Chubut y tres de las cuatro fotos. El resto de la entrevista (la ley de los territorios, las tierras fiscales, las escuelas, el ferrocarril, la salud, los bosques y la pesca) se lee en el Internet Archive. Los primeros colonos llegaron en 1865, no en 1868 como dice el epígrafe de las cuevas. El texto es la lectura automática del Internet Archive, corregida por un programa; nadie la revisó todavía. Imágenes de la Biblioteca Nacional de España (Hemeroteca Digital); la revista entera se ve en el Internet Archive.",
+   "rights": "Caras y Caretas (Buenos Aires), 24 de septiembre de 1938, pp. 20-22 (18-20 de la copia digital) · derechos desconocidos; digitalización © Biblioteca Nacional de España (Hemeroteca Digital), vía Internet Archive, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 4,
+   "thumb": "eb8c6c0e8d79/thumb.webp",
+   "page_paths": [
+    "eb8c6c0e8d79/p01.webp",
+    "eb8c6c0e8d79/p02.webp",
+    "eb8c6c0e8d79/p03.webp",
+    "eb8c6c0e8d79/p04.webp"
+   ],
+   "page_size": [
+    1730,
+    1720
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1938-09-24",
+   "cabecera": "Caras y Caretas"
   },
   {
    "id": "28a868ae56fe",

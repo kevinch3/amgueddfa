@@ -18,7 +18,7 @@
     ],
     [
      "Llegó",
-     "Golfo Nuevo, 28 de julio de 1865"
+     "Golfo Nuevo, 26 al 28 de julio de 1865"
     ],
     [
      "Tardó",
@@ -31,8 +31,10 @@
    ],
    "parrafos": [
     "Velero de tres palos, hecho en Aberdeen en 1853. No era un barco de pasajeros: lo adaptaron para este viaje.",
-    "Iba a ser otro barco, el Horton Castle. Los pasajeros lo esperaron muchos días en Liverpool y no apareció."
+    "Iba a ser otro barco, el Halton Castle, que debía zarpar el 25 de abril. Los pasajeros lo esperaron muchos días en Liverpool: según Wilkinson, no había vuelto de Valparaíso.",
+    "Los 61 días se cuentan desde que zarpó, el domingo 28 de mayo, hasta el desembarco del 28 de julio. Según Wilkinson, entró al golfo Nuevo la noche del 26."
    ],
+   "nota": "El relato de 1919 llama «Horton Castle» al barco que no llegó. Un diario de abril de 1865 y el libro de Wilkinson dicen Halton Castle.",
    "fuentes": [
     {
      "texto": "Wikipedia: Mimosa",
@@ -41,6 +43,21 @@
     {
      "texto": "Y Drafod, 10 de octubre de 1919",
      "url": "/prensa/y-drafod/1919-10-10/#a12"
+    },
+    {
+     "texto": "Baner ac Amserau Cymru, 12 de abril de 1865",
+     "url": "/prensa/recortes/1865-04-12-2/#a2"
+    },
+    {
+     "texto": "Abraham Matthews, 1894: el viaje",
+     "url": "https://cy.wikisource.org/wiki/Hanes_y_Wladfa_Gymreig_yn_Patagonia/Y_Cychwyn_a'r_Fordaith"
+    },
+    {
+     "autor": "S. Wilkinson",
+     "titulo": "Mimosa",
+     "editorial": "Y Lolfa",
+     "anio": 2015,
+     "pagina": "137, 167–170"
     }
    ]
   },
@@ -296,7 +313,7 @@
    "largo": null,
    "dibujo": "goleta",
    "ruta": "Nueva York al Chubut",
-   "tiempo": "unos ocho meses, con un naufragio",
+   "tiempo": "más de cinco meses, con un naufragio",
    "gente": "33 pasajeros",
    "fuentes": [
     {
@@ -425,8 +442,8 @@
    "largo": 96.4,
    "dibujo": "vesta",
    "ruta": "Liverpool a Buenos Aires",
-   "tiempo": null,
-   "gente": "50 galeses, casi todos de Aberdare y el valle de Rhondda",
+   "tiempo": "31 días",
+   "gente": "48 o 50 galeses, según la fuente, casi todos de Aberdare y el valle de Rhondda",
    "fuentes": [
     {
      "texto": "Baner ac Amserau Cymru, 25 de septiembre de 1875 (en galés)",
@@ -439,6 +456,10 @@
     {
      "texto": "Tyne Built Ships",
      "url": "https://www.tynebuiltships.co.uk/O-Ships/olbers1870.html"
+    },
+    {
+     "texto": "Baner ac Amserau Cymru, 22 de diciembre de 1875",
+     "url": "/prensa/recortes/1875-12-22/#a2"
     }
    ]
   },
@@ -493,15 +514,15 @@
   {
    "id": "mimosa",
    "nombre": "Mimosa",
-   "nota": "El recorrido dibujado es aproximado. El diario oficial del viaje está publicado en un libro de Susan Wilkinson, que todavía no pudimos consultar.",
+   "nota": "El recorrido dibujado es aproximado. Varias fechas salen del libro de Susan Wilkinson, que leyó el diario oficial del barco y el de un pasajero, Joseph Seth Jones; cada paso dice cuándo es así. El diario oficial está publicado en otro libro suyo, Mimosa’s Voyages (2007), que todavía no pudimos consultar.",
    "fuentes": [
     {
-     "texto": "S. Wilkinson, Mimosa's Voyages (2007)",
-     "url": "https://www.susanwilkinson.ca/books"
+     "texto": "Abraham Matthews, 1894: el viaje",
+     "url": "https://cy.wikisource.org/wiki/Hanes_y_Wladfa_Gymreig_yn_Patagonia/Y_Cychwyn_a'r_Fordaith"
     },
     {
-     "texto": "Abraham Matthews, 1894",
-     "url": "https://cy.wikisource.org/wiki/Hanes_y_Wladfa_Gymreig_yn_Patagonia/Y_Cychwyn_a'r_Fordaith"
+     "texto": "Abraham Matthews, 1894: el desembarco",
+     "url": "https://cy.wikisource.org/wiki/Hanes_y_Wladfa_Gymreig_yn_Patagonia/Y_Glaniad_a'r_Byw_yn_Porth_Madryn"
     },
     {
      "texto": "Y Drafod, 10 de octubre de 1919",
@@ -514,6 +535,21 @@
     {
      "texto": "Y Drafod, 24 de octubre de 1919",
      "url": "/prensa/y-drafod/1919-10-24/#a7"
+    },
+    {
+     "texto": "Baner ac Amserau Cymru, 21 de junio de 1865",
+     "url": "/prensa/recortes/1865-06-21/#a2"
+    },
+    {
+     "texto": "Carta de Hugh Hughes, Baner ac Amserau Cymru, 25 de octubre de 1865",
+     "url": "/prensa/recortes/1865-10-25/#a2"
+    },
+    {
+     "autor": "S. Wilkinson",
+     "titulo": "Mimosa",
+     "editorial": "Y Lolfa",
+     "anio": 2015,
+     "pagina": "155–172, 177–178"
     }
    ],
    "pasos": [
@@ -527,37 +563,79 @@
     {
      "lat": 53.3,
      "lon": -5,
-     "cuando": "Al día siguiente",
+     "cuando": "29 de mayo",
      "titulo": "Temporal frente a Holyhead",
-     "texto": "El barco se sacude toda la noche. Sale un bote salvavidas a rogarles que entren al puerto, y el capitán sigue."
+     "texto": "El barco se sacude toda la noche. Sale un bote salvavidas a rogarles que entren al puerto, y el capitán sigue. Según Wilkinson, el temporal empezó a las cuatro de la mañana, con una lluvia que duró casi un día entero."
+    },
+    {
+     "lat": 49.7,
+     "lon": -6.6,
+     "cuando": "2 de junio",
+     "titulo": "Frente a las islas Sorlingas",
+     "texto": "Una carta en el Baner avisa que, según la gaceta de los barcos, ese día el Mimosa estaba a 14 millas de las islas Sorlingas (Scilly), en la punta de Cornualles, después de tener viento en contra en todo el canal. Según Wilkinson, ese día entregan cartas a un barco piloto y hay un casamiento a bordo: William Hughes y Anne Lewis, de Abergynolwyn."
+    },
+    {
+     "lat": 32.7,
+     "lon": -17.1,
+     "cuando": "13 de junio",
+     "titulo": "Pasan Madeira",
+     "texto": "Wilkinson dice que la vieron desde unas cuatro o cinco millas, y Matthews, que no volvieron a echar el ancla hasta el golfo Nuevo. El relato de 1919 la recuerda de otro modo: pararon unas horas, y unos chicos se acercaban en botes y buceaban para sacar las monedas que les tiraban."
     },
     {
      "lat": 28.5,
      "lon": -17.5,
-     "cuando": "Sin fecha",
+     "cuando": "15 de junio",
      "titulo": "Pasan las islas Canarias",
-     "texto": "Se veían muy lindas desde el mar, pero no bajan. El viento ayuda y avanzan rápido."
+     "texto": "Se veían muy lindas desde el mar, pero no bajan. El viento ayuda y avanzan rápido. La fecha es de Wilkinson."
+    },
+    {
+     "lat": 5,
+     "lon": -26,
+     "cuando": "25 de junio",
+     "titulo": "Tormenta tropical",
+     "texto": "Según Wilkinson, ese domingo a la tarde los agarra una tormenta tropical. En medio de la tormenta nace una nena."
     },
     {
      "lat": 0,
      "lon": -29,
-     "cuando": "Sin fecha",
+     "cuando": "28 de junio",
      "titulo": "Cruzan el ecuador",
-     "texto": "Afeitada, espuma y baldazos para los jóvenes. Por esos días ven una ballena y peces voladores."
+     "texto": "Afeitada, espuma y baldazos para los jóvenes. Por esos días ven una ballena y peces voladores. La fecha es de Wilkinson, que cuenta que ese día murió un bebé."
+    },
+    {
+     "lat": -8,
+     "lon": -33.5,
+     "cuando": "9 de julio",
+     "titulo": "Tierra a lo lejos",
+     "texto": "Después de semanas sin ver tierra, una mañana alguien avisa que se ve la costa, y todos corren a la borda. Según Wilkinson era Brasil, y venían de varios días sin viento, con un calor que derretía la brea de la cubierta."
     },
     {
      "lat": -36.5,
      "lon": -52,
-     "cuando": "Sin fecha",
-     "titulo": "Tormenta en el Río de la Plata",
-     "texto": "El viento los lleva cientos de millas para atrás. Pierden varios días."
+     "cuando": "Después del 17 de julio",
+     "titulo": "Tormenta frente al Río de la Plata",
+     "texto": "Una tormenta repentina los lleva cientos de millas para atrás, y pierden varios días. Según Wilkinson fue un pampero de tres días, que los corrió unas 300 millas hacia el este; empezó el 17 de julio o poco después, y ninguna fuente da el día."
     },
     {
-     "lat": -42.8,
-     "lon": -64.9,
+     "lat": -42.1,
+     "lon": -63.5,
+     "cuando": "26 de julio",
+     "titulo": "¡Tierra!",
+     "texto": "Según Wilkinson, a las siete de la mañana William Jenkins ve tierra desde el palo. Al mediodía doblan la península Valdés, y a eso de las diez de la noche ven la entrada del golfo Nuevo. El barco dispara su cañón. Wilkinson es la única que cuenta que de la costa contestaron con tiros y que Edwin Roberts prendió una fogata en lo alto de la barranca; no lo dicen Matthews ni el relato de 1919, y no encaja con lo que ella misma cuenta de la mañana siguiente. El relato de 1919 recuerda el grito de «¡Tierra, tierra, tierra!» un atardecer, desde lo alto del palo mayor."
+    },
+    {
+     "lat": -42.7,
+     "lon": -64.6,
+     "cuando": "27 de julio",
+     "titulo": "Encuentran a Lewis Jones",
+     "texto": "Amanecen dentro del golfo; según Wilkinson, sin ver señales de los que debían esperarlos. Al mediodía ven una goleta fondeada al fondo de la bahía: era la de Lewis Jones y Edwin Roberts. Cómo subió Lewis Jones al Mimosa se cuenta de tres maneras. Wilkinson dice que el capitán fue a buscarlo en un bote, que volvieron entre las cuatro y las cinco de la tarde, y que con él a bordo el barco siguió hasta su fondeadero. El relato de 1919 dice que el Mimosa llegó al fondeadero antes de que bajara el sol, y que Lewis Jones subió cuando ya había fondeado. Matthews, que lo encontraron en el fondeadero convenido y que se acercó en un bote. Después bajan los botes, y uno o dos se tiran al agua para pisar tierra primero: Wilkinson dice que fue Hugh Hughes. Él mismo escribió, el 3 de agosto, que habían llegado hacía una semana."
+    },
+    {
+     "lat": -42.78,
+     "lon": -65,
      "cuando": "28 de julio de 1865",
-     "titulo": "Llegan al Golfo Nuevo",
-     "texto": "La noche anterior gritaron «¡Tierra, tierra, tierra!» desde lo alto del palo mayor. Anclan antes de que baje el sol."
+     "titulo": "El desembarco",
+     "texto": "Es la fecha que da Matthews. Según Wilkinson ese día baja el grupo principal, con viento frío y aguanieve: los hombres se meten en el agua hasta la cintura para recibir los botes, y apilan los muebles en la playa. Esa noche las madres con bebés vuelven a dormir al barco. El Mimosa se queda más de un mes en el golfo: el 7 de septiembre seguía ahí."
     }
    ],
    "por": [
@@ -619,6 +697,10 @@
     {
      "texto": "Carta de Gutyn Ebrill, Y Drych, 28 de noviembre de 1889",
      "url": "https://newspapers.library.wales/view/3539784/3539787"
+    },
+    {
+     "texto": "Baner ac Amserau Cymru, 14 de noviembre de 1874",
+     "url": "/prensa/recortes/1874-11-14/#a2"
     }
    ],
    "pasos": [
@@ -653,9 +735,9 @@
     {
      "lat": -43.3,
      "lon": -65,
-     "cuando": "Unos ocho meses después de salir",
+     "cuando": "2 de agosto de 1874",
      "titulo": "Llegan al Chubut",
-     "texto": "Perdieron el barco, las máquinas y más de la mitad de sus cosas. El capitán Rogers vuelve enseguida a Estados Unidos, a organizar otro viaje."
+     "texto": "Ese día el barco Irene deja en la colonia a los primeros treinta emigrantes; la noticia no dice cuántos eran del Electric Spark y cuántos del Hipparchus. Otros 52 esperan en Buenos Aires a que el Irene vuelva, y salen en septiembre. Perdieron el barco, las máquinas y más de la mitad de sus cosas. El capitán Rogers vuelve enseguida a Estados Unidos, a organizar otro viaje."
     }
    ],
    "por": [
@@ -697,6 +779,10 @@
     {
      "texto": "Carta de M. D. Jones, Baner ac Amserau Cymru, 12 de agosto de 1874",
      "url": "https://newspapers.library.wales/view/4292170/4292183"
+    },
+    {
+     "texto": "Baner ac Amserau Cymru, 14 de noviembre de 1874",
+     "url": "/prensa/recortes/1874-11-14/#a2"
     }
    ],
    "pasos": [
@@ -752,9 +838,9 @@
     {
      "lat": -43.3,
      "lon": -65,
-     "cuando": "Mediados de 1874",
-     "titulo": "Al Chubut, en dos barcos",
-     "texto": "Los dos grupos salen juntos para la colonia. Veinticinco personas van en el Irene, con el equipaje. Los demás viajan en un barco del Gobierno."
+     "cuando": "2 de agosto de 1874",
+     "titulo": "Al Chubut, en el Irene",
+     "texto": "Los dos grupos iban a salir juntos: 25 personas en el Irene, con el equipaje, y los demás en una cañonera del Gobierno. No fue así. El Irene dejó a treinta en la colonia el 2 de agosto, y otros 52 esperaron en Buenos Aires a que volviera: salieron en septiembre."
     }
    ],
    "por": [
@@ -973,35 +1059,10 @@
   }
  ],
  "abordo": {
-  "personas": 153,
-  "menores_de_13": 40,
+  "cuenta": "En Liverpool eran 153, escribió Abraham Matthews, que iba a bordo; enseguida cuenta que un chico murió ahí antes de salir. El relato de 1919 dice que eran 153 al salir. Otras cuentas dan otro número porque no cuentan a los mismos. Según Wilkinson, el inspector del puerto aprobó lugar para 152 pasajeros, sin los bebés de menos de un año ni los cuatro que trabajaban a bordo para pagarse el pasaje; y la lista que Richard Berwyn hizo en 1866, igual que la del libro de Elvey MacDonald, de 1999, tiene 162 nombres, con esos cuatro adentro. La lista de Matthews trae {lista_1894}, contando a los {esperaban} que esperaban en la costa. La nuestra tiene {nombres}: junta tres listas que no coinciden (la tercera, la que Jeremy Howat reunió de varias fuentes, también es de 1999, y no es la de MacDonald), y suma a los {nacidos} que nacieron en el viaje o al llegar.",
+  "menores": "De esos nombres, {embarcaron} figuran como embarcados en Liverpool. Por lo menos {menores} tenían menos de 13 años; de {sin_edad} no sabemos la edad.",
   "oficios": "Había labradores, mineros, canteros, herreros, carpinteros, albañiles, sastres, zapateros, un imprentero, un médico y tres pastores.",
-  "origen": [
-   [
-    "Mountain Ash",
-    42
-   ],
-   [
-    "Liverpool",
-    21
-   ],
-   [
-    "Aberdare",
-    17
-   ],
-   [
-    "Ffestiniog",
-    11
-   ],
-   [
-    "Rhosllannerchrugog",
-    11
-   ],
-   [
-    "Birkenhead",
-    10
-   ]
-  ],
+  "origen": "Los lugares con más gente en nuestra lista de nombres, sin los que nacieron en el camino; un barrio o un pueblo vecino cuenta para su ciudad. Wilkinson, con la lista de Elvey MacDonald, da 41 de Mountain Ash, 18 de Aberdare, 14 de Liverpool, 11 de Rhosllannerchrugog, 11 de Ffestiniog y 10 de Birkenhead.",
   "comida": [
    "galleta marinera",
    "harina",
@@ -1016,21 +1077,44 @@
    "sal",
    "vinagre"
   ],
+  "muertes": "Las fechas son de Wilkinson, que leyó el diario del barco. Hugh Hughes escribió, el 3 de agosto, que cuatro chicos fueron sepultados en el mar y uno en tierra. Matthews y el relato de 1919 lo cuentan distinto: dos sepultados en el mar, y dos nenas que murieron antes de llegar y fueron enterradas en Puerto Madryn.",
   "fuentes": {
    "gente": [
+    {
+     "texto": "Abraham Matthews, 1894: el viaje",
+     "url": "https://cy.wikisource.org/wiki/Hanes_y_Wladfa_Gymreig_yn_Patagonia/Y_Cychwyn_a'r_Fordaith"
+    },
     {
      "texto": "Y Drafod, 24 de octubre de 1919",
      "url": "/prensa/y-drafod/1919-10-24/#a7"
     },
     {
-     "texto": "Wikipedia: Mimosa",
-     "url": "https://en.wikipedia.org/wiki/Mimosa_(ship)"
+     "autor": "S. Wilkinson",
+     "titulo": "Mimosa",
+     "editorial": "Y Lolfa",
+     "anio": 2015,
+     "pagina": "148–149"
     }
    ],
    "origen": [
     {
-     "texto": "Wikipedia: Mimosa",
-     "url": "https://en.wikipedia.org/wiki/Mimosa_(ship)"
+     "texto": "Lista de Abraham Matthews, 1894",
+     "url": "https://cy.wikisource.org/wiki/Hanes_y_Wladfa_Gymreig_yn_Patagonia/Atodiad%E2%80%94Enwau_y_Fintai_Gyntaf_yn_Cychwyn_o_Gymru"
+    },
+    {
+     "texto": "Lista de Y Drafod, 21 de agosto de 1914",
+     "url": "/prensa/y-drafod/1914-08-21-2/#a12"
+    },
+    {
+     "texto": "Lista reunida por Jeremy Howat, 1999",
+     "url": "https://www.argbrit.org/Patagonia/mimosa.htm"
+    },
+    {
+     "autor": "S. Wilkinson",
+     "titulo": "Mimosa",
+     "editorial": "Y Lolfa",
+     "anio": 2015,
+     "pagina": "149–150"
     }
    ],
    "comida": [
@@ -1040,10 +1124,6 @@
     }
    ],
    "precio": [
-    {
-     "texto": "Carta de Hugh Hughes, Baner ac Amserau Cymru, 25 de octubre de 1865",
-     "url": "https://newspapers.library.wales/view/4262701/4262714"
-    },
     {
      "texto": "Wikipedia: Mimosa",
      "url": "https://en.wikipedia.org/wiki/Mimosa_(ship)"
@@ -1055,6 +1135,27 @@
     {
      "texto": "Y Drafod, 10 de octubre de 1919",
      "url": "/prensa/y-drafod/1919-10-10/#a12"
+    },
+    {
+     "texto": "Y Drafod, 24 de octubre de 1919",
+     "url": "/prensa/y-drafod/1919-10-24/#a7"
+    },
+    {
+     "autor": "S. Wilkinson",
+     "titulo": "Mimosa",
+     "editorial": "Y Lolfa",
+     "anio": 2015,
+     "pagina": "150"
+    }
+   ],
+   "muertes": [
+    {
+     "texto": "Carta de Hugh Hughes, Baner ac Amserau Cymru, 25 de octubre de 1865",
+     "url": "/prensa/recortes/1865-10-25/#a2"
+    },
+    {
+     "texto": "Abraham Matthews, 1894: el viaje",
+     "url": "https://cy.wikisource.org/wiki/Hanes_y_Wladfa_Gymreig_yn_Patagonia/Y_Cychwyn_a'r_Fordaith"
     },
     {
      "texto": "Y Drafod, 24 de octubre de 1919",
@@ -1077,8 +1178,12 @@
    "las medidas, una imagen y cuántos venían"
   ],
   [
+   "Maskelyne y Archimedes",
+   "cuánto tardaron"
+  ],
+  [
    "Maskelyne, Archimedes y Olbers",
-   "cuánto tardaron, y en qué barcos siguió la gente hasta el Chubut"
+   "en qué barcos siguió la gente de Buenos Aires al Chubut"
   ],
   [
    "Vesta",

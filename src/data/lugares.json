@@ -784,7 +784,7 @@
     "precision": "osm",
     "fuente_posicion": "n3202808367",
     "zona": "madryn",
-    "resumen": "Donde desembarcaron del velero Mimosa los colonos galeses, el 28 de julio de 1865, y vivieron en cuevas excavadas en la barranca hasta fundar Rawson. Hoy es parque histórico, con el Museo del Desembarco.",
+    "resumen": "Donde desembarcaron del velero Mimosa los colonos galeses, el 28 de julio de 1865, y pasaron las primeras semanas en chozas de madera junto al mar, antes de mudarse al valle. Hoy es parque histórico, con el Museo del Desembarco.",
     "fuentes": [
       {
         "texto": "OpenStreetMap",
@@ -797,6 +797,10 @@
       {
         "texto": "Wikipedia: Museo del Desembarco",
         "url": "https://es.wikipedia.org/wiki/Museo_del_Desembarco"
+      },
+      {
+        "texto": "Abraham Matthews, 1894 (en galés)",
+        "url": "https://cy.wikisource.org/wiki/Hanes_y_Wladfa_Gymreig_yn_Patagonia/Y_Glaniad_a'r_Byw_yn_Porth_Madryn"
       }
     ],
     "vista3d": "punta-cuevas",

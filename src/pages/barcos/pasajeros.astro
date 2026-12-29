@@ -6,7 +6,7 @@
 import Fuentes from '../../components/barcos/Fuentes.astro';
 import Persona from '../../components/barcos/Persona.astro';
 import Base from '../../layouts/Base.astro';
-import { PASAJEROS, validarPasajeros } from '../../lib/barcos/pasajeros';
+import { PASAJEROS, cuentas, validarPasajeros } from '../../lib/barcos/pasajeros';
 import { t } from '../../lib/i18n';
 import { rootUrl, url } from '../../lib/paths';
 import '../../styles/pasajeros.css';
@@ -14,7 +14,7 @@ import '../../styles/pasajeros.css';
 const errores = validarPasajeros(PASAJEROS);
 if (errores.length) throw new Error(`src/data/barcos-pasajeros.json:\n${errores.join('\n')}`);
 const { listas, foto, familias, esperaban, vivos } = PASAJEROS;
-const total = familias.reduce((n, f) => n + f.personas.length, 0);
+const total = cuentas(PASAJEROS).nombres;
 ---
 <Base title="Quiénes vinieron en el Mimosa" description="Los nombres de los galeses que cruzaron en el Mimosa en 1865, por familia: su edad, de dónde salieron y qué fue de ellos. Con buscador por apellido." image={url('barcos/mimosa.jpg')} searchable>
   <nav class="crumbs" aria-label={t('comun.miga')} data-pagefind-ignore="all">

@@ -464,14 +464,14 @@ export default function construir(c: Contexto): Sitio {
     id: 'barranca', tipo: 'sector', nombre: 'La barranca y las cuevas del mar', linea: barrancaLine, hits: mallas(barranca), vuelo: { target: pt(85, 42, 5), pos: pt(70, 105, 9) },
     ficha: () => `<div class="kicker">Sector</div><h1>La barranca y las cuevas del mar</h1>
   <p>La punta debe su nombre a los huecos naturales que el mar abrió en la roca blanda y blanca de la barranca. En el extremo la pared es más alta, con grandes arcos al pie y bloques redondeados caídos sobre la restinga, la plataforma de roca que la marea baja deja al descubierto.</p>
-  <p>Aquí estuvo el primer asentamiento galés de la Patagonia: tras desembarcar del velero <i>Mimosa</i> el 28 de julio de 1865, los 153 colonos vivieron en refugios improvisados y en cuevas antes de seguir hacia el valle del Chubut, donde fundaron Rawson el 15 de septiembre de ese año. Eran 56 adultos casados, 33 hombres solteros o viudos, 12 mujeres solteras y 52 niños.</p>
+  <p>Aquí estuvo el primer asentamiento galés de la Patagonia: tras desembarcar del velero <i>Mimosa</i> el 28 de julio de 1865, los 153 colonos encontraron unas pocas chozas de madera, levantadas junto al mar para dar algo de reparo a las mujeres y a los chicos. Pasaron ahí las primeras semanas, antes de seguir hacia el valle del Chubut, donde fundaron Rawson el 15 de septiembre de ese año. Eran 56 adultos casados, 33 hombres solteros o viudos, 12 mujeres solteras y 52 niños.</p>
   <p>Una carta náutica británica de 1876, del H.M.S. <i>Volage</i>, llama «Cave Bluff» al alto de la punta y le anota 85 pies, unos 26 metros.</p>
-  ${FUENTE}<p class="fuente">La carta de 1876: ${CM('British map of Punta Cuevas, ca.1876.jpg', 'Wikimedia Commons')} (dominio público).</p>`,
+  ${FUENTE}<p class="fuente">Las chozas: ${A('https://cy.wikisource.org/wiki/Hanes_y_Wladfa_Gymreig_yn_Patagonia/Y_Glaniad_a%27r_Byw_yn_Porth_Madryn', 'Abraham Matthews, 1894')}, que desembarcó ese día, y el relato de otro pasajero en ${A('/prensa/y-drafod/1919-10-24/#a7', 'Y Drafod, 24 de octubre de 1919')}. La carta de 1876: ${CM('British map of Punta Cuevas, ca.1876.jpg', 'Wikimedia Commons')} (dominio público).</p>`,
   });
   objeto({
     id: 'cuevas', tipo: 'sector', nombre: 'Las cuevas de los galeses', linea: cuevasLine, hits: mallas(cuevas), vuelo: { target: pt(6, -32, 1.5), pos: pt(-32, -40, 7) },
     ficha: () => `<div class="kicker">Parque Histórico Punta Cuevas</div><h1>Las cuevas de los galeses</h1>
-  <p>Las cuevas naturales se inundan con la marea alta; por eso, según se cuenta, los colonos cavaron otras, donde vivieron unos días. Son huecos bajos y anchos en la banda de roca de la costa oeste, a la altura de la playa.</p>
+  <p>Las cuevas naturales se inundan con la marea alta. La tradición del lugar cuenta que los colonos cavaron otras y vivieron en ellas unos días; Abraham Matthews y el pasajero que contó el viaje en 1919, que estuvieron ahí, no hablan de cuevas, sino de chozas de madera junto al mar. Son huecos bajos y anchos en la banda de roca de la costa oeste, a la altura de la playa.</p>
   <p>Las que quedan están protegidas por el Parque Histórico: un cerco de hierros al pie, carteles, una pasarela con postes y cadena por arriba y una escalera de madera que baja a la playa. El mar las sigue desgastando.</p>
   ${FUENTE}`,
   });
@@ -550,7 +550,7 @@ export default function construir(c: Contexto): Sitio {
     },
     vivos: [...banderas, agua.grupo, ...(barcoFondeado ? [barcoFondeado.grupo] : [])],
     inicio: () => `<div class="kicker">Lugar · Puerto Madryn, Chubut</div><h1>Punta Cuevas</h1>
-  <p>Cabo del golfo Nuevo al sur de Puerto Madryn (en galés, Penrhyn yr Ogofâu). Aquí desembarcaron del velero <i>Mimosa</i> los colonos galeses el 28 de julio de 1865, y aquí estuvo su primer asentamiento, en chozas y en cuevas de la barranca. Hoy es el Parque Histórico Punta Cuevas, con el Museo del Desembarco.</p>
+  <p>Cabo del golfo Nuevo al sur de Puerto Madryn (en galés, Penrhyn yr Ogofâu). Aquí desembarcaron del velero <i>Mimosa</i> los colonos galeses el 28 de julio de 1865, y aquí estuvo su primer asentamiento, en unas chozas de madera junto al mar. Hoy es el Parque Histórico Punta Cuevas, con el Museo del Desembarco.</p>
   <p>Al oeste queda la bahía Galeses; al este, El Golfito. En lo alto de la loma está «el Indio», el monumento al tehuelche de 1965.</p>
   ${FUENTE}`,
   };

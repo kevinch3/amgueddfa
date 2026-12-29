@@ -101,12 +101,30 @@ fact, as the page printed them; `[…]` marks what was left out.
 
 ## Barcos
 
-`/barcos/` tells how the Welsh crossed to Chubut. Every text is in `src/data/barcos.json` (Spanish, like Lugares, #312);
+`/barcos/` tells how the Welsh crossed to Chubut. Every text is in `src/data/barcos.json`, and every person of the Mimosa
+in `src/data/barcos-pasajeros.json` (Spanish, like Lugares, #312);
 the ship is `src/lib/barcos/mimosa.ts`, whose header says what is measured, what follows the painting or the account,
 and what is by eye.
 
 - **Every part, ship and voyage has its sources.** A quotation from our press carries the original (`cy`), copied word for
   word from the transcription, and its issue; the page shows both.
+- **A source is a link or a printed book.** A book is cited by its page and has no link (`autor`, `titulo`, `editorial`,
+  `anio`, `pagina`; `fuenteValida`, tested in `tests-js/barcos.test.ts`: «takes a book cited by its page as a source»). Its
+  facts are told in our own words, never its sentences. A fact that rests on the book alone says so in the text («según
+  Wilkinson»), and where a published source says the same, that one is cited too: nothing tests this, it is checked by hand.
+- **A birth or a death is typed once, on the person** (`nacio`, `murio` in `src/data/barcos-pasajeros.json`), with its
+  sources, a date the code can read (`1865-06-09`, `1865-08`, `aprox` when it is counted from another day; a day that
+  exists, 1865 to 1867: `fechaValida`) and a place that has its words in `eventos`. Both pages write them from there
+  (`sucesos`, `contar`). Where the sources disagree, the `nota` says so. A step of the voyage may say that a child was
+  born or died that day, without the name, the age or the cause: those stay on the person. `validarPasajeros` refuses
+  one without a source (`tests-js/pasajeros.test.ts`: «wants a source for every birth and death»).
+- **What can be counted is counted.** How many names, how many boarded, the children and where they gathered come from
+  the passenger list (`cuentas`, `origenes`, tested with their own lists in `tests-js/pasajeros.test.ts`). A sentence of
+  `barcos.json` that needs one of those figures leaves a `{blank}` for it (`llenar`, `BLANCOS`); `validar` refuses a blank
+  the page cannot fill (`tests-js/barcos.test.ts`: «wants every sentence of life on board»; `tests-js/pasajeros.test.ts`
+  holds every name of `BLANCOS` to a figure of `cuentas`). Nothing can test that a sentence does not type a figure that
+  should be a blank: that is checked by hand. A count taken from a source
+  (153, 152, 162) stays typed, with that source.
 - **A drawing never passes for a portrait.** A ship without known sizes is a dashed outline, and gets no 3D model that
   looks like one. What is a reconstruction or a guess is said beside it (`nota`): unlike a place in Lugares, nobody can go
   and look.
@@ -114,7 +132,8 @@ and what is by eye.
   to renew the still picture (`public/barcos/`).
 - It is reached from the front page's band and from Punta Cuevas (`ver_tambien` in `lugares.json`), not from the main
   menu (docs/decisiones.md).
-- Tests: `tests-js/barcos.test.ts` and the Barcos case of `tests-js/build.test.ts`.
+- Tests: `tests-js/barcos.test.ts`, `tests-js/pasajeros.test.ts` and the Barcos cases of `tests-js/build.test.ts`
+  (the built page lists every group of births and deaths, leaves no blank unfilled and cites a book as plain text).
 
 ## Cartas de la colonia
 

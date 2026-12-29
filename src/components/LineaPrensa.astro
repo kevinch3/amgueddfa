@@ -19,7 +19,7 @@ const partes = tramos(anos);
 const l = coleccion && !mini ? linea(numeros(coleccion).map((i) => i.numero!), epocasDe(coleccion), hoy) : null;
 const decadas = Array.from({ length: total }, (_, k) => DESDE + k).filter((y) => y % 20 === 0);
 const cuenta = (n: number) => (n === 1 ? t('prensa.un_numero') : t('prensa.n_numeros', { n }));
-const dia = (iso: string) => formatDate(new Date(`${iso}T12:00:00Z`), 'long', 'UTC');
+const dia = (iso: string) => (/^\d{4}$/.test(iso) ? iso : formatDate(new Date(`${iso}T12:00:00Z`), 'long', 'UTC'));
 const tramo = ([a, b]: [number, number]) => (a === b ? String(a) : `${a}–${b}`);
 const enlace = (u: string) => (u.startsWith('https://') ? u : url(u));
 const externo = (u: string) => (u.startsWith('https://') ? 'noopener' : undefined);

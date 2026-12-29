@@ -85547,6 +85547,45 @@
    "cabecera": "Caras y Caretas"
   },
   {
+   "id": "759eb2dba64c",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1901,
+    "inferred": false,
+    "undated": false,
+    "month": 12,
+    "day": 17
+   },
+   "tipo": "prensa",
+   "title": "Evening Express 1901-12-17",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1901/1901-12-17_evening_express/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3444834/3444836/13/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-29",
+   "note_public": "Página 2 de «Evening Express», el diario vespertino de Cardiff. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Evening Express (1901) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "759eb2dba64c/thumb.webp",
+   "page_paths": [
+    "759eb2dba64c/p01.webp"
+   ],
+   "page_size": [
+    540,
+    7058
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1901-12-17",
+   "cabecera": "Evening Express"
+  },
+  {
    "id": "74735f4fb1fc",
    "coleccion": "recortes",
    "fecha": {
@@ -85623,6 +85662,45 @@
    "table": null,
    "numero": "1902-01-18",
    "cabecera": "Caras y Caretas"
+  },
+  {
+   "id": "bbf08ce1d648",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1902,
+    "inferred": false,
+    "undated": false,
+    "month": 2,
+    "day": 24
+   },
+   "tipo": "prensa",
+   "title": "Evening Express 1902-02-24",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1902/1902-02-24_evening_express/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3484432/3484435/56/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-29",
+   "note_public": "Página 3 de «Evening Express», el diario vespertino de Cardiff. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Evening Express (1902) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "bbf08ce1d648/thumb.webp",
+   "page_paths": [
+    "bbf08ce1d648/p01.webp"
+   ],
+   "page_size": [
+    923,
+    671
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1902-02-24",
+   "cabecera": "Evening Express"
   },
   {
    "id": "22b1b757e3f2",
@@ -85703,6 +85781,201 @@
    "cabecera": "Caras y Caretas"
   },
   {
+   "id": "818e0b221a48",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1902,
+    "inferred": false,
+    "undated": false,
+    "month": 3,
+    "day": 3
+   },
+   "tipo": "prensa",
+   "title": "Evening Express 1902-03-03",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1902/1902-03-03_evening_express/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3484587/3484590/51/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-29",
+   "note_public": "Página 3 de «Evening Express», el diario vespertino de Cardiff. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Evening Express (1902) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "818e0b221a48/thumb.webp",
+   "page_paths": [
+    "818e0b221a48/p01.webp"
+   ],
+   "page_size": [
+    919,
+    714
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1902-03-03",
+   "cabecera": "Evening Express"
+  },
+  {
+   "id": "ef9c48fcc826",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1902,
+    "inferred": false,
+    "undated": false,
+    "month": 3,
+    "day": 7
+   },
+   "tipo": "prensa",
+   "title": "Evening Express 1902-03-07",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1902/1902-03-07_evening_express/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3484672/3484674/9/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-29",
+   "note_public": "Página 2 de «Evening Express», el diario vespertino de Cardiff. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Evening Express (1902) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "ef9c48fcc826/thumb.webp",
+   "page_paths": [
+    "ef9c48fcc826/p01.webp"
+   ],
+   "page_size": [
+    1200,
+    4732
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1902-03-07",
+   "cabecera": "Evening Express"
+  },
+  {
+   "id": "0a7968feae57",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1902,
+    "inferred": false,
+    "undated": false,
+    "month": 3,
+    "day": 18
+   },
+   "tipo": "prensa",
+   "title": "Evening Express 1902-03-18",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1902/1902-03-18_evening_express/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3484947/3484949/15/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-29",
+   "note_public": "Página 2 de «Evening Express», el diario vespertino de Cardiff. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Evening Express (1902) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "0a7968feae57/thumb.webp",
+   "page_paths": [
+    "0a7968feae57/p01.webp"
+   ],
+   "page_size": [
+    911,
+    2000
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1902-03-18",
+   "cabecera": "Evening Express"
+  },
+  {
+   "id": "abbf98fc77e4",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1902,
+    "inferred": false,
+    "undated": false,
+    "month": 3,
+    "day": 25
+   },
+   "tipo": "prensa",
+   "title": "Gwalia 1902-03-25",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1902/1902-03-25_gwalia/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3659738/3659743/53/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-29",
+   "note_public": "Página 5 de «Gwalia», un semanario en galés. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Gwalia (1902) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "abbf98fc77e4/thumb.webp",
+   "page_paths": [
+    "abbf98fc77e4/p01.webp"
+   ],
+   "page_size": [
+    580,
+    5266
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1902-03-25",
+   "cabecera": "Gwalia"
+  },
+  {
+   "id": "a8f78fdccf6f",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1902,
+    "inferred": false,
+    "undated": false,
+    "month": 3,
+    "day": 29
+   },
+   "tipo": "prensa",
+   "title": "Weekly Mail 1902-03-29",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1902/1902-03-29_weekly_mail/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3375395/3375405/189/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-29",
+   "note_public": "Página 10 de «Weekly Mail», el semanario en inglés de Cardiff. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Weekly Mail (1902) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "a8f78fdccf6f/thumb.webp",
+   "page_paths": [
+    "a8f78fdccf6f/p01.webp"
+   ],
+   "page_size": [
+    837,
+    5702
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1902-03-29",
+   "cabecera": "Weekly Mail"
+  },
+  {
    "id": "70e803a2119b",
    "coleccion": "recortes",
    "fecha": {
@@ -85781,6 +86054,84 @@
    "cabecera": "Caras y Caretas"
   },
   {
+   "id": "b5156a111be1",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1902,
+    "inferred": false,
+    "undated": false,
+    "month": 5,
+    "day": 2
+   },
+   "tipo": "prensa",
+   "title": "Carnarvon and Denbigh Herald 1902-05-02",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1902/1902-05-02_carnarvon_herald/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3605586/3605591/58/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-29",
+   "note_public": "Página 5 de «Carnarvon and Denbigh Herald», el semanario en inglés de Caernarfon. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Carnarvon and Denbigh Herald (1902) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "b5156a111be1/thumb.webp",
+   "page_paths": [
+    "b5156a111be1/p01.webp"
+   ],
+   "page_size": [
+    960,
+    2794
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1902-05-02",
+   "cabecera": "Carnarvon and Denbigh Herald"
+  },
+  {
+   "id": "8f355da5f7f8",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1902,
+    "inferred": false,
+    "undated": false,
+    "month": 5,
+    "day": 2
+   },
+   "tipo": "prensa",
+   "title": "Evening Express 1902-05-02 (2)",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1902/1902-05-02-2_evening_express/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3486025/3486027/27/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-29",
+   "note_public": "Página 2 de «Evening Express», el diario vespertino de Cardiff. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Evening Express (1902) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "8f355da5f7f8/thumb.webp",
+   "page_paths": [
+    "8f355da5f7f8/p01.webp"
+   ],
+   "page_size": [
+    906,
+    2000
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1902-05-02-2",
+   "cabecera": "Evening Express"
+  },
+  {
    "id": "45c3ac1e09b1",
    "coleccion": "recortes",
    "fecha": {
@@ -85821,6 +86172,84 @@
    "table": null,
    "numero": "1902-05-10",
    "cabecera": "Caras y Caretas"
+  },
+  {
+   "id": "cfae21036194",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1902,
+    "inferred": false,
+    "undated": false,
+    "month": 5,
+    "day": 15
+   },
+   "tipo": "prensa",
+   "title": "Y Negesydd 1902-05-15",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1902/1902-05-15_y_negesydd/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3820389/3820392/35/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-29",
+   "note_public": "Página 3 de «Y Negesydd», un semanario en galés. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Negesydd (1902) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "cfae21036194/thumb.webp",
+   "page_paths": [
+    "cfae21036194/p01.webp"
+   ],
+   "page_size": [
+    857,
+    501
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1902-05-15",
+   "cabecera": "Y Negesydd"
+  },
+  {
+   "id": "8c0ef1729e5a",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1902,
+    "inferred": false,
+    "undated": false,
+    "month": 6,
+    "day": 12
+   },
+   "tipo": "prensa",
+   "title": "Y Cymro 1902-06-12",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1902/1902-06-12_y_cymro/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3454013/3454018/34/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-29",
+   "note_public": "Página 5 de «Y Cymro», el semanario galés de Liverpool. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Cymro (1902) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "8c0ef1729e5a/thumb.webp",
+   "page_paths": [
+    "8c0ef1729e5a/p01.webp"
+   ],
+   "page_size": [
+    577,
+    3900
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1902-06-12",
+   "cabecera": "Y Cymro"
   },
   {
    "id": "dba80ca40de2",
@@ -85900,6 +86329,84 @@
    "table": null,
    "numero": "1902-08-09",
    "cabecera": "Caras y Caretas"
+  },
+  {
+   "id": "288214ff45ae",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1902,
+    "inferred": false,
+    "undated": false,
+    "month": 8,
+    "day": 28
+   },
+   "tipo": "prensa",
+   "title": "Y Cymro 1902-08-28",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1902/1902-08-28_y_cymro/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3454103/3454108/26/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-29",
+   "note_public": "Página 5 de «Y Cymro», el semanario galés de Liverpool. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Cymro (1902) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "288214ff45ae/thumb.webp",
+   "page_paths": [
+    "288214ff45ae/p01.webp"
+   ],
+   "page_size": [
+    823,
+    1006
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1902-08-28",
+   "cabecera": "Y Cymro"
+  },
+  {
+   "id": "b27a37372f5b",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1902,
+    "inferred": false,
+    "undated": false,
+    "month": 8,
+    "day": 29
+   },
+   "tipo": "prensa",
+   "title": "Carnarvon and Denbigh Herald 1902-08-29",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1902/1902-08-29_carnarvon_herald/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3605745/3605748/46/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-29",
+   "note_public": "Página 3 de «Carnarvon and Denbigh Herald», el semanario en inglés de Caernarfon. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Carnarvon and Denbigh Herald (1902) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "b27a37372f5b/thumb.webp",
+   "page_paths": [
+    "b27a37372f5b/p01.webp"
+   ],
+   "page_size": [
+    845,
+    2000
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1902-08-29",
+   "cabecera": "Carnarvon and Denbigh Herald"
   },
   {
    "id": "92ec5e5a0967",
@@ -86253,6 +86760,45 @@
    "table": null,
    "numero": "1903-11-10",
    "cabecera": "Yr Herald Cymraeg"
+  },
+  {
+   "id": "b6f5873af210",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1903,
+    "inferred": false,
+    "undated": false,
+    "month": 12,
+    "day": 19
+   },
+   "tipo": "prensa",
+   "title": "Weekly Mail 1903-12-19",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1903/1903-12-19_weekly_mail/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3376565/3376573/174/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-29",
+   "note_public": "Página 8 de «Weekly Mail», el semanario en inglés de Cardiff. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Weekly Mail (1903) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "b6f5873af210/thumb.webp",
+   "page_paths": [
+    "b6f5873af210/p01.webp"
+   ],
+   "page_size": [
+    864,
+    1381
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1903-12-19",
+   "cabecera": "Weekly Mail"
   },
   {
    "id": "321197f77953",

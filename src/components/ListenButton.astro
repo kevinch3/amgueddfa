@@ -1,20 +1,24 @@
 ---
-// Opens the read-aloud player (ListenBar) on one text. Hidden until scripts/tts-ui.ts runs.
+// Opens the read-aloud player (ListenBar) on one text, or on the whole page. Hidden until scripts/tts-ui.ts runs.
 import { t } from '../lib/i18n';
 import { iconoHtml } from '../lib/iconos';
 
 interface Props {
-  /** id of the element that holds the text */
-  target: string;
-  lang: string;
+  /** id of the element that holds the text; for a page of several pieces, none: it reads every piece that has its own button */
+  target?: string;
+  lang?: string;
   /** id of its heading, so "Escuchar" says what it plays */
   heading: string;
+  /** the whole page: also offered in the reading menu */
+  pagina?: boolean;
+  /** id of the piece this one translates, or is translated by: a page reads only one of the two */
+  par?: string;
   /** the page has the sheet of icons (lib/iconos.ts) */
   iconoComun?: boolean;
 }
-const { target, lang, heading, iconoComun = false } = Astro.props;
+const { target = '', lang, heading, pagina = false, par, iconoComun = false } = Astro.props;
 ---
-<button type="button" class="btn-link small tts-abrir" data-tts-trigger={target} data-tts-lang={lang} aria-describedby={heading} data-pagefind-ignore hidden>
+<button type="button" class:list={['tts-abrir', pagina ? 'btn btn-quiet' : 'btn-link small']} data-tts-trigger={target} data-tts-lang={lang} data-tts-pagina={pagina ? '' : undefined} data-tts-par={par} aria-describedby={heading} data-pagefind-ignore hidden>
   <Fragment set:html={iconoHtml('escuchar', iconoComun)} />
-  <span>{t('tts.escuchar')}</span>
+  <span>{t(pagina ? 'tts.escuchar_pagina' : 'tts.escuchar')}</span>
 </button>

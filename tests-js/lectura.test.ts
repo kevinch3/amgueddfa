@@ -23,7 +23,7 @@ function fakeRoot() {
 describe('reading settings', () => {
   it('every setting has a default first, and the defaults are those first values', () => {
     for (const k of AJUSTES) expect(DEFAULTS[k]).toBe(OPCIONES[k][0]);
-    expect(DEFAULTS).toEqual({ texto: '100', contraste: 'auto', espaciado: 'normal', letra: 'serif', movimiento: 'auto', enlaces: 'normal' });
+    expect(DEFAULTS).toEqual({ texto: '100', contraste: 'auto', espaciado: 'normal', letra: 'serif', movimiento: 'auto', enlaces: 'normal', velocidad: 'normal', internet: 'preguntar' });
   });
 
   it('keeps only known settings with known values', () => {

@@ -66,7 +66,7 @@ const ld = {
       {d.autorBio && <p class="art-meta small" lang={a.lang}>{d.autorBio}</p>}
       {traducida && d.traducidoDe && <p class="art-meta small">{t(`articulos.traducido_de.${d.traducidoDe}`)}</p>}
       <p class="art-acciones">
-        {esIdiomaTts(a.lang) && <ListenButton target="articulo" lang={a.lang} heading="articulo-titulo" />}
+        {esIdiomaTts(a.lang) && <ListenButton pagina target="articulo" lang={a.lang} heading="articulo-titulo" />}
         <Fragment set:html={copiarEnlaceHtml({ heading: 'articulo-titulo' })} />
       </p>
     </header>

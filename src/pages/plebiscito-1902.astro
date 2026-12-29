@@ -63,12 +63,12 @@ const ld = {
       <li aria-current="page" lang="es">{titulo}</li>
     </ol>
   </nav>
-  <article class="pb articulo" id="articulo">
+  <article class="pb articulo" id="articulo" data-tts-todo>
     <header class="art-head measure">
       <h1 id="articulo-titulo" lang="es">{titulo}<span class="sr-only">: </span><span class="pb-bajada">{bajada.charAt(0).toUpperCase() + bajada.slice(1)}</span></h1>
-      <p class="art-meta">{porAntes}<strong>{data.autor}</strong>{porDespues} · {formatDate(data.fecha, 'long', 'UTC')} · {t('articulos.minutos', { n: readingMinutes(palabras) })}</p>
+      <p class="art-meta" data-tts-ignore>{porAntes}<strong>{data.autor}</strong>{porDespues} · {formatDate(data.fecha, 'long', 'UTC')} · {t('articulos.minutos', { n: readingMinutes(palabras) })}</p>
       <p class="art-acciones">
-        <ListenButton target="articulo" lang="es" heading="articulo-titulo" />
+        <ListenButton pagina target="articulo" lang="es" heading="articulo-titulo" />
         <Fragment set:html={copiarEnlaceHtml({ heading: 'articulo-titulo' })} />
       </p>
     </header>

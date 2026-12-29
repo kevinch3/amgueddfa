@@ -43,15 +43,6 @@ VOICES: tuple[VoiceArtifact, ...] = (
         sha256="13511d46f195733c36f5e443be34c0c0dcaf3f43c7e0f8ecd9a1808107e44ac9",
         size_bytes=77_061_326,
     ),
-    VoiceArtifact(
-        voice_id="es_AR-daniela-high",
-        onnx_url="https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_AR/daniela/high/es_AR-daniela-high.onnx",
-        config_url="https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_AR/daniela/high/es_AR-daniela-high.onnx.json",
-        onnx_rel="es_AR-daniela-high/es_AR-daniela-high.onnx",
-        config_rel="es_AR-daniela-high/es_AR-daniela-high.onnx.json",
-        sha256="7ceb1fc0dab349418c5b54a639ae9ee595212d7c9ea422220d8419163d5cc985",
-        size_bytes=114_199_011,
-    ),
 )
 
 

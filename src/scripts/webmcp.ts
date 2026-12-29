@@ -125,10 +125,12 @@ const TOOLS: Tool[] = [
   {
     name: 'set_reading_settings',
     title: 'Reading settings',
-    description: 'Changes how the site looks for the person, in this browser: texto = text size (100, 125, 150 or 200 %), contraste = contrast (auto or alto = high), espaciado = line and letter spacing, letra = typeface (serif or sans), movimiento = animations (auto or reducido), enlaces = links (always underlined or not). Returns the settings now in effect.',
-    inputSchema: { type: 'object', properties: Object.fromEntries(Object.entries(OPCIONES).map(([k, v]) => [k, { type: 'string', enum: [...v] }])) },
+    description: 'Changes how the site looks for the person, in this browser: texto = text size (100, 125, 150 or 200 %), contraste = contrast (auto or alto = high), espaciado = line and letter spacing, letra = typeface (serif or sans), movimiento = animations (auto or reducido), enlaces = links (always underlined or not), velocidad = read-aloud speed (normal, lenta = slow, rapida = fast). Returns the settings now in effect.',
+    inputSchema: { type: 'object', properties: Object.fromEntries(Object.entries(OPCIONES).filter(([k]) => k !== 'internet').map(([k, v]) => [k, { type: 'string', enum: [...v] }])) },
     async execute(input) {
-      return Object.keys(input).length ? setAjustes(input as Record<string, string>) : getAjustes();
+      // Only the person decides whether a text may go to the company of an internet voice.
+      const { internet: _, ...ajustes } = input as Record<string, string>;
+      return Object.keys(ajustes).length ? setAjustes(ajustes) : getAjustes();
     },
   },
 ];

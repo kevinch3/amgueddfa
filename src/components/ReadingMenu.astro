@@ -14,6 +14,8 @@ import { url } from '../lib/paths';
   </summary>
   <div class="menu-panel">
     <p class="menu-panel-titulo">{t('lectura.titulo')}</p>
+    {/* Shown by scripts/tts-ui.ts, on the pages that can be read aloud. */}
+    <p class="tts-menu"><button type="button" class="btn" data-tts-menu hidden>{t('tts.escuchar_esta')}</button></p>
     <ReadingSettings id="lectura-cab" />
     <p class="small"><a href={url('accesibilidad')}>{t('lectura.mas')}</a></p>
   </div>

@@ -170,6 +170,13 @@ export function legibles(texto: NumeroTexto | null): Articulo[] {
   return texto?.articulos.filter(legible) ?? [];
 }
 
+/** The other half of a piece shown twice, translated and as printed: the translation stands right before its original. */
+export function parDe(articulos: readonly Articulo[], a: Articulo): Articulo | undefined {
+  const k = articulos.indexOf(a);
+  const otro = articulos[a.estado === 'traducido' ? k + 1 : k - 1];
+  return otro && otro.lang !== a.lang && (otro.estado === 'traducido') !== (a.estado === 'traducido') ? otro : undefined;
+}
+
 /** The pages of an issue whose articles are still waiting for their reading, in order. */
 export function paginasPendientes(texto: NumeroTexto | null): number[] {
   return [...new Set(texto?.articulos.filter((a) => !legible(a)).map((a) => a.p) ?? [])].sort((a, b) => a - b);

@@ -28,6 +28,22 @@ const ARIA = 'https://www.w3.org/TR/wai-aria-1.2/';
     <ReadingSettings id="lectura-pag" />
     <p>{c('ajustes_navegador')}</p>
 
+    <h2 id="escuchar">{c('escuchar_titulo')}</h2>
+    <p>{c('escuchar_1')}</p>
+    <ul>
+      <li>{c('escuchar_es')}</li>
+      <li>{c('escuchar_cy')}</li>
+      <li>{c('escuchar_internet')} <a href={url('privacidad')}>{t('pie.enlaces.privacidad')}</a>{t('comun.punto')}</li>
+      <li>{c('escuchar_limites')}</li>
+    </ul>
+    <h3 id="escuchar-voz">{c('escuchar_instalar_titulo')}</h3>
+    <ul>
+      <li>{c('escuchar_instalar_android')}</li>
+      <li>{c('escuchar_instalar_ios')}</li>
+      <li>{c('escuchar_instalar_windows')}</li>
+      <li>{c('escuchar_instalar_app')}</li>
+    </ul>
+
     <h2 id="normas">{c('normas_titulo')}</h2>
     <p>{c('normas_1')} <a href={WCAG.uri} hreflang="en">{WCAG.title}</a>{t('comun.punto')}</p>
     <ul>

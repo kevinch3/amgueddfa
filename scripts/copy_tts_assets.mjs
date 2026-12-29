@@ -21,8 +21,9 @@ export function copyTtsAssets() {
   // Only the dictionaries the site's voices can reach (18 MB → 2 MB).
   const { js, data } = recortar(readFileSync(join(piperBuild, 'piper_phonemize.js'), 'utf8'), readFileSync(join(piperBuild, 'piper_phonemize.data')));
   writeFileSync(join(out, 'piper_phonemize.data'), data);
-  // Expose Emscripten's factory as an ES module default export for module Web Workers.
-  writeFileSync(join(out, 'piper_phonemize.mjs'), `${js}\nexport default createPiperPhonemize;\n`, 'utf8');
+  // Emscripten's factory as an ES module for the Web Worker, with the name of its own data (never an older copy's).
+  const datos = js.match(/piper_phonemize\.data\?v=[0-9a-f]+/)[0];
+  writeFileSync(join(out, 'piper_phonemize.mjs'), `${js}\nexport default createPiperPhonemize;\nexport const datos = '${datos}';\n`, 'utf8');
   return true;
 }
 

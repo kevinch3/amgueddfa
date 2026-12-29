@@ -1,5 +1,5 @@
 // Dedicated Web Worker for local Piper TTS synthesis (espeak-ng WASM + ONNX Runtime Web WASM).
-// Runs entirely off the main UI thread, assumes CPU/WASM only (no WebGPU, no COOP/COEP threads).
+// Runs off the main UI thread, assumes CPU/WASM only (no WebGPU, no COOP/COEP threads).
 import * as ort from 'onnxruntime-web/wasm';
 import { pcmFloatToWav, phonemesToIds, type PiperConfig } from '../lib/tts-piper';
 
@@ -7,7 +7,6 @@ type WorkerRequest =
   | {
       type: 'init';
       requestId: number;
-      voiceId: string;
       onnxBuffer: ArrayBuffer;
       config: PiperConfig;
       wasmBaseUrl: string;
@@ -17,28 +16,43 @@ type WorkerRequest =
       requestId: number;
       text: string;
       speakerId: number | null;
-      lengthScale?: number;
-    }
-  | { type: 'dispose'; requestId: number };
+    };
 
 interface PhonemizerModule {
   callMain(args: string[]): number;
 }
 
 let session: ort.InferenceSession | null = null;
-let currentVoiceId: string | null = null;
 let currentConfig: PiperConfig | null = null;
 let phonemizer: PhonemizerModule | null = null;
-let phonemizerBase: string | null = null;
 let stdoutBuffer: string[] = [];
+/** Its memory is fixed and never freed: it breaks after 62 sentences of 200 letters (119 of 10), so a new one takes over before (#452). */
+const FRASES_POR_FONETIZADOR = 40;
+let frasesDichas = 0;
+/** Fetched once: each new phonemizer starts from the same bytes. */
+let piezasFonetizador: Promise<{ crear: (args: Record<string, unknown>) => Promise<PhonemizerModule>; wasmBinary: ArrayBuffer; data: ArrayBuffer }> | null = null;
 
-async function ensurePhonemizer(wasmBaseUrl: string): Promise<PhonemizerModule> {
-  if (phonemizer && phonemizerBase === wasmBaseUrl) return phonemizer;
-  const mod = (await import(/* @vite-ignore */ `${wasmBaseUrl}piper_phonemize.mjs`)) as {
-    default: (args: Record<string, unknown>) => Promise<PhonemizerModule>;
+async function traerFonetizador(base: string) {
+  const bytes = async (file: string) => {
+    const res = await fetch(`${base}${file}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status} loading ${file}`);
+    return res.arrayBuffer();
   };
-  phonemizer = await mod.default({
-    locateFile: (file: string) => `${wasmBaseUrl}${file}`,
+  const mod = (await import(/* @vite-ignore */ `${base}piper_phonemize.mjs`)) as { default: (args: Record<string, unknown>) => Promise<PhonemizerModule>; datos: string };
+  const [wasmBinary, data] = await Promise.all([bytes('piper_phonemize.wasm'), bytes(mod.datos)]);
+  return { crear: mod.default, wasmBinary, data };
+}
+
+async function nuevoFonetizador(base?: string): Promise<PhonemizerModule> {
+  if (base) piezasFonetizador ??= traerFonetizador(base);
+  const { crear, wasmBinary, data } = await piezasFonetizador!.catch((err) => {
+    piezasFonetizador = null; // offline just now: the next try asks again
+    throw err;
+  });
+  frasesDichas = 0;
+  return crear({
+    wasmBinary,
+    getPreloadedPackage: () => data.slice(0),
     print: (line: string) => {
       if (line) stdoutBuffer.push(line);
     },
@@ -46,8 +60,6 @@ async function ensurePhonemizer(wasmBaseUrl: string): Promise<PhonemizerModule> 
       /* ignore espeak informational stderr */
     },
   });
-  phonemizerBase = wasmBaseUrl;
-  return phonemizer;
 }
 
 function phonemizeText(mod: PhonemizerModule, espeakVoice: string, text: string): string[] {
@@ -72,48 +84,27 @@ function phonemizeText(mod: PhonemizerModule, espeakVoice: string, text: string)
   return phonemes;
 }
 
-async function releaseSession(): Promise<void> {
-  if (session) {
-    try {
-      await session.release();
-    } catch {
-      /* ignore release errors */
-    }
-    session = null;
-  }
-  currentVoiceId = null;
-  currentConfig = null;
-}
-
-// Serialize worker commands so init/synthesize/dispose never race on the single ONNX session.
+// Serialize worker commands so init and synthesize never race on the single ONNX session.
 let queue: Promise<void> = Promise.resolve();
 
 self.addEventListener('message', (ev: MessageEvent<WorkerRequest>) => {
   const msg = ev.data;
   queue = queue.then(async () => {
     try {
-      if (msg.type === 'dispose') {
-        await releaseSession();
-        self.postMessage({ type: 'disposed', requestId: msg.requestId });
-        return;
-      }
-
       if (msg.type === 'init') {
         const base = msg.wasmBaseUrl.endsWith('/') ? msg.wasmBaseUrl : `${msg.wasmBaseUrl}/`;
         ort.env.wasm.wasmPaths = base;
         ort.env.wasm.numThreads = 1;
         ort.env.wasm.simd = true;
 
-        await releaseSession();
-        await ensurePhonemizer(base);
+        phonemizer ??= await nuevoFonetizador(base);
 
         session = await ort.InferenceSession.create(new Uint8Array(msg.onnxBuffer), {
           executionProviders: ['wasm'],
         });
-        currentVoiceId = msg.voiceId;
         currentConfig = msg.config;
 
-        self.postMessage({ type: 'ready', requestId: msg.requestId, voiceId: currentVoiceId });
+        self.postMessage({ type: 'ready', requestId: msg.requestId });
         return;
       }
 
@@ -122,6 +113,7 @@ self.addEventListener('message', (ev: MessageEvent<WorkerRequest>) => {
           throw new Error('TTS session is not initialized');
         }
         const espeakVoice = currentConfig.espeak?.voice ?? 'en';
+        if (frasesDichas++ >= FRASES_POR_FONETIZADOR) phonemizer = await nuevoFonetizador();
         const phonemes = phonemizeText(phonemizer, espeakVoice, msg.text);
         const ids = phonemesToIds(phonemes, currentConfig.phoneme_id_map);
         if (ids.length === 0) {
@@ -148,7 +140,7 @@ self.addEventListener('message', (ev: MessageEvent<WorkerRequest>) => {
           'float32',
           Float32Array.from([
             inf.noise_scale ?? 0.667,
-            msg.lengthScale ?? inf.length_scale ?? 1.0,
+            inf.length_scale ?? 1.0,
             inf.noise_w ?? 0.8,
           ]),
           [3],

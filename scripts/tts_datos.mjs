@@ -1,6 +1,6 @@
 // Trims the read-aloud engine's data (docs/tts-navegador.md). The package ships the espeak-ng
-// dictionaries of every language (18 MB); the site speaks Spanish and Welsh (src/lib/tts-voces.ts).
-// Only dictionaries no text can reach are dropped: a foreign letter inside a Spanish or Welsh text is
+// dictionaries of every language (18 MB); the voice the site brings is Welsh (src/lib/tts-voces.ts).
+// Only dictionaries no text can reach are dropped: a foreign letter inside a Welsh text is
 // read with its own language's dictionary, or by its English name, and espeak does not survive a
 // missing one: every sentence after it fails. `--alcance` finds the list again, after a new version
 // of the package or a new voice:
@@ -15,11 +15,11 @@ import { fileURLToPath } from 'node:url';
 export const PIPER = join(dirname(fileURLToPath(import.meta.url)), '..', 'node_modules', '@diffusionstudio', 'piper-wasm', 'build');
 
 /** Dictionaries kept: the languages of the voices, then those a foreign letter or symbol calls for. */
-export const DE_LAS_VOCES = ['es', 'cy'];
+export const DE_LAS_VOCES = ['cy'];
 export const DE_OTRAS_LETRAS = ['en', 'el', 'hy', 'ka', 'ko', 'hi', 'bn', 'pa', 'gu', 'ta', 'te', 'kn', 'ml', 'si'];
 export const DICCIONARIOS = [...DE_LAS_VOCES, ...DE_OTRAS_LETRAS];
-/** The espeak voices the two models may ask for (Daniela's config names one of the Spanish ones). */
-export const VOCES_ESPEAK = ['es', 'es-419', 'cy'];
+/** The espeak voices the models ask for. */
+export const VOCES_ESPEAK = ['cy'];
 
 const LISTA = /loadPackage\((\{"files":\[.*?\],"remote_package_size":\d+\})\)/;
 const NOMBRE = 'REMOTE_PACKAGE_BASE="piper_phonemize.data"';

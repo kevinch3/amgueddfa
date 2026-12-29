@@ -19,7 +19,7 @@ def test_sha256_file_and_upload_cmds(tmp_path: Path):
     assert len(tts_upload.sha256_file(f)) == 64
 
     cmds = tts_upload.upload_cmds(tmp_path, "r2:bucket/tts")
-    assert len(cmds) == 4
+    assert len(cmds) == 2
     assert all(c[0] == "rclone" and c[1] == "copyto" for c in cmds)
     assert all(not c[3].endswith(".ckpt") for c in cmds)
 
@@ -30,4 +30,3 @@ def test_dry_run_exits_zero(capsys):
     out = capsys.readouterr().out
     assert "Dry run" in out
     assert "cy_GB-bu_tts" in out
-    assert "es_AR-daniela-high" in out

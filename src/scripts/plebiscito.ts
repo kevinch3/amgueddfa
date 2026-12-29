@@ -21,5 +21,14 @@ if (raiz) {
   };
   botones.forEach((b, i) => b.addEventListener('click', () => mover(i)));
   antes.addEventListener('click', () => mover(n - 1)); sigue.addEventListener('click', () => mover(n + 1));
+  // Read aloud (tts-ui.ts): the map keeps up with the voice, and the list does not speak over it.
+  const lista = raiz.querySelector('ol')!;
+  raiz.addEventListener('tts:lee', (ev) => {
+    const k = pasos.findIndex((p) => p.contains(ev.target as Node));
+    if (k < 0 || k === n) return;
+    lista.setAttribute('aria-live', 'off');
+    mover(k);
+  });
+  raiz.addEventListener('click', () => lista.setAttribute('aria-live', 'polite'), true);
   mover(0);
 }

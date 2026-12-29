@@ -109,6 +109,29 @@ export async function borrarModelo(id?: string, deps: CacheDeps = {}): Promise<v
   }
 }
 
+/** Quietly drops the copies of voices the site no longer uses (the Spanish one, 114 MB, until 2026-12). */
+export async function limpiarVocesViejas(vigentes: readonly VozTts[], idb: IDBFactory | undefined = globalThis.indexedDB): Promise<void> {
+  try {
+    // Opening it would create it: most visitors never had one.
+    if (idb?.databases && !(await idb.databases()).some((d) => d.name === DB_NAME)) return;
+    const db = await openDb(idb);
+    try {
+      await new Promise<void>((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.getAllKeys();
+        req.onsuccess = () => { for (const k of req.result) if (!vigentes.some((v) => v.id === k)) store.delete(k); };
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    } finally {
+      db.close();
+    }
+  } catch {
+    // Storage blocked: nothing was kept either.
+  }
+}
+
 async function fetchWithProgress(
   url: string,
   expectedTotal: number,

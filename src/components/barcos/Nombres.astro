@@ -12,7 +12,7 @@ const total = grupos.reduce((n, g) => n + g.nombres.length, 0);
   <input id="q" type="search" autocomplete="off" spellcheck="false" />
   <span data-cuenta role="status"></span>
 </form>
-<p data-nada hidden>No hay nadie con ese nombre. Probá con otra forma de escribirlo: Hughes y Huws son el mismo apellido, y también Rees y Rhys.</p>
+<p data-nada data-tts-ignore hidden>No hay nadie con ese nombre. Probá con otra forma de escribirlo: Hughes y Huws son el mismo apellido, y también Rees y Rhys.</p>
 <details class="apellidos" data-nombres>
   <summary>{titulo.replace('{n}', String(total))}</summary>
   <p class="pie">{nota}</p>

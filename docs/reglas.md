@@ -211,6 +211,14 @@ who wrote each, when, and the clippings that print it; the sentence about each l
   papers or drawings of the museum, no words to translate. The site's general description is only a last resort: every
   indexed page passes its own. The build test checks both on every page («every page can be shared»).
 
+## Read-aloud
+
+A page meant to be read from start to end has one `<ListenButton pagina … />` by its title and one `<ListenBar />`; an
+index or a list has none. In a press issue, a piece is read when it has its own button (`puedeEscucharse`: not a
+classified advert, in Spanish or Welsh), and a translation stands right before its original (`parDe`), so the page reads
+one of the two. What should not be read inside a text (maps, sources, notes on method) carries `data-tts-ignore`. How it
+works: `docs/tts-navegador.md`; tests: `tests-js/tts*.test.ts`.
+
 ## Sentences quoted from social networks
 
 A source page of a Facebook post quotes, in `src/data/fuentes-frases.json`, the sentence that supports the fact, word for

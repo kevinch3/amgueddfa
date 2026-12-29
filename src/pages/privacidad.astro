@@ -35,6 +35,8 @@ const c = (k: string) => t(`legal.privacidad.${k}`);
 
     <h2>{c('tts_titulo')}</h2>
     <p>{c('tts_1')}</p>
+    <p>{c('tts_2')}</p>
+    <p>{c('tts_3')} <a href={url('accesibilidad/#ajustes')}>{t('lectura.titulo')}</a>{t('comun.punto')}</p>
     <p data-tts-borrar-fila hidden><button type="button" class="btn btn-quiet" data-tts-borrar>{t('tts.borrar_cache')}</button></p>
     <p role="status" data-tts-borrada></p>
 
@@ -61,12 +63,13 @@ const c = (k: string) => t(`legal.privacidad.${k}`);
 
 <script>
   // Deletes the read-aloud voices kept in this browser; the button shows only when there is one.
-  import { borrarModelo, estadoModelo } from '../lib/tts-cache';
+  import { borrarModelo, estadoModelo, limpiarVocesViejas } from '../lib/tts-cache';
   import { VOCES_TTS } from '../lib/tts-voces';
   import { t } from '../lib/i18n';
 
   const fila = document.querySelector<HTMLElement>('[data-tts-borrar-fila]');
   const aviso = document.querySelector<HTMLElement>('[data-tts-borrada]');
+  void limpiarVocesViejas(VOCES_TTS);
   if (fila && aviso) {
     void Promise.all(VOCES_TTS.map((v) => estadoModelo(v))).then((e) => { fila.hidden = !e.some((x) => x.cached); });
     fila.querySelector('button')!.addEventListener('click', async () => {

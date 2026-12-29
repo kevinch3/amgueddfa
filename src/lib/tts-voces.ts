@@ -1,17 +1,19 @@
-// Voice registry and URL helpers for local browser TTS (Piper ONNX + WASM).
+// The languages that can be listened to, and the voices the site brings for the browser (Piper ONNX + WASM):
+// only Welsh. Spanish is read by the device's own voice (lib/tts-sistema.ts).
 // Pure module: safe to import in Node/Vitest, Astro build, browser scripts, and Web Workers.
 import { MEDIA_BASE } from './paths';
 
 export type TtsLang = 'es' | 'cy';
 
-/** The one reading speed: a little slower than the voices' own, easier to follow. */
-export const VELOCIDAD_TTS = 0.85;
+/** Reading speeds of the setting `velocidad` (lib/lectura.ts). */
+export const RITMOS = { normal: 1, lenta: 0.8, rapida: 1.25 } as const;
+/** The Bangor voice speaks fast: its normal is a little slower, easier to follow. */
+export const RITMO_PIPER = 0.85;
 
 export interface VozTts {
   id: string;
   lang: TtsLang;
   nombre: string;
-  calidad: 'medium' | 'high';
   tamanoBytes: number;
   /** Speaker index for multi-speaker models (e.g. cy_GB-bu_tts); null for single-speaker models. */
   speakerId: number | null;
@@ -22,27 +24,11 @@ export interface VozTts {
   fuenteUrl: string;
 }
 
-export const TTS_LANGS: readonly TtsLang[] = ['es', 'cy'];
-
 export const VOCES_TTS: readonly VozTts[] = [
-  {
-    id: 'es_AR-daniela-high',
-    lang: 'es',
-    nombre: 'Daniela (es-AR)',
-    calidad: 'high',
-    tamanoBytes: 114_199_011,
-    speakerId: null,
-    modeloArchivo: 'es_AR-daniela-high/es_AR-daniela-high.onnx',
-    configArchivo: 'es_AR-daniela-high/es_AR-daniela-high.onnx.json',
-    sha256: '7ceb1fc0dab349418c5b54a639ae9ee595212d7c9ea422220d8419163d5cc985',
-    licencia: 'CC BY-SA 4.0',
-    fuenteUrl: 'https://huggingface.co/rhasspy/piper-voices',
-  },
   {
     id: 'cy_GB-bu_tts',
     lang: 'cy',
     nombre: 'Techiaith Bangor (gogledd)',
-    calidad: 'medium',
     tamanoBytes: 77_061_326,
     // Northern Welsh female ('benyw-gogledd-pro' in cy_GB-bu_tts.onnx.json), matching Patagonian register.
     speakerId: 0,
@@ -54,13 +40,10 @@ export const VOCES_TTS: readonly VozTts[] = [
   },
 ];
 
+export const VOZ_CY = VOCES_TTS[0];
+
 export function esIdiomaTts(lang: string | null | undefined): lang is TtsLang {
   return lang === 'es' || lang === 'cy';
-}
-
-export function vozParaIdioma(lang: string | null | undefined): VozTts | null {
-  if (!esIdiomaTts(lang)) return null;
-  return VOCES_TTS.find((v) => v.lang === lang) ?? null;
 }
 
 export function urlModeloTts(

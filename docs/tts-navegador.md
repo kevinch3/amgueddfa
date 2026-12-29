@@ -1,35 +1,45 @@
-# Lectura en voz alta local (TTS en navegador)
+# Lectura en voz alta («Escuchar»)
 
-Los artículos editoriales (`/eisteddfod/articulos/…`) y los artículos de prensa (`/prensa/…`) en castellano y en galés pueden escucharse directamente en el navegador, sin enviar texto a servidores externos.
+Los artículos (`/eisteddfod/articulos/…`), `/plebiscito-1902/`, los números y recortes de prensa (`/prensa/…`) y las páginas de los barcos pueden escucharse, en castellano y en galés. Diseño: `docs/superpowers/specs/2026-12-29-escuchar-voz-del-aparato-design.md`.
 
-## Arquitectura
+| Idioma | Voz | Descarga | Adónde va el texto |
+|---|---|---|---|
+| Castellano | la instalada en el aparato (Web Speech API) | ninguna | a ningún lado, salvo que se acepte una voz de internet |
+| Galés | Bangor (`cy_GB-bu_tts`), o una buena voz galesa instalada | 77 MB, una vez | a ningún lado |
 
-- **Motor de inferencia**: `onnxruntime-web` (`1.21.0`, licencia MIT), ejecutado en un Web Worker dedicado (`src/workers/tts.worker.ts`) usando exclusivamente el backend WASM SIMD en un hilo (`numThreads = 1`), compatible con GitHub Pages (sin cabeceras COOP/COEP) y sin requerir WebGPU.
-- **Fonetización**: `@diffusionstudio/piper-wasm` (`1.0.0`, licencia MIT, que empaqueta `piper_phonemize` y `espeak-ng` bajo GPL-3.0). Los binarios WASM y `piper_phonemize.data` se copian a `public/tts/` en `postinstall` y `build` mediante `scripts/copy_tts_assets.mjs` (~16 MB en total).
-- **Diccionarios** (`scripts/tts_datos.mjs`): el paquete trae los de todos los idiomas (18 MB) y se copian solo los que un texto en castellano o en galés puede pedir (2,3 MB): `es`, `cy` y otros 14. No alcanza con los dos de las voces: una letra griega o un «ł» en medio de un texto se leen con el diccionario de su idioma o con el inglés, y si falta, el motor se rompe y no lee nada más. La lista sale de pasarle al motor todos los caracteres de los dos primeros planos de Unicode, donde están las escrituras en uso (`node scripts/tts_datos.mjs --alcance`); `tests-js/tts-datos.test.ts` comprueba que el recorte dice lo mismo que el paquete entero.
-- **Preprocesamiento de texto** (`src/lib/tts-texto.ts`): extrae títulos y párrafos omitiendo tarjetas incrustadas y metadatos, normaliza tipografía histórica (comillas, rayas, saltos de línea, abreviaturas) y divide el texto en oraciones cortas (≤ 200 caracteres) para síntesis progresiva con buffer anticipado de un fragmento.
-- **Almacenamiento persistente** (`src/lib/tts-cache.ts`): descarga los modelos bajo demanda al pulsar el botón de escucha, verifica su SHA-256 mediante `crypto.subtle.digest` antes de guardarlos en IndexedDB (`amgueddfa-tts`). Se borran desde la página de privacidad.
-- **Reproducción** (`src/scripts/tts-motor.ts`): genera WAV PCM de 16 bits a 22 050 Hz y los reproduce con `HTMLAudioElement` (`preservesPitch = true`, velocidad única de 0,85: `VELOCIDAD_TTS`), liberando cada `Blob` URL al terminar y exponiendo controles en `navigator.mediaSession`.
+## Piezas
 
-## Reproductor y accesibilidad
+- **La cola** (`src/scripts/tts-motor.ts`, `Lector`): oraciones y estados, sin sonido ni página. Dice «leyendo» solo mientras suena; un hueco de más de 0,7 s se anuncia como «preparando». Si la voz no arranca, un reintento y después un error con salida. Pausar es callar y repetir la oración al reanudar: las voces de Android no saben detenerse a la mitad. Lo que informa una oración vieja se ignora.
+- **La elección de la voz** (`src/lib/tts-sistema.ts`, pura): instalada antes que de internet; es-AR, resto de América, España; las robóticas (eSpeak, Eloquence) al final. Nunca una voz de otro idioma.
+- **Las voces del aparato** (`src/scripts/tts-voz-sistema.ts`): esperan hasta 2 s la lista de voces, vigilan las que se quedan mudas o no avisan que terminaron (una que nunca avisó que empezó no cuenta como oída), y dejan 0,1 s entre cancelar y hablar (Safari). La primera oración se dice dentro del clic: iOS no permite otra cosa.
+- **La voz galesa** (`src/scripts/tts-voz-piper.ts` y `src/workers/tts.worker.ts`): prepara las oraciones en el orden de lectura, de a una, hasta 8 por delante o 4 MB. `onnxruntime-web` (`1.21.0`, MIT) corre en un worker, en WASM SIMD y un hilo, porque GitHub Pages no da cabeceras COOP/COEP. Se reproduce en un solo `<audio>` a 0,85, que se desbloquea en el primer clic que el navegador acepte; si la página mezcla idiomas, ese clic desbloquea las dos voces. Si se salta de sección durante la descarga, la nueva se suma a la que está en curso.
+- **Fonetización**: `@diffusionstudio/piper-wasm` (`1.0.0`, MIT; incluye `piper_phonemize` y `espeak-ng`, GPL-3.0). Su memoria es fija y no se libera: se rompe a las 62 oraciones de 200 letras, así que el worker empieza uno nuevo cada 40 (#452). `scripts/copy_tts_assets.mjs` copia sus archivos a `public/tts/` en `postinstall` y `build` (~15 MB).
+- **Diccionarios** (`scripts/tts_datos.mjs`): el paquete trae los de todos los idiomas (18 MB) y se copian solo los que un texto en galés puede pedir (2,2 MB): `cy` y otros 14. No alcanza con el de la voz: una letra griega en medio de un texto se lee con el diccionario de su idioma, y si falta, el motor se rompe y no lee nada más. La lista sale de pasarle al motor todos los caracteres de los dos primeros planos de Unicode (`node scripts/tts_datos.mjs --alcance`); `tests-js/tts-datos.test.ts` comprueba que el recorte dice lo mismo que el paquete entero.
+- **El texto** (`src/lib/tts-texto.ts`): títulos y párrafos, sin menús, formularios, tablas, figuras, botones, fuentes ni lo marcado `data-tts-ignore`, y sin los títulos que quedan sin nada debajo; normaliza la tipografía histórica y las abreviaturas, y divide en oraciones de hasta 130 letras: Chrome puede cortar una voz de internet a los 15 s, y la voz galesa llega a preparar la segunda mientras se oye un título corto.
+- **Lo guardado** (`src/lib/tts-cache.ts`): el modelo se verifica con SHA-256 y queda en IndexedDB (`amgueddfa-tts`); se borra desde la página de privacidad. Las copias de voces que ya no se usan se borran solas.
 
-`ListenButton.astro` (junto a cada texto) abre `ListenBar.astro`, una barra mínima fija abajo; `src/scripts/tts-ui.ts` los une.
+## Voces que usan internet
 
-- **Controles**: reproducir/pausar y cerrar, de 44 px, con ícono y nombre accesible que cambia con el estado. La voz solo se descarga con una segunda pulsación, que dice cuánto pesa.
-- **Foco**: al abrir pasa al botón de reproducir; al cerrar (✕ o Escape dentro de la barra) vuelve al botón «Escuchar» de origen. Mientras descarga se usa `aria-disabled`, no `disabled`, para no perder el foco.
-- **Lector de pantalla**: solo se anuncian la descarga (cada 25 %), la preparación y los errores. Durante la lectura la región viva calla, para no hablar encima de la voz.
-- **Nada queda tapado**: con la barra abierta la página gana su alto (`--tts-alto`) en `scroll-padding-bottom` y al pie. Respeta el tamaño de texto, el alto contraste, los colores forzados y el movimiento reducido.
+Las voces «Google …» de Chrome y las «Online» de Edge envían el texto a su empresa. Solo se usan si no hay una buena voz instalada y la persona lo acepta en la barra, que nombra a la empresa. Si dice que no y no hay otra voz, la barra lo recuerda y ofrece cambiar la respuesta. Al preguntar, el foco va a la pregunta, nunca a un botón: una tecla repetida no puede contestar. La respuesta es el ajuste de lectura `internet` y se cambia en el menú «Aa» o en `/accesibilidad/`.
 
-## Modelos y licencias
+## La página entera
 
-Solo se distribuyen e infieren artefactos `.onnx` y `.onnx.json`. Los checkpoints de entrenamiento `.ckpt` (Pickle) quedan estrictamente excluidos.
+`ListenButton` con `pagina` va junto al título. Si nombra un texto (`target`), lee ese; si no, lee en orden todas las piezas que tienen su propio botón, así que `puedeEscucharse` sigue decidiendo qué se lee. Una traducción va justo antes de su original (`parDe`, `src/lib/prensa.ts`) y se lee una sola de las dos, según el idioma de la visita. Una página nueva que deba leerse entera lleva `data-tts-todo` en su contenedor, el botón y `<ListenBar />`. Lo plegado se abre cuando se lee, y cada elemento avisa con el evento `tts:lee` (el mapa de `/plebiscito-1902/` lo usa para cambiar de paso).
 
-| Idioma | Modelo | Hablante por defecto | Tamaño | SHA-256 | Licencia |
-|---|---|---|---|---|---|
-| `es` (Argentina) | `es_AR-daniela-high` (`rhasspy/piper-voices`) | único | 114,2 MB | `7ceb1fc0dab349418c5b54a639ae9ee595212d7c9ea422220d8419163d5cc985` | CC BY-SA 4.0 |
-| `cy` (Galés) | `cy_GB-bu_tts` (`techiaith/cy_GB-bu_tts`) | `0` (`benyw-gogledd-pro`, galés del norte) | 77,1 MB | `13511d46f195733c36f5e443be34c0c0dcaf3f43c7e0f8ecd9a1808107e44ac9` | CC0-1.0 |
+## La barra
 
-Para agregar un idioma o voz en el futuro, basta añadir una entrada en `VOCES_TTS` en `src/lib/tts-voces.ts` y subir su `.onnx` + `.onnx.json` a `media.amgueddfa.org/tts/`. Si es otro idioma, agregarlo también a `DE_LAS_VOCES` y `VOCES_ESPEAK` en `scripts/tts_datos.mjs` y volver a correr `--alcance` (también al cambiar de versión el paquete).
+- **Controles**: Anterior, Pausar, Siguiente y Cerrar, con su nombre a la vista, de 44 px o más. La voz galesa solo se descarga con una segunda pulsación, que dice cuánto pesa.
+- **Foco**: al abrir pasa al botón principal; al cerrar (o con Escape dentro de la barra) vuelve al botón de origen. Se usa `aria-disabled`, no `disabled`, para no perderlo.
+- **Lector de pantalla**: la región viva dice las esperas y los problemas, y calla durante la lectura.
+- **Nada queda tapado**: la página gana el alto de la barra (`--tts-alto`) en `scroll-padding-bottom` y al pie.
+
+## La voz galesa
+
+| Modelo | Hablante | Tamaño | SHA-256 | Licencia |
+|---|---|---|---|---|
+| `cy_GB-bu_tts` (`techiaith/cy_GB-bu_tts`) | `0` (`benyw-gogledd-pro`, galés del norte) | 77,1 MB | `13511d46f195733c36f5e443be34c0c0dcaf3f43c7e0f8ecd9a1808107e44ac9` | CC0-1.0 |
+
+Solo se distribuyen `.onnx` y `.onnx.json`; nunca los `.ckpt` (Pickle). Para otra voz: una entrada en `VOCES_TTS` (`src/lib/tts-voces.ts`), sus archivos en `media.amgueddfa.org/tts/` y, si es otro idioma, `DE_LAS_VOCES` y `VOCES_ESPEAK` en `scripts/tts_datos.mjs` y volver a correr `--alcance` (también al cambiar de versión el paquete).
 
 ## Alojamiento en R2 y CORS
 
@@ -42,9 +52,10 @@ Los modelos se sirven desde `https://media.amgueddfa.org/tts/` (configurable con
    ```
    (sin `--upload` ejecuta en modo `--dry-run`).
 
-## Requisitos de navegador y limitaciones conocidas
+## Límites conocidos
 
-- **Requisitos**: navegador moderno con soporte de WebAssembly SIMD, Web Workers, `crypto.subtle` e IndexedDB (Chromium/Chrome, Firefox, Safari 16.4+ en escritorio y móvil).
-- **Memoria en móviles**: se mantiene una única sesión ONNX activa por vez (se libera con `session.release()` al cambiar de idioma). En dispositivos móviles con poca RAM, la primera inicialización del modelo `es_AR-daniela-high` (114 MB) puede tardar varios segundos.
-- **Texto histórico**: la ortografía antigua o variantes tipográficas de *Y Drafod* (1916) y los nombres propios galeses dentro de artículos en castellano pueden pronunciarse de forma aproximada según las reglas de `espeak-ng`.
-- **Lectura en curso**: cambiar de artículo o recargar la página detiene la síntesis; en modo prensa solo se habilita para artículos legibles (`transcrito` o `revisado`), excluyendo avisos clasificados (`tipo=aviso`).
+- La calidad del castellano depende del aparato. Android puede listar un idioma cuya voz falta y leerlo en inglés: no hay forma de saberlo desde la página.
+- Los navegadores dentro de aplicaciones de Android (Facebook, Instagram) no tienen voces: la barra pide abrir la página en el navegador.
+- En algunos teléfonos la voz del sistema puede usar internet por su cuenta; el navegador no lo informa.
+- Con la pantalla bloqueada la lectura puede detenerse.
+- Los nombres galeses dentro de un texto en castellano, y la ortografía antigua de *Y Drafod*, se pronuncian de forma aproximada.

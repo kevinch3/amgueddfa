@@ -1,5 +1,5 @@
-// Reading settings: text size, contrast, spacing, typeface, motion and link
-// underlines. They live in this browser only (localStorage, amg:lectura) and show
+// Reading settings: text size, contrast, spacing, typeface, motion, link underlines
+// and read-aloud. They live in this browser only (localStorage, amg:lectura) and show
 // as data-* attributes on <html>, which global.css reads. The inline script in
 // Base.astro applies them before the page paints, from this same table.
 
@@ -13,6 +13,9 @@ export const OPCIONES = {
   letra: ['serif', 'sans'],
   movimiento: ['auto', 'reducido'],
   enlaces: ['normal', 'subrayados'],
+  // Read-aloud (scripts/tts-ui.ts): how fast, and whether a voice that sends the text to its maker may be used.
+  velocidad: ['normal', 'lenta', 'rapida'],
+  internet: ['preguntar', 'si', 'no'],
 } as const;
 
 export type Ajuste = keyof typeof OPCIONES;

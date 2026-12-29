@@ -10,6 +10,8 @@ import HuecoBarco from '../../components/barcos/Hueco.astro';
 import MapaViaje from '../../components/barcos/MapaViaje.astro';
 import Nombres from '../../components/barcos/Nombres.astro';
 import Silueta from '../../components/barcos/Silueta.astro';
+import ListenBar from '../../components/ListenBar.astro';
+import ListenButton from '../../components/ListenButton.astro';
 import Base from '../../layouts/Base.astro';
 import { BARCOS, CAPITULOS, completar, llenar, naves, type Capitulo, type Nave, type Referencia } from '../../lib/barcos';
 import { comprobar } from '../../lib/barcos/comprobar';
@@ -52,8 +54,9 @@ const suceso = (tipo: 'nacio' | 'murio', s: Suceso) => ({ texto: contar(tipo, { 
       <li aria-current="page" lang="es">{titulo}</li>
     </ol>
   </nav>
-  <article class="barcos una-nave" lang="es" data-barco={b.id} data-modelo={b.modelo}>
-    <h1>{titulo}</h1>
+  <article id="nave" data-tts-todo class="barcos una-nave" lang="es" data-barco={b.id} data-modelo={b.modelo}>
+    <h1 id="barco-titulo">{titulo}</h1>
+    <p class="art-acciones" data-tts-ignore><ListenButton pagina target="nave" lang="es" heading="barco-titulo" /></p>
     <p class="lead">{b.resumen}</p>
     {b.presentacion?.map((x) => <p class="measure">{x}</p>)}
 
@@ -132,7 +135,7 @@ const suceso = (tipo: 'nacio' | 'murio', s: Suceso) => ({ texto: contar(tipo, { 
             {viaje.pasos.map((p, i) => (
               <li id={`paso-${i + 1}`} data-paso>
                 <span class="num"><span class="sr-only">Paso </span>{i + 1}</span>
-                <p class="cuando">{p.cuando}<a href="#mapa" data-al-mapa>Ver en el mapa<span class="sr-only">: paso {i + 1}</span></a></p>
+                <p class="cuando">{p.cuando}<a href="#mapa" data-al-mapa data-tts-ignore>Ver en el mapa<span class="sr-only">: paso {i + 1}</span></a></p>
                 <h3>{p.titulo}</h3>
                 {p.parrafos.map((x) => <p>{x}</p>)}
                 {p.versiones && <details><summary>{p.versiones.titulo}</summary>{p.versiones.parrafos.map((x) => <p>{x}</p>)}</details>}
@@ -178,7 +181,7 @@ const suceso = (tipo: 'nacio' | 'murio', s: Suceso) => ({ texto: contar(tipo, { 
         </div>
         {(esMimosa || lista) && (
           <div>
-            <h3>Buscá a tu familia</h3>
+            <h3 data-tts-ignore>Buscá a tu familia</h3>
             {lista ? (
               <Nombres titulo="Ver los {n} nombres" nota={lista.nota} grupos={lista.grupos.map((g) => ({ apellido: g.apellido, lugar: g.lugar, nombres: g.nombres.map((nombre) => ({ nombre })) }))} />
             ) : (
@@ -224,9 +227,11 @@ const suceso = (tipo: 'nacio' | 'murio', s: Suceso) => ({ texto: contar(tipo, { 
       </ul>
     </nav>
   </article>
+  <ListenBar />
 </Base>
 
 <script>
   import '../../scripts/barcos.ts';
   import '../../scripts/pasajeros.ts';
+  import '../../scripts/tts-ui.ts';
 </script>

@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { allItems, items, numeros, setItems } from '../src/lib/catalog';
 import { isDeep } from '../src/lib/pagina-unica';
 import { url } from '../src/lib/paths';
-import { anosDe, articulosDeEdicion, comienzo, conEisteddfod, diaDe, fechaCorta, fechaIso, fechaLarga, legibles, mesNombre, paginasPendientes, parseNumero, resumenClaves, sinMarcas, tramos, porMes, prensaAbierta, sinTitulo, titular, titulares, vecinos } from '../src/lib/prensa';
+import { anosDe, articulosDeEdicion, comienzo, conEisteddfod, diaDe, fechaCorta, fechaIso, fechaLarga, legibles, mesNombre, paginasPendientes, parDe, parseNumero, resumenClaves, sinMarcas, tramos, porMes, prensaAbierta, sinTitulo, titular, titulares, vecinos } from '../src/lib/prensa';
 import { edicionesNombradas } from '../src/lib/prensa-ediciones';
 import type { Item } from '../src/lib/types';
 
@@ -50,6 +50,15 @@ Ar werth.
 `;
 
 // docs/reglas.md, «A press collection».
+describe('a piece shown twice', () => {
+  const a = (n: number, lang: string, estado: string) => ({ n, lang, estado }) as Parameters<typeof parDe>[1];
+
+  it('pairs a translation with the original right after it, and nothing else', () => {
+    const lista = [a(4, 'es', 'traducido'), a(3, 'cy', 'corregido'), a(2, 'es', 'traducido'), a(1, 'cy', 'corregido'), a(5, 'es', 'transcrito')];
+    expect(lista.map((x) => parDe(lista, x)?.n)).toEqual([3, 4, 1, 2, undefined]);
+  });
+});
+
 describe('the press', () => {
   beforeEach(() => setItems([doc, issue('1913-11-28-2'), issue('1913-11-28'), issue('1913-12-05'), issue('1914-03-13'), issue('1914-05-01', { hidden: true })]));
 

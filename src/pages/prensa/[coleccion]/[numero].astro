@@ -13,7 +13,7 @@ import { derechosDe } from '../../../lib/derechos';
 import { contentLang, intlLocales, t } from '../../../lib/i18n';
 import { hojaDeIconos } from '../../../lib/iconos';
 import { rootUrl, url } from '../../../lib/paths';
-import { diaDe, fechaIso, fechaLarga, legibles, resumenClaves, tramos, paginasPendientes, prensaAbierta, recortesDe, sinTitulo, textoDe, titular, vecinos, type Articulo } from '../../../lib/prensa';
+import { diaDe, fechaIso, fechaLarga, legibles, resumenClaves, tramos, paginasPendientes, parDe, prensaAbierta, recortesDe, sinTitulo, textoDe, titular, vecinos, type Articulo } from '../../../lib/prensa';
 import { absUrl, breadcrumbJsonLd, ldGraph, rightsText } from '../../../lib/seo';
 import { esIdiomaTts } from '../../../lib/tts-voces';
 import { isPublic } from '../../../lib/visibilidad';
@@ -54,6 +54,7 @@ const sin = (a: Articulo) => sinTitulo(a.titulo);
 const nombreDe = (a: Articulo) => (sin(a) ? (a.tipo === 'noticia' ? t('prensa.sin_titulo') : t(`prensa.tipo.${a.tipo}`)) : titular(a.titulo));
 const puedeEscucharse = (a: Articulo) => a.tipo !== 'aviso' && esIdiomaTts(a.lang);
 const hayTts = isPublic(item) && articulos.some(puedeEscucharse);
+const par = (a: Articulo) => { const o = parDe(articulos, a); return o && puedeEscucharse(o) ? `a${o.n}` : undefined; };
 const titulo = `${cabecera}, ${fecha}`;
 const resumen = resumenClaves(item.pages, articulos.length, Boolean(item.cabecera)).map((r) => t(r.key, r.vars)).join(' · ');
 const here = url(`${col.id}/${numero}/`);
@@ -83,7 +84,7 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
     </ol>
   </nav>
   <header class="cover">
-    <h1><span lang={lang(col.idiomas[0])}>{cabecera}</span>, <span class="np-fecha">{fecha}</span></h1>
+    <h1 id="numero-titulo"><span lang={lang(col.idiomas[0])}>{cabecera}</span>, <span class="np-fecha">{fecha}</span></h1>
     {item.cabecera && <p class="muted small"><a href={url(`${col.id}/`)}>{nombre}</a></p>}
     {dia.nth > 1 && <p class="muted">{t('prensa.otro_del_dia', { n: dia.nth })}</p>}
     {isPublic(item) && <p class="muted">{resumen}</p>}
@@ -94,6 +95,7 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
       {/* An unknown rights status is not shown (maintainer, 2026-12-09); the .md twin and the open data still state it. */}
       {derechos && derechos.licencia !== 'desconocido' && <> · <span lang={lang('cy')}>{rightsText(item.rights)}</span></>}
     </p>
+    {hayTts && <p class="art-acciones"><ListenButton pagina heading="numero-titulo" iconoComun /></p>}
     <p class="np-vecinos small">
       {antes && <a href={url(`${col.id}/${antes.numero}/`)} rel="prev">← {t('prensa.numero_anterior')}</a>}
       {despues && <a href={url(`${col.id}/${despues.numero}/`)} rel="next">{t('prensa.numero_siguiente')} →</a>}
@@ -141,7 +143,7 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
                 <span class="badge">{t(`prensa.tipo.${a.tipo}`)}</span>
                 {pages.length > 0 ? <a class="badge" href={`#p${a.p}`}>{t(`prensa.${rotulo}`, { n: a.p })}</a> : item.pages > 0 && <span class="badge">{t(`prensa.${rotulo}`, { n: a.p })}</span>}
                 <span class={`badge np-estado-${a.estado}`}>{t(`prensa.estado.${a.estado}`)}</span>
-                {puedeEscucharse(a) && <ListenButton target={`a${a.n}`} lang={a.lang} heading={`a${a.n}-titulo`} iconoComun />}
+                {puedeEscucharse(a) && <ListenButton target={`a${a.n}`} lang={a.lang} heading={`a${a.n}-titulo`} par={par(a)} iconoComun />}
                 <Fragment set:html={copiarEnlaceHtml({ id: `a${a.n}`, heading: `a${a.n}-titulo`, iconoComun: true })} />
                 {a.ediciones.map((e) => <a href={url(`${e.coleccion}/${e.year}/`)}>{t(`festivales.${e.coleccion}`)} {e.year}</a>)}
                 {recortesDe(a.fuente).map((d) => <a href={url(`item/${d.id}/`)}>{t('prensa.recorte', { edicion: `${t(`festivales.${d.coleccion}`)}${d.fecha.year ? ` ${d.fecha.year}` : ''}` })}</a>)}

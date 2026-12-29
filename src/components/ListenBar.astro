@@ -1,5 +1,5 @@
 ---
-// Read-aloud player: a slim bar fixed to the bottom, opened by a ListenButton (scripts/tts-ui.ts).
+// Read-aloud player: a bar fixed to the bottom, opened by a ListenButton (scripts/tts-ui.ts).
 // Only the sr-only region is live, and it stays quiet while the voice reads: a screen reader must not talk over it.
 import { url } from '../lib/paths';
 import { t } from '../lib/i18n';
@@ -9,22 +9,39 @@ const ttsBase = url('tts/piper_phonemize.wasm').replace(/[^/]+$/, '');
 <section class="tts-bar" data-tts-bar data-tts-wasm={ttsBase} data-estado="idle" aria-label={t('tts.region')} data-pagefind-ignore hidden>
   <progress class="tts-linea" max="100" value="0" data-tts-progress aria-hidden="true"></progress>
   <div class="tts-fila">
-    <button type="button" class="tts-boton tts-principal" data-tts-play aria-label={t('tts.escuchar')} aria-describedby="tts-titulo">
-      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-        <path class="ico-play" d="M8 5v14l11-7z" />
-        <path class="ico-pausa" d="M7 5h4v14H7zM13 5h4v14h-4z" />
-        <path class="ico-bajar" d="M11 4h2v8h3.5L12 16.5 7.5 12H11zM5 18h14v2H5z" />
-        <path class="ico-otra" d="M12 5a7 7 0 1 0 7 7h-2a5 5 0 1 1-5-5v3l5-4-5-4z" />
-        <circle class="ico-espera" cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="34 17" />
-      </svg>
-    </button>
     <div class="tts-info">
       <p class="tts-titulo" id="tts-titulo" data-tts-titulo></p>
-      <p class="tts-estado" data-tts-estado></p>
+      <p class="tts-estado" data-tts-estado tabindex="-1"></p>
+      <p class="tts-ayuda" data-tts-ayuda hidden><a href={url('accesibilidad/#escuchar')}>{t('tts.ayuda')}</a></p>
+      <p class="tts-pregunta" data-tts-pregunta hidden>
+        <button type="button" class="btn" value="si">{t('tts.usar_internet')}</button>
+        <button type="button" class="btn btn-quiet" value="no">{t('tts.no_usar')}</button>
+      </p>
     </div>
-    <button type="button" class="tts-boton" data-tts-close aria-label={t('tts.cerrar')}>
-      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
-    </button>
+    <div class="tts-botones">
+      <button type="button" class="tts-boton" data-tts-antes hidden>
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2.5v14H6zM19 5v14L9.5 12z" /></svg>
+        <span>{t('tts.antes')}</span>
+      </button>
+      <button type="button" class="tts-boton tts-principal" data-tts-play aria-describedby="tts-titulo">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <path class="ico-play" d="M8 5v14l11-7z" />
+          <path class="ico-pausa" d="M7 5h4v14H7zM13 5h4v14h-4z" />
+          <path class="ico-bajar" d="M11 4h2v8h3.5L12 16.5 7.5 12H11zM5 18h14v2H5z" />
+          <path class="ico-otra" d="M12 5a7 7 0 1 0 7 7h-2a5 5 0 1 1-5-5v3l5-4-5-4z" />
+          <circle class="ico-espera" cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="34 17" />
+        </svg>
+        <span>{t('tts.escuchar')}</span>
+      </button>
+      <button type="button" class="tts-boton" data-tts-despues hidden>
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 5H18v14h-2.5zM5 5v14l9.5-7z" /></svg>
+        <span>{t('tts.despues')}</span>
+      </button>
+      <button type="button" class="tts-boton" data-tts-close>
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        <span>{t('tts.cerrar')}</span>
+      </button>
+    </div>
   </div>
   <p class="sr-only" role="status" data-tts-aviso></p>
 </section>

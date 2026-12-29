@@ -1,10 +1,9 @@
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { borrarModelo, estadoModelo, obtenerModelo, sha256Hex } from '../src/lib/tts-cache';
+import { borrarModelo, estadoModelo, limpiarVocesViejas, obtenerModelo, sha256Hex } from '../src/lib/tts-cache';
 import { pcmFloatToWav, phonemesToIds, type PiperConfig } from '../src/lib/tts-piper';
-import { dividirEnOraciones, normalizarParaTts } from '../src/lib/tts-texto';
-import { VOCES_TTS, esIdiomaTts, tamanoMb, urlModeloTts, vozParaIdioma, type VozTts } from '../src/lib/tts-voces';
-import { TtsMotor, type TtsEstado } from '../src/scripts/tts-motor';
+import { dividirEnOraciones, normalizarParaTts, piezasDePagina, sinTitulosVacios } from '../src/lib/tts-texto';
+import { VOCES_TTS, VOZ_CY, esIdiomaTts, tamanoMb, urlModeloTts, type VozTts } from '../src/lib/tts-voces';
 
 function fakeIdb(): IDBFactory {
   const stores = new Map<string, Map<string, unknown>>();
@@ -47,6 +46,7 @@ function fakeIdb(): IDBFactory {
                   queueMicrotask(() => (tx.oncomplete as (() => void) | undefined)?.());
                   return r;
                 },
+                getAllKeys: () => makeReq(() => [...map.keys()]),
                 delete: (k: string) => {
                   const r = makeReq(() => map.delete(k));
                   queueMicrotask(() => (tx.oncomplete as (() => void) | undefined)?.());
@@ -76,10 +76,9 @@ describe('tts-voces', () => {
     expect(esIdiomaTts('es')).toBe(true);
     expect(esIdiomaTts('cy')).toBe(true);
     expect(esIdiomaTts('en')).toBe(false);
-    expect(vozParaIdioma('es')?.id).toBe('es_AR-daniela-high');
-    expect(vozParaIdioma('cy')?.id).toBe('cy_GB-bu_tts');
-    expect(vozParaIdioma('cy')?.speakerId).toBe(0);
-    expect(vozParaIdioma('fr')).toBeNull();
+    // Spanish is the device's (tts-sistema.test.ts); the site brings only the Welsh voice.
+    expect(VOCES_TTS.map((v) => v.lang)).toEqual(['cy']);
+    expect(VOZ_CY.speakerId).toBe(0);
 
     for (const v of VOCES_TTS) {
       expect(v.modeloArchivo).toMatch(/\.onnx$/);
@@ -93,8 +92,8 @@ describe('tts-voces', () => {
     expect(urlModeloTts('cy_GB-bu_tts/cy_GB-bu_tts.onnx', '')).toBe(
       'https://media.amgueddfa.org/tts/cy_GB-bu_tts/cy_GB-bu_tts.onnx',
     );
-    expect(urlModeloTts('/es_AR-daniela-high/es_AR-daniela-high.onnx', 'http://localhost:8787/tts/')).toBe(
-      'http://localhost:8787/tts/es_AR-daniela-high/es_AR-daniela-high.onnx',
+    expect(urlModeloTts('/cy_GB-bu_tts/cy_GB-bu_tts.onnx', 'http://localhost:8787/tts/')).toBe(
+      'http://localhost:8787/tts/cy_GB-bu_tts/cy_GB-bu_tts.onnx',
     );
     expect(tamanoMb(77_061_326)).toBe(77);
   });
@@ -104,6 +103,9 @@ describe('tts-texto', () => {
   it('normalizes historical punctuation and abbreviations for Spanish and Welsh', () => {
     expect(normalizarParaTts('«Trelew» —págs. 65 & 66—\n\nSr. Hughes', 'es')).toBe(
       '"Trelew", página 65 y 66, Señor Hughes',
+    );
+    expect(normalizarParaTts('Fueron á Rawson siete ú ocho, padre é hijos. Á caballo, el Rvdo. Jones llegó ayer.', 'es')).toBe(
+      'Fueron a Rawson siete u ocho, padre e hijos. A caballo, el Reverendo Jones llegó ayer.',
     );
     expect(normalizarParaTts('‘Y Drafod’ — Br. Jones & Parch. Davies', 'cy')).toBe(
       "'Y Drafod', Brawd Jones a Parchedig Davies",
@@ -117,6 +119,55 @@ describe('tts-texto', () => {
     const chunks = dividirEnOraciones(longText, 100);
     expect(chunks.length).toBeGreaterThanOrEqual(3);
     for (const c of chunks) expect(c.length).toBeLessThanOrEqual(100);
+  });
+});
+
+describe('where a paragraph is cut', () => {
+  it('ends at sentences, not at initials or colons that fit', () => {
+    const texto = 'Muchos no podían pagarlo: Michael D. Jones, un pastor de Gales que soñaba con la colonia, puso su dinero. Nunca lo recuperó del todo, y murió pobre. ¿Quién lo ayudó?';
+    expect(dividirEnOraciones(texto, 130)).toEqual([
+      'Muchos no podían pagarlo: Michael D. Jones, un pastor de Gales que soñaba con la colonia, puso su dinero.',
+      'Nunca lo recuperó del todo, y murió pobre. ¿Quién lo ayudó?',
+    ]);
+  });
+});
+
+describe('abbreviations', () => {
+  it('are read as words', () => {
+    expect(normalizarParaTts('La Srta. Rees y los Drs. Puw, Nro. 45 y Nº 4, Art. 3.º, a las 18 hs. en Trelew, &c.', 'es'))
+      .toBe('La Señorita Rees y los Doctores Puw, número 45 y número 4, artículo 3º, a las 18 horas en Trelew, etcétera.');
+    expect(normalizarParaTts('Llegó [ilegible]. Cantó [ilegible] con el coro', 'es')).toBe('Llegó, texto ilegible. Cantó, texto ilegible, con el coro');
+    expect(normalizarParaTts('Parchn. Rees a Jones, &c.', 'cy')).toBe('Parchedigion Rees a Jones, ac yn y blaen.');
+  });
+
+  it('do not end a sentence, and a plain word does', () => {
+    const cola = ' y se quedaron hasta la noche en la capilla de Moriah con todos los demás vecinos del valle.';
+    for (const s of ['Vinieron Wm. Hughes', 'Vinieron los DRS. Puw', 'Vino Ll. Hughes', 'Leyeron No. 5', 'Vino la Cía. Sudamericana']) expect(dividirEnOraciones(s + cola, 100)[0]).toContain(s);
+    expect(dividirEnOraciones('Él dijo que no. Después' + cola, 100)[0]).toBe('Él dijo que no.');
+  });
+});
+
+describe('headings with nothing to read under them', () => {
+  const quedan = (...niveles: number[]) => sinTitulosVacios(niveles.map((n, i) => [n, i]), ([n]) => n).map(([, i]) => i);
+  it('are left out, but not the ones over a subheading with text, nor a lone title', () => {
+    expect(quedan(1, 2, 2, 0, 2, 3, 0, 2)).toEqual([0, 2, 3, 4, 5, 6]);
+    expect(quedan(1)).toEqual([0]);
+  });
+});
+
+describe('what a whole page reads', () => {
+  const p = (id: string, lang: 'es' | 'cy', par?: string) => ({ id, lang, par });
+  const carta = [p('a2', 'es', 'a1'), p('a1', 'cy', 'a2')];
+
+  it('reads a translated piece once, in the language of the visit', () => {
+    expect(piezasDePagina(carta, 'es').map((x) => x.id)).toEqual(['a2']);
+    expect(piezasDePagina(carta, 'cy').map((x) => x.id)).toEqual(['a1']);
+    expect(piezasDePagina(carta, 'fr').map((x) => x.id)).toEqual(['a2']);
+  });
+
+  it('keeps, in order, what exists in one language only', () => {
+    expect(piezasDePagina([p('a1', 'cy'), p('a2', 'es'), p('a3', 'cy')], 'es').map((x) => x.id)).toEqual(['a1', 'a2', 'a3']);
+    expect(piezasDePagina([p('a2', 'es', 'a1')], 'cy').map((x) => x.id)).toEqual(['a2']); // its original has no voice
   });
 });
 
@@ -154,7 +205,6 @@ describe('tts-cache', () => {
     id: 'test-voice',
     lang: 'cy',
     nombre: 'Test',
-    calidad: 'medium',
     tamanoBytes: 8,
     speakerId: 0,
     modeloArchivo: 'test.onnx',
@@ -211,6 +261,22 @@ describe('tts-cache', () => {
     expect(await estadoModelo(testVoice, { idb })).toEqual({ cached: false, bytes: 0 });
   });
 
+  it('drops the copies of voices the site no longer uses, and leaves the others', async () => {
+    const idb = fakeIdb();
+    const fetchMock = (async (url: string) => (url.endsWith('.json') ? new Response(JSON.stringify(cfg)) : new Response(bytes))) as typeof fetch;
+    const vieja = { ...testVoice, id: 'es_AR-daniela-high' };
+    for (const v of [testVoice, vieja]) await obtenerModelo(v, { baseUrl: 'http://localhost/tts', deps: { idb, fetch: fetchMock, digest } });
+    await limpiarVocesViejas([testVoice], idb);
+    expect((await estadoModelo(vieja, { idb })).cached).toBe(false);
+    expect((await estadoModelo(testVoice, { idb })).cached).toBe(true);
+  });
+
+  it('makes no store for a visitor who never had one', async () => {
+    let abierta = false;
+    await limpiarVocesViejas([testVoice], { databases: async () => [], open: () => { abierta = true; } } as unknown as IDBFactory);
+    expect(abierta).toBe(false);
+  });
+
   it('rejects and refuses to cache a model with mismatched SHA-256', async () => {
     const idb = fakeIdb();
     const badVoice: VozTts = { ...testVoice, sha256: '0'.repeat(64) };
@@ -226,27 +292,3 @@ describe('tts-cache', () => {
   });
 });
 
-describe('tts-motor', () => {
-  // Node has no IndexedDB, so no voice is ever cached here.
-  const bloques = [{ oraciones: ['Un.'] }] as unknown as Parameters<TtsMotor['setTarget']>[1];
-  const visto = () => {
-    const estados: TtsEstado[] = [];
-    const motor = new TtsMotor('/tts/', { onStateChange: (s) => estados.push(s.estado), onBlockChange: () => {} });
-    return { estados, motor };
-  };
-
-  it('never says ready while it checks whether the first voice is downloaded', async () => {
-    const { estados, motor } = visto();
-    await motor.setTarget(vozParaIdioma('es')!, bloques);
-    expect(estados).toEqual(['idle', 'needs-download']);
-  });
-
-  it('does not carry a downloaded voice over to the next language', async () => {
-    const { estados, motor } = visto();
-    await motor.setTarget(vozParaIdioma('es')!, bloques);
-    (motor as unknown as { snap: { cached: boolean } }).snap.cached = true;
-    estados.length = 0;
-    await motor.setTarget(vozParaIdioma('cy')!, bloques);
-    expect(estados).toEqual(['idle', 'needs-download']);
-  });
-});

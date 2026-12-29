@@ -707,6 +707,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "0a6e9ed6-2c37-45b0-abb4-bacf3a6aba19",
+    "type": "fact",
+    "coleccion": "trelew",
+    "year": 1959,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "Jornada, fines de octubre de 1959, p. 7 (archivo): https://amgueddfa.org/item/78faac53ed70/",
+      "lote": "ee502086-0f67-480b-9d40-7b3125be8746",
+      "value": "Salón San David, Trelew"
+    },
+    "created_at": "2026-12-28T22:30:28.042694+00:00",
+    "reviewed_at": "2026-12-28T22:30:28.042694+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "0a828b8f-3fb6-45ed-ac67-6c3d488d667d",
     "type": "fact",
     "coleccion": "chubut",
@@ -986,6 +1002,22 @@
     "created_at": "2026-12-23T07:16:51.387925+00:00",
     "reviewed_at": "2026-12-23T07:16:51.387925+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "0f604287-f473-45d3-9e20-d86d649ee796",
+    "type": "fact",
+    "coleccion": "trelew",
+    "year": 1959,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Jornada, fines de octubre de 1959, p. 7 (archivo): https://amgueddfa.org/item/78faac53ed70/",
+      "lote": "ee502086-0f67-480b-9d40-7b3125be8746",
+      "value": "Lo organizó la Comisión de Cultura de la capilla Tabernacl (El Tabernáculo, calle Belgrano, Trelew)."
+    },
+    "created_at": "2026-12-28T22:30:28.042694+00:00",
+    "reviewed_at": "2026-12-28T22:30:28.042694+00:00",
+    "display_name": "Meirion Griffiths"
   },
   {
     "id": "0f62b671-2590-4589-9b92-9f2bf0a0acec",
@@ -5567,6 +5599,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "52255c1a-b70f-46e9-9869-e2750666611c",
+    "type": "fact",
+    "coleccion": "trelew",
+    "year": 1959,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Informe del Cwrdd Cystadleuol de Trelew 1959 (archivo): https://amgueddfa.org/item/9681e5cd6ee6/",
+      "lote": "ee502086-0f67-480b-9d40-7b3125be8746",
+      "value": "Según el informe, algunos recordaban que era el primer Cwrdd Cystadleuol de Trelew en casi cuarenta años."
+    },
+    "created_at": "2026-12-28T22:30:28.042694+00:00",
+    "reviewed_at": "2026-12-28T22:30:28.042694+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "522c8178-b7a5-403f-861e-eb862c349881",
     "type": "tag",
     "coleccion": "chubut",
@@ -6121,6 +6169,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "58b9c265-83d6-4089-844e-fd0bc0b50fa1",
+    "type": "fact",
+    "coleccion": "trelew",
+    "year": 1959,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Jornada, fines de octubre de 1959, p. 7 (archivo): https://amgueddfa.org/item/78faac53ed70/",
+      "lote": "ee502086-0f67-480b-9d40-7b3125be8746",
+      "value": "si"
+    },
+    "created_at": "2026-12-28T22:30:28.042694+00:00",
+    "reviewed_at": "2026-12-28T22:30:28.042694+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "59103b95-a34f-4c10-a53c-b5411a171f64",
     "type": "fact",
     "coleccion": "trevelin",
@@ -6315,6 +6379,22 @@
     "created_at": "2026-12-23T08:49:07.855733+00:00",
     "reviewed_at": "2026-12-23T08:49:07.855733+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "5ae7732a-630f-4ba2-821f-0326eb132886",
+    "type": "fact",
+    "coleccion": "trelew",
+    "year": 1959,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Informe del Cwrdd Cystadleuol de Trelew 1959 (archivo): https://amgueddfa.org/item/9681e5cd6ee6/",
+      "lote": "ee502086-0f67-480b-9d40-7b3125be8746",
+      "value": "David Jones propuso un Eisteddfod Genedlaethol en el valle con coros de toda la provincia, y luego otro con Esquel; pidió a los presidentes de las comisiones de cada zona una reunión general para empezar el Eisteddfod local, con miras a un Eisteddfod provincial en los festejos del tercer jubileo."
+    },
+    "created_at": "2026-12-28T22:30:28.042694+00:00",
+    "reviewed_at": "2026-12-28T22:30:28.042694+00:00",
+    "display_name": "Meirion Griffiths"
   },
   {
     "id": "5b15f57b-b88c-4eb2-b317-0220b211fe30",
@@ -7464,6 +7544,22 @@
     "created_at": "2026-12-23T08:00:16.910673+00:00",
     "reviewed_at": "2026-12-23T08:00:16.910673+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "6af55f28-c0b5-4279-9639-e6bbc1be63f5",
+    "type": "fact",
+    "coleccion": "trelew",
+    "year": 1959,
+    "item_id": null,
+    "payload": {
+      "field": "presentadores",
+      "fuente": "Informe del Cwrdd Cystadleuol de Trelew 1959 (archivo): https://amgueddfa.org/item/9681e5cd6ee6/",
+      "lote": "ee502086-0f67-480b-9d40-7b3125be8746",
+      "value": "David Jones"
+    },
+    "created_at": "2026-12-28T22:30:28.042694+00:00",
+    "reviewed_at": "2026-12-28T22:30:28.042694+00:00",
+    "display_name": "Meirion Griffiths"
   },
   {
     "id": "6b237fc9-8fd3-4e8d-9c89-e3918c841529",
@@ -11217,6 +11313,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "991b55f4-9b60-4244-a77f-010dfc8be44c",
+    "type": "fact",
+    "coleccion": "trelew",
+    "year": 1959,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Programa del Cwrdd Cystadleuol de Trelew 1959 (archivo): https://amgueddfa.org/item/cd3fbe40ffa9/",
+      "lote": "ee502086-0f67-480b-9d40-7b3125be8746",
+      "value": "1959-10-24"
+    },
+    "created_at": "2026-12-28T22:30:28.042694+00:00",
+    "reviewed_at": "2026-12-28T22:30:28.042694+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "99473a40-baa6-4594-b725-d1f59b08c6dd",
     "type": "tag",
     "coleccion": "chubut",
@@ -13920,6 +14032,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "bb16473e-6f5a-48ec-9f62-4f1fb975f3ae",
+    "type": "fact",
+    "coleccion": "trelew",
+    "year": 1959,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Jornada, fines de octubre de 1959, p. 7 (archivo): https://amgueddfa.org/item/78faac53ed70/",
+      "lote": "ee502086-0f67-480b-9d40-7b3125be8746",
+      "value": "Presidió: E. T. Edmunds."
+    },
+    "created_at": "2026-12-28T22:30:28.042694+00:00",
+    "reviewed_at": "2026-12-28T22:30:28.042694+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "bb35a772-ddc4-4315-bcea-27f5d9ec36a9",
     "type": "fact",
     "coleccion": "chubut",
@@ -15824,6 +15952,22 @@
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "d54a0853-be32-4395-93b9-cb52268682ee",
+    "type": "fact",
+    "coleccion": "trelew",
+    "year": 1959,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Jornada, fines de octubre de 1959, p. 7 (archivo): https://amgueddfa.org/item/78faac53ed70/",
+      "lote": "ee502086-0f67-480b-9d40-7b3125be8746",
+      "value": "Estuvieron el bardo David Ial Jones y el «ofydd» Morris Ap Hughes; terminó cerca de la medianoche."
+    },
+    "created_at": "2026-12-28T22:30:28.042694+00:00",
+    "reviewed_at": "2026-12-28T22:30:28.042694+00:00",
+    "display_name": "Meirion Griffiths"
   },
   {
     "id": "d57d4c3e-8346-410e-9fbb-1b1128ad64d2",
@@ -17892,6 +18036,22 @@
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "f2047cf6-8b13-467e-8238-c7a5d244f7db",
+    "type": "fact",
+    "coleccion": "trelew",
+    "year": 1959,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Informe del Cwrdd Cystadleuol de Trelew 1959 (archivo): https://amgueddfa.org/item/9681e5cd6ee6/",
+      "lote": "ee502086-0f67-480b-9d40-7b3125be8746",
+      "value": "Se hizo en el salón de los altos: «oruwch ystafell y Neuadd Goffa», según el informe galés; «salón de los altos del edificio de la Sociedad San David», según Jornada."
+    },
+    "created_at": "2026-12-28T22:30:28.042694+00:00",
+    "reviewed_at": "2026-12-28T22:30:28.042694+00:00",
+    "display_name": "Meirion Griffiths"
   },
   {
     "id": "f27a9191-c629-4394-92c9-4e6779a87516",

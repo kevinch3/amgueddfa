@@ -127,35 +127,48 @@ drawn goes; its lists (steps, people, press by country, what is missing) are `sr
 
 ## Barcos
 
-`/barcos/` tells how the Welsh crossed to Chubut. Every text is in `src/data/barcos.json`, and every person of the Mimosa
+`/barcos/` tells how the Welsh crossed to Chubut: a list of ships, and a page for each one whose voyage we know
+(`/barcos/<id>/`, `naves`), always with the same six chapters (`CAPITULOS`). Every text is in `src/data/barcos.json`, and every person of the Mimosa
 in `src/data/barcos-pasajeros.json` (Spanish, like Lugares, #312);
 the ship is `src/lib/barcos/mimosa.ts`, whose header says what is measured, what follows the painting or the account,
 and what is by eye.
 
-- **Every part, ship and voyage has its sources.** A quotation from our press carries the original (`cy`), copied word for
+- **A chapter never disappears.** What nobody knows is said in it, with what would answer it (`falta`); `validar` refuses a
+  chapter without either («wants every chapter, with a text or with what is not known»). A 3D view a ship does not have is never mentioned
+  («does not speak of 3D on a ship without a model»); a missing photograph or plan is said once, in «Qué falta saber».
+- **A fact is told once on a page.** `validar` refuses a repeated sentence (`repetidas`). The same fact in other words
+  passes the test: that is read by hand.
+- **Long details are folded in `<details>`, the names of the dead never** (`tests-js/build.test.ts`: «the dead always in sight»). An anchor
+  goes inside its fold, so a link opens it. A card that opens says more than its `resumen` («checks the cards»).
+- **Whoever tells it is introduced.** The writers of `EN_PLENO` go with their full name the first time in each chapter
+  (`sinPresentar`), in the texts in sight and again with the folds open, and `presentacion` says at the top who they are: `validar` wants it on a ship when
+  they come back in several chapters, `validarPasajeros` on the list of names. Each page has its own, true of what it takes from them.
+- **Every part, ship and voyage has its sources**, in the chapter that uses them: a ship with a page has none of its own (`validar`). A quotation from our press carries the original (`cy`), copied word for
   word from the transcription, and its issue; the page shows both.
 - **A source is a link or a printed book.** A book is cited by its page and has no link (`autor`, `titulo`, `editorial`,
   `anio`, `pagina`; `fuenteValida`, tested in `tests-js/barcos.test.ts`: «takes a book cited by its page as a source»). Its
   facts are told in our own words, never its sentences. A fact that rests on the book alone says so in the text («según
-  Wilkinson»), and where a published source says the same, that one is cited too: nothing tests this, it is checked by hand.
+  Wilkinson»), or the `intro` of the chapter says once which facts are theirs, and where a published source says the same, that one is cited too: nothing tests this, it is checked by hand.
 - **A birth or a death is typed once, on the person** (`nacio`, `murio` in `src/data/barcos-pasajeros.json`), with its
   sources, a date the code can read (`1865-06-09`, `1865-08`, `aprox` when it is counted from another day; a day that
-  exists, 1865 to 1867: `fechaValida`) and a place that has its words in `eventos`. Both pages write them from there
-  (`sucesos`, `contar`). Where the sources disagree, the `nota` says so. A step of the voyage may say that a child was
-  born or died that day, without the name, the age or the cause: those stay on the person. `validarPasajeros` refuses
+  exists, 1865 to 1867: `fechaValida`) and a place that has its words in `eventos`. Both pages of the Mimosa write them from there
+  (`sucesos`, `contar`). Where the sources disagree, the `nota` says so. What else is known (`dato`) and
+  the cause stay in sight; only the `nota` is folded. A step of the voyage leaves births and deaths to their chapters. `validarPasajeros` refuses
   one without a source (`tests-js/pasajeros.test.ts`: «wants a source for every birth and death»).
 - **What can be counted is counted.** How many names, how many boarded, the children and where they gathered come from
   the passenger list (`cuentas`, `origenes`, tested with their own lists in `tests-js/pasajeros.test.ts`). A sentence of
-  `barcos.json` that needs one of those figures leaves a `{blank}` for it (`llenar`, `BLANCOS`); `validar` refuses a blank
-  the page cannot fill (`tests-js/barcos.test.ts`: «wants every sentence of life on board»; `tests-js/pasajeros.test.ts`
-  holds every name of `BLANCOS` to a figure of `cuentas`). Nothing can test that a sentence does not type a figure that
+  `barcos.json` that needs one of those figures leaves a `{blank}` for it (`llenar`, `blancosDe`); `validar` refuses a blank
+  the page cannot fill (`tests-js/barcos.test.ts`: «refuses a blank the page cannot fill»; `tests-js/pasajeros.test.ts`
+  holds the names of `blancosDe` to the figures of `cuentas`). Nothing can test that a sentence does not type a figure that
   should be a blank: that is checked by hand. A count taken from a source
   (153, 152, 162) stays typed, with that source.
 - **A drawing never passes for a portrait.** A ship without known sizes is a dashed outline, and gets no 3D model that
   looks like one. What is a reconstruction or a guess is said beside it (`nota`): unlike a place in Lugares, nobody can go
   and look.
 - After changing the ship: `node scripts/barcos_captura.mjs <dir> barco abierto …` to look at it, and without arguments
-  to renew the still picture (`public/barcos/`).
+  to renew the pictures (`public/barcos/`). A new ship page needs its share image: `--siluetas` makes the ones without 3D.
+- A script of the page never imports `src/lib/barcos/index.ts`, which carries all the data: what it needs is in `navegar.ts`
+  and `pasajeros-buscar.ts`.
 - It is reached from the front page's band and from Punta Cuevas (`ver_tambien` in `lugares.json`), not from the main
   menu (docs/decisiones.md).
 - Tests: `tests-js/barcos.test.ts`, `tests-js/pasajeros.test.ts` and the Barcos cases of `tests-js/build.test.ts`

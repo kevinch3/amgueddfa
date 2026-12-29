@@ -1,0 +1,27 @@
+---
+/**
+ * The names of a ship by surname, folded, with the search box of the passengers pages above (scripts/pasajeros.ts): a search
+ * opens what it finds. `plegados`: each surname folds its own names, for a long list.
+ */
+interface Props { grupos: { apellido: string; lugar?: string; nombres: { nombre: string; busca?: string; detalle?: string }[] }[]; titulo: string; nota: string; plegados?: boolean }
+const { grupos, titulo, nota, plegados } = Astro.props;
+const total = grupos.reduce((n, g) => n + g.nombres.length, 0);
+---
+<form class="buscar" data-buscar role="search">
+  <label for="q">Escribí un apellido o un nombre</label>
+  <input id="q" type="search" autocomplete="off" spellcheck="false" />
+  <span data-cuenta role="status"></span>
+</form>
+<p data-nada hidden>No hay nadie con ese nombre. Probá con otra forma de escribirlo: Hughes y Huws son el mismo apellido, y también Rees y Rhys.</p>
+<details class="apellidos" data-nombres>
+  <summary>{titulo.replace('{n}', String(total))}</summary>
+  <p class="pie">{nota}</p>
+  {plegados ? grupos.map((g) => (
+    <details data-familia={g.apellido}>
+      <summary>{g.apellido} <span>{g.nombres.length} {g.nombres.length === 1 ? 'persona' : 'personas'}</span></summary>
+      <ul>{g.nombres.map((n) => <li data-persona={n.busca ?? n.nombre}>{n.nombre}{n.detalle && `, ${n.detalle}`}</li>)}</ul>
+    </details>
+  )) : (
+    <ul class="grupos">{grupos.map((g) => <li data-familia={[g.apellido, g.lugar].filter(Boolean).join(' ')}><b>{g.apellido}{g.lugar && `, ${g.lugar}`}:</b> {g.nombres.map((n, i) => <>{i > 0 && ', '}<span data-persona={n.nombre}>{n.nombre}</span></>)}</li>)}</ul>
+  )}
+</details>

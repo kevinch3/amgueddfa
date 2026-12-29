@@ -1,0 +1,9 @@
+---
+/** Someone who was born or died on the way: the name, the age and what is known always in sight. Only what the sources tell differently (`nota`) is folded. */
+interface Props { quien: string; detalle?: string; texto: string; nota?: string }
+const { quien, detalle, texto, nota } = Astro.props;
+---
+<p class="quien">{quien}</p>
+{detalle && <p class="edad">{detalle}</p>}
+<p>{texto}</p>
+{nota && <details><summary>Lo que dicen las fuentes<span class="sr-only"> de {quien}</span></summary><p>{nota}</p></details>}

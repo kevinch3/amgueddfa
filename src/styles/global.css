@@ -26,6 +26,8 @@
   --valance: #7f9493;
   --valance-deep: #566b6a;
   --focus: #1d4ed8;
+  /* The sea of the voyage maps. */
+  --mar: #3d6167;
   --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', 'URW Palladio L', P052, Georgia, serif;
   --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
   --measure: 38rem;
@@ -208,7 +210,7 @@ html[data-movimiento='reducido'] *, html[data-movimiento='reducido'] *::before, 
 html[data-contraste='alto'] {
   --paper: #fff; --paper-hi: #fff; --ink: #000; --ink-soft: #1a1a1a; --accent: #0b2e30; --highlight: #6b1f00; --highlight-ink: #fff; --error: #8a0000;
   --edge: #000; --valance: #000; --valance-deep: #000; --shade: #fff; --shade-deep: #fff;
-  --gold: #e8b923; --gold-ink: #3d2c00; --green: #14391f; --none: #ececec; --rule: #000; --focus: #0030c2;
+  --gold: #e8b923; --gold-ink: #3d2c00; --green: #14391f; --none: #ececec; --rule: #000; --focus: #0030c2; --mar: #12343a;
 }
 html[data-contraste='alto'] a { text-decoration-thickness: 2px; }
 html[data-contraste='alto'] :focus-visible { outline-width: 4px; }
@@ -216,7 +218,7 @@ html[data-contraste='alto'] :focus-visible { outline-width: 4px; }
   :root {
     --paper: #fff; --paper-hi: #fff; --ink: #000; --ink-soft: #1a1a1a; --accent: #0b2e30; --highlight: #6b1f00; --highlight-ink: #fff; --error: #8a0000;
   --edge: #000; --valance: #000; --valance-deep: #000; --shade: #fff; --shade-deep: #fff;
-    --gold: #e8b923; --gold-ink: #3d2c00; --green: #14391f; --none: #ececec; --rule: #000; --focus: #0030c2;
+    --gold: #e8b923; --gold-ink: #3d2c00; --green: #14391f; --none: #ececec; --rule: #000; --focus: #0030c2; --mar: #12343a;
   }
 }
 /* Edition states must not rely on colour alone where colours are flattened or forced. */

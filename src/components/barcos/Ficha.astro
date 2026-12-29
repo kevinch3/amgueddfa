@@ -1,0 +1,17 @@
+---
+/** A card of a chapter: its title and one line in sight, the rest folded. The anchor is inside the fold, so a link to it opens it. */
+import type { Ficha } from '../../lib/barcos';
+import Fuentes from './Fuentes.astro';
+interface Props { ficha: Ficha }
+const { ficha: f } = Astro.props;
+---
+<details class="carta" data-ficha={f.id}>
+  <summary><h3>{f.titulo}</h3><span class="resumen">{f.resumen}</span></summary>
+  <div id={f.id} class="cuerpo">
+    {f.parrafos.map((x) => <p>{x}</p>)}
+    {f.cita && <blockquote><p>«{f.cita.es}»</p><details><summary>En galés, como se publicó</summary><p lang="cy">{f.cita.cy}</p></details></blockquote>}
+    {f.despues?.map((x) => <p>{x}</p>)}
+    {f.nota && <p class="pie">{f.nota}</p>}
+    <Fuentes fuentes={f.fuentes} de={f.titulo} />
+  </div>
+</details>

@@ -1,0 +1,232 @@
+---
+/**
+ * One ship: how she was, life on board, the sea, the families, who died and what is still unknown, always in that order
+ * (docs/superpowers/specs/2026-12-29-barcos-por-barco-design.md). Its texts are Spanish, like Lugares (#312).
+ */
+import Alguien from '../../components/barcos/Alguien.astro';
+import FichaBarco from '../../components/barcos/Ficha.astro';
+import Fuentes from '../../components/barcos/Fuentes.astro';
+import HuecoBarco from '../../components/barcos/Hueco.astro';
+import MapaViaje from '../../components/barcos/MapaViaje.astro';
+import Nombres from '../../components/barcos/Nombres.astro';
+import Silueta from '../../components/barcos/Silueta.astro';
+import Base from '../../layouts/Base.astro';
+import { BARCOS, CAPITULOS, completar, llenar, naves, type Capitulo, type Nave, type Referencia } from '../../lib/barcos';
+import { comprobar } from '../../lib/barcos/comprobar';
+import { LISTAS_DIARIOS } from '../../lib/barcos/listas';
+import { PASAJEROS, contar, edadEs, origenes, porApellido, sucesos, type Familia, type Persona, type Suceso } from '../../lib/barcos/pasajeros';
+import { valores } from '../../lib/barcos/valores';
+import { t } from '../../lib/i18n';
+import { rootUrl, url } from '../../lib/paths';
+import '../../styles/barcos.css';
+
+export function getStaticPaths() {
+  comprobar();
+  const todas = naves(BARCOS);
+  return todas.map((b, i) => ({ params: { barco: b.id }, props: { b, antes: todas[i - 1], sigue: todas[i + 1] } }));
+}
+interface Props { b: Nave; antes?: Nave; sigue?: Nave }
+const { antes, sigue } = Astro.props;
+const b = completar(Astro.props.b, valores(Astro.props.b)); // every blank of the ship, filled once
+const { barco, vida, viaje, familias, murieron } = b;
+const titulo = `${b.nombre}, ${b.anio}`;
+const cap = Object.fromEntries(CAPITULOS.map((c) => [c.id, c.titulo])) as Record<Capitulo, string>;
+const partes = [...(barco.fichas ?? []), ...(vida.fichas ?? [])].filter((f) => f.parte);
+const may = (s: string) => s.charAt(0).toUpperCase() + s.slice(1), metros = (n: number) => `${String(n).replace('.', ',')} metros`;
+
+const esMimosa = familias.lista === 'pasajeros', lista = LISTAS_DIARIOS.find((l) => l.id === familias.lista);
+const apellidos = esMimosa ? porApellido(PASAJEROS) : [];
+const nacieron = esMimosa ? sucesos(PASAJEROS, 'nacio') : [];
+const muertes = esMimosa ? (murieron.grupos ?? []).map((g) => ({ titulo: g.titulo, gente: sucesos(PASAJEROS, 'murio', g.lugares) })).filter((g) => g.gente.length) : [];
+const fuentesDe = (xs: (Referencia[] | undefined)[]) => xs.flatMap((x) => x ?? []);
+const NACIERON = 'Los que nacieron en el viaje o al llegar';
+const edadYLugar = (p: Persona, f: Familia) => (edadEs(p) ? `${may(edadEs(p))}, de ${f.lugar}` : `De ${f.lugar}. No sabemos su edad.`);
+const suceso = (tipo: 'nacio' | 'murio', s: Suceso) => ({ texto: contar(tipo, { ...s, nota: undefined }, PASAJEROS.eventos), nota: s.nota });
+---
+<Base title={titulo} description={b.descripcion} image={url(`barcos/${b.id}.jpg`)} searchable>
+  <noscript slot="head"><style is:inline>.barcos .buscar, .barcos .solo-js { display: none !important; }</style></noscript>
+  <nav class="crumbs" aria-label={t('comun.miga')} data-pagefind-ignore="all">
+    <ol>
+      <li><a href={rootUrl()}>{t('sitio.nombre')}</a></li>
+      <li lang="es"><a href={url('barcos')}>Los barcos</a></li>
+      <li aria-current="page" lang="es">{titulo}</li>
+    </ol>
+  </nav>
+  <article class="barcos una-nave" lang="es" data-barco={b.id} data-modelo={b.modelo}>
+    <h1>{titulo}</h1>
+    <p class="lead">{b.resumen}</p>
+    {b.presentacion?.map((x) => <p class="measure">{x}</p>)}
+
+    <nav class="capitulos" aria-label="Capítulos" data-pagefind-ignore="all">
+      <ul>{CAPITULOS.map((c) => <li><a href={`#${c.id}`}>{c.corto}</a></li>)}</ul>
+    </nav>
+
+    <section class="capitulo" id="barco" aria-labelledby="barco-t">
+      <h2 class="marca" id="barco-t">{cap.barco}</h2>
+      <div class="ficha-barco">
+        <div>
+          <figure class="escena">
+            {b.modelo ? (
+              <>
+                <div class="escena-3d" data-escena>
+                  <img src={url(`barcos/${b.id}.webp`)} alt={barco.imagen} width="1200" height="960" fetchpriority="high" />
+                  <div class="zoom solo-js"><button type="button" data-zoom="0.7" aria-label="Acercar">+</button><button type="button" data-zoom="1.4" aria-label="Alejar">−</button></div>
+                </div>
+                <div class="controles solo-js" role="group" aria-label="Vista del barco">
+                  <button type="button" data-ver="barco" aria-pressed="true">Ver por fuera</button>
+                  <button type="button" data-ver="abierto" aria-pressed="false">Abrir el casco</button>
+                  <p role="status" data-tocado>Cargando el barco en 3D…</p>
+                </div>
+              </>
+            ) : <div class="escena-silueta"><Silueta barco={b} ancho={(b.largo ?? 48) * 1.08} /></div>}
+          {partes.length > 0 && (
+            <nav class="partes" aria-label="Partes del barco">
+              <p data-invita="Tocá una parte para verla de cerca">Tocá una parte para leer qué pasaba ahí</p>
+              <ul>{partes.map((f) => <li><a href={`#${f.id}`} data-parte={f.parte} data-titulo={f.titulo}>{f.boton}</a></li>)}</ul>
+            </nav>
+          )}
+            <figcaption>{barco.pie}</figcaption>
+          </figure>
+        </div>
+        <div>
+          {barco.parrafos.map((x) => <p>{x}</p>)}
+          <dl class="medidas">
+            <dt>Tipo</dt><dd>{may(b.tipo)}</dd>
+            {b.largo && <><dt>Largo</dt><dd>{metros(b.largo)}</dd></>}
+            {b.ancho && <><dt>Ancho</dt><dd>{metros(b.ancho)}</dd></>}
+            <dt>Viaje al Chubut</dt><dd>{b.anio}</dd>
+          </dl>
+          {barco.seguridad && (
+            <details>
+              <summary>Qué es seguro y qué no</summary>
+              <dl class="seguro">{barco.seguridad.map(([k, x]) => <><dt>{k}</dt><dd>{x}</dd></>)}</dl>
+            </details>
+          )}
+          <Fuentes fuentes={barco.fuentes} de={cap.barco} />
+        </div>
+      </div>
+      {barco.fichas && <div class="cartas">{barco.fichas.map((f) => <FichaBarco ficha={f} />)}</div>}
+    </section>
+
+    <section class="capitulo" id="vida" aria-labelledby="vida-t">
+      <h2 class="marca" id="vida-t">{cap.vida}</h2>
+      {vida.fichas && <div class="cartas">{vida.fichas.map((f) => <FichaBarco ficha={f} />)}</div>}
+      {vida.falta && <HuecoBarco hueco={vida.falta} />}
+    </section>
+
+    <section class="capitulo" id="mar" aria-labelledby="mar-t" data-viaje>
+      <h2 class="marca" id="mar-t">{cap.mar}</h2>
+      <p class="measure">{viaje.intro}</p>
+      <div class="mar">
+        <figure class="mapa" id="mapa">
+          <MapaViaje barco={b} />
+          <div class="timon solo-js" data-timon>
+            <p data-leyendo>Paso 1 de {viaje.pasos.length}: <a href="#paso-1">{viaje.pasos[0].titulo}</a></p>
+            <button type="button" data-antes disabled>Anterior</button>
+            <button type="button" data-sigue>Siguiente</button>
+          </div>
+          <figcaption>{BARCOS.indice.mapa}</figcaption>
+        </figure>
+        <div>
+          <ol class="pasos">
+            {viaje.pasos.map((p, i) => (
+              <li id={`paso-${i + 1}`} data-paso>
+                <span class="num"><span class="sr-only">Paso </span>{i + 1}</span>
+                <p class="cuando">{p.cuando}<a href="#mapa" data-al-mapa>Ver en el mapa<span class="sr-only">: paso {i + 1}</span></a></p>
+                <h3>{p.titulo}</h3>
+                {p.parrafos.map((x) => <p>{x}</p>)}
+                {p.versiones && <details><summary>{p.versiones.titulo}</summary>{p.versiones.parrafos.map((x) => <p>{x}</p>)}</details>}
+              </li>
+            ))}
+          </ol>
+          <Fuentes fuentes={viaje.fuentes} de={cap.mar} />
+        </div>
+      </div>
+    </section>
+
+    <section class="capitulo" id="familias" aria-labelledby="familias-t">
+      <h2 class="marca" id="familias-t">{cap.familias}</h2>
+      <div class="dos">
+        <div>
+          {familias.parrafos?.map((x) => <p>{x}</p>)}
+          {familias.cuentas && (
+            <details>
+              <summary>{familias.cuentas.titulo}</summary>
+              <p>{familias.cuentas.intro}</p>
+              <ul class="lista">{familias.cuentas.filas.map(([n, x]) => <li><b>{n}</b> {x}</li>)}</ul>
+            </details>
+          )}
+          {familias.origen && (
+            <details>
+              <summary>Dónde vivían antes de salir</summary>
+              <ul class="lista">{origenes(PASAJEROS).map(([lugar, n]) => <li data-origen><b lang="cy">{lugar}:</b> {n} personas</li>)}</ul>
+              <p class="pie">{familias.origen}</p>
+            </details>
+          )}
+          {familias.fuentes && <Fuentes fuentes={familias.fuentes} de={cap.familias} />}
+          {familias.falta && <HuecoBarco hueco={familias.falta} />}
+          {(nacieron.length > 0 || familias.nacieron) && (
+            <>
+              <h3>{NACIERON}</h3>
+              <ul class="gente">
+                {nacieron.map(({ p, f }) => <li data-nacio={p.nombre}><Alguien quien={p.nombre} detalle={`De una familia de ${f.lugar}`} {...suceso('nacio', p.nacio!)} /></li>)}
+                {familias.nacieron?.map((a) => <li data-nacio={a.quien}><Alguien {...a} /></li>)}
+              </ul>
+              {nacieron.length > 0 && <Fuentes fuentes={fuentesDe(nacieron.map(({ p }) => p.nacio!.fuentes))} de={NACIERON} />}
+            </>
+          )}
+        </div>
+        {(esMimosa || lista) && (
+          <div>
+            <h3>Buscá a tu familia</h3>
+            {lista ? (
+              <Nombres titulo="Ver los {n} nombres" nota={lista.nota} grupos={lista.grupos.map((g) => ({ apellido: g.apellido, lugar: g.lugar, nombres: g.nombres.map((nombre) => ({ nombre })) }))} />
+            ) : (
+              <Nombres titulo="Ver los {n} nombres, por apellido" nota={familias.nota ?? ''} plegados grupos={apellidos.map((a) => ({ apellido: a.apellido, nombres: a.personas.map(({ p, f }) => ({ nombre: p.nombre, busca: [p.nombre, p.alias, f.lugar].filter(Boolean).join(' '), detalle: [edadEs(p), `de ${f.lugar}`].filter(Boolean).join(', ') })) }))} />
+            )}
+            <p><a class="btn" href={url(esMimosa ? 'barcos/pasajeros' : 'barcos/pasajeros-1874-1875')}>{esMimosa ? 'Ver todos los nombres y qué fue de ellos' : 'Ver los nombres de 1874 y 1875'}</a></p>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <section class="capitulo" id="murieron" aria-labelledby="murieron-t">
+      <h2 class="marca" id="murieron-t">{cap.murieron}</h2>
+      {murieron.parrafos?.map((x) => <p class="measure">{x}</p>)}
+      {murieron.versiones && <details class="measure"><summary>{murieron.versiones.titulo}</summary>{murieron.versiones.parrafos.map((x) => <p>{x}</p>)}</details>}
+      {murieron.falta && <HuecoBarco hueco={murieron.falta} />}
+      {murieron.personas && <ul class="gente">{murieron.personas.map((a) => <li data-murio={a.quien}><Alguien {...a} /></li>)}</ul>}
+      {muertes.length > 0 && (
+        <div class="grupos-muertes">
+          {muertes.map((g) => (
+            <div>
+              <h3>{g.titulo}</h3>
+              <ul class="gente">{g.gente.map(({ p, f }) => <li data-murio={p.nombre}><Alguien quien={p.nombre} detalle={edadYLugar(p, f)} {...suceso('murio', p.murio!)} /></li>)}</ul>
+            </div>
+          ))}
+        </div>
+      )}
+      {(murieron.fuentes || muertes.length > 0) && <Fuentes fuentes={fuentesDe([murieron.fuentes, ...muertes.flatMap((g) => g.gente.map(({ p }) => p.murio!.fuentes))])} de={cap.murieron} />}
+    </section>
+
+    <section class="capitulo" id="falta" aria-labelledby="falta-t">
+      <h2 class="marca" id="falta-t">{cap.falta}</h2>
+      <ul class="lista measure">{b.falta.map((x) => <li>{x}</li>)}</ul>
+      <p class="measure">{llenar(BARCOS.indice.pregunta, { nombre: b.nombre })}</p>
+      <p><a class="btn" href={url('contacto')}>Escribinos</a></p>
+    </section>
+
+    <nav class="otras-naves" aria-label="Otros barcos" data-pagefind-ignore="all">
+      <ul>
+        <li><a href={url('barcos')}>Todos los barcos</a></li>
+        {antes && <li><a href={url(`barcos/${antes.id}/`)}>El barco anterior: {antes.nombre}, {antes.anio}</a></li>}
+        {sigue && <li><a href={url(`barcos/${sigue.id}/`)}>El barco que sigue: {sigue.nombre}, {sigue.anio}</a></li>}
+      </ul>
+    </nav>
+  </article>
+</Base>
+
+<script>
+  import '../../scripts/barcos.ts';
+  import '../../scripts/pasajeros.ts';
+</script>

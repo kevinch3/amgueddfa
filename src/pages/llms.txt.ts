@@ -2,6 +2,7 @@ import { festivals, firstMaterialYear } from '../lib/catalog';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_INFO, t } from '../lib/i18n';
 import { rootUrl, url } from '../lib/paths';
 import { absUrl } from '../lib/seo';
+import { BARCOS, naves } from '../lib/barcos';
 import { articulos } from '../lib/articulos-data';
 import { numeros } from '../lib/catalog';
 import { leible, personas } from '../lib/cartas';
@@ -52,7 +53,8 @@ ${prensaText}
 
 ## Barcos
 
-- [Los barcos](${absUrl(url('barcos/', 'es'))}): cómo cruzaron el mar los galeses que fueron al Chubut (Mimosa 1865, Electric Spark y Hipparchus 1874, Luzerne, Maskelyne, Archimedes y Olbers 1875, Vesta 1886, Orita 1911): el Mimosa en 3D, cinco viajes paso a paso y la vida a bordo, con sus fuentes.
+- [Los barcos](${absUrl(url('barcos/', 'es'))}): ${BARCOS.indice.descripcion} De otros sabemos poco: ${BARCOS.barcos.filter((b) => !b.viaje).map((b) => `${b.nombre} (${b.anio})`).join(', ')}.
+${naves(BARCOS).map((b) => `- [${b.nombre}, ${b.anio}](${absUrl(url(`barcos/${b.id}/`, 'es'))}): ${b.descripcion}`).join('\n')}
 - [Quiénes vinieron en el Mimosa](${absUrl(url('barcos/pasajeros/', 'es'))}): los nombres de los pasajeros de 1865, por familia, con edad, lugar de salida y qué fue de ellos; compara las listas de 1894, 1914 y 1999.
 - [Quiénes vinieron en 1874 y 1875](${absUrl(url('barcos/pasajeros-1874-1875/', 'es'))}): 97 nombres de dos listas publicadas en los diarios de la época.
 

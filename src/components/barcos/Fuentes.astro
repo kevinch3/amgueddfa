@@ -1,8 +1,18 @@
 ---
-import { citar, esLibro, type Referencia } from '../../lib/barcos';
+/** Sources in one line or, with `de` (what they are the sources of), folded and one to a line. */
+import { citar, esLibro, juntar, type Referencia } from '../../lib/barcos';
 import { url } from '../../lib/paths';
-interface Props { fuentes: Referencia[]; nota?: string }
-const { fuentes, nota } = Astro.props;
+interface Props { fuentes: Referencia[]; nota?: string; de?: string }
+const { nota, de } = Astro.props;
+const fuentes = de ? juntar(Astro.props.fuentes) : Astro.props.fuentes;
 const href = (u: string) => (u.startsWith('/') ? url(u.slice(1)) : u);
+const rel = (u: string) => (u.startsWith('/') ? undefined : 'noopener');
 ---
-<p class="barcos-fuente">{nota && <>{nota} </>}Fuentes: {fuentes.map((f, i) => <>{i > 0 && ' · '}{esLibro(f) ? citar(f) : <a href={href(f.url)} rel={f.url.startsWith('/') ? undefined : 'noopener'}>{f.texto}</a>}</>)}</p>
+{de ? (
+  <details class="fuentes">
+    <summary>Fuentes<span class="sr-only"> de «{de}»</span></summary>
+    <ul>{fuentes.map((f) => <li>{esLibro(f) ? citar(f) : <a href={href(f.url)} rel={rel(f.url)}>{f.texto}</a>}</li>)}</ul>
+  </details>
+) : (
+  <p class="barcos-fuente">{nota && <>{nota} </>}Fuentes: {fuentes.map((f, i) => <>{i > 0 && ' · '}{esLibro(f) ? citar(f) : <a href={href(f.url)} rel={rel(f.url)}>{f.texto}</a>}</>)}</p>
+)}

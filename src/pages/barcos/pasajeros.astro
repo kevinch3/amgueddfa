@@ -13,7 +13,7 @@ import '../../styles/pasajeros.css';
 
 const errores = validarPasajeros(PASAJEROS);
 if (errores.length) throw new Error(`src/data/barcos-pasajeros.json:\n${errores.join('\n')}`);
-const { listas, foto, familias, esperaban, vivos } = PASAJEROS;
+const { presentacion, listas, foto, familias, esperaban, vivos } = PASAJEROS;
 const total = cuentas(PASAJEROS).nombres;
 ---
 <Base title="Quiénes vinieron en el Mimosa" description="Los nombres de los galeses que cruzaron en el Mimosa en 1865, por familia: su edad, de dónde salieron y qué fue de ellos. Con buscador por apellido." image={url('barcos/mimosa.jpg')} searchable>
@@ -28,6 +28,8 @@ const total = cuentas(PASAJEROS).nombres;
   <article class="pasajeros" lang="es" data-pasajeros>
     <h1>Quiénes vinieron en el Mimosa</h1>
     <p class="lead">Salieron de Liverpool en mayo de 1865 y desembarcaron en el golfo Nuevo el 28 de julio. Ellos contaron 153 al salir. Acá hay {total} nombres, porque <a href="#listas">las listas no coinciden</a>.</p>
+    {presentacion?.map((x) => <p class="measure">{x}</p>)}
+    <p><a href={url('barcos/mimosa')}>Cómo era el Mimosa y cómo fue el viaje</a>.</p>
     <p>¿Buscás a alguien que vino después? <a href={url('barcos/pasajeros-1874-1875')}>Nombres de 1874 y 1875</a>.</p>
 
     <form class="buscar" data-buscar role="search">
@@ -73,7 +75,7 @@ const total = cuentas(PASAJEROS).nombres;
       <h2 id="listas-t">De dónde salen los nombres</h2>
       <p>Comparamos tres listas, y ninguna coincide del todo con otra. Pusimos a todos los que nombra alguna, y los dos bebés que nacieron en el viaje.</p>
       <ul>
-        <li><b>1894.</b> La publicó el pastor Abraham Matthews, que vino en el barco. Da los nombres según el lugar donde vivían antes de salir, que no siempre es donde nacieron.</li>
+        <li><b>1894.</b> La publicó Abraham Matthews. Da los nombres según el lugar donde vivían antes de salir, que no siempre es donde nacieron.</li>
         <li><b>1914.</b> La publicó Y Drafod con el título «Lista de los nombres de la primera expedición al desembarcar».</li>
         <li><b>1999.</b> La reunió el historiador Jeremy Howat a partir de varias fuentes. De ahí salen casi todas las edades, y él mismo avisa que no son seguras.</li>
       </ul>

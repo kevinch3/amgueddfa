@@ -1,0 +1,212 @@
+/* Barcos: the index and the page of each ship. The two passengers pages are in pasajeros.css. */
+.barcos { max-width: 68rem; }
+.barcos .lead { max-width: var(--measure); font-size: 1.3rem; line-height: 1.45; }
+.barcos > section { margin-top: 2.75rem; }
+.barcos h2 { font-size: 1.9rem; margin-bottom: 1.1rem; }
+.barcos h3 { font-size: 1.4rem; }
+.barcos :is(h1, h2, h3, summary, .btn) { overflow-wrap: anywhere; min-width: 0; }
+.barcos .pie, .barcos figcaption { font: 1rem/1.45 var(--sans); color: var(--ink-soft); }
+.silueta { display: block; width: 100%; height: auto; }
+.barcos button { font: 600 1.05rem/1.2 var(--sans); color: var(--ink); background: var(--paper-hi); border: 1px solid var(--edge); border-radius: 4px; min-height: 2.75rem; padding: 0.5rem 0.85rem; cursor: pointer; }
+.barcos button[aria-pressed='true'] { background: var(--ink); color: var(--paper-hi); }
+.barcos button:disabled { color: var(--ink-soft); background: transparent; border-style: dashed; cursor: default; }
+
+/* folds */
+.barcos summary { display: list-item; width: fit-content; max-width: 100%; min-height: 2.75rem; padding: 0.7rem 0; font: 600 1rem/1.3 var(--sans); color: var(--accent); cursor: pointer; }
+.barcos summary:hover { text-decoration: underline; }
+.barcos details[open] { padding-bottom: 0.5rem; }
+.barcos .fuentes ul { list-style: none; margin: 0; padding: 0; font: 1rem/1.4 var(--sans); }
+.barcos .fuentes li { padding: 0.55rem 0; border-top: 1px solid var(--rule); overflow-wrap: anywhere; }
+.barcos .fuentes li a { display: block; margin: -0.55rem 0; padding: 0.6rem 0; min-height: 2.75rem; }
+
+/* the index */
+.naves, .pocos, .accesos { list-style: none; margin: 1.25rem 0 1rem; padding: 0; }
+.naves > li { position: relative; display: grid; gap: 0.5rem 2rem; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--edge); padding: 1.25rem 0; }
+.naves > li:last-child { border-bottom: 1px solid var(--edge); }
+.naves > li:hover { background: var(--paper-hi); }
+.naves h3 { font-size: 1.65rem; margin-bottom: 0.25rem; }
+.naves h3 a::after { content: ''; position: absolute; inset: 0 -0.6rem; }
+.naves h3 a:focus-visible { outline: none; }
+.naves h3 a:focus-visible::after { outline: 3px solid var(--focus); outline-offset: -3px; }
+.naves p { margin: 0 0 0.35rem; }
+.naves .hay { font: 600 1.05rem/1.4 var(--sans); color: var(--accent); }
+.naves .foto { border: 1px solid var(--edge); }
+.pocos { display: grid; gap: 1.5rem 2rem; grid-template-columns: minmax(0, 1fr); }
+.pocos > li { border-top: 1px solid var(--edge); padding-top: 0.9rem; }
+.pocos h3 { margin-bottom: 0.2rem; }
+.pocos p { margin: 0 0 0.4rem; }
+.pocos .silueta { margin: 0.4rem 0 0.5rem; }
+.accesos { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.accesos a { display: flex; align-items: center; min-height: 3rem; padding: 0.5rem 1rem; border: 1px solid var(--edge); border-radius: 4px; background: var(--paper-hi); font: 600 1.05rem/1.3 var(--sans); }
+
+/* a ship: the bar of chapters */
+.una-nave h1 { margin-bottom: 0.35rem; }
+.una-nave [id] { scroll-margin-top: 7rem; }
+.capitulos { position: sticky; top: 0; z-index: 5; margin: 1.25rem calc(-1 * var(--gutter)) 0; padding: 0 var(--gutter); background: var(--ink); }
+.capitulos ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.capitulos a { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 2.9rem; padding: 0.2rem 0.3rem; color: var(--paper-hi); font: 600 1rem/1.15 var(--sans); text-decoration: none; overflow-wrap: anywhere; }
+.capitulos a:hover { text-decoration: underline; }
+.capitulos a[aria-current] { background: var(--paper-hi); color: var(--ink); }
+.capitulos a:focus-visible { outline-color: #fff; outline-offset: -4px; }
+/* very low screens and very large type: the bar would take the page */
+@media (max-height: 32rem) { .una-nave .capitulos { position: static; } }
+html:is([data-texto='150'], [data-texto='200']) .una-nave .capitulos { position: static; }
+html:is([data-texto='150'], [data-texto='200']) .una-nave .capitulos ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.5rem), 1fr)); }
+html:is([data-texto='150'], [data-texto='200']) .una-nave [id] { scroll-margin-top: 1rem; }
+.barcos > .capitulo { margin-top: 0; padding-top: 2.75rem; }
+.una-nave .capitulo { scroll-margin-top: 4.5rem; }
+
+/* how she was */
+.ficha-barco, .cartas, .dos, .mar, .grupos-muertes { display: grid; grid-template-columns: minmax(0, 1fr); }
+.ficha-barco { gap: 1.5rem; align-items: start; }
+.escena { margin: 0; border: 1px solid var(--edge); background: var(--paper-hi); }
+.escena figcaption { padding: 0.6rem 0.9rem; border-top: 1px solid var(--edge); }
+.escena-silueta { padding: 1rem 0.9rem; }
+.escena-3d { position: relative; overflow: hidden; background: #e9eee9; aspect-ratio: 5 / 4; }
+.escena-3d > img { width: 100%; height: 100%; object-fit: cover; }
+.en-3d .escena-3d > img { display: none; }
+.escena-3d canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+.escena-3d canvas:active { cursor: grabbing; }
+.escena-3d.sobre canvas { cursor: pointer; }
+.zoom { position: absolute; z-index: 2; right: 0.6rem; bottom: 0.6rem; display: grid; gap: 0.4rem; }
+.barcos .zoom button { width: 2.75rem; padding: 0; font-size: 1.5rem; }
+.una-nave:not(.en-3d) .zoom { display: none; }
+.controles { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.6rem 0.9rem; border-top: 1px solid var(--edge); }
+.controles p { flex: 1 0 100%; margin: 0; font: 1rem/1.45 var(--sans); min-height: 2.9em; }
+.controles p a { display: inline-block; padding: 0.35rem 0.5rem; font-weight: 600; }
+.partes { padding: 0.6rem 0.9rem 0.9rem; border-top: 1px solid var(--edge); }
+.escena-3d { scroll-margin-top: 6.5rem; }
+.partes p { margin-bottom: 0.5rem; font: 600 1.05rem/1.4 var(--sans); }
+.partes ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.partes a { display: flex; align-items: center; min-height: 2.9rem; padding: 0.4rem 0.9rem; font: 600 1.05rem/1.2 var(--sans); background: var(--paper-hi); border: 1px solid var(--edge); border-radius: 4px; }
+.partes a[aria-current] { background: var(--ink); color: var(--paper-hi); }
+.medidas { display: grid; align-items: baseline; grid-template-columns: auto minmax(0, 1fr); gap: 0.3rem 1.25rem; margin: 0 0 1rem; }
+.medidas dt, .seguro dt { font: 600 1.05rem/1.6 var(--sans); }
+.medidas dd, .seguro dd { margin: 0; }
+.seguro { margin: 0; }
+.seguro dt { margin-top: 0.6rem; }
+
+/* cards: the title and a line, the rest folded */
+.cartas { gap: 0 3rem; margin-top: 1.75rem; align-items: start; border-bottom: 1px solid var(--edge); }
+.capitulo > h2 + .cartas { margin-top: 0; }
+.carta { border-top: 1px solid var(--edge); }
+.barcos .carta > summary { position: relative; display: block; width: auto; padding: 0.85rem 2.25rem 0.85rem 0; color: var(--ink); }
+.carta > summary::-webkit-details-marker { display: none; }
+.carta > summary::after { content: ''; position: absolute; right: 0.6rem; top: 1.35rem; width: 0.6rem; height: 0.6rem; border-right: 3px solid var(--accent); border-bottom: 3px solid var(--accent); transform: rotate(45deg); }
+.carta[open] > summary::after { transform: translateY(0.3rem) rotate(225deg); }
+.carta > summary h3 { margin: 0; font-family: var(--serif); }
+.carta > summary .resumen { display: block; margin-top: 0.15rem; font: 400 1.125rem/1.5 var(--serif); }
+.carta > .cuerpo { max-width: var(--measure); scroll-margin-top: 13rem; }
+.barcos blockquote { margin: 0 0 1rem; padding: 0 0 0 1rem; border-left: 3px solid var(--valance); }
+.barcos blockquote > p { font-style: italic; font-size: 1.2rem; line-height: 1.45; margin: 0; }
+.sin { margin-top: 1.25rem; background: var(--paper-hi); border: 1px dashed var(--edge); padding: 1.1rem 1.2rem; max-width: 44rem; }
+.sin p:last-child { margin: 0; }
+.sin b { font: 600 1.15rem/1.4 var(--sans); }
+
+/* the sea */
+.mar { gap: 1.5rem; }
+.mapa { margin: 0; }
+.viaje-mapa { display: block; width: 100%; height: auto; border: 1px solid var(--edge); font: 3.5px/1 system-ui, sans-serif; }
+.viaje-mapa .agua { fill: var(--mar); }
+.viaje-mapa .lugares { fill: #f2f7f6; }
+.viaje-mapa .tierra { fill: #22282b; }
+.viaje-mapa .ruta, .viaje-mapa .navegado { fill: none; stroke: #fff; stroke-width: 0.8; }
+.con-nave .ruta { stroke-width: 0.5; stroke-dasharray: 1.2 1; }
+.viaje-mapa .navegado { stroke-width: 1.05; display: none; }
+.viaje-mapa .punto { fill: #fff; stroke: #22282b; stroke-width: 0.35; }
+.viaje-mapa .nave { display: none; }
+.viaje-mapa .nave circle { fill: #a14f33; stroke: #fff; stroke-width: 0.5; }
+.viaje-mapa .nave path { fill: #fff; }
+.con-nave .viaje-mapa .nave, .con-nave .viaje-mapa .navegado { display: inline; }
+.viaje-mapa .etiqueta rect { fill: #22282b; stroke: #fff; stroke-width: 0.35; }
+.viaje-mapa .etiqueta text { fill: #fff; font-weight: 700; }
+.viaje-mapa .etiqueta.aqui rect { fill: #a14f33; }
+.timon { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
+.timon p { flex: 1 0 100%; margin: 0; min-height: 2.7em; font: 1.05rem/1.35 var(--sans); }
+.timon p a { font-weight: 600; }
+.mapa figcaption { margin-top: 0.5rem; }
+.pasos { list-style: none; margin: 0; padding: 0; }
+.pasos > li { position: relative; padding: 0 0 1.35rem 3.4rem; max-width: 44rem; }
+.pasos > li::before { content: ''; position: absolute; left: 1.13rem; top: 0.4rem; bottom: -0.4rem; width: 2px; background: var(--valance); }
+.pasos > li:last-child::before { display: none; }
+.pasos .num { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 2.35rem; height: 2.35rem; border-radius: 50%; background: var(--ink); color: var(--paper-hi); font: 700 1.1rem/1 var(--sans); }
+.pasos [aria-current] .num, .pasos > [aria-current] > .num { background: var(--highlight); color: var(--highlight-ink); }
+.pasos .cuando { overflow-wrap: anywhere; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; column-gap: 1rem; margin: 0; font: 600 1.05rem/1.4 var(--sans); min-height: 2.35rem; }
+.pasos .cuando a { font-weight: 400; font-size: 1rem; padding: 0.55rem 0; }
+/* a link to a step leaves it where the script looks for the step being read (scripts/barcos.ts) */
+html .una-nave .pasos > li { scroll-margin-top: 26vh; }
+.pasos h3 { margin: 0.1rem 0 0.3rem; }
+.pasos p { margin-bottom: 0.6rem; }
+/* on a phone the text takes the whole width under its number */
+@media (max-width: 55.99rem) {
+  .pasos > li { padding: 0 0 1.1rem; }
+  .pasos > li::before { display: none; }
+  .pasos :is(.cuando, h3) { padding-left: 3rem; }
+}
+
+/* the people */
+.dos, .grupos-muertes { gap: 1.75rem 3rem; }
+.dos > * { min-width: 0; }
+.dos h3:not(:first-child) { margin-top: 1.5rem; }
+.barcos .lista { margin: 0 0 1rem; padding-left: 1.25rem; }
+.barcos .lista li { margin: 0.3rem 0; overflow-wrap: anywhere; }
+.gente { list-style: none; margin: 0 0 0.5rem; padding: 0; max-width: 46rem; }
+.gente li { border-top: 1px solid var(--rule); padding: 0.9rem 0; }
+.gente p { margin: 0; }
+.gente details { padding: 0; }
+.gente .quien { font-size: 1.3rem; font-weight: 600; line-height: 1.3; }
+.gente .edad { font: 1.05rem/1.45 var(--sans); color: var(--ink-soft); margin-bottom: 0.35rem; }
+.barcos .buscar { margin-bottom: 1rem; }
+.barcos .buscar label { display: block; font: 600 1.15rem/1.3 var(--sans); margin-bottom: 0.4rem; }
+.barcos .buscar input { width: 100%; min-height: 3.25rem; font: 1.25rem/1.2 var(--sans); color: var(--ink); background: var(--paper-hi); border: 2px solid var(--edge); border-radius: 4px; padding: 0.4rem 0.9rem; }
+.barcos .buscar input:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; border-color: var(--ink); }
+.barcos .buscar span { display: block; min-height: 1.6em; margin-top: 0.4rem; font: 1.05rem/1.5 var(--sans); }
+.apellidos details { border-top: 1px solid var(--rule); }
+.apellidos details[open] { padding-bottom: 0; }
+.apellidos details > summary { width: auto; font-size: 1.15rem; color: var(--ink); }
+.apellidos summary span { font-weight: 400; color: var(--ink-soft); }
+.apellidos details > ul { margin: 0 0 0.75rem; padding-left: 1.5rem; }
+.barcos .apellidos li { margin: 0.25rem 0; }
+.barcos .apellidos .grupos { list-style: none; margin: 0 0 1rem; padding: 0; }
+.barcos .grupos li { border-top: 1px solid var(--rule); margin: 0; padding: 0.55rem 0; }
+.barcos .apellidos { margin-bottom: 1.25rem; }
+.barcos [data-hallada] { background: color-mix(in srgb, var(--highlight) 16%, transparent); box-shadow: -4px 0 0 var(--highlight); }
+.otras-naves { margin-top: 3rem; border-top: 1px solid var(--edge); padding-top: 1rem; }
+.otras-naves ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; }
+.otras-naves a { display: inline-flex; align-items: center; min-height: 2.9rem; font: 600 1.05rem/1.3 var(--sans); }
+
+@media (min-width: 56rem) {
+  .barcos h1 { font-size: 2.9rem; }
+  .barcos h2 { font-size: 2.2rem; }
+  .una-nave [id] { scroll-margin-top: 5rem; }
+  .capitulos { margin-inline: 0; padding: 0 0.5rem; }
+  .capitulos ul { grid-template-columns: repeat(6, auto); }
+  .capitulos a { min-height: 3.25rem; }
+  .barcos > .capitulo { padding-top: 3.5rem; }
+  .una-nave .capitulo { scroll-margin-top: 2.5rem; }
+  .carta > .cuerpo { scroll-margin-top: 11rem; }
+  .ficha-barco { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+  .cartas, .dos, .grupos-muertes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grupos-muertes > :last-child:not(:first-child) { grid-column: 2; grid-row: 1 / span 2; }
+  .mar { grid-template-columns: 24rem minmax(0, 1fr); gap: 3rem; align-items: start; }
+  /* one width for every silhouette, so the scale is the same */
+  .naves > li { grid-template-columns: minmax(0, 1fr) calc((100% - 4rem) / 3); align-items: center; }
+  .pocos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* the map beside the list, except on a low screen and with very large type, which cannot hold it. scripts/barcos.ts reads `sticky` from here */
+@media (min-width: 56rem) and (min-height: 32.01rem) {
+  html:not([data-texto='200']) .mapa { position: sticky; top: 4.25rem; }
+  html:not([data-texto='200']) .viaje-mapa { width: auto; max-width: 100%; max-height: calc(100vh - 17.5rem); }
+  html:not([data-texto='200']) .pasos .cuando a { display: none; }
+}
+/* very large type: one column, and a narrower map before that */
+@media (min-width: 56rem) { html[data-texto='150'] .mar { grid-template-columns: 35% minmax(0, 1fr); } }
+html[data-texto='200'] :is(.mar, .medidas, .ficha-barco, .cartas, .dos, .grupos-muertes, .naves > li, .pocos) { grid-template-columns: minmax(0, 1fr); }
+html[data-texto='200'] .grupos-muertes > :last-child:not(:first-child) { grid-area: auto; }
+html[data-texto='200'] .barcos .zoom button { width: 44px; min-height: 44px; font-size: 1.5rem; }
+html[data-texto='200'] .viaje-mapa { max-width: 36rem; }
+/* forced colours drop the backgrounds that say «you are here» */
+@media (forced-colors: active) {
+  .una-nave a[aria-current], .barcos button[aria-pressed='true'] { outline: 3px solid Highlight; outline-offset: -3px; }
+  .pasos > [aria-current] > .num { outline: 3px solid Highlight; }
+}

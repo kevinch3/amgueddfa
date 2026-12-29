@@ -9,7 +9,8 @@ import epocasRaw from '../data/prensa-epocas.json';
  * A source's `url` is a page elsewhere (https://…) or one of the museum's own ("recortes/1902-03-07/", given to url()). */
 export type Nota = { id: string; fuentes: { titulo: string; fecha: string; url: string }[] };
 export type Epoca = { desde: string; hasta: string | null; dudoso?: boolean; nota?: Nota };
-export type Hito = { ano: number; id: string; nota?: Nota };
+/** `url`: the museum's page about it, linked from the mark. */
+export type Hito = { ano: number; id: string; url?: string; nota?: Nota };
 type Titulo = { epocas: Epoca[]; hitos: Hito[] };
 const DATOS = epocasRaw as unknown as { desde: number; hitos: Hito[]; titulos: Record<string, Titulo> };
 
@@ -17,7 +18,7 @@ export const DESDE = DATOS.desde;
 export const HITOS = DATOS.hitos;
 export const epocasDe = (id: string): Titulo => DATOS.titulos[id] ?? { epocas: [], hitos: [] };
 export const TITULOS_CON_EPOCAS = Object.keys(DATOS.titulos);
-/** The notes of the marks on every paper's line: under the front page's strip. */
+/** The notes of the marks on every paper's line: under the front page's strip, and nowhere else. */
 export const NOTAS_GENERALES: Nota[] = HITOS.flatMap((h) => (h.nota ? [h.nota] : []));
 
 /** Consecutive years joined: [1946,1947,1969] → [[1946,1947],[1969,1969]]. */
@@ -72,8 +73,8 @@ export function linea(numeros: string[], { epocas, hitos }: Titulo, hoy: number,
     unidad, desde, hasta, columnas, barras,
     bandas: epocas.map((e) => ({ col: col(e.desde), fin: e.hasta ? col(e.hasta, true) : columnas, dudoso: e.dudoso === true })),
     marcas,
-    // a mark's note goes wherever the mark is drawn
-    notas: [...epocas.flatMap((e) => (e.nota ? [e.nota] : [])), ...dibujados.flatMap((h) => (h.nota ? [h.nota] : []))],
+    // the marks of the paper itself: a mark on every line has its note on the front page only
+    notas: [...epocas.flatMap((e) => (e.nota ? [e.nota] : [])), ...hitos.flatMap((h) => (h.nota ? [h.nota] : []))],
     hitos: dibujados.map((h) => ({ ...h, col: (h.ano - desde) * porAno + 1 })),
   };
 }

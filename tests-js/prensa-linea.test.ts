@@ -32,11 +32,13 @@ describe('press timeline', () => {
     expect(l.notas).toEqual([nota]);
   });
 
-  it("a mark's note goes under every line the mark is drawn on", () => {
+  it("a mark of every line keeps its note for the front page; a paper's own mark has it under its line", () => {
     const nota = { id: 'p', fuentes: [{ titulo: 'T', fecha: '1902-03-07', url: 'recortes/1902-03-07/' }] };
-    const general = [{ ano: 1902, id: 'p', nota }];
-    expect(linea(['1901-01-01', '1903-01-01'], { epocas: [], hitos: [] }, 2026, general)!.notas).toEqual([nota]);
-    expect(linea(['1946-01-01'], { epocas: [], hitos: [] }, 2026, general)!.notas).toEqual([]); // the mark is not on this line
+    const marca = [{ ano: 1902, id: 'p', url: 'p/', nota }];
+    const l = linea(['1901-01-01', '1903-01-01'], { epocas: [], hitos: [] }, 2026, marca)!;
+    expect(l.notas).toEqual([]);
+    expect(l.hitos[0].url).toBe('p/'); // the mark still leads to its page
+    expect(linea(['1901-01-01', '1903-01-01'], { epocas: [], hitos: marca }, 2026, [])!.notas).toEqual([nota]);
   });
 
   it('only the fullest bar of a run carries its number, and one issue still shows', () => {
@@ -55,7 +57,7 @@ describe('press timeline', () => {
       // a page elsewhere, or one of the museum's own, given to url()
       for (const f of n.fuentes) { expect(f.titulo).toBeTruthy(); expect(f.fecha).toMatch(/^\d{4}(-\d\d-\d\d)?$/); expect(f.url).toMatch(/^(https:\/\/|[a-z0-9-]+\/[\w-]+\/$)/); }
     };
-    for (const h of HITOS) { expect(textos[h.id], h.id).toBeTruthy(); if (h.nota) nota(h.nota, h.id); }
+    for (const h of HITOS) { expect(textos[h.id], h.id).toBeTruthy(); if (h.url) expect(h.url, h.id).toMatch(/^[a-z0-9-]+\/$/); if (h.nota) nota(h.nota, h.id); }
     for (const id of TITULOS_CON_EPOCAS) {
       expect(COLECCIONES.find((c) => c.id === id)?.grupo, id).toBe('prensa');
       const { epocas, hitos } = epocasDe(id);

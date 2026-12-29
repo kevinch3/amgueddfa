@@ -11,7 +11,7 @@ import { absUrl, breadcrumbJsonLd, ldGraph } from '../../lib/seo';
 /** Letters of one person shown before «Ver las N cartas». */
 const PRIMERAS = 6;
 /** Each person's colour, on the strip and over their letters: a help, never the only sign (every sheet says its name). */
-const COLORES: Record<string, string> = { 'w-hugh-williams': 'var(--highlight)', 'john-jones': 'var(--accent)', 'gutyn-ebrill': 'var(--gold)', 't-g-prichard': 'var(--valance)', sallwg: '#6b2f5c' };
+const COLORES: Record<string, string> = { 'w-hugh-williams': 'var(--highlight)', 'john-jones': 'var(--accent)', 'gutyn-ebrill': 'var(--gold)', 't-g-prichard': 'var(--valance)', sallwg: '#6b2f5c', 'lewis-davies': '#2f6b4f', 'r-j-berwyn': '#8a5a1e', 'edward-owen': '#2f4f7a' };
 const color = (id: string) => `--c:${COLORES[id] ?? '#8c7fa3'}`;
 
 const gente = personas().map((p) => ({ ...p, titulo: p.nombre ?? t('cartas.de_paso'), bio: t(`cartas.personas.${p.id}`), leibles: p.lista.filter(leible).length }));

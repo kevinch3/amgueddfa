@@ -1,5 +1,5 @@
 {
-  "_": "When each paper came out and what to mark on the press timelines (src/lib/prensa-linea.ts). The bars come from the catalog by themselves; only this is kept by hand. Dates are YYYY or YYYY-MM; `hasta: null` is today. `dudoso`: not known whether it came out then. `nota`: a text under the line, with its sources (in a `dudoso` period, why it is in doubt; on a mark, what it stands for, shown wherever the mark is drawn). A source's `url` is https://… or a page of the museum (\"recortes/1902-03-07/\"). Texts: prensa.linea.hitos and prensa.linea.notas in src/i18n.",
+  "_": "When each paper came out and what to mark on the press timelines (src/lib/prensa-linea.ts). The bars come from the catalog by themselves; only this is kept by hand. Dates are YYYY or YYYY-MM; `hasta: null` is today. `dudoso`: not known whether it came out then. `nota`: a text under the line, with its sources (in a `dudoso` period, why it is in doubt; on a mark, what it stands for, shown wherever the mark is drawn). A source's `fecha` is YYYY-MM-DD, or YYYY for a book; its `url` is https://… or a page of the museum (\"recortes/1902-03-07/\"). Texts: prensa.linea.hitos and prensa.linea.notas in src/i18n.",
   "desde": 1865,
   "hitos": [
     { "ano": 1865, "id": "desembarco" },
@@ -12,8 +12,11 @@
           { "titulo": "Evening Express", "fecha": "1902-03-07", "url": "recortes/1902-03-07/" },
           { "titulo": "Gwalia", "fecha": "1902-03-25", "url": "recortes/1902-03-25/" },
           { "titulo": "Caras y Caretas", "fecha": "1902-08-09", "url": "recortes/1902-08-09/" },
+          { "titulo": "Hans Steffen, Viajes, II (S. E. Caviglia)", "fecha": "2024", "url": "https://www.slideshare.net/slideshow/30deabrilplebiscito1902240420104511pdf/267507964" },
+          { "titulo": "Laudo arbitral", "fecha": "1902-11-20", "url": "https://www.dipublico.org/3767/" },
           { "titulo": "Caras y Caretas", "fecha": "1902-11-29", "url": "recortes/1902-11-29/" },
-          { "titulo": "Weekly Mail", "fecha": "1903-12-19", "url": "recortes/1903-12-19/" }
+          { "titulo": "Weekly Mail", "fecha": "1903-12-19", "url": "recortes/1903-12-19/" },
+          { "titulo": "T. H. Holdich, The Countries of the King's Award", "fecha": "1904", "url": "https://archive.org/details/countrieskingsa00holdgoog" }
         ]
       }
     },

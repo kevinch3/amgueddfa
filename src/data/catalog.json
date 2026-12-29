@@ -69279,6 +69279,45 @@
    "cabecera": "Baner ac Amserau Cymru"
   },
   {
+   "id": "805e857e9b18",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1861,
+    "inferred": false,
+    "undated": false,
+    "month": 6,
+    "day": 19
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1861-06-19",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1861/1861-06-19_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4258697/4258703/15/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 6 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1861) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "805e857e9b18/thumb.webp",
+   "page_paths": [
+    "805e857e9b18/p01.webp"
+   ],
+   "page_size": [
+    629,
+    1162
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1861-06-19",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
    "id": "da2c159f2450",
    "coleccion": "recortes",
    "fecha": {
@@ -71580,6 +71619,45 @@
    "cabecera": "Baner ac Amserau Cymru"
   },
   {
+   "id": "ce5bb80ab0b5",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1866,
+    "inferred": false,
+    "undated": false,
+    "month": 3,
+    "day": 3
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1866-03-03 (2)",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1866/1866-03-03-2_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4263186/4263193/45/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 7 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1866) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "ce5bb80ab0b5/thumb.webp",
+   "page_paths": [
+    "ce5bb80ab0b5/p01.webp"
+   ],
+   "page_size": [
+    639,
+    787
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1866-03-03-2",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
    "id": "03fc77982668",
    "coleccion": "recortes",
    "fecha": {
@@ -71889,6 +71967,45 @@
    "text_excerpt": null,
    "table": null,
    "numero": "1866-03-24",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
+   "id": "0ad43cab9e3c",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1866,
+    "inferred": false,
+    "undated": false,
+    "month": 3,
+    "day": 24
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1866-03-24 (2)",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1866/1866-03-24-2_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4263264/4263271/49/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-29",
+   "note_public": "Página 7 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. La imagen junta dos partes de la misma página: primero, el final de la carta de «Chwareu Teg» cuyo comienzo está en el recorte 1866-03-24, y después la carta de «Amicus». Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1866) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "0ad43cab9e3c/thumb.webp",
+   "page_paths": [
+    "0ad43cab9e3c/p01.webp"
+   ],
+   "page_size": [
+    471,
+    2073
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1866-03-24-2",
    "cabecera": "Baner ac Amserau Cymru"
   },
   {
@@ -79229,6 +79346,45 @@
    "cabecera": "Baner ac Amserau Cymru"
   },
   {
+   "id": "3fb40a72a3be",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1878,
+    "inferred": false,
+    "undated": false,
+    "month": 11,
+    "day": 27
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1878-11-27 (2)",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1878/1878-11-27-2_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4272315/4272321/18/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 6 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. La imagen junta las tres columnas de la carta; lo que la precede en la página, de Michael D. Jones, está en el recorte 1878-11-27. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1878) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "3fb40a72a3be/thumb.webp",
+   "page_paths": [
+    "3fb40a72a3be/p01.webp"
+   ],
+   "page_size": [
+    465,
+    4993
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1878-11-27-2",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
    "id": "cea126117143",
    "coleccion": "recortes",
    "fecha": {
@@ -79656,6 +79812,45 @@
    "text_excerpt": null,
    "table": null,
    "numero": "1881-02-26",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
+   "id": "6d4a647893aa",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1881,
+    "inferred": false,
+    "undated": false,
+    "month": 3,
+    "day": 2
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1881-03-02",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1881/1881-03-02_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4296294/4296301/33/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 7 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. La imagen junta las dos partes de la columna; lo que la precede en la página repite la carta del recorte 1881-02-26. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1881) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "6d4a647893aa/thumb.webp",
+   "page_paths": [
+    "6d4a647893aa/p01.webp"
+   ],
+   "page_size": [
+    470,
+    1261
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1881-03-02",
    "cabecera": "Baner ac Amserau Cymru"
   },
   {
@@ -85664,6 +85859,45 @@
    "cabecera": "Baner ac Amserau Cymru"
   },
   {
+   "id": "33d0372ebe80",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1900,
+    "inferred": false,
+    "undated": false,
+    "month": 9,
+    "day": 12
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1900-09-12 (2)",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1900/1900-09-12-2_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4289261/4289275/147/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-27",
+   "note_public": "Página 14 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. La imagen junta las tres columnas de la carta; el aviso que la precede en la página está en el recorte 1900-09-12. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1900) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "33d0372ebe80/thumb.webp",
+   "page_paths": [
+    "33d0372ebe80/p01.webp"
+   ],
+   "page_size": [
+    465,
+    6967
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1900-09-12-2",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
    "id": "10b3cc76a8ab",
    "coleccion": "recortes",
    "fecha": {
@@ -85899,6 +86133,45 @@
    "cabecera": "Yr Herald Cymraeg"
   },
   {
+   "id": "57de83d4793d",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1901,
+    "inferred": false,
+    "undated": false,
+    "month": 3,
+    "day": 27
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1901-03-27",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1901/1901-03-27_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3837084/3837096/94/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-27",
+   "note_public": "Página 12 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1901) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "57de83d4793d/thumb.webp",
+   "page_paths": [
+    "57de83d4793d/p01.webp"
+   ],
+   "page_size": [
+    889,
+    3242
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1901-03-27",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
    "id": "807a41ffb16e",
    "coleccion": "recortes",
    "fecha": {
@@ -86092,6 +86365,45 @@
    "table": null,
    "numero": "1901-09-14",
    "cabecera": "Caras y Caretas"
+  },
+  {
+   "id": "270a42ab783e",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1901,
+    "inferred": false,
+    "undated": false,
+    "month": 10,
+    "day": 8
+   },
+   "tipo": "prensa",
+   "title": "Yr Herald Cymraeg 1901-10-08",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1901/1901-10-08_herald/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3458052/3458059/114/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 7 de «Yr Herald Cymraeg», el semanario galés de Caernarfon. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Yr Herald Cymraeg (1901) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "270a42ab783e/thumb.webp",
+   "page_paths": [
+    "270a42ab783e/p01.webp"
+   ],
+   "page_size": [
+    911,
+    503
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1901-10-08",
+   "cabecera": "Yr Herald Cymraeg"
   },
   {
    "id": "254cb50e93f5",
@@ -88050,6 +88362,45 @@
    "cabecera": "Yr Herald Cymraeg"
   },
   {
+   "id": "619d91d67dd6",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1904,
+    "inferred": false,
+    "undated": false,
+    "month": 4,
+    "day": 13
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1904-04-13",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1904/1904-04-13_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3841217/3841228/72/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-27",
+   "note_public": "Página 11 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. La carta sigue con «Marwolaethau y Wladfa» (muertes en la colonia), que no está en esta imagen. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1904) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "619d91d67dd6/thumb.webp",
+   "page_paths": [
+    "619d91d67dd6/p01.webp"
+   ],
+   "page_size": [
+    887,
+    2254
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1904-04-13",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
    "id": "ca1034ba66a9",
    "coleccion": "recortes",
    "fecha": {
@@ -88281,6 +88632,45 @@
    "text_excerpt": null,
    "table": null,
    "numero": "1905-01-03",
+   "cabecera": "Yr Herald Cymraeg"
+  },
+  {
+   "id": "007712312f88",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1905,
+    "inferred": false,
+    "undated": false,
+    "month": 2,
+    "day": 14
+   },
+   "tipo": "prensa",
+   "title": "Yr Herald Cymraeg 1905-02-14",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1905/1905-02-14_herald/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3458655/3458660/78/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 5 de «Yr Herald Cymraeg», el semanario galés de Caernarfon. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Yr Herald Cymraeg (1905) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "007712312f88/thumb.webp",
+   "page_paths": [
+    "007712312f88/p01.webp"
+   ],
+   "page_size": [
+    921,
+    248
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1905-02-14",
    "cabecera": "Yr Herald Cymraeg"
   },
   {
@@ -88632,6 +89022,45 @@
    "text_excerpt": null,
    "table": null,
    "numero": "1906-04-24",
+   "cabecera": "Yr Herald Cymraeg"
+  },
+  {
+   "id": "2ed5b0de992e",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1906,
+    "inferred": false,
+    "undated": false,
+    "month": 5,
+    "day": 1
+   },
+   "tipo": "prensa",
+   "title": "Yr Herald Cymraeg 1906-05-01",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1906/1906-05-01_herald/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3459165/3459170/62/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 5 de «Yr Herald Cymraeg», el semanario galés de Caernarfon. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Yr Herald Cymraeg (1906) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "2ed5b0de992e/thumb.webp",
+   "page_paths": [
+    "2ed5b0de992e/p01.webp"
+   ],
+   "page_size": [
+    972,
+    614
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1906-05-01",
    "cabecera": "Yr Herald Cymraeg"
   },
   {

@@ -85547,6 +85547,84 @@
    "cabecera": "Caras y Caretas"
   },
   {
+   "id": "74735f4fb1fc",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1902,
+    "inferred": false,
+    "undated": false,
+    "month": 1,
+    "day": 11
+   },
+   "tipo": "prensa",
+   "title": "Caras y Caretas 1902-01-11",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1902/1902-01-11_caras_y_caretas/p01.png",
+   "alt_paths": [],
+   "source_url": "https://archive.org/details/Caras_y_Caretas_Buenos_Aires_1902-01-11_N_171/page/n35/mode/1up",
+   "source_label": "archive.org",
+   "retrieved": "2026-12-29",
+   "note_public": "«Caras y Caretas», semanario ilustrado de Buenos Aires, n.º 171, p. 36. El texto es la lectura automática del Internet Archive, corregida por un programa; nadie la revisó todavía. Imágenes de la Biblioteca Nacional de España (Hemeroteca Digital); la revista entera se ve en el Internet Archive.",
+   "rights": "Caras y Caretas (Buenos Aires), 11 de enero de 1902, p. 36 · derechos desconocidos; digitalización © Biblioteca Nacional de España (Hemeroteca Digital), vía Internet Archive, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "74735f4fb1fc/thumb.webp",
+   "page_paths": [
+    "74735f4fb1fc/p01.webp"
+   ],
+   "page_size": [
+    1967,
+    977
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1902-01-11",
+   "cabecera": "Caras y Caretas"
+  },
+  {
+   "id": "cf6cfa7cdaa4",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1902,
+    "inferred": false,
+    "undated": false,
+    "month": 1,
+    "day": 18
+   },
+   "tipo": "prensa",
+   "title": "Caras y Caretas 1902-01-18",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1902/1902-01-18_caras_y_caretas/p01.png",
+   "alt_paths": [],
+   "source_url": "https://archive.org/details/Caras_y_Caretas_Buenos_Aires_1902-01-18_N_172/page/n20/mode/1up",
+   "source_label": "archive.org",
+   "retrieved": "2026-12-29",
+   "note_public": "«Caras y Caretas», semanario ilustrado de Buenos Aires, n.º 172, p. 21. El texto es la lectura automática del Internet Archive, corregida por un programa; nadie la revisó todavía. Imágenes de la Biblioteca Nacional de España (Hemeroteca Digital); la revista entera se ve en el Internet Archive.",
+   "rights": "Caras y Caretas (Buenos Aires), 18 de enero de 1902, p. 21 · derechos desconocidos; digitalización © Biblioteca Nacional de España (Hemeroteca Digital), vía Internet Archive, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "cf6cfa7cdaa4/thumb.webp",
+   "page_paths": [
+    "cf6cfa7cdaa4/p01.webp"
+   ],
+   "page_size": [
+    1984,
+    864
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1902-01-18",
+   "cabecera": "Caras y Caretas"
+  },
+  {
    "id": "22b1b757e3f2",
    "coleccion": "recortes",
    "fecha": {
@@ -85583,6 +85661,45 @@
    "text_excerpt": null,
    "table": null,
    "numero": "1902-03-01",
+   "cabecera": "Caras y Caretas"
+  },
+  {
+   "id": "6319c7edbf83",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1902,
+    "inferred": false,
+    "undated": false,
+    "month": 3,
+    "day": 1
+   },
+   "tipo": "prensa",
+   "title": "Caras y Caretas 1902-03-01 (2)",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1902/1902-03-01-2_caras_y_caretas/p01.png",
+   "alt_paths": [],
+   "source_url": "https://archive.org/details/Caras_y_Caretas_Buenos_Aires_1902-03-01_N_178/page/n20/mode/1up",
+   "source_label": "archive.org",
+   "retrieved": "2026-12-29",
+   "note_public": "«Caras y Caretas», semanario ilustrado de Buenos Aires, n.º 178, p. 21. El texto es la lectura automática del Internet Archive, corregida por un programa; nadie la revisó todavía. Imágenes de la Biblioteca Nacional de España (Hemeroteca Digital); la revista entera se ve en el Internet Archive.",
+   "rights": "Caras y Caretas (Buenos Aires), 1 de marzo de 1902, p. 21 · derechos desconocidos; digitalización © Biblioteca Nacional de España (Hemeroteca Digital), vía Internet Archive, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "6319c7edbf83/thumb.webp",
+   "page_paths": [
+    "6319c7edbf83/p01.webp"
+   ],
+   "page_size": [
+    1307,
+    2000
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1902-03-01-2",
    "cabecera": "Caras y Caretas"
   },
   {
@@ -85625,6 +85742,87 @@
    "cabecera": "Caras y Caretas"
   },
   {
+   "id": "8d8b65fb8aa4",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1902,
+    "inferred": false,
+    "undated": false,
+    "month": 4,
+    "day": 19
+   },
+   "tipo": "prensa",
+   "title": "Caras y Caretas 1902-04-19",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1902/1902-04-19_caras_y_caretas/p01.png",
+   "alt_paths": [],
+   "source_url": "https://archive.org/details/Caras_y_Caretas_Buenos_Aires_1902-04-19_N_185/page/n28/mode/1up",
+   "source_label": "archive.org",
+   "retrieved": "2026-12-29",
+   "note_public": "«Caras y Caretas», semanario ilustrado de Buenos Aires, n.º 185, p. 29. El texto es la lectura automática del Internet Archive, corregida por un programa; nadie la revisó todavía. Imágenes de la Biblioteca Nacional de España (Hemeroteca Digital); la revista entera se ve en el Internet Archive.",
+   "rights": "Caras y Caretas (Buenos Aires), 19 de abril de 1902, p. 29 · derechos desconocidos; digitalización © Biblioteca Nacional de España (Hemeroteca Digital), vía Internet Archive, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "8d8b65fb8aa4/thumb.webp",
+   "page_paths": [
+    "8d8b65fb8aa4/p01.webp"
+   ],
+   "page_size": [
+    1268,
+    2000
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1902-04-19",
+   "cabecera": "Caras y Caretas"
+  },
+  {
+   "id": "45c3ac1e09b1",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1902,
+    "inferred": false,
+    "undated": false,
+    "month": 5,
+    "day": 10
+   },
+   "tipo": "prensa",
+   "title": "Caras y Caretas 1902-05-10",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1902/1902-05-10_caras_y_caretas/p01.png",
+   "alt_paths": [],
+   "source_url": "https://archive.org/details/Caras_y_Caretas_Buenos_Aires_1902-05-10_N_188/page/n29/mode/1up",
+   "source_label": "archive.org",
+   "retrieved": "2026-12-29",
+   "note_public": "«Caras y Caretas», semanario ilustrado de Buenos Aires, n.º 188, pp. 30-33. El texto es la lectura automática del Internet Archive, corregida por un programa; nadie la revisó todavía. Imágenes de la Biblioteca Nacional de España (Hemeroteca Digital); la revista entera se ve en el Internet Archive.",
+   "rights": "Caras y Caretas (Buenos Aires), 10 de mayo de 1902, pp. 30-33 · derechos desconocidos; digitalización © Biblioteca Nacional de España (Hemeroteca Digital), vía Internet Archive, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 4,
+   "thumb": "45c3ac1e09b1/thumb.webp",
+   "page_paths": [
+    "45c3ac1e09b1/p01.webp",
+    "45c3ac1e09b1/p02.webp",
+    "45c3ac1e09b1/p03.webp",
+    "45c3ac1e09b1/p04.webp"
+   ],
+   "page_size": [
+    2000,
+    1490
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1902-05-10",
+   "cabecera": "Caras y Caretas"
+  },
+  {
    "id": "dba80ca40de2",
    "coleccion": "recortes",
    "fecha": {
@@ -85661,6 +85859,203 @@
    "text_excerpt": null,
    "table": null,
    "numero": "1902-07-05",
+   "cabecera": "Caras y Caretas"
+  },
+  {
+   "id": "36bc9743c461",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1902,
+    "inferred": false,
+    "undated": false,
+    "month": 8,
+    "day": 9
+   },
+   "tipo": "prensa",
+   "title": "Caras y Caretas 1902-08-09",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1902/1902-08-09_caras_y_caretas/p01.png",
+   "alt_paths": [],
+   "source_url": "https://archive.org/details/Caras_y_Caretas_Buenos_Aires_1902-08-09_N_201/page/n42/mode/1up",
+   "source_label": "archive.org",
+   "retrieved": "2026-12-29",
+   "note_public": "«Caras y Caretas», semanario ilustrado de Buenos Aires, n.º 201, pp. 43-44. El texto es la lectura automática del Internet Archive, corregida por un programa; nadie la revisó todavía. Imágenes de la Biblioteca Nacional de España (Hemeroteca Digital); la revista entera se ve en el Internet Archive.",
+   "rights": "Caras y Caretas (Buenos Aires), 9 de agosto de 1902, pp. 43-44 · derechos desconocidos; digitalización © Biblioteca Nacional de España (Hemeroteca Digital), vía Internet Archive, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 2,
+   "thumb": "36bc9743c461/thumb.webp",
+   "page_paths": [
+    "36bc9743c461/p01.webp",
+    "36bc9743c461/p02.webp"
+   ],
+   "page_size": [
+    1308,
+    2000
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1902-08-09",
+   "cabecera": "Caras y Caretas"
+  },
+  {
+   "id": "92ec5e5a0967",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1902,
+    "inferred": false,
+    "undated": false,
+    "month": 11,
+    "day": 29
+   },
+   "tipo": "prensa",
+   "title": "Caras y Caretas 1902-11-29",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1902/1902-11-29_caras_y_caretas/p01.png",
+   "alt_paths": [],
+   "source_url": "https://archive.org/details/Caras_y_Caretas_Buenos_Aires_1902-11-29_N_217/page/n33/mode/1up",
+   "source_label": "archive.org",
+   "retrieved": "2026-12-29",
+   "note_public": "«Caras y Caretas», semanario ilustrado de Buenos Aires, n.º 217, p. 34. El texto es la lectura automática del Internet Archive, corregida por un programa; nadie la revisó todavía. Imágenes de la Biblioteca Nacional de España (Hemeroteca Digital); la revista entera se ve en el Internet Archive.",
+   "rights": "Caras y Caretas (Buenos Aires), 29 de noviembre de 1902, p. 34 · derechos desconocidos; digitalización © Biblioteca Nacional de España (Hemeroteca Digital), vía Internet Archive, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "92ec5e5a0967/thumb.webp",
+   "page_paths": [
+    "92ec5e5a0967/p01.webp"
+   ],
+   "page_size": [
+    2000,
+    1505
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1902-11-29",
+   "cabecera": "Caras y Caretas"
+  },
+  {
+   "id": "e61ba2deb9be",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1902,
+    "inferred": false,
+    "undated": false,
+    "month": 12,
+    "day": 6
+   },
+   "tipo": "prensa",
+   "title": "Caras y Caretas 1902-12-06",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1902/1902-12-06_caras_y_caretas/p01.png",
+   "alt_paths": [],
+   "source_url": "https://archive.org/details/Caras_y_Caretas_Buenos_Aires_1902-12-06_N_218/page/n0/mode/1up",
+   "source_label": "archive.org",
+   "retrieved": "2026-12-29",
+   "note_public": "«Caras y Caretas», semanario ilustrado de Buenos Aires, n.º 218, p. 1. El texto es la lectura automática del Internet Archive, corregida por un programa; nadie la revisó todavía. Imágenes de la Biblioteca Nacional de España (Hemeroteca Digital); la revista entera se ve en el Internet Archive.",
+   "rights": "Caras y Caretas (Buenos Aires), 6 de diciembre de 1902, p. 1 · derechos desconocidos; digitalización © Biblioteca Nacional de España (Hemeroteca Digital), vía Internet Archive, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "e61ba2deb9be/thumb.webp",
+   "page_paths": [
+    "e61ba2deb9be/p01.webp"
+   ],
+   "page_size": [
+    1335,
+    2000
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1902-12-06",
+   "cabecera": "Caras y Caretas"
+  },
+  {
+   "id": "0437547e8add",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1903,
+    "inferred": false,
+    "undated": false,
+    "month": 1,
+    "day": 3
+   },
+   "tipo": "prensa",
+   "title": "Caras y Caretas 1903-01-03",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1903/1903-01-03_caras_y_caretas/p01.png",
+   "alt_paths": [],
+   "source_url": "https://archive.org/details/Caras_y_Caretas_Buenos_Aires_1903-01-03_N_222/page/n40/mode/1up",
+   "source_label": "archive.org",
+   "retrieved": "2026-12-29",
+   "note_public": "«Caras y Caretas», semanario ilustrado de Buenos Aires, n.º 222, pp. 41-42. El texto es la lectura automática del Internet Archive, corregida por un programa; nadie la revisó todavía. Imágenes de la Biblioteca Nacional de España (Hemeroteca Digital); la revista entera se ve en el Internet Archive.",
+   "rights": "Caras y Caretas (Buenos Aires), 3 de enero de 1903, pp. 41-42 · derechos desconocidos; digitalización © Biblioteca Nacional de España (Hemeroteca Digital), vía Internet Archive, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 2,
+   "thumb": "0437547e8add/thumb.webp",
+   "page_paths": [
+    "0437547e8add/p01.webp",
+    "0437547e8add/p02.webp"
+   ],
+   "page_size": [
+    1327,
+    2000
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1903-01-03",
+   "cabecera": "Caras y Caretas"
+  },
+  {
+   "id": "416c7da23de9",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1903,
+    "inferred": false,
+    "undated": false,
+    "month": 1,
+    "day": 17
+   },
+   "tipo": "prensa",
+   "title": "Caras y Caretas 1903-01-17",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1903/1903-01-17_caras_y_caretas/p01.png",
+   "alt_paths": [],
+   "source_url": "https://archive.org/details/Caras_y_Caretas_Buenos_Aires_1903-01-17_N_224/page/n47/mode/1up",
+   "source_label": "archive.org",
+   "retrieved": "2026-12-29",
+   "note_public": "«Caras y Caretas», semanario ilustrado de Buenos Aires, n.º 224, p. 48. El texto es la lectura automática del Internet Archive, corregida por un programa; nadie la revisó todavía. Imágenes de la Biblioteca Nacional de España (Hemeroteca Digital); la revista entera se ve en el Internet Archive.",
+   "rights": "Caras y Caretas (Buenos Aires), 17 de enero de 1903, p. 48 · derechos desconocidos; digitalización © Biblioteca Nacional de España (Hemeroteca Digital), vía Internet Archive, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "416c7da23de9/thumb.webp",
+   "page_paths": [
+    "416c7da23de9/p01.webp"
+   ],
+   "page_size": [
+    1923,
+    1058
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1903-01-17",
    "cabecera": "Caras y Caretas"
   },
   {

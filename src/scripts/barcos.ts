@@ -2,7 +2,7 @@
  * The page of a ship: folded texts that open for a link, the bar of chapters, the voyage (the ship sails to the step
  * being read) and the 3D view, loaded only when the ship has a model. Without it every text and the numbered map are there.
  */
-import { enCamino, tramo } from '../lib/barcos/navegar';
+import { enCamino, pasoLeido, tramo } from '../lib/barcos/navegar';
 
 const raiz = document.querySelector<HTMLElement>('[data-barco]');
 const todos = <T extends Element>(sel: string, en: ParentNode = document) => [...en.querySelectorAll<T>(sel)];
@@ -30,17 +30,20 @@ function capitulos(barra: HTMLElement) {
 }
 
 /**
- * The voyage. The ship goes to a step when it is read or touched, or with the buttons under the map. On a phone the map is
- * not beside the list: the ship waits, and sails to the last step read when the map comes back into view.
+ * The voyage. The ship goes to a step when it is read, touched or named by the address, or with the buttons under the map. On a
+ * phone the map is not beside the list: the ship waits, and sails to the furthest step read when the map comes back into view
+ * (`pasoLeido`).
  */
 function viaje(seccion: HTMLElement) {
   const mapa = seccion.querySelector<SVGSVGElement>('[data-pasos]')!, figura = mapa.closest('figure')!, pasos = todos<HTMLElement>('[data-paso]', seccion);
   const ruta = mapa.querySelector<SVGPathElement>('[data-ruta]')!, navegado = mapa.querySelector<SVGPathElement>('[data-navegado]')!, nave = mapa.querySelector<SVGGElement>('[data-nave]')!;
   const d = ruta.getAttribute('d')!, leyendo = seccion.querySelector<HTMLElement>('[data-leyendo]')!, antes = seccion.querySelector<HTMLButtonElement>('[data-antes]')!, sigue = seccion.querySelector<HTMLButtonElement>('[data-sigue]')!;
-  const largos = (JSON.parse(mapa.dataset.pasos!) as number[]).map((k) => { navegado.setAttribute('d', tramo(d, k)); return navegado.getTotalLength(); });
+  const largos = (JSON.parse(mapa.dataset.pasos!) as number[]).map((k) => { ruta.setAttribute('d', tramo(d, k)); return ruta.getTotalLength(); }); // on the line in sight: a hidden one may not be measured
   const etiquetas = todos<SVGGElement>('[data-etiqueta]', mapa);
-  const alLado = matchMedia('(min-width: 56rem)');
-  let paso = 0, donde = largos[0], aLaVista = false, cuadro = 0;
+  /** The style sheet decides when the map stays beside the list. */
+  const alLado = () => getComputedStyle(figura).position === 'sticky';
+  let paso = 0, donde = largos[0], aLaVista = false, cuadro = 0, altura = scrollY;
+  ruta.setAttribute('d', d);
   navegado.setAttribute('d', d);
   const poner = (l: number) => {
     donde = l; navegado.style.strokeDasharray = `${l} 1000`;
@@ -71,16 +74,19 @@ function viaje(seccion: HTMLElement) {
   pasos.forEach((p, i) => p.addEventListener('click', (e) => {
     const en = (e.target as Element).closest('a, summary');
     if (en && !en.matches('[data-al-mapa]')) return;
-    if (en && alLado.matches) e.preventDefault(); // the map is already beside the list
-    ir(i);
+        ir(i);
   }));
   new IntersectionObserver((es) => { aLaVista = es.at(-1)!.isIntersecting; if (aLaVista) navegar(); }, { threshold: 0.35 }).observe(mapa);
   const lectura = new IntersectionObserver((es) => {
-    if (!alLado.matches && figura.getBoundingClientRect().bottom > innerHeight * 0.35) return; // looking at the map, not reading the list
-    for (const e of es) if (e.isIntersecting) ir(pasos.indexOf(e.target as HTMLElement));
+    const lado = alLado(), bajando = scrollY > altura;
+    altura = scrollY;
+    if (!lado && figura.getBoundingClientRect().bottom > innerHeight * 0.35) return; // looking at the map, not reading the list
+    for (const e of es) if (e.isIntersecting) { const n = pasoLeido(paso, pasos.indexOf(e.target as HTMLElement), lado, bajando); if (n !== paso) ir(n); }
   }, { rootMargin: '-30% 0px -65% 0px' });
   for (const p of pasos) lectura.observe(p);
-  poner(donde); ir(0);
+  const nombrado = () => { const n = pasos.findIndex((p) => `#${p.id}` === location.hash); if (n >= 0) ir(n); };
+  addEventListener('hashchange', nombrado);
+  poner(donde); ir(0); nombrado();
   seccion.classList.add('con-nave');
 }
 
@@ -97,11 +103,18 @@ function modelo(barco: HTMLElement, cargar: () => Promise<typeof import('../lib/
       else dice.textContent = 'Arrastrá para girar. Tocá una parte para saber más.';
       escena.ir(id);
     }
+    /** The buttons are under the view: on a low screen it may be mostly out of sight when one is touched. */
+    function asomar() {
+      const { top, height } = stage.getBoundingClientRect(), barra = barco.querySelector('.capitulos')!.getBoundingClientRect().bottom;
+      if (top < Math.max(barra, 0) - height * 0.25) stage.scrollIntoView({ block: 'start', behavior: quieto() ? 'auto' : 'smooth' });
+    }
     const lienzo = stage.querySelector('canvas')!;
     lienzo.setAttribute('role', 'img'); lienzo.setAttribute('aria-label', stage.querySelector('img')!.alt);
+    const invita = barco.querySelector<HTMLElement>('[data-invita]');
+    if (invita) invita.textContent = invita.dataset.invita!; // now a part is looked at, not read
     barco.classList.add('en-3d'); ver('barco');
     for (const b of vistas) b.addEventListener('click', () => ver(b.dataset.ver!));
-    for (const p of partes) p.addEventListener('click', (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); ver(p.dataset.parte!); });
+    for (const p of partes) p.addEventListener('click', (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); ver(p.dataset.parte!); asomar(); });
     for (const b of todos<HTMLButtonElement>('[data-zoom]', barco)) b.addEventListener('click', () => escena.acercar(Number(b.dataset.zoom)));
   }).catch((e) => { console.error(e); dice.textContent = 'No se pudo dibujar el barco en 3D en este aparato. Esta es su imagen.'; });
 }
@@ -112,7 +125,9 @@ if (raiz) {
   raiz.addEventListener('click', (e) => { const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]'); if (a && a.hash === location.hash && !e.defaultPrevented) setTimeout(abrirAncla); });
   abrirAncla();
   capitulos(raiz.querySelector<HTMLElement>('.capitulos')!);
-  viaje(raiz.querySelector<HTMLElement>('[data-viaje]')!);
+  // a mistake in the voyage leaves the numbered map and the list, and does not stop the 3D view
+  const mar = raiz.querySelector<HTMLElement>('[data-viaje]')!;
+  try { viaje(mar); } catch (e) { console.error(e); mar.classList.remove('con-nave'); mar.querySelector('[data-timon]')!.remove(); }
   const cargar = MODELOS[raiz.dataset.modelo ?? ''];
   if (cargar) modelo(raiz, cargar);
 }

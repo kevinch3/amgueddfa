@@ -3,16 +3,17 @@
  * (docs/superpowers/specs/2026-12-25-mimosa-pasajeros-design.md).
  */
 import datos from '../../data/barcos-pasajeros.json';
-import { fuenteValida, type Fuente, type Referencia } from './index';
+import { cadenas, fuenteValida, sinPresentar, type Fuente, type Referencia } from './index';
 
 /** The three lists compared, by the year each was published. */
 export const LISTAS = ['1894', '1914', '1999'] as const;
 /**
  * A birth or a death on the way or in the first months. `fecha`: `1865-06-09`, or `1865-08` or `1865` when no source
  * gives the day; `aprox` when the source counts from another day («eight days after they arrived»). `lugar`: a key of
- * `eventos`, left out when no source says where. `causa` and `entierro` (deaths) and `nota` are whole sentences.
+ * `eventos`, left out when no source says where. `dato`: what else is known, in sight on both pages; `nota`: how the sources
+ * differ or how a date is counted, folded on the ship's page. `causa` and `entierro` (deaths) and `nota` are whole sentences.
  */
-export interface Suceso { fecha: string; aprox?: boolean; lugar?: string; causa?: string; entierro?: string; nota?: string; fuentes: Referencia[] }
+export interface Suceso { fecha: string; aprox?: boolean; lugar?: string; dato?: string; causa?: string; entierro?: string; nota?: string; fuentes: Referencia[] }
 /**
  * `listas`: the lists that name the person. `foto`: their number in the 1890 photograph. `vivo`: where they lived in 1916.
  * `trabajaba_el_pasaje`: signed on the crew to pay for the crossing.
@@ -21,7 +22,8 @@ export interface Persona { nombre: string; edad?: number | string; rol?: string;
 export interface Familia { apellido: string; lugar: string; personas: Persona[]; nota?: string }
 /** The words for each place of a birth or a death: for one person, and for several. `pasaje`: the sentence for one who worked the passage. */
 export type Etiquetas = Record<string, [string, string]>;
-export interface Pasajeros { listas: Fuente[]; foto: { nombres: string[]; fuente: Fuente; nota?: { texto: string; fuentes: Fuente[] } }; vivos: Fuente; pasaje: string; eventos: { nacio: Etiquetas; murio: Etiquetas }; familias: Familia[]; esperaban: Persona[] }
+/** `presentacion`: who the page takes most from, said once at its top. */
+export interface Pasajeros { presentacion?: string[]; listas: Fuente[]; foto: { nombres: string[]; fuente: Fuente; nota?: { texto: string; fuentes: Fuente[] } }; vivos: Fuente; pasaje: string; eventos: { nacio: Etiquetas; murio: Etiquetas }; familias: Familia[]; esperaban: Persona[] }
 
 export const PASAJEROS = datos as unknown as Pasajeros;
 /** A death in port before the ship sailed: that person is named in a list but did not cross. */
@@ -37,6 +39,9 @@ export function fechaValida(fecha: string): boolean {
   if (!a || Number(a) < 1865 || Number(a) > 1867) return false;
   return !dia || new Date(Date.UTC(Number(a), Number(m) - 1, Number(dia))).getUTCDate() === Number(dia);
 }
+
+/** What a family or a person tells, without the titles of its sources, which also name these writers. */
+const sinFuentes = (x: Familia | Persona): unknown => JSON.parse(JSON.stringify(x, (k, y) => (k === 'fuentes' ? undefined : y)));
 
 /** The problems in the data; empty when it is valid. */
 export function validarPasajeros(d: Pasajeros): string[] {
@@ -65,6 +70,7 @@ export function validarPasajeros(d: Pasajeros): string[] {
       fotos.add(p.foto);
     }
   }
+  for (const x of sinPresentar([...(d.presentacion ?? []), ...cadenas([d.familias, d.esperaban].flat().map(sinFuentes))])) e.push(`presentacion: no dice quién es ${x}`);
   for (const f of d.familias) if (!f.apellido || !f.lugar || !f.personas.length) e.push(`${f.apellido}: familia incompleta`);
   return e;
 }
@@ -88,10 +94,10 @@ export function cuando(s: Pick<Suceso, 'fecha' | 'aprox'>): string {
   const dia = s.fecha.length > 7;
   return `${s.aprox ? 'hacia' : dia ? 'el' : 'en'}${s.aprox && dia ? ' el' : ''} ${fechaEs(s.fecha)}`;
 }
-/** What is known of a birth or a death, as sentences: where and when, then the cause, the burial and the note. */
+/** What is known of a birth or a death, as sentences: where and when, what else is known, then the cause, the burial and the note. */
 export function contar(tipo: (typeof SUCESOS)[number], s: Suceso, eventos: Pasajeros['eventos']): string {
   // «Murió en Liverpool antes de la partida, en 1865»: a bare year after such a place reads as part of it without the comma
-  return [`${eventos[tipo][s.lugar ?? SIN_LUGAR][0]}${s.lugar === ANTES && s.fecha.length === 4 ? ',' : ''} ${cuando(s)}.`, s.causa, s.entierro, s.nota].filter(Boolean).join(' ');
+  return [`${eventos[tipo][s.lugar ?? SIN_LUGAR][0]}${s.lugar === ANTES && s.fecha.length === 4 ? ',' : ''} ${cuando(s)}.`, s.dato, s.causa, s.entierro, s.nota].filter(Boolean).join(' ');
 }
 
 const todas = (d: Pasajeros) => d.familias.flatMap((f) => f.personas.map((p) => ({ p, f })));

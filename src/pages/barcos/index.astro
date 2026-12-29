@@ -6,7 +6,7 @@
 import Fuentes from '../../components/barcos/Fuentes.astro';
 import Silueta from '../../components/barcos/Silueta.astro';
 import Base from '../../layouts/Base.astro';
-import { BARCOS, enUnaLinea, llenar, naves } from '../../lib/barcos';
+import { BARCOS, completar, enUnaLinea, naves } from '../../lib/barcos';
 import { comprobar } from '../../lib/barcos/comprobar';
 import { valores } from '../../lib/barcos/valores';
 import { t } from '../../lib/i18n';
@@ -14,7 +14,7 @@ import { rootUrl, url } from '../../lib/paths';
 import '../../styles/barcos.css';
 
 comprobar();
-const { indice } = BARCOS, conPagina = naves(BARCOS), pocos = BARCOS.barcos.filter((b) => !b.viaje);
+const { indice } = BARCOS, conPagina = naves(BARCOS).map((b) => completar(b, valores(b))), pocos = BARCOS.barcos.filter((b) => !b.viaje);
 ---
 <Base title="Los barcos" description={indice.descripcion} image={url('barcos/mimosa.jpg')} searchable>
   <nav class="crumbs" aria-label={t('comun.miga')} data-pagefind-ignore="all">
@@ -35,10 +35,10 @@ const { indice } = BARCOS, conPagina = naves(BARCOS), pocos = BARCOS.barcos.filt
             <div>
               <h3><a href={url(`barcos/${b.id}/`)}>{b.nombre}, {b.anio}</a></h3>
               <p>{enUnaLinea(b)}</p>
-              <p class="hay">{llenar(b.hay, valores(b))}</p>
+              <p class="hay">{b.hay}</p>
             </div>
             <div>
-              {b.modelo && <img class="foto" src={url(`barcos/${b.id}.webp`)} alt={`El ${b.nombre}, navegando con todas las velas`} width="1200" height="960" fetchpriority="high" />}
+              {b.modelo && <img class="foto" src={url(`barcos/${b.id}.webp`)} alt={b.barco.imagen} width="1200" height="960" fetchpriority="high" />}
               <Silueta barco={b} />
             </div>
           </li>
@@ -65,11 +65,11 @@ const { indice } = BARCOS, conPagina = naves(BARCOS), pocos = BARCOS.barcos.filt
             <Silueta barco={b} />
             <p>{enUnaLinea(b)}</p>
             {b.falta && <p><b>Falta saber:</b> {b.falta.map((x) => x.charAt(0).toLowerCase() + x.slice(1).replace(/\.$/, '')).join('; ')}.</p>}
-            <Fuentes fuentes={b.fuentes} de={b.nombre} />
+            <Fuentes fuentes={b.fuentes!} de={b.nombre} />
           </li>
         ))}
       </ul>
-      <p class="measure">¿Sabés de otro barco, o tenés una carta o una foto de estos?</p>
+      <p class="measure">{indice.pregunta_otros}</p>
       <p><a class="btn" href={url('contacto')}>Escribinos</a></p>
     </section>
   </article>

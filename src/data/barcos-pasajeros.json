@@ -1,4 +1,8 @@
 {
+ "presentacion": [
+  "Varias fechas y muertes salen del libro «Mimosa», de la escritora Susan Wilkinson, que leyó el diario del barco. Es de la familia del médico que venía a bordo.",
+  "También citamos a dos que vinieron en el barco: el pastor Abraham Matthews, por su libro de 1894, y Richard Jones, que contó el viaje en el diario Y Drafod en 1919. A eso lo llamamos «el relato de 1919»."
+ ],
  "listas": [
   {
    "texto": "Lista de Abraham Matthews, 1894",
@@ -232,7 +236,8 @@
       "fecha": "1865-08-05",
       "aprox": true,
       "lugar": "puerto",
-      "nota": "Según Wilkinson tenía 15 meses, era hija única y murió al día siguiente de Henry Hughes.",
+      "dato": "Tenía 15 meses y era hija única, según Wilkinson.",
+      "nota": "Wilkinson dice que fue al día siguiente de la muerte de Henry Hughes.",
       "fuentes": [
        {
         "autor": "S. Wilkinson",
@@ -621,9 +626,9 @@
      "murio": {
       "fecha": "1865-06-28",
       "lugar": "mar",
+      "dato": "Tenía once meses, según Wilkinson, y fue el día en que cruzaron el ecuador.",
       "causa": "El diario del barco anotó «agua en el cerebro», es decir hidrocefalia, según Wilkinson.",
       "entierro": "Lo sepultaron en el mar.",
-      "nota": "Según Wilkinson tenía once meses, y fue el día en que cruzaron el ecuador.",
       "fuentes": [
        {
         "autor": "S. Wilkinson",
@@ -1386,7 +1391,7 @@
      "murio": {
       "fecha": "1865-11",
       "aprox": true,
-      "nota": "Según Wilkinson murió tres meses después que su hermano Henry. No dice dónde.",
+      "dato": "Fue tres meses después que su hermano Henry, según Wilkinson, que no dice dónde.",
       "fuentes": [
        {
         "autor": "S. Wilkinson",
@@ -1422,7 +1427,8 @@
       "fecha": "1865-08-04",
       "aprox": true,
       "lugar": "puerto",
-      "nota": "Según Wilkinson tenía 17 meses y murió ocho días después de la llegada; no da la fecha, y contamos desde el 27 de julio.",
+      "dato": "Tenía 17 meses, según Wilkinson.",
+      "nota": "Wilkinson dice que fue ocho días después de la llegada, sin dar la fecha; contamos desde el 27 de julio.",
       "fuentes": [
        {
         "autor": "S. Wilkinson",
@@ -1678,9 +1684,9 @@
      "murio": {
       "fecha": "1865-06-10",
       "lugar": "mar",
+      "dato": "Ese día habían sepultado a Catherine Jane Thomas.",
       "causa": "Según Wilkinson fue a las diez de la noche, y el diario del barco anotó «cancrum oris», una gangrena de la cara.",
       "entierro": "Lo sepultaron en el mar.",
-      "nota": "Ese día habían sepultado a Catherine Jane Thomas.",
       "fuentes": [
        {
         "autor": "S. Wilkinson",
@@ -1722,7 +1728,7 @@
      "nacio": {
       "fecha": "1865-06-25",
       "lugar": "mar",
-      "nota": "Era domingo, y según Wilkinson nació en medio de una tormenta. Le pusieron el nombre de su madre.",
+      "dato": "Era domingo, y según Susan Wilkinson nació en medio de una tormenta. Le pusieron el nombre de su madre.",
       "fuentes": [
        {
         "autor": "S. Wilkinson",
@@ -1931,9 +1937,10 @@
       "fecha": "1865-08",
       "aprox": true,
       "lugar": "puerto",
+      "dato": "Tenía 16 meses, según Wilkinson.",
       "causa": "Probablemente de neumonía, según Wilkinson.",
       "entierro": "Wilkinson dice que fue la última sepultada en Puerto Madryn.",
-      "nota": "Según Wilkinson tenía 16 meses. Su padre escribió que perdió a las dos hijas antes de que se cumplieran tres semanas del desembarco.",
+      "nota": "Su padre escribió que perdió a las dos hijas antes de que se cumplieran tres semanas del desembarco.",
       "fuentes": [
        {
         "autor": "S. Wilkinson",
@@ -1954,7 +1961,7 @@
      }
     }
    ],
-   "nota": "Los llamaban «Bedol», herradura, por el nombre de su chacra cerca de Rawson. La lista de 1914 llama Elisabeth a la hija mayor. Las de 1894 y 1999 la llaman Mary Ann, y la de 1999 le da 4 años. Wilkinson, que sigue el diario del barco y la lista de Elvey MacDonald, la llama Mary y dice que le faltaba una semana para cumplir 3."
+   "nota": "Los llamaban «Bedol», herradura, por el nombre de su chacra cerca de Rawson. La lista de 1914 llama Elisabeth a la hija mayor. Las de 1894 y 1999 la llaman Mary Ann, y la de 1999 le da 4 años. Wilkinson, que sigue el diario del barco y la lista de otro escritor, Elvey MacDonald, la llama Mary y dice que le faltaba una semana para cumplir 3."
   },
   {
    "apellido": "Jones",
@@ -2294,7 +2301,8 @@
      "nacio": {
       "fecha": "1865-06-11",
       "lugar": "mar",
-      "nota": "Era domingo. La fecha es de Wilkinson; Matthews y el relato de 1919 solo dicen que nacieron dos en el mar.",
+      "dato": "Era domingo.",
+      "nota": "La fecha es de Susan Wilkinson; Matthews y el relato de 1919 solo dicen que nacieron dos en el mar.",
       "fuentes": [
        {
         "autor": "S. Wilkinson",
@@ -3041,8 +3049,8 @@
       "fecha": "1865-07",
       "aprox": true,
       "lugar": "campo",
-      "causa": "La tarde del desembarco salió a caminar por las lomas y no volvió. Reconocieron sus restos por un librito que leía a bordo.",
-      "entierro": "Aparecieron muchos años después, cerca del valle, y los enterraron en el cementerio de la colonia.",
+      "causa": "La tarde del desembarco salió a caminar por las lomas y no volvió.",
+      "entierro": "Sus restos aparecieron muchos años después, cerca del valle. Los reconocieron por un librito que leía a bordo, y los enterraron en el cementerio de la colonia.",
       "nota": "No se sabe qué día murió. Wilkinson dice que bajó en el primer bote, el 27 de julio; el relato de 1919, que venía en el último.",
       "fuentes": [
        {

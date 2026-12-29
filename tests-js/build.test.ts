@@ -771,12 +771,12 @@ describe('static build', () => {
       expect(ids.filter((i) => CAPITULOS.some((c) => c.id === i)), b.id).toEqual(CAPITULOS.map((c) => c.id));
       for (const [, a] of pagina.matchAll(/href="#([^"]+)"/g)) expect(ids, `${b.id}#${a}`).toContain(a);
       // every sentence of the data, its blanks filled, and none of them twice
-      const v = valores(b), frases = Object.values(textos(b)).flat().map((x) => llenar(x, v));
+      const v = valores(b), frases = [...(b.presentacion ?? []), ...Object.values(textos(b)).flat()].map((x) => llenar(x, v));
       for (const x of frases) expect(texto, b.id).toContain(x.replace(/\s+/g, ' '));
       expect(repetidas(frases), b.id).toEqual([]);
       expect(pagina, b.id).not.toMatch(/\{\w+\}/);
       expect(pagina.split(' data-paso').length - 1 - (pagina.includes('data-pasos') ? 1 : 0), b.id).toBe(b.viaje.pasos.length);
-      if (!b.modelo) expect(plano(html.replace(/<(script|style)[\s\S]*?<\/\1>/g, '')), b.id).not.toMatch(/\b3D\b/i); // what it does not have is not announced
+      if (!b.modelo) expect(plano(html.replace(/<(script|style)[\s\S]*?<\/\1>/g, '')), b.id).not.toMatch(/\b3\s?D\b|tres dimensiones/i); // what it does not have is not announced
       expect(pagina, b.id).not.toMatch(/<(div|li|details)[^>]* hidden/); // hiding is the script's job
       // the names of the dead are never inside a fold
       const muertos = b.familias.lista === 'pasajeros' ? sucesos(PASAJEROS, 'murio').map(({ p }) => p.nombre) : (b.murieron.personas ?? []).map((x) => x.quien);
@@ -845,6 +845,7 @@ describe('static build', () => {
     expect(read('llms.txt')).toContain('/barcos/pasajeros/');
     expect(existsSync(join(DIST, 'barcos/pasajeros-1890.webp'))).toBe(true);
     const gente = [...PASAJEROS.familias.flatMap((x) => x.personas), ...PASAJEROS.esperaban];
+    for (const x of PASAJEROS.presentacion ?? []) expect(bloque).toContain(x);
     expect(bloque.split('data-persona=').length - 1).toBe(gente.length);
     expect(bloque).not.toMatch(/<li[^>]* hidden/); // hiding is the script's job
     for (const [, dir, , ancla] of bloque.matchAll(/href="\/(prensa\/[^"#]+)(#([^"]+))?"/g)) {

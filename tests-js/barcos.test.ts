@@ -1,10 +1,10 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { BARCOS, CAPITULOS, citar, enMapa, enUnaLinea, esLibro, etiquetas, fuenteValida, juntar, llenar, naves, repetidas, ruta, sinPresentar, textos, trazo, validar, type Barco, type Datos, type Ficha, type Fuente, type Libro, type Nave, type Punto } from '../src/lib/barcos';
+import { BARCOS, CAPITULOS, aLaVista, citar, completar, enMapa, enUnaLinea, esLibro, etiquetas, fuenteValida, juntar, llenar, naves, repetidas, ruta, sinPresentar, textos, trazo, validar, type Barco, type Datos, type Ficha, type Fuente, type Libro, type Nave, type Punto } from '../src/lib/barcos';
 import { MODELOS, cruzar } from '../src/lib/barcos/cruces';
 import { LISTAS_DIARIOS } from '../src/lib/barcos/listas';
-import { enCamino, tramo } from '../src/lib/barcos/navegar';
+import { enCamino, pasoLeido, tramo } from '../src/lib/barcos/navegar';
 import { PASAJEROS, type Pasajeros } from '../src/lib/barcos/pasajeros';
 import { silueta } from '../src/lib/barcos/silueta';
 
@@ -12,15 +12,16 @@ const PRENSA = join(__dirname, '..', 'src/data/prensa');
 const numero = (n: string) => join(PRENSA, n.split('/')[0], n.split('/')[1].slice(0, 4), `${n.split('/')[1]}.md`);
 const f = [{ texto: 'x', url: 'https://x.org/' }];
 const libro: Libro = { autor: 'A. Autora', titulo: 'Un libro', editorial: 'Casa', anio: 2015, pagina: '157' };
-const paso = (lat: number, lon = 0) => ({ lat, lon, cuando: '', titulo: `p${lat}`, parrafos: ['Sopla.'] });
-const ficha = (over: Partial<Ficha> = {}): Ficha => ({ id: 'pan', titulo: 'Pan', resumen: 'Había pan.', parrafos: [], fuentes: f, ...over });
+const paso = (lat: number, lon = 0) => ({ lat, lon, cuando: 'Un día', titulo: `p${lat}`, parrafos: ['Sopla.'] });
+const ficha = (over: Partial<Ficha> = {}): Ficha => ({ id: 'pan', titulo: 'Pan', resumen: 'Había pan.', parrafos: ['Era duro.'], fuentes: f, ...over });
 const falta = { titulo: 'No se sabe', texto: 'Lo diría una carta.' };
 /** A ship with a page: the least that is valid. */
 const nave = (over: Partial<Barco> = {}): Barco => ({
-  id: 'a', nombre: 'A', anio: 1900, tipo: 'vapor', largo: 90, dibujo: 'vesta', ruta: 'X a Y', gente: '3 personas', resumen: 'Un vapor.', descripcion: 'Un vapor.', hay: 'El viaje', fuentes: f,
+  id: 'a', nombre: 'A', anio: 1900, tipo: 'vapor', largo: 90, dibujo: 'vesta', ruta: 'X a Y', gente: '3 personas', resumen: 'Un vapor.', descripcion: 'Un vapor.', hay: 'El viaje',
   barco: { parrafos: ['Era gris.'], pie: 'No es un retrato.', fuentes: f }, vida: { fichas: [ficha()] }, viaje: { intro: 'Fueron dos días.', por: [], pasos: [paso(10), paso(0)], fuentes: f },
   familias: { parrafos: ['Venían tres.'], fuentes: f }, murieron: { falta }, falta: ['Un plano.'], ...over });
-const datos = (...barcos: Barco[]): Datos => ({ indice: { resumen: 'x', descripcion: 'x', escala: 'x', otros: 'x' }, barcos });
+const datos = (...barcos: Barco[]): Datos => ({ indice: { resumen: 'x', descripcion: 'x', escala: 'x', otros: 'x', mapa: 'x', pregunta: 'x', pregunta_otros: 'x' }, barcos });
+const conImagen = { ...nave().barco!, imagen: 'Un vapor gris.' };
 const errores = (over: Partial<Barco>) => validar(datos(nave(over)));
 const fichas = (b: Barco) => [...(b.barco?.fichas ?? []), ...(b.vida?.fichas ?? [])];
 
@@ -54,7 +55,8 @@ describe('validar', () => {
   it('wants each ship once, at an address of its own, with sources', () => {
     expect(validar(datos(nave(), nave()))).toEqual(['barcos: id repetido']);
     expect(errores({ id: 'pasajeros' })).toEqual(['pasajeros: no puede ser una dirección']);
-    expect(errores({ fuentes: [] })).toEqual(['a: sin fuentes']);
+    expect(validar(datos({ id: 'b', nombre: 'B', anio: 1881, resumen: 'x', fuentes: [] }))).toEqual(['b: sin fuentes']);
+    expect(errores({ fuentes: f })).toEqual(['a: las fuentes van en su capítulo, donde se ven']); // a page never shows the ship's own
     expect(errores({ largo: null })).toEqual(['a: sin medidas, no se dibuja con trazo lleno']);
     expect(errores({ largo: null, dibujo: 'goleta' })).toEqual([]);
   });
@@ -70,25 +72,37 @@ describe('validar', () => {
   it('checks the cards: anchors, quotations, parts of a model', () => {
     expect(errores({ vida: { fichas: [ficha(), ficha({ resumen: 'Otra cosa.' })] } })).toEqual(['a: dos fichas con la misma ancla']);
     for (const id of ['mar', 'mapa', 'paso-1']) expect(errores({ vida: { fichas: [ficha({ id })] } }), id).toEqual(['a: dos fichas con la misma ancla']);
+    expect(errores({ vida: { fichas: [ficha({ parrafos: [] })] } })).toEqual(['a, pan: se abre y no dice nada más']);
     expect(errores({ vida: { fichas: [ficha({ cita: { es: 'x', cy: '', prensa: 'x' } })] } })).toEqual(['a, pan: cita incompleta']);
-    expect(errores({ modelo: 'm', vida: { fichas: [ficha({ parte: 'cocina' })] } })).toEqual(['a, pan: una parte del barco va con su botón']);
+    const modelo = { modelo: 'm', barco: conImagen };
+    expect(errores({ ...modelo, barco: nave().barco })).toEqual(['a, barco: la imagen del modelo va con sus palabras']);
+    expect(errores({ ...modelo, vida: { fichas: [ficha({ parte: 'cocina' })] } })).toEqual(['a, pan: una parte del barco va con su botón']);
     expect(errores({ vida: { fichas: [ficha({ parte: 'cocina', boton: 'Cocina' })] } })).toEqual(['a, pan: nombra una parte y el barco no tiene modelo']);
   });
   it('takes a book cited by its page as a source, and refuses one without its page', () => {
-    expect(errores({ fuentes: [libro] })).toEqual([]);
-    expect(errores({ fuentes: [{ ...libro, pagina: ' ' }] })).toEqual(['a: fuente inválida']);
-    expect(errores({ fuentes: [{ texto: 'sin dirección' } as unknown as Fuente] })).toEqual(['a: fuente inválida']);
+    const con = (...fuentes: (Fuente | Libro)[]) => errores({ barco: { ...nave().barco!, fuentes } });
+    expect(con(libro)).toEqual([]);
+    expect(con({ ...libro, pagina: ' ' })).toEqual(['a, barco: fuente inválida']);
+    expect(con({ texto: 'sin dirección' } as unknown as Fuente)).toEqual(['a, barco: fuente inválida']);
   });
   it('keeps the steps on the map and from north to south', () => {
     const viaje = nave().viaje!;
     expect(errores({ viaje: { ...viaje, pasos: [paso(10), paso(20)] } })).toEqual(['a, viaje: los pasos van de norte a sur']);
-    expect(errores({ viaje: { ...viaje, pasos: [paso(80)] } })).toEqual(['a, viaje: p80 fuera del mapa']);
+    expect(errores({ viaje: { ...viaje, pasos: [paso(80), paso(0)] } })).toEqual(['a, viaje: p80 fuera del mapa']);
+  });
+  it('wants a voyage with its introduction, two steps, and what each one tells', () => {
+    const viaje = nave().viaje!, corto = ['a, viaje: va con su presentación y dos pasos por lo menos'];
+    for (const malo of [{ pasos: [] }, { pasos: [paso(10)] }, { intro: ' ' }]) expect(errores({ viaje: { ...viaje, ...malo } }), JSON.stringify(malo)).toEqual(corto);
+    for (const malo of [{ titulo: '' }, { cuando: '' }, { parrafos: [] }]) expect(errores({ viaje: { ...viaje, pasos: [paso(10), { ...paso(0), ...malo }] } }), JSON.stringify(malo)).toEqual([`a, viaje: ${malo.titulo ?? 'p0'} sin texto`]);
   });
   it('refuses a blank the page cannot fill: only a ship with a list of names has figures', () => {
     const familias = { parrafos: ['Son {nombres}.'], fuentes: f };
     expect(errores({ familias })).toEqual(['a, familias: pide {nombres}, que la página no sabe llenar']);
     expect(errores({ familias: { ...familias, lista: 'l' } })).toEqual([]);
     expect(errores({ familias: { ...familias, lista: 'l', parrafos: ['Son {menores}.'] } })).toEqual(['a, familias: pide {menores}, que la página no sabe llenar']);
+    // also in a title or the words of a drawing, which the page fills like the rest
+    expect(errores({ barco: { ...nave().barco!, pie: 'Son {nombres}.' } })).toEqual(['a, barco: pide {nombres}, que la página no sabe llenar']);
+    expect(errores({ resumen: 'Son {nombres}.' })).toEqual(['a, resumen: pide {nombres}, que la página no sabe llenar']);
   });
   it('tells a sentence once in a page', () => {
     const x = 'El viento rompió dos velas esa noche.';
@@ -99,16 +113,27 @@ describe('validar', () => {
     expect(sinPresentar(['Según Susan Wilkinson, llovía.', 'Wilkinson dice más.'])).toEqual([]);
     expect(sinPresentar(['Según Wilkinson, llovía.', 'Susan Wilkinson dice más.'])).toEqual(['Wilkinson']);
     expect(errores({ falta: ['Lo que Matthews calla.'] })).toEqual(['a, falta: la primera vez va «Abraham Matthews»']);
+    // a full name inside a fold does not introduce anyone
+    const barco = { ...nave().barco!, fichas: [ficha({ id: 'v', resumen: 'Eso dice Matthews.', parrafos: [] , cita: { es: 'x', cy: 'x', prensa: 'x' } })], seguridad: [['Visto', 'Lo vio Abraham Matthews.']] as [string, string][] };
+    expect(errores({ barco })).toEqual(['a, barco: la primera vez va «Abraham Matthews»']);
+    expect(aLaVista(nave({ barco })).barco).toEqual(['Era gris.', 'No es un retrato.', 'Eso dice Matthews.']);
+  });
+  it('introduces at the top a writer who comes back in several chapters', () => {
+    const dos = { murieron: { falta: { ...falta, texto: 'Lo diría Susan Wilkinson.' } }, falta: ['El libro de Susan Wilkinson.'] };
+    expect(errores(dos)).toEqual(['a: «presentacion» no dice quién es Susan Wilkinson, y vuelve en varios capítulos']);
+    expect(errores({ ...dos, presentacion: ['Lo cuenta la escritora Susan Wilkinson.'] })).toEqual([]);
   });
   it('does not speak of 3D on a ship without a model', () => {
     expect(errores({ falta: ['Una vista en 3D.'] })).toEqual(['a: habla de una vista en 3D que no tiene']);
-    expect(errores({ falta: ['Una vista en 3D.'], modelo: 'm' })).toEqual([]);
+    expect(errores({ falta: ['Un modelo en tres dimensiones.'] })).toEqual(['a: habla de una vista en 3D que no tiene']);
+    expect(errores({ vida: { fichas: [ficha({ titulo: 'En 3D' })] } })).toEqual(['a: habla de una vista en 3D que no tiene']);
+    expect(errores({ falta: ['Una vista en 3D.'], modelo: 'm', barco: conImagen })).toEqual([]);
   });
   it('reads every chapter there is', () => expect(Object.keys(textos(nave()))).toEqual(CAPITULOS.map((c) => c.id)));
 });
 
 describe('cruzar', () => {
-  const gente = { eventos: { nacio: {}, murio: { mar: ['', ''], antes: ['', ''] } } } as unknown as Pasajeros, listas = [{ id: 'l' }] as unknown as typeof LISTAS_DIARIOS;
+  const gente = { eventos: { nacio: {}, murio: { mar: ['', ''], antes: ['', ''] } }, familias: [] } as unknown as Pasajeros, listas = [{ id: 'l' }] as unknown as typeof LISTAS_DIARIOS;
   const cruce = (over: Partial<Barco>) => cruzar(datos(nave(over)), gente, listas, { m: ['cocina'] });
   it('finds a model, a part or a list that does not exist', () => {
     expect(cruce({ modelo: 'm', vida: { fichas: [ficha({ parte: 'cocina', boton: 'Cocina' })] }, familias: { lista: 'l' } })).toEqual([]);
@@ -121,6 +146,12 @@ describe('cruzar', () => {
     expect(grupos(['mar'], ['antes'])).toEqual([]);
     expect(grupos(['mar'])).toEqual(['a: los que murieron en «antes» van en un grupo, y en uno solo']);
     expect(grupos(['mar', 'antes'], ['mar'])).toEqual(['a: los que murieron en «mar» van en un grupo, y en uno solo']);
+  });
+  it('introduces a writer before the deaths of the list, which are in sight', () => {
+    const uno = { ...gente, familias: [{ apellido: 'J', lugar: 'B', personas: [{ nombre: 'Ann', listas: [], murio: { fecha: '1865', lugar: 'mar', dato: 'Lo dice Wilkinson.', fuentes: f } }] }] } as unknown as Pasajeros;
+    const con = (parrafos: string[]) => cruzar(datos(nave({ familias: { lista: 'pasajeros' }, murieron: { parrafos, grupos: [{ titulo: 'x', lugares: ['mar', 'antes'] }] } })), uno, listas);
+    expect(con(['Eran pocos.'])).toEqual(['a, murieron: la primera vez a la vista va «Susan Wilkinson»']);
+    expect(con(['Las fechas son de Susan Wilkinson.'])).toEqual([]);
   });
   it('knows the same parts as the model', async () => {
     const { VISTAS } = await import('../src/lib/barcos/mimosa');
@@ -150,6 +181,7 @@ describe('sources', () => {
   it('fills the blanks of a sentence, and stops at one without a value', () => {
     expect(llenar('Son {a} y {b}, {a}.', { a: 3, b: 'dos' })).toBe('Son 3 y dos, 3.');
     expect(() => llenar('Son {c}.', { a: 3 })).toThrow('{c}');
+    expect(completar({ t: 'Son {a}.', l: [['{a}', 2]], n: null }, { a: 3 })).toEqual({ t: 'Son 3.', l: [['3', 2]], n: null });
   });
 });
 
@@ -172,6 +204,13 @@ describe('the map', () => {
   it('sails from one step to another and arrives', () => {
     expect([enCamino(10, 30, 0), enCamino(10, 30, 0.5), enCamino(10, 30, 1), enCamino(10, 30, 1.2)]).toEqual([10, 20, 30, 30]);
     expect(enCamino(30, 10, 0.25)).toBeGreaterThan(20); // it leaves slowly, also going back
+  });
+  it('follows the reader beside the list; on a phone it keeps the furthest step while the map is scrolled back to', () => {
+    expect([pasoLeido(8, 3, true, false), pasoLeido(3, 8, true, true)]).toEqual([3, 8]);
+    expect(pasoLeido(3, 4, false, true)).toBe(4);
+    expect(pasoLeido(8, 7, false, false)).toBe(8); // going back up to the map
+    expect(pasoLeido(4, 1, false, true)).toBe(4); // step 5 chosen with the buttons, then reading on from the first
+    expect(pasoLeido(0, 11, false, false)).toBe(0); // coming up from the end of the page
   });
   it('gives every step a number; steps too close to tell apart share one label, and labels do not cover each other', () => {
     const ps: Punto[] = [[60, 5], [60, 30], [59, 32], [30, 80], [29, 81], [28, 82]], es = etiquetas(ps);

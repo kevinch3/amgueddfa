@@ -139,20 +139,21 @@ and what is by eye.
 - **A fact is told once on a page.** `validar` refuses a repeated sentence (`repetidas`). The same fact in other words
   passes the test: that is read by hand.
 - **Long details are folded in `<details>`, the names of the dead never** (`tests-js/build.test.ts`: «the dead always in sight»). An anchor
-  goes inside its fold, so a link opens it.
+  goes inside its fold, so a link opens it. A card that opens says more than its `resumen` («checks the cards»).
 - **Whoever tells it is introduced.** The writers of `EN_PLENO` go with their full name the first time in each chapter
-  (`sinPresentar`), and a ship's `presentacion` says who they were.
-- **Every part, ship and voyage has its sources.** A quotation from our press carries the original (`cy`), copied word for
+  (`sinPresentar`), in the texts in sight and again with the folds open, and `presentacion` says at the top who they are: `validar` wants it on a ship when
+  they come back in several chapters, `validarPasajeros` on the list of names. Each page has its own, true of what it takes from them.
+- **Every part, ship and voyage has its sources**, in the chapter that uses them: a ship with a page has none of its own (`validar`). A quotation from our press carries the original (`cy`), copied word for
   word from the transcription, and its issue; the page shows both.
 - **A source is a link or a printed book.** A book is cited by its page and has no link (`autor`, `titulo`, `editorial`,
   `anio`, `pagina`; `fuenteValida`, tested in `tests-js/barcos.test.ts`: «takes a book cited by its page as a source»). Its
   facts are told in our own words, never its sentences. A fact that rests on the book alone says so in the text («según
-  Wilkinson»), and where a published source says the same, that one is cited too: nothing tests this, it is checked by hand.
+  Wilkinson»), or the `intro` of the chapter says once which facts are theirs, and where a published source says the same, that one is cited too: nothing tests this, it is checked by hand.
 - **A birth or a death is typed once, on the person** (`nacio`, `murio` in `src/data/barcos-pasajeros.json`), with its
   sources, a date the code can read (`1865-06-09`, `1865-08`, `aprox` when it is counted from another day; a day that
   exists, 1865 to 1867: `fechaValida`) and a place that has its words in `eventos`. Both pages of the Mimosa write them from there
-  (`sucesos`, `contar`). Where the sources disagree, the `nota` says so. A step of the voyage may say that a child was
-  born or died that day, without the name, the age or the cause: those stay on the person. `validarPasajeros` refuses
+  (`sucesos`, `contar`). Where the sources disagree, the `nota` says so. What else is known (`dato`) and
+  the cause stay in sight; only the `nota` is folded. A step of the voyage leaves births and deaths to their chapters. `validarPasajeros` refuses
   one without a source (`tests-js/pasajeros.test.ts`: «wants a source for every birth and death»).
 - **What can be counted is counted.** How many names, how many boarded, the children and where they gathered come from
   the passenger list (`cuentas`, `origenes`, tested with their own lists in `tests-js/pasajeros.test.ts`). A sentence of

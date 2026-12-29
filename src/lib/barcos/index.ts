@@ -34,14 +34,18 @@ export type Dibujo = 'velero' | 'goleta' | 'vesta' | 'orita';
 /** What a card of the index needs. With `viaje` (and then every chapter) the ship has a page of its own: `Nave`. */
 export interface Barco {
   id: string; nombre: string; anio: number; tipo?: string; largo?: number | null; ancho?: number; dibujo?: Dibujo; modelo?: string;
-  ruta?: string; tiempo?: string | null; gente?: string; resumen?: string; descripcion?: string; hay?: string; presentacion?: string[]; falta?: string[]; fuentes: Referencia[];
-  barco?: { parrafos: string[]; pie: string; seguridad?: [string, string][]; fichas?: Ficha[]; fuentes: Referencia[] };
+  ruta?: string; tiempo?: string | null; gente?: string; resumen?: string; descripcion?: string; hay?: string; presentacion?: string[]; falta?: string[];
+  /** Of a ship without a page. A page gives its sources chapter by chapter. */
+  fuentes?: Referencia[];
+  /** `imagen`: what the picture of the model shows, in words. */
+  barco?: { parrafos: string[]; imagen?: string; pie: string; seguridad?: [string, string][]; fichas?: Ficha[]; fuentes: Referencia[] };
   vida?: { fichas?: Ficha[]; falta?: Hueco };
   viaje?: Viaje; familias?: Familias; murieron?: Murieron;
 }
 /** A ship with a page. */
 export type Nave = Barco & Required<Pick<Barco, 'resumen' | 'descripcion' | 'hay' | 'falta' | 'barco' | 'vida' | 'viaje' | 'familias' | 'murieron' | 'tipo' | 'dibujo'>>;
-export interface Datos { indice: { resumen: string; descripcion: string; escala: string; otros: string }; barcos: Barco[] }
+/** The words every page shares: `mapa` goes under each map, `pregunta` closes a ship's page (`{nombre}`: the ship) and `pregunta_otros` the index. */
+export interface Datos { indice: { resumen: string; descripcion: string; escala: string; otros: string; mapa: string; pregunta: string; pregunta_otros: string }; barcos: Barco[] }
 
 export const BARCOS = datos as unknown as Datos;
 export const TIERRA: string = tierra.d;
@@ -77,6 +81,17 @@ export function juntar(...listas: Referencia[][]): Referencia[] {
 export function llenar(texto: string, valores: Record<string, string | number>): string {
   return texto.replace(/\{(\w+)\}/g, (_, k: string) => { if (!(k in valores)) throw new Error(`«{${k}}» no tiene valor en: ${texto}`); return String(valores[k]); });
 }
+/** The same for every sentence of a ship, or of any piece of the data. */
+export function completar<T>(x: T, valores: Record<string, string | number>): T {
+  if (typeof x === 'string') return llenar(x, valores) as T;
+  if (Array.isArray(x)) return x.map((y) => completar(y, valores)) as T;
+  return x && typeof x === 'object' ? (Object.fromEntries(Object.entries(x).map(([k, y]) => [k, completar(y, valores)])) as T) : x;
+}
+/** Every text inside a piece of the data, addresses left out. */
+export function cadenas(x: unknown): string[] {
+  if (typeof x === 'string') return [x];
+  return x && typeof x === 'object' ? Object.entries(x).flatMap(([k, y]) => (k === 'url' ? [] : cadenas(y))) : [];
+}
 /** The blanks a sentence may leave, by the list of the ship: figures of `cuentas` (tests-js/pasajeros.test.ts holds the two together), or how many names a newspaper list has. */
 export const blancosDe = (b: Barco): string[] => (b.familias?.lista === 'pasajeros' ? ['nombres', 'lista_1894', 'esperaban', 'nacidos', 'embarcaron', 'menores', 'sin_edad'] : b.familias?.lista ? ['nombres'] : []);
 
@@ -110,6 +125,18 @@ export function textos(b: Barco): Record<Capitulo, string[]> {
     falta: b.falta ?? [],
   };
 }
+/** Of those, the ones in sight before any fold is opened. */
+export function aLaVista(b: Barco): Record<Capitulo, string[]> {
+  const fichas = (fs?: Ficha[]) => (fs ?? []).map((f) => f.resumen);
+  return {
+    barco: b.barco ? [...b.barco.parrafos, b.barco.pie, ...fichas(b.barco.fichas)] : [],
+    vida: [...fichas(b.vida?.fichas), ...deHueco(b.vida?.falta)],
+    mar: b.viaje ? [b.viaje.intro, ...b.viaje.pasos.flatMap((p) => p.parrafos)] : [],
+    familias: [...(b.familias?.parrafos ?? []), ...deHueco(b.familias?.falta), ...(b.familias?.nacieron ?? []).flatMap(deAlguien)],
+    murieron: [...(b.murieron?.parrafos ?? []), ...deHueco(b.murieron?.falta), ...(b.murieron?.personas ?? []).flatMap(deAlguien)],
+    falta: b.falta ?? [],
+  };
+}
 /** The sentences told more than once in these texts. Short ones (a date, «No dice dónde») may come back. */
 export function repetidas(ts: string[]): string[] {
   const vistas = new Set<string>(), dos = new Set<string>();
@@ -126,16 +153,18 @@ export function validar(d: Datos): string[] {
   const e: string[] = [];
   const ids = d.barcos.map((b) => b.id);
   if (new Set(ids).size !== ids.length) e.push('barcos: id repetido');
-  if (['resumen', 'descripcion', 'escala', 'otros'].some((k) => !d.indice[k as keyof Datos['indice']]?.trim())) e.push('índice: falta un texto');
+  if (['resumen', 'descripcion', 'escala', 'otros', 'mapa', 'pregunta', 'pregunta_otros'].some((k) => !d.indice[k as keyof Datos['indice']]?.trim())) e.push('índice: falta un texto');
   for (const b of d.barcos) {
     const fuentes = (donde: string, fs: Referencia[] | undefined) => {
       if (!fs?.length) e.push(`${donde}: sin fuentes`);
       for (const f of fs ?? []) if (!fuenteValida(f)) e.push(`${donde}: fuente inválida`);
     };
     if (RESERVADOS.includes(b.id) || !/^[a-z0-9-]+$/.test(b.id)) e.push(`${b.id}: no puede ser una dirección`);
-    fuentes(b.id, b.fuentes);
     if (b.dibujo && b.dibujo !== 'goleta' && !b.largo) e.push(`${b.id}: sin medidas, no se dibuja con trazo lleno`);
+    const saben = blancosDe(b);
+    for (const [k, x] of Object.entries(b)) for (const h of new Set(cadenas(x).flatMap((s) => [...s.matchAll(/\{(\w+)\}/g)].map((q) => q[1])))) if (!saben.includes(h)) e.push(`${b.id}, ${k}: pide {${h}}, que la página no sabe llenar`);
     if (!b.viaje) {
+      fuentes(b.id, b.fuentes);
       if (!b.resumen && !(b.tipo && b.ruta && b.gente)) e.push(`${b.id}: sin texto`);
       continue;
     }
@@ -143,8 +172,9 @@ export function validar(d: Datos): string[] {
     for (const k of ['resumen', 'descripcion', 'hay', 'tipo', 'dibujo'] as const) if (!b[k]?.trim()) e.push(`${b.id}: falta «${k}»`);
     for (const k of ['barco', 'vida', 'familias', 'murieron'] as const) if (!b[k]) e.push(`${b.id}: falta el capítulo «${k}»`);
     if (!b.falta?.length) e.push(`${b.id}: falta el capítulo «falta»`);
+    if (b.fuentes) e.push(`${b.id}: las fuentes van en su capítulo, donde se ven`);
     const { barco, vida, viaje, familias, murieron } = b;
-    if (barco) { fuentes(`${b.id}, barco`, barco.fuentes); if (!barco.pie?.trim()) e.push(`${b.id}, barco: el dibujo va con su pie`); }
+    if (barco) { fuentes(`${b.id}, barco`, barco.fuentes); if (!barco.pie?.trim()) e.push(`${b.id}, barco: el dibujo va con su pie`); if (Boolean(b.modelo) !== Boolean(barco.imagen?.trim())) e.push(`${b.id}, barco: la imagen del modelo va con sus palabras`); }
     if (vida && !vida.fichas?.length && !vida.falta) e.push(`${b.id}, vida: ni texto ni qué falta`);
     if (familias) {
       if (!familias.parrafos?.length && !familias.falta) e.push(`${b.id}, familias: ni texto ni qué falta`);
@@ -160,21 +190,23 @@ export function validar(d: Datos): string[] {
     for (const f of fichas) {
       fuentes(`${b.id}, ${f.id}`, f.fuentes);
       if (!f.titulo?.trim() || !f.resumen?.trim()) e.push(`${b.id}, ${f.id}: sin texto`);
+      if (!f.parrafos.length && !f.cita && !f.despues?.length) e.push(`${b.id}, ${f.id}: se abre y no dice nada más`);
       if (f.cita && (!f.cita.es || !f.cita.cy || !f.cita.prensa)) e.push(`${b.id}, ${f.id}: cita incompleta`);
       if (Boolean(f.parte) !== Boolean(f.boton)) e.push(`${b.id}, ${f.id}: una parte del barco va con su botón`);
       if (f.parte && !b.modelo) e.push(`${b.id}, ${f.id}: nombra una parte y el barco no tiene modelo`);
     }
     fuentes(`${b.id}, viaje`, viaje.fuentes);
-    for (const p of viaje.pasos) { const [x, y] = enMapa(p.lat, p.lon); if (x < 0 || x > MARCO.w || y < 0 || y > MARCO.h) e.push(`${b.id}, viaje: ${p.titulo} fuera del mapa`); if (!p.parrafos.length) e.push(`${b.id}, viaje: ${p.titulo} sin texto`); }
+    if (!viaje.intro?.trim() || viaje.pasos.length < 2) e.push(`${b.id}, viaje: va con su presentación y dos pasos por lo menos`);
+    for (const p of viaje.pasos) { const [x, y] = enMapa(p.lat, p.lon); if (x < 0 || x > MARCO.w || y < 0 || y > MARCO.h) e.push(`${b.id}, viaje: ${p.titulo} fuera del mapa`); if (!p.parrafos.length || !p.titulo?.trim() || !p.cuando?.trim()) e.push(`${b.id}, viaje: ${p.titulo} sin texto`); }
     if (viaje.pasos.some((p, i) => i > 0 && p.lat >= viaje.pasos[i - 1].lat)) e.push(`${b.id}, viaje: los pasos van de norte a sur`);
-    const caps = textos(b), saben = blancosDe(b);
+    const caps = textos(b), visto = aLaVista(b);
     for (const [cap, ts] of Object.entries(caps)) {
-      for (const [, x] of ts.join(' ').matchAll(/\{(\w+)\}/g)) if (!saben.includes(x)) e.push(`${b.id}, ${cap}: pide {${x}}, que la página no sabe llenar`);
-      for (const x of sinPresentar(ts)) e.push(`${b.id}, ${cap}: la primera vez va «${EN_PLENO[x]}»`);
+      // in what is in sight, and again with the folds open
+      for (const x of new Set([...sinPresentar(visto[cap as Capitulo]), ...sinPresentar(ts)])) e.push(`${b.id}, ${cap}: la primera vez va «${EN_PLENO[x]}»`);
     }
-    for (const [, x] of (b.hay ?? '').matchAll(/\{(\w+)\}/g)) if (!saben.includes(x)) e.push(`${b.id}, hay: pide {${x}}, que la página no sabe llenar`);
+    for (const [corto, pleno] of Object.entries(EN_PLENO)) if (Object.values(caps).filter((ts) => ts.join(' ').includes(corto)).length > 1 && !b.presentacion?.join(' ').includes(pleno)) e.push(`${b.id}: «presentacion» no dice quién es ${pleno}, y vuelve en varios capítulos`);
     for (const x of repetidas([...(b.presentacion ?? []), ...Object.values(caps).flat()])) e.push(`${b.id}: dice dos veces «${x}»`);
-    if (!b.modelo && /\b3D\b/i.test([b.resumen, b.descripcion, b.hay, ...(b.presentacion ?? []), ...Object.values(caps).flat()].join(' '))) e.push(`${b.id}: habla de una vista en 3D que no tiene`);
+    if (!b.modelo && /\b3\s?D\b|tres dimensiones|tridimensional/i.test(cadenas(b).join(' '))) e.push(`${b.id}: habla de una vista en 3D que no tiene`);
   }
   return e;
 }

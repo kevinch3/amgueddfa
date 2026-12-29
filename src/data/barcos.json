@@ -3,7 +3,10 @@
   "resumen": "Cómo cruzaron el mar los galeses que fueron al Chubut. Elegí un barco para ver cómo era, cómo vivían a bordo, cómo fue el mar, qué familias venían y quiénes murieron.",
   "descripcion": "Cómo cruzaron el mar los galeses que fueron al Chubut: el Mimosa en 3D y los barcos que vinieron después, con sus viajes, sus familias y los que murieron.",
   "escala": "Las siluetas de esta página están todas a la misma escala. La línea cortada quiere decir que no conocemos las medidas. Las de los vapores siguen el largo de cada uno y la forma de los barcos de esos años: no son retratos.",
-  "otros": "En 1875 llegaron tantos grupos que no los conocemos a todos. Casi siempre el vapor los dejaba en Buenos Aires, y de ahí seguían al Chubut en otro barco; en cuáles siguió la gente del Maskelyne, el Archimedes y el Olbers, todavía no lo sabemos."
+  "otros": "En 1875 llegaron tantos grupos que no los conocemos a todos. Casi siempre el vapor los dejaba en Buenos Aires, y de ahí seguían al Chubut en otro barco; en cuáles siguió la gente del Maskelyne, el Archimedes y el Olbers, todavía no lo sabemos.",
+  "mapa": "Los números son los de la lista. La línea es el recorrido; entre un punto y otro es aproximado.",
+  "pregunta": "¿Tu familia vino en el {nombre}? ¿Guardás una carta, una foto o un pasaje?",
+  "pregunta_otros": "¿Sabés de otro barco, o tenés una carta o una foto de estos?"
  },
  "barcos": [
   {
@@ -25,16 +28,11 @@
     "Mucho de esta página sale del libro «Mimosa», de la escritora Susan Wilkinson, que leyó el diario del barco. Es de la familia del médico que venía a bordo.",
     "También hablan dos pasajeros: el pastor Abraham Matthews, que contó el viaje en un libro de 1894, y Richard Jones, que vino a los 21 años y lo contó en el diario Y Drafod en 1919. A lo que escribió él lo llamamos «el relato de 1919»."
    ],
-   "fuentes": [
-    {
-     "texto": "Wikipedia: Mimosa",
-     "url": "https://en.wikipedia.org/wiki/Mimosa_(ship)"
-    }
-   ],
    "barco": {
     "parrafos": [
      "Tenía tres palos. Lo hicieron en Aberdeen, en Escocia, en 1853."
     ],
+    "imagen": "El Mimosa, un velero de tres palos con el casco negro, navegando con todas las velas",
     "pie": "Es una reconstrucción. El largo y el ancho son los del registro del barco.",
     "seguridad": [
      [
@@ -364,7 +362,7 @@
     ]
    },
    "viaje": {
-    "intro": "Fueron 61 días, desde que zarparon hasta el desembarco. Muchas fechas las da Susan Wilkinson, que también leyó el diario de un pasajero, Joseph Seth Jones.",
+    "intro": "Fueron 61 días, desde que zarparon hasta el desembarco. Muchas fechas las da Susan Wilkinson, que también leyó el diario de un pasajero, Joseph Seth Jones: entre otras, la de las Canarias y la del ecuador. La tormenta tropical también la cuenta ella.",
     "por": [
      [
       48,
@@ -417,7 +415,7 @@
       "cuando": "2 de junio",
       "titulo": "Viento en contra",
       "parrafos": [
-       "Están a 14 millas de las islas Sorlingas (Scilly), en la punta de Cornualles, después de tener viento en contra en todo el canal. Según Wilkinson, ese día entregan cartas a un barco piloto y hay un casamiento a bordo: William Hughes y Anne Lewis, de Abergynolwyn."
+       "Según la gaceta de los barcos, están a 14 millas de las islas Sorlingas (Scilly), en la punta de Cornualles, después de tener viento en contra en todo el canal. Ese día, cuenta Wilkinson, entregan cartas a un barco piloto y hay un casamiento a bordo: William Hughes y Anne Lewis, de Abergynolwyn."
       ]
      },
      {
@@ -441,7 +439,7 @@
       "cuando": "15 de junio",
       "titulo": "Pasan las islas Canarias",
       "parrafos": [
-       "Se veían muy lindas desde el mar, pero no bajan. El viento ayuda y avanzan rápido. La fecha es de Wilkinson."
+       "Se veían muy lindas desde el mar, pero no bajan. El viento ayuda y avanzan rápido."
       ]
      },
      {
@@ -450,7 +448,7 @@
       "cuando": "25 de junio",
       "titulo": "Tormenta tropical",
       "parrafos": [
-       "Según Wilkinson, ese domingo a la tarde los agarra una tormenta tropical."
+       "Ese domingo a la tarde los agarra una tormenta tropical."
       ]
      },
      {
@@ -459,7 +457,7 @@
       "cuando": "28 de junio",
       "titulo": "Cruzan el ecuador",
       "parrafos": [
-       "Por esos días ven una ballena y peces voladores. El día lo da Wilkinson."
+       "Por esos días ven una ballena y peces voladores."
       ]
      },
      {
@@ -486,7 +484,7 @@
       "cuando": "26 de julio",
       "titulo": "¡Tierra!",
       "parrafos": [
-       "Según Wilkinson, a las siete de la mañana William Jenkins ve tierra desde el palo. Al mediodía doblan la península Valdés, y a eso de las diez de la noche ven la entrada del golfo Nuevo. El barco dispara su cañón."
+       "Según Wilkinson, a las siete de la mañana William Jenkins ve tierra desde el palo. Al mediodía doblan la península Valdés, y a eso de las diez de la noche ven la entrada del golfo Nuevo, y entran esa misma noche. El barco dispara su cañón."
       ],
       "versiones": {
        "titulo": "Lo que no coincide",
@@ -502,8 +500,8 @@
       "cuando": "27 de julio",
       "titulo": "Encuentran a Lewis Jones",
       "parrafos": [
-       "Amanecen dentro del golfo; según Wilkinson, sin ver señales de los que debían esperarlos. Al mediodía ven una goleta fondeada al fondo de la bahía: era la de Lewis Jones y Edwin Roberts, que habían viajado antes para preparar la llegada.",
-       "Después bajan los botes al agua, y todos quieren ir en el primero. Uno o dos se tiran al mar antes de que el bote llegue a tierra: Wilkinson dice que fue Hugh Hughes."
+       "Amanecen dentro del golfo, sin ver señales de los que debían esperarlos. Al mediodía ven una goleta fondeada al fondo de la bahía: era la de Lewis Jones y Edwin Roberts, que habían viajado antes para preparar la llegada.",
+       "Después bajan los botes al agua, y todos quieren ir en el primero. Uno o dos se tiran al mar antes de que el bote llegue a tierra: Wilkinson dice que fue Hugh Hughes, uno de los pasajeros."
       ],
       "versiones": {
        "titulo": "Cómo subió Lewis Jones: tres versiones",
@@ -568,7 +566,7 @@
     "lista": "pasajeros",
     "parrafos": [
      "En Liverpool eran 153, escribió Abraham Matthews. Nuestra lista tiene {nombres} nombres.",
-     "Por lo menos {menores} de los que embarcaron tenían menos de 13 años; de {sin_edad} no sabemos la edad.",
+     "De esos, {embarcaron} figuran como embarcados en Liverpool. Por lo menos {menores} tenían menos de 13 años; de {sin_edad} no sabemos la edad.",
      "Había labradores, mineros, canteros, herreros, carpinteros, albañiles, sastres, zapateros, un imprentero, un médico y tres pastores."
     ],
     "cuentas": {
@@ -576,29 +574,29 @@
      "intro": "Porque no cuentan a los mismos.",
      "filas": [
       [
-       "152",
-       "aprobó el inspector del puerto, según Susan Wilkinson: sin los bebés de menos de un año ni los cuatro que trabajaban a bordo para pagarse el pasaje."
+       "152 pasajeros",
+       "aprobó el inspector del puerto, según Susan Wilkinson. No contó a los bebés de menos de un año ni a los cuatro que trabajaban a bordo para pagarse el pasaje."
       ],
       [
-       "153",
-       "eran al salir, dice también el relato de 1919."
+       "153 personas",
+       "salieron de Liverpool según el relato de 1919. Es el mismo número que da Abraham Matthews."
       ],
       [
-       "162",
-       "nombres tienen la lista que un pasajero, Richard Berwyn, hizo en 1866 y la que publicó el escritor chubutense Elvey MacDonald en 1999, con esos cuatro adentro."
+       "162 nombres",
+       "tiene la lista que un pasajero, Richard Berwyn, hizo en 1866. También los tiene la que publicó el escritor chubutense Elvey MacDonald en 1999. Las dos incluyen a esos cuatro."
       ],
       [
-       "{lista_1894}",
-       "nombres tiene la lista de Matthews, contando a los {esperaban} que esperaban en la costa."
+       "{lista_1894} nombres",
+       "tiene la lista de Matthews, que cuenta también a los {esperaban} que esperaban en la costa."
       ],
       [
-       "{nombres}",
-       "tiene la nuestra, porque junta tres listas que no coinciden, de 1894, 1914 y 1999, y suma a los {nacidos} que nacieron en el viaje o al llegar."
+       "{nombres} nombres",
+       "tiene la nuestra. Junta tres listas que no coinciden, de 1894, 1914 y 1999, y suma a los {nacidos} que nacieron en el viaje o al llegar. La de 1999 es la que reunió el historiador Jeremy Howat, no la de MacDonald."
       ]
      ]
     },
     "nota": "Primero van los apellidos con más gente. Tocá uno para ver los nombres. Tener el mismo apellido no quiere decir que fueran parientes, y en una familia puede haber hijos con otro apellido.",
-    "origen": "Los lugares con más gente en nuestra lista de nombres, sin los que nacieron en el camino; un barrio o un pueblo vecino cuenta para su ciudad.",
+    "origen": "Los lugares con más gente en nuestra lista de nombres, sin los que nacieron en el viaje o al llegar; un barrio o un pueblo vecino cuenta para su ciudad.",
     "fuentes": [
      {
       "texto": "Abraham Matthews, 1894: el viaje",
@@ -631,7 +629,8 @@
    },
    "murieron": {
     "parrafos": [
-     "Las fechas son de Susan Wilkinson, y las que dicen «hacia» son aproximadas."
+     "Las fechas son de Susan Wilkinson, y las que dicen «hacia» son aproximadas.",
+     "Varias de estas muertes las cuenta también Abraham Matthews."
     ],
     "versiones": {
      "titulo": "Las cuentas de otros testigos no coinciden",
@@ -696,24 +695,6 @@
    "resumen": "La goleta que salió de Nueva York para el Chubut y se perdió en la costa de Brasil.",
    "descripcion": "La goleta que salió de Nueva York con galeses para el Chubut en 1874 y encalló en Brasil: el viaje paso a paso, quiénes venían y qué falta saber.",
    "hay": "El viaje paso a paso",
-   "fuentes": [
-    {
-     "texto": "Carta de D. S. Davies, Y Dydd, 3 de julio de 1874 (en galés)",
-     "url": "https://newspapers.library.wales/view/3147579/3147589"
-    },
-    {
-     "texto": "La misma carta en Baner ac Amserau Cymru, 24 de junio de 1874",
-     "url": "https://newspapers.library.wales/view/4291988/4292002"
-    },
-    {
-     "texto": "Carta de D. S. Davies, 1874",
-     "url": "https://www.peoplescollection.wales/items/617781"
-    },
-    {
-     "texto": "Y Drafod, 21 de septiembre de 1917",
-     "url": "/prensa/y-drafod/1917-09-21/"
-    }
-   ],
    "barco": {
     "parrafos": [
      "Los que viajaban formaron una compañía, compraron el barco y lo cargaron con 250 toneladas de herramientas."
@@ -771,7 +752,7 @@
       "cuando": "14 de febrero de 1874",
       "titulo": "Salen de Nueva York",
       "parrafos": [
-       "Van también 6 marineros."
+       "Con los pasajeros van 6 marineros."
       ]
      },
      {
@@ -848,7 +829,7 @@
    },
    "familias": {
     "parrafos": [
-     "Eran 33 pasajeros. No tenemos una lista. En 1889 el poeta Gutyn Ebrill, que vivía en la colonia, nombró a algunos en una carta: Dafydd Gruffydd, del sur de Gales, y su esposa; una hija de él y su marido, Zechariah Jones; Siencyn Richards y Dafydd James.",
+     "Eran 33 pasajeros. En 1889 el poeta Gutyn Ebrill, que vivía en la colonia, nombró a algunos en una carta: Dafydd Gruffydd, del sur de Gales, y su esposa; una hija de él y su marido, Zechariah Jones; Siencyn Richards y Dafydd James.",
      "Dafydd Gruffydd acababa de morir, a los 69 años. Los demás ya habían muerto."
     ],
     "fuentes": [
@@ -910,24 +891,6 @@
    "resumen": "El vapor que llevó a un grupo de galeses de Liverpool a Buenos Aires. De ahí siguieron al Chubut en otro barco.",
    "descripcion": "El vapor que en 1874 llevó a galeses de Liverpool a Buenos Aires, camino al Chubut: el viaje paso a paso, contado por un pasajero, y los nombres que publicó un diario.",
    "hay": "El viaje paso a paso y {nombres} nombres",
-   "fuentes": [
-    {
-     "texto": "Diario de Robert Owens, Baner ac Amserau Cymru, 25 de julio de 1874",
-     "url": "https://newspapers.library.wales/view/4292109/4292116"
-    },
-    {
-     "texto": "Lista de pasajeros, Baner ac Amserau Cymru, 8 de julio de 1874",
-     "url": "https://newspapers.library.wales/view/4292040/4292054"
-    },
-    {
-     "texto": "Abraham Matthews, 1894",
-     "url": "https://cy.wikisource.org/wiki/Hanes_y_Wladfa_Gymreig_yn_Patagonia_(Testun_cyfansawdd)"
-    },
-    {
-     "texto": "Tyne Built Ships",
-     "url": "https://www.tynebuiltships.co.uk/H-Ships/hipparchus1867.html"
-    }
-   ],
    "barco": {
     "parrafos": [],
     "pie": "La silueta sigue el largo del Hipparchus y la forma de los vapores de esos años. No es un retrato.",
@@ -942,23 +905,12 @@
     "fichas": [
      {
       "id": "comida",
-      "titulo": "Qué comían",
+      "titulo": "Comida y domingos",
       "resumen": "A bordo comían 226 personas.",
       "parrafos": [
-       "En Lisboa cargaron vino, aceite, papas, higos y naranjas."
+       "En Lisboa cargaron vino, aceite, papas, higos y naranjas.",
+       "Los domingos predicaban los pastores que iban a la colonia."
       ],
-      "fuentes": [
-       {
-        "texto": "Diario de Robert Owens, Baner ac Amserau Cymru, 25 de julio de 1874 (en galés)",
-        "url": "https://newspapers.library.wales/view/4292109/4292116"
-       }
-      ]
-     },
-     {
-      "id": "domingos",
-      "titulo": "Los domingos",
-      "resumen": "Predicaban los pastores que iban a la colonia.",
-      "parrafos": [],
       "fuentes": [
        {
         "texto": "Diario de Robert Owens, Baner ac Amserau Cymru, 25 de julio de 1874 (en galés)",
@@ -1082,6 +1034,10 @@
      {
       "texto": "Baner ac Amserau Cymru, 14 de noviembre de 1874",
       "url": "/prensa/recortes/1874-11-14/#a2"
+     },
+     {
+      "texto": "Abraham Matthews, 1894 (el libro entero, en galés)",
+      "url": "https://cy.wikisource.org/wiki/Hanes_y_Wladfa_Gymreig_yn_Patagonia_(Testun_cyfansawdd)"
      }
     ]
    },
@@ -1122,16 +1078,6 @@
    "resumen": "La goleta que trajo al Chubut al segundo grupo de galeses de Estados Unidos.",
    "descripcion": "La goleta que salió de Nueva York en 1875 con galeses de Estados Unidos y llegó al Chubut en Navidad: el viaje paso a paso y qué falta saber.",
    "hay": "El viaje paso a paso",
-   "fuentes": [
-    {
-     "texto": "Carta del capitán Rogers, Baner ac Amserau Cymru, 15 de abril de 1876 (en galés)",
-     "url": "https://newspapers.library.wales/view/4294757/4294764"
-    },
-    {
-     "texto": "Y Drafod, 10 de julio de 1914",
-     "url": "/prensa/y-drafod/1914-07-10/#a30"
-    }
-   ],
    "barco": {
     "parrafos": [],
     "pie": "Dibujamos una goleta cualquiera, con línea cortada: no es su retrato.",
@@ -1256,7 +1202,7 @@
    },
    "familias": {
     "parrafos": [
-     "Varias familias venían de Hyde Park, en Pensilvania. No tenemos una lista."
+     "Varias familias venían de Hyde Park, en Pensilvania."
     ],
     "nacieron": [
      {
@@ -1409,20 +1355,6 @@
    "resumen": "El vapor que trajo a cientos de galeses al golfo Nuevo, y con ellos el ferrocarril.",
    "descripcion": "El vapor que llegó al golfo Nuevo en 1886 con unas 465 personas y dos locomotoras: la vida a bordo, el viaje paso a paso y los chicos que murieron.",
    "hay": "El viaje paso a paso y la vida a bordo",
-   "fuentes": [
-    {
-     "texto": "Clydeships",
-     "url": "http://www.clydeships.co.uk/view.php?ref=20115&vessel=VESTA"
-    },
-    {
-     "texto": "The Welsh of Patagonia",
-     "url": "http://welshofpatagonia.com/welsh-patagonian-genealogical-index/ship-records/"
-    },
-    {
-     "texto": "Y Celt, 29 de octubre de 1886",
-     "url": "https://newspapers.library.wales/view/3132894/3132898"
-    }
-   ],
    "barco": {
     "parrafos": [],
     "pie": "La silueta sigue el largo del Vesta y la forma de los vapores de esos años. No es un retrato.",
@@ -1634,7 +1566,7 @@
    },
    "familias": {
     "parrafos": [
-     "Venían unas 465 personas. Dos ya habían viajado en el Mimosa. En el museo todavía no tenemos la lista de sus nombres."
+     "Venían unas 465 personas. Dos ya habían viajado en el Mimosa."
     ],
     "nacieron": [
      {

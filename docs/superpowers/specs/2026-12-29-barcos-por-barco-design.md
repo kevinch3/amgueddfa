@@ -70,8 +70,8 @@ The 3D view, or the silhouette with «No es un retrato» and what is known (kind
 that is not there: a missing photograph or plan is said once, in `#falta`; measures; «Qué es seguro y qué no» in four words: *medido,
 visto, contado, supuesto*. Then the cards about the ship itself: sails, flag, boats, the ship that did not come.
 
-**The part buttons are links to the cards**, below the view. With 3D on, a touch turns the ship to that part and a short
-line names it with a link «Leer»; the page does not jump by itself. Without JavaScript they are plain links. The card
+**The part buttons are links to the cards**, between the view and its caption. With 3D on, a touch turns the ship to that part and a short
+line names it with a link «Leer»; the page does not jump to the text, and only brings the view back if it was mostly out of sight. Without JavaScript they are plain links. The card
 text exists once.
 
 ### 2. Cómo vivían a bordo (`#vida`)
@@ -83,7 +83,7 @@ A map with **numbered points, and the same numbers in the list of steps**. Steps
 («10 a 12»). Every step is on the page. **The ship sails to the step being read**: by scrolling to it, by touching it, or
 with Anterior / Siguiente under the map, and a line says in words which step it is. The page is never scrolled for the
 visitor. On a wide screen the map stays beside the list. On a phone it stays above it and never covers the text: the ship
-waits, and sails when the map comes back into view, or with «Ver en el mapa» in each step. With reduced motion it jumps.
+waits, and when the map comes back into view it sails to the furthest step read (going back up does not lower it) or to the one chosen, or with «Ver en el mapa» in each step. With reduced motion it jumps.
 Without JavaScript the map has its numbered points and the full line, and the list is complete. Weather and events only. Where the sources disagree, the step tells what they
 share and the versions are under a fold.
 
@@ -111,7 +111,7 @@ newer browsers open by themselves, and the script opens it in the others.
 
 ### Who tells it
 
-A page that uses Susan Wilkinson's book says so once near the top, in the ship's `presentacion` (the passengers page shows the same text).
+A page that uses Susan Wilkinson's book says so once near the top, in the ship's `presentacion` (the passengers page has its own, in `barcos-pasajeros.json`: it takes less from her).
 Each chapter names her, Abraham Matthews and Elvey MacDonald in full the first time (`EN_PLENO`, checked by `validar`), and
 the 1919 account is explained once.
 

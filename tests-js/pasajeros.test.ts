@@ -49,6 +49,12 @@ describe('validarPasajeros', () => {
     expect(validarPasajeros(datos(persona({ nacio: suceso({ lugar: 'antes' }) })))).toEqual(['Ann, nacio: lugar desconocido']);
     expect(validarPasajeros(datos(persona({ nacio: suceso({ lugar: undefined }) })))).toEqual(['Ann, nacio: lugar desconocido']); // births have no words for an unknown place
   });
+  it('says who a writer is before quoting them, and does not count the titles of the sources', () => {
+    const d = datos(persona({ vida: 'Lo cuenta Wilkinson.', fuentes: [libro] }));
+    expect(validarPasajeros(d)).toEqual(['presentacion: no dice quién es Wilkinson']);
+    expect(validarPasajeros({ ...d, presentacion: ['Sale del libro de Susan Wilkinson.'] })).toEqual([]);
+    expect(validarPasajeros(datos(persona({ vida: 'Era sastre.', fuentes: [{ ...libro, autor: 'S. Wilkinson' }] })))).toEqual([]);
+  });
   it('takes a book cited by its page for what is told of a person, and a child born later that no list names', () => {
     expect(validarPasajeros(datos(persona({ vida: 'algo', fuentes: [libro] })))).toEqual([]);
     expect(validarPasajeros(datos(persona({ listas: [], nacio: suceso() })))).toEqual([]);

@@ -18,6 +18,7 @@ export function tope(texto: string, ritmo: number): number {
 
 export class VozSistema implements Voz {
   readonly limite = 5000;
+  /** Without a name, only a language: the system picks its voice. */
   private voz: Elegida | null = null;
   /** Held: Chrome forgets the events of an utterance nobody keeps. */
   private dicho: SpeechSynthesisUtterance | null = null;
@@ -79,7 +80,7 @@ export class VozSistema implements Voz {
     const hablar = () => {
       const u = new this.Dicho(texto);
       this.dicho = u;
-      u.voice = this.voz as SpeechSynthesisVoice;
+      if (this.voz!.name) u.voice = this.voz as SpeechSynthesisVoice;
       u.lang = this.voz!.lang;
       u.rate = ritmo;
       const desde = Date.now();
@@ -113,6 +114,8 @@ export class VozSistema implements Voz {
         // It stopped and nobody said so.
         if (callada >= 2) fin();
       }), TIC);
+      // iOS leaves it paused after the page was in the background.
+      if (this.synth.paused) this.synth.resume();
       this.synth.speak(u);
     };
     const falta = this.cancelado + TRAS_CANCELAR - Date.now();

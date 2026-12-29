@@ -1150,7 +1150,7 @@
     "escuchar_limites": "Gli annunci dei giornali e i testi in altre lingue non vengono letti. I nomi gallesi dentro un testo spagnolo possono suonare male. Se lo schermo del telefono si blocca, la lettura può fermarsi. Se usi uno screen reader, conviene metterlo in pausa mentre ascolti.",
     "escuchar_instalar_titulo": "Come installare una voce spagnola",
     "escuchar_instalar_android": "Android: Impostazioni, Accessibilità, Output da testo a voce; nelle impostazioni del motore vocale scegli di installare i dati vocali e poi lo spagnolo.",
-    "escuchar_instalar_ios": "iPhone, iPad e Mac: hanno già una voce spagnola. Per aggiungerne altre vai in Impostazioni, Accessibilità, e cerca le voci nella sezione sulla lettura e i contenuti letti ad alta voce.",
+    "escuchar_instalar_ios": "iPhone, iPad e Mac: hanno già una voce spagnola. Per aggiungerne altre vai in Impostazioni, Accessibilità, e cerca le voci nella sezione sulla lettura e i contenuti letti ad alta voce. Se non si sente nulla, alza il volume o disattiva la modalità silenziosa.",
     "escuchar_instalar_windows": "Windows: Impostazioni, Data/ora e lingua, Voce, Aggiungi voci. Poi chiudi e riapri il browser.",
     "escuchar_instalar_app": "Se hai aperto la pagina da un'altra app, come Facebook o Instagram, aprila nel tuo browser: dentro quelle app potrebbero non esserci voci.",
     "normas_titulo": "Le norme che seguiamo",
@@ -1836,6 +1836,7 @@
     "sin_voz": "Non abbiamo trovato una voce spagnola installata su questo dispositivo.",
     "rechazada": "Hai scelto di non usare la voce di internet, e su questo dispositivo non ce n'è un'altra in spagnolo.",
     "cambiar": "Cambia la risposta",
+    "mudo": "Non si sente? Alza il volume o disattiva la modalità silenziosa.",
     "sin_lectura": "Questo browser non può leggere ad alta voce. Apri la pagina in Chrome, Safari o Firefox.",
     "ayuda": "Come installare una voce"
   },

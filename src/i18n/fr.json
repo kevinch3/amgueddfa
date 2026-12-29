@@ -1150,7 +1150,7 @@
     "escuchar_limites": "Les petites annonces des journaux et les textes dans d'autres langues ne sont pas lus. Les noms gallois dans un texte espagnol peuvent être mal prononcés. Si l'écran du téléphone se verrouille, la lecture peut s'arrêter. Si vous utilisez un lecteur d'écran, mieux vaut le mettre en pause pendant l'écoute.",
     "escuchar_instalar_titulo": "Comment installer une voix espagnole",
     "escuchar_instalar_android": "Android : Paramètres, Accessibilité, Synthèse vocale ; dans les paramètres du moteur vocal, choisissez d'installer les données vocales, puis l'espagnol.",
-    "escuchar_instalar_ios": "iPhone, iPad et Mac : ils ont déjà une voix espagnole. Pour en ajouter d'autres, allez dans Réglages, Accessibilité, et cherchez les voix dans la section sur la lecture et le contenu énoncé.",
+    "escuchar_instalar_ios": "iPhone, iPad et Mac : ils ont déjà une voix espagnole. Pour en ajouter d'autres, allez dans Réglages, Accessibilité, et cherchez les voix dans la section sur la lecture et le contenu énoncé. Si vous n'entendez rien, montez le volume ou désactivez le mode silencieux.",
     "escuchar_instalar_windows": "Windows : Paramètres, Heure et langue, Voix, Ajouter des voix. Fermez ensuite le navigateur et rouvrez-le.",
     "escuchar_instalar_app": "Si vous avez ouvert la page depuis une autre application, comme Facebook ou Instagram, ouvrez-la dans votre navigateur : ces applications n'ont parfois aucune voix.",
     "normas_titulo": "Les normes que nous suivons",
@@ -1836,6 +1836,7 @@
     "sin_voz": "Nous n'avons trouvé aucune voix espagnole installée sur cet appareil.",
     "rechazada": "Vous avez choisi de ne pas utiliser la voix d'internet, et il n'y en a pas d'autre en espagnol sur cet appareil.",
     "cambiar": "Changer ma réponse",
+    "mudo": "Pas de son ? Montez le volume ou désactivez le mode silencieux.",
     "sin_lectura": "Ce navigateur ne peut pas lire à voix haute. Ouvrez la page dans Chrome, Safari ou Firefox.",
     "ayuda": "Comment installer une voix"
   },

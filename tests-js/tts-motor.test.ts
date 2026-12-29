@@ -256,6 +256,18 @@ describe('VozSistema', () => {
     expect(perdida.termina).toHaveBeenCalledOnce();
   });
 
+  it('asks for the language alone when it has no voice by name, and wakes a paused engine first', () => {
+    const { s, voz } = synthFalso([]);
+    const orden: string[] = [];
+    Object.assign(s, { paused: true, resume: () => { orden.push('resume'); } });
+    const speak = s.speak;
+    s.speak = (d) => { orden.push('speak'); speak(d); };
+    voz.con({ name: '', lang: 'es-MX' }).decir(['Hola.'], 'es', 1, oyente());
+    expect(orden).toEqual(['resume', 'speak']);
+    expect(s.dichos[0].lang).toBe('es-MX');
+    expect(s.dichos[0].voice).toBeUndefined();
+  });
+
   it('gives a long year time to be read', () => {
     expect(tope('1865', 1)).toBeGreaterThan(tope('mil', 1) + 1500);
   });

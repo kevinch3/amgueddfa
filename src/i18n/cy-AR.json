@@ -1150,7 +1150,7 @@
     "escuchar_limites": "Dydy hysbysebion bach y papurau newydd na thestunau mewn ieithoedd eraill ddim yn cael eu darllen. Mi all enwau Cymraeg mewn testun Sbaeneg swnio'n chwithig. Os ydy sgrin y ffôn yn cloi, mi all y darllen stopio. Os 'dach chi'n defnyddio darllenydd sgrin, mae'n well ei oedi tra 'dach chi'n gwrando.",
     "escuchar_instalar_titulo": "Sut i osod llais Sbaeneg",
     "escuchar_instalar_android": "Android: Gosodiadau, Hygyrchedd, Allbwn testun-i-leferydd; yng ngosodiadau'r peiriant llais, dewiswch osod data llais ac wedyn Sbaeneg.",
-    "escuchar_instalar_ios": "iPhone, iPad a Mac: mae llais Sbaeneg arnyn nhw'n barod. I ychwanegu rhai eraill, ewch i Gosodiadau, Hygyrchedd, a chwiliwch am y lleisiau yn yr adran ar ddarllen a chynnwys llafar.",
+    "escuchar_instalar_ios": "iPhone, iPad a Mac: mae llais Sbaeneg arnyn nhw'n barod. I ychwanegu rhai eraill, ewch i Gosodiadau, Hygyrchedd, a chwiliwch am y lleisiau yn yr adran ar ddarllen a chynnwys llafar. Os nad oes dim i'w glywed, codwch y sain neu diffoddwch y modd distaw.",
     "escuchar_instalar_windows": "Windows: Gosodiadau, Amser ac iaith, Lleferydd, Ychwanegu lleisiau. Wedyn caewch y porwr a'i agor eto.",
     "escuchar_instalar_app": "Os agoroch chi'r dudalen o ap arall, fel Facebook neu Instagram, agorwch hi yn eich porwr: ella does 'na ddim lleisiau y tu mewn i'r apiau hynny.",
     "normas_titulo": "Y safonau 'dan ni'n eu dilyn",
@@ -1836,6 +1836,7 @@
     "sin_voz": "Welson ni ddim llais Sbaeneg wedi'i osod ar y ddyfais yma.",
     "rechazada": "Mi ddewisoch chi beidio â defnyddio llais y rhyngrwyd, a does dim llais Sbaeneg arall ar y ddyfais yma.",
     "cambiar": "Newid yr ateb",
+    "mudo": "Dim sain? Codwch y sain neu diffoddwch y modd distaw ar y ffôn.",
     "sin_lectura": "Fedr y porwr yma ddim darllen yn uchel. Agorwch y dudalen yn Chrome, Safari neu Firefox.",
     "ayuda": "Sut i osod llais"
   },

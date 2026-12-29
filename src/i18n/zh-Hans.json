@@ -1150,7 +1150,7 @@
     "escuchar_limites": "报纸的分类广告和其他语言的文本不会朗读。西班牙语文本中的威尔士语名字可能发音不准。手机锁屏后，朗读可能会停止。如果您使用屏幕阅读器，建议在收听时将其暂停。",
     "escuchar_instalar_titulo": "如何安装西班牙语语音",
     "escuchar_instalar_android": "Android：设置、无障碍、文字转语音输出；在语音引擎的设置中选择安装语音数据，然后选择西班牙语。",
-    "escuchar_instalar_ios": "iPhone、iPad 和 Mac：已自带西班牙语语音。如需添加其他语音，请前往“设置”、“辅助功能”，在朗读内容相关的部分中查找语音。",
+    "escuchar_instalar_ios": "iPhone、iPad 和 Mac：已自带西班牙语语音。如需添加其他语音，请前往“设置”、“辅助功能”，在朗读内容相关的部分中查找语音。如果听不到声音，请调高音量或关闭静音模式。",
     "escuchar_instalar_windows": "Windows：设置、时间和语言、语音、添加语音。然后关闭并重新打开浏览器。",
     "escuchar_instalar_app": "如果您是从 Facebook 或 Instagram 等其他应用中打开本页的，请在浏览器中打开：这些应用内可能没有语音。",
     "normas_titulo": "我们遵循的标准",
@@ -1836,6 +1836,7 @@
     "sin_voz": "此设备上没有找到已安装的西班牙语语音。",
     "rechazada": "您选择了不使用联网语音，而此设备上没有其他西班牙语语音。",
     "cambiar": "更改回答",
+    "mudo": "听不到声音？请调高音量或关闭静音模式。",
     "sin_lectura": "此浏览器无法朗读。请在 Chrome、Safari 或 Firefox 中打开本页。",
     "ayuda": "如何安装语音"
   },

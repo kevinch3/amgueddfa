@@ -1150,7 +1150,7 @@
     "escuchar_limites": "No se leen los avisos clasificados de los diarios ni los textos en otros idiomas. Los nombres galeses dentro de un texto en castellano pueden sonar mal. Si se bloquea la pantalla del teléfono, la lectura puede detenerse. Si usa un lector de pantalla, conviene pausarlo mientras escucha.",
     "escuchar_instalar_titulo": "Cómo instalar una voz en castellano",
     "escuchar_instalar_android": "Android: Ajustes, Accesibilidad, Salida de texto a voz; en los ajustes del motor de voz, elija instalar datos de voz y luego español.",
-    "escuchar_instalar_ios": "iPhone, iPad y Mac: ya traen una voz en español. Para agregar otras, vaya a Ajustes, Accesibilidad, y busque las voces en la sección de lectura y contenido hablado.",
+    "escuchar_instalar_ios": "iPhone, iPad y Mac: ya traen una voz en español. Para agregar otras, vaya a Ajustes, Accesibilidad, y busque las voces en la sección de lectura y contenido hablado. Si no se oye nada, suba el volumen o saque el teléfono del modo silencio.",
     "escuchar_instalar_windows": "Windows: Configuración, Hora e idioma, Voz, Agregar voces. Después, cierre y vuelva a abrir el navegador.",
     "escuchar_instalar_app": "Si abrió la página desde otra aplicación, como Facebook o Instagram, ábrala en su navegador: dentro de esas aplicaciones puede no haber voces.",
     "normas_titulo": "Normas que seguimos",
@@ -1836,6 +1836,7 @@
     "sin_voz": "No encontramos una voz en castellano instalada en este aparato.",
     "rechazada": "Elegiste no usar la voz de internet, y no hay otra en castellano en este aparato.",
     "cambiar": "Cambiar la respuesta",
+    "mudo": "¿No se oye? Subí el volumen o sacá el teléfono del modo silencio.",
     "sin_lectura": "Este navegador no puede leer en voz alta. Abrí la página en Chrome, Safari o Firefox.",
     "ayuda": "Cómo instalar una voz"
   },

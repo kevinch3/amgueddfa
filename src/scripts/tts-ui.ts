@@ -7,6 +7,7 @@ import { elegirVoz, enApp } from '../lib/tts-sistema';
 import { extraerBloques, piezasDePagina, type Pieza, type TtsBloque } from '../lib/tts-texto';
 import { getAjustes, setAjustes } from './lectura';
 import { Lector, type Elegir, type TtsEstado, type TtsSnapshot } from './tts-motor';
+import { SonidoApple, esAppleTactil, silencio } from './tts-apple';
 import { VozPiper } from './tts-voz-piper';
 import { VozSistema } from './tts-voz-sistema';
 
@@ -23,11 +24,15 @@ if (bar) {
   const despuesBtn = $<HTMLButtonElement>('[data-tts-despues]');
   const preguntaEl = $('[data-tts-pregunta]');
   const ayudaEl = $('[data-tts-ayuda]');
+  const mudoEl = $('[data-tts-mudo]');
   const menuBtn = document.querySelector<HTMLButtonElement>('[data-tts-menu]');
 
   const sistema = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window ? new VozSistema(speechSynthesis, SpeechSynthesisUtterance) : null;
   const piper = typeof Worker !== 'undefined' && typeof WebAssembly !== 'undefined' ? new VozPiper(bar.dataset.ttsWasm || '/tts/') : null;
   const android = /Android/.test(navigator.userAgent);
+  const apple = esAppleTactil(navigator.userAgent, navigator.maxTouchPoints)
+    ? new SonidoApple((navigator as { audioSession?: { type: string } }).audioSession, () => new Audio(URL.createObjectURL(silencio())))
+    : null;
   const mb = tamanoMb(VOZ_CY.tamanoBytes);
 
   let blocks: TtsBloque[] = [];
@@ -38,9 +43,18 @@ if (bar) {
   /** Answers at once whenever it can: iOS only lets a page speak inside the click. */
   const elegir: Elegir = (lang, descargar, progreso) => {
     const delAparato = () => (sistema ? elegirVoz(sistema.voces(), lang, getAjustes().internet, android) : ({ tipo: 'ninguna' } as const));
+    // Every iPhone reads Spanish, also before its list of voices arrives, or without one.
+    const porIdioma = () => {
+      apple!.despertar();
+      return sistema!.con({ name: '', lang: 'es-MX' });
+    };
     const usar = () => {
       const e = delAparato();
-      if (e.tipo === 'voz') return sistema!.con(e.voz);
+      if (e.tipo === 'voz') {
+        apple?.despertar();
+        return sistema!.con(e.voz);
+      }
+      if (apple && sistema && lang === 'es') return porIdioma();
       if (e.tipo === 'preguntar') return { estado: 'ask', empresa: e.empresa } as const;
       if (e.tipo === 'rechazada') return { estado: 'refused' } as const;
       if (lang !== 'cy' || !piper) return { estado: 'no-voice' } as const;
@@ -51,7 +65,7 @@ if (bar) {
         return piper;
       })();
     };
-    if (!sistema || sistema.sabe) return usar();
+    if (!sistema || sistema.sabe || (apple && lang === 'es')) return usar();
     // The saved Welsh voice starts loading while the list of the device's voices arrives.
     if (lang === 'cy') void piper?.bajado().then((si) => si && piper.cargar(progreso)).catch(() => {});
     return sistema.esperarVoces().then(usar);
@@ -111,6 +125,9 @@ if (bar) {
     // Not `disabled`: that would drop the keyboard focus when a download starts, or on the last section.
     playBtn.setAttribute('aria-disabled', String(estado === 'downloading'));
     statusEl.textContent = status;
+    const lee = estado === 'playing' || estado === 'preparing';
+    if (!lee) apple?.dormir();
+    mudoEl.hidden = !(apple && lee && snap.lang === 'es');
     preguntaEl.hidden = estado !== 'ask';
     // To the question, never to an answer: a second press would give it unread.
     if (estado === 'ask' && document.activeElement === playBtn) statusEl.focus({ preventScroll: true });

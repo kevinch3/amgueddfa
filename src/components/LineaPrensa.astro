@@ -16,6 +16,8 @@ const total = hoy - DESDE + 1;
 const anosDe = (ids: string[]) => ids.flatMap((id) => numeros(id).map((i) => i.fecha.year!));
 const anos = anosDe(coleccion ? [coleccion] : prensaAbierta().map((c) => c.id)).filter((y) => y >= DESDE);
 const partes = tramos(anos);
+// a paper's own line starts at its first issue, before DESDE too
+const conNumeros = coleccion && !mini ? tramos(anosDe([coleccion])) : [];
 const l = coleccion && !mini ? linea(numeros(coleccion).map((i) => i.numero!), epocasDe(coleccion), hoy) : null;
 const decadas = Array.from({ length: total }, (_, k) => DESDE + k).filter((y) => y % 20 === 0);
 const cuenta = (n: number) => (n === 1 ? t('prensa.un_numero') : t('prensa.n_numeros', { n }));
@@ -34,7 +36,7 @@ const externo = (u: string) => (u.startsWith('https://') ? 'noopener' : undefine
     <h2 id="lp-titulo">{t('prensa.linea.titulo')}</h2>
     <p>{t('prensa.linea.intro', { n: anos.length, anos: new Set(anos).size, total })}</p>
     <ol class="lp-hitos">
-      {HITOS.map((h) => <li style={`--x:${(((h.ano - DESDE) / total) * 100).toFixed(2)}%`}><strong>{h.ano}</strong> {t(`prensa.linea.hitos.${h.id}`)}</li>)}
+      {HITOS.map((h) => <li style={`--x:${(((h.ano - DESDE) / total) * 100).toFixed(2)}%`}><strong>{h.ano}</strong> {h.url ? <a href={url(h.url)}>{t(`prensa.linea.hitos.${h.id}`)}</a> : t(`prensa.linea.hitos.${h.id}`)}</li>)}
     </ol>
     <div class="lp-tira" style={`--n:${total}`} role="img" aria-label={t('prensa.linea.tramos', { anos: partes.map(tramo).join(', ') })}>
       {partes.map((p) => <i style={`grid-column:${p[0] - DESDE + 1}/${p[1] - DESDE + 2}`} title={tramo(p)}></i>)}
@@ -48,7 +50,7 @@ const externo = (u: string) => (u.startsWith('https://') ? 'noopener' : undefine
     <h2 id="lp-titulo">{t('prensa.linea.detalle')}</h2>
     {l.hitos.length > 0 && (
       <ol class="lp-hitos lp-dos">
-        {l.hitos.map((h) => <li style={`--x:${(((h.col - 1) / l.columnas) * 100).toFixed(2)}%`}><strong>{h.ano}</strong> {t(`prensa.linea.hitos.${h.id}`)}</li>)}
+        {l.hitos.map((h) => <li style={`--x:${(((h.col - 1) / l.columnas) * 100).toFixed(2)}%`}><strong>{h.ano}</strong> {h.url ? <a href={url(h.url)}>{t(`prensa.linea.hitos.${h.id}`)}</a> : t(`prensa.linea.hitos.${h.id}`)}</li>)}
       </ol>
     )}
     <div class:list={['lp-pista', l.bandas.length === 0 && 'lp-baja']} style={`--n:${l.columnas}`} aria-hidden="true">
@@ -58,7 +60,7 @@ const externo = (u: string) => (u.startsWith('https://') ? 'noopener' : undefine
       ))}
     </div>
     <div class="lp-eje" style={`--n:${l.columnas}`} aria-hidden="true">{l.marcas.map((m) => <span style={`grid-column:${m.col}`}>{m.mes && m.mes > 1 ? mesNombre(m.mes, locales, true) : m.ano}</span>)}</div>
-    <p class="lp-tramos"><span>{t('prensa.linea.tenemos')}</span> {partes.map((p) => <a href={url(`${coleccion}/${p[0]}/`)}>{tramo(p)}</a>)}</p>
+    <p class="lp-tramos"><span>{t('prensa.linea.tenemos')}</span> {conNumeros.map((p) => <a href={url(`${coleccion}/${p[0]}/`)}>{tramo(p)}</a>)}</p>
     <ul class="lp-leyenda">
       <li><i class="lp-si"></i>{t(l.unidad === 'mes' ? 'prensa.linea.barra_mes' : 'prensa.linea.barra')}</li>
       {l.bandas.some((b) => !b.dudoso) && <li><i class="lp-falta"></i>{t('prensa.linea.falta')}</li>}

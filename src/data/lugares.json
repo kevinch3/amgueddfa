@@ -593,6 +593,10 @@
       }
     ],
     "vista3d": "capilla-bethel-trevelin",
+    "ver_tambien": {
+      "texto": "El plebiscito de 1902 y el límite con Chile",
+      "ruta": "plebiscito-1902"
+    },
     "desplazamiento": [
       -7.0,
       -4.6

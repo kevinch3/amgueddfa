@@ -38,6 +38,13 @@ export const SITIO: Credito[] = [
   { key: 'ffmpeg', nombre: 'FFmpeg', href: 'https://ffmpeg.org/', licencia: 'LGPL-2.1+' },
 ];
 
+/** What the drawn maps are made from. The lines of /plebiscito-1902/ are a file of their own under the ODbL (LICENSE-DATA.md). */
+export const MAPAS: Credito[] = [
+  { key: 'osm', nombre: '© OpenStreetMap contributors', href: 'https://www.openstreetmap.org/copyright', licencia: 'ODbL 1.0' },
+  { key: 'naturalearth', nombre: 'Natural Earth', href: 'https://www.naturalearthdata.com/' },
+  { key: 'mapa1902', nombre: 'General Map of the Southern Region of the Argentine Republic and Chile (1902)', href: 'https://archive.org/details/argentinechilian00arge' },
+];
+
 /**
  * Who contributed to the archive and how much, from the approved contributions: most
  * first, then by name. The thank-you list on /creditos/ writes itself as people help.

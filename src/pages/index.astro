@@ -71,6 +71,14 @@ const destacados = LUGARES.filter((l) => l.destacado && l.vista3d).slice(0, 4);
     </div>
   </section>
 
+  {/* One line, not a band: a single page, reached from here, Prensa and Trevelin (docs/decisiones.md, 2026-12-29). */}
+  <section class="section measure portada-historia" aria-labelledby="plebiscito-t">
+    <h2 id="plebiscito-t"><a href={url('plebiscito-1902')}>{t('plebiscito.titulo')}</a></h2>
+    <p>{t('plebiscito.lema')}</p>
+    <p><a class="btn" href={url('plebiscito-1902')}>{t('plebiscito.entrar')}</a></p>
+    {locale() !== DEFAULT_LOCALE && <p class="muted small">{t('plebiscito.idioma')}</p>}
+  </section>
+
   <section class="section portada-lugares" aria-labelledby="lugares-t">
     <h2 id="lugares-t"><a href={url('lugares')}>{t('nav.lugares')}</a></h2>
     <p class="measure">{t('hub.lugares_lema')}</p>
@@ -106,7 +114,7 @@ const destacados = LUGARES.filter((l) => l.destacado && l.vista3d).slice(0, 4);
   .portada-barcos { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(14rem, 1fr); gap: 1.5rem; align-items: center; }
   .portada-barcos-foto img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border: 1px solid var(--rule); border-radius: 2px; }
   .portada-barcos h2 { margin-top: 0; }
-  .portada-barcos h2 a, .portada-lugares h2 a { color: inherit; text-decoration: none; }
+  .portada-barcos h2 a, .portada-historia h2 a, .portada-lugares h2 a { color: inherit; text-decoration: none; }
   .portada-ayudar .btn { margin-right: 1rem; }
   .portada-buscar { margin-top: 1.25rem; }
   .portada-buscar label { display: block; font: 600 1rem/1.3 var(--sans); margin-bottom: 0.4rem; }

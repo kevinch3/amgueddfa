@@ -1097,6 +1097,7 @@
       "letras_1": "Sångtexterna kommer från arkivets förvaltare och från gemenskapen. Spelaren anger varje verk med upphovsperson, rättigheter och källa. Om du har rättigheterna till en text och inte vill att den publiceras, se",
       "letras_derechos": "Upphovsrätt och borttagning av innehåll",
       "documentos_titulo": "Automatisk text i dokumenten",
+      "mapas_titulo": "Kartor",
       "sitio_titulo": "Webbplats och data",
       "gracias_titulo": "Tack",
       "gracias_1": "Ett särskilt tack till språkteknologienheten vid Bangoruniversitetet för att de publicerar sin walesiska modell öppet: utan den skulle walesiskan i Wladfas videor fortfarande sakna text.",
@@ -1117,7 +1118,10 @@
         "tts_cy": "Kymrisk röstmodell för lokal talsyntes i webbläsaren (Bangor University).",
         "tts_es": "Röstmodell för argentinsk spanska (Piper) för lokal uppläsning.",
         "onnxruntime": "Lokal exekvering av neuronnät i webbläsaren via WebAssembly.",
-        "piper_wasm": "Lokal fonetisering i webbläsaren för kymriska och spanska."
+        "piper_wasm": "Lokal fonetisering i webbläsaren för kymriska och spanska.",
+        "osm": "Platsernas lägen och några punkter på kartan över 1902 års gräns. Den kartans data publiceras under samma licens.",
+        "naturalearth": "Kuster, floder, sjöar och gränser. Allmän egendom.",
+        "mapa1902": "Den översiktskarta som Argentinas regering lät trycka i London under skiljeförfarandet. Från den har vi läst av linjerna som Argentina och Chile begärde."
       },
       "gracias_aportes": "Tack till de personer som har bidragit med uppgifter och dokument till arkivet:",
       "tts_titulo": "Lokal uppläsning i webbläsaren"
@@ -1601,6 +1605,12 @@
     },
     "pie": "Siffrorna kommer från den officiella rapporten för 1882, så som Y Drych publicerade dem den 26 april 1883. Den skrevs av en tjänsteman från regeringen, Finoquetto, och inte av nybyggarna, som det året vägrade att skicka sina barn till den nationella skolan. Ursprungsfolken är inte medräknade: rapporten nämner bara dem som kom för att handla.",
     "leer": "Läs hela rapporten"
+  },
+  "plebiscito": {
+    "titulo": "Folkomröstningen 1902",
+    "lema": "Vad vi vet om den 30 april i skolan i kolonin 16 de Octubre, och hur gränsen mot Chile drogs. Med en karta steg för steg.",
+    "entrar": "Läs artikeln",
+    "idioma": "Artikeln är på spanska tills vidare."
   },
   "cartas": {
     "titulo": "Brev från kolonin",

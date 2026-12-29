@@ -1097,6 +1097,7 @@
       "letras_1": "I testi di ciò che viene cantato sono forniti dal curatore dell'archivio e dalla comunità. Il lettore indica per ogni brano l'autore, i diritti e la fonte. Se detieni i diritti di un testo e non vuoi che sia pubblicato, vedi",
       "letras_derechos": "Diritto d'autore e rimozione dei contenuti",
       "documentos_titulo": "Testo automatico dei documenti",
+      "mapas_titulo": "Mappe",
       "sitio_titulo": "Sito e dati",
       "gracias_titulo": "Ringraziamenti",
       "gracias_1": "Un grazie speciale all'Unità di tecnologie linguistiche dell'Università di Bangor per aver pubblicato apertamente il suo modello di gallese: senza di esso il gallese dei video della Wladfa sarebbe ancora senza testo.",
@@ -1117,7 +1118,10 @@
         "tts_cy": "Modello vocale gallese per la sintesi locale nel browser (Bangor University).",
         "tts_es": "Modello vocale in spagnolo rioplatense (Piper) per la lettura locale.",
         "onnxruntime": "Esecuzione locale di reti neurali nel browser tramite WebAssembly.",
-        "piper_wasm": "Fonetizzazione locale nel browser per gallese e spagnolo."
+        "piper_wasm": "Fonetizzazione locale nel browser per gallese e spagnolo.",
+        "osm": "Posizioni dei luoghi e di alcuni punti della mappa del confine del 1902. I dati di quella mappa sono pubblicati con la stessa licenza.",
+        "naturalearth": "Coste, fiumi, laghi e confini. Pubblico dominio.",
+        "mapa1902": "La mappa generale che il governo argentino stampò a Londra durante l'arbitrato. Da lì abbiamo letto le linee che chiedevano l'Argentina e il Cile."
       },
       "gracias_aportes": "Grazie alle persone che hanno contribuito all'archivio con dati e documenti:",
       "tts_titulo": "Lettura ad alta voce nel browser"
@@ -1601,6 +1605,12 @@
     },
     "pie": "I numeri vengono dal rapporto ufficiale del 1882, come lo pubblicò Y Drych il 26 aprile 1883. Lo scrisse un funzionario del governo, Finoquetto, e non i coloni, che quell’anno si rifiutarono di mandare i figli alla scuola nazionale. I popoli originari non sono contati: il rapporto nomina solo quelli che vennero a commerciare.",
     "leer": "Leggi il rapporto completo"
+  },
+  "plebiscito": {
+    "titulo": "Il plebiscito del 1902",
+    "lema": "Quello che sappiamo del 30 aprile nella scuola della colonia 16 de Octubre, e come fu tracciato il confine con il Cile. Con una mappa passo per passo.",
+    "entrar": "Leggere l'articolo",
+    "idioma": "Per ora l'articolo è in spagnolo."
   },
   "cartas": {
     "titulo": "Lettere dalla colonia",

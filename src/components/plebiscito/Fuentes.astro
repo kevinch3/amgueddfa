@@ -1,0 +1,7 @@
+---
+import type { Fuente } from '../../lib/plebiscito';
+import { url } from '../../lib/paths';
+interface Props { fuentes: Fuente[] }
+const { fuentes } = Astro.props;
+---
+<p class="pb-fuente" data-tts-ignore>{fuentes.length > 1 ? 'Fuentes' : 'Fuente'}: {fuentes.map((f, i) => <>{i > 0 && ' · '}<a href={f.url.startsWith('/') ? url(f.url.slice(1)) : f.url} rel={f.url.startsWith('/') ? undefined : 'noopener'}>{f.texto}</a></>)}</p>

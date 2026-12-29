@@ -53,4 +53,15 @@ const festivales = defineCollection({
   }),
 });
 
-export const collections = { articulos, festivales };
+// The museum's own long texts that belong to no festival, each with a page made for it (src/pages/plebiscito-1902.astro).
+const historia = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/historia' }),
+  schema: z.object({
+    title: z.string().min(1),
+    autor: z.string().min(1),
+    fecha: z.coerce.date(),
+    resumen: z.string().min(1).max(300),
+  }),
+});
+
+export const collections = { articulos, festivales, historia };

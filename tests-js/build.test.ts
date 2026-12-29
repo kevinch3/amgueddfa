@@ -33,6 +33,7 @@ import { siteSources } from '../src/lib/fuentes-site';
 import { isPublic } from '../src/lib/visibilidad';
 import { LUGARES, VISTAS } from '../src/lib/lugares';
 import { BARCOS, esLibro } from '../src/lib/barcos';
+import { DATOS as PLEBISCITO, SIN_JS } from '../src/lib/plebiscito';
 import { LISTAS_DIARIOS } from '../src/lib/barcos/listas';
 import { PASAJEROS, sucesos } from '../src/lib/barcos/pasajeros';
 import { deLugar, ORGANIZACIONES, telHref } from '../src/lib/organizaciones';
@@ -763,6 +764,41 @@ describe('static build', () => {
     for (const [, dir, , ancla] of bloque.matchAll(/href="\/(prensa\/[^"#]+)(#([^"]+))?"/g)) {
       expect(existsSync(join(DIST, dir, 'index.html')), dir).toBe(true);
       if (ancla) expect(readFileSync(join(DIST, dir, 'index.html'), 'utf8'), `${dir}#${ancla}`).toContain(`id="${ancla}"`);
+    }
+  });
+
+  it('the plebiscite of 1902: whole without JavaScript, its anchors and links lead somewhere, the map credits its data, and it is listed', () => {
+    const html = read('plebiscito-1902/index.html');
+    expect(html).toContain('"@type":"Organization","name":"Amgueddfa"');
+    expect(html).toMatch(/<meta property="og:image" content="[^"]*\/plebiscito-1902\/compartir\.jpg"/);
+    const banda = html.split('data-pasos')[1].split('</details>')[0];
+    for (const p of PLEBISCITO.pasos) {
+      expect(banda, p.id).toContain(`data-ir="${p.id}"`);
+      expect(banda.split(`data-paso="${p.id}"`)[1]?.slice(0, 200), p.id).toContain(p.titulo);
+    }
+    expect(banda).not.toMatch(/<li data-paso[^>]* hidden/); // hiding is the script's job
+    const capas = [...banda.matchAll(/<g data-en="([^"]*)"( hidden)?/g)];
+    expect(capas.length).toBeGreaterThan(10);
+    for (const [, ids, oculta] of capas) expect(Boolean(oculta), ids).toBe(!ids.split(' ').includes(SIN_JS));
+    for (const u of ['https://www.openstreetmap.org/copyright', 'https://opendatacommons.org/licenses/odbl/1-0/']) expect(banda).toContain(`href="${u}"`);
+    expect(read('creditos/index.html')).toContain('https://www.openstreetmap.org/copyright');
+
+    const articulo = html.split('id="articulo"')[1].split('</article>')[0];
+    const secciones = [...articulo.matchAll(/<h2 id="(s-[^"]+)">/g)].map((m) => m[1]);
+    expect(secciones.length).toBeGreaterThan(8);
+    for (const id of secciones) expect(articulo, id).toContain(`data-copiar-enlace="${id}"`);
+    const internos = [...articulo.matchAll(/href="\/([^"#]*)"/g)].map((m) => m[1]);
+    expect(internos.filter((u) => u.startsWith('prensa/')).length).toBeGreaterThan(10);
+    for (const u of new Set(internos)) expect(existsSync(join(DIST, u, 'index.html')), u).toBe(true);
+
+    expect(html).toContain('data-pagefind-filter="sección[content]" content="Historia"');
+    expect(read('sitemap.xml')).toContain('/plebiscito-1902/</loc>');
+    expect(read('sitemap.xml')).not.toContain('/en/plebiscito-1902/'); // Spanish only (#312)
+    expect(read('llms.txt')).toContain('/plebiscito-1902/');
+    for (const [p, a] of [['index.html', '/plebiscito-1902'], ['prensa/index.html', '/plebiscito-1902/'], ['lugares/capilla-bethel-trevelin/index.html', '/plebiscito-1902'], ['en/index.html', '/en/plebiscito-1902']]) {
+      const pagina = readFileSync(join(DIST, p), 'utf8');
+      expect(pagina.split('<main')[1], p).toContain(`href="${a}`);
+      expect(pagina.split('class="site-nav"')[1].split('</nav>')[0], p).not.toContain('plebiscito');
     }
   });
 

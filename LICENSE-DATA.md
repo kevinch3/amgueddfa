@@ -15,6 +15,10 @@ Podés copiarlos, adaptarlos y redistribuirlos, también con fines comerciales, 
 («Amgueddfa Eisteddfod y Wladfa», con un enlace a https://amgueddfa.org)
 y compartas lo derivado bajo la misma licencia.
 
+**Aparte**, los datos del mapa de «El plebiscito de 1902» (`src/data/plebiscito-1902-mapa.json`) llevan información de
+OpenStreetMap, © colaboradores de OpenStreetMap, y se publican bajo la **Open Database License (ODbL) 1.0**:
+<https://opendatacommons.org/licenses/odbl/1-0/>
+
 **Quedan fuera** de esta licencia las imágenes de los programas y demás documentos escaneados: siguen siendo
 de cada asociación o de sus titulares. Para pedir que corrijamos o retiremos un documento, ver
 <https://amgueddfa.org/derechos/>.

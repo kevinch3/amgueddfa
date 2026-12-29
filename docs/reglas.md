@@ -99,6 +99,32 @@ fact, as the page printed them; `[…]` marks what was left out.
 - `python3 -m scripts.fuentes.revisar` marks the pages that no longer open (`rota`); their button becomes a notice.
 - Sites that refuse programs, social networks and existing archives are left out (`SKIP` in `scripts/fuentes/paginas.mjs`).
 
+## The plebiscite of 1902
+
+`/plebiscito-1902/` is a page of its own, not an «artículo» of the Eisteddfod archive. Its text is
+`src/content/historia/plebiscito-1902.md`, rendered as the articles are, with a line such as `[[mapa]]` where something
+drawn goes; its lists (steps, people, press by country, what is missing) are `src/data/plebiscito-1902.json`; its lines are
+`src/data/plebiscito-1902-mapa.json`. Spanish only, like Lugares (#312). The build runs `validar`
+(`src/lib/plebiscito/index.ts`) on the three and stops at the first thing wrong (`tests-js/plebiscito.test.ts`).
+
+- **Every heading (and what is said before its first subheading), step and list has its sources**, and every link to our press opens a public issue. The opening has none:
+  what it says is told again, with sources, below («every heading names a source»). A country of the press list has something
+  read, or says what is missing. To add foreign press, add an entry to `prensa`: the page does not change.
+- **Words quoted from our press are in `citas`**, and must be in their issue letter by letter («holds a quotation to the words
+  of its issue»). A quotation from a book or a modern author is checked by hand; a modern author's stays under 15 words.
+- **Every point of a line is in a stretch that says `documentado` or `interpolado`, and why**; the second is drawn lighter.
+  Lines are joined with straight segments, never smoothed («draws a line point by point»).
+- **The map file has a licence of its own, the ODbL**, because some points are OpenStreetMap's: the credit and both links
+  stay under the map and on `/creditos/`. Nothing derived from HydroBASINS goes in: its agreement (WWF) does not allow the
+  coordinates to be redistributed under an open licence. The watershed and Chile's line are read by eye from the general map
+  Argentina's government printed in London in 1902: one party's map, not the award's.
+- **The tone is the museum's: it shares what it found and what it lacks.** That no account of a vote was found is said in the
+  opening and not argued again. Whoever tells something is named, with whom they worked for. Readers are invited in general
+  («Si alguien guarda…»), never through their family. Checked by hand.
+- Its share image, `public/plebiscito-1902/compartir.jpg`, is the «antes / después» pair of the page: if the lines change, it is
+  taken again.
+- It is reached from the front page, Prensa and Capilla Bethel de Trevelin (`ver_tambien`), not from the main menu.
+
 ## Barcos
 
 `/barcos/` tells how the Welsh crossed to Chubut. Every text is in `src/data/barcos.json`, and every person of the Mimosa

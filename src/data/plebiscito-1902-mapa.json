@@ -1,7 +1,7 @@
 {
  "_leer": [
   "Coordenadas: [longitud, latitud], WGS84, de norte a sur; no se reordenan ni se suavizan.",
-  "«documentado»: el punto está nombrado en su fuente, o el tramo está dibujado en el mapa oficial de 1902. «interpolado»: la fuente no lo fija, o el mapa de 1902 avisa que no estaba explorado.",
+  "«documentado»: el punto está nombrado en su fuente, o el tramo está dibujado en el mapa general de 1902. «interpolado»: la fuente no lo fija, o el mapa de 1902 avisa que no estaba explorado.",
   "Los tramos van por índice del trazo, los dos extremos incluidos.",
   "Los puntos con coordenada «osm» salen de OpenStreetMap. Los nombres viejos se emparejaron a mano con los de hoy."
  ],

@@ -770,6 +770,7 @@ describe('static build', () => {
   it('the plebiscite of 1902: whole without JavaScript, its anchors and links lead somewhere, the map credits its data, and it is listed', () => {
     const html = read('plebiscito-1902/index.html');
     expect(html).toContain('"@type":"Organization","name":"Amgueddfa"');
+    expect(html).toMatch(/<meta property="og:image" content="[^"]*\/plebiscito-1902\/compartir\.jpg"/);
     const banda = html.split('data-pasos')[1].split('</details>')[0];
     for (const p of PLEBISCITO.pasos) {
       expect(banda, p.id).toContain(`data-ir="${p.id}"`);

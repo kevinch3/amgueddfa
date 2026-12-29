@@ -32,7 +32,9 @@ Fuentes: [Tratado de 1881](https://es.wikisource.org/wiki/Tratado_de_límites_en
 
 ## El 30 de abril de 1902, contado por cada testigo
 
-El coronel Thomas Holdich era miembro del tribunal británico. Llegó a la colonia a fines de abril, a caballo, después de cruzar los valles desde Cholila. Con él venía Hans Steffen, geógrafo alemán que asesoraba a Chile. El perito argentino, Francisco P. Moreno, se había sumado en la zona de los lagos, y la tradición lo ubica en la escuela ese día.
+El coronel Thomas Holdich era miembro del tribunal británico. Llegó a fines de abril, a caballo, a la colonia 16 de Octubre: Cwm Hyfryd para los galeses, en la zona de la actual Trevelin. Venía de cruzar los valles desde Cholila. Lo acompañaban los expertos de los dos países, cada uno con una línea que defender. Por Chile iba Hans Steffen, geógrafo alemán. Por la Argentina, el perito Francisco P. Moreno, a quien Holdich llama «mi viejo amigo». Se les había sumado en la laguna Frías, y la tradición lo ubica en la escuela ese día.
+
+Fuentes: [Holdich, The Countries of the King's Award, 1904, págs. 296 y 340 a 344](https://archive.org/details/countrieskingsa00holdgoog) · [El Regional, abril de 1982](/prensa/el-regional/1982-04-00/)
 
 ### Thomas Holdich, miembro del tribunal
 
@@ -42,9 +44,9 @@ Fuentes: [Holdich, The Countries of the King's Award, 1904, págs. 340 a 344](ht
 
 ### Hans Steffen, asesor de Chile
 
-Es quien más detalles da, y trabajaba para Chile. Conocemos su relato solo por una guía docente de S. Caviglia, que lo transcribe. Cuenta que la tarde del 30 había unas cien personas en la escuela, casi todas galesas. Cantaron. El maestro leyó en inglés una declaración que habían firmado muchos vecinos. Pedían una solución rápida: mientras el límite siguiera abierto, la Argentina no podía hacer progresar la colonia.
+Es quien más detalles da. Conocemos su relato solo por una guía docente de S. Caviglia, que lo transcribe. Cuenta que la tarde del 30 había unas cien personas en la escuela, casi todas galesas. Cantaron. El maestro leyó en inglés una declaración que habían firmado muchos vecinos. Pedían una solución rápida: mientras el límite siguiera abierto, la Argentina no podía hacer progresar la colonia.
 
-Años después Steffen fue más duro. Escribió que agentes argentinos habían preparado a los colonos para declararse leales a la Argentina. Se quejó de que Holdich no quiso averiguar si aquello era sincero o eran «meros montajes». Lo dice el asesor de una de las partes, y no encontramos otra fuente que hable de eso. En el mismo pasaje reconoce que, para muchos colonos, la línea que pedía Chile habría sido «una inoportuna y desafortunada intervención».
+Años después Steffen fue más duro. Escribió que agentes argentinos habían preparado a los colonos para declararse leales a la Argentina. Se quejó de que Holdich no quiso averiguar si aquello era sincero o eran «meros montajes». No encontramos otra fuente que hable de eso. En el mismo pasaje reconoce que, para muchos colonos, la línea que pedía Chile habría sido «una inoportuna y desafortunada intervención».
 
 Fuentes: [Steffen, Viajes, tomo II, según la guía de S. Caviglia](https://www.slideshare.net/slideshow/30deabrilplebiscito1902240420104511pdf/267507964) · [Steffen, Problemas limítrofes, 1929, edición en castellano de 2015, pág. 99](https://archive.org/details/problemas-limitrofes-y-viajes-de-exploracion-en-la-patagonia)
 
@@ -60,37 +62,39 @@ Todavía no encontramos la petición firmada. Mientras tanto dependemos de lo qu
 
 **Querían los títulos de sus tierras.** En esto coinciden dos visitantes. Ernest Scott escribió que muchos esperaban las escrituras para cuando se resolviera la frontera. Holdich dijo que tener el título era su gran esperanza.
 
-**¿Querían quedarse?** Scott había estado cinco días en la colonia en noviembre de 1901. Lo enviaba el gobierno británico. Había viajado a Chubut con dos delegados del Canadá, para saber cuántos galeses querían mudarse allá. Su informe se publicó en marzo de 1902. Dice que unos pocos se irían pronto, que algunos se quedarían para siempre y que el resto esperaba vender bien para mudarse después a una colonia británica. El sentimiento más general, escribió, era el pesar de no haber ido desde el principio a una de ellas.
+**¿Querían quedarse?** Scott había estado cinco días en la colonia en noviembre de 1901. Lo enviaba el gobierno británico. Había viajado a Chubut con dos delegados del Canadá, para saber cuántos galeses querían mudarse allá. Su informe se publicó en marzo de 1902. Dice que unos pocos probablemente irían al Canadá y que algunos más se quedarían para siempre. El resto no tenía prisa por mudarse: esperaba los títulos, para vender bien y buscar con el tiempo una colonia británica, sin saber todavía cuál. El sentimiento más general, escribió, era el pesar de no haber ido desde el principio a una de ellas.
 
 Holdich, que llegó cinco meses más tarde, cuenta algo distinto: que en el valle ni siquiera habían oído hablar de ese movimiento, y que vivían contentos. Cuesta conciliar los dos relatos, porque Scott dice que reunió a los vecinos para explicarles su misión. Dejamos los dos.
 
-**¿Preferían la Argentina?** Todo indica que la mayoría sí. Lo dice Holdich. Y hasta Steffen admite que la línea chilena no les convenía a muchos. Preferir la Argentina antes que Chile y pensar en irse a una colonia británica no eran cosas opuestas.
+**¿Preferían la Argentina?** Todo indica que la mayoría sí. Lo dice Holdich. Y Steffen escribió que a muchos no les convenía la línea chilena. Preferir la Argentina antes que Chile y pensar en irse a una colonia británica no eran cosas opuestas.
 
-Fuentes: [Evening Express, 7 de marzo de 1902](/prensa/recortes/1902-03-07/) · [Holdich, 1904, págs. 342 y 404](https://archive.org/details/countrieskingsa00holdgoog) · [Holdich, Geographical Journal, febrero de 1904](https://archive.org/details/sim_geographical-journal_1904-02_23_2)
+Fuentes: [Evening Express, 7 de marzo de 1902](/prensa/recortes/1902-03-07/) · [Holdich, 1904, págs. 342 y 404](https://archive.org/details/countrieskingsa00holdgoog) · [Holdich, Geographical Journal, febrero de 1904](https://archive.org/details/sim_geographical-journal_1904-02_23_2) · [Steffen, Problemas limítrofes, pág. 99](https://archive.org/details/problemas-limitrofes-y-viajes-de-exploracion-en-la-patagonia)
 
 ## Quiénes más vivían ahí
 
 La historia suele contarse solo con galeses. Las fuentes muestran más gente, aunque casi nunca le dan la palabra.
 
-- **Chilenos.** Holdich vio familias chilenas en la colonia. Scott también los menciona, pero con desprecio: los llama forajidos. El ganado de la colonia solía venderse en Chile.
-- **Pueblos originarios.** En 1902 *Caras y Caretas* describe el valle de Tecka, a poca distancia, «poblado por la tribu del Foyel», y cuenta que otras familias, más al sur, pedían tierras al gobierno para establecerse. El cacique Kankel guió a parte de la comisión británica. En los relatos del 30 de abril que leímos no aparecen, y nadie dice si les preguntaron algo.
+- **Chilenos.** Holdich vio familias chilenas en la colonia. Scott habla de otra manera: además de los galeses y unos pocos argentinos, cuenta «un número considerable de forajidos de Chile». El ganado de la colonia solía venderse en Chile.
+- **Pueblos originarios.** Vivían en la región desde antes. Entre 1881 y 1883, según el propio alegato argentino, el ejército sometió a las comunidades del este de la cordillera. En 1902 *Caras y Caretas* describe el valle de Tecka, camino a la colonia, «poblado por la tribu del Foyel», y cuenta que otras familias, más al sur, pedían tierras al gobierno para establecerse. En los relatos del 30 de abril que leímos no aparecen, y no se dice si les preguntaron algo.
 
-Fuentes: [Holdich, 1904, págs. 342 y 343](https://archive.org/details/countrieskingsa00holdgoog) · [Evening Express, 7 de marzo de 1902](/prensa/recortes/1902-03-07/) · [Carnarvon and Denbigh Herald, 2 de mayo de 1902](/prensa/recortes/1902-05-02/) · [Caras y Caretas, 10 de mayo de 1902](/prensa/recortes/1902-05-10/) · [Caras y Caretas, 9 de agosto de 1902](/prensa/recortes/1902-08-09/)
+Fuentes: [Holdich, 1904, págs. 342 y 343](https://archive.org/details/countrieskingsa00holdgoog) · [Evening Express, 7 de marzo de 1902](/prensa/recortes/1902-03-07/) · [Carnarvon and Denbigh Herald, 2 de mayo de 1902](/prensa/recortes/1902-05-02/) · [Caras y Caretas, 10 de mayo de 1902](/prensa/recortes/1902-05-10/) · [Alegato argentino de 1900 (en inglés)](https://archive.org/details/argentinechilian02arge_0)
 
 ## Qué dijo el árbitro, y por qué
 
-El rey Eduardo VII firmó el laudo el 20 de noviembre de 1902. El día anterior, el tribunal le había entregado su informe. No eligió ninguna de las dos líneas. Escribió que las dos reglas eran «con frecuencia irreconciliables» en esta región y que el texto de los acuerdos era «ambiguo». Por eso trazó una línea nueva, entre las dos.
+El rey Eduardo VII firmó el laudo el 20 de noviembre de 1902. El informe del tribunal lleva la fecha del día anterior. El tribunal no eligió ninguna de las dos líneas. Escribió que las dos reglas eran «con frecuencia irreconciliables» en esta región y que el texto de los acuerdos era «ambiguo». Por eso trazó una línea nueva, entre las dos.
 
 El laudo asignó a la Argentina las cuencas altas de los ríos, «incluidos los valles de Villegas, Nuevo, Cholila, Colonia de 16 Octubre, Frío, Huemules y Corcovado». Las cuencas bajas quedaron para Chile.
 
-Ni el laudo ni el informe mencionan a los colonos del valle ni sus deseos. ¿Pesaron igual? Las fuentes no dicen todas lo mismo, y a veces la misma persona cambia con los años:
+Ni el laudo ni el informe mencionan a los colonos de este valle ni sus deseos. Pero en otros tramos sí tienen en cuenta a la gente instalada. El laudo deja a la Argentina una zona que incluye la población de Koslowsky, y cerca de Última Esperanza el informe pide respetar, en lo posible, los reclamos que ya existían.
 
-- **Holdich, 1904.** Dice que una clara mayoría del valle prefería la Argentina, pero «solo como asunto de sentimiento». Y que esa ocupación no daba «base alguna» para el arbitraje.
-- **Holdich, 1916.** Dice que en este caso la voluntad de la gente «tenía que resultar el factor decisivo», y que separarla de Chubut habría sido un error fatal.
-- **Steffen, 1 de mayo de 1902.** Al día siguiente del acto le escribió a su gobierno. Holdich, contó, preguntaba por la nacionalidad de los colonos, los caminos, dónde compraban y quién les había dado los títulos.
+¿Pesó la voluntad de los colonos? Las fuentes no dicen todas lo mismo, y a veces la misma persona cambia con los años:
+
+- **Holdich, 1904.** Dice que una clara mayoría del valle prefería la Argentina, pero «solo como asunto de sentimiento». Y que la ocupación de tierras en la zona en disputa, en general, no daba «base alguna» para el arbitraje.
+- **Holdich, 1916.** Dice que en este caso la voluntad de la gente «tenía que resultar el factor predominante», y que separarla de Chubut habría sido un error fatal.
+- **Steffen, 1 de mayo de 1902.** Al día siguiente del acto le escribió a su gobierno. No leímos la carta: la resumen Jara y Mancilla. Contó que Holdich empezaba a darle más importancia a que las tierras estuvieran ocupadas, sobre todo en la colonia. Ahí preguntaba por la nacionalidad de los colonos, los caminos, dónde compraban y de dónde venían sus títulos.
 - **Jara y Mancilla, autores de un estudio chileno, 2017.** Sostienen que el árbitro se guió, sobre todo, por «la ocupación de los territorios».
 
-Varios autores creen que la voluntad de los colonos pesó, aunque el laudo no la nombre. Con lo que leímos, no podemos probarlo ni descartarlo.
+Holdich lo escribió en 1916, y es una idea muy extendida, aunque el laudo no lo diga. Con lo que leímos, no podemos probarlo ni descartarlo.
 
 Las citas en inglés las tradujimos nosotros.
 
@@ -106,9 +110,9 @@ Fuentes: [Laudo e informe, Naciones Unidas, vol. IX, págs. 37 a 43 (en inglés)
 
 **1966: el río Encuentro.** El mapa de 1902 había mezclado dos ríos, y los países volvieron a discutir ese tramo. El 9 de diciembre de 1966 otro laudo británico, firmado por Isabel II, trazó ahí una línea nueva. La colonia 16 de Octubre no estaba en discusión.
 
-**La palabra «plebiscito».** No sabemos quién la usó primero para contar aquel día. En lo que leímos, lo más viejo es *El Regional* de 1975, y seguramente venía de antes. En 1982 el mismo diario también la usa, y cita un folleto de la escuela, de 1945: ahí se lee que la población «manifestó su deseo» de seguir bajo la bandera argentina. Otras versiones hablan de tres días de votación, de un resultado y de frases que se hicieron célebres. Todavía no encontramos de dónde vienen, y nos gustaría saberlo.
+**La palabra «plebiscito».** No sabemos quién la usó primero para contar aquel día. En lo que leímos, lo más viejo es *El Regional* de 1975, y seguramente venía de antes. En 1982 el mismo diario también la usa, y cita un folleto de la escuela, de 1945: ahí se lee que la población, a pedido de Holdich, «manifestó su deseo» de seguir bajo la bandera argentina. Con ese nombre, el 30 de abril es hoy feriado en Chubut. Otras versiones hablan de tres días de votación, de un resultado y de frases que se hicieron célebres. Todavía no encontramos de dónde vienen, y nos gustaría saberlo.
 
-Fuentes: [Caras y Caretas, 17 de enero de 1903](/prensa/recortes/1903-01-17/) · [Laudo de 1966 (en inglés)](https://www.dipublico.org/1838/argentine-chile-frontier-case-9-december-1966/) · [El Regional, 12 de octubre de 1975](/prensa/el-regional/1975-10-12/) · [El Regional, abril de 1982](/prensa/el-regional/1982-04-00/)
+Fuentes: [Caras y Caretas, 17 de enero de 1903](/prensa/recortes/1903-01-17/) · [Laudo de 1966 (en inglés)](https://www.dipublico.org/1838/argentine-chile-frontier-case-9-december-1966/) · [El Regional, 12 de octubre de 1975](/prensa/el-regional/1975-10-12/) · [El Regional, abril de 1982](/prensa/el-regional/1982-04-00/) · [Cholila Online, 30 de abril de 2020](https://cholilaonline.ar/2020/04/por-que-es-feriado-este-jueves-30-de-abril-en-chubut.html)
 
 ## Qué dijo la prensa
 

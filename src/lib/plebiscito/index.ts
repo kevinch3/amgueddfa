@@ -74,8 +74,8 @@ export function sinFuentes(cuerpo: string): string[] {
     const partes = seccion.split(/^(?=### )/m);
     for (const p of partes) {
       const [titulo, ...resto] = p.split('\n'), texto = resto.join('\n').trim();
-      const presenta = p === partes[0] && partes.length > 1; // what comes before the first ### is sourced by its parts
-      if (!presenta && !FUENTES.test(texto) && !CON_FUENTES.test(texto)) out.push(titulo.replace(/^#+ /, ''));
+      const vacia = p === partes[0] && partes.length > 1 && !texto; // straight into its first ###
+      if (!vacia && !FUENTES.test(texto) && !CON_FUENTES.test(texto)) out.push(titulo.replace(/^#+ /, ''));
     }
   }
   return out;

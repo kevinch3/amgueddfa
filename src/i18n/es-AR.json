@@ -1121,7 +1121,7 @@
         "piper_wasm": "Fonetización local en el navegador para galés y castellano.",
         "osm": "Posiciones de los lugares y de algunos puntos del mapa del límite de 1902. Los datos de ese mapa se publican bajo la misma licencia.",
         "naturalearth": "Costas, ríos, lagos y límites. Dominio público.",
-        "mapa1902": "El mapa oficial del arbitraje, impreso en Londres. De ahí leímos las líneas que pedían la Argentina y Chile."
+        "mapa1902": "El mapa general que el gobierno argentino imprimió en Londres durante el arbitraje. De ahí leímos las líneas que pedían la Argentina y Chile."
       },
       "gracias_aportes": "Gracias a las personas que aportaron datos y documentos al archivo:",
       "tts_titulo": "Lectura en voz alta en el navegador"

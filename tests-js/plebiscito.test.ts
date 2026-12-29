@@ -61,7 +61,9 @@ describe('the text', () => {
     expect(sinFuentes(CUERPO)).toEqual([]);
     expect(sinFuentes('## A\n\ntexto\n\n## B\n\nFuente: [x](https://x.org/)\n')).toEqual(['A']);
     // with subheadings, each one names its own
-    expect(sinFuentes('## A\n\nentrada\n\n### uno\n\nFuentes: [x](https://x.org/)\n\n### dos\n\ntexto\n')).toEqual(['dos']);
+    expect(sinFuentes('## A\n\n### uno\n\nFuentes: [x](https://x.org/)\n\n### dos\n\ntexto\n')).toEqual(['dos']);
+    // and what is said before the first one, too
+    expect(sinFuentes('## A\n\nentrada\n\n### uno\n\nFuentes: [x](https://x.org/)\n')).toEqual(['A']);
     expect(sinFuentes('## A\n\nFuentes: por confirmar\n')).toEqual(['A']);
   });
 

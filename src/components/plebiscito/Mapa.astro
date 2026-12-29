@@ -19,9 +19,10 @@ const { x, y, ancho, alto } = RECUADRO, caja = { x, y, width: ancho, height: alt
 ---
 <svg class="pb-mapa" viewBox={`0 0 ${ANCHO} ${m.alto}`} role="img" aria-labelledby="pb-mapa-t pb-mapa-d">
   <title id="pb-mapa-t">Mapa de la cordillera entre 41° y 44,6° de latitud sur</title>
-  <desc id="pb-mapa-d">La línea que pedía la Argentina va por el oeste. La que pedía Chile, por el este. La colonia 16 de Octubre está entre las dos. La línea del laudo pasa por el medio y deja la colonia en la Argentina.</desc>
+  <desc id="pb-mapa-d">El Pacífico queda al oeste, y la colonia 16 de Octubre, cerca del centro. El texto de cada momento cuenta qué líneas se ven.</desc>
   <defs>
     <pattern id="pb-raya" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" class="p-f" /><path d="M0 0V7" class="p-l" /></pattern>
+    <pattern id="pb-puntos" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" class="p-c" /><circle cx="4" cy="4" r="1.1" class="p-p" /></pattern>
     <clipPath id="pb-recorte"><rect {...caja} /></clipPath>
   </defs>
   <rect width={ANCHO} height={m.alto} class="mar" /><path d={m.tierra} class="tierra" />

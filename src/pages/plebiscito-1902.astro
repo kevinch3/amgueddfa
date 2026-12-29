@@ -56,7 +56,7 @@ const ld = {
   ],
 };
 ---
-<Base title={cabeza.title} description={cabeza.description} jsonLd={ld} searchable>
+<Base title={cabeza.title} description={cabeza.description} image={url('plebiscito-1902/compartir.jpg', 'es')} jsonLd={ld} searchable>
   <nav class="crumbs" aria-label={t('comun.miga')} data-pagefind-ignore="all">
     <ol>
       <li><a href={rootUrl()}>{t('sitio.nombre')}</a></li>
@@ -79,22 +79,22 @@ const ld = {
           <Fragment>
             <script is:inline>document.documentElement.classList.add('pb-js');</script>
             <Pasos {m} pasos={DATOS.pasos}>
-              <details>
+              <details data-tts-ignore>
                 <summary>Cómo hicimos este mapa</summary>
-                <p>La línea que pedía Chile y la divisoria de aguas las leímos a ojo del mapa general que el gobierno argentino imprimió en Londres en 1902. Ese mapa puede errar unos 8 km. La del laudo es el límite de hoy, salvo en el río Encuentro. La de la Argentina la seguimos por ahí donde coinciden, y en el resto sale del mapa de 1902. La Argentina fue corrigiendo su propuesta durante el juicio: acá va la de 1898. Los ríos y lagos chicos son aproximados.</p>
+                <p>La línea que pedía Chile y la divisoria de aguas las leímos a ojo del mapa general que el gobierno argentino imprimió en Londres en 1902. Ese mapa puede errar unos 8 km. La del laudo es el límite de hoy, salvo en el río Encuentro. La de la Argentina la seguimos por ahí donde coinciden, y en el resto sale del mapa de 1902. La Argentina fue corrigiendo su propuesta durante el juicio: acá va la de 1898. Los ríos y lagos chicos son aproximados. Los triángulos siguen la línea de cumbres que proponía la Argentina en 1898: no marcan cerros medidos. El punto de la colonia está en Trevelin, porque no sabemos el lugar exacto de la escuela en 1902.</p>
                 <p>Datos: <a href={MAPA.fuentes.naturalearth.url} rel="noopener">Natural Earth</a> · <a href={MAPA.fuentes.mapa1902.url} rel="noopener">Mapa general de 1902</a> · <a href={MAPA.fuentes.wikidata.url} rel="noopener">Wikidata</a> · © colaboradores de <a href={MAPA.fuentes.osm.url} rel="noopener">OpenStreetMap</a>. Los <a href={DATOS_DEL_MAPA} rel="noopener">datos de este mapa</a> se pueden usar bajo la <a href={MAPA.licencia.url} rel="noopener license">Open Database License (ODbL)</a>.</p>
               </details>
             </Pasos>
           </Fragment>
         ) : b.marca === 'personas' ? (
-          <div data-tts-ignore>
+          <div>
             <div class="pb-personas">
-              {DATOS.personas.grupos.map((g) => <section><h3>{g.titulo}</h3><dl>{g.gente.map((p) => <><dt>{p.nombre}</dt><dd>{p.texto}</dd></>)}</dl></section>)}
+              {DATOS.personas.grupos.map((g) => <section><h3>{g.titulo}</h3><ul>{g.gente.map((p) => <li><b>{p.nombre}<span class="sr-only">: </span></b>{p.texto}</li>)}</ul></section>)}
             </div>
             <Fuentes fuentes={DATOS.personas.fuentes} />
           </div>
         ) : b.marca === 'prensa' ? (
-          <div class="pb-prensa" data-tts-ignore>
+          <div class="pb-prensa">
             {DATOS.prensa.map((p) => (
               <section>
                 <h3>{p.pais}</h3>
@@ -131,10 +131,10 @@ const ld = {
   .pb .l-chi { stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 0.1 5.6; }
   .pb :is(.l-lau, .l-hoy) { stroke: var(--highlight); stroke-width: 3.2; stroke-linecap: round; }
   .pb .divisoria { stroke-width: 2; stroke-linecap: round; stroke-dasharray: 0.1 4; }
-  .pb .inter { opacity: 0.42; }
+  .pb .inter { opacity: 0.7; stroke-width: 1.8; } .pb .l-chi.inter { stroke-width: 2.5; } .pb :is(.l-lau, .l-hoy).inter { opacity: 0.8; stroke-width: 2; }
   .pb .pico { fill: var(--ink-soft); }
   .pb .p-f { fill: #dfd5bd; } .pb .p-l { stroke: #8b8672; stroke-width: 1.6; }
-  .pb .disputa { fill: url(#pb-raya); } .pb .para-arg { fill: #dccfae; } .pb .para-chile { fill: #c3cfcb; }
+  .pb .disputa { fill: url(#pb-raya); } .pb .para-arg { fill: #dccfae; } .pb .para-chile { fill: url(#pb-puntos); } .pb .p-c { fill: #c3cfcb; } .pb .p-p { fill: #56736f; }
   .pb .valle { fill: var(--ink); stroke: #fff; stroke-width: 2; } .pb .aro { fill: none; stroke: var(--ink); stroke-width: 2; }
   .pb .guia { stroke: var(--ink); stroke-width: 1; fill: none; }
   .pb .r-mar { fill: #547479; } .pb .r-borde { fill: none; stroke: var(--ink-soft); stroke-width: 0.7; } .pb .r-marco { fill: none; stroke: #fff; stroke-width: 1.5; }
@@ -145,7 +145,7 @@ const ld = {
   .pb-mapa .pais { font-weight: 700; letter-spacing: 0.08em; fill: #5d5a4e; } .pb-mapa .col { font-weight: 700; }
   .pb-mapa .agua { font-weight: 400; font-style: italic; fill: #36565b; }
 
-  .pb-ad { margin: 1.5rem 0 2.5rem; max-width: 46rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 1.5rem; }
+  .pb-ad { margin: 1.5rem 0 2.5rem; max-width: 46rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: 0.75rem 1.5rem; }
   .pb-ad figure { margin: 0; min-width: 0; }
   .pb-ad figcaption { font: 1rem/1.3 var(--sans); margin-bottom: 0.4rem; }
   .pb-ad figcaption b { display: block; font-size: 1.25rem; } .pb-ad figcaption span { color: var(--ink-soft); }
@@ -175,7 +175,7 @@ const ld = {
 
   .pb :is(.pb-personas, .pb-prensa) { display: grid; gap: 1.5rem 2.5rem; margin: 1rem 0; }
   .pb :is(.pb-personas, .pb-prensa) section { border-top: 2px solid var(--ink); padding-top: 0.6rem; }
-  .pb-personas dl { margin: 0; } .pb-personas dt { font-weight: 600; } .pb-personas dd { margin: 0 0 0.6rem; color: var(--ink-soft); }
+  .pb-personas ul { list-style: none; margin: 0; padding: 0; } .pb-personas li { margin: 0 0 0.6rem; color: var(--ink-soft); } .pb-personas b { display: block; font-weight: 600; color: var(--ink); }
   .pb-prensa ul { margin: 0; padding-left: 1.1rem; } .pb-prensa li { margin: 0.4rem 0; }
   .pb-prensa .hueco { border-left: 3px dashed var(--edge); padding-left: 0.75rem; margin: 0.75rem 0 0; color: var(--ink-soft); }
   @media (min-width: 40rem) { .pb-banda { margin: 0; padding: 1.75rem; } .pb :is(.pb-personas, .pb-prensa) { grid-template-columns: 1fr 1fr; } .pb .pb-bajada { font-size: 1.5rem; } }
@@ -184,7 +184,10 @@ const ld = {
     .pb-mapa text { font-size: 11px; stroke-width: 2.8px; }
     .pb .pb-personas { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
   }
-  @media (prefers-contrast: more) { .pb .inter { opacity: 0.6; } .pb .rio { stroke: #55787c; } }
-  @media (forced-colors: active) { .pb :is(.pb-mapa, .pb-mini, .pb-leyenda svg) { forced-color-adjust: none; } }
+  @media (prefers-contrast: more) { .pb .inter { opacity: 0.85; } .pb .rio { stroke: #55787c; } }
+  @media (forced-colors: active) {
+    .pb :is(.pb-mapa, .pb-mini, .pb-leyenda svg, .punto) { forced-color-adjust: none; } .pb-ad .punto { background: CanvasText; }
+    .pb-banda button[aria-pressed='true'] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  }
   @media print { .pb-banda :is(.pb-fechas, .pb-mover) { display: none; } }
 </style>

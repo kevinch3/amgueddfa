@@ -22,6 +22,7 @@
       "fuentes": [
         {"texto": "Protocolo de 1893", "url": "https://es.wikisource.org/wiki/Protocolo_de_límites_entre_Chile_y_Argentina_1893"},
         {"texto": "Alegato argentino de 1900 (en inglés)", "url": "https://archive.org/details/argentinechilian02arge_0"},
+        {"texto": "Y Drych, 4 de febrero de 1886", "url": "/prensa/recortes/1886-02-04/"},
         {"texto": "Y Drych, 29 de mayo de 1890", "url": "/prensa/recortes/1890-05-29/"}
       ]
     },
@@ -86,7 +87,7 @@
           {"nombre": "Julio A. Roca", "texto": "Presidente en 1902."},
           {"nombre": "Bernardo de Irigoyen", "texto": "Firmó el tratado de 1881."},
           {"nombre": "Norberto Quirno Costa", "texto": "Firmó el protocolo de 1893 y el acuerdo de 1896, que nombró árbitro al gobierno británico."},
-          {"nombre": "Amancio Alcorta", "texto": "Ministro de Relaciones Exteriores en 1896."},
+          {"nombre": "Amancio Alcorta", "texto": "Ministro de Relaciones Exteriores. Refrendó el acuerdo de 1896."},
           {"nombre": "Francisco P. Moreno", "texto": "Perito. Presentó la línea argentina en 1898 y defendió el caso en Londres."},
           {"nombre": "Florencio Domínguez", "texto": "Representante argentino en Londres."}
         ]
@@ -128,6 +129,7 @@
     ],
     "fuentes": [
       {"texto": "Laudo, informe y tratados", "url": "https://legal.un.org/riaa/cases/vol_IX/29-49.pdf"},
+      {"texto": "La frontera argentino-chilena, 1908", "url": "https://archive.org/details/lafronteraargen00sngoog"},
       {"texto": "Holdich, 1904", "url": "https://archive.org/details/countrieskingsa00holdgoog"},
       {"texto": "Caras y Caretas, 29 de noviembre de 1902", "url": "/prensa/recortes/1902-11-29/"},
       {"texto": "Y Drych, 20 de diciembre de 1900", "url": "/prensa/recortes/1900-12-20/"},
@@ -178,7 +180,7 @@
     {
       "pais": "Chile",
       "notas": [],
-      "falta": "Todavía no leímos diarios chilenos. El Mercurio de Santiago del 26 de noviembre de 1902 resumió así el criterio del árbitro, según Jara y Mancilla: «Se respetan las ocupaciones»."
+      "falta": "Todavía no leímos diarios chilenos. El Mercurio de Santiago del 26 de noviembre de 1902 resumió en dos los criterios del árbitro, según Jara y Mancilla: respetar las ocupaciones y dejarle a Chile, en lo posible, los ríos navegables."
     },
     {
       "pais": "Gran Bretaña",
@@ -196,7 +198,7 @@
   "falta": [
     {"que": "La petición del 30 de abril", "dato": "el texto y las firmas. Es lo que más nos gustaría encontrar"},
     {"que": "La Nación, 10 y 14 de mayo y 6 de junio de 1902", "dato": "las crónicas del día y la foto, en el original"},
-    {"que": "El relato completo de Steffen", "dato": "Viajes, tomo II, y su carta del 1 de mayo de 1902"},
+    {"que": "El relato completo de Steffen", "dato": "Viajes, tomo II, y su carta del 1 de mayo de 1902, publicada por Errázuriz y Carrasco en Las relaciones chileno-argentinas durante la presidencia de Riesco (1968), págs. 188 y 189"},
     {"que": "Los informes de Holdich al tribunal y sus actas", "dato": "ahí se podría ver cuánto pesó la opinión de los colonos"},
     {"que": "El libro de Jorge Fiori y Gustavo De Vera", "dato": "1902: el protagonismo de los colonos galeses en la frontera argentino-chilena, publicado por la Municipalidad de Trevelin. Investigaron este tema antes que nosotros, y todavía no pudimos leerlo"},
     {"que": "El folleto de la escuela, de 1945", "dato": "es el relato más viejo que conocemos de una consulta, y solo lo leímos citado"},
@@ -207,6 +209,8 @@
   "citas": [
     {"texto": "fué triunfal", "numero": "recortes/1902-08-09"},
     {"texto": "en letras enormes", "numero": "recortes/1902-08-09"},
+    {"texto": "Well come", "numero": "recortes/1902-08-09"},
+    {"texto": "un número considerable de forajidos de Chile", "numero": "recortes/1902-03-07"},
     {"texto": "poblado por la tribu del Foyel", "numero": "recortes/1902-05-10"},
     {"texto": "que nadie entiende", "numero": "recortes/1902-03-29"},
     {"texto": "manifestó su deseo", "numero": "el-regional/1982-04-00"}

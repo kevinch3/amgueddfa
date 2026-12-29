@@ -107,7 +107,7 @@ drawn goes; its lists (steps, people, press by country, what is missing) are `sr
 `src/data/plebiscito-1902-mapa.json`. Spanish only, like Lugares (#312). The build runs `validar`
 (`src/lib/plebiscito/index.ts`) on the three and stops at the first thing wrong (`tests-js/plebiscito.test.ts`).
 
-- **Every heading, step and list has its sources**, and every link to our press opens a public issue. The opening has none:
+- **Every heading (and what is said before its first subheading), step and list has its sources**, and every link to our press opens a public issue. The opening has none:
   what it says is told again, with sources, below («every heading names a source»). A country of the press list has something
   read, or says what is missing. To add foreign press, add an entry to `prensa`: the page does not change.
 - **Words quoted from our press are in `citas`**, and must be in their issue letter by letter («holds a quotation to the words
@@ -116,11 +116,13 @@ drawn goes; its lists (steps, people, press by country, what is missing) are `sr
   Lines are joined with straight segments, never smoothed («draws a line point by point»).
 - **The map file has a licence of its own, the ODbL**, because some points are OpenStreetMap's: the credit and both links
   stay under the map and on `/creditos/`. Nothing derived from HydroBASINS goes in: its agreement (WWF) does not allow the
-  coordinates to be redistributed under an open licence. The watershed and Chile's line are read by eye from the official map
-  printed in 1902.
+  coordinates to be redistributed under an open licence. The watershed and Chile's line are read by eye from the general map
+  Argentina's government printed in London in 1902: one party's map, not the award's.
 - **The tone is the museum's: it shares what it found and what it lacks.** That no account of a vote was found is said in the
   opening and not argued again. Whoever tells something is named, with whom they worked for. Readers are invited in general
   («Si alguien guarda…»), never through their family. Checked by hand.
+- Its share image, `public/plebiscito-1902/compartir.jpg`, is the «antes / después» pair of the page: if the lines change, it is
+  taken again.
 - It is reached from the front page, Prensa and Capilla Bethel de Trevelin (`ver_tambien`), not from the main menu.
 
 ## Barcos

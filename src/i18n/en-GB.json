@@ -1121,7 +1121,7 @@
         "piper_wasm": "Local browser phonemisation for Welsh and Spanish.",
         "osm": "Positions of the places, and of some points on the map of the 1902 border. That map's data are published under the same licence.",
         "naturalearth": "Coasts, rivers, lakes and borders. Public domain.",
-        "mapa1902": "The official map of the arbitration, printed in London. We read from it the lines Argentina and Chile asked for."
+        "mapa1902": "The general map Argentina's government printed in London during the arbitration. We read from it the lines Argentina and Chile asked for."
       },
       "gracias_aportes": "Thank you to the people who have contributed facts and documents to the archive:",
       "tts_titulo": "Browser read-aloud"

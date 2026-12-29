@@ -33,7 +33,7 @@ const toTranscribe = items()
   .sort((a, b) => Number(!FIRST.includes(a.tipo)) - Number(!FIRST.includes(b.tipo)) || (a.fecha.year ?? 9999) - (b.fecha.year ?? 9999) || a.title.localeCompare(b.title, 'es', { numeric: true }));
 const byFestival = festivals().map(({ slug: f }) => ({ f, docs: toTranscribe.filter((i) => i.coleccion === f) })).filter((g) => g.docs.length);
 ---
-<Base title={t('tareas.titulo')} current="tareas">
+<Base title={t('tareas.titulo')} description={t('tareas.intro')} current="tareas">
   <section class="tareas measure">
     <h1>{t('tareas.titulo')}</h1>
     <p class="lead">{t('tareas.intro')}</p>

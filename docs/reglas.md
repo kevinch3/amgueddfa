@@ -203,6 +203,14 @@ who wrote each, when, and the clippings that print it; the sentence about each l
 - It says who wrote the report and who it leaves out.
 - Tests: `tests-js/colonia-1882.test.ts` and its case of `tests-js/build.test.ts`.
 
+## Sharing a page
+
+- **No page goes out without a picture and a description of its own section.** A page gives its own `image` to `Base.astro`
+  (a cover, a clipping, a place); one that has none takes its section's, from `public/compartir/`
+  (`src/lib/compartir.ts`, `tests-js/compartir.test.ts`). A new section adds its card to `scripts/compartir.mjs`: public
+  papers or drawings of the museum, no words to translate. The site's general description is only a last resort: every
+  indexed page passes its own. The build test checks both on every page («every page can be shared»).
+
 ## Sentences quoted from social networks
 
 A source page of a Facebook post quotes, in `src/data/fuentes-frases.json`, the sentence that supports the fact, word for

@@ -13,6 +13,7 @@ import { EISTEDDFOD, alternates, isDeepPage, rootUrl, url } from '../lib/paths';
 import { IDIOMA_KEY, LANG_PARAM } from '../lib/pagina-unica';
 import { jsonForScript } from '../lib/contrib';
 import { absUrl } from '../lib/seo';
+import { tarjetaDe } from '../lib/compartir';
 import { TAGS_AT } from '../lib/catalog';
 import { BUILD_CHANGED_AT } from '../lib/actividad';
 import { HOME_EXTRAS } from '../lib/features';
@@ -28,7 +29,7 @@ interface Props {
   year?: number | null;
   item?: string;
   current?: 'inicio' | 'eisteddfod' | 'faltantes' | 'tareas' | 'lugares' | 'buscar' | 'articulos' | 'prensa';
-  /** Absolute or site path of the page's preview image (cover, thumbnail). */
+  /** Absolute or site path of the page's preview image (cover, thumbnail); without one, its section's (lib/compartir.ts). */
   image?: string | null;
   /** Keep the page out of search results (private or utility pages). */
   noindex?: boolean;
@@ -53,7 +54,7 @@ const versions = alternates(Astro.url.pathname);
 const deep = isDeepPage(Astro.url.pathname);
 const canonical = absUrl(versions.find((v) => v.locale === (deep ? DEFAULT_LOCALE : here))!.href);
 const tags = Object.fromEntries(Object.entries(LOCALE_INFO).map(([l, i]) => [l, i.tag]));
-const ogImage = image ? absUrl(image) : null;
+const ogImage = absUrl(image || url(`compartir/${tarjetaDe(Astro.url.pathname, coleccion ? coleccionDe(coleccion)?.grupo === 'prensa' : false)}.jpg`));
 // WebMCP is in a Chrome origin trial: its token (per site) turns the API on for visitors.
 // The Artículos item shows once some article is published (drafts only with PUBLIC_BORRADORES=1).
 const hayArticulos = (await articulos()).length > 0;
@@ -122,8 +123,8 @@ const webmcpToken = (import.meta.env.PUBLIC_WEBMCP_OT_TOKEN ?? '').trim();
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={info.og} />
     {!deep && versions.filter((v) => v.locale !== here).map((v) => <meta property="og:locale:alternate" content={LOCALE_INFO[v.locale].og} />)}
-    {ogImage && <meta property="og:image" content={ogImage} />}
-    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
     {jsonLd && <script type="application/ld+json" set:html={jsonForScript(jsonLd)} />}
     <meta name="theme-color" content="#566b6a" />
     <meta name="amg-tags-at" content={TAGS_AT ?? ''} />

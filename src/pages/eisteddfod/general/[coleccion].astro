@@ -19,7 +19,7 @@ const groups = [
   { key: 'sin_fecha', list: mine.filter((i) => i.fecha.undated).sort(byTitle) },
 ];
 ---
-<Base title={t('general.titulo', { festival: fest.name })} coleccion={slug}>
+<Base title={t('general.titulo', { festival: fest.name })} description={`${fest.name}. ${t('general.generales_ayuda')}`} coleccion={slug}>
   <nav class="crumbs" aria-label={t('comun.miga')}>
     <ol>
       <li><a href={rootUrl()}>{t('sitio.nombre')}</a></li>

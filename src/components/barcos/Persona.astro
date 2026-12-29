@@ -14,6 +14,6 @@ const falta = diferencia(p);
   {p.vida && <p>{p.vida} <Referencias fuentes={p.fuentes!} /></p>}
   {p.murio && <p>{contar('murio', p.murio, PASAJEROS.eventos)} <Referencias fuentes={p.murio.fuentes} /></p>}
   {(p.trabajaba_el_pasaje || p.vivo || p.foto || falta) && (
-    <p class="de-donde">{p.trabajaba_el_pasaje && 'Trabajó a bordo para pagarse el pasaje. '}{p.vivo && `En 1916 vivía ${p.vivo}. `}{p.foto && <><a href="#foto">En la foto de 1890</a>{`, número ${p.foto}. `}</>}{falta}</p>
+    <p class="de-donde">{p.trabajaba_el_pasaje && `${PASAJEROS.pasaje} `}{p.vivo && `En 1916 vivía ${p.vivo}. `}{p.foto && <><a href="#foto">En la foto de 1890</a>{`, número ${p.foto}. `}</>}{falta}</p>
   )}
 </li>

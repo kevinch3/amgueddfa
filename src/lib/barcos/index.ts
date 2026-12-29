@@ -35,10 +35,12 @@ export const enMapa = (lat: number, lon: number): Punto => [lon + 82, 60 - lat];
 export const esLibro = (r: Referencia): r is Libro => !('url' in r);
 /** How a book is cited: «S. Wilkinson, Mimosa (Y Lolfa, 2015), p. 157». */
 export const citar = (l: Libro): string => `${l.autor}, ${l.titulo} (${l.editorial ? `${l.editorial}, ` : ''}${l.anio}), ${/[-–,]/.test(l.pagina) ? 'pp.' : 'p.'} ${l.pagina}`;
+/** The pages of a book: «157», «161–162», «12, 177–178». */
+const PAGINA = /^\d+([–-]\d+)?(, \d+([–-]\d+)?)*$/;
 /** A link needs its words and an address of `web`; a book its author, title, year and page. */
 export function fuenteValida(r: Referencia, web = /^(https?:\/\/|\/prensa\/)/): boolean {
   if (!r || typeof r !== 'object') return false;
-  if (esLibro(r)) return [r.autor, r.titulo, r.pagina].every((s) => typeof s === 'string' && !!s.trim()) && Number.isInteger(r.anio);
+  if (esLibro(r)) return [r.autor, r.titulo].every((s) => typeof s === 'string' && !!s.trim()) && (r.editorial === undefined || (typeof r.editorial === 'string' && !!r.editorial.trim())) && PAGINA.test(r.pagina ?? '') && Number.isInteger(r.anio) && r.anio >= 1500 && r.anio <= 2100;
   return !!r.texto?.trim() && web.test(r.url ?? '');
 }
 /** Several lists of sources as one: each link once, and each book once with all its pages in order. */
@@ -56,7 +58,7 @@ export function juntar(...listas: Referencia[][]): Referencia[] {
 export function llenar(texto: string, valores: Record<string, string | number>): string {
   return texto.replace(/\{(\w+)\}/g, (_, k: string) => { if (!(k in valores)) throw new Error(`«{${k}}» no tiene valor en: ${texto}`); return String(valores[k]); });
 }
-/** The blanks the page can fill in each sentence of `abordo`. */
+/** The blanks the page can fill in each sentence of `abordo`: figures of `cuentas` (tests-js/pasajeros.test.ts holds the two together). */
 export const BLANCOS: Record<'cuenta' | 'menores', string[]> = { cuenta: ['nombres', 'lista_1894', 'esperaban', 'nacidos'], menores: ['embarcaron', 'menores', 'sin_edad'] };
 
 /** The problems in the data; empty when it is valid. */
@@ -80,6 +82,7 @@ export function validar(d: Datos): string[] {
     if (!texto?.trim()) e.push(`a bordo: falta «${k}»`);
     for (const [, b] of (texto ?? '').matchAll(/\{(\w+)\}/g)) if (!BLANCOS[k].includes(b)) e.push(`a bordo: «${k}» pide {${b}}, que la página no sabe llenar`);
   }
+  for (const k of ['oficios', 'origen', 'muertes'] as const) if (!d.abordo[k]?.trim()) e.push(`a bordo: falta «${k}»`);
   for (const [k, fs] of Object.entries(d.abordo.fuentes)) fuentes(`a bordo, ${k}`, fs);
   return e;
 }

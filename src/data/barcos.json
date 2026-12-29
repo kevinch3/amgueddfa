@@ -49,7 +49,7 @@
      "url": "/prensa/recortes/1865-04-12-2/#a2"
     },
     {
-     "texto": "Abraham Matthews, 1894",
+     "texto": "Abraham Matthews, 1894: el viaje",
      "url": "https://cy.wikisource.org/wiki/Hanes_y_Wladfa_Gymreig_yn_Patagonia/Y_Cychwyn_a'r_Fordaith"
     },
     {
@@ -313,7 +313,7 @@
    "largo": null,
    "dibujo": "goleta",
    "ruta": "Nueva York al Chubut",
-   "tiempo": "unos ocho meses, con un naufragio",
+   "tiempo": "más de cinco meses, con un naufragio",
    "gente": "33 pasajeros",
    "fuentes": [
     {
@@ -443,7 +443,7 @@
    "dibujo": "vesta",
    "ruta": "Liverpool a Buenos Aires",
    "tiempo": "31 días",
-   "gente": "50 galeses, casi todos de Aberdare y el valle de Rhondda",
+   "gente": "48 o 50 galeses, según la fuente, casi todos de Aberdare y el valle de Rhondda",
    "fuentes": [
     {
      "texto": "Baner ac Amserau Cymru, 25 de septiembre de 1875 (en galés)",
@@ -517,7 +517,7 @@
    "nota": "El recorrido dibujado es aproximado. Varias fechas salen del libro de Susan Wilkinson, que leyó el diario oficial del barco y el de un pasajero, Joseph Seth Jones; cada paso dice cuándo es así. El diario oficial está publicado en otro libro suyo, Mimosa’s Voyages (2007), que todavía no pudimos consultar.",
    "fuentes": [
     {
-     "texto": "Abraham Matthews, 1894",
+     "texto": "Abraham Matthews, 1894: el viaje",
      "url": "https://cy.wikisource.org/wiki/Hanes_y_Wladfa_Gymreig_yn_Patagonia/Y_Cychwyn_a'r_Fordaith"
     },
     {
@@ -572,7 +572,7 @@
      "lon": -6.6,
      "cuando": "2 de junio",
      "titulo": "Frente a las islas Sorlingas",
-     "texto": "Una carta en el Baner avisa que, según la gaceta de los barcos, ese día el Mimosa estaba a 14 millas de las islas Sorlingas (Scilly), en la punta de Cornualles, después de tener viento en contra en todo el canal. Según Wilkinson, ese día entregan cartas a un barco piloto y hay un casamiento a bordo: William Hughes y Ann Lewis, de Abergynolwyn."
+     "texto": "Una carta en el Baner avisa que, según la gaceta de los barcos, ese día el Mimosa estaba a 14 millas de las islas Sorlingas (Scilly), en la punta de Cornualles, después de tener viento en contra en todo el canal. Según Wilkinson, ese día entregan cartas a un barco piloto y hay un casamiento a bordo: William Hughes y Anne Lewis, de Abergynolwyn."
     },
     {
      "lat": 32.7,
@@ -593,14 +593,14 @@
      "lon": -26,
      "cuando": "25 de junio",
      "titulo": "Tormenta tropical",
-     "texto": "Según Wilkinson, ese domingo a la tarde los agarra una tormenta tropical. En medio de la tormenta nace una nena, Rachel Jenkins."
+     "texto": "Según Wilkinson, ese domingo a la tarde los agarra una tormenta tropical. En medio de la tormenta nace una nena."
     },
     {
      "lat": 0,
      "lon": -29,
      "cuando": "28 de junio",
      "titulo": "Cruzan el ecuador",
-     "texto": "Afeitada, espuma y baldazos para los jóvenes. Por esos días ven una ballena y peces voladores. La fecha es de Wilkinson; ese día muere un bebé de once meses, John Davies."
+     "texto": "Afeitada, espuma y baldazos para los jóvenes. Por esos días ven una ballena y peces voladores. La fecha es de Wilkinson, que cuenta que ese día murió un bebé."
     },
     {
      "lat": -8,
@@ -612,23 +612,23 @@
     {
      "lat": -36.5,
      "lon": -52,
-     "cuando": "Hacia el 18 de julio",
+     "cuando": "Después del 17 de julio",
      "titulo": "Tormenta frente al Río de la Plata",
-     "texto": "Una tormenta repentina los lleva cientos de millas para atrás, y pierden varios días. Según Wilkinson fue un pampero de tres días, que los corrió unas 300 millas hacia el este."
+     "texto": "Una tormenta repentina los lleva cientos de millas para atrás, y pierden varios días. Según Wilkinson fue un pampero de tres días, que los corrió unas 300 millas hacia el este; empezó el 17 de julio o poco después, y ninguna fuente da el día."
     },
     {
      "lat": -42.1,
      "lon": -63.5,
      "cuando": "26 de julio",
      "titulo": "¡Tierra!",
-     "texto": "Según Wilkinson, a las siete de la mañana William Jenkins, de 19 años, ve tierra desde el palo. Al mediodía doblan la península Valdés, y a eso de las diez de la noche ven la entrada del golfo Nuevo. El barco dispara su cañón; de la costa contestan con tiros, y Edwin Roberts prende una fogata en lo alto de la barranca. El relato de 1919 recuerda el grito de «¡Tierra, tierra, tierra!» un atardecer, desde lo alto del palo mayor."
+     "texto": "Según Wilkinson, a las siete de la mañana William Jenkins ve tierra desde el palo. Al mediodía doblan la península Valdés, y a eso de las diez de la noche ven la entrada del golfo Nuevo. El barco dispara su cañón. Wilkinson es la única que cuenta que de la costa contestaron con tiros y que Edwin Roberts prendió una fogata en lo alto de la barranca; no lo dicen Matthews ni el relato de 1919, y no encaja con lo que ella misma cuenta de la mañana siguiente. El relato de 1919 recuerda el grito de «¡Tierra, tierra, tierra!» un atardecer, desde lo alto del palo mayor."
     },
     {
      "lat": -42.7,
      "lon": -64.6,
      "cuando": "27 de julio",
-     "titulo": "Dos fondeaderos",
-     "texto": "Amanecen dentro del golfo, sin señales de los que debían esperarlos. Al mediodía ven una goleta fondeada al fondo de la bahía. Según Wilkinson, el capitán va hasta ella en un bote y vuelve a la tarde con Lewis Jones; con él a bordo, el Mimosa sigue hasta su fondeadero, y llega antes de que baje el sol. Bajan los botes, y uno o dos se tiran al agua para pisar tierra primero: Wilkinson dice que fue Hugh Hughes. Él mismo escribió, el 3 de agosto, que habían llegado hacía una semana."
+     "titulo": "Encuentran a Lewis Jones",
+     "texto": "Amanecen dentro del golfo; según Wilkinson, sin ver señales de los que debían esperarlos. Al mediodía ven una goleta fondeada al fondo de la bahía: era la de Lewis Jones y Edwin Roberts. Cómo subió Lewis Jones al Mimosa se cuenta de tres maneras. Wilkinson dice que el capitán fue a buscarlo en un bote, que volvieron entre las cuatro y las cinco de la tarde, y que con él a bordo el barco siguió hasta su fondeadero. El relato de 1919 dice que el Mimosa llegó al fondeadero antes de que bajara el sol, y que Lewis Jones subió cuando ya había fondeado. Matthews, que lo encontraron en el fondeadero convenido y que se acercó en un bote. Después bajan los botes, y uno o dos se tiran al agua para pisar tierra primero: Wilkinson dice que fue Hugh Hughes. Él mismo escribió, el 3 de agosto, que habían llegado hacía una semana."
     },
     {
      "lat": -42.78,
@@ -737,7 +737,7 @@
      "lon": -65,
      "cuando": "2 de agosto de 1874",
      "titulo": "Llegan al Chubut",
-     "texto": "Ese día el barco Irene deja en la colonia a los primeros treinta emigrantes. Otros 52 esperan en Buenos Aires a que el Irene vuelva, y salen en septiembre. Perdieron el barco, las máquinas y más de la mitad de sus cosas. El capitán Rogers vuelve enseguida a Estados Unidos, a organizar otro viaje."
+     "texto": "Ese día el barco Irene deja en la colonia a los primeros treinta emigrantes; la noticia no dice cuántos eran del Electric Spark y cuántos del Hipparchus. Otros 52 esperan en Buenos Aires a que el Irene vuelva, y salen en septiembre. Perdieron el barco, las máquinas y más de la mitad de sus cosas. El capitán Rogers vuelve enseguida a Estados Unidos, a organizar otro viaje."
     }
    ],
    "por": [
@@ -1059,10 +1059,10 @@
   }
  ],
  "abordo": {
-  "cuenta": "Al salir de Liverpool eran 153: lo escribió Abraham Matthews, que iba a bordo, y lo repite el relato de 1919. Otras cuentas dan otro número porque no cuentan a los mismos. Según Wilkinson, el inspector del puerto aprobó lugar para 152 pasajeros, sin los bebés de menos de un año ni los cuatro que trabajaban a bordo para pagarse el pasaje; y la lista que Richard Berwyn hizo en 1866, igual que la de Elvey MacDonald de 1999, tiene 162 nombres, con esos cuatro adentro. La lista de Matthews trae {lista_1894}, contando a los {esperaban} que esperaban en la costa. La nuestra tiene {nombres}: junta tres listas que no coinciden, y suma a los {nacidos} que nacieron en el viaje o al llegar.",
-  "menores": "De esos nombres, {embarcaron} son de gente que embarcó en Liverpool. Por lo menos {menores} tenían menos de 13 años; de {sin_edad} no sabemos la edad.",
+  "cuenta": "En Liverpool eran 153, escribió Abraham Matthews, que iba a bordo; enseguida cuenta que un chico murió ahí antes de salir. El relato de 1919 dice que eran 153 al salir. Otras cuentas dan otro número porque no cuentan a los mismos. Según Wilkinson, el inspector del puerto aprobó lugar para 152 pasajeros, sin los bebés de menos de un año ni los cuatro que trabajaban a bordo para pagarse el pasaje; y la lista que Richard Berwyn hizo en 1866, igual que la del libro de Elvey MacDonald, de 1999, tiene 162 nombres, con esos cuatro adentro. La lista de Matthews trae {lista_1894}, contando a los {esperaban} que esperaban en la costa. La nuestra tiene {nombres}: junta tres listas que no coinciden (la tercera, la que Jeremy Howat reunió de varias fuentes, también es de 1999, y no es la de MacDonald), y suma a los {nacidos} que nacieron en el viaje o al llegar.",
+  "menores": "De esos nombres, {embarcaron} figuran como embarcados en Liverpool. Por lo menos {menores} tenían menos de 13 años; de {sin_edad} no sabemos la edad.",
   "oficios": "Había labradores, mineros, canteros, herreros, carpinteros, albañiles, sastres, zapateros, un imprentero, un médico y tres pastores.",
-  "origen": "Los seis lugares con más gente en nuestra lista de nombres, sin los que nacieron en el camino; un barrio o un pueblo vecino cuenta para su ciudad. Wilkinson, con la lista de Elvey MacDonald, da 41 de Mountain Ash, 18 de Aberdare, 14 de Liverpool, 11 de Rhosllannerchrugog, 11 de Ffestiniog y 10 de Birkenhead.",
+  "origen": "Los lugares con más gente en nuestra lista de nombres, sin los que nacieron en el camino; un barrio o un pueblo vecino cuenta para su ciudad. Wilkinson, con la lista de Elvey MacDonald, da 41 de Mountain Ash, 18 de Aberdare, 14 de Liverpool, 11 de Rhosllannerchrugog, 11 de Ffestiniog y 10 de Birkenhead.",
   "comida": [
    "galleta marinera",
    "harina",
@@ -1081,7 +1081,7 @@
   "fuentes": {
    "gente": [
     {
-     "texto": "Abraham Matthews, 1894",
+     "texto": "Abraham Matthews, 1894: el viaje",
      "url": "https://cy.wikisource.org/wiki/Hanes_y_Wladfa_Gymreig_yn_Patagonia/Y_Cychwyn_a'r_Fordaith"
     },
     {
@@ -1154,7 +1154,7 @@
      "url": "/prensa/recortes/1865-10-25/#a2"
     },
     {
-     "texto": "Abraham Matthews, 1894",
+     "texto": "Abraham Matthews, 1894: el viaje",
      "url": "https://cy.wikisource.org/wiki/Hanes_y_Wladfa_Gymreig_yn_Patagonia/Y_Cychwyn_a'r_Fordaith"
     },
     {

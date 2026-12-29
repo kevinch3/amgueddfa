@@ -32,9 +32,9 @@ import { frasesDe } from '../src/lib/frases';
 import { siteSources } from '../src/lib/fuentes-site';
 import { isPublic } from '../src/lib/visibilidad';
 import { LUGARES, VISTAS } from '../src/lib/lugares';
-import { BARCOS } from '../src/lib/barcos';
+import { BARCOS, esLibro } from '../src/lib/barcos';
 import { LISTAS_DIARIOS } from '../src/lib/barcos/listas';
-import { PASAJEROS } from '../src/lib/barcos/pasajeros';
+import { PASAJEROS, sucesos } from '../src/lib/barcos/pasajeros';
 import { deLugar, ORGANIZACIONES, telHref } from '../src/lib/organizaciones';
 import { loadEnv } from 'vite';
 
@@ -749,6 +749,14 @@ describe('static build', () => {
     for (const p of BARCOS.partes) { expect(html, p.id).toContain(`data-parte="${p.id}"`); if (p.boton) expect(html, p.id).toContain(`data-ver="${p.id}"`); }
     for (const b of BARCOS.flota) expect(html, b.id).toContain(`data-nave="${b.id}"`);
     expect(html.split('data-paso').length - 1).toBe(BARCOS.viajes.flatMap((v) => v.pasos).length);
+    // births and deaths come from the passenger list, a group for each place; no blank is left unfilled; a book is cited as text
+    expect(html.split('data-suceso=').length - 1).toBe(sucesos(PASAJEROS).length);
+    for (const g of sucesos(PASAJEROS)) expect(html, `${g.tipo} ${g.lugar}`).toContain(`data-suceso="${g.tipo} ${g.lugar}"`);
+    const abordo = html.split('id="abordo-t"')[1].split('</section>')[0];
+    expect(abordo).not.toMatch(/\{\w+\}/);
+    const libros = Object.values(BARCOS.abordo.fuentes).flat().filter(esLibro);
+    expect(libros.length).toBeGreaterThan(0);
+    for (const l of libros) expect(abordo.replace(/<[^>]+>/g, ''), l.titulo).toContain(`${l.autor}, ${l.titulo} (`);
     const bloque = html.split('data-barcos')[1].split('</article>')[0];
     expect(bloque).not.toMatch(/<(div|li)[^>]* hidden/); // hiding is the script's job
     // a source in our press opens the issue, at the article it names

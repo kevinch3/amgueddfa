@@ -19,9 +19,9 @@ export interface Suceso { fecha: string; aprox?: boolean; lugar?: string; causa?
  */
 export interface Persona { nombre: string; edad?: number | string; rol?: string; listas: string[]; alias?: string; foto?: number; vivo?: string; vida?: string; fuentes?: Referencia[]; nacio?: Suceso; murio?: Suceso; trabajaba_el_pasaje?: boolean }
 export interface Familia { apellido: string; lugar: string; personas: Persona[]; nota?: string }
-/** The words for each place of a birth or a death: for one person, and for several. */
+/** The words for each place of a birth or a death: for one person, and for several. `pasaje`: the sentence for one who worked the passage. */
 export type Etiquetas = Record<string, [string, string]>;
-export interface Pasajeros { listas: Fuente[]; foto: { nombres: string[]; fuente: Fuente; nota?: { texto: string; fuentes: Fuente[] } }; vivos: Fuente; eventos: { nacio: Etiquetas; murio: Etiquetas }; familias: Familia[]; esperaban: Persona[] }
+export interface Pasajeros { listas: Fuente[]; foto: { nombres: string[]; fuente: Fuente; nota?: { texto: string; fuentes: Fuente[] } }; vivos: Fuente; pasaje: string; eventos: { nacio: Etiquetas; murio: Etiquetas }; familias: Familia[]; esperaban: Persona[] }
 
 export const PASAJEROS = datos as unknown as Pasajeros;
 /** A death in port before the ship sailed: that person is named in a list but did not cross. */
@@ -31,6 +31,12 @@ export const SIN_LUGAR = 'sin_lugar';
 const SUCESOS = ['nacio', 'murio'] as const;
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const FECHA = /^(\d{4})(?:-(0[1-9]|1[0-2])(?:-(0[1-9]|[12]\d|3[01]))?)?$/;
+/** A date the page can read, of a day that exists, within the crossing and the first years (1865 to 1867). */
+export function fechaValida(fecha: string): boolean {
+  const [, a, m, dia] = FECHA.exec(fecha ?? '') ?? [];
+  if (!a || Number(a) < 1865 || Number(a) > 1867) return false;
+  return !dia || new Date(Date.UTC(Number(a), Number(m) - 1, Number(dia))).getUTCDate() === Number(dia);
+}
 
 /** The problems in the data; empty when it is valid. */
 export function validarPasajeros(d: Pasajeros): string[] {
@@ -46,10 +52,11 @@ export function validarPasajeros(d: Pasajeros): string[] {
     if (!p.listas.length && !p.vida && !p.nacio) e.push(`${p.nombre}: ninguna lista lo nombra`);
     if (p.vida ? !p.fuentes?.length || !buenas(p.fuentes) : p.fuentes) e.push(`${p.nombre}: lo que se cuenta va con su fuente`);
     if (p.trabajaba_el_pasaje && !p.fuentes?.length) e.push(`${p.nombre}: que trabajaba el pasaje va con su fuente`);
+    if (p.trabajaba_el_pasaje && !d.pasaje?.trim()) e.push(`${p.nombre}: falta la frase de los que trabajaban el pasaje`);
     for (const s of SUCESOS) {
       const x = p[s];
       if (!x) continue;
-      if (!FECHA.test(x.fecha ?? '')) e.push(`${p.nombre}, ${s}: fecha inválida`);
+      if (!fechaValida(x.fecha)) e.push(`${p.nombre}, ${s}: fecha inválida`);
       if (!d.eventos?.[s]?.[x.lugar ?? SIN_LUGAR]) e.push(`${p.nombre}, ${s}: lugar desconocido`);
       if (!x.fuentes?.length || !buenas(x.fuentes)) e.push(`${p.nombre}, ${s}: va con su fuente`);
     }
@@ -83,7 +90,8 @@ export function cuando(s: Pick<Suceso, 'fecha' | 'aprox'>): string {
 }
 /** What is known of a birth or a death, as sentences: where and when, then the cause, the burial and the note. */
 export function contar(tipo: (typeof SUCESOS)[number], s: Suceso, eventos: Pasajeros['eventos']): string {
-  return [`${eventos[tipo][s.lugar ?? SIN_LUGAR][0]} ${cuando(s)}.`, s.causa, s.entierro, s.nota].filter(Boolean).join(' ');
+  // «Murió en Liverpool antes de la partida, en 1865»: a bare year after such a place reads as part of it without the comma
+  return [`${eventos[tipo][s.lugar ?? SIN_LUGAR][0]}${s.lugar === ANTES && s.fecha.length === 4 ? ',' : ''} ${cuando(s)}.`, s.causa, s.entierro, s.nota].filter(Boolean).join(' ');
 }
 
 const todas = (d: Pasajeros) => d.familias.flatMap((f) => f.personas.map((p) => ({ p, f })));
@@ -118,8 +126,8 @@ export function origenes(d: Pasajeros, cuantos = 6): [string, number][] {
 export function sucesos(d: Pasajeros, sinAnio?: number): { tipo: (typeof SUCESOS)[number]; lugar: string; etiqueta: string; quienes: string[]; fuentes: Referencia[] }[] {
   return SUCESOS.flatMap((tipo) => Object.entries(d.eventos[tipo]).map(([lugar, [uno, varios]]) => {
     // a date without its day comes after the days of that month
-    const orden = (p: Persona) => p[tipo]!.fecha.padEnd(10, '~');
-    const g = todas(d).filter(({ p }) => p[tipo] && (p[tipo]!.lugar ?? SIN_LUGAR) === lugar).sort((a, b) => orden(a.p).localeCompare(orden(b.p)));
+    const orden = (p: Persona) => p[tipo]!.fecha.padEnd(10, '~'), comparar = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+    const g = todas(d).filter(({ p }) => p[tipo] && (p[tipo]!.lugar ?? SIN_LUGAR) === lugar).sort((a, b) => comparar(orden(a.p), orden(b.p)));
     const fecha = (s: Suceso) => `${s.aprox ? (s.fecha.length > 7 ? 'hacia el ' : 'hacia ') : ''}${fechaEs(s.fecha, sinAnio)}`;
     return { tipo, lugar, etiqueta: g.length === 1 ? uno : varios, quienes: g.map(({ p, f }) => `${p.nombre}, de ${f.lugar} (${fecha(p[tipo]!)})`), fuentes: g.flatMap(({ p }) => p[tipo]!.fuentes) };
   })).filter((g) => g.quienes.length);

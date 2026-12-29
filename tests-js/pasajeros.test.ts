@@ -1,14 +1,14 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { esLibro, type Fuente, type Libro } from '../src/lib/barcos';
-import { PASAJEROS, contar, cuando, cuentas, diferencia, embarcaron, fechaEs, origenes, sucesos, validarPasajeros, type Familia, type Pasajeros, type Persona, type Suceso } from '../src/lib/barcos/pasajeros';
+import { BLANCOS, esLibro, type Fuente, type Libro } from '../src/lib/barcos';
+import { PASAJEROS, contar, cuando, cuentas, diferencia, embarcaron, fechaEs, fechaValida, origenes, sucesos, validarPasajeros, type Familia, type Pasajeros, type Persona, type Suceso } from '../src/lib/barcos/pasajeros';
 import { coincide } from '../src/lib/barcos/pasajeros-buscar';
 
 const f = { texto: 'x', url: 'https://x.org/' };
 const persona = (over: Partial<Persona> = {}): Persona => ({ nombre: 'Ann', listas: ['1894', '1914', '1999'], ...over });
 const eventos: Pasajeros['eventos'] = { nacio: { mar: ['Nació en el mar', 'Nacieron en el mar'] }, murio: { antes: ['Murió antes de zarpar', 'Murieron antes de zarpar'], mar: ['Murió en el mar', 'Murieron en el mar'], sin_lugar: ['Murió', 'Murieron'] } };
-const conFamilias = (familias: Familia[], esperaban: Persona[] = []): Pasajeros => ({ listas: [f, f, f], foto: { nombres: ['A', 'B'], fuente: f }, vivos: f, eventos, familias, esperaban });
+const conFamilias = (familias: Familia[], esperaban: Persona[] = []): Pasajeros => ({ listas: [f, f, f], foto: { nombres: ['A', 'B'], fuente: f }, vivos: f, pasaje: 'Trabajó a bordo.', eventos, familias, esperaban });
 const datos = (...personas: Persona[]): Pasajeros => conFamilias([{ apellido: 'Jones', lugar: 'Bala', personas }]);
 const libro: Libro = { autor: 'A. Autora', titulo: 'Un libro', anio: 2015, pagina: '157' };
 const suceso = (over: Partial<Suceso> = {}): Suceso => ({ fecha: '1865-06-09', lugar: 'mar', fuentes: [libro], ...over });
@@ -44,7 +44,8 @@ describe('validarPasajeros', () => {
     expect(validarPasajeros(datos(persona({ murio: suceso({ fuentes: [{ ...libro, pagina: '' }] }) })))).toEqual(['Ann, murio: va con su fuente']);
     expect(validarPasajeros(datos(persona({ nacio: suceso({ fuentes: [{ texto: 'x', url: 'http://x.org/' }] }) })))).toEqual(['Ann, nacio: va con su fuente']);
     expect(validarPasajeros(datos(persona({ murio: suceso({ fecha: '9 de junio' }) })))).toEqual(['Ann, murio: fecha inválida']);
-    expect(validarPasajeros(datos(persona({ murio: suceso({ fecha: '1865-13-01' }) })))).toEqual(['Ann, murio: fecha inválida']);
+    for (const fecha of ['1865-13-01', '1865-06-31', '1866-02-29', '1856-06-09', '1868']) expect(validarPasajeros(datos(persona({ murio: suceso({ fecha }) }))), fecha).toEqual(['Ann, murio: fecha inválida']);
+    for (const fecha of ['1865', '1865-08', '1865-06-30', '1867-12-31']) expect(fechaValida(fecha), fecha).toBe(true);
     expect(validarPasajeros(datos(persona({ nacio: suceso({ lugar: 'antes' }) })))).toEqual(['Ann, nacio: lugar desconocido']);
     expect(validarPasajeros(datos(persona({ nacio: suceso({ lugar: undefined }) })))).toEqual(['Ann, nacio: lugar desconocido']); // births have no words for an unknown place
   });
@@ -53,6 +54,7 @@ describe('validarPasajeros', () => {
     expect(validarPasajeros(datos(persona({ listas: [], nacio: suceso() })))).toEqual([]);
     expect(validarPasajeros(datos(persona({ trabajaba_el_pasaje: true })))).toEqual(['Ann: que trabajaba el pasaje va con su fuente']);
     expect(validarPasajeros(datos(persona({ trabajaba_el_pasaje: true, vida: 'Era cocinero.', fuentes: [libro] })))).toEqual([]);
+    expect(validarPasajeros({ ...datos(persona({ trabajaba_el_pasaje: true, vida: 'Era cocinero.', fuentes: [libro] })), pasaje: '' })).toEqual(['Ann: falta la frase de los que trabajaban el pasaje']);
   });
   it('wants the words of each place for one person and for several', () => {
     const d = datos(persona());
@@ -79,6 +81,8 @@ describe('dates', () => {
     expect(contar('murio', suceso({ causa: 'Fue crup.', entierro: 'La sepultaron en el mar.', nota: 'Tenía dos años.' }), eventos)).toBe('Murió en el mar el 9 de junio de 1865. Fue crup. La sepultaron en el mar. Tenía dos años.');
     expect(contar('murio', suceso({ fecha: '1865-11', aprox: true, lugar: undefined }), eventos)).toBe('Murió hacia noviembre de 1865.');
     expect(contar('nacio', suceso(), eventos)).toBe('Nació en el mar el 9 de junio de 1865.');
+    expect(contar('murio', suceso({ fecha: '1865', lugar: 'antes' }), eventos)).toBe('Murió antes de zarpar, en 1865.');
+    expect(contar('murio', suceso({ fecha: '1865', lugar: undefined }), eventos)).toBe('Murió en 1865.');
   });
 });
 
@@ -94,10 +98,14 @@ describe('what the Barcos page counts from the list', () => {
   });
   it('counts names, the 1894 list with those who waited, births, and the children among those who boarded', () => {
     expect(cuentas(d)).toEqual({ nombres: 7, lista_1894: 5, esperaban: 1, nacidos: 1, embarcaron: 5, menores: 2, sin_edad: 1 });
+    // every blank a sentence of Barcos may leave is one of these figures
+    for (const b of Object.values(BLANCOS).flat()) expect(Object.keys(cuentas(d)), b).toContain(b);
   });
   it('counts where those who boarded gathered, a neighbourhood with its town, the largest first', () => {
     expect(origenes(d)).toEqual([['Bala', 3], ['Aberdare', 2]]);
     expect(origenes(d, 1)).toEqual([['Bala', 3]]);
+    const par = (lugar: string): Familia => ({ apellido: 'X', lugar, personas: [persona()] });
+    expect(origenes(conFamilias([par('Rhos'), par('Bala'), par('Ébano')]))).toEqual([['Bala', 1], ['Ébano', 1], ['Rhos', 1]]); // a tie goes by the alphabet
   });
   it('groups births and deaths by place in the order of the labels, each by date, with words for one or several', () => {
     expect(sucesos(d, 1865).map(({ fuentes: _, ...g }) => g)).toEqual([
@@ -108,6 +116,9 @@ describe('what the Barcos page counts from the list', () => {
     ]);
     expect(sucesos(d).find((g) => g.lugar === 'mar' && g.tipo === 'murio')!.fuentes).toEqual([libro, libro]);
     expect(sucesos(datos(persona()))).toEqual([]);
+    // a date without its day comes after the days of its month, and one with only the year after its months
+    const tres = datos(persona({ nombre: 'A', murio: suceso({ fecha: '1865' }) }), persona({ nombre: 'B', murio: suceso({ fecha: '1865-07' }) }), persona({ nombre: 'C', murio: suceso({ fecha: '1865-07-17' }) }), persona({ nombre: 'D', murio: suceso({ fecha: '1865-08-01' }) }));
+    expect(sucesos(tres)[0].quienes.map((q) => q[0])).toEqual(['C', 'B', 'D', 'A']);
   });
 });
 

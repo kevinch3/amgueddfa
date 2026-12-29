@@ -90,6 +90,7 @@
   "texto": "Y Drafod, 11 de agosto de 1916",
   "url": "/prensa/y-drafod/1916-08-11/#a2"
  },
+ "pasaje": "Trabajó a bordo para pagarse el pasaje.",
  "eventos": {
   "nacio": {
    "mar": [
@@ -231,7 +232,7 @@
       "fecha": "1865-08-05",
       "aprox": true,
       "lugar": "puerto",
-      "nota": "Tenía 15 meses y era hija única. Según Wilkinson murió al día siguiente de Henry Hughes.",
+      "nota": "Según Wilkinson tenía 15 meses, era hija única y murió al día siguiente de Henry Hughes.",
       "fuentes": [
        {
         "autor": "S. Wilkinson",
@@ -262,7 +263,7 @@
      "vida": "Era el que sabía trabajar con bueyes. Hizo arar un pedazo de tierra cerca del puerto apenas llegaron. Vivió en Dyffryn Dreiniog. Según una carta de 1876, la familia invitaba a pasar a todos los que desembarcaban. En septiembre de 1891, ya anciano, salió hacia los Andes con el grupo de William J. Jones, «Kansas», que iba a instalarse allá. La esposa de Jones era su hija Ann, aunque la carta que cuenta ese viaje dice que él era el abuelo.",
      "fuentes": [
       {
-       "texto": "Abraham Matthews, 1894",
+       "texto": "Abraham Matthews, 1894: el desembarco",
        "url": "https://cy.wikisource.org/wiki/Hanes_y_Wladfa_Gymreig_yn_Patagonia/Y_Glaniad_a'r_Byw_yn_Porth_Madryn"
       },
       {
@@ -487,7 +488,7 @@
       "fecha": "1866-01",
       "aprox": true,
       "lugar": "campo",
-      "causa": "Murió de hambre, cuenta Matthews.",
+      "causa": "Fue de hambre, cuenta Matthews.",
       "nota": "Matthews lo pone en los dos primeros años. Wilkinson dice que fue seis meses después de llegar.",
       "fuentes": [
        {
@@ -539,7 +540,7 @@
       "1894",
       "1999"
      ],
-     "vida": "Dos cartas lo dan como de Llanuwchllyn, cerca de Bala. Murió poco después de llegar.",
+     "vida": "Dos cartas lo dan como de Llanuwchllyn, cerca de Bala. Una de ellas, de 1890, dice que murió bastante pronto después de llegar.",
      "fuentes": [
       {
        "texto": "Y Drych, 4 de febrero de 1886",
@@ -620,9 +621,9 @@
      "murio": {
       "fecha": "1865-06-28",
       "lugar": "mar",
-      "causa": "El diario del barco anotó «agua en la cabeza», es decir hidrocefalia, según Wilkinson.",
+      "causa": "El diario del barco anotó «agua en el cerebro», es decir hidrocefalia, según Wilkinson.",
       "entierro": "Lo sepultaron en el mar.",
-      "nota": "Tenía once meses. Fue el día en que cruzaron el ecuador.",
+      "nota": "Según Wilkinson tenía once meses, y fue el día en que cruzaron el ecuador.",
       "fuentes": [
        {
         "autor": "S. Wilkinson",
@@ -824,7 +825,7 @@
       "1999"
      ],
      "alias": "Twmi Dimol, Thomas P. Dimol",
-     "vida": "Lo llamaban Twmi Dimol. Se casó con Elizabeth Pritchard y se perdió en el mar en 1868, con el Denby. La lista de 1999 dice que vino como tripulante. Wilkinson lo anota entre los pasajeros de Manchester, y nombra a otros cuatro como los que trabajaron a bordo: Greene, Berwyn, Nagle y Amos Williams.",
+     "vida": "Lo llamaban Twmi Dimol. Se casó con Elizabeth Pritchard y se perdió en el mar en 1868, con el Denby. La lista de 1999 dice que vino como tripulante. Wilkinson lo anota entre los pasajeros de Manchester, y nombra a otros cuatro como los que trabajaron a bordo: Greene, Berwyn, Nagle y Amos Williams. También cuenta que un Thomas Evans, de 29 años y de Montgomery, firmó como camarero de los pasajeros el 25 de mayo, no se presentó a bordo y fue reemplazado por Nagle al día siguiente. Puede ser el mismo hombre, y eso explicaría la lista de 1999; el libro no lo dice.",
      "fuentes": [
       {
        "texto": "Abraham Matthews, 1894",
@@ -1420,7 +1421,7 @@
       "fecha": "1865-08-04",
       "aprox": true,
       "lugar": "puerto",
-      "nota": "Tenía 17 meses. Wilkinson dice que murió ocho días después de la llegada, sin dar la fecha; contamos desde el 27 de julio.",
+      "nota": "Según Wilkinson tenía 17 meses y murió ocho días después de la llegada; no da la fecha, y contamos desde el 27 de julio.",
       "fuentes": [
        {
         "autor": "S. Wilkinson",
@@ -1479,7 +1480,7 @@
       "1999"
      ],
      "foto": 15,
-     "vida": "Tuvo a su hija Mary en Puerto Madryn, a los pocos días de llegar. En abril de 1889, según una carta, estaba por viajar a Gales.",
+     "vida": "Tuvo a su hija Mary en Puerto Madryn, poco después de llegar. En abril de 1889, según una carta, estaba por viajar a Gales.",
      "fuentes": [
       {
        "texto": "Abraham Matthews, 1894",
@@ -1676,9 +1677,9 @@
      "murio": {
       "fecha": "1865-06-10",
       "lugar": "mar",
-      "causa": "El diario del barco anotó «cancrum oris», una gangrena de la cara, según Wilkinson.",
+      "causa": "Según Wilkinson fue a las diez de la noche, y el diario del barco anotó «cancrum oris», una gangrena de la cara.",
       "entierro": "Lo sepultaron en el mar.",
-      "nota": "Murió a las diez de la noche, el día en que sepultaron a Catherine Jane Thomas.",
+      "nota": "Ese día habían sepultado a Catherine Jane Thomas.",
       "fuentes": [
        {
         "autor": "S. Wilkinson",
@@ -1890,9 +1891,9 @@
      "murio": {
       "fecha": "1865-07-27",
       "lugar": "fondeo",
-      "causa": "Estaba resfriada desde el 14 de julio; Wilkinson habla de bronquitis y quizás neumonía.",
-      "entierro": "Fue la primera sepultada en tierra, el domingo 30 de julio. La fosa la cavó Joseph Seth Jones.",
-      "nota": "Murió de madrugada. Hugh Hughes escribió, el 3 de agosto, que a un hijo de William Jones lo sepultaron después de desembarcar.",
+      "causa": "Según Wilkinson fue de madrugada: estaba enferma desde el 14 de julio, con bronquitis y quizás neumonía.",
+      "entierro": "Fue la primera sepultada en tierra; según Wilkinson, el domingo 30 de julio, en una fosa que cavó Joseph Seth Jones.",
+      "nota": "Hugh Hughes escribió, el 3 de agosto, que a una criatura de William Jones la sepultaron después de desembarcar.",
       "fuentes": [
        {
         "autor": "S. Wilkinson",
@@ -1931,7 +1932,7 @@
       "lugar": "puerto",
       "causa": "Probablemente de neumonía, según Wilkinson.",
       "entierro": "Wilkinson dice que fue la última sepultada en Puerto Madryn.",
-      "nota": "Tenía 16 meses. Su padre escribió que perdió a las dos hijas antes de que se cumplieran tres semanas del desembarco.",
+      "nota": "Según Wilkinson tenía 16 meses. Su padre escribió que perdió a las dos hijas antes de que se cumplieran tres semanas del desembarco.",
       "fuentes": [
        {
         "autor": "S. Wilkinson",
@@ -2867,9 +2868,8 @@
      "murio": {
       "fecha": "1865-07-17",
       "lugar": "mar",
-      "causa": "Murió de bronquitis, a las ocho de la noche, según Wilkinson.",
-      "entierro": "La sepultaron en el mar a la mañana siguiente.",
-      "nota": "Tenía trece meses y era hija única.",
+      "causa": "Según Wilkinson tenía trece meses y era hija única; fue de bronquitis, a las ocho de la noche, y la sepultaron a la mañana siguiente.",
+      "entierro": "La sepultaron en el mar.",
       "fuentes": [
        {
         "autor": "S. Wilkinson",
@@ -2953,7 +2953,7 @@
       "fecha": "1865-06-09",
       "lugar": "mar",
       "causa": "El diario del barco anotó crup, según Wilkinson.",
-      "entierro": "La sepultaron en el mar al día siguiente, a las diez de la mañana.",
+      "entierro": "La sepultaron en el mar; según Wilkinson, al día siguiente a las diez de la mañana.",
       "fuentes": [
        {
         "autor": "S. Wilkinson",
@@ -3039,7 +3039,7 @@
      "vida": "La tarde del desembarco salió a caminar por las lomas y no volvió. Reconocieron sus restos por un librito que leía a bordo.",
      "fuentes": [
       {
-       "texto": "Abraham Matthews, 1894",
+       "texto": "Abraham Matthews, 1894: el desembarco",
        "url": "https://cy.wikisource.org/wiki/Hanes_y_Wladfa_Gymreig_yn_Patagonia/Y_Glaniad_a'r_Byw_yn_Porth_Madryn"
       },
       {
@@ -3091,14 +3091,14 @@
      ],
      "foto": 39,
      "vivo": "en Gales",
-     "vida": "Era marinero. Según Wilkinson se pagó el viaje trabajando de cocinero; su esposa y su hija iban como pasajeras.",
+     "vida": "Según Wilkinson era marinero y se pagó el viaje trabajando de cocinero; su esposa y su hija iban como pasajeras.",
      "fuentes": [
       {
        "autor": "S. Wilkinson",
        "titulo": "Mimosa",
        "editorial": "Y Lolfa",
        "anio": 2015,
-       "pagina": "148"
+       "pagina": "135, 148"
       }
      ]
     },

@@ -115,7 +115,7 @@ const may = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
           <h3>Quiénes iban</h3>
           <p>{llenar(abordo.cuenta, n)}</p>
           <p>{llenar(abordo.menores, n)}</p>
-          <div class="gente" role="img" aria-label={`${n.embarcaron} figuras, ${n.menores} de ellas de chicos`}>{repartidos(n.embarcaron, n.menores).map((c) => <i class={c ? 'chico' : undefined}></i>)}</div>
+          <div class="gente" role="img" aria-label={`${n.embarcaron} figuras, una por cada nombre de nuestra lista que figura como embarcado; ${n.menores} de ellas, de chicos`}>{repartidos(n.embarcaron, n.menores).map((c) => <i class={c ? 'chico' : undefined}></i>)}</div>
           <p>{abordo.oficios}</p>
           <p><a class="btn" href={url('barcos/pasajeros')}>Ver los nombres y buscar un apellido</a></p>
           <Fuentes fuentes={abordo.fuentes.gente} />
@@ -135,6 +135,9 @@ const may = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
           <h3>Cuánto costaba</h3>
           <p>El pasaje valía 12 libras por adulto y 6 por chico. La familia de Abraham Matthews pagó 48. Muchos no podían pagarlo: Michael D. Jones prestó unas dos mil libras para que el barco saliera.</p>
           <Fuentes fuentes={abordo.fuentes.precio} />
+        </div>
+        <div>
+          <h3>Los que nacieron y los que murieron</h3>
           {vida.map((g) => <p data-suceso={`${g.tipo} ${g.lugar}`}>{g.etiqueta}: {g.quienes.join('; ')}.</p>)}
           <Fuentes fuentes={juntar(abordo.fuentes.muertes, ...vida.map((g) => g.fuentes))} nota={abordo.muertes} />
         </div>

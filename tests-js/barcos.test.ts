@@ -6,7 +6,7 @@ import { BARCOS, citar, enMapa, esLibro, fuenteValida, juntar, llenar, repartido
 const PRENSA = join(__dirname, '..', 'src/data/prensa');
 const numero = (n: string) => join(PRENSA, n.split('/')[0], n.split('/')[1].slice(0, 4), `${n.split('/')[1]}.md`);
 const f = [{ texto: 'x', url: 'https://x.org/' }];
-const abordo: Datos['abordo'] = { cuenta: 'Son {nombres}.', menores: 'Hay {menores} chicos.', oficios: '', origen: '', comida: [], muertes: '', fuentes: { gente: f, origen: f, comida: f, precio: f, muertes: f } };
+const abordo: Datos['abordo'] = { cuenta: 'Son {nombres}.', menores: 'Hay {menores} chicos.', oficios: 'Había herreros.', origen: 'Por lugar.', comida: [], muertes: 'Las fechas.', fuentes: { gente: f, origen: f, comida: f, precio: f, muertes: f } };
 const datos = (over: Partial<Datos>): Datos => ({ partes: [], flota: [], viajes: [], falta: [], abordo, ...over });
 const libro: Libro = { autor: 'A. Autora', titulo: 'Un libro', editorial: 'Casa', anio: 2015, pagina: '157' };
 const paso = (lat: number, lon = 0) => ({ lat, lon, cuando: '', titulo: `p${lat}`, texto: '' });
@@ -47,6 +47,7 @@ describe('validar', () => {
   it('wants every sentence of life on board, with blanks the page can fill, and its sources', () => {
     expect(validar(datos({ abordo: { ...abordo, cuenta: 'Son {nombres} y {otra}.' } }))).toEqual(['a bordo: «cuenta» pide {otra}, que la página no sabe llenar']);
     expect(validar(datos({ abordo: { ...abordo, menores: '' } }))).toEqual(['a bordo: falta «menores»']);
+    for (const k of ['cuenta', 'oficios', 'origen', 'muertes'] as const) expect(validar(datos({ abordo: { ...abordo, [k]: ' ' } })), k).toEqual([`a bordo: falta «${k}»`]);
     expect(validar(datos({ abordo: { ...abordo, fuentes: { ...abordo.fuentes, muertes: [] } } }))).toEqual(['a bordo, muertes: sin fuentes']);
   });
 });
@@ -62,7 +63,8 @@ describe('sources', () => {
     expect(fuenteValida({ texto: 'x', url: 'http://x.org/' }, /^https:/)).toBe(false);
     expect(fuenteValida({ texto: ' ', url: 'https://x.org/' })).toBe(false);
     expect(fuenteValida(libro)).toBe(true);
-    for (const malo of [{ autor: '' }, { titulo: '' }, { pagina: '' }, { anio: Number.NaN }]) expect(fuenteValida({ ...libro, ...malo }), JSON.stringify(malo)).toBe(false);
+    for (const pagina of ['12', '161–162', '155-172, 177–178', '12, 157']) expect(fuenteValida({ ...libro, pagina }), pagina).toBe(true);
+    for (const malo of [{ autor: '' }, { titulo: '' }, { pagina: '' }, { pagina: 'p. 12' }, { pagina: 'doce' }, { editorial: ' ' }, { anio: Number.NaN }, { anio: 20155 }]) expect(fuenteValida({ ...libro, ...malo }), JSON.stringify(malo)).toBe(false);
   });
   it('joins lists of sources: each link once, each book once with its pages in order', () => {
     const otro = { texto: 'y', url: 'https://y.org/' };

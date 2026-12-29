@@ -525,6 +525,14 @@
           ]
         },
         {
+          "id": "m-e-humphreys-1866-03",
+          "autor": ["Morris Humphreys", "Elizabeth Humphreys"],
+          "escrita": "1866-03-02",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1866-06-16", "fuente": "https://newspapers.library.wales/view/4263576/4263581/32/" }
+          ]
+        },
+        {
           "id": "e-roberts-1866-03",
           "autor": ["Edwin Roberts"],
           "escrita": "1866-03-05",
@@ -538,6 +546,14 @@
           "escrita": null,
           "recortes": [
             { "coleccion": "recortes", "numero": "1866-06-13", "fuente": "https://newspapers.library.wales/view/4263559/4263573/68/" }
+          ]
+        },
+        {
+          "id": "cadfan-1866-08",
+          "autor": ["Cadfan Gwynedd"],
+          "escrita": "1866-08-30",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1867-04-24", "fuente": "https://newspapers.library.wales/view/4264725/4264735/50/" }
           ]
         },
         {

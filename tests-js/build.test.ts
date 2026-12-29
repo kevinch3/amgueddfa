@@ -110,6 +110,26 @@ describe('static build', () => {
     expect(overBudget(measure(DIST).total)).toEqual([]);
   });
 
+  it('every page can be shared: a picture that exists and a description that is not the site\'s general one (docs/reglas.md)', () => {
+    const malas: string[] = [];
+    for (const f of htmlFiles()) {
+      const html = readFileSync(f, 'utf8');
+      if (!html.includes('property="og:title"')) continue; // a redirect, not a page
+      const p = f.slice(DIST.length + 1);
+      const imagen = html.match(/<meta property="og:image" content="(https:\/\/[^"]+)"/)?.[1];
+      const texto = html.match(/<meta property="og:description" content="([^"]*)"/)?.[1];
+      if (!imagen || !texto) malas.push(`${p}: no picture or description`);
+      else if (!imagen.startsWith(MEDIA_BASE) && !existsSync(join(DIST, decodeURIComponent(new URL(imagen).pathname)))) malas.push(`${p}: ${imagen} is not in the site`);
+      if (!html.includes('name="robots" content="noindex"')) {
+        const l = LOCALES.find((x) => x !== DEFAULT_LOCALE && p.startsWith(`${x}/`)) ?? DEFAULT_LOCALE;
+        setLocale(l);
+        if (texto === t('sitio.descripcion')) malas.push(`${p}: the site's general description`);
+      }
+    }
+    setLocale(DEFAULT_LOCALE);
+    expect(malas.slice(0, 20)).toEqual([]);
+  });
+
   it('the header carries the signed-out session link in its HTML, so filling it on load does not shift the page (#173)', () => {
     // #sesion used to be empty until session.ts filled it after the first paint; on a desktop screen its width
     // pushed the header menus to a second row and the whole page down 52 px (CLS 0.61, Web Analytics 2026-11-25).

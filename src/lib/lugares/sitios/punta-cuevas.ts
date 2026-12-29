@@ -513,7 +513,7 @@ export default function construir(c: Contexto): Sitio {
     barcoFondeado = f; world.add(f.grupo);
     const metros = Math.round(f.distancia / 50) * 50;
     // the page works out the address (language, base) at build time: paths.ts would bring i18n into the scene's bundle
-    const barcos = (typeof document !== 'undefined' && document.querySelector<HTMLElement>('[data-barcos]')?.dataset.barcos) || '/barcos/';
+    const barcos = (typeof document !== 'undefined' && document.querySelector<HTMLElement>('[data-barcos]')?.dataset.barcos) || '/barcos/mimosa/';
     objeto({
       id: 'mimosa', tipo: 'monumento', nombre: 'El Mimosa, fondeado', linea: c.linea(), hits: mallas(f.barco.ship), vuelo: { target: f.cubierta.target.clone(), pos: f.cubierta.pos.clone() },
       ficha: () => `<div class="kicker">Barco · reconstrucción</div><h1>El <i>Mimosa</i>, fondeado</h1>

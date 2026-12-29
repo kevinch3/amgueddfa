@@ -1,8 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { BLANCOS, esLibro, type Fuente, type Libro } from '../src/lib/barcos';
-import { PASAJEROS, contar, cuando, cuentas, diferencia, embarcaron, fechaEs, fechaValida, origenes, sucesos, validarPasajeros, type Familia, type Pasajeros, type Persona, type Suceso } from '../src/lib/barcos/pasajeros';
+import { blancosDe, esLibro, type Fuente, type Libro } from '../src/lib/barcos';
+import { PASAJEROS, contar, cuando, cuentas, diferencia, edadEs, embarcaron, fechaEs, fechaValida, origenes, porApellido, sucesos, validarPasajeros, type Familia, type Pasajeros, type Persona, type Suceso } from '../src/lib/barcos/pasajeros';
 import { coincide } from '../src/lib/barcos/pasajeros-buscar';
 
 const f = { texto: 'x', url: 'https://x.org/' };
@@ -86,7 +86,7 @@ describe('dates', () => {
   });
 });
 
-describe('what the Barcos page counts from the list', () => {
+describe('what the Mimosa page counts from the list', () => {
   const d = conFamilias([
     { apellido: 'Jones', lugar: 'Bala', personas: [persona({ edad: 31 }), persona({ nombre: 'Mary', edad: 2, murio: suceso({ fecha: '1865-07-17' }) }), persona({ nombre: 'Jane', edad: 'bebé', listas: ['1914'], murio: suceso({ fecha: '1865-07', aprox: true }) })] },
     { apellido: 'Davies', lugar: 'Aberaman, Aberdare', personas: [persona({ nombre: 'Evan', edad: 13 }), persona({ nombre: 'Tom', listas: ['1999'], murio: suceso({ fecha: '1865', lugar: 'antes' }) }), persona({ nombre: 'Rachel', listas: [], nacio: suceso({ fecha: '1865-06-25', fuentes: [f] }) })] },
@@ -98,8 +98,8 @@ describe('what the Barcos page counts from the list', () => {
   });
   it('counts names, the 1894 list with those who waited, births, and the children among those who boarded', () => {
     expect(cuentas(d)).toEqual({ nombres: 7, lista_1894: 5, esperaban: 1, nacidos: 1, embarcaron: 5, menores: 2, sin_edad: 1 });
-    // every blank a sentence of Barcos may leave is one of these figures
-    for (const b of Object.values(BLANCOS).flat()) expect(Object.keys(cuentas(d)), b).toContain(b);
+    // the blanks a sentence of that page may leave are these figures
+    expect(blancosDe({ id: 'a', nombre: 'A', anio: 1865, fuentes: [f], familias: { lista: 'pasajeros' } })).toEqual(Object.keys(cuentas(d)));
   });
   it('counts where those who boarded gathered, a neighbourhood with its town, the largest first', () => {
     expect(origenes(d)).toEqual([['Bala', 3], ['Aberdare', 2]]);
@@ -107,18 +107,24 @@ describe('what the Barcos page counts from the list', () => {
     const par = (lugar: string): Familia => ({ apellido: 'X', lugar, personas: [persona()] });
     expect(origenes(conFamilias([par('Rhos'), par('Bala'), par('Ébano')]))).toEqual([['Bala', 1], ['Ébano', 1], ['Rhos', 1]]); // a tie goes by the alphabet
   });
-  it('groups births and deaths by place in the order of the labels, each by date, with words for one or several', () => {
-    expect(sucesos(d, 1865).map(({ fuentes: _, ...g }) => g)).toEqual([
-      { tipo: 'nacio', lugar: 'mar', etiqueta: 'Nació en el mar', quienes: ['Rachel, de Aberaman, Aberdare (25 de junio)'] },
-      { tipo: 'murio', lugar: 'antes', etiqueta: 'Murió antes de zarpar', quienes: ['Tom, de Aberaman, Aberdare (1865)'] },
-      { tipo: 'murio', lugar: 'mar', etiqueta: 'Murieron en el mar', quienes: ['Mary, de Bala (17 de julio)', 'Jane, de Bala (hacia julio)'] },
-      { tipo: 'murio', lugar: 'sin_lugar', etiqueta: 'Murió', quienes: ['Dan, de Aberdare (2 de enero de 1866)'] },
-    ]);
-    expect(sucesos(d).find((g) => g.lugar === 'mar' && g.tipo === 'murio')!.fuentes).toEqual([libro, libro]);
-    expect(sucesos(datos(persona()))).toEqual([]);
+  it('gives births, and the deaths of some places, by date', () => {
+    const nombres = (...x: Parameters<typeof sucesos>) => sucesos(...x).map(({ p }) => p.nombre);
+    expect(nombres(d, 'nacio')).toEqual(['Rachel']);
+    expect(nombres(d, 'murio')).toEqual(['Mary', 'Jane', 'Tom', 'Dan']);
+    expect(nombres(d, 'murio', ['mar'])).toEqual(['Mary', 'Jane']);
+    expect(nombres(d, 'murio', ['sin_lugar'])).toEqual(['Dan']);
+    expect(sucesos(d, 'nacio')[0].f.lugar).toBe('Aberaman, Aberdare');
     // a date without its day comes after the days of its month, and one with only the year after its months
     const tres = datos(persona({ nombre: 'A', murio: suceso({ fecha: '1865' }) }), persona({ nombre: 'B', murio: suceso({ fecha: '1865-07' }) }), persona({ nombre: 'C', murio: suceso({ fecha: '1865-07-17' }) }), persona({ nombre: 'D', murio: suceso({ fecha: '1865-08-01' }) }));
-    expect(sucesos(tres)[0].quienes.map((q) => q[0])).toEqual(['C', 'B', 'D', 'A']);
+    expect(nombres(tres, 'murio')).toEqual(['C', 'B', 'D', 'A']);
+  });
+  it('gathers the families of one surname, the largest first', () => {
+    const jones = (nombre: string, lugar: string): Familia => ({ apellido: 'Jones', lugar, personas: [persona({ nombre })] });
+    const g = porApellido(conFamilias([{ apellido: 'Evans', lugar: 'Bala', personas: [persona()] }, jones('A', 'Bala'), { apellido: 'Davies', lugar: 'Bala', personas: [persona()] }, jones('B', 'Rhos')]));
+    expect(g.map((x) => [x.apellido, x.personas.map(({ p, f: fam }) => `${p.nombre} ${fam.lugar}`)])).toEqual([['Jones', ['A Bala', 'B Rhos']], ['Davies', ['Ann Bala']], ['Evans', ['Ann Bala']]]);
+  });
+  it('writes an age in words', () => {
+    expect([1, 2, 'bebé', undefined].map((edad) => edadEs(persona({ edad })))).toEqual(['1 año', '2 años', 'bebé', '']);
   });
 });
 

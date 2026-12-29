@@ -810,7 +810,7 @@
     "vista3d": "punta-cuevas",
     "ver_tambien": {
       "texto": "El barco en que llegaron: el Mimosa, en 3D",
-      "ruta": "barcos"
+      "ruta": "barcos/mimosa"
     }
   },
   {

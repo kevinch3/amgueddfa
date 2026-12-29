@@ -714,7 +714,8 @@
      "murio": {
       "fecha": "1865",
       "lugar": "antes",
-      "nota": "Según Wilkinson, el bebé de John y Cecilia murió mientras esperaban el Halton Castle, y no llegó a embarcar. Matthews cuenta que un chico murió en Liverpool antes de salir, sin decir quién.",
+      "causa": "Según Wilkinson, el bebé de John y Cecilia murió mientras esperaban el Halton Castle, y no llegó a embarcar.",
+      "nota": "Matthews cuenta que un chico murió en Liverpool antes de salir, sin decir quién.",
       "fuentes": [
        {
         "autor": "S. Wilkinson",
@@ -2868,8 +2869,8 @@
      "murio": {
       "fecha": "1865-07-17",
       "lugar": "mar",
-      "causa": "Según Wilkinson tenía trece meses y era hija única; fue de bronquitis, a las ocho de la noche, y la sepultaron a la mañana siguiente.",
-      "entierro": "La sepultaron en el mar.",
+      "causa": "Según Wilkinson tenía trece meses y era hija única; fue de bronquitis, a las ocho de la noche.",
+      "entierro": "La sepultaron en el mar; según Wilkinson, a la mañana siguiente.",
       "fuentes": [
        {
         "autor": "S. Wilkinson",
@@ -3036,22 +3037,12 @@
       "1999"
      ],
      "alias": "Dafydd",
-     "vida": "La tarde del desembarco salió a caminar por las lomas y no volvió. Reconocieron sus restos por un librito que leía a bordo.",
-     "fuentes": [
-      {
-       "texto": "Abraham Matthews, 1894: el desembarco",
-       "url": "https://cy.wikisource.org/wiki/Hanes_y_Wladfa_Gymreig_yn_Patagonia/Y_Glaniad_a'r_Byw_yn_Porth_Madryn"
-      },
-      {
-       "texto": "Y Drafod, 24 de octubre de 1919",
-       "url": "/prensa/y-drafod/1919-10-24/#a7"
-      }
-     ],
      "murio": {
       "fecha": "1865-07",
       "aprox": true,
       "lugar": "campo",
-      "entierro": "Sus restos aparecieron muchos años después, cerca del valle, y los enterraron en el cementerio de la colonia.",
+      "causa": "La tarde del desembarco salió a caminar por las lomas y no volvió. Reconocieron sus restos por un librito que leía a bordo.",
+      "entierro": "Aparecieron muchos años después, cerca del valle, y los enterraron en el cementerio de la colonia.",
       "nota": "No se sabe qué día murió. Wilkinson dice que bajó en el primer bote, el 27 de julio; el relato de 1919, que venía en el último.",
       "fuentes": [
        {

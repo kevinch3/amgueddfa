@@ -1,55 +1,118 @@
 /**
- * The Barcos page: the ship's parts one at a time, the 3D view (loaded only here), and the voyages step by step.
- * Without it the page shows every part and every step, one after the other.
+ * The page of a ship: folded texts that open for a link, the bar of chapters, the voyage (the ship sails to the step
+ * being read) and the 3D view, loaded only when the ship has a model. Without it every text and the numbered map are there.
  */
-import type { Escena } from '../lib/barcos/mimosa';
+import { enCamino, tramo } from '../lib/barcos/navegar';
 
-const raiz = document.querySelector<HTMLElement>('[data-barcos]');
+const raiz = document.querySelector<HTMLElement>('[data-barco]');
 const todos = <T extends Element>(sel: string, en: ParentNode = document) => [...en.querySelectorAll<T>(sel)];
+const quieto = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.movimiento === 'reducido';
+/** The 3D models, by `modelo`: each brings three.js, so a page without one never asks for it. */
+const MODELOS: Record<string, () => Promise<typeof import('../lib/barcos/mimosa')>> = { mimosa: () => import('../lib/barcos/mimosa') };
 
-function partes(barco: HTMLElement) {
-  const fichas = todos<HTMLElement>('[data-parte]', barco), botones = todos<HTMLButtonElement>('[data-ver]', barco), panel = barco.querySelector<HTMLElement>('[data-fichas]')!;
-  let escena: Escena | null = null;
-  const ver = (id: string) => {
-    const ficha = id === 'abierto' ? 'entrepuente' : id, adentro = fichas.find((f) => f.dataset.parte === ficha)?.dataset.adentro !== undefined;
-    for (const f of fichas) f.hidden = f.dataset.parte !== ficha;
-    for (const b of botones) { const v = b.dataset.ver!; b.setAttribute('aria-pressed', String(v === 'barco' ? !adentro : v === 'abierto' ? adentro : v === ficha && id !== 'abierto')); }
-    panel.scrollTop = 0; escena?.ir(id);
-  };
-  for (const b of botones) b.addEventListener('click', () => ver(b.dataset.ver!));
-  ver('barco');
-  const stage = barco.querySelector<HTMLElement>('[data-escena]')!, carga = barco.querySelector<HTMLElement>('[data-carga]')!;
-  import('../lib/barcos/mimosa').then(({ montar }) => {
-    escena = montar(stage, ver);
-    barco.classList.add('en-3d');
-    for (const b of todos<HTMLButtonElement>('[data-zoom]', barco)) b.addEventListener('click', () => escena!.acercar(Number(b.dataset.zoom)));
-    const abierta = botones.find((b) => b.getAttribute('aria-pressed') === 'true' && b.dataset.ver !== 'barco'); // chosen while it loaded
-    if (abierta) escena.ir(abierta.dataset.ver!, true);
-  }).catch((e) => { console.error(e); carga.textContent = 'No se pudo dibujar el barco en 3D en este aparato. Esta es su imagen.'; });
+/** Opens the folds around the target of the address, and goes to it. Browsers that do it alone find them open. */
+function abrirAncla() {
+  let id = '';
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+  const el = id ? document.getElementById(id) : null;
+  let cerrado = false;
+  for (let d = el?.closest('details'); d; d = d.parentElement?.closest('details')) if (!d.open) d.open = cerrado = true;
+  if (cerrado) el!.scrollIntoView();
 }
 
-function viajes(seccion: HTMLElement) {
-  const elegir = todos<HTMLButtonElement>('[data-elegir]', seccion), paneles = todos<HTMLElement>('[data-viaje]', seccion);
-  for (const panel of paneles) {
-    const pasos = todos<HTMLElement>('[data-paso]', panel), puntos = todos<SVGCircleElement>('[data-punto]', panel), hecho = JSON.parse(panel.querySelector<SVGElement>('[data-mapa]')!.dataset.hecho!) as string[];
-    const aqui = panel.querySelector<SVGCircleElement>('[data-aqui]')!, ruta = panel.querySelector<SVGPathElement>('[data-sailed]')!;
-    const antes = panel.querySelector<HTMLButtonElement>('[data-antes]')!, sigue = panel.querySelector<HTMLButtonElement>('[data-sigue]')!, cuenta = panel.querySelector<HTMLElement>('[data-cuenta]')!;
-    let n = 0;
-    const mover = (k: number) => {
-      n = Math.max(0, Math.min(pasos.length - 1, k));
-      pasos.forEach((p, i) => { p.hidden = i !== n; }); puntos.forEach((c, i) => c.setAttribute('fill', i <= n ? '#fff' : '#3d6167'));
-      ruta.setAttribute('d', hecho[n]); for (const a of ['cx', 'cy']) aqui.setAttribute(a, puntos[n].getAttribute(a)!);
-      cuenta.textContent = `${n + 1} de ${pasos.length}`; antes.disabled = n === 0; sigue.disabled = n === pasos.length - 1;
-    };
-    antes.addEventListener('click', () => mover(n - 1)); sigue.addEventListener('click', () => mover(n + 1)); mover(0);
-  }
-  const abrir = (id: string) => { for (const p of paneles) p.hidden = p.dataset.viaje !== id; for (const b of elegir) b.setAttribute('aria-pressed', String(b.dataset.elegir === id)); };
-  for (const b of elegir) b.addEventListener('click', () => abrir(b.dataset.elegir!));
-  abrir(elegir[0].dataset.elegir!);
+/** Marks in the bar the chapter being read. */
+function capitulos(barra: HTMLElement) {
+  const enlaces = todos<HTMLAnchorElement>('a', barra);
+  const io = new IntersectionObserver((es) => {
+    for (const e of es) if (e.isIntersecting) for (const a of enlaces) if (a.hash === `#${e.target.id}`) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+  }, { rootMargin: '-30% 0px -69% 0px' });
+  for (const s of todos('.capitulo')) io.observe(s);
+}
+
+/**
+ * The voyage. The ship goes to a step when it is read or touched, or with the buttons under the map. On a phone the map is
+ * not beside the list: the ship waits, and sails to the last step read when the map comes back into view.
+ */
+function viaje(seccion: HTMLElement) {
+  const mapa = seccion.querySelector<SVGSVGElement>('[data-pasos]')!, figura = mapa.closest('figure')!, pasos = todos<HTMLElement>('[data-paso]', seccion);
+  const ruta = mapa.querySelector<SVGPathElement>('[data-ruta]')!, navegado = mapa.querySelector<SVGPathElement>('[data-navegado]')!, nave = mapa.querySelector<SVGGElement>('[data-nave]')!;
+  const d = ruta.getAttribute('d')!, leyendo = seccion.querySelector<HTMLElement>('[data-leyendo]')!, antes = seccion.querySelector<HTMLButtonElement>('[data-antes]')!, sigue = seccion.querySelector<HTMLButtonElement>('[data-sigue]')!;
+  const largos = (JSON.parse(mapa.dataset.pasos!) as number[]).map((k) => { navegado.setAttribute('d', tramo(d, k)); return navegado.getTotalLength(); });
+  const etiquetas = todos<SVGGElement>('[data-etiqueta]', mapa);
+  const alLado = matchMedia('(min-width: 56rem)');
+  let paso = 0, donde = largos[0], aLaVista = false, cuadro = 0;
+  navegado.setAttribute('d', d);
+  const poner = (l: number) => {
+    donde = l; navegado.style.strokeDasharray = `${l} 1000`;
+    const p = ruta.getPointAtLength(l); nave.setAttribute('transform', `translate(${p.x} ${p.y})`);
+  };
+  const navegar = () => {
+    cancelAnimationFrame(cuadro);
+    if (!aLaVista) return;
+    for (const e of etiquetas) e.classList.toggle('aqui', e.dataset.etiqueta!.split(' ').includes(String(paso + 1)));
+    const de = donde, a = largos[paso];
+    if (de === a) return;
+    if (quieto()) { poner(a); return; }
+    const t0 = performance.now(), dura = Math.min(1800, 500 + Math.abs(a - de) * 25);
+    const mover = (t: number) => { const k = (t - t0) / dura; poner(enCamino(de, a, k)); if (k < 1) cuadro = requestAnimationFrame(mover); };
+    cuadro = requestAnimationFrame(mover);
+  };
+  const ir = (n: number, decir = false) => {
+    if (n < 0 || n >= pasos.length) return;
+    paso = n;
+    leyendo.setAttribute('aria-live', decir ? 'polite' : 'off'); // said aloud only when a button asked for it
+    const a = Object.assign(document.createElement('a'), { href: `#${pasos[n].id}`, textContent: pasos[n].querySelector('h3')!.textContent });
+    leyendo.replaceChildren(`Paso ${n + 1} de ${pasos.length}: `, a);
+    pasos.forEach((p, i) => { if (i === n) p.setAttribute('aria-current', 'step'); else p.removeAttribute('aria-current'); });
+    antes.disabled = n === 0; sigue.disabled = n === pasos.length - 1;
+    navegar();
+  };
+  antes.addEventListener('click', () => ir(paso - 1, true)); sigue.addEventListener('click', () => ir(paso + 1, true));
+  pasos.forEach((p, i) => p.addEventListener('click', (e) => {
+    const en = (e.target as Element).closest('a, summary');
+    if (en && !en.matches('[data-al-mapa]')) return;
+    if (en && alLado.matches) e.preventDefault(); // the map is already beside the list
+    ir(i);
+  }));
+  new IntersectionObserver((es) => { aLaVista = es.at(-1)!.isIntersecting; if (aLaVista) navegar(); }, { threshold: 0.35 }).observe(mapa);
+  const lectura = new IntersectionObserver((es) => {
+    if (!alLado.matches && figura.getBoundingClientRect().bottom > innerHeight * 0.35) return; // looking at the map, not reading the list
+    for (const e of es) if (e.isIntersecting) ir(pasos.indexOf(e.target as HTMLElement));
+  }, { rootMargin: '-30% 0px -65% 0px' });
+  for (const p of pasos) lectura.observe(p);
+  poner(donde); ir(0);
+  seccion.classList.add('con-nave');
+}
+
+/** The 3D view. A part turns the ship and says where to read of it; the page never jumps by itself. */
+function modelo(barco: HTMLElement, cargar: () => Promise<typeof import('../lib/barcos/mimosa')>) {
+  const partes = todos<HTMLAnchorElement>('[data-parte]', barco), vistas = todos<HTMLButtonElement>('[data-ver]', barco), dice = barco.querySelector<HTMLElement>('[data-tocado]')!, stage = barco.querySelector<HTMLElement>('[data-escena]')!;
+  cargar().then(({ montar }) => {
+    const escena = montar(stage, (id) => ver(id));
+    function ver(id: string) {
+      const parte = partes.find((p) => p.dataset.parte === id), dentro = escena.dentro(id);
+      for (const p of partes) if (p === parte) p.setAttribute('aria-current', 'true'); else p.removeAttribute('aria-current');
+      for (const b of vistas) b.setAttribute('aria-pressed', String((b.dataset.ver === 'abierto') === dentro));
+      if (parte) dice.replaceChildren(`${parte.dataset.titulo}. `, Object.assign(document.createElement('a'), { href: parte.hash, textContent: 'Leer' }));
+      else dice.textContent = 'Arrastrá para girar. Tocá una parte para saber más.';
+      escena.ir(id);
+    }
+    const lienzo = stage.querySelector('canvas')!;
+    lienzo.setAttribute('role', 'img'); lienzo.setAttribute('aria-label', stage.querySelector('img')!.alt);
+    barco.classList.add('en-3d'); ver('barco');
+    for (const b of vistas) b.addEventListener('click', () => ver(b.dataset.ver!));
+    for (const p of partes) p.addEventListener('click', (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); ver(p.dataset.parte!); });
+    for (const b of todos<HTMLButtonElement>('[data-zoom]', barco)) b.addEventListener('click', () => escena.acercar(Number(b.dataset.zoom)));
+  }).catch((e) => { console.error(e); dice.textContent = 'No se pudo dibujar el barco en 3D en este aparato. Esta es su imagen.'; });
 }
 
 if (raiz) {
-  raiz.classList.add('con-js');
-  partes(raiz.querySelector<HTMLElement>('[data-barco]')!);
-  viajes(raiz.querySelector<HTMLElement>('[data-viajes]')!);
+  addEventListener('hashchange', abrirAncla);
+  // the same link touched twice does not change the address
+  raiz.addEventListener('click', (e) => { const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]'); if (a && a.hash === location.hash && !e.defaultPrevented) setTimeout(abrirAncla); });
+  abrirAncla();
+  capitulos(raiz.querySelector<HTMLElement>('.capitulos')!);
+  viaje(raiz.querySelector<HTMLElement>('[data-viaje]')!);
+  const cargar = MODELOS[raiz.dataset.modelo ?? ''];
+  if (cargar) modelo(raiz, cargar);
 }

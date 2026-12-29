@@ -1,7 +1,10 @@
 /**
- * The Mimosa's still picture: what /barcos/ shows while the 3D loads, or without it (public/barcos/mimosa.webp), and its
- * share image (mimosa.jpg). Run after changing src/lib/barcos/mimosa.ts:
- *   node scripts/barcos_captura.mjs [out-dir vista …]     with views, only takes those pictures, to look at them
+ * The pictures of the ships' pages (public/barcos/): the Mimosa's still, which her page shows while the 3D loads or without
+ * it (mimosa.webp), and the share image of each ship with a page (<id>.jpg): the 3D view, or the silhouette on paper.
+ * Run after changing src/lib/barcos/mimosa.ts or silueta.ts, or adding a ship:
+ *   node scripts/barcos_captura.mjs                       all of them
+ *   node scripts/barcos_captura.mjs --siluetas            only the silhouettes (no 3D)
+ *   node scripts/barcos_captura.mjs <out-dir> <view> …    only takes those 3D views, to look at them
  */
 import fs from 'node:fs';
 import os from 'node:os';
@@ -12,10 +15,11 @@ import { chromium } from 'playwright-core';
 import sharp from 'sharp';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const [salida, ...vistas] = process.argv.slice(2);
+const args = process.argv.slice(2), soloSiluetas = args[0] === '--siluetas', [salida, ...vistas] = soloSiluetas ? [] : args;
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'barcos-'));
 await build({ stdin: { contents: "import { montar } from './src/lib/barcos/mimosa'; window.escena = montar(document.querySelector('#e'), () => {});", resolveDir: RAIZ, loader: 'ts' }, bundle: true, format: 'iife', outfile: path.join(tmp, 'b.js') });
 fs.writeFileSync(path.join(tmp, 'i.html'), '<!doctype html><style>body{margin:0}#e{width:100vw;height:100vh}canvas{display:block;width:100%;height:100%}</style><div id="e"></div><script src="b.js"></script>');
+await build({ stdin: { contents: "export { silueta } from './src/lib/barcos/silueta'; export { BARCOS, naves } from './src/lib/barcos';", resolveDir: RAIZ, loader: 'ts' }, bundle: true, format: 'esm', platform: 'node', outfile: path.join(tmp, 's.mjs') });
 const browser = await chromium.launch({ executablePath: process.env.CHROME ?? '/usr/bin/google-chrome', headless: true, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const foto = async (vista, width, height) => {
   const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' });
@@ -33,8 +37,17 @@ if (vistas.length) {
 } else {
   const dir = path.join(RAIZ, 'public/barcos');
   fs.mkdirSync(dir, { recursive: true });
-  await sharp(await foto('barco', 1200, 960)).webp({ quality: 80 }).toFile(path.join(dir, 'mimosa.webp'));
-  await sharp(await foto('barco', 1200, 630)).jpeg({ quality: 82 }).toFile(path.join(dir, 'mimosa.jpg'));
+  if (!soloSiluetas) {
+    await sharp(await foto('barco', 1200, 960)).webp({ quality: 80 }).toFile(path.join(dir, 'mimosa.webp'));
+    await sharp(await foto('barco', 1200, 630)).jpeg({ quality: 82 }).toFile(path.join(dir, 'mimosa.jpg'));
+  }
+  const { silueta, BARCOS, naves } = await import(path.join(tmp, 's.mjs'));
+  for (const b of naves(BARCOS).filter((x) => !x.modelo)) {
+    const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+    await page.setContent(`<!doctype html><style>body{margin:0;height:630px;display:grid;place-content:center;justify-items:center;gap:56px;background:#f3efe6;color:#22282b;font:600 64px Georgia,'URW Palladio L',serif}svg{width:1000px}</style>${silueta(b, (b.largo ?? 48) * 1.08)}<div>${b.nombre}, ${b.anio}</div>`);
+    await sharp(await page.screenshot()).jpeg({ quality: 82 }).toFile(path.join(dir, `${b.id}.jpg`));
+    await page.close();
+  }
 }
 await browser.close();
 fs.rmSync(tmp, { recursive: true });

@@ -6,6 +6,7 @@
 import Fuentes from '../../components/barcos/Fuentes.astro';
 import Persona from '../../components/barcos/Persona.astro';
 import Base from '../../layouts/Base.astro';
+import { BARCOS } from '../../lib/barcos';
 import { PASAJEROS, cuentas, validarPasajeros } from '../../lib/barcos/pasajeros';
 import { t } from '../../lib/i18n';
 import { rootUrl, url } from '../../lib/paths';
@@ -15,6 +16,8 @@ const errores = validarPasajeros(PASAJEROS);
 if (errores.length) throw new Error(`src/data/barcos-pasajeros.json:\n${errores.join('\n')}`);
 const { listas, foto, familias, esperaban, vivos } = PASAJEROS;
 const total = cuentas(PASAJEROS).nombres;
+// who tells it: the same words as on the ship's page
+const presentacion = BARCOS.barcos.find((b) => b.id === 'mimosa')?.presentacion ?? [];
 ---
 <Base title="Quiénes vinieron en el Mimosa" description="Los nombres de los galeses que cruzaron en el Mimosa en 1865, por familia: su edad, de dónde salieron y qué fue de ellos. Con buscador por apellido." image={url('barcos/mimosa.jpg')} searchable>
   <nav class="crumbs" aria-label={t('comun.miga')} data-pagefind-ignore="all">
@@ -28,6 +31,8 @@ const total = cuentas(PASAJEROS).nombres;
   <article class="pasajeros" lang="es" data-pasajeros>
     <h1>Quiénes vinieron en el Mimosa</h1>
     <p class="lead">Salieron de Liverpool en mayo de 1865 y desembarcaron en el golfo Nuevo el 28 de julio. Ellos contaron 153 al salir. Acá hay {total} nombres, porque <a href="#listas">las listas no coinciden</a>.</p>
+    {presentacion.map((x) => <p class="measure">{x}</p>)}
+    <p><a href={url('barcos/mimosa')}>Cómo era el Mimosa y cómo fue el viaje</a>.</p>
     <p>¿Buscás a alguien que vino después? <a href={url('barcos/pasajeros-1874-1875')}>Nombres de 1874 y 1875</a>.</p>
 
     <form class="buscar" data-buscar role="search">

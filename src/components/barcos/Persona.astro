@@ -1,11 +1,10 @@
 ---
 /** One passenger of the Mimosa: name, age, tie, their birth or death on the way, what else is known of them, and the sources. */
-import { PASAJEROS, contar, diferencia, type Persona } from '../../lib/barcos/pasajeros';
+import { PASAJEROS, contar, diferencia, edadEs, type Persona } from '../../lib/barcos/pasajeros';
 import Referencias from './Referencias.astro';
 interface Props { p: Persona }
 const { p } = Astro.props;
-const edad = typeof p.edad === 'number' ? `${p.edad} ${p.edad === 1 ? 'año' : 'años'}` : p.edad;
-const detalle = [edad, p.rol].filter(Boolean).join(', ');
+const detalle = [edadEs(p), p.rol].filter(Boolean).join(', ');
 const falta = diferencia(p);
 ---
 <li data-persona={[p.nombre, p.alias].filter(Boolean).join(' ')}>

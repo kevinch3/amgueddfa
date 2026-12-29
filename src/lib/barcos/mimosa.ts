@@ -24,13 +24,14 @@ import { haciaElSol, type Sol } from '../lugares/sol';
 
 type V3 = THREE.Vector3;
 type Curva = (a: number, b: number) => V3;
-export interface Escena { ir: (vista: string, ya?: boolean) => void; acercar: (factor: number) => void }
+/** `dentro`: whether a view opens the hull. */
+export interface Escena { ir: (vista: string, ya?: boolean) => void; acercar: (factor: number) => void; dentro: (vista: string) => boolean }
 
 const T = THREE, INK = 0x22282b, V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const GRUPOS = ['velas', 'bandera', 'cubierta', 'cocina', 'entrepuente', 'bodega', 'popa', 'botes', 'casco'] as const;
 
 /** Where the camera looks (target) and stands, per part. */
-const VISTAS: Record<string, [number[], number[]]> = {
+export const VISTAS: Record<string, [number[], number[]]> = {
   barco: [[4.5, 13.5, 0], [44, 13, 88]], velas: [[0, 19, 0], [46, 26, 50]], bandera: [[-3, 33, 0], [10, 33, 25]], cubierta: [[-3.5, 2.4, 0], [-1, 12.5, 25]], cocina: [[6.6, 2.7, 0.4], [3.6, 5.2, 14]], botes: [[-6, 3, 2], [-1, 9, 21]], popa: [[-16, 2.2, 0], [-28, 9.5, 19]],
   abierto: [[0.8, 4.6, -1], [2, 9, 60]], entrepuente: [[-3.4, 0.5, -1.4], [-1.2, 2.6, 16.5]], bodega: [[-4, -1.5, -1], [-1.5, 0, 16.5]],
 };
@@ -248,5 +249,5 @@ export function montar(stage: HTMLElement, tocar: (id: string) => void): Escena 
     ctl.update(); ren.render(scene, cam);
   });
   const acercar = (f: number) => { const a = ctl.target.clone(), d = cam.position.clone().sub(a), l = T.MathUtils.clamp(d.length() * f, ctl.minDistance, ctl.maxDistance); vuelo = { t0: performance.now() - (quieto ? 1100 : 600), a0: a, b0: cam.position.clone(), a, b: a.clone().add(d.setLength(l)) }; };
-  return { ir, acercar };
+  return { ir, acercar, dentro: (v) => ADENTRO.has(v) };
 }

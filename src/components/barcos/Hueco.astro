@@ -1,0 +1,7 @@
+---
+/** What a chapter does not know yet, and what would answer it. */
+import type { Hueco } from '../../lib/barcos';
+interface Props { hueco: Hueco }
+const { hueco } = Astro.props;
+---
+<div class="sin"><p><b>{hueco.titulo}</b></p><p>{hueco.texto}</p></div>

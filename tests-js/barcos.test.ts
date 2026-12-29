@@ -1,26 +1,42 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { BARCOS, citar, enMapa, esLibro, fuenteValida, juntar, llenar, repartidos, ruta, trazo, validar, type Datos, type Fuente, type Libro } from '../src/lib/barcos';
+import { BARCOS, CAPITULOS, citar, enMapa, enUnaLinea, esLibro, etiquetas, fuenteValida, juntar, llenar, naves, repetidas, ruta, sinPresentar, textos, trazo, validar, type Barco, type Datos, type Ficha, type Fuente, type Libro, type Nave, type Punto } from '../src/lib/barcos';
+import { MODELOS, cruzar } from '../src/lib/barcos/cruces';
+import { LISTAS_DIARIOS } from '../src/lib/barcos/listas';
+import { enCamino, tramo } from '../src/lib/barcos/navegar';
+import { PASAJEROS, type Pasajeros } from '../src/lib/barcos/pasajeros';
+import { silueta } from '../src/lib/barcos/silueta';
 
 const PRENSA = join(__dirname, '..', 'src/data/prensa');
 const numero = (n: string) => join(PRENSA, n.split('/')[0], n.split('/')[1].slice(0, 4), `${n.split('/')[1]}.md`);
 const f = [{ texto: 'x', url: 'https://x.org/' }];
-const abordo: Datos['abordo'] = { cuenta: 'Son {nombres}.', menores: 'Hay {menores} chicos.', oficios: 'Había herreros.', origen: 'Por lugar.', comida: [], muertes: 'Las fechas.', fuentes: { gente: f, origen: f, comida: f, precio: f, muertes: f } };
-const datos = (over: Partial<Datos>): Datos => ({ partes: [], flota: [], viajes: [], falta: [], abordo, ...over });
 const libro: Libro = { autor: 'A. Autora', titulo: 'Un libro', editorial: 'Casa', anio: 2015, pagina: '157' };
-const paso = (lat: number, lon = 0) => ({ lat, lon, cuando: '', titulo: `p${lat}`, texto: '' });
+const paso = (lat: number, lon = 0) => ({ lat, lon, cuando: '', titulo: `p${lat}`, parrafos: ['Sopla.'] });
+const ficha = (over: Partial<Ficha> = {}): Ficha => ({ id: 'pan', titulo: 'Pan', resumen: 'Había pan.', parrafos: [], fuentes: f, ...over });
+const falta = { titulo: 'No se sabe', texto: 'Lo diría una carta.' };
+/** A ship with a page: the least that is valid. */
+const nave = (over: Partial<Barco> = {}): Barco => ({
+  id: 'a', nombre: 'A', anio: 1900, tipo: 'vapor', largo: 90, dibujo: 'vesta', ruta: 'X a Y', gente: '3 personas', resumen: 'Un vapor.', descripcion: 'Un vapor.', hay: 'El viaje', fuentes: f,
+  barco: { parrafos: ['Era gris.'], pie: 'No es un retrato.', fuentes: f }, vida: { fichas: [ficha()] }, viaje: { intro: 'Fueron dos días.', por: [], pasos: [paso(10), paso(0)], fuentes: f },
+  familias: { parrafos: ['Venían tres.'], fuentes: f }, murieron: { falta }, falta: ['Un plano.'], ...over });
+const datos = (...barcos: Barco[]): Datos => ({ indice: { resumen: 'x', descripcion: 'x', escala: 'x', otros: 'x' }, barcos });
+const errores = (over: Partial<Barco>) => validar(datos(nave(over)));
+const fichas = (b: Barco) => [...(b.barco?.fichas ?? []), ...(b.vida?.fichas ?? [])];
 
 describe('barcos.json', () => {
-  it('is valid', () => expect(validar(BARCOS)).toEqual([]));
+  it('is valid, and every list, model and part it names exists', () => {
+    expect(validar(BARCOS)).toEqual([]);
+    expect(cruzar(BARCOS, PASAJEROS, LISTAS_DIARIOS)).toEqual([]);
+  });
 
   it('quotes our press word for word', () => {
-    for (const p of BARCOS.partes) if (p.cita) expect(readFileSync(numero(p.cita.prensa), 'utf8'), p.id).toContain(p.cita.cy);
+    for (const x of BARCOS.barcos.flatMap(fichas)) if (x.cita) expect(readFileSync(numero(x.cita.prensa), 'utf8'), x.id).toContain(x.cita.cy);
   });
 
   it('links only to press issues, and articles, that we have', () => {
-    const urls = [...BARCOS.partes, ...BARCOS.flota, ...BARCOS.viajes].flatMap((x) => x.fuentes).concat(Object.values(BARCOS.abordo.fuentes).flat()).filter((x): x is Fuente => !esLibro(x)).map((x) => x.url).filter((u) => u.startsWith('/prensa/'));
-    for (const u of new Set(urls)) {
+    const fuentes = BARCOS.barcos.flatMap((b) => [b.fuentes, b.barco?.fuentes, b.viaje?.fuentes, b.familias?.fuentes, b.murieron?.fuentes, ...fichas(b).map((x) => x.fuentes)].flatMap((x) => x ?? []));
+    for (const u of new Set(fuentes.filter((x): x is Fuente => !esLibro(x)).map((x) => x.url).filter((x) => x.startsWith('/prensa/')))) {
       const [, , col, num, ancla] = u.split('/'), file = numero(`${col}/${num}`);
       expect(existsSync(file), u).toBe(true);
       if (ancla) expect(readFileSync(file, 'utf8'), u).toContain(`{${ancla}}`);
@@ -29,26 +45,86 @@ describe('barcos.json', () => {
 });
 
 describe('validar', () => {
-  it('names each problem', () => {
-    expect(validar(datos({}))).toEqual([]);
-    const barco = { id: 'a', nombre: 'A', anio: 1900, tipo: 'vapor', largo: null, dibujo: 'orita' as const, ruta: '', tiempo: null, gente: '', fuentes: [] };
-    expect(validar(datos({ flota: [barco] }))).toEqual(['a: sin fuentes', 'a: sin medidas, no se dibuja con trazo lleno']);
-    const viaje = { id: 'v', nombre: 'V', nota: '', fuentes: f, por: [] as [number, number][] };
-    expect(validar(datos({ viajes: [{ ...viaje, pasos: [paso(10), paso(20)] }] }))).toEqual(['viaje v: los pasos van de norte a sur']);
-    expect(validar(datos({ viajes: [{ ...viaje, pasos: [paso(80)] }] }))).toEqual(['viaje v: p80 fuera del mapa']);
-    expect(validar(datos({ partes: [{ id: 'p', titulo: 'P', parrafos: ['x'], fuentes: f, cita: { es: 'x', cy: '', prensa: 'x' } }] }))).toEqual(['p: cita incompleta']);
+  it('takes a ship with a page, and one of which little is known', () => {
+    expect(errores({})).toEqual([]);
+    expect(validar(datos({ id: 'b', nombre: 'B', anio: 1881, resumen: 'Salió en marzo.', fuentes: f }))).toEqual([]);
+    expect(validar(datos({ id: 'b', nombre: 'B', anio: 1881, fuentes: f }))).toEqual(['b: sin texto']);
+    expect(naves(datos({ id: 'b', nombre: 'B', anio: 1881, resumen: 'x', fuentes: f }, nave())).map((b) => b.id)).toEqual(['a']);
+  });
+  it('wants each ship once, at an address of its own, with sources', () => {
+    expect(validar(datos(nave(), nave()))).toEqual(['barcos: id repetido']);
+    expect(errores({ id: 'pasajeros' })).toEqual(['pasajeros: no puede ser una dirección']);
+    expect(errores({ fuentes: [] })).toEqual(['a: sin fuentes']);
+    expect(errores({ largo: null })).toEqual(['a: sin medidas, no se dibuja con trazo lleno']);
+    expect(errores({ largo: null, dibujo: 'goleta' })).toEqual([]);
+  });
+  it('wants every chapter, with a text or with what is not known', () => {
+    for (const k of ['barco', 'vida', 'familias', 'murieron'] as const) expect(errores({ [k]: undefined }), k).toEqual([`a: falta el capítulo «${k}»`]);
+    expect(errores({ falta: [] })).toEqual(['a: falta el capítulo «falta»']);
+    expect(errores({ vida: {} })).toEqual(['a, vida: ni texto ni qué falta']);
+    expect(errores({ familias: {} })).toEqual(['a, familias: ni texto ni qué falta']);
+    expect(errores({ murieron: {} })).toEqual(['a, murieron: ni texto ni qué falta']);
+    expect(errores({ murieron: { falta: { ...falta, texto: '' } } })).toEqual(['a, murieron: lo que falta va con lo que lo diría']);
+    expect(errores({ murieron: { personas: [{ quien: 'Un bebé', texto: 'Murió en el mar.' }] } })).toEqual(['a, murieron: sin fuentes']);
+  });
+  it('checks the cards: anchors, quotations, parts of a model', () => {
+    expect(errores({ vida: { fichas: [ficha(), ficha({ resumen: 'Otra cosa.' })] } })).toEqual(['a: dos fichas con la misma ancla']);
+    for (const id of ['mar', 'mapa', 'paso-1']) expect(errores({ vida: { fichas: [ficha({ id })] } }), id).toEqual(['a: dos fichas con la misma ancla']);
+    expect(errores({ vida: { fichas: [ficha({ cita: { es: 'x', cy: '', prensa: 'x' } })] } })).toEqual(['a, pan: cita incompleta']);
+    expect(errores({ modelo: 'm', vida: { fichas: [ficha({ parte: 'cocina' })] } })).toEqual(['a, pan: una parte del barco va con su botón']);
+    expect(errores({ vida: { fichas: [ficha({ parte: 'cocina', boton: 'Cocina' })] } })).toEqual(['a, pan: nombra una parte y el barco no tiene modelo']);
   });
   it('takes a book cited by its page as a source, and refuses one without its page', () => {
-    const parte = { id: 'p', titulo: 'P', parrafos: ['x'] };
-    expect(validar(datos({ partes: [{ ...parte, fuentes: [libro] }] }))).toEqual([]);
-    expect(validar(datos({ partes: [{ ...parte, fuentes: [{ ...libro, pagina: ' ' }] }] }))).toEqual(['p: fuente inválida']);
-    expect(validar(datos({ partes: [{ ...parte, fuentes: [{ texto: 'sin dirección' } as unknown as Fuente] }] }))).toEqual(['p: fuente inválida']);
+    expect(errores({ fuentes: [libro] })).toEqual([]);
+    expect(errores({ fuentes: [{ ...libro, pagina: ' ' }] })).toEqual(['a: fuente inválida']);
+    expect(errores({ fuentes: [{ texto: 'sin dirección' } as unknown as Fuente] })).toEqual(['a: fuente inválida']);
   });
-  it('wants every sentence of life on board, with blanks the page can fill, and its sources', () => {
-    expect(validar(datos({ abordo: { ...abordo, cuenta: 'Son {nombres} y {otra}.' } }))).toEqual(['a bordo: «cuenta» pide {otra}, que la página no sabe llenar']);
-    expect(validar(datos({ abordo: { ...abordo, menores: '' } }))).toEqual(['a bordo: falta «menores»']);
-    for (const k of ['cuenta', 'oficios', 'origen', 'muertes'] as const) expect(validar(datos({ abordo: { ...abordo, [k]: ' ' } })), k).toEqual([`a bordo: falta «${k}»`]);
-    expect(validar(datos({ abordo: { ...abordo, fuentes: { ...abordo.fuentes, muertes: [] } } }))).toEqual(['a bordo, muertes: sin fuentes']);
+  it('keeps the steps on the map and from north to south', () => {
+    const viaje = nave().viaje!;
+    expect(errores({ viaje: { ...viaje, pasos: [paso(10), paso(20)] } })).toEqual(['a, viaje: los pasos van de norte a sur']);
+    expect(errores({ viaje: { ...viaje, pasos: [paso(80)] } })).toEqual(['a, viaje: p80 fuera del mapa']);
+  });
+  it('refuses a blank the page cannot fill: only a ship with a list of names has figures', () => {
+    const familias = { parrafos: ['Son {nombres}.'], fuentes: f };
+    expect(errores({ familias })).toEqual(['a, familias: pide {nombres}, que la página no sabe llenar']);
+    expect(errores({ familias: { ...familias, lista: 'l' } })).toEqual([]);
+    expect(errores({ familias: { ...familias, lista: 'l', parrafos: ['Son {menores}.'] } })).toEqual(['a, familias: pide {menores}, que la página no sabe llenar']);
+  });
+  it('tells a sentence once in a page', () => {
+    const x = 'El viento rompió dos velas esa noche.';
+    expect(errores({ barco: { parrafos: [x], pie: 'No es un retrato.', fuentes: f }, familias: { parrafos: [`Venían tres. ${x}`], fuentes: f } })).toEqual([`a: dice dos veces «${x.slice(0, -1)}»`]);
+    expect(repetidas(['Corta. Corta.'])).toEqual([]); // a date or a few words may come back
+  });
+  it('gives the full name of a writer the first time in each chapter', () => {
+    expect(sinPresentar(['Según Susan Wilkinson, llovía.', 'Wilkinson dice más.'])).toEqual([]);
+    expect(sinPresentar(['Según Wilkinson, llovía.', 'Susan Wilkinson dice más.'])).toEqual(['Wilkinson']);
+    expect(errores({ falta: ['Lo que Matthews calla.'] })).toEqual(['a, falta: la primera vez va «Abraham Matthews»']);
+  });
+  it('does not speak of 3D on a ship without a model', () => {
+    expect(errores({ falta: ['Una vista en 3D.'] })).toEqual(['a: habla de una vista en 3D que no tiene']);
+    expect(errores({ falta: ['Una vista en 3D.'], modelo: 'm' })).toEqual([]);
+  });
+  it('reads every chapter there is', () => expect(Object.keys(textos(nave()))).toEqual(CAPITULOS.map((c) => c.id)));
+});
+
+describe('cruzar', () => {
+  const gente = { eventos: { nacio: {}, murio: { mar: ['', ''], antes: ['', ''] } } } as unknown as Pasajeros, listas = [{ id: 'l' }] as unknown as typeof LISTAS_DIARIOS;
+  const cruce = (over: Partial<Barco>) => cruzar(datos(nave(over)), gente, listas, { m: ['cocina'] });
+  it('finds a model, a part or a list that does not exist', () => {
+    expect(cruce({ modelo: 'm', vida: { fichas: [ficha({ parte: 'cocina', boton: 'Cocina' })] }, familias: { lista: 'l' } })).toEqual([]);
+    expect(cruce({ modelo: 'n' })).toEqual(['a: el modelo «n» no existe']);
+    expect(cruce({ modelo: 'm', vida: { fichas: [ficha({ parte: 'ancla', boton: 'Ancla' })] } })).toEqual(['a, pan: el modelo no tiene la parte «ancla»']);
+    expect(cruce({ familias: { lista: 'k' } })).toEqual(['a: la lista «k» no existe']);
+  });
+  it('wants each death of the list in one group, so nobody is left out or told twice', () => {
+    const grupos = (...g: string[][]) => cruce({ familias: { lista: 'pasajeros' }, murieron: { grupos: g.map((lugares) => ({ titulo: 'x', lugares })) } });
+    expect(grupos(['mar'], ['antes'])).toEqual([]);
+    expect(grupos(['mar'])).toEqual(['a: los que murieron en «antes» van en un grupo, y en uno solo']);
+    expect(grupos(['mar', 'antes'], ['mar'])).toEqual(['a: los que murieron en «mar» van en un grupo, y en uno solo']);
+  });
+  it('knows the same parts as the model', async () => {
+    const { VISTAS } = await import('../src/lib/barcos/mimosa');
+    for (const p of MODELOS.mimosa) expect(Object.keys(VISTAS), p).toContain(p);
   });
 });
 
@@ -79,7 +155,7 @@ describe('sources', () => {
 
 describe('the map', () => {
   it('puts the points between steps in order and says where each step falls', () => {
-    const r = ruta({ id: 'v', nombre: 'V', nota: '', fuentes: f, pasos: [paso(50), paso(0)], por: [[25, -10]] });
+    const r = ruta({ pasos: [paso(50), paso(0)], por: [[25, -10]] });
     expect(r.puntos).toEqual([enMapa(50, 0), enMapa(25, -10), enMapa(0, 0)]);
     expect(r.paso).toEqual([0, 2]);
   });
@@ -87,11 +163,37 @@ describe('the map', () => {
     expect(trazo([[1, 2]])).toBe('M1 2');
     expect(trazo([[0, 0], [10, 10]])).toMatch(/^M0 0C.* 10 10$/);
   });
+  it('cuts the route at a step, so the ship can stop there', () => {
+    const d = trazo([[0, 0], [10, 10], [20, 30]]);
+    expect(tramo(d, 0)).toBe('M0 0');
+    expect(tramo(d, 1)).toMatch(/ 10 10$/);
+    expect(tramo(d, 2)).toBe(d);
+  });
+  it('sails from one step to another and arrives', () => {
+    expect([enCamino(10, 30, 0), enCamino(10, 30, 0.5), enCamino(10, 30, 1), enCamino(10, 30, 1.2)]).toEqual([10, 20, 30, 30]);
+    expect(enCamino(30, 10, 0.25)).toBeGreaterThan(20); // it leaves slowly, also going back
+  });
+  it('gives every step a number; steps too close to tell apart share one label, and labels do not cover each other', () => {
+    const ps: Punto[] = [[60, 5], [60, 30], [59, 32], [30, 80], [29, 81], [28, 82]], es = etiquetas(ps);
+    expect(es.map((e) => e.texto)).toEqual(['1', '2 y 3', '4 a 6']);
+    expect(es.flatMap((e) => e.pasos)).toEqual([1, 2, 3, 4, 5, 6]);
+    for (const [i, a] of es.entries()) for (const b of es.slice(i + 1)) expect(a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + 4.7 && b.y < a.y + 4.7).toBe(false);
+  });
 });
 
-it('spreads the children evenly, and exactly', () => {
-  expect(repartidos(153, 40).filter(Boolean)).toHaveLength(40);
-  expect(repartidos(4, 2)).toEqual([false, true, false, true]);
+describe('a ship in few words', () => {
+  it('writes her line from what is known', () => {
+    expect(enUnaLinea(nave({ tiempo: '9 días' }))).toBe('Vapor, 90 metros. De X a Y, 9 días. 3 personas.');
+    expect(enUnaLinea(nave({ largo: null, gente: undefined }))).toBe('Vapor. De X a Y.');
+    expect(enUnaLinea({ id: 'b', nombre: 'B', anio: 1881, resumen: 'Salió en marzo.', fuentes: f })).toBe('Salió en marzo.');
+  });
+  it('draws a ship without sizes with a dashed line, and says so', () => {
+    const goleta = silueta({ nombre: 'G', largo: null, dibujo: 'goleta' } as Nave);
+    expect(goleta).toContain('stroke-dasharray');
+    expect(goleta).toContain('Silueta del G, sin medidas');
+    expect(silueta(nave())).not.toContain('stroke-dasharray');
+    expect(silueta({ nombre: 'B' })).toBe('');
+  });
 });
 
 describe('construirMimosa', async () => {

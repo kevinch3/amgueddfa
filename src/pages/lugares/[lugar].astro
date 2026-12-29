@@ -27,7 +27,7 @@ const { lugar, conCementerio } = Astro.props as { lugar: Lugar; conCementerio: b
   <nav class="lugar-miga" aria-label="Lugares">
     <a href={url('lugares')}>Lugares</a> › <b>{lugar.nombre}</b> · {lugar.donde}
   </nav>
-  <div class="lugar" data-lugar={lugar.slug} data-barcos={url('/barcos/')}>
+  <div class="lugar" data-lugar={lugar.slug} data-barcos={url('/barcos/mimosa/')}>
     <div class="lugar-stage" data-stage>
       <div class="lugar-tip" data-tip hidden></div>
       <div class="lugar-vistas">

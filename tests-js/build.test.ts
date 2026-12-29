@@ -32,10 +32,11 @@ import { frasesDe } from '../src/lib/frases';
 import { siteSources } from '../src/lib/fuentes-site';
 import { isPublic } from '../src/lib/visibilidad';
 import { LUGARES, VISTAS } from '../src/lib/lugares';
-import { BARCOS, esLibro } from '../src/lib/barcos';
+import { BARCOS, CAPITULOS, esLibro, llenar, naves, repetidas, textos } from '../src/lib/barcos';
 import { DATOS as PLEBISCITO, SIN_JS } from '../src/lib/plebiscito';
 import { LISTAS_DIARIOS } from '../src/lib/barcos/listas';
 import { PASAJEROS, sucesos } from '../src/lib/barcos/pasajeros';
+import { valores } from '../src/lib/barcos/valores';
 import { deLugar, ORGANIZACIONES, telHref } from '../src/lib/organizaciones';
 import { loadEnv } from 'vite';
 
@@ -730,7 +731,7 @@ describe('static build', () => {
     expect(root.split('Entrar a la colección del Eisteddfod').length - 1).toBe(1); // the press card has its own button
   });
 
-  it('Barcos is a section: on the front page, in Punta Cuevas, the sitemap and llms.txt, not in the main menu, and its whole text is in the page without JavaScript', () => {
+  it('Barcos is a section: on the front page, in Punta Cuevas, the sitemap and llms.txt, not in the main menu; its index lists every ship', () => {
     const html = read('barcos/index.html');
     expect(html).toContain('data-pagefind-body');
     expect(html).toMatch(/<meta property="og:image" content="[^"]*\/barcos\/mimosa\.jpg"/);
@@ -747,23 +748,49 @@ describe('static build', () => {
       expect(existsSync(join(DIST, l.ver_tambien!.ruta, 'index.html')), l.slug).toBe(true);
       for (const p of ['lugares/index.html', `lugares/${l.vista3d}/index.html`]) expect(read(p), p).toContain(l.ver_tambien!.texto);
     }
-    for (const p of BARCOS.partes) { expect(html, p.id).toContain(`data-parte="${p.id}"`); if (p.boton) expect(html, p.id).toContain(`data-ver="${p.id}"`); }
-    for (const b of BARCOS.flota) expect(html, b.id).toContain(`data-nave="${b.id}"`);
-    expect(html.split('data-paso').length - 1).toBe(BARCOS.viajes.flatMap((v) => v.pasos).length);
-    // births and deaths come from the passenger list, a group for each place; no blank is left unfilled; a book is cited as text
-    expect(html.split('data-suceso=').length - 1).toBe(sucesos(PASAJEROS).length);
-    for (const g of sucesos(PASAJEROS)) expect(html, `${g.tipo} ${g.lugar}`).toContain(`data-suceso="${g.tipo} ${g.lugar}"`);
-    const abordo = html.split('id="abordo-t"')[1].split('</section>')[0];
-    expect(abordo).not.toMatch(/\{\w+\}/);
-    const libros = Object.values(BARCOS.abordo.fuentes).flat().filter(esLibro);
-    expect(libros.length).toBeGreaterThan(0);
-    for (const l of libros) expect(abordo.replace(/<[^>]+>/g, ''), l.titulo).toContain(`${l.autor}, ${l.titulo} (`);
-    const bloque = html.split('data-barcos')[1].split('</article>')[0];
-    expect(bloque).not.toMatch(/<(div|li)[^>]* hidden/); // hiding is the script's job
-    // a source in our press opens the issue, at the article it names
-    for (const [, dir, , ancla] of bloque.matchAll(/href="\/(prensa\/[^"#]+)(#([^"]+))?"/g)) {
-      expect(existsSync(join(DIST, dir, 'index.html')), dir).toBe(true);
-      if (ancla) expect(readFileSync(join(DIST, dir, 'index.html'), 'utf8'), `${dir}#${ancla}`).toContain(`id="${ancla}"`);
+    const lista = html.split('class="barcos')[1].split('</article>')[0];
+    for (const b of BARCOS.barcos) expect(lista.split(`${b.nombre}, ${b.anio}`).length - 1, b.id).toBeGreaterThan(0);
+    for (const b of naves(BARCOS)) {
+      expect(lista, b.id).toContain(`href="/barcos/${b.id}`);
+      for (const p of ['sitemap.xml', 'llms.txt']) expect(read(p), `${p} ${b.id}`).toContain(`/barcos/${b.id}/`);
+    }
+    expect(lista).not.toMatch(/\{\w+\}/);
+  });
+
+  it('each ship has a page: the same chapters, its whole text without JavaScript, its own picture, and the dead always in sight', () => {
+    const plano = (x: string) => x.replace(/<[^>]+>/g, '').replaceAll('&#39;', "'").replaceAll('&quot;', '"').replaceAll('&amp;', '&').replace(/\s+/g, ' ');
+    for (const b of naves(BARCOS)) {
+      const html = read(`barcos/${b.id}/index.html`), pagina = html.split('data-barco=')[1].split('</article>')[0], texto = plano(pagina);
+      expect(html, b.id).toContain('data-pagefind-body');
+      expect(html.match(/<h1[ >]/g), b.id).toHaveLength(1);
+      expect(html, b.id).toMatch(new RegExp(`<meta property="og:image" content="[^"]*/barcos/${b.id}\\.jpg"`));
+      expect(existsSync(join(DIST, 'barcos', `${b.id}.jpg`)), b.id).toBe(true);
+      if (b.modelo) expect(existsSync(join(DIST, 'barcos', `${b.id}.webp`)), b.id).toBe(true);
+      const ids = [...pagina.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+      expect(new Set(ids).size, b.id).toBe(ids.length);
+      expect(ids.filter((i) => CAPITULOS.some((c) => c.id === i)), b.id).toEqual(CAPITULOS.map((c) => c.id));
+      for (const [, a] of pagina.matchAll(/href="#([^"]+)"/g)) expect(ids, `${b.id}#${a}`).toContain(a);
+      // every sentence of the data, its blanks filled, and none of them twice
+      const v = valores(b), frases = Object.values(textos(b)).flat().map((x) => llenar(x, v));
+      for (const x of frases) expect(texto, b.id).toContain(x.replace(/\s+/g, ' '));
+      expect(repetidas(frases), b.id).toEqual([]);
+      expect(pagina, b.id).not.toMatch(/\{\w+\}/);
+      expect(pagina.split(' data-paso').length - 1 - (pagina.includes('data-pasos') ? 1 : 0), b.id).toBe(b.viaje.pasos.length);
+      if (!b.modelo) expect(plano(html.replace(/<(script|style)[\s\S]*?<\/\1>/g, '')), b.id).not.toMatch(/\b3D\b/i); // what it does not have is not announced
+      expect(pagina, b.id).not.toMatch(/<(div|li|details)[^>]* hidden/); // hiding is the script's job
+      // the names of the dead are never inside a fold
+      const muertos = b.familias.lista === 'pasajeros' ? sucesos(PASAJEROS, 'murio').map(({ p }) => p.nombre) : (b.murieron.personas ?? []).map((x) => x.quien);
+      const aLaVista: string[] = [];
+      let dentro = 0;
+      for (const [x, , nombre] of pagina.matchAll(/<details|<\/details>|<li (data-murio)="([^"]+)"/g)) { if (x === '<details') dentro++; else if (x === '</details>') dentro--; else if (!dentro) aLaVista.push(nombre); }
+      expect(aLaVista.sort(), b.id).toEqual(muertos.sort());
+      const libros = [...b.barco.fuentes, ...b.viaje.fuentes].filter(esLibro);
+      for (const l of libros) expect(texto, l.titulo).toContain(`${l.autor}, ${l.titulo} (`);
+      // a source in our press opens the issue, at the article it names
+      for (const [, dir, , ancla] of pagina.matchAll(/href="\/(prensa\/[^"#]+)(#([^"]+))?"/g)) {
+        expect(existsSync(join(DIST, dir, 'index.html')), dir).toBe(true);
+        if (ancla) expect(readFileSync(join(DIST, dir, 'index.html'), 'utf8'), `${dir}#${ancla}`).toContain(`id="${ancla}"`);
+      }
     }
   });
 
@@ -803,7 +830,7 @@ describe('static build', () => {
   });
 
   it('a box that only works with JavaScript is in the page from the start, so nothing moves when it wakes, and is hidden without it', () => {
-    for (const [p, marca] of [['index.html', 'data-album-menus'], ['barcos/pasajeros/index.html', 'data-buscar'], ['barcos/pasajeros-1874-1875/index.html', 'data-buscar']]) {
+    for (const [p, marca] of [['index.html', 'data-album-menus'], ['barcos/pasajeros/index.html', 'data-buscar'], ['barcos/mimosa/index.html', 'data-buscar'], ['barcos/pasajeros-1874-1875/index.html', 'data-buscar']]) {
       const html = read(p);
       expect(html.match(new RegExp(`<form [^>]*${marca}[^>]*>`))?.[0], p).not.toMatch(/ hidden/);
       expect(html.split('</head>')[0], p).toMatch(/<noscript><style>[^<]*display: none/);
@@ -813,7 +840,7 @@ describe('static build', () => {
   it('the Mimosa passengers page has every name without JavaScript, and is linked from Barcos, the sitemap and llms.txt', () => {
     const html = read('barcos/pasajeros/index.html'), bloque = html.split('data-pasajeros')[1].split('</article>')[0];
     expect(html).toContain('data-pagefind-body');
-    expect(read('barcos/index.html')).toMatch(/class="btn" href="\/barcos\/pasajeros/);
+    for (const p of ['barcos/index.html', 'barcos/mimosa/index.html']) expect(read(p), p).toMatch(/href="\/barcos\/pasajeros[/"]/);
     expect(read('sitemap.xml')).toContain('/barcos/pasajeros/</loc>');
     expect(read('llms.txt')).toContain('/barcos/pasajeros/');
     expect(existsSync(join(DIST, 'barcos/pasajeros-1890.webp'))).toBe(true);
@@ -1449,7 +1476,7 @@ describe('static build', () => {
     expect(raw('llms.txt')).toContain('https://amgueddfa.org/prensa/cartas/');
   });
 
-  it('«La colonia en 1882, en números»: in every language, linked from Prensa, the letters and the ships', () => {
+  it('«La colonia en 1882, en números»: in every language, linked from Prensa and the letters', () => {
     const raw = (p: string) => readFileSync(join(DIST, p), 'utf8');
     for (const l of ['', 'cy/', 'en/', 'zh/', 'it/', 'fr/', 'sv/']) {
       const page = raw(`${l}prensa/colonia-1882/index.html`);
@@ -1458,7 +1485,6 @@ describe('static build', () => {
       for (const from of ['prensa/', 'prensa/cartas/']) expect(raw(`${l}${from}index.html`), l + from).toContain(`href="/${l}prensa/colonia-1882/"`);
       expect(raw('sitemap.xml')).toContain(`https://amgueddfa.org/${l}prensa/colonia-1882/<`);
     }
-    expect(raw('barcos/index.html')).toContain('href="/prensa/colonia-1882/"');
     expect(raw('llms.txt')).toContain('https://amgueddfa.org/prensa/colonia-1882/');
   });
 

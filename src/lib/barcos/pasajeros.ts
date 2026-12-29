@@ -98,7 +98,7 @@ const todas = (d: Pasajeros) => d.familias.flatMap((f) => f.personas.map((p) => 
 /** The people of the list who boarded in Liverpool: not those born on the way, nor one who died before she sailed. */
 export const embarcaron = (d: Pasajeros) => todas(d).filter(({ p }) => !p.nacio && p.murio?.lugar !== ANTES);
 /**
- * The figures the Barcos page writes: names in our list, names in the 1894 list (with those who waited on the coast, also apart),
+ * The figures the ship's page writes: names in our list, names in the 1894 list (with those who waited on the coast, also apart),
  * people born on the way or on arrival, those who boarded, and how many of them were under 13 or have no known age.
  */
 export function cuentas(d: Pasajeros) {
@@ -119,16 +119,16 @@ export function origenes(d: Pasajeros, cuantos = 6): [string, number][] {
   for (const { f } of embarcaron(d)) { const k = f.lugar.split(',').pop()!.trim(); n.set(k, (n.get(k) ?? 0) + 1); }
   return [...n].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'es')).slice(0, cuantos);
 }
-/**
- * The births and deaths of the crossing and the first months, by kind and place in the order of `eventos`, each group
- * by date: its label (for one or for several), who, and their sources.
- */
-export function sucesos(d: Pasajeros, sinAnio?: number): { tipo: (typeof SUCESOS)[number]; lugar: string; etiqueta: string; quienes: string[]; fuentes: Referencia[] }[] {
-  return SUCESOS.flatMap((tipo) => Object.entries(d.eventos[tipo]).map(([lugar, [uno, varios]]) => {
-    // a date without its day comes after the days of that month
-    const orden = (p: Persona) => p[tipo]!.fecha.padEnd(10, '~'), comparar = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
-    const g = todas(d).filter(({ p }) => p[tipo] && (p[tipo]!.lugar ?? SIN_LUGAR) === lugar).sort((a, b) => comparar(orden(a.p), orden(b.p)));
-    const fecha = (s: Suceso) => `${s.aprox ? (s.fecha.length > 7 ? 'hacia el ' : 'hacia ') : ''}${fechaEs(s.fecha, sinAnio)}`;
-    return { tipo, lugar, etiqueta: g.length === 1 ? uno : varios, quienes: g.map(({ p, f }) => `${p.nombre}, de ${f.lugar} (${fecha(p[tipo]!)})`), fuentes: g.flatMap(({ p }) => p[tipo]!.fuentes) };
-  })).filter((g) => g.quienes.length);
+/** A person's age in words: «2 años», «bebé»; '' when no list gives it. */
+export const edadEs = (p: Persona): string => (typeof p.edad === 'number' ? `${p.edad} ${p.edad === 1 ? 'año' : 'años'}` : (p.edad ?? ''));
+/** The families gathered by surname, the ones with most people first, in the order of the list inside each. */
+export function porApellido(d: Pasajeros): { apellido: string; personas: { p: Persona; f: Familia }[] }[] {
+  const g = new Map<string, { p: Persona; f: Familia }[]>();
+  for (const x of todas(d)) g.set(x.f.apellido, [...(g.get(x.f.apellido) ?? []), x]);
+  return [...g].map(([apellido, personas]) => ({ apellido, personas })).sort((a, b) => b.personas.length - a.personas.length || a.apellido.localeCompare(b.apellido, 'es'));
+}
+/** Those born on the way, or those who died in these places (keys of `eventos`), by date: one without its day comes after the days of that month. */
+export function sucesos(d: Pasajeros, tipo: (typeof SUCESOS)[number], lugares?: string[]): { p: Persona; f: Familia }[] {
+  const orden = ({ p }: { p: Persona }) => p[tipo]!.fecha.padEnd(10, '~');
+  return todas(d).filter(({ p }) => p[tipo] && (!lugares || lugares.includes(p[tipo]!.lugar ?? SIN_LUGAR))).sort((a, b) => (orden(a) < orden(b) ? -1 : orden(a) > orden(b) ? 1 : 0));
 }

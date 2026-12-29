@@ -7,19 +7,24 @@ import Fuentes from '../../components/barcos/Fuentes.astro';
 import MapaViaje from '../../components/barcos/MapaViaje.astro';
 import Silueta from '../../components/barcos/Silueta.astro';
 import Base from '../../layouts/Base.astro';
-import { BARCOS, repartidos, validar } from '../../lib/barcos';
+import { BARCOS, juntar, llenar, repartidos, validar } from '../../lib/barcos';
+import { PASAJEROS, cuentas, origenes, sucesos, validarPasajeros } from '../../lib/barcos/pasajeros';
 import { t } from '../../lib/i18n';
 import { rootUrl, url } from '../../lib/paths';
 
 const errores = validar(BARCOS);
 if (errores.length) throw new Error(`src/data/barcos.json:\n${errores.join('\n')}`);
+const erroresLista = validarPasajeros(PASAJEROS);
+if (erroresLista.length) throw new Error(`src/data/barcos-pasajeros.json:\n${erroresLista.join('\n')}`);
 const { partes, flota, viajes, abordo, falta } = BARCOS;
 const MAS = [
   { texto: 'Y Drych, 24 de marzo de 1881', url: 'https://newspapers.library.wales/view/3536152/3536157' },
   { texto: 'Y Drych, 28 de julio de 1881', url: 'https://newspapers.library.wales/view/3536305/3536310' },
   { texto: 'Y Drych, 29 de mayo de 1890', url: 'https://newspapers.library.wales/view/3540018/3540020' },
 ];
-const mayor = Math.max(...abordo.origen.map(([, n]) => n));
+// counted from the passenger list, never typed: who boarded, the children, where they gathered, who was born and who died
+const n = cuentas(PASAJEROS), origen = origenes(PASAJEROS), mayor = Math.max(...origen.map(([, k]) => k));
+const vida = sucesos(PASAJEROS, flota.find((b) => b.id === 'mimosa')?.anio);
 const may = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 ---
 <Base title="Los barcos" description="Cómo cruzaron el mar los galeses que fueron al Chubut: el velero Mimosa en 3D, los viajes paso a paso y la vida a bordo." image={url('barcos/mimosa.jpg')} searchable>
@@ -108,16 +113,17 @@ const may = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
       <div class="abordo">
         <div>
           <h3>Quiénes iban</h3>
-          <p>Eran {abordo.personas} al salir. En la lista más conocida, unos {abordo.menores_de_13} tenían menos de 13 años.</p>
-          <div class="gente" role="img" aria-label={`${abordo.personas} figuras, ${abordo.menores_de_13} de ellas de chicos`}>{repartidos(abordo.personas, abordo.menores_de_13).map((c) => <i class={c ? 'chico' : undefined}></i>)}</div>
+          <p>{llenar(abordo.cuenta, n)}</p>
+          <p>{llenar(abordo.menores, n)}</p>
+          <div class="gente" role="img" aria-label={`${n.embarcaron} figuras, ${n.menores} de ellas de chicos`}>{repartidos(n.embarcaron, n.menores).map((c) => <i class={c ? 'chico' : undefined}></i>)}</div>
           <p>{abordo.oficios}</p>
           <p><a class="btn" href={url('barcos/pasajeros')}>Ver los nombres y buscar un apellido</a></p>
           <Fuentes fuentes={abordo.fuentes.gente} />
         </div>
         <div>
           <h3>De dónde se juntaron</h3>
-          <dl class="origen">{abordo.origen.map(([lugar, n]) => <><dt lang="cy">{lugar}</dt><dd><i style={`width:${(n / mayor) * 85}%`}></i>{n}</dd></>)}</dl>
-          <Fuentes fuentes={abordo.fuentes.origen} nota="Los seis lugares de reunión con más gente. La lista incluye a parte de la tripulación." />
+          <dl class="origen">{origen.map(([lugar, k]) => <><dt lang="cy">{lugar}</dt><dd><i style={`width:${(k / mayor) * 85}%`}></i>{k}</dd></>)}</dl>
+          <Fuentes fuentes={abordo.fuentes.origen} nota={abordo.origen} />
         </div>
         <div>
           <h3>Qué comían</h3>
@@ -128,8 +134,9 @@ const may = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
         <div>
           <h3>Cuánto costaba</h3>
           <p>El pasaje valía 12 libras por adulto y 6 por chico. La familia de Abraham Matthews pagó 48. Muchos no podían pagarlo: Michael D. Jones prestó unas dos mil libras para que el barco saliera.</p>
-          <p>En el viaje nacieron dos bebés y murieron cinco chicos: cuatro fueron sepultados en el mar y uno al llegar. Lo contó Hugh Hughes en una carta, seis días después de desembarcar.</p>
           <Fuentes fuentes={abordo.fuentes.precio} />
+          {vida.map((g) => <p data-suceso={`${g.tipo} ${g.lugar}`}>{g.etiqueta}: {g.quienes.join('; ')}.</p>)}
+          <Fuentes fuentes={juntar(abordo.fuentes.muertes, ...vida.map((g) => g.fuentes))} nota={abordo.muertes} />
         </div>
       </div>
     </section>

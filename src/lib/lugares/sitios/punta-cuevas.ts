@@ -464,9 +464,9 @@ export default function construir(c: Contexto): Sitio {
     id: 'barranca', tipo: 'sector', nombre: 'La barranca y las cuevas del mar', linea: barrancaLine, hits: mallas(barranca), vuelo: { target: pt(85, 42, 5), pos: pt(70, 105, 9) },
     ficha: () => `<div class="kicker">Sector</div><h1>La barranca y las cuevas del mar</h1>
   <p>La punta debe su nombre a los huecos naturales que el mar abrió en la roca blanda y blanca de la barranca. En el extremo la pared es más alta, con grandes arcos al pie y bloques redondeados caídos sobre la restinga, la plataforma de roca que la marea baja deja al descubierto.</p>
-  <p>Aquí estuvo el primer asentamiento galés de la Patagonia: tras desembarcar del velero <i>Mimosa</i> el 28 de julio de 1865, los 153 colonos vivieron en refugios improvisados y en cuevas antes de seguir hacia el valle del Chubut, donde fundaron Rawson el 15 de septiembre de ese año. Eran 56 adultos casados, 33 hombres solteros o viudos, 12 mujeres solteras y 52 niños.</p>
+  <p>Aquí estuvo el primer asentamiento galés de la Patagonia: tras desembarcar del velero <i>Mimosa</i> el 28 de julio de 1865, los 153 colonos encontraron unas pocas chozas de madera, levantadas junto al mar para dar algo de reparo a las mujeres y a los chicos. Pasaron ahí las primeras semanas, antes de seguir hacia el valle del Chubut, donde fundaron Rawson el 15 de septiembre de ese año. Eran 56 adultos casados, 33 hombres solteros o viudos, 12 mujeres solteras y 52 niños.</p>
   <p>Una carta náutica británica de 1876, del H.M.S. <i>Volage</i>, llama «Cave Bluff» al alto de la punta y le anota 85 pies, unos 26 metros.</p>
-  ${FUENTE}<p class="fuente">La carta de 1876: ${CM('British map of Punta Cuevas, ca.1876.jpg', 'Wikimedia Commons')} (dominio público).</p>`,
+  ${FUENTE}<p class="fuente">Las chozas: ${A('https://cy.wikisource.org/wiki/Hanes_y_Wladfa_Gymreig_yn_Patagonia/Y_Glaniad_a%27r_Byw_yn_Porth_Madryn', 'Abraham Matthews, 1894')}, que desembarcó ese día, y el relato de otro pasajero en Y Drafod, 24 de octubre de 1919. La carta de 1876: ${CM('British map of Punta Cuevas, ca.1876.jpg', 'Wikimedia Commons')} (dominio público).</p>`,
   });
   objeto({
     id: 'cuevas', tipo: 'sector', nombre: 'Las cuevas de los galeses', linea: cuevasLine, hits: mallas(cuevas), vuelo: { target: pt(6, -32, 1.5), pos: pt(-32, -40, 7) },

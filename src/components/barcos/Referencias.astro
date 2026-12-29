@@ -1,0 +1,9 @@
+---
+/** Sources in a row, between brackets: a link each, or a book cited by its page. */
+import { citar, esLibro, type Referencia } from '../../lib/barcos';
+import { url } from '../../lib/paths';
+interface Props { fuentes: Referencia[] }
+const { fuentes } = Astro.props;
+const href = (u: string) => (u.startsWith('/') ? url(u.slice(1)) : u);
+---
+<span class="de-donde">({fuentes.map((f, i) => <>{i > 0 && '; '}{esLibro(f) ? citar(f) : <a href={href(f.url)} rel={f.url.startsWith('/') ? undefined : 'noopener'}>{f.texto}</a>}</>)})</span>

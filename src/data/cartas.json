@@ -615,10 +615,45 @@
           ]
         },
         {
+          "id": "e-roberts-1868-01",
+          "escrita": "1868-01-20",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1868-05-16", "fuente": "https://newspapers.library.wales/view/4266172/4266177/31/" }
+          ]
+        },
+        {
           "id": "e-roberts-1869-07",
           "escrita": "1869-07-03",
           "recortes": [
             { "coleccion": "recortes", "numero": "1869-12-15", "fuente": "https://newspapers.library.wales/view/4268311/4268325/66/" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "joseph-seth-jones",
+      "nombre": "Joseph Seth Jones",
+      "cartas": [
+        {
+          "id": "joseph-jones-1865-11",
+          "escrita": "1865-11-08",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1866-02-07", "fuente": "https://newspapers.library.wales/view/4263091/4263096/14/" }
+          ]
+        },
+        {
+          "id": "seth-jones-1866-03",
+          "escrita": "1866-03-01",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1866-06-02", "fuente": "https://newspapers.library.wales/view/4263524/4263526/7/" },
+            { "coleccion": "recortes", "numero": "1866-06-09", "fuente": "https://newspapers.library.wales/view/4263550/4263552/3/" }
+          ]
+        },
+        {
+          "id": "seth-jones-1867-02",
+          "escrita": "1867-02-08",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1867-04-13", "fuente": "https://newspapers.library.wales/view/4264690/4264697/44/" }
           ]
         }
       ]
@@ -643,28 +678,11 @@
           ]
         },
         {
-          "id": "joseph-jones-1865-11",
-          "autor": ["Joseph Seth Jones"],
-          "escrita": "1865-11-08",
-          "recortes": [
-            { "coleccion": "recortes", "numero": "1866-02-07", "fuente": "https://newspapers.library.wales/view/4263091/4263096/14/" }
-          ]
-        },
-        {
           "id": "ellis-1865-11",
           "autor": ["John Ellis"],
           "escrita": "1865-11-09",
           "recortes": [
             { "coleccion": "recortes", "numero": "1866-02-21", "fuente": "https://newspapers.library.wales/view/4263143/4263154/35/" }
-          ]
-        },
-        {
-          "id": "seth-jones-1866-03",
-          "autor": ["Joseph Seth Jones"],
-          "escrita": "1866-03-01",
-          "recortes": [
-            { "coleccion": "recortes", "numero": "1866-06-02", "fuente": "https://newspapers.library.wales/view/4263524/4263526/7/" },
-            { "coleccion": "recortes", "numero": "1866-06-09", "fuente": "https://newspapers.library.wales/view/4263550/4263552/3/" }
           ]
         },
         {
@@ -777,6 +795,22 @@
           "escrita": "1868-01-16",
           "recortes": [
             { "coleccion": "recortes", "numero": "1868-05-13", "fuente": "https://newspapers.library.wales/view/4266155/4266162/19/" }
+          ]
+        },
+        {
+          "id": "d-williams-1868-01-17",
+          "autor": ["David Williams"],
+          "escrita": "1868-01-17",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1868-05-16", "fuente": "https://newspapers.library.wales/view/4266172/4266177/30/" }
+          ]
+        },
+        {
+          "id": "wood-1868",
+          "autor": ["Thomas Cadivor Wood"],
+          "escrita": null,
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1868-05-16", "fuente": "https://newspapers.library.wales/view/4266172/4266177/31/" }
           ]
         },
         {

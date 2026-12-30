@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T07:36:46+00:00",
+ "generated": "2026-12-30T07:39:18+00:00",
  "items": [
   {
    "id": "84b01d326cbc",
@@ -90182,6 +90182,46 @@
    "cabecera": "Yr Herald Cymraeg"
   },
   {
+   "id": "a3abef850450",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1905,
+    "inferred": false,
+    "undated": false,
+    "month": 5,
+    "day": 20
+   },
+   "tipo": "prensa",
+   "title": "PBT 1905-05-20",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1905/1905-05-20_pbt/p01.png",
+   "alt_paths": [],
+   "source_url": "https://archive.org/details/PBT_19050520N035/page/n50/mode/1up",
+   "source_label": "archive.org",
+   "retrieved": "2026-12-30",
+   "note_public": "«PBT», semanario ilustrado de Buenos Aires, n.º 35, pp. 51-52. Las páginas traen además noticias sociales de Buenos Aires y Montevideo, que aquí no se copian. El texto es la lectura automática del Internet Archive, corregida por un programa; nadie la revisó todavía. Imágenes del Internet Archive, donde se ve la revista entera.",
+   "rights": "PBT (Buenos Aires), 20 de mayo de 1905, pp. 51-52 · derechos desconocidos; digitalización del Internet Archive, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 2,
+   "thumb": "a3abef850450/thumb.webp",
+   "page_paths": [
+    "a3abef850450/p01.webp",
+    "a3abef850450/p02.webp"
+   ],
+   "page_size": [
+    1120,
+    2000
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1905-05-20",
+   "cabecera": "PBT"
+  },
+  {
    "id": "66b79fc6d5f6",
    "coleccion": "recortes",
    "fecha": {
@@ -90924,6 +90964,244 @@
    "cabecera": "Yr Herald Cymraeg"
   },
   {
+   "id": "55256133ef43",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1910,
+    "inferred": false,
+    "undated": false,
+    "month": 2,
+    "day": 5
+   },
+   "tipo": "prensa",
+   "title": "PBT 1910-02-05",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1910/1910-02-05_pbt/p01.png",
+   "alt_paths": [],
+   "source_url": "https://archive.org/details/PBT_19100205N272/page/n104/mode/1up",
+   "source_label": "archive.org",
+   "retrieved": "2026-12-30",
+   "note_public": "«PBT», semanario ilustrado de Buenos Aires, n.º 272, p. 105. El texto lo leyó un programa en la imagen; nadie lo revisó todavía. Imagen del Internet Archive, donde se ve la revista entera.",
+   "rights": "PBT (Buenos Aires), 5 de febrero de 1910, p. 105 · derechos desconocidos; digitalización del Internet Archive, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "55256133ef43/thumb.webp",
+   "page_paths": [
+    "55256133ef43/p01.webp"
+   ],
+   "page_size": [
+    1547,
+    2000
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1910-02-05",
+   "cabecera": "PBT"
+  },
+  {
+   "id": "e8dbabb20616",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1911,
+    "inferred": false,
+    "undated": false,
+    "month": 5,
+    "day": 27
+   },
+   "tipo": "prensa",
+   "title": "PBT 1911-05-27",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1911/1911-05-27_pbt/p01.png",
+   "alt_paths": [],
+   "source_url": "https://archive.org/details/PBT_19110527N339/page/n68/mode/1up",
+   "source_label": "archive.org",
+   "retrieved": "2026-12-30",
+   "note_public": "«PBT», semanario ilustrado de Buenos Aires, n.º 339, p. 69. El texto es la lectura automática del Internet Archive, corregida por un programa; nadie la revisó todavía. Imagen del Internet Archive, donde se ve la revista entera.",
+   "rights": "PBT (Buenos Aires), 27 de mayo de 1911, p. 69 · derechos desconocidos; digitalización del Internet Archive, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "e8dbabb20616/thumb.webp",
+   "page_paths": [
+    "e8dbabb20616/p01.webp"
+   ],
+   "page_size": [
+    1073,
+    2000
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1911-05-27",
+   "cabecera": "PBT"
+  },
+  {
+   "id": "52a8c987c0bc",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1911,
+    "inferred": false,
+    "undated": false,
+    "month": 5,
+    "day": 27
+   },
+   "tipo": "prensa",
+   "title": "PBT 1911-05-27 (2)",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1911/1911-05-27-2_pbt/p01.png",
+   "alt_paths": [],
+   "source_url": "https://archive.org/details/PBT_19110527N339/page/n125/mode/1up",
+   "source_label": "archive.org",
+   "retrieved": "2026-12-30",
+   "note_public": "«PBT», semanario ilustrado de Buenos Aires, n.º 339, p. 126. El texto lo leyó un programa en la imagen; nadie lo revisó todavía. Imagen del Internet Archive, donde se ve la revista entera.",
+   "rights": "PBT (Buenos Aires), 27 de mayo de 1911, p. 126 · derechos desconocidos; digitalización del Internet Archive, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "52a8c987c0bc/thumb.webp",
+   "page_paths": [
+    "52a8c987c0bc/p01.webp"
+   ],
+   "page_size": [
+    1652,
+    981
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1911-05-27-2",
+   "cabecera": "PBT"
+  },
+  {
+   "id": "bc375b5f51f6",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1913,
+    "inferred": false,
+    "undated": false,
+    "month": 8,
+    "day": 30
+   },
+   "tipo": "prensa",
+   "title": "PBT 1913-08-30",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1913/1913-08-30_pbt/p01.png",
+   "alt_paths": [],
+   "source_url": "https://archive.org/details/PBT_19130830N457/page/n123/mode/1up",
+   "source_label": "archive.org",
+   "retrieved": "2026-12-30",
+   "note_public": "«PBT», semanario ilustrado de Buenos Aires, n.º 457, p. 124. El texto lo leyó un programa en la imagen; nadie lo revisó todavía. Imagen del Internet Archive, donde se ve la revista entera.",
+   "rights": "PBT (Buenos Aires), 30 de agosto de 1913, p. 124 · derechos desconocidos; digitalización del Internet Archive, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "bc375b5f51f6/thumb.webp",
+   "page_paths": [
+    "bc375b5f51f6/p01.webp"
+   ],
+   "page_size": [
+    1606,
+    713
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1913-08-30",
+   "cabecera": "PBT"
+  },
+  {
+   "id": "8fc3cb7dbc9f",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1913,
+    "inferred": false,
+    "undated": false,
+    "month": 12,
+    "day": 6
+   },
+   "tipo": "prensa",
+   "title": "PBT 1913-12-06",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1913/1913-12-06_pbt/p01.png",
+   "alt_paths": [],
+   "source_url": "https://archive.org/details/PBT_19131206N471/page/n89/mode/1up",
+   "source_label": "archive.org",
+   "retrieved": "2026-12-30",
+   "note_public": "«PBT», semanario ilustrado de Buenos Aires, n.º 471, pp. 90-91. Un epígrafe llama «juego» al camaruco: es una rogativa mapuche, como contó El Regional el 22 de febrero de 1976. El texto es la lectura automática del Internet Archive, corregida por un programa; nadie la revisó todavía. Imágenes del Internet Archive, donde se ve la revista entera.",
+   "rights": "PBT (Buenos Aires), 6 de diciembre de 1913, pp. 90-91 · derechos desconocidos; digitalización del Internet Archive, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 2,
+   "thumb": "8fc3cb7dbc9f/thumb.webp",
+   "page_paths": [
+    "8fc3cb7dbc9f/p01.webp",
+    "8fc3cb7dbc9f/p02.webp"
+   ],
+   "page_size": [
+    1305,
+    2000
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1913-12-06",
+   "cabecera": "PBT"
+  },
+  {
+   "id": "08c915405bc1",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1914,
+    "inferred": false,
+    "undated": false,
+    "month": 4,
+    "day": 24
+   },
+   "tipo": "prensa",
+   "title": "Fray Mocho 1914-04-24",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1914/1914-04-24_fray_mocho/p01.png",
+   "alt_paths": [],
+   "source_url": "https://archive.org/details/RevistaFrayMocho_104/page/n47/mode/1up",
+   "source_label": "archive.org",
+   "retrieved": "2026-12-30",
+   "note_public": "«Fray Mocho», semanario ilustrado de Buenos Aires, n.º 104, pp. 48-51 del ejemplar digital. El «ingeniero Ivan» asesinado en Arroyo Pescado es Llwyd ap Iwan. La revista cuenta su muerte después de la creación de la Policía Fronteriza, en 1911, pero fue antes: en diciembre de 1909, según el recorte 1915-07-24, de Caras y Caretas. El bandido Posa es Basilio en el texto y Cándido en un epígrafe. Lo que se dice de los bandidos es el relato de la revista. De los pueblos indígenas habla con los prejuicios de su época. El texto es la lectura automática del Internet Archive, corregida por un programa; nadie la revisó todavía. Imágenes del Internet Archive, donde se ve la revista entera.",
+   "rights": "Fray Mocho (Buenos Aires), 24 de abril de 1914, pp. 48-51 del ejemplar digital · derechos desconocidos; digitalización del Internet Archive, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 4,
+   "thumb": "08c915405bc1/thumb.webp",
+   "page_paths": [
+    "08c915405bc1/p01.webp",
+    "08c915405bc1/p02.webp",
+    "08c915405bc1/p03.webp",
+    "08c915405bc1/p04.webp"
+   ],
+   "page_size": [
+    1253,
+    2000
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1914-04-24",
+   "cabecera": "Fray Mocho"
+  },
+  {
    "id": "6b5e1e41faff",
    "coleccion": "recortes",
    "fecha": {
@@ -91000,6 +91278,45 @@
    "table": null,
    "numero": "1914-06-09",
    "cabecera": "Yr Herald Cymraeg"
+  },
+  {
+   "id": "7de981d32d01",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1914,
+    "inferred": false,
+    "undated": false,
+    "month": 6,
+    "day": 13
+   },
+   "tipo": "prensa",
+   "title": "PBT 1914-06-13",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1914/1914-06-13_pbt/p01.png",
+   "alt_paths": [],
+   "source_url": "https://archive.org/details/PBT_19140613N498/page/n84/mode/1up",
+   "source_label": "archive.org",
+   "retrieved": "2026-12-30",
+   "note_public": "«PBT», semanario ilustrado de Buenos Aires, n.º 498, p. 85. El texto lo leyó un programa en la imagen; nadie lo revisó todavía. Imagen del Internet Archive, donde se ve la revista entera.",
+   "rights": "PBT (Buenos Aires), 13 de junio de 1914, p. 85 · derechos desconocidos; digitalización del Internet Archive, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "7de981d32d01/thumb.webp",
+   "page_paths": [
+    "7de981d32d01/p01.webp"
+   ],
+   "page_size": [
+    915,
+    722
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1914-06-13",
+   "cabecera": "PBT"
   },
   {
    "id": "22e0b76fcd25",
@@ -91198,6 +91515,45 @@
    "cabecera": "Caras y Caretas"
   },
   {
+   "id": "f1c9176c04d1",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1916,
+    "inferred": false,
+    "undated": false,
+    "month": 8,
+    "day": 25
+   },
+   "tipo": "prensa",
+   "title": "Fray Mocho 1916-08-25",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1916/1916-08-25_fray_mocho/p01.png",
+   "alt_paths": [],
+   "source_url": "https://archive.org/details/RevistaFrayMocho_226/page/n54/mode/1up",
+   "source_label": "archive.org",
+   "retrieved": "2026-12-30",
+   "note_public": "«Fray Mocho», semanario ilustrado de Buenos Aires, n.º 226, p. 55 del ejemplar digital. El doctor Antonio Lamarque era el gobernador del territorio. El texto es la lectura automática del Internet Archive, corregida por un programa; nadie la revisó todavía. Imagen del Internet Archive, donde se ve la revista entera.",
+   "rights": "Fray Mocho (Buenos Aires), 25 de agosto de 1916, p. 55 del ejemplar digital · derechos desconocidos; digitalización del Internet Archive, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "f1c9176c04d1/thumb.webp",
+   "page_paths": [
+    "f1c9176c04d1/p01.webp"
+   ],
+   "page_size": [
+    1727,
+    1417
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1916-08-25",
+   "cabecera": "Fray Mocho"
+  },
+  {
    "id": "dd61ab0ef1e3",
    "coleccion": "recortes",
    "fecha": {
@@ -91274,6 +91630,45 @@
    "table": null,
    "numero": "1918-10-05",
    "cabecera": "Caras y Caretas"
+  },
+  {
+   "id": "8e74e9499afe",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1919,
+    "inferred": false,
+    "undated": false,
+    "month": 8,
+    "day": 12
+   },
+   "tipo": "prensa",
+   "title": "Fray Mocho 1919-08-12",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1919/1919-08-12_fray_mocho/p01.png",
+   "alt_paths": [],
+   "source_url": "https://archive.org/details/RevistaFrayMocho_381/page/n29/mode/1up",
+   "source_label": "archive.org",
+   "retrieved": "2026-12-30",
+   "note_public": "«Fray Mocho», semanario ilustrado de Buenos Aires, n.º 381, p. 30 del ejemplar digital. El texto es la lectura automática del Internet Archive, corregida por un programa; nadie la revisó todavía. Imagen del Internet Archive, donde se ve la revista entera.",
+   "rights": "Fray Mocho (Buenos Aires), 12 de agosto de 1919, p. 30 del ejemplar digital · derechos desconocidos; digitalización del Internet Archive, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "8e74e9499afe/thumb.webp",
+   "page_paths": [
+    "8e74e9499afe/p01.webp"
+   ],
+   "page_size": [
+    978,
+    2500
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1919-08-12",
+   "cabecera": "Fray Mocho"
   },
   {
    "id": "99fc02a89ec5",
@@ -91763,7 +92158,7 @@
    "source_url": "https://archive.org/details/Caras_y_Caretas_Buenos_Aires_1938-09-24_N_2086/page/n17/mode/1up",
    "source_label": "archive.org",
    "retrieved": "2026-12-30",
-   "note_public": "«Caras y Caretas», semanario ilustrado de Buenos Aires, n.º 2086, pp. 20-22 (18-20 de la copia digital). Aquí está sólo lo que trata de la colonia: la presentación, el valle del río Chubut y tres de las cuatro fotos. El resto de la entrevista (la ley de los territorios, las tierras fiscales, las escuelas, el ferrocarril, la salud, los bosques y la pesca) se lee en el Internet Archive. Los primeros colonos llegaron en 1865, no en 1868 como dice el epígrafe de las cuevas. El texto es la lectura automática del Internet Archive, corregida por un programa; nadie la revisó todavía. Imágenes de la Biblioteca Nacional de España (Hemeroteca Digital); la revista entera se ve en el Internet Archive.",
+   "note_public": "«Caras y Caretas», semanario ilustrado de Buenos Aires, n.º 2086, pp. 20-22 (18-20 de la copia digital). Aquí está sólo lo que trata de la colonia: la presentación, el valle del río Chubut y tres de las cuatro fotos. El resto de la entrevista (la ley de los territorios, las tierras fiscales, las escuelas, el ferrocarril, la salud, los bosques y la pesca) se lee en el Internet Archive. Los primeros colonos llegaron en 1865, no en 1868 como dice el epígrafe de las cuevas. De los pueblos indígenas habla con los prejuicios de su época. El texto es la lectura automática del Internet Archive, corregida por un programa; nadie la revisó todavía. Imágenes de la Biblioteca Nacional de España (Hemeroteca Digital); la revista entera se ve en el Internet Archive.",
    "rights": "Caras y Caretas (Buenos Aires), 24 de septiembre de 1938, pp. 20-22 (18-20 de la copia digital) · derechos desconocidos; digitalización © Biblioteca Nacional de España (Hemeroteca Digital), vía Internet Archive, citada como fuente",
    "restricted": false,
    "visibilidad": "publico",
@@ -109613,7 +110008,7 @@
    "source_url": "https://newspapers.library.wales/view/4264491/4264496/11/",
    "source_label": "Papurau Newydd Cymru",
    "retrieved": "2026-12-28",
-   "note_public": "Página 5 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. El comienzo, en la página 4, está en la imagen 1. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "note_public": "Página 5 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. El comienzo, en la página 4, está en la imagen 1. De los pueblos indígenas habla con los prejuicios de su época. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
    "rights": "Baner ac Amserau Cymru (1867) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
    "restricted": false,
    "visibilidad": "publico",
@@ -110319,7 +110714,7 @@
    "source_url": "https://newspapers.library.wales/view/4294839/4294854/16/",
    "source_label": "Papurau Newydd Cymru",
    "retrieved": "2026-12-28",
-   "note_public": "Página 6 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. El texto sigue, en las columnas siguientes, en las imágenes 2 y 3. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "note_public": "Página 6 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. El texto sigue, en las columnas siguientes, en las imágenes 2 y 3. De los pueblos indígenas habla con los prejuicios de su época. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
    "rights": "Baner ac Amserau Cymru (1876) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
    "restricted": false,
    "visibilidad": "publico",

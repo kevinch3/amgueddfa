@@ -168,8 +168,12 @@ and what is by eye.
   holds the names of `blancosDe` to the figures of `cuentas`). Nothing can test that a sentence does not type a figure that
   should be a blank: that is checked by hand. A count taken from a source
   (153, 152, 162) stays typed, with that source.
-- **A drawing never passes for a portrait.** A ship without known sizes is a dashed outline, and gets no 3D model that
-  looks like one. What is a reconstruction or a guess is said beside it (`nota`): unlike a place in Lugares, nobody can go
+- **The steps go from north to south, or in the order of the list.** Without `orden`, the points between steps (`por` of the
+  voyage) find their place by latitude. A ship that turned back or went up the Plate says `orden: 'ruta'`, and each step
+  carries its own `por`; `validar` refuses one that does not need it (`tests-js/barcos.test.ts`: «lets a step go north only
+  on a voyage that says so»).
+- **A drawing never passes for a portrait.** A ship without known sizes is a dashed outline (`goleta` or `vapor`: any
+  schooner, any steamer), and gets no 3D model that looks like one. What is a reconstruction or a guess is said beside it (`nota`): unlike a place in Lugares, nobody can go
   and look.
 - After changing the ship: `node scripts/barcos_captura.mjs <dir> barco abierto …` to look at it, and without arguments
   to renew the pictures (`public/barcos/`). A new ship page needs its share image: `--siluetas` makes the ones without 3D.

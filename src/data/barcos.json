@@ -3,7 +3,7 @@
   "resumen": "Cómo cruzaron el mar los galeses que fueron al Chubut. Elegí un barco para ver cómo era, cómo vivían a bordo, cómo fue el mar, qué familias venían y quiénes murieron.",
   "descripcion": "Cómo cruzaron el mar los galeses que fueron al Chubut: el Mimosa en 3D y los barcos que vinieron después, con sus viajes, sus familias y los que murieron.",
   "escala": "Las siluetas de esta página están todas a la misma escala. La línea cortada quiere decir que no conocemos las medidas. Las de los vapores siguen el largo de cada uno y la forma de los barcos de esos años: no son retratos.",
-  "otros": "En 1875 llegaron tantos grupos que no los conocemos a todos. Casi siempre el vapor los dejaba en Buenos Aires, y de ahí seguían al Chubut en otro barco; en cuáles siguió la gente del Maskelyne, el Archimedes y el Olbers, todavía no lo sabemos.",
+  "otros": "En 1875 llegaron tantos grupos que no los conocemos a todos. Casi siempre el vapor los dejaba en Buenos Aires, y de ahí seguían al Chubut en otro barco, como el Santa Rosa. En cuáles siguió la gente del Maskelyne, el Archimedes y el Olbers, todavía no lo sabemos.",
   "mapa": "Los números son los de la lista. La línea es el recorrido; entre un punto y otro es aproximado.",
   "pregunta": "¿Tu familia vino en el {nombre}? ¿Guardás una carta, una foto o un pasaje?",
   "pregunta_otros": "¿Sabés de otro barco, o tenés una carta o una foto de estos?"
@@ -782,6 +782,348 @@
    ]
   },
   {
+   "id": "denby",
+   "nombre": "Denby",
+   "anio": 1866,
+   "resumen": "Una goleta chica que no cruzó el océano: unía la colonia con Patagones, y llevaba plantas, comida y cartas. Edwin Cynric Roberts trabajó a bordo casi un año. En febrero de 1868 el barquito de la colonia salió de Patagones y no se supo más de él. La noticia no lo nombra, pero casi seguro era el Denby. Iban seis hombres: el capitán Robert Nagle, George Jones, James Jones, Thomas D. Evans, David Davies y Thomas Cadivor Wood, secretario en Gales de la compañía de la colonia.",
+   "fuentes": [
+    {
+     "texto": "Baner ac Amserau Cymru, 10 de octubre de 1866",
+     "url": "/prensa/recortes/1866-10-10/#a2"
+    },
+    {
+     "texto": "Carta de Edwin Roberts, Baner ac Amserau Cymru, 16 de mayo de 1868",
+     "url": "/prensa/recortes/1868-05-16-2/#a2"
+    },
+    {
+     "texto": "Carta de David Williams, Baner ac Amserau Cymru, 16 de mayo de 1868",
+     "url": "/prensa/recortes/1868-05-16/#a2"
+    },
+    {
+     "texto": "La noticia de la pérdida, Baner ac Amserau Cymru, 7 de octubre de 1868",
+     "url": "/prensa/recortes/1868-10-07/#a2"
+    }
+   ],
+   "falta": [
+    "Dónde se perdió, y cómo."
+   ]
+  },
+  {
+   "id": "myfanwy",
+   "nombre": "Myfanwy",
+   "anio": 1870,
+   "resumen": "Llevó a la colonia un grupo muy chico: once personas, según una carta de marzo de ese año. Entre ellas estaban las familias de Ellis Jones y de John Haycock, de tres cada una. Pensaban salir en noviembre de 1869, pero el barco no estuvo listo.",
+   "fuentes": [
+    {
+     "texto": "Baner ac Amserau Cymru, 16 de marzo de 1870",
+     "url": "/prensa/recortes/1870-03-16/#a2"
+    },
+    {
+     "texto": "Y Drafod, 29 de agosto de 1913 (en galés)",
+     "url": "/prensa/y-drafod/1913-08-29/#a6"
+    }
+   ],
+   "falta": [
+    "Quiénes eran los demás."
+   ]
+  },
+  {
+   "id": "rush",
+   "nombre": "Rush",
+   "anio": 1872,
+   "tipo": "barco de vela",
+   "largo": null,
+   "dibujo": "goleta",
+   "ruta": "Nueva York al Chubut",
+   "tiempo": "unos cinco meses",
+   "gente": "más de 30 emigrantes, que no llegaron a la colonia",
+   "resumen": "El barco que salió de Nueva York con un grupo de galeses para el Chubut. El barco llegó; el grupo, no.",
+   "descripcion": "El barco que salió de Nueva York en 1872 con galeses para el Chubut: el viaje paso a paso, por qué el grupo no llegó, según quién lo cuenta, y qué falta saber.",
+   "hay": "El viaje paso a paso, y por qué el grupo no llegó",
+   "barco": {
+    "parrafos": [
+     "Lo compraron en Nueva York amigos de la colonia. Decían que valía 40.000 dólares, y lo aseguraron por un año en 8.000.",
+     "El capitán, de apellido Evans, era galés. Llevaba ocho marineros."
+    ],
+    "pie": "Dibujamos una goleta cualquiera, con línea cortada: no es su retrato. Las noticias no dicen qué clase de barco era, solo que iba a vela.",
+    "fuentes": [
+     {
+      "texto": "La partida, Baner ac Amserau Cymru, 24 de abril de 1872",
+      "url": "/prensa/recortes/1872-04-24/#a2"
+     },
+     {
+      "texto": "Recuerdos de T. B. Phillips, Y Drafod, 26 de febrero de 1915",
+      "url": "/prensa/y-drafod/1915-02-26/#a34"
+     }
+    ]
+   },
+   "vida": {
+    "fichas": [
+     {
+      "id": "cabina",
+      "titulo": "Una cabina nueva",
+      "resumen": "La hicieron para este viaje, y a los pasajeros les gustó.",
+      "parrafos": [
+       "Era firme y clara, con muchas ventanas y compartimentos para los emigrantes. Tenía estufas y combustible.",
+       "Los que habían cruzado antes el Atlántico decían que era mejor que la tercera clase de aquel viaje. Por el frío no la terminaron a tiempo, y la gente esperó cuatro días en casas de galeses de Nueva York."
+      ],
+      "fuentes": [
+       {
+        "texto": "La partida, Baner ac Amserau Cymru, 24 de abril de 1872",
+        "url": "/prensa/recortes/1872-04-24/#a2"
+       }
+      ]
+     },
+     {
+      "id": "regalos",
+      "titulo": "Regalos para la colonia",
+      "resumen": "Llevaban 250 Biblias, Testamentos y folletos en galés.",
+      "parrafos": [
+       "También iban libros para la Escuela Dominical y dos años completos del diario Y Drych. Los libros para los marineros los dio la Sociedad Bíblica."
+      ],
+      "fuentes": [
+       {
+        "texto": "La partida, Baner ac Amserau Cymru, 24 de abril de 1872",
+        "url": "/prensa/recortes/1872-04-24/#a2"
+       }
+      ]
+     },
+     {
+      "id": "cancion",
+      "titulo": "La canción del viaje",
+      "resumen": "A bordo iba un poeta, Hir Eryri, y cantaban sus versos.",
+      "parrafos": [
+       "Un pasajero, John Griffith, trajo un estribillo en la memoria hasta la colonia. Un diario lo publicó más de cuarenta años después."
+      ],
+      "cita": {
+       "es": "¡Hurra! ¡hurra! por nuestra colonia de alto honor, ¡hurra por su independencia! Allí tendremos nuestros derechos, y todos nuestros privilegios, y nuestra fama, y el viejo dragón rojo dará el impulso.",
+       "cy": "Hwre! hwre! i'n gwladfa uchelfri,\n\nHwre i'w hanibyniaeth hi.\n\nCawn yno ein iawnderau,\n\nA'n breiniau oll, a'n bri,\n\nA'r hen ddraig goch ddyry gychwyn.",
+       "prensa": "y-drafod/1915-02-26"
+      },
+      "nota": "El que lo escribió decía que no se acordaba de la música.",
+      "fuentes": [
+       {
+        "texto": "Recuerdos de T. B. Phillips, Y Drafod, 26 de febrero de 1915",
+        "url": "/prensa/y-drafod/1915-02-26/#a34"
+       }
+      ]
+     }
+    ],
+    "falta": {
+     "titulo": "Todavía no sabemos qué comían ni cómo pasaban los días",
+     "texto": "Lo podría contar una carta de alguno de los que se quedaron en el Uruguay."
+    }
+   },
+   "viaje": {
+    "intro": "Es un viaje con dos partes. En la primera el Rush lleva al grupo, una tormenta lo hace volver y la gente se baja. En la segunda llega al Chubut casi vacío. Las fechas del medio no las sabemos.",
+    "orden": "ruta",
+    "por": [],
+    "pasos": [
+     {
+      "lat": 40.6,
+      "lon": -74,
+      "cuando": "19 de marzo de 1872",
+      "titulo": "Salen de Nueva York",
+      "parrafos": [
+       "El domingo a la noche hacen una reunión de oración a bordo, y bautizan a algunos chicos. El martes amanece claro, y al mediodía salen a mar abierto con buen viento. Varias familias se anotan para la próxima, cuando el barco vuelva."
+      ]
+     },
+     {
+      "lat": -34.9,
+      "lon": -56.2,
+      "cuando": "No sabemos la fecha",
+      "titulo": "El Río de la Plata",
+      "parrafos": [
+       "Hacen escala. En Buenos Aires el capitán oye hablar mal de la colonia y se desanima. Se suben dos pasajeros más: John Griffith, que ya vivía en el Chubut, y Edward Jones, un agricultor que venía de Gales a conocer el lugar."
+      ],
+      "versiones": {
+       "titulo": "Dónde se subieron",
+       "parrafos": [
+        "Un relato de 1913 dice que los dos subieron en Montevideo. Otro, de 1915, pone a John Griffith en Buenos Aires."
+       ]
+      },
+      "por": [
+       [
+        28,
+        -56
+       ],
+       [
+        6,
+        -34
+       ],
+       [
+        -8,
+        -32.5
+       ],
+       [
+        -23,
+        -39
+       ]
+      ]
+     },
+     {
+      "lat": -39.4,
+      "lon": -60.2,
+      "cuando": "No sabemos la fecha",
+      "titulo": "La tormenta",
+      "parrafos": [
+       "Camino al sur los agarra una tormenta fuerte, y el barco pega la vuelta."
+      ],
+      "versiones": {
+       "titulo": "Dónde fue",
+       "parrafos": [
+        "La carta del capitán dice que estaban cerca de la colonia. El relato de 1915 dice que estaban frente a Bahía Blanca."
+       ]
+      },
+      "por": [
+       [
+        -37.2,
+        -56
+       ]
+      ]
+     },
+     {
+      "lat": -34.9,
+      "lon": -56.2,
+      "cuando": "Antes de agosto de 1872",
+      "titulo": "El grupo se queda",
+      "parrafos": [
+       "Vuelven a Montevideo y los emigrantes se bajan. El Rush sale otra vez sin ellos."
+      ],
+      "versiones": {
+       "titulo": "Por qué no siguieron, según quién lo cuenta",
+       "parrafos": [
+        "El capitán escribió, ese mismo año, que los había dejado en un lugar conveniente de Montevideo, y que podía ir a buscarlos cuando quisiera.",
+        "Michael D. Jones, que organizaba los viajes desde Gales, escribió en enero de 1873 que el viaje fue muy bravo y que el grupo se asustó.",
+        "Lewis Davies, desde la colonia, escribió en septiembre de 1872 que algunos se desanimaron en el viaje, o les hicieron caso a los vendedores de tierras de Buenos Aires. No nombra al grupo del Rush, pero parece hablar de él.",
+        "Muchos años después, en 1913 y 1915, dos relatos del diario Y Drafod hablaron de una traición del capitán. El de 1915 dice que estaba peleado con la señora Jeremia, la esposa del dueño principal, que venía a cargo del negocio. Ella iba a denunciarlo al llegar, y él dijo que había perdido las anclas para no seguir.",
+        "No sabemos cuál tiene razón. Los relatos de la traición se escribieron cuarenta años después, y no dicen cómo se supo. John Griffith, que iba a bordo, vivió después en la colonia y pudo haberlo contado."
+       ]
+      },
+      "por": [
+       [
+        -38.4,
+        -57
+       ]
+      ]
+     },
+     {
+      "lat": -43.3,
+      "lon": -65,
+      "cuando": "Agosto de 1872",
+      "titulo": "El Rush llega al Chubut",
+      "parrafos": [
+       "El segundo viaje es tranquilo. El capitán visita casi todas las casas y cambia de idea: ahora la colonia le gusta. Con él llegan John Griffith y Edward Jones. El relato de 1915 agrega a T. B. Phillips, un galés que vivía en Brasil."
+      ],
+      "por": [
+       [
+        -38.6,
+        -56.6
+       ],
+       [
+        -42.6,
+        -62
+       ]
+      ]
+     },
+     {
+      "lat": -41.1,
+      "lon": -62.7,
+      "cuando": "26 de agosto de 1872",
+      "titulo": "Carga sal en Patagones",
+      "parrafos": [
+       "Desde ahí el capitán escribe a Nueva York con planes para la colonia. No sabemos de ningún otro viaje del Rush al Chubut. El relato de 1913 dice que lo vendió en Buenos Aires, y que por años sirvió de faro en el Río de la Plata."
+      ],
+      "por": [
+       [
+        -43,
+        -62.8
+       ]
+      ]
+     }
+    ],
+    "fuentes": [
+     {
+      "texto": "La partida, Baner ac Amserau Cymru, 24 de abril de 1872",
+      "url": "/prensa/recortes/1872-04-24/#a2"
+     },
+     {
+      "texto": "Cartas de D. S. Davies y R. J. Berwyn, Baner ac Amserau Cymru, 30 de noviembre de 1872",
+      "url": "/prensa/recortes/1872-11-30/#a2"
+     },
+     {
+      "texto": "Carta de Michael D. Jones, Baner ac Amserau Cymru, 8 de enero de 1873",
+      "url": "/prensa/recortes/1873-01-08/#a2"
+     },
+     {
+      "texto": "Carta de Lewis Davies, Baner ac Amserau Cymru, 15 de enero de 1873",
+      "url": "/prensa/recortes/1873-01-15/#a2"
+     },
+     {
+      "texto": "Y Drafod, 29 de agosto de 1913 (en galés)",
+      "url": "/prensa/y-drafod/1913-08-29/#a6"
+     },
+     {
+      "texto": "Recuerdos de T. B. Phillips, Y Drafod, 26 de febrero de 1915",
+      "url": "/prensa/y-drafod/1915-02-26/#a34"
+     }
+    ]
+   },
+   "familias": {
+    "parrafos": [
+     "Eran más de 30, contando a los chicos. No tenemos la lista. El único nombre del grupo que conocemos es el del poeta Hir Eryri, y es un seudónimo.",
+     "El relato de 1915 cuenta que los tomó a todos Ricardo Hughes, un galés que tenía una estancia en Paysandú, en el Uruguay. En la colonia no volvieron a saber de ellos.",
+     "A la colonia sí llegó Edward Jones, de Dinas Mawddwy. Pasó unos meses, anotó familia por familia cuántos eran y cuántos animales tenían, y volvió a Gales con la idea de traer a los suyos."
+    ],
+    "nacieron": [
+     {
+      "quien": "Un bebé",
+      "detalle": "La noticia no dice el nombre ni la familia",
+      "texto": "Nació a bordo el domingo 17 de marzo de 1872, con el barco todavía en Nueva York. Por eso salieron dos días más tarde."
+     }
+    ],
+    "fuentes": [
+     {
+      "texto": "La partida, Baner ac Amserau Cymru, 24 de abril de 1872",
+      "url": "/prensa/recortes/1872-04-24/#a2"
+     },
+     {
+      "texto": "Carta de Michael D. Jones, Baner ac Amserau Cymru, 8 de enero de 1873",
+      "url": "/prensa/recortes/1873-01-08/#a2"
+     },
+     {
+      "texto": "Recuerdos de T. B. Phillips, Y Drafod, 26 de febrero de 1915",
+      "url": "/prensa/y-drafod/1915-02-26/#a34"
+     }
+    ]
+   },
+   "murieron": {
+    "falta": {
+     "titulo": "Todavía no lo sabemos",
+     "texto": "Ninguna de las cartas habla de muertes en el viaje. Lo diría el diario oficial del barco, o una carta de los que se quedaron en el Uruguay."
+    },
+    "fuentes": [
+     {
+      "texto": "Cartas de D. S. Davies y R. J. Berwyn, Baner ac Amserau Cymru, 30 de noviembre de 1872",
+      "url": "/prensa/recortes/1872-11-30/#a2"
+     },
+     {
+      "texto": "Carta de Michael D. Jones, Baner ac Amserau Cymru, 8 de enero de 1873",
+      "url": "/prensa/recortes/1873-01-08/#a2"
+     },
+     {
+      "texto": "Carta de Lewis Davies, Baner ac Amserau Cymru, 15 de enero de 1873",
+      "url": "/prensa/recortes/1873-01-15/#a2"
+     }
+    ]
+   },
+   "falta": [
+    "Quiénes eran los más de 30, y qué fue de ellos en Paysandú.",
+    "Cuándo llegaron al Río de la Plata y qué día se bajaron.",
+    "Las medidas del barco, y una foto o un dibujo."
+   ]
+  },
+  {
    "id": "electric-spark",
    "nombre": "Electric Spark",
    "anio": 1874,
@@ -1333,6 +1675,328 @@
    ]
   },
   {
+   "id": "vandyck",
+   "nombre": "Vandyck",
+   "anio": 1875,
+   "tipo": "vapor",
+   "largo": null,
+   "dibujo": "vapor",
+   "ruta": "Londres a Buenos Aires; de ahí se seguía en otro barco, como el Santa Rosa",
+   "tiempo": null,
+   "gente": "galeses y otros emigrantes",
+   "resumen": "Un vapor que trajo galeses a Buenos Aires en 1875. Acá contamos también el último tramo, hasta el Chubut, en un vapor más chico: el Santa Rosa.",
+   "descripcion": "El vapor Vandyck, que en 1875 trajo galeses a Buenos Aires, y el Santa Rosa, que los llevaba al Chubut: los viajes paso a paso, contados en cartas, y qué falta saber.",
+   "hay": "El viaje paso a paso, y el último tramo en el Santa Rosa",
+   "presentacion": [
+    "Huw les escribía a sus padres en cada puerto. Su papá era el poeta Gutyn Ebrill, que mandó las cartas al diario y seis años después también vino."
+   ],
+   "barco": {
+    "parrafos": [
+     "Era de la compañía Lamport y Holt, de Liverpool, y andaba a vapor y a vela. Llevaba el correo.",
+     "En mayo y junio de 1875 había hecho el camino al revés: llevó de Buenos Aires a Southampton a dos colonos que iban de visita, Lewis Davies y Edwin Cynric Roberts."
+    ],
+    "pie": "Dibujamos un vapor cualquiera de esos años, con línea cortada: no es su retrato.",
+    "fuentes": [
+     {
+      "texto": "Cartas de Huw, hijo de Gutyn Ebrill, Baner ac Amserau Cymru, 3 de noviembre de 1875",
+      "url": "/prensa/recortes/1875-11-03-2/#a2"
+     },
+     {
+      "texto": "Baner ac Amserau Cymru, 14 de julio de 1875",
+      "url": "/prensa/recortes/1875-07-14/#a2"
+     }
+    ]
+   },
+   "vida": {
+    "fichas": [
+     {
+      "id": "consejos",
+      "titulo": "Sábana y palangana",
+      "resumen": "Había que llevarlas de casa.",
+      "parrafos": [
+       "Huw se lo aconseja a todos los que viajen en estos barcos: una sábana para la cama, y una palangana de lata para lavarse. De la comida no se queja."
+      ],
+      "cita": {
+       "es": "Me dan buena comida, y me tratan con toda bondad en el barco.",
+       "cy": "Yr wyf yn cael bywoliaeth iawn, a phob caredigrwydd yn y llong",
+       "prensa": "recortes/1875-11-03-2"
+      },
+      "fuentes": [
+       {
+        "texto": "Cartas de Huw, hijo de Gutyn Ebrill, Baner ac Amserau Cymru, 3 de noviembre de 1875",
+        "url": "/prensa/recortes/1875-11-03-2/#a2"
+       }
+      ]
+     },
+     {
+      "id": "pasaje",
+      "titulo": "El pasaje",
+      "resumen": "Lo pagaba el Gobierno argentino.",
+      "parrafos": [
+       "También les daba casa y comida en Buenos Aires, y el viaje hasta el Chubut. Gutyn Ebrill cuenta que en Gales muchos no lo podían creer."
+      ],
+      "fuentes": [
+       {
+        "texto": "Carta de Gutyn Ebrill, Baner ac Amserau Cymru, 30 de octubre de 1875",
+        "url": "/prensa/recortes/1875-10-30/#a2"
+       }
+      ]
+     },
+     {
+      "id": "santa-rosa",
+      "titulo": "Frío y hambre en el Santa Rosa",
+      "resumen": "Así recordó un pasajero la Navidad de 1875.",
+      "parrafos": [
+       "El Santa Rosa era un vapor que iba de Buenos Aires al Chubut cada seis semanas. El 12 de septiembre de 1875 ya había llevado a 65 galeses."
+      ],
+      "cita": {
+       "es": "La última Navidad fue la más incómoda que pasé en mi vida: casi muerto de frío y de hambre a bordo de ese viejo vapor maldito, el Santa Rosa, en el viaje de Buenos Aires hacia aquí.",
+       "cy": "Y Nadolig diweddaf oedd y mwyaf anghysurus dreuliais i erioed—bron rhynu a newynu ar fwrdd yr hen steamer esgymunedig, y Santa Rosa, ar y ffordd o Buenos Ayres yma.",
+       "prensa": "recortes/1876-08-17"
+      },
+      "nota": "La carta es de T. G. Prichard, que venía de Pittsburgh, en Estados Unidos, y no se quedó conforme con la colonia.",
+      "fuentes": [
+       {
+        "texto": "Carta de T. G. Prichard, Y Drych, 17 de agosto de 1876",
+        "url": "/prensa/recortes/1876-08-17/#a2"
+       },
+       {
+        "texto": "Carta de Michael D. Jones, Baner ac Amserau Cymru, 24 de noviembre de 1875",
+        "url": "/prensa/recortes/1875-11-24-2/#a2"
+       }
+      ]
+     }
+    ]
+   },
+   "viaje": {
+    "intro": "Son dos viajes que se unen en Buenos Aires. Hasta Río de Janeiro es el del Vandyck, en agosto y septiembre de 1875, contado por Huw. Desde Buenos Aires es el del Santa Rosa, en la Navidad de ese año, contado por otros dos pasajeros. No sabemos en qué barco habían cruzado ellos el mar.",
+    "por": [
+     [
+      48.8,
+      -5.6
+     ],
+     [
+      42.5,
+      -11
+     ],
+     [
+      -8,
+      -33
+     ],
+     [
+      -19,
+      -37.5
+     ],
+     [
+      -33,
+      -50.5
+     ],
+     [
+      -35.3,
+      -54.5
+     ],
+     [
+      -36.6,
+      -56.2
+     ],
+     [
+      -38.7,
+      -58.5
+     ],
+     [
+      -42.4,
+      -63
+     ]
+    ],
+    "pasos": [
+     {
+      "lat": 51.4,
+      "lon": 0.6,
+      "cuando": "Agosto de 1875",
+      "titulo": "Salen de Londres",
+      "parrafos": [
+       "El tiempo es muy bueno, y Huw no se marea."
+      ]
+     },
+     {
+      "lat": 51.2,
+      "lon": 4.4,
+      "cuando": "Agosto de 1875",
+      "titulo": "Amberes",
+      "parrafos": [
+       "Se quedan por lo menos tres días cargando. Huw recorre la ciudad: le asombran las iglesias, los caballos enormes, los perros que tiran de carros y el precio del tabaco."
+      ]
+     },
+     {
+      "lat": 49.5,
+      "lon": 0.1,
+      "cuando": "Hacia el 17 de agosto",
+      "titulo": "El Havre",
+      "parrafos": [
+       "Entran a las once de la noche, y desde el barco tiran cohetes para avisar que llega el correo. El muelle está lleno de gente mirando. En esta escala Huw recibe una carta de su casa."
+      ]
+     },
+     {
+      "lat": 45.5,
+      "lon": -6,
+      "cuando": "Entre el 17 y el 23 de agosto",
+      "titulo": "El golfo de Vizcaya",
+      "parrafos": [
+       "El barco se balancea y Huw se descompone unas horas. Con velas y vapor hacen 266 millas en un día, unos 490 kilómetros. Unos peces grandes, con hocico de chancho, corren detrás del barco."
+      ]
+     },
+     {
+      "lat": 32.7,
+      "lon": -16.9,
+      "cuando": "24 de agosto",
+      "titulo": "Madeira",
+      "parrafos": [
+       "Paran cuatro horas para cargar carbón. Por un franco, un bote los lleva a tierra y los trae. Es día de mercado, y Huw nunca vio tanta fruta. Caballos no ve ninguno: el trabajo lo hacen los bueyes y las mulas."
+      ]
+     },
+     {
+      "lat": 17.1,
+      "lon": -25.2,
+      "cuando": "28 de agosto",
+      "titulo": "La isla de San Antonio",
+      "parrafos": [
+       "La ven al anochecer. Es la primera tierra después de Madeira."
+      ]
+     },
+     {
+      "lat": 8,
+      "lon": -27.5,
+      "cuando": "29 y 30 de agosto",
+      "titulo": "Temporal",
+      "parrafos": [
+       "El mar sacude el barco como a una hoja. A la medianoche un italiano se levanta y va al cuarto de Huw: tiene miedo de que el barco se dé vuelta, por el agua que le rompe encima. Aguanta."
+      ]
+     },
+     {
+      "lat": -23,
+      "lon": -43.1,
+      "cuando": "9 y 10 de septiembre",
+      "titulo": "Río de Janeiro",
+      "parrafos": [
+       "Todos se levantan al alba para ver la primera tierra de Brasil. Llegan a las ocho de la noche, pero está prohibido entrar al puerto a oscuras, y esperan hasta la mañana. Ahí termina la última carta que tenemos de Huw. Pensaba llegar a Buenos Aires unos diez días después."
+      ]
+     },
+     {
+      "lat": -34.6,
+      "lon": -58.3,
+      "cuando": "25 de diciembre de 1875",
+      "titulo": "Otro grupo sale de Buenos Aires",
+      "parrafos": [
+       "Es Navidad, y viajan en el Santa Rosa. La fecha la contamos nosotros: uno de los pasajeros dice que llegaron el 11 de enero, después de 17 días."
+      ]
+     },
+     {
+      "lat": -38.9,
+      "lon": -62.1,
+      "cuando": "Fines de diciembre",
+      "titulo": "Bahía Blanca",
+      "parrafos": [
+       "Hasta ahí van con ellos unos soldados, y la convivencia es mala."
+      ]
+     },
+     {
+      "lat": -41,
+      "lon": -62.8,
+      "cuando": "Principios de enero de 1876",
+      "titulo": "Carmen de Patagones",
+      "parrafos": [
+       "Paran ocho o nueve días, según quién lo cuente. W. R. Jones se encuentra sin esperarlo con un compañero de escuela, G. Solomon. A Solomon se le había muerto hacía poco su único hijo, y le pide quedarse, como un padre, con una chica huérfana que viaja con ellos. La carta no dice qué pasó."
+      ]
+     },
+     {
+      "lat": -43.3,
+      "lon": -65,
+      "cuando": "11 de enero de 1876",
+      "titulo": "La boca del Chubut",
+      "parrafos": [
+       "Bajan 50 personas en botes. Desde el barco no se veía el río, de tan angosto. En el camino a Rawson, la familia Davies, de Dyffryn Dreiniog, hace pasar a los que llegan y les da de comer."
+      ]
+     }
+    ],
+    "fuentes": [
+     {
+      "texto": "Cartas de Huw, hijo de Gutyn Ebrill, Baner ac Amserau Cymru, 3 de noviembre de 1875",
+      "url": "/prensa/recortes/1875-11-03-2/#a2"
+     },
+     {
+      "texto": "Carta desde Trerawson, Baner ac Amserau Cymru, 8 de marzo de 1876",
+      "url": "/prensa/recortes/1876-03-08-3/#a2"
+     },
+     {
+      "texto": "Carta de W. R. Jones (Gwaenydd), Baner ac Amserau Cymru, 17 de mayo de 1876",
+      "url": "/prensa/recortes/1876-05-17/#a2"
+     },
+     {
+      "texto": "Carta de T. G. Prichard, Y Drych, 17 de agosto de 1876",
+      "url": "/prensa/recortes/1876-08-17/#a2"
+     }
+    ]
+   },
+   "familias": {
+    "parrafos": [
+     "En noviembre de 1875 los agentes anunciaron otro viaje del Vandyck, para el miércoles 24. Ese día un grupo salió de Liverpool con Edwin Cynric Roberts, uno de los primeros colonos. Volvía de juntar gente en Gales y en Estados Unidos, y traía máquinas para el campo y muchos libros en galés.",
+     "Para ese día preparaban el viaje Hugh Jones Pughe y su familia, de Bryncrug, cerca de Towyn. Los vecinos los despidieron con canciones y una colecta. En julio de 1876 un H. J. Pughe, de Towyn, cantó en la fiesta de la colonia.",
+     "También iban dos jóvenes: el hijo del señor Thomas, de la fundición donde Roberts compró las máquinas, y el hijo de otro Edwin Roberts, que era carpintero. De Wisconsin vinieron un hermano y una hermana de Edwin Cynric Roberts, que en 1877 se volvieron.",
+     "Antes del 28 de enero de 1876 Roberts ya estaba en la colonia. Puede ser que su grupo fuera el del Santa Rosa, pero ninguna carta lo dice."
+    ],
+    "falta": {
+     "titulo": "Todavía no sabemos cuántos eran",
+     "texto": "Lo diría una lista de pasajeros, de Liverpool o de Buenos Aires."
+    },
+    "fuentes": [
+     {
+      "texto": "Baner ac Amserau Cymru, 17 de noviembre de 1875",
+      "url": "/prensa/recortes/1875-11-17/#a2"
+     },
+     {
+      "texto": "Baner ac Amserau Cymru, 24 de noviembre de 1875",
+      "url": "/prensa/recortes/1875-11-24-3/#a2"
+     },
+     {
+      "texto": "La despedida de Bryncrug, Baner ac Amserau Cymru, 24 de noviembre de 1875",
+      "url": "/prensa/recortes/1875-11-24-4/#a2"
+     },
+     {
+      "texto": "Carta desde la colonia, Baner ac Amserau Cymru, 26 de abril de 1876",
+      "url": "/prensa/recortes/1876-04-26/#a2"
+     },
+     {
+      "texto": "La Fiesta del Desembarco de 1876, Baner ac Amserau Cymru, 24 de enero de 1877",
+      "url": "/prensa/recortes/1877-01-24/#a2"
+     },
+     {
+      "texto": "Carta de W. Hugh Williams, Y Drych, 2 de agosto de 1877",
+      "url": "/prensa/recortes/1877-08-02/#a2"
+     },
+     {
+      "texto": "La despedida en Wisconsin, Y Drych, 28 de octubre de 1875",
+      "url": "/prensa/recortes/1875-10-28/#a2"
+     }
+    ]
+   },
+   "murieron": {
+    "parrafos": [
+     "No sabemos si murió alguien en estos viajes. Una carta desde la colonia dice que, de unos trescientos que llegaron en esa época en varios barcos, no habían oído de más de cinco muertos: un hombre, de viruela, en Buenos Aires; una mujer, al tener mellizos, que vivieron; y los demás, chicos. No da los nombres ni dice en qué barco venían."
+    ],
+    "fuentes": [
+     {
+      "texto": "Una carta desde la colonia, Baner ac Amserau Cymru, 3 de mayo de 1876",
+      "url": "/prensa/recortes/1876-05-03/#a4"
+     }
+    ]
+   },
+   "falta": [
+    "Cuándo llegó Huw al Chubut, y en qué barco.",
+    "Si el grupo de Edwin Cynric Roberts viajó al final en el Vandyck, como decía el anuncio.",
+    "Las medidas de los dos vapores, y una foto o un dibujo."
+   ]
+  },
+  {
    "id": "maskelyne",
    "nombre": "Maskelyne",
    "anio": 1875,
@@ -1418,6 +2082,21 @@
    ]
   },
   {
+   "id": "alice",
+   "nombre": "Alice",
+   "anio": 1877,
+   "resumen": "Un barco hecho en Salcombe, en Inglaterra. Avisaron que iba a salir de Liverpool hacia el 25 de noviembre, con mercadería y pasajeros, directo al Chubut.",
+   "fuentes": [
+    {
+     "texto": "Aviso en Baner ac Amserau Cymru, 3 de noviembre de 1877",
+     "url": "/prensa/recortes/1877-11-03/#a2"
+    }
+   ],
+   "falta": [
+    "Si salió, y si llegó."
+   ]
+  },
+  {
    "id": "leibnitz",
    "nombre": "Leibnitz",
    "anio": 1881,
@@ -1433,11 +2112,348 @@
    "id": "galileo",
    "nombre": "Galileo",
    "anio": 1881,
-   "resumen": "Salió de Liverpool en julio, con 49 personas.",
+   "resumen": "Hizo el viaje más de una vez. En noviembre de 1875 dejó a 50 galeses en Buenos Aires. En 1881 salió de Liverpool el 5 de abril con 31 personas, y el 5 de julio con 49. Los de julio llegaron a la boca del Chubut el 27 de agosto, en el vapor Villarino, junto con otro grupo: 88 en total. Los diarios de ese año escriben mal los dos nombres: «Galico» y «Villarnia».",
    "fuentes": [
     {
-     "texto": "Y Drych, 28 de julio de 1881",
-     "url": "https://newspapers.library.wales/view/3536305/3536310"
+     "texto": "Baner ac Amserau Cymru, 22 de diciembre de 1875",
+     "url": "/prensa/recortes/1875-12-22/#a2"
+    },
+    {
+     "texto": "Baner ac Amserau Cymru, 20 de abril de 1881",
+     "url": "/prensa/recortes/1881-04-20-2/#a2"
+    },
+    {
+     "texto": "Baner ac Amserau Cymru, 13 de julio de 1881",
+     "url": "/prensa/recortes/1881-07-13/#a2"
+    },
+    {
+     "texto": "Baner ac Amserau Cymru, 9 de noviembre de 1881",
+     "url": "/prensa/recortes/1881-11-09/#a2"
+    }
+   ]
+  },
+  {
+   "id": "handel",
+   "nombre": "Handel",
+   "anio": 1881,
+   "resumen": "Trajo a unos 22 galeses, casi todos de Betws-y-coed y Dolwyddelan. También venían cinco yeguas, dos padrillos y unas vacas. Uno que subió a despedirlos contó que los camarotes de tercera clase eran amplios y tenían ventanas.",
+   "fuentes": [
+    {
+     "texto": "Baner ac Amserau Cymru, 1 de octubre de 1881",
+     "url": "/prensa/recortes/1881-10-01/#a2"
+    }
+   ],
+   "falta": [
+    "Qué día salió y cuándo llegó."
+   ]
+  },
+  {
+   "id": "sirius",
+   "nombre": "Sirius",
+   "anio": 1881,
+   "resumen": "Salió de Liverpool el 7 de noviembre. El sastre David Davies escribió desde Cabo Verde: niebla la primera noche, el golfo de Vizcaya liso como el plumón, casi todos descompuestos, comida de sobra, reunión de oración y escuela el domingo, y los chicos preguntando por los peces voladores.",
+   "fuentes": [
+    {
+     "texto": "Carta de David Davies, Baner ac Amserau Cymru, 24 de diciembre de 1881",
+     "url": "/prensa/recortes/1881-12-24/#a2"
+    }
+   ],
+   "falta": [
+    "Cómo siguió el viaje: prometió otra carta, que todavía no encontramos."
+   ]
+  },
+  {
+   "id": "pliny",
+   "nombre": "Pliny",
+   "anio": 1881,
+   "resumen": "Salió de Liverpool el 19 de noviembre con 18 galeses, entre ellos el poeta Gutyn Ebrill y su familia. Fueron 31 días hasta Buenos Aires. Ahí esperaron nueve días, todos mezclados en el Hogar de Inmigrantes, y siguieron en una goleta. Llegaron a la boca del Chubut el 13 de enero de 1882.",
+   "fuentes": [
+    {
+     "texto": "Baner ac Amserau Cymru, 23 de noviembre de 1881",
+     "url": "/prensa/recortes/1881-11-23/#a2"
+    },
+    {
+     "texto": "Y Drych, 11 de mayo de 1882",
+     "url": "/prensa/recortes/1882-05-11/#a2"
+    }
+   ]
+  },
+  {
+   "id": "maskelyne-1882",
+   "nombre": "Maskelyne",
+   "anio": 1882,
+   "tipo": "vapor",
+   "largo": null,
+   "dibujo": "vapor",
+   "ruta": "Liverpool a Buenos Aires, y de ahí al Chubut en la goleta Monte León",
+   "tiempo": "seis semanas",
+   "gente": "un grupo de emigrantes y dos pastores que iban de visita",
+   "resumen": "El viaje en que Michael D. Jones conoció la colonia que había ayudado a fundar. Cruzó el mar en el vapor Maskelyne y llegó al Chubut en la goleta Monte León.",
+   "descripcion": "El viaje de Michael D. Jones a la colonia en 1882, en el vapor Maskelyne y la goleta Monte León: seis semanas paso a paso, contadas por él, y qué falta saber.",
+   "hay": "El viaje paso a paso, en dos barcos",
+   "presentacion": [
+    "Michael D. Jones vivía en Bala, en Gales. Fue el principal sostén de la colonia desde el comienzo, y hasta 1882 no la había visto. Viajó con otro pastor, David Rees, y a la vuelta los dos publicaron un informe en los diarios."
+   ],
+   "barco": {
+    "parrafos": [
+     "El Maskelyne era uno de los vapores grandes de la compañía Lamport y Holt. Lo mandaba el capitán Hairby.",
+     "La Monte León era una goleta que iba y venía entre la colonia y Buenos Aires, al mando del capitán Lui. Uno de los dueños era John M. Thomas. En 1883 la valuaron en 6.000 pesos.",
+     "Un Maskelyne de la misma compañía ya había traído a 49 galeses en 1875 y a otros 15 en 1881. Puede ser el mismo barco; todavía no lo comprobamos."
+    ],
+    "pie": "Dibujamos un vapor cualquiera de esos años, con línea cortada: no es su retrato.",
+    "fuentes": [
+     {
+      "texto": "Informe de M. D. Jones y D. Rees, Y Drych, 30 de noviembre de 1882",
+      "url": "/prensa/recortes/1882-11-30/#a2"
+     },
+     {
+      "texto": "Informe del gobernador, Y Drych, 26 de abril de 1883",
+      "url": "/prensa/recortes/1883-04-26/#a2"
+     },
+     {
+      "texto": "Baner ac Amserau Cymru, 25 de septiembre de 1875",
+      "url": "/prensa/recortes/1875-09-25/#a2"
+     },
+     {
+      "texto": "Baner ac Amserau Cymru, 11 de mayo de 1881",
+      "url": "/prensa/recortes/1881-05-11/#a2"
+     }
+    ]
+   },
+   "vida": {
+    "fichas": [
+     {
+      "id": "trato",
+      "titulo": "Capitán y comida",
+      "resumen": "En el vapor estuvieron muy bien; en la goleta casi no pudieron comer.",
+      "parrafos": [
+       "Del capitán Hairby y sus oficiales dicen que fueron siempre amables, y les dio pena dejar el barco: ya era como su casa.",
+       "De la Monte León cuentan que la comida estaba mal cocinada. Llegaron con hambre y mucha sed, y lo primero que tomaron en la colonia fue un té, en la casa de Morris Humphreys, que había venido en el Mimosa."
+      ],
+      "fuentes": [
+       {
+        "texto": "Informe de M. D. Jones y D. Rees, Y Drych, 30 de noviembre de 1882",
+        "url": "/prensa/recortes/1882-11-30/#a2"
+       }
+      ]
+     },
+     {
+      "id": "neptuno",
+      "titulo": "El permiso de Neptuno",
+      "resumen": "Al cruzar el ecuador hubo fiesta, y burlas para los nuevos.",
+      "parrafos": [
+       "Los que cruzaban por primera vez tenían que pasar por las bromas de los marineros. Ellos lo habían oído contar muchas veces, y esta vez lo vieron."
+      ],
+      "cita": {
+       "es": "No olvidaremos fácilmente la diversión que tuvimos en esta ocasión, al recibir nuestro permiso para viajar por los territorios de «Neptuno».",
+       "cy": "nid yn fuan yr anghofiwn y difyrwch gawsom ar yr amgylchiad hwn, pan yn derbyn ein trwydded i deithio drwy diriogaethau \"Neifion.\"",
+       "prensa": "recortes/1882-11-30"
+      },
+      "fuentes": [
+       {
+        "texto": "Informe de M. D. Jones y D. Rees, Y Drych, 30 de noviembre de 1882",
+        "url": "/prensa/recortes/1882-11-30/#a2"
+       }
+      ]
+     },
+     {
+      "id": "equipaje",
+      "titulo": "Consejos para el equipaje",
+      "resumen": "Baúles chicos, y nada prohibido.",
+      "parrafos": [
+       "En Buenos Aires la Aduana les revisó todo. Avisan que es peligroso traer pólvora o cualquier cosa contra la ley.",
+       "También aconsejan arreglar antes el precio con los que llevan los bultos, porque a los recién llegados les cobraban de más, y no traer baúles grandes, porque los tratan mal."
+      ],
+      "fuentes": [
+       {
+        "texto": "Informe de M. D. Jones y D. Rees, Y Drych, 30 de noviembre de 1882",
+        "url": "/prensa/recortes/1882-11-30/#a2"
+       }
+      ]
+     }
+    ]
+   },
+   "viaje": {
+    "intro": "De Liverpool a Buenos Aires tardaron 28 días. En la goleta fueron ocho más. Todo lo cuentan ellos mismos en su informe.",
+    "orden": "ruta",
+    "por": [],
+    "pasos": [
+     {
+      "lat": 53.4,
+      "lon": -3.2,
+      "cuando": "28 de enero de 1882",
+      "titulo": "Salen de Liverpool",
+      "parrafos": [
+       "Es sábado. Con buen viento salen del canal, y el domingo a la noche ya están frente a Francia."
+      ]
+     },
+     {
+      "lat": 16.9,
+      "lon": -25,
+      "cuando": "7 de febrero",
+      "titulo": "San Vicente, en Cabo Verde",
+      "parrafos": [
+       "El barco para a cargar carbón. En el pueblo, de unos tres mil habitantes, todos viven de eso. Salen a las tres de la mañana del día siguiente, y todos los días ven peces voladores."
+      ],
+      "por": [
+       [
+        47.5,
+        -8
+       ],
+       [
+        32,
+        -18.5
+       ]
+      ]
+     },
+     {
+      "lat": 0,
+      "lon": -29.5,
+      "cuando": "11 de febrero",
+      "titulo": "El ecuador",
+      "parrafos": [
+       "Lo cruzan un sábado a la noche. Hace días que viven con mucho calor."
+      ]
+     },
+     {
+      "lat": -25,
+      "lon": -43,
+      "cuando": "Mediados de febrero",
+      "titulo": "Pamperos",
+      "parrafos": [
+       "Cerca de Brasil tienen el viento en contra, y tormentas de rayos y truenos como nunca habían visto."
+      ],
+      "por": [
+       [
+        -10,
+        -33.5
+       ]
+      ]
+     },
+     {
+      "lat": -34.9,
+      "lon": -56.2,
+      "cuando": "21 al 24 de febrero",
+      "titulo": "Montevideo",
+      "parrafos": [
+       "El mar cambia de color: es el agua del Río de la Plata. Anclan a las once de la noche, y se quedan tres días. Bajan a tierra, contentos de pisar firme."
+      ],
+      "por": [
+       [
+        -33.5,
+        -51
+       ]
+      ]
+     },
+     {
+      "lat": -34.6,
+      "lon": -58.3,
+      "cuando": "25 de febrero al 3 de marzo",
+      "titulo": "Buenos Aires",
+      "parrafos": [
+       "El río tiene tan poca agua que el vapor ancla a unas 14 millas de la orilla. Bajan a un vapor chico, y de ahí a un bote. El presidente Roca los recibe y les sirve té. Los emigrantes esperan en el Hogar de Inmigrantes."
+      ]
+     },
+     {
+      "lat": -39.5,
+      "lon": -59.5,
+      "cuando": "4 al 11 de marzo",
+      "titulo": "En la goleta Monte León",
+      "parrafos": [
+       "Una lancha los remolca hasta el río ancho. Primero tienen viento a favor, y después en contra. El sábado ven la tierra que rodea el Golfo Nuevo, baja y llana."
+      ],
+      "por": [
+       [
+        -36.3,
+        -56
+       ]
+      ]
+     },
+     {
+      "lat": -43.3,
+      "lon": -65,
+      "cuando": "12 de marzo de 1882",
+      "titulo": "La boca del Chubut",
+      "parrafos": [
+       "No encuentran el río ni con anteojos de larga vista. Al mediodía los viene a buscar un bote a vela, el Don Juan, con el capitán Rogers, el que había naufragado con el Electric Spark. La corriente está en contra, y los vecinos los arrastran con una soga desde la orilla. Durante unos días les parece que sueñan."
+      ],
+      "por": [
+       [
+        -42.6,
+        -62.6
+       ]
+      ]
+     }
+    ],
+    "fuentes": [
+     {
+      "texto": "Informe de M. D. Jones y D. Rees, Y Drych, 30 de noviembre de 1882",
+      "url": "/prensa/recortes/1882-11-30/#a2"
+     },
+     {
+      "texto": "El mismo informe, Baner ac Amserau Cymru, 8 de noviembre de 1882",
+      "url": "/prensa/recortes/1882-11-08/#a2"
+     },
+     {
+      "texto": "Carta de M. D. Jones, Y Drych, 8 de junio de 1882",
+      "url": "/prensa/recortes/1882-06-08/#a2"
+     }
+    ]
+   },
+   "familias": {
+    "parrafos": [
+     "Con los dos pastores venía un grupo de emigrantes. Los cuentan entre sus amigos de a bordo, pero no dicen cuántos eran ni cómo se llamaban.",
+     "En la goleta viajaban también John M. Thomas y su hijo chico."
+    ],
+    "falta": {
+     "titulo": "Todavía no sabemos quiénes eran",
+     "texto": "Lo diría una lista de pasajeros, o una carta de alguno de ellos."
+    },
+    "fuentes": [
+     {
+      "texto": "Informe de M. D. Jones y D. Rees, Y Drych, 30 de noviembre de 1882",
+      "url": "/prensa/recortes/1882-11-30/#a2"
+     },
+     {
+      "texto": "Carta de M. D. Jones, Y Drych, 8 de junio de 1882",
+      "url": "/prensa/recortes/1882-06-08/#a2"
+     }
+    ]
+   },
+   "murieron": {
+    "falta": {
+     "titulo": "Todavía no lo sabemos",
+     "texto": "El informe no habla de ninguna muerte, y M. D. Jones escribió al llegar que en el viaje todo había salido bien."
+    },
+    "fuentes": [
+     {
+      "texto": "Informe de M. D. Jones y D. Rees, Y Drych, 30 de noviembre de 1882",
+      "url": "/prensa/recortes/1882-11-30/#a2"
+     },
+     {
+      "texto": "Carta de M. D. Jones, Y Drych, 8 de junio de 1882",
+      "url": "/prensa/recortes/1882-06-08/#a2"
+     }
+    ]
+   },
+   "falta": [
+    "Si los viajes de 1875 y de 1881 los hizo este mismo vapor.",
+    "Las medidas de la goleta, y una foto o un dibujo de los dos barcos."
+   ]
+  },
+  {
+   "id": "holbein",
+   "nombre": "Holbein",
+   "anio": 1883,
+   "resumen": "Salió en septiembre con 21 personas: tres familias, de Maesteg y de Wrexham, y varios que venían solos. Volvió a traer galeses a fines de 1886, cuando había cólera en Buenos Aires: el Hogar de Inmigrantes estaba cerrado, y ocho quedaron esperando sin saber cuándo podrían seguir.",
+   "fuentes": [
+    {
+     "texto": "Baner ac Amserau Cymru, 6 de octubre de 1883",
+     "url": "/prensa/recortes/1883-10-06/#a2"
+    },
+    {
+     "texto": "Carta desde Buenos Aires, Baner ac Amserau Cymru, 23 de febrero de 1887",
+     "url": "/prensa/recortes/1887-02-23/#a2"
     }
    ]
   },
@@ -1746,6 +2762,21 @@
    ]
   },
   {
+   "id": "buffon",
+   "nombre": "Buffon",
+   "anio": 1886,
+   "resumen": "Llegó a Buenos Aires hacia septiembre, con galeses. Lo nombra de paso una carta de diciembre de ese año.",
+   "fuentes": [
+    {
+     "texto": "Carta desde Buenos Aires, Baner ac Amserau Cymru, 23 de febrero de 1887",
+     "url": "/prensa/recortes/1887-02-23/#a2"
+    }
+   ],
+   "falta": [
+    "Cuántos eran y si iban al Chubut."
+   ]
+  },
+  {
    "id": "gulf-of-trinidad",
    "nombre": "Gulf of Trinidad",
    "anio": 1890,
@@ -1780,6 +2811,278 @@
    "falta": [
     "Quiénes vinieron y cuánto tardó.",
     "Un plano del barco."
+   ]
+  },
+  {
+   "id": "orcoma",
+   "nombre": "Orcoma",
+   "anio": 1914,
+   "tipo": "vapor",
+   "largo": null,
+   "dibujo": "vapor",
+   "ruta": "Liverpool a Montevideo, y de ahí a Puerto Madryn en otros barcos",
+   "tiempo": "cinco semanas",
+   "gente": "Benjamin Lewis, su esposa y dos hijos, entre muchos pasajeros",
+   "resumen": "El viaje de la familia de Benjamin Lewis, del sur de Gales a Trelew, a dos meses de empezada la Primera Guerra Mundial.",
+   "descripcion": "El viaje de la familia Lewis de Gales a Trelew en 1914, en el vapor Orcoma y en plena guerra: un viaje a oscuras, paso a paso, contado por el padre, y qué falta saber.",
+   "hay": "El viaje paso a paso, en plena guerra",
+   "presentacion": [
+    "Lo contó Benjamin Lewis en el diario Y Drafod, porque se lo pidieron sus amigos de Trelew. La carta está en galés; las palabras en castellano son traducción nuestra."
+   ],
+   "barco": {
+    "parrafos": [
+     "El Orcoma era uno de los vapores grandes de la Pacific Line. Llevaba mucha gente, de muchos países.",
+     "Los Lewis viajaron en él hasta Montevideo. Ahí pasaron al Vienna, que los llevó a Buenos Aires. Del barco que tomaron después a Puerto Madryn, la carta no dice el nombre."
+    ],
+    "pie": "Dibujamos un vapor cualquiera, con línea cortada: no es su retrato.",
+    "fuentes": [
+     {
+      "texto": "Carta de Benjamin Lewis, Y Drafod, 11 de diciembre de 1914 (en galés)",
+      "url": "/prensa/y-drafod/1914-12-11/#a8"
+     }
+    ]
+   },
+   "vida": {
+    "fichas": [
+     {
+      "id": "a-oscuras",
+      "titulo": "A oscuras hasta Montevideo",
+      "resumen": "El capitán prohibió todas las luces, por miedo a los submarinos alemanes.",
+      "parrafos": [
+       "La orden empezó la primera noche después de Lisboa, en la parte que creían más peligrosa."
+      ],
+      "cita": {
+       "es": "El capitán dio la orden estricta de que nadie tuviera luz de ninguna clase en la cubierta ni en los camarotes, desde aquí hasta que llegáramos a Montevideo; y así fue: la regla se cumplió.",
+       "cy": "rhoddwyd gorchymyn caeth gan y Cadben, nad oedd neb i gael dim goleu o unrhyw fath ar y deck nag yn y cabins oddiyma hyd nes i ni gyraedd Monte Video; ac felly y bu, cadwyd y rheol",
+       "prensa": "y-drafod/1914-12-11"
+      },
+      "fuentes": [
+       {
+        "texto": "Carta de Benjamin Lewis, Y Drafod, 11 de diciembre de 1914 (en galés)",
+        "url": "/prensa/y-drafod/1914-12-11/#a8"
+       }
+      ]
+     },
+     {
+      "id": "liverpool",
+      "titulo": "Una noche en Liverpool",
+      "resumen": "Durmieron en lo de James Rees, que se ocupó de todo.",
+      "parrafos": [
+       "Vivía en el 17 de St. Paul’s Square. Les consiguió los pasajes, llevó el equipaje al barco y subió a ver que los camarotes estuvieran bien. Lewis deja la dirección en la carta, por si le sirve a otro.",
+       "Cuenta que hay quien pagó, por una sola persona, lo mismo que pagaron ellos cuatro."
+      ],
+      "fuentes": [
+       {
+        "texto": "Carta de Benjamin Lewis, Y Drafod, 11 de diciembre de 1914 (en galés)",
+        "url": "/prensa/y-drafod/1914-12-11/#a8"
+       }
+      ]
+     }
+    ],
+    "falta": {
+     "titulo": "Todavía no sabemos qué comían ni cuánto pagaron por el viaje",
+     "texto": "Lo podría contar otra carta, o un pasaje guardado por la familia."
+    }
+   },
+   "viaje": {
+    "intro": "Salieron de su casa, en Aberdare, el 30 de septiembre de 1914, y bajaron en Puerto Madryn el 4 de noviembre. En Liverpool los amigos se quedaron preocupados por los barcos alemanes. No los atacó nadie.",
+    "orden": "ruta",
+    "por": [],
+    "pasos": [
+     {
+      "lat": 53.4,
+      "lon": -3.2,
+      "cuando": "1 de octubre de 1914",
+      "titulo": "Salen de Liverpool",
+      "parrafos": [
+       "Es jueves, al mediodía. James Rees los despide desde el muelle hasta el último minuto."
+      ]
+     },
+     {
+      "lat": 46.1,
+      "lon": -1.5,
+      "cuando": "3 y 4 de octubre",
+      "titulo": "La Rochelle",
+      "parrafos": [
+       "Esperan afuera del puerto hasta el otro día."
+      ],
+      "por": [
+       [
+        49.5,
+        -6.2
+       ]
+      ]
+     },
+     {
+      "lat": 43.5,
+      "lon": -8.5,
+      "cuando": "5 de octubre",
+      "titulo": "La Coruña",
+      "parrafos": [
+       "Ven varios barcos alemanes detenidos ahí. Lewis supone que van a quedar hasta que termine la guerra."
+      ]
+     },
+     {
+      "lat": 41.6,
+      "lon": -9.1,
+      "cuando": "6 y 7 de octubre",
+      "titulo": "Vigo y Leixões",
+      "parrafos": [
+       "Llegan a Vigo a las tres de la mañana. En Leixões, el puerto de Oporto, paran tres horas."
+      ]
+     },
+     {
+      "lat": 38.7,
+      "lon": -9.6,
+      "cuando": "7 de octubre",
+      "titulo": "Lisboa",
+      "parrafos": [
+       "Pasan nueve horas en el puerto. Para Lewis, la vista de estos lugares desde el barco es la más linda de su vida. Salen a las cinco de la tarde, y por casi diez días no ven tierra."
+      ]
+     },
+     {
+      "lat": 0,
+      "lon": -29,
+      "cuando": "Mediados de octubre",
+      "titulo": "El ecuador",
+      "parrafos": [
+       "Todos esperaban un calor insoportable, y no: dos días antes había llovido tanto que se acordaron del diluvio de Noé."
+      ],
+      "por": [
+       [
+        27,
+        -19
+       ]
+      ]
+     },
+     {
+      "lat": -8.1,
+      "lon": -34.4,
+      "cuando": "17 de octubre",
+      "titulo": "Pernambuco",
+      "parrafos": [
+       "Por fin ven América, con mucha alegría de los pasajeros y de la tripulación. Descargan, cargan y siguen al mediodía."
+      ]
+     },
+     {
+      "lat": -13,
+      "lon": -38.2,
+      "cuando": "18 de octubre",
+      "titulo": "Bahía",
+      "parrafos": [
+       "Hay más barcos alemanes, tomados por los cruceros ingleses. El calor es casi insoportable. A la hora de salir empieza una tormenta de viento y lluvia, que dura casi dos días. Casi todos se marean."
+      ]
+     },
+     {
+      "lat": -23.1,
+      "lon": -43,
+      "cuando": "21 y 22 de octubre",
+      "titulo": "Río de Janeiro",
+      "parrafos": [
+       "Entran antes de las siete de la mañana, entre los vivas de cientos de soldados y marineros de un barco de guerra francés. Es el primer puerto donde el barco entra y la gente puede bajar. Pasean los dos días."
+      ],
+      "por": [
+       [
+        -19,
+        -37.8
+       ]
+      ]
+     },
+     {
+      "lat": -24.2,
+      "lon": -46.1,
+      "cuando": "23 de octubre",
+      "titulo": "Santos",
+      "parrafos": [
+       "Suben por el río, y el paisaje les encanta. A Lewis le cuentan que lo llaman la tumba del hombre blanco, por la fiebre tifoidea. Al volver al mar los agarra otra tormenta, de un día entero."
+      ]
+     },
+     {
+      "lat": -34.9,
+      "lon": -56.2,
+      "cuando": "25 de octubre",
+      "titulo": "Montevideo",
+      "parrafos": [
+       "Dejan el Orcoma a las diez y media de la mañana y pasan todo al Vienna. Como sale recién a la noche, van a conocer la catedral."
+      ],
+      "por": [
+       [
+        -32,
+        -50.5
+       ]
+      ]
+     },
+     {
+      "lat": -34.6,
+      "lon": -58.3,
+      "cuando": "26 al 31 de octubre",
+      "titulo": "Buenos Aires",
+      "parrafos": [
+       "Esperan casi una semana un barco al sur, y aprovechan para conocer la ciudad."
+      ]
+     },
+     {
+      "lat": -42.8,
+      "lon": -64.9,
+      "cuando": "3 y 4 de noviembre de 1914",
+      "titulo": "Puerto Madryn",
+      "parrafos": [
+       "Llegan después de tres noches de mar bravo, y duermen anclados. A las seis de la mañana bajan. En el muelle los esperan los dos hijos mayores, y toman el primer tren a Trelew."
+      ],
+      "por": [
+       [
+        -36.5,
+        -56
+       ],
+       [
+        -42.3,
+        -62.8
+       ]
+      ]
+     }
+    ],
+    "fuentes": [
+     {
+      "texto": "Carta de Benjamin Lewis, Y Drafod, 11 de diciembre de 1914 (en galés)",
+      "url": "/prensa/y-drafod/1914-12-11/#a8"
+     }
+    ]
+   },
+   "familias": {
+    "parrafos": [
+     "Venían Benjamin Lewis, su esposa y dos hijos. Los dos hijos mayores y el resto de la familia ya estaban en el Chubut. La carta no da los nombres.",
+     "En la estación de Trelew los recibió mucha gente. La familia se quedó: en marzo de 1917 la hija mayor, Annie, se casó ahí con Hywel Jones."
+    ],
+    "fuentes": [
+     {
+      "texto": "Carta de Benjamin Lewis, Y Drafod, 11 de diciembre de 1914 (en galés)",
+      "url": "/prensa/y-drafod/1914-12-11/#a8"
+     },
+     {
+      "texto": "Y Drafod, 6 de abril de 1917 (en galés)",
+      "url": "/prensa/y-drafod/1917-04-06/#a25"
+     }
+    ]
+   },
+   "murieron": {
+    "personas": [
+     {
+      "quien": "Un fogonero del barco",
+      "detalle": "La carta no da su nombre",
+      "texto": "Murió tres días después de salir de Lisboa, hacia el 10 de octubre de 1914. Lo despidieron al día siguiente, en el mar. El capitán leyó las oraciones de la Iglesia de Inglaterra."
+     }
+    ],
+    "fuentes": [
+     {
+      "texto": "Carta de Benjamin Lewis, Y Drafod, 11 de diciembre de 1914 (en galés)",
+      "url": "/prensa/y-drafod/1914-12-11/#a8"
+     }
+    ]
+   },
+   "falta": [
+    "Cómo se llamaban los hijos que venían a bordo.",
+    "El nombre del barco que los llevó de Buenos Aires a Puerto Madryn.",
+    "Las medidas del Orcoma, con una fuente que podamos mostrar, y una foto."
    ]
   }
  ]

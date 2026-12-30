@@ -16,6 +16,7 @@ import Base from '../../layouts/Base.astro';
 import { BARCOS, CAPITULOS, completar, llenar, naves, type Capitulo, type Nave, type Referencia } from '../../lib/barcos';
 import { comprobar } from '../../lib/barcos/comprobar';
 import { LISTAS_DIARIOS } from '../../lib/barcos/listas';
+import { marcoDe } from '../../lib/barcos/silueta';
 import { PASAJEROS, contar, edadEs, origenes, porApellido, sucesos, type Familia, type Persona, type Suceso } from '../../lib/barcos/pasajeros';
 import { valores } from '../../lib/barcos/valores';
 import { t } from '../../lib/i18n';
@@ -81,7 +82,7 @@ const suceso = (tipo: 'nacio' | 'murio', s: Suceso) => ({ texto: contar(tipo, { 
                   <p role="status" data-tocado>Cargando el barco en 3D…</p>
                 </div>
               </>
-            ) : <div class="escena-silueta"><Silueta barco={b} ancho={(b.largo ?? 48) * 1.08} /></div>}
+            ) : <div class="escena-silueta"><Silueta barco={b} ancho={marcoDe(b)} /></div>}
           {partes.length > 0 && (
             <nav class="partes" aria-label="Partes del barco">
               <p data-invita="Tocá una parte para verla de cerca">Tocá una parte para leer qué pasaba ahí</p>

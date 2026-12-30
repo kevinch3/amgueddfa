@@ -2,30 +2,27 @@
 /** The press articles that tell about an edition: headline, paper, date and first words, each linked to its article. */
 import { contentLang, intlLocales, t } from '../lib/i18n';
 import { url } from '../lib/paths';
-import { comienzo, fechaLarga, sinTitulo, titular, type EnPrensa } from '../lib/prensa';
+import { comienzo, fechaLarga, titular, type EnPrensa } from '../lib/prensa';
 
 interface Props { articulos: EnPrensa[] }
 const { articulos } = Astro.props;
-const filas = articulos.map(({ item, a }) => {
-  const sin = sinTitulo(a.titulo);
-  return {
-    href: url(`${item.coleccion}/${item.numero}/#a${a.n}`),
-    titulo: sin ? (a.tipo === 'noticia' ? t('prensa.sin_titulo') : t(`prensa.tipo.${a.tipo}`)) : titular(a.titulo),
-    lang: contentLang(a.lang),
-    sin,
-    diario: item.cabecera ?? t(`festivales.${item.coleccion}`),
-    fecha: item.fecha.inferred ? t('prensa.hacia', { fecha: fechaLarga(item.numero!, intlLocales()) }) : fechaLarga(item.numero!, intlLocales()),
-    pagina: item.pages > 1 ? t(item.cabecera ? 'prensa.imagen' : 'prensa.pagina', { n: a.p }) : null,
-    comienzo: comienzo(a),
-  };
-});
+const filas = articulos.map(({ item, a, titulo }) => ({
+  href: url(`${item.coleccion}/${item.numero}/#a${a.n}`),
+  titulo: titulo ? titular(titulo.titulo) : a.tipo === 'noticia' ? t('prensa.sin_titulo') : t(`prensa.tipo.${a.tipo}`),
+  lang: contentLang(a.lang),
+  langTitulo: titulo ? contentLang(titulo.lang) : undefined,
+  diario: item.cabecera ?? t(`festivales.${item.coleccion}`),
+  fecha: item.fecha.inferred ? t('prensa.hacia', { fecha: fechaLarga(item.numero!, intlLocales()) }) : fechaLarga(item.numero!, intlLocales()),
+  pagina: item.pages > 1 ? t(item.cabecera ? 'prensa.imagen' : 'prensa.pagina', { n: a.p }) : null,
+  comienzo: comienzo(a),
+}));
 ---
 <section class="section" aria-labelledby="prensa-t">
   <h2 id="prensa-t">{t('edicion.prensa_titulo')}</h2>
   <ul class="en-prensa">
     {filas.map((f) => (
       <li>
-        <h3 lang={f.sin ? undefined : f.lang}><a href={f.href}>{f.titulo}</a></h3>
+        <h3 lang={f.langTitulo}><a href={f.href}>{f.titulo}</a></h3>
         <p class="small muted">{f.diario} · {f.fecha}{f.pagina && <> · {f.pagina}</>}</p>
         <p class="small" lang={f.lang}>{f.comienzo}</p>
       </li>

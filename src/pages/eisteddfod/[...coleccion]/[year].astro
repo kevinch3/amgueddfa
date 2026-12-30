@@ -61,7 +61,7 @@ const list = editionItems(slug, year);
 const state = editionState(slug, year);
 const ficha = fichaEdicion(slug, year);
 // Press articles about this edition; a page of theirs already listed as a card is not repeated.
-const prensa = enPrensa(slug, year, list);
+const prensa = enPrensa(slug, year, list, locale());
 const cover = editionCover(slug, year);
 const videos = editionVideos(slug, year);
 // Automatic competition markers of this edition's session videos: programa lines link to their moment.

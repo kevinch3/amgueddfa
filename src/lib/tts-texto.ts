@@ -160,15 +160,18 @@ export function extraerBloques(
   const seen = new Set<HTMLElement>();
   const bloques: TtsBloque[] = [];
 
+  // The headline of a press article holds one part per language, each read by itself.
+  const nivel = (el: HTMLElement) => Number(/^H([1-3])$/.exec((el.matches('h3 > [lang]') ? el.parentElement! : el).tagName)?.[1] ?? 0);
+
   const pushBlock = (el: HTMLElement, raw: string) => {
     const texto = normalizarParaTts(raw, lang);
     const oraciones = dividirEnOraciones(texto).filter((o) => /[\p{L}\p{N}]/u.test(o));
     if (!oraciones.length) return;
-    bloques.push({ lang, seccion: /^H[1-3]$/.test(el.tagName), el, oraciones });
+    bloques.push({ lang, seccion: nivel(el) > 0, el, oraciones });
   };
 
   for (const root of roots) {
-    if (root.matches('h1, h2, h3, p, blockquote, li')) {
+    if (root.matches('h1, h2, h3, h3 > [lang], p, blockquote, li')) {
       if (!seen.has(root) && !root.closest(skip)) {
         seen.add(root);
         pushBlock(root, textExcludingSkipped(root, skip));
@@ -186,7 +189,7 @@ export function extraerBloques(
     }
   }
 
-  const leidos = sinTitulosVacios(bloques, (b) => Number(/^H([1-3])$/.exec(b.el!.tagName)?.[1] ?? 0));
+  const leidos = sinTitulosVacios(bloques, (b) => nivel(b.el!));
   if (leidos.length) leidos[0].seccion = true;
   return leidos;
 }
@@ -208,14 +211,18 @@ function textExcludingSkipped(el: HTMLElement, skipSelector: string): string {
 }
 
 export interface Pieza {
-  lang: TtsLang;
-  /** The piece this one translates, or is translated by: the other half of the pair. */
-  par?: string;
   id: string;
+  /** The languages its text is in and that can be heard: two when the page shows it with its translation. */
+  langs: TtsLang[];
 }
 
-/** What a page reads from start to end: of a piece printed in Welsh and translated below, only the one in the visitor's language. */
-export function piezasDePagina<P extends Pieza>(piezas: readonly P[], idioma: string): P[] {
-  const quiere: TtsLang = idioma === 'cy' ? 'cy' : 'es';
-  return piezas.filter((p) => p.lang === quiere || !piezas.some((q) => q.id === p.par && q.lang === quiere));
+/** The languages a piece is read in, one whole text after the other: the visitor's first. */
+export function enOrden(langs: readonly TtsLang[], idioma: string): TtsLang[] {
+  const suya: TtsLang = idioma === 'cy' ? 'cy' : 'es';
+  return [...langs].sort((a, b) => Number(b === suya) - Number(a === suya));
+}
+
+/** What a page reads from start to end: a piece in two languages once, in the visitor's. */
+export function piezasDePagina(piezas: readonly Pieza[], idioma: string): Pieza[] {
+  return piezas.map((p) => ({ id: p.id, langs: enOrden(p.langs, idioma).slice(0, 1) }));
 }

@@ -25,7 +25,7 @@ Las voces «Google …» de Chrome y las «Online» de Edge envían el texto a s
 
 ## La página entera
 
-`ListenButton` con `pagina` va junto al título. Si nombra un texto (`target`), lee ese; si no, lee en orden todas las piezas que tienen su propio botón, así que `puedeEscucharse` sigue decidiendo qué se lee. Una traducción va justo antes de su original (`parDe`, `src/lib/prensa.ts`) y se lee una sola de las dos, según el idioma de la visita. Una página nueva que deba leerse entera lleva `data-tts-todo` en su contenedor, el botón y `<ListenBar />`. Lo plegado se abre cuando se lee, y cada elemento avisa con el evento `tts:lee` (el mapa de `/plebiscito-1902/` lo usa para cambiar de paso).
+`ListenButton` con `pagina` va junto al título. Si nombra un texto (`target`), lee ese; si no, lee en orden todas las piezas que tienen su propio botón, así que qué se lee se decide una sola vez (en un número de prensa, `seOyen`). Un artículo de la prensa en dos idiomas es una sola pieza: la página lo lee una vez, en el idioma de la visita; el botón del artículo lee cada idioma entero, primero el de la visita, y «Siguiente» pasa al otro (`enOrden`, `src/lib/tts-texto.ts`). Una página nueva que deba leerse entera lleva `data-tts-todo` en su contenedor, el botón y `<ListenBar />`. Lo plegado se abre cuando se lee, y cada elemento avisa con el evento `tts:lee` (el mapa de `/plebiscito-1902/` lo usa para cambiar de paso).
 
 ## La barra
 

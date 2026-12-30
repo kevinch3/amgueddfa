@@ -214,9 +214,9 @@ who wrote each, when, and the clippings that print it; the sentence about each l
 ## Read-aloud
 
 A page meant to be read from start to end has one `<ListenButton pagina … />` by its title and one `<ListenBar />`; an
-index or a list has none. In a press issue, a piece is read when it has its own button (`puedeEscucharse`: not a
-classified advert, in Spanish or Welsh), and a translation stands right before its original (`parDe`), so the page reads
-one of the two. What should not be read inside a text (maps, sources, notes on method) carries `data-tts-ignore`. How it
+index or a list has none. In a press issue, a piece is read when it has its own button (`seOyen` in the page: not a
+classified advert, in Spanish or Welsh). One in two languages is one piece: the page reads it once, in the visitor's
+language, and its own button reads each language whole, the visitor's first. What should not be read inside a text (maps, sources, notes on method) carries `data-tts-ignore`. How it
 works: `docs/tts-navegador.md`; tests: `tests-js/tts*.test.ts`.
 
 ## Sentences quoted from social networks
@@ -278,7 +278,10 @@ Its pages live under `/prensa/` and exist only while some issue is listed (a tit
 `privado` builds nothing: no page, no menu item, no search tab):
 `/prensa/` (the titles), `/prensa/<coleccion>/` (years × months), `/prensa/<coleccion>/<year>/`
 (a section per month, a card per issue) and `/prensa/<coleccion>/<numero>/`, the issue: its
-page images beside the text of every article (`#a<n>`), each labelled with its state. The
+page images beside the text of every article (`#a<n>`), each labelled with its state (in two
+languages: «A press article in two languages», below). The scan shows the page of the article being
+read (`src/scripts/prensa-numero.ts`); where it does not fit beside the text (a phone) a link at the
+top opens it. A page number or a page image opens large. The
 issue is a deep page (rule 4), recognised by its shape (`DEEP_PATTERNS` in
 `src/lib/pagina-unica.ts`), and has a `.md` twin. An issue is not a document: `items()`
 and `allItems()` leave it out (no `/item/` page, no row in `documentos.json`, no OCR, no
@@ -377,6 +380,32 @@ for search and for the checker, but the issue page, its `.md` twin and the year 
 listed as «Página N: transcripción pendiente» and read in its image, and a search hit in machine
 text opens the page image with no words shown. Batches go out as whole issues
 (`--guardadas --completos`), without asking.
+
+### A press article in two languages
+
+An article and its translation are one article, always shown in both languages, with no control to choose one
+(maintainer, 2026-12-30). In the text file they are two sections, the translation right before its original
+(`parDe`); `piezas()` in `src/lib/prensa.ts` joins them, and the page, its index, every count, the titles of a card,
+an edition's «En la prensa» and the search go through it. It has the original's number; the translation's number stays
+as an anchor inside it, so both addresses lead to it. The `.md` twin keeps both texts, each with its state.
+
+- **Paragraph facing paragraph** (`src/lib/prensa-html.ts`): two columns where they fit beside the scan, else each
+  paragraph followed by the other language, quieter and with a rule at its left. The two sections must have the same
+  number of paragraphs. When they do not, the page shows the two whole texts, never paragraphs that do not answer
+  each other: split or join the translation's paragraphs, never the original's.
+- **The site's language first**, by CSS on `html[lang]`: the page is built once, with the translation first in the HTML.
+- **What both print the same is printed once**, whatever its case, punctuation and spaces (names with votes, a title):
+  as printed, in the full width and marked with the translation's language.
+- **An article printed in Spanish and Welsh at once** (a page of notices) is filed as Welsh. Its translation repeats
+  the Spanish paragraphs as printed and translates the rest, so the Spanish ones show once, marked `es`, and each Welsh
+  one faces its translation. Without a translation it is filed under the language it has most of.
+- **The line under the title** says who made the translation, or that a program did and nobody has checked it. Always
+  in sight.
+
+The translations of a whole issue go in with `python3 -m scripts.prensa.traducciones <issue.md> <translations.json>`
+(it checks; `--escribir` writes): one paragraph per paragraph, the same figures, `[ilegible]` where the original has it,
+new numbers after the highest one, and the originals untouched. Tests: `tests/test_prensa_traducciones.py`,
+`tests-js/prensa.test.ts` and the two-languages case of `tests-js/build.test.ts`, which goes over every pair.
 
 ### A festival from another country
 

@@ -132,20 +132,32 @@ def to_markdown(meta: dict, articulos: list[Articulo]) -> str:
         head.append(f"prestador: {meta['prestador']}")
     out = ["\n".join(head + ["---"])]
     for a in articulos:
-        if a.estado not in ESTADOS or a.tipo not in TIPOS_ARTICULO:
-            raise ValueError(f"{meta['numero']} a{a.n}: unknown estado or tipo ({a.estado}, {a.tipo})")
-        titulo = _clean(a.titulo).replace("{", "(").replace("}", ")") or "[sin título]"
-        at = [f"p={a.p}", f"tipo={a.tipo}", f"estado={a.estado}", f"lang={a.lang}"]
-        if a.fuente:
-            at.append(f"fuente={a.fuente}")
-        if a.traductor:
-            at.append(f"traductor={'_'.join(a.traductor.split())}")
-        if a.ediciones:
-            at.append(f"ediciones={','.join(a.ediciones)}")
-        # A text line may not look like a heading or a metadata line of ours.
-        body = "\n\n".join(re.sub(r"^([#@])", r"\\\1", _clean(par)) for par in a.texto.split("\n\n") if _clean(par))
-        out.append(f"## {titulo} {{#a{a.n}}}\n@ {' '.join(at)}\n\n{body}".rstrip())
+        body = "\n\n".join(escapar(_clean(par)) for par in a.texto.split("\n\n") if _clean(par))
+        try:
+            out.append(f"{encabezado(a)}\n\n{body}".rstrip())
+        except ValueError as e:
+            raise ValueError(f"{meta['numero']} {e}") from None
     return "\n\n".join(out) + "\n"
+
+
+def escapar(parrafo: str) -> str:
+    """A text line may not look like a heading or a metadata line of ours."""
+    return re.sub(r"^([#@])", r"\\\1", parrafo)
+
+
+def encabezado(a: Articulo) -> str:
+    """An article's heading and its `@` line."""
+    if a.estado not in ESTADOS or a.tipo not in TIPOS_ARTICULO:
+        raise ValueError(f"a{a.n}: unknown estado or tipo ({a.estado}, {a.tipo})")
+    titulo = _clean(a.titulo).replace("{", "(").replace("}", ")") or "[sin título]"
+    at = [f"p={a.p}", f"tipo={a.tipo}", f"estado={a.estado}", f"lang={a.lang}"]
+    if a.fuente:
+        at.append(f"fuente={a.fuente}")
+    if a.traductor:
+        at.append(f"traductor={'_'.join(a.traductor.split())}")
+    if a.ediciones:
+        at.append(f"ediciones={','.join(a.ediciones)}")
+    return f"## {titulo} {{#a{a.n}}}\n@ {' '.join(at)}"
 
 
 HEADING = re.compile(r"^## (.*) \{#a(\d+)\}$")

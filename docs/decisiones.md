@@ -31,6 +31,8 @@ the private map outside this repository. Data rules with tests live in `docs/reg
 
 | Date | Decision | Scope | Source |
 |---|---|---|---|
+| 2026-12-30 | A press article and its translation are one article, always shown in both languages, the site's language first; there is no control to choose one. Side by side with the scan on a wide screen, each paragraph followed by the other language on a phone | press | maintainer, `docs/reglas.md`, «A press article in two languages» |
+| 2026-12-30 | A text of the site that cites a clipping the museum already has links to that clipping, which names its source, never straight to the outside site | press, links | maintainer, #535 |
 | 2026-12-29 | «Escuchar» reads Spanish with a voice installed on the device (no download; the 114 MB Spanish model is retired) and Welsh with the Bangor voice. A voice that works without internet is preferred. Audio made beforehand is not planned | site | #508, `docs/tts-navegador.md` |
 | 2026-12-29 | A voice that uses the internet is never used silently: only when no good one is installed, after the bar names the company that gets the text and the person accepts. The answer is a reading setting, kept in the browser | privacy | #508 |
 | 2026-12-29 | Pages meant to be read have «Escuchar toda la página» by the title and in the «Aa» menu: articles, `/plebiscito-1902/`, press issues and letters, ship pages. A translated piece is read once, in the visitor's language; index pages have no button | site | #508 |

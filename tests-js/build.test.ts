@@ -20,7 +20,7 @@ import type { FestivalSlug, Item } from '../src/lib/types';
 import { MEDIA_BASE, collectionPrefix } from '../src/lib/paths';
 import { isDeep } from '../src/lib/pagina-unica';
 import { cuando, enlaceParte, leible, personas } from '../src/lib/cartas';
-import { legibles, paginasPendientes, textoDe } from '../src/lib/prensa';
+import { iguales, legibles, paginasPendientes, piezas, textoDe } from '../src/lib/prensa';
 import { itemHref } from '../src/lib/enlace';
 import { deepPages, readDict, translateHtml } from '../scripts/paginas_unicas.mjs';
 import { FESTIVAL_IDS, coleccion, familiaDe } from '../src/lib/colecciones';
@@ -1378,7 +1378,7 @@ describe('static build', () => {
       const words = a.texto.join(' ').match(/[A-Za-z]{4,}(?: [A-Za-z]{4,}){3}/)?.[0];
       if (words) expect(issue, words).not.toContain(words);
     }
-    if (legibles(texto).length && paginasPendientes(texto).length) expect(issue).toContain(`href="#p${paginasPendientes(texto)[0]}"`);
+    if (legibles(texto).length && paginasPendientes(texto).length) expect(issue).toContain(`/media/${first.id}/p${String(paginasPendientes(texto)[0]).padStart(2, '0')}.webp" data-lb="np"`);
     if (!legibles(texto).length) expect(issue).toContain(t('prensa.en_curso'));
     // every edition an article names has its page: the article links to it
     for (const i of issues) {
@@ -1411,11 +1411,45 @@ describe('static build', () => {
     }
     const file = JSON.parse(raw(`prensa/datos/texto/${col}-${year}.json`));
     // machine text is searched but carries no headline, and a mark
-    for (const a of file.numeros[0].arts) expect(a.length === 5 || (a.length === 6 && a[2] === '' && a[5] === 1)).toBe(true);
+    for (const a of file.numeros[0].arts) expect(a.length === 5 || (a.length === 6 && a[2] === '' && a[5] === 1) || (a.length === 7 && a[5] === 0)).toBe(true); // the last, with its translation
     expect(raw('buscar/index.html')).toContain('btab-prensa');
     const sitemap = raw('sitemap.xml');
     for (const p of ['prensa/', `prensa/${col}/`, `prensa/${col}/${year}/`, `prensa/${col}/${first.numero}/`]) expect(sitemap, p).toContain(`https://amgueddfa.org/${p}<`);
     expect(raw('llms.txt')).toContain('## Prensa');
+  });
+
+  it('a press article and its translation are one, always in both languages, and both its addresses lead to it', () => {
+    let pares = 0;
+    const escapar = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    for (const i of everything.filter((x) => x.numero && !x.hidden && x.visibilidad === 'publico')) {
+      const lista = piezas(legibles(textoDe(i.coleccion, i.numero!)));
+      if (!lista.some((p) => p.tr)) continue;
+      const donde = `${i.coleccion}/${i.numero}`;
+      const html = readFileSync(join(DIST, 'prensa', donde, 'index.html'), 'utf8');
+      const articulos = html.split('<article id="').slice(1).map((x) => x.split('</article>')[0]);
+      expect(articulos.map((x) => x.split('"')[0]), donde).toEqual(lista.map((p) => `a${p.a.n}`));
+      for (const [k, { a, tr }] of lista.entries()) {
+        if (!tr) continue;
+        pares++;
+        const x = articulos[k];
+        expect(html.split(`id="a${tr.n}"`), `${donde} a${tr.n}`).toHaveLength(2);
+        expect(x, `${donde} a${tr.n}`).toContain(`<span id="a${tr.n}" class="np-ancla"`);
+        // every paragraph of both, each in its language, but the ones that say the same, once
+        const solos = a.texto.length === tr.texto.length ? a.texto.filter((p, n) => iguales(p, tr.texto[n])).length : 0;
+        const cuerpo = x.split('class="np-pie"')[0];
+        expect(cuerpo.split(`<p lang="${tr.lang}"`).length - 1, `${donde} a${tr.n} ${tr.lang}`).toBe(tr.texto.length);
+        expect(cuerpo.split(`<p lang="${a.lang}"`).length - 1, `${donde} a${a.n} ${a.lang}`).toBe(a.texto.length - solos);
+        if (!/[*\n]/.test(tr.texto[0])) expect(cuerpo, `${donde} a${tr.n}`).toContain(escapar(tr.texto[0]));
+        // who translated it, or that nobody has checked it, is always in sight
+        expect(x, `${donde} a${tr.n}`).toMatch(tr.traductor ? new RegExp(`np-estado-traducido"[^>]*>[^<]*${tr.traductor}`) : /np-estado-traducido"[^>]*>traducción automática, en revisión|np-estado-traducido"[^>]*>Traducción automática, en revisión/);
+      }
+      // nothing to choose a language with inside the article: the site's own menu is the only one
+      expect(html.split('class="np-marco"')[1].split('<footer')[0], donde).not.toMatch(/<select|role="tab"|data-idioma-ver|type="radio"/);
+      // the index names each article once
+      const indice = html.split('class="np-indice"')[1].split('</ol>')[0];
+      expect([...indice.matchAll(/href="#a(\d+)"/g)].map((m) => Number(m[1])), donde).toEqual(lista.filter((p) => p.a.tipo !== 'aviso').map((p) => p.a.n));
+    }
+    expect(pares).toBeGreaterThan(600);
   });
 
   it('a document that moved to the press stands in its edition as its page there; its old address forwards (src/data/movidos.json)', () => {

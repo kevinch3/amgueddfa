@@ -203,13 +203,48 @@ export function tramos(p: string): { texto: string; em: boolean }[] {
 /** A paragraph as plain words, its italics unmarked (search, descriptions). */
 export const sinMarcas = (p: string): string => p.replace(ENFASIS, '$1');
 
-/** The headlines that say what an issue holds: its longest news and lists, in page order. */
-export function titulares(texto: NumeroTexto | null, max = 3): Articulo[] {
-  if (!texto) return [];
-  const size = (a: Articulo) => a.texto.reduce((n, p) => n + p.length, 0);
-  const named = legibles(texto).filter((a) => (a.tipo === 'noticia' || a.tipo === 'lista') && !sinTitulo(a.titulo) && titularLegible(a.titulo));
-  const top = new Set([...named].sort((a, b) => size(b) - size(a)).slice(0, max));
-  return named.filter((a) => top.has(a));
+/** A piece as the reader counts it: what was printed and, when it has one, its translation. They are one article on
+ *  the page, in the index, in a count and in a search (docs/reglas.md, «A press article in two languages»). */
+export interface Pieza {
+  a: Articulo;
+  tr: Articulo | null;
+}
+
+/** The pieces of a list of articles, in order. */
+export function piezas(articulos: readonly Articulo[]): Pieza[] {
+  return articulos.flatMap((a) => {
+    const par = parDe(articulos, a) ?? null;
+    if (a.estado === 'traducido' && par) return []; // told with its original
+    return [{ a, tr: par }];
+  });
+}
+
+/** The half of a piece in the site's language: what was printed when it is in that language, else its translation. */
+export const enIdioma = ({ a, tr }: Pieza, idioma: string): Articulo => (tr && a.lang !== idioma ? tr : a);
+
+const nucleo = (s: string) => s.normalize('NFC').replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
+/** Whether two texts say the same whatever their case, punctuation and spaces: names with votes, a notice already in Spanish. */
+export const iguales = (x: string, y: string): boolean => nucleo(x) === nucleo(y);
+
+/** The headline a piece goes by in a language, as the half that carries it; null when it is called by its kind.
+ *  A piece of news the paper left unnamed takes the name its translation gives it. */
+export function tituloDe(p: Pieza, idioma: string): Articulo | null {
+  const con = [enIdioma(p, idioma), p.a, p.tr].filter((x): x is Articulo => x !== null && !sinTitulo(x.titulo));
+  return sinTitulo(p.a.titulo) && p.a.tipo !== 'noticia' ? null : con[0] ?? null;
+}
+
+/** How many articles an issue shows. */
+export const cuantas = (texto: NumeroTexto | null): number => piezas(legibles(texto)).length;
+
+/** The headlines that say what an issue holds, in the site's language: its longest news and lists, in page order. */
+export function titulares(texto: NumeroTexto | null, max = 3, idioma = 'es'): Articulo[] {
+  const size = (p: Pieza) => p.a.texto.reduce((n, x) => n + x.length, 0);
+  const named = piezas(legibles(texto)).flatMap((p) => {
+    const titulo = p.a.tipo === 'noticia' || p.a.tipo === 'lista' ? tituloDe(p, idioma) : null;
+    return titulo && titularLegible(titulo.titulo) ? [{ titulo, size: size(p) }] : [];
+  });
+  const top = new Set([...named].sort((a, b) => b.size - a.size).slice(0, max));
+  return named.filter((x) => top.has(x)).map((x) => x.titulo);
 }
 
 /** Whether an issue writes about an eisteddfod or the Gorsedd, by its headlines (a mark on its card). */
@@ -224,10 +259,12 @@ export function vecinos(coleccion: string, numero: string): { antes: Item | null
   return { antes: all[at - 1] ?? null, despues: at >= 0 ? all[at + 1] ?? null : null };
 }
 
-/** A press article that tells about an edition, with the issue it is in. */
+/** A press article that tells about an edition, in the site's language, with the issue it is in. */
 export interface EnPrensa {
   item: Item;
   a: Articulo;
+  /** The half whose headline it goes by; null when it is called by its kind. */
+  titulo: Articulo | null;
 }
 
 /**
@@ -235,18 +272,25 @@ export interface EnPrensa {
  * One the edition already shows as a card (`tarjetas`: a page moved to the press, lib/referencias.ts)
  * is left out. Pure: `enPrensa` feeds it the catalog.
  */
-export function articulosDeEdicion(numerosConTexto: { item: Item; texto: NumeroTexto | null }[], coleccion: string, year: number, tarjetas: Pick<Item, 'prensa'>[] = []): EnPrensa[] {
+export function articulosDeEdicion(numerosConTexto: { item: Item; texto: NumeroTexto | null }[], coleccion: string, year: number, tarjetas: Pick<Item, 'prensa'>[] = [], idioma = 'es'): EnPrensa[] {
   const enTarjeta = (i: Item, a: Articulo) =>
     tarjetas.some(({ prensa: p }) => p && p.coleccion === i.coleccion && p.numero === i.numero && (p.articulo ? p.articulo === a.n : p.pagina === a.p));
   return numerosConTexto
     .filter(({ item }) => isPublic(item))
-    .flatMap(({ item, texto }) => legibles(texto).filter((a) => a.ediciones.some((e) => e.coleccion === coleccion && e.year === year) && !enTarjeta(item, a)).map((a) => ({ item, a })))
-    .sort((x, y) => x.item.numero!.localeCompare(y.item.numero!) || x.a.n - y.a.n);
+    .flatMap(({ item, texto }) =>
+      piezas(legibles(texto))
+        .filter((p) => {
+          const mitades = p.tr ? [p.a, p.tr] : [p.a];
+          return mitades.some((a) => a.ediciones.some((e) => e.coleccion === coleccion && e.year === year)) && !mitades.some((a) => enTarjeta(item, a));
+        })
+        .map((p) => ({ item, p })))
+    .sort((x, y) => x.item.numero!.localeCompare(y.item.numero!) || x.p.a.n - y.p.a.n)
+    .map(({ item, p }) => ({ item, a: enIdioma(p, idioma), titulo: tituloDe(p, idioma) }));
 }
 
 /** The press articles about an edition, for its page and its .md twin. */
-export function enPrensa(coleccion: string, year: number, tarjetas: Pick<Item, 'prensa'>[] = []): EnPrensa[] {
-  return articulosDeEdicion(prensaAbierta().flatMap((c) => numeros(c.id).map((item) => ({ item, texto: textoDe(c.id, item.numero!) }))), coleccion, year, tarjetas);
+export function enPrensa(coleccion: string, year: number, tarjetas: Pick<Item, 'prensa'>[] = [], idioma = 'es'): EnPrensa[] {
+  return articulosDeEdicion(prensaAbierta().flatMap((c) => numeros(c.id).map((item) => ({ item, texto: textoDe(c.id, item.numero!) }))), coleccion, year, tarjetas, idioma);
 }
 
 /** The first words of an article, cut at a word, for a list. */

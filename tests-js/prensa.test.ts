@@ -2,7 +2,9 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { allItems, items, numeros, setItems } from '../src/lib/catalog';
 import { isDeep } from '../src/lib/pagina-unica';
 import { url } from '../src/lib/paths';
-import { anosDe, articulosDeEdicion, comienzo, conEisteddfod, diaDe, fechaCorta, fechaIso, fechaLarga, legibles, mesNombre, paginasPendientes, parDe, parseNumero, resumenClaves, sinMarcas, tramos, porMes, prensaAbierta, sinTitulo, titular, titulares, vecinos } from '../src/lib/prensa';
+import { anosDe, articulosDeEdicion, comienzo, conEisteddfod, cuantas, diaDe, enIdioma, iguales, piezas, tituloDe, fechaCorta, fechaIso, fechaLarga, legibles, mesNombre, paginasPendientes, parDe, parseNumero, resumenClaves, sinMarcas, tramos, porMes, prensaAbierta, sinTitulo, titular, titulares, vecinos } from '../src/lib/prensa';
+import { cuerpoHtml, titulosHtml } from '../src/lib/prensa-html';
+import { articulo } from '../src/lib/prensa-search-data';
 import { edicionesNombradas } from '../src/lib/prensa-ediciones';
 import type { Item } from '../src/lib/types';
 
@@ -56,6 +58,115 @@ describe('a piece shown twice', () => {
   it('pairs a translation with the original right after it, and nothing else', () => {
     const lista = [a(4, 'es', 'traducido'), a(3, 'cy', 'corregido'), a(2, 'es', 'traducido'), a(1, 'cy', 'corregido'), a(5, 'es', 'transcrito')];
     expect(lista.map((x) => parDe(lista, x)?.n)).toEqual([3, 4, 1, 2, undefined]);
+  });
+});
+
+// «A press article in two languages»: a pair, a notice in two languages at once, a pair whose paragraphs
+// do not go in step, and an article with no translation.
+const DOS = parseNumero(`---
+coleccion: y-drafod
+fecha: 1919-05-23
+numero: 1919-05-23
+titulo: Y Drafod
+---
+
+## La crecida del río {#a9}
+@ p=5 tipo=noticia estado=traducido lang=es traductor=Ann_Jones
+
+El río creció *mucho*.
+
+ELIAS OWEN 250
+
+## Llif yr afon {#a1}
+@ p=5 tipo=noticia estado=transcrito lang=cy ediciones=chubut/1919
+
+Cododd yr afon.
+
+Elias Owen, 250.
+
+## Compañía de Irrigación. {#a8}
+@ p=6 tipo=aviso estado=traducido lang=es
+
+Se convoca á los socios.
+
+En venta, una vaca.
+
+## COMPAÑÍA DE IRRIGACIÓN {#a2}
+@ p=6 tipo=aviso estado=transcrito lang=cy
+
+Se convoca á los socios.
+
+Ar werth, buwch.
+
+## La carta {#a7}
+@ p=7 tipo=noticia estado=traducido lang=es
+
+Señores: Escribo desde el valle.
+
+## [No title] {#a3}
+@ p=7 tipo=noticia estado=corregido lang=en
+
+Sirs,
+
+I write from the valley.
+
+## Sola {#a4}
+@ p=8 tipo=noticia estado=transcrito lang=es
+
+Una nota.
+`);
+
+describe('a press article in two languages', () => {
+  const [par, mixto, disparejo, sola] = piezas(DOS.articulos);
+
+  it('is one article, with the number of what was printed', () => {
+    expect(piezas(DOS.articulos).map((p) => [p.a.n, p.tr?.n ?? null])).toEqual([[1, 9], [2, 8], [3, 7], [4, null]]);
+    expect(cuantas(DOS)).toBe(4);
+    expect(cuantas(null)).toBe(0);
+  });
+
+  it('faces its paragraphs, each in its language, and prints once what is the same in both', () => {
+    expect(cuerpoHtml(par)).toBe('<div class="np-par"><p lang="es">El río creció <em>mucho</em>.</p><p lang="cy">Cododd yr afon.</p></div><p lang="es" class="np-uno">Elias Owen, 250.</p>');
+    // a notice with both languages in it: what was in Spanish is already there, only the rest has its translation
+    expect(cuerpoHtml(mixto)).toBe('<p lang="es" class="np-uno">Se convoca á los socios.</p><div class="np-par"><p lang="es">En venta, una vaca.</p><p lang="cy">Ar werth, buwch.</p></div>');
+    expect(cuerpoHtml(sola)).toBe('<p lang="es">Una nota.</p>');
+    expect([iguales('Elias Owen, 250.', 'ELIAS OWEN 250'), iguales('Elias Owen, 250.', 'ELIAS OWEN 205'), iguales('Gŵyl', 'Gwyl')]).toEqual([true, false, false]);
+  });
+
+  it('never pairs paragraphs that do not go in step: the two whole texts', () => {
+    expect(cuerpoHtml(disparejo)).toBe('<div class="np-par np-enteros"><div><p lang="es">Señores: Escribo desde el valle.</p></div><div><p lang="en">Sirs,</p><p lang="en">I write from the valley.</p></div></div>');
+  });
+
+  it('is headed in both languages; once when they are the same; news without a headline by its translation', () => {
+    expect(titulosHtml(par)).toBe('<span lang="es">La crecida del río</span><span lang="cy"> Llif yr afon</span>');
+    expect(titulosHtml(mixto)).toBe('<span lang="es">Compañía de Irrigación.</span>');
+    expect(titulosHtml(disparejo)).toBe('<span lang="es">La carta</span>');
+    expect(titulosHtml({ a: { ...mixto.a, titulo: 'Advertising' }, tr: mixto.tr })).toBe(''); // a notice is called by its kind
+    expect([tituloDe(par, 'es')?.n, tituloDe(par, 'cy')?.n, tituloDe(par, 'en')?.n]).toEqual([9, 1, 9]);
+    expect([enIdioma(par, 'cy').n, enIdioma(par, 'fr').n, enIdioma(sola, 'cy').n]).toEqual([1, 9, 4]);
+  });
+
+  it('a card and an edition name it once, in the language of the site', () => {
+    expect(titulares(DOS, 9).map((a) => a.titulo)).toEqual(['La crecida del río', 'La carta', 'Sola']);
+    expect(titulares(DOS, 9, 'cy').map((a) => a.titulo)).toEqual(['Llif yr afon', 'La carta', 'Sola']);
+    const ver = (idioma: string) => articulosDeEdicion([{ item: issue('1919-05-23'), texto: DOS }], 'chubut', 1919, [], idioma).map((x) => [x.a.n, x.titulo?.titulo]);
+    expect(ver('es')).toEqual([[9, 'La crecida del río']]);
+    expect(ver('cy')).toEqual([[1, 'Llif yr afon']]);
+    const tarjeta = [{ prensa: { coleccion: 'y-drafod', numero: '1919-05-23', pagina: 5, articulo: 9 } }];
+    expect(articulosDeEdicion([{ item: issue('1919-05-23'), texto: DOS }], 'chubut', 1919, tarjeta)).toEqual([]);
+  });
+
+  it('a search finds it once a paragraph, in the language that has the words, the site’s first', () => {
+    const arts = piezas(DOS.articulos).map(articulo);
+    expect(arts[0]).toEqual([1, 5, 'Llif yr afon', 'cy', ['Cododd yr afon.', ''], 0, ['es', 'La crecida del río', ['El río creció mucho.', 'ELIAS OWEN 250']]]);
+    expect(arts[2][4]).toEqual(['Sirs,', 'I write from the valley.']);
+    expect(arts[3]).toHaveLength(5);
+    const hallar = (q: string, idioma: string) => searchYear({ coleccion: 'y-drafod', year: 1919, numeros: [{ numero: '1919-05-23', arts }] }, q, 20, idioma).flatMap((r) => r.hits.map((h) => [h.n, h.lang, h.text]));
+    expect(hallar('río creció', 'cy')).toEqual([[1, 'es', 'El río creció mucho.']]);
+    expect(hallar('afon', 'es')).toEqual([[1, 'cy', 'Llif yr afon'], [1, 'cy', 'Cododd yr afon.']]);
+    expect(hallar('owen', 'cy')).toEqual([[1, 'es', 'ELIAS OWEN 250']]); // printed once, found once
+    expect(hallar('valle', 'es')).toEqual([[3, 'es', 'Señores: Escribo desde el valle.']]);
+    expect(hallar('valle', 'en')).toEqual([[3, 'en', 'I write from the valley.']]);
   });
 });
 

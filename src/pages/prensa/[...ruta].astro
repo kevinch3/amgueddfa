@@ -12,7 +12,7 @@ import { numeros, thumbUrl } from '../../lib/catalog';
 import type { Coleccion } from '../../lib/colecciones';
 import { DEFAULT_LOCALE, contentLang, intlLocales, locale, t } from '../../lib/i18n';
 import { rootUrl, url } from '../../lib/paths';
-import { anosDe, conEisteddfod, diaDe, fechaCorta, legibles, mesNombre, porMes, prensaAbierta, resumenClaves, textoDe, titular, titulares } from '../../lib/prensa';
+import { anosDe, conEisteddfod, cuantas, diaDe, fechaCorta, mesNombre, porMes, prensaAbierta, resumenClaves, textoDe, titular, titulares } from '../../lib/prensa';
 import { absUrl, breadcrumbJsonLd, ldGraph } from '../../lib/seo';
 
 export function getStaticPaths() {
@@ -56,7 +56,7 @@ const meses = col && year !== null ? porMes(col.id, year).map((m) => ({
   ...m,
   cards: m.numeros.map((item) => {
     const texto = textoDe(col.id, item.numero!);
-    return { item, dia: diaDe(item.numero!), fecha: fechaCorta(item.numero!, locales), n: legibles(texto).length, heads: titulares(texto), eisteddfod: conEisteddfod(texto), thumb: thumbUrl(item) };
+    return { item, dia: diaDe(item.numero!), fecha: fechaCorta(item.numero!, locales), n: cuantas(texto), heads: titulares(texto, 3, locale()), eisteddfod: conEisteddfod(texto), thumb: thumbUrl(item) };
   }),
 })) : [];
 const conMes = new Set(meses.map((m) => m.month));

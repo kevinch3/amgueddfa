@@ -43,6 +43,12 @@
   },
   {
     "coleccion": "chubut",
+    "year": 1887,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "chubut",
     "year": 1889,
     "status": "held",
     "note": null

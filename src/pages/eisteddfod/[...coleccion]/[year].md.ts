@@ -7,7 +7,7 @@ import { t } from '../../../lib/i18n';
 import { editionMarkdown, twinFuente } from '../../../lib/markdown';
 import { url } from '../../../lib/paths';
 import { itemHref } from '../../../lib/enlace';
-import { enPrensa, fechaIso, sinTitulo, titular } from '../../../lib/prensa';
+import { enPrensa, fechaIso, titular } from '../../../lib/prensa';
 import { absUrl } from '../../../lib/seo';
 import { fichaEdicion } from '../../../lib/anos';
 import { byTitle } from '../../../lib/site';
@@ -39,8 +39,8 @@ export const GET: APIRoute = ({ params }) => {
   const docs = editionItems(slug, year).filter((i) => isPublic(i)).sort(byTitle).map((i) => ({
     title: i.title, tipo: t(`categorias.${i.tipo}`), url: absUrl(itemHref(i)), transcribed: transcriptionDoc(i.id) !== null,
   }));
-  const prensa = enPrensa(slug, year, editionItems(slug, year)).map(({ item, a }) => ({
-    title: sinTitulo(a.titulo) ? t(`prensa.tipo.${a.tipo}`) : titular(a.titulo), diario: item.cabecera ?? t(`festivales.${item.coleccion}`), fecha: fechaIso(item.numero!),
+  const prensa = enPrensa(slug, year, editionItems(slug, year)).map(({ item, a, titulo }) => ({
+    title: titulo ? titular(titulo.titulo) : t(`prensa.tipo.${a.tipo}`), diario: item.cabecera ?? t(`festivales.${item.coleccion}`), fecha: fechaIso(item.numero!),
     url: absUrl(url(`${item.coleccion}/${item.numero}/#a${a.n}`, 'es')),
   }));
   const body = editionMarkdown({

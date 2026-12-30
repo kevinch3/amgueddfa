@@ -21,8 +21,9 @@ export function clamp(i: number, total: number): number {
 }
 
 // Optional on the anchor: data-lb-caption (title, source, rights) and data-lb-tr (the id of a
-// <template> with the document's transcription, shown beside the image).
-type Member = { anchor: HTMLAnchorElement; href: string; alt: string; caption: string; tr: string };
+// <template> with the document's transcription, shown beside the image), data-lb-ancho (it opens large:
+// "pagina" or "recorte", global.css).
+type Member = { anchor: HTMLAnchorElement; href: string; alt: string; caption: string; tr: string; ancho: string };
 
 const esc = (s: string) => (typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(s) : s.replace(/["\\]/g, '\\$&'));
 
@@ -33,7 +34,7 @@ function membersOf(group: string): Member[] {
     const href = a.href;
     const alt = a.dataset.lbAlt || a.querySelector('img')?.alt || '';
     const prev = seen.get(href);
-    if (!prev) seen.set(href, { anchor: a, href, alt, caption: a.dataset.lbCaption || '', tr: a.dataset.lbTr || '' });
+    if (!prev) seen.set(href, { anchor: a, href, alt, caption: a.dataset.lbCaption || '', tr: a.dataset.lbTr || '', ancho: a.dataset.lbAncho || '' });
     else if (!prev.alt && alt) prev.alt = alt;
   }
   return [...seen.values()];
@@ -132,8 +133,10 @@ function build(): Box {
   });
   dlg.addEventListener('close', () => {
     if (useHash) history.replaceState(history.state, '', location.pathname + location.search);
-    const back = members[cur]?.anchor;
-    if (back?.isConnected) {
+    // Back to the link it was opened from, or, after turning pages, to one of the page it ended on that can be seen.
+    const suyos = [...document.querySelectorAll<HTMLAnchorElement>('a[data-lb]')].filter((a) => a.href === members[cur]?.href && a.getClientRects().length > 0);
+    const back = suyos.find((a) => a === opener) ?? suyos[0];
+    if (back) {
       back.scrollIntoView({ block: 'nearest' });
       back.focus();
     } else opener?.focus();
@@ -165,7 +168,9 @@ function show(i: number): void {
   cur = clamp(i, members.length);
   const m = members[cur];
   const total = members.length;
-  setZoom(false);
+  box.stage.dataset.ancho = m.ancho;
+  if (!m.ancho) delete box.stage.dataset.ancho;
+  setZoom(Boolean(m.ancho));
   box.big.src = m.href;
   box.big.alt = m.alt;
   box.cap.textContent = m.caption;

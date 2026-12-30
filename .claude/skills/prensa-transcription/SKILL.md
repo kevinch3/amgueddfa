@@ -49,6 +49,8 @@ Design: `docs/superpowers/specs/2026-12-09-prensa-y-mundo-design.md`. Pilot and 
 - **After a batch, link what belongs elsewhere in the museum** (maintainer, 2026-12-22): an article about an Eisteddfod to its
   edition with `python3 -m scripts.prensa.enlazar <title> <issue> <article> <festival>/<year>`; facts for the database are
   shown to the maintainer first (skill `app-data-update`).
+- **Translations of an issue already read** go in with `python3 -m scripts.prensa.traducciones` (docs/reglas.md, «A press
+  article in two languages»): one paragraph per paragraph, never by hand, and never touching the original.
 - **Golfo Nuevo** (1914-1915) is read and corrected the same way, from `../.prensa/Golfo_Nuevo`.
 - **A paper whose pages we do not hold** (Y Drych, in «Recortes»): file each article as `numero.json` and
   `original.txt` (the machine reading) in `../.prensa/Recortes/<YYYY>/<fecha>_<diario>/` and run

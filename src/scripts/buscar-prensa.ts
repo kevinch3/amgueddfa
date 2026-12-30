@@ -5,7 +5,7 @@
  * time, oldest first, and results grow as they do.
  * Data: /prensa/datos/texto/ (lib/prensa-search-data.ts). Matching: lib/prensa-search.ts.
  */
-import { contentLang, intlLocales, t } from '../lib/i18n';
+import { contentLang, intlLocales, locale, t } from '../lib/i18n';
 import { url } from '../lib/paths';
 import { fechaLarga } from '../lib/fechas-prensa';
 import { searchYear, yearKey, type NumeroHits, type Passage, type SearchYear, type SearchYearEntry } from '../lib/prensa-search';
@@ -143,7 +143,7 @@ function setup(root: HTMLElement): void {
     let issues = 0;
     for (const e of wanted) {
       const data = loaded.get(yearKey(e.coleccion, e.year));
-      const found = data ? searchYear(data, q) : [];
+      const found = data ? searchYear(data, q, undefined, locale()) : [];
       if (!found.length) continue;
       issues += found.length;
       passages += found.reduce((n, r) => n + r.total, 0);

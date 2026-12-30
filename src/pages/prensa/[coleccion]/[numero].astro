@@ -2,6 +2,7 @@
 // One issue of a press collection: its page images beside the text of every article.
 // A deep page, built once in Spanish (docs/reglas.md, rule 4): labels are swapped in the browser,
 // and everything printed (headlines, text) carries its own `lang`, which the swap leaves alone.
+// An article and its translation are one, always in both languages: the CSS puts the site's first.
 import Base from '../../../layouts/Base.astro';
 import ListenBar from '../../../components/ListenBar.astro';
 import ListenButton from '../../../components/ListenButton.astro';
@@ -13,7 +14,8 @@ import { derechosDe } from '../../../lib/derechos';
 import { contentLang, intlLocales, t } from '../../../lib/i18n';
 import { hojaDeIconos } from '../../../lib/iconos';
 import { rootUrl, url } from '../../../lib/paths';
-import { diaDe, fechaIso, fechaLarga, legibles, resumenClaves, tramos, paginasPendientes, parDe, prensaAbierta, recortesDe, sinTitulo, textoDe, titular, vecinos, type Articulo } from '../../../lib/prensa';
+import { diaDe, fechaIso, fechaLarga, legibles, resumenClaves, paginasPendientes, piezas, prensaAbierta, recortesDe, textoDe, vecinos, type Articulo, type Pieza } from '../../../lib/prensa';
+import { cuerpoHtml, titulosHtml } from '../../../lib/prensa-html';
 import { absUrl, breadcrumbJsonLd, ldGraph, rightsText } from '../../../lib/seo';
 import { esIdiomaTts } from '../../../lib/tts-voces';
 import { isPublic } from '../../../lib/visibilidad';
@@ -33,7 +35,7 @@ const dia = diaDe(numero);
 const fecha = item.fecha.inferred ? t('prensa.hacia', { fecha: fechaLarga(numero, intlLocales()) }) : fechaLarga(numero, intlLocales());
 const texto = isPublic(item) ? textoDe(col.id, numero) : null;
 // Only the reading from the page image is printed; pages still waiting for it are read in their images.
-const articulos = legibles(texto);
+const articulos = piezas(legibles(texto));
 const pendientes = paginasPendientes(texto);
 const pages = pageUrls(item);
 // A clipping (an entry with its own paper) shows pieces of a page: they are called images, not pages.
@@ -50,11 +52,18 @@ const serie = serieDe(personas(), col.id, numero).map((s) => ({
   }] : [])),
 }));
 // An article the source left unnamed is called by its kind, in the page's language.
-const sin = (a: Articulo) => sinTitulo(a.titulo);
-const nombreDe = (a: Articulo) => (sin(a) ? (a.tipo === 'noticia' ? t('prensa.sin_titulo') : t(`prensa.tipo.${a.tipo}`)) : titular(a.titulo));
-const puedeEscucharse = (a: Articulo) => a.tipo !== 'aviso' && esIdiomaTts(a.lang);
-const hayTts = isPublic(item) && articulos.some(puedeEscucharse);
-const par = (a: Articulo) => { const o = parDe(articulos, a); return o && puedeEscucharse(o) ? `a${o.n}` : undefined; };
+const porTipo = ({ a }: Pieza) => (a.tipo === 'noticia' ? t('prensa.sin_titulo') : t(`prensa.tipo.${a.tipo}`));
+// Two languages to lay out: the class names the printed one, for the CSS that puts the site's language first.
+const clase = ({ a, tr }: Pieza) => (tr ? `np-dos np-de-${a.lang}` : undefined);
+// The state goes on in a line, after the page number: «Página 5 · traducción automática, en revisión».
+const minuscula = (s: string) => s.charAt(0).toLocaleLowerCase() + s.slice(1);
+const estado = (x: Articulo) => (x.traductor ? t('prensa.traducido_por', { nombre: x.traductor }) : t(`prensa.estado.${x.estado}`));
+const seOyen = ({ a, tr }: Pieza) => (a.tipo === 'aviso' ? [] : [tr?.lang, a.lang].filter((l) => esIdiomaTts(l)));
+const hayTts = isPublic(item) && articulos.some((p) => seOyen(p).length > 0);
+const ediciones = ({ a, tr }: Pieza) => [...new Set([a, tr].flatMap((x) => x?.ediciones.map((e) => `${e.coleccion}/${e.year}`) ?? []))].map((e) => e.split('/'));
+const documentos = ({ a, tr }: Pieza) => [...new Set([a, tr].flatMap((x) => recortesDe(x?.fuente ?? null)))];
+// The images opened large, over the page (scripts/lightbox.ts): a whole page wider than a phone, a clipping as wide as the screen.
+const ancho = item.cabecera ? 'recorte' : 'pagina';
 const titulo = `${cabecera}, ${fecha}`;
 const resumen = resumenClaves(item.pages, articulos.length, Boolean(item.cabecera)).map((r) => t(r.key, r.vars)).join(' · ');
 const here = url(`${col.id}/${numero}/`);
@@ -102,23 +111,22 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
     </p>
   </header>
 
-  <div class:list={["np", item.cabecera && "np-de-recorte"]}>
+  <div class="np-marco">
+  <div class:list={['np', pages.length > 0 && 'np-con-visor', articulos.some((p) => p.tr) && 'np-bilingue']}>
     {pages.length > 0 && (
-      <div class="np-visor">
-        <div class="np-paginas" id="np-paginas" tabindex="0" role="group" aria-label={t(`prensa.${rotulo}_de`, { n: 1, total: pages.length })}>
-          {pages.map((src, k) => (
-            <figure id={`p${k + 1}`}>
-              <a href={src} aria-label={t(item.cabecera ? 'prensa.abrir_recorte' : 'prensa.abrir_imagen')}><img src={src} alt={t(`prensa.${rotulo}_alt`, { titulo: cabecera, n: k + 1 })} loading={k === 0 ? 'eager' : 'lazy'} decoding="async" width={item.page_size?.[0]} height={k === 0 || !item.cabecera ? item.page_size?.[1] : undefined} /></a>
-              <figcaption class="small muted">{t(`prensa.${rotulo}_de`, { n: k + 1, total: pages.length })}</figcaption>
-            </figure>
-          ))}
-        </div>
-        {pages.length > 1 && (
-          <p class="np-botones">
-            <button type="button" class="btn" data-np="-1">← {t('prensa.anterior')}</button>
-            <button type="button" class="btn" data-np="1">{t('prensa.siguiente')} →</button>
-          </p>
-        )}
+      <a class="np-abrir" href={pages[0]} data-lb="np" data-lb-ancho={ancho}>
+        <img src={thumbUrl(item)!} alt="" width="64" height="64" loading="lazy" decoding="async" />
+        <span>{t(item.cabecera ? 'prensa.abrir_recorte' : 'prensa.ver_paginas')}</span>
+      </a>
+    )}
+    {pages.length > 0 && (
+      <div class="np-paginas" id="np-paginas" tabindex="0" role="group" aria-label={t(`prensa.${rotulo}_de`, { n: 1, total: pages.length })}>
+        {pages.map((src, k) => (
+          <figure id={`p${k + 1}`}>
+            <a href={src} data-lb="np" data-lb-ancho={ancho} aria-label={t(item.cabecera ? 'prensa.abrir_recorte' : 'prensa.abrir_imagen')}><img src={src} alt={t(`prensa.${rotulo}_alt`, { titulo: cabecera, n: k + 1 })} loading={k === 0 ? 'eager' : 'lazy'} decoding="async" width={item.page_size?.[0]} height={k === 0 || !item.cabecera ? item.page_size?.[1] : undefined} /></a>
+            <figcaption class="small muted">{t(`prensa.${rotulo}_de`, { n: k + 1, total: pages.length })}</figcaption>
+          </figure>
+        ))}
       </div>
     )}
     <div class="np-texto">
@@ -129,32 +137,38 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
           {serie.map((s) => <p class="np-serie"><a href={s.href}>{s.rotulo}</a></p>)}
           <h2 id="indice">{t('prensa.en_este_numero')}</h2>
           <ol class="np-indice">
-            {articulos.filter((a) => a.tipo !== 'aviso').map((a) => (
-              <li><a href={`#a${a.n}`} lang={sin(a) ? undefined : lang(a.lang)}>{nombreDe(a)}</a>{item.pages > 1 && <> <span class="small muted">{t(`prensa.${rotulo}`, { n: a.p })}</span></>}</li>
+            {articulos.filter((p) => p.a.tipo !== 'aviso').map((p) => (
+              <li class={clase(p)}><a href={`#a${p.a.n}`}>{titulosHtml(p) ? <Fragment set:html={titulosHtml(p)} /> : porTipo(p)}</a>{item.pages > 1 && <> <span class="small muted">{t(`prensa.${rotulo}`, { n: p.a.p })}</span></>}</li>
             ))}
             {pendientes.map((p) => (
-              <li>{pages.length > 0 ? <a href={`#p${p}`}>{t('prensa.pagina_pendiente', { n: p })}</a> : t('prensa.pagina_pendiente', { n: p })}</li>
+              <li>{pages[p - 1] ? <a href={pages[p - 1]} data-lb="np">{t('prensa.pagina_pendiente', { n: p })}</a> : t('prensa.pagina_pendiente', { n: p })}</li>
             ))}
           </ol>
-          {articulos.map((a) => (
-            <article id={`a${a.n}`} class={`np-articulo np-${a.tipo}`}>
-              <h3 id={`a${a.n}-titulo`} lang={sin(a) ? undefined : lang(a.lang)}>{nombreDe(a)}</h3>
-              <p class="np-meta small">
-                <span class="badge">{t(`prensa.tipo.${a.tipo}`)}</span>
-                {pages.length > 0 ? <a class="badge" href={`#p${a.p}`}>{t(`prensa.${rotulo}`, { n: a.p })}</a> : item.pages > 0 && <span class="badge">{t(`prensa.${rotulo}`, { n: a.p })}</span>}
-                <span class={`badge np-estado-${a.estado}`}>{a.traductor ? t('prensa.traducido_por', { nombre: a.traductor }) : t(`prensa.estado.${a.estado}`)}</span>
-                {puedeEscucharse(a) && <ListenButton target={`a${a.n}`} lang={a.lang} heading={`a${a.n}-titulo`} par={par(a)} iconoComun />}
-                <Fragment set:html={copiarEnlaceHtml({ id: `a${a.n}`, heading: `a${a.n}-titulo`, iconoComun: true })} />
-                {a.ediciones.map((e) => <a href={url(`${e.coleccion}/${e.year}/`)}>{t(`festivales.${e.coleccion}`)} {e.year}</a>)}
-                {recortesDe(a.fuente).map((d) => <a href={url(`item/${d.id}/`)}>{t('prensa.recorte', { edicion: `${t(`festivales.${d.coleccion}`)}${d.fecha.year ? ` ${d.fecha.year}` : ''}` })}</a>)}
-              </p>
-              {a.texto.map((p) => <p lang={lang(a.lang)}>{tramos(p).map((r) => (r.em ? <em>{r.texto}</em> : r.texto))}</p>)}
-              <p class="small np-pie">
-                {a.fuente && <a href={a.fuente}>{t('prensa.fuente_ver')}</a>}
-                <a href={`${url('contacto/')}?pagina=${encodeURIComponent(`${url(`${col.id}/${numero}/`, 'es')}#a${a.n}`)}`}>{t('prensa.error')}</a>
-              </p>
-            </article>
-          ))}
+          {articulos.map((p) => {
+            const { a, tr } = p;
+            const id = `a${a.n}`;
+            const titulos = titulosHtml(p);
+            return (
+              <article id={id} class:list={['np-articulo', `np-${a.tipo}`, clase(p)]} data-pag={a.p}>
+                {tr && <span id={`a${tr.n}`} class="np-ancla"></span>}
+                <h3 id={`${id}-titulo`}>{titulos ? <Fragment set:html={titulos} /> : porTipo(p)}</h3>
+                <p class="np-meta"><span>
+                  {pages[a.p - 1] ? <><a href={pages[a.p - 1]} data-lb="np">{t(`prensa.${rotulo}`, { n: a.p })}</a> · </> : item.pages > 0 && <>{t(`prensa.${rotulo}`, { n: a.p })} · </>}
+                  <span class={`np-estado-${(tr ?? a).estado}`}>{item.pages > 0 ? minuscula(estado(tr ?? a)) : estado(tr ?? a)}</span>
+                  {ediciones(p).map(([c, y]) => <> · <a href={url(`${c}/${y}/`)}>{t(`festivales.${c}`)} {y}</a></>)}
+                  {documentos(p).map((d) => <> · <a href={url(`item/${d.id}/`)}>{t('prensa.recorte', { edicion: `${t(`festivales.${d.coleccion}`)}${d.fecha.year ? ` ${d.fecha.year}` : ''}` })}</a></>)}</span>
+                  {seOyen(p).length > 0 && <ListenButton target={id} lang={seOyen(p)} heading={`${id}-titulo`} iconoComun />}
+                  <Fragment set:html={copiarEnlaceHtml({ id, heading: `${id}-titulo`, icon: true, iconoComun: true })} />
+                </p>
+                <Fragment set:html={cuerpoHtml(p)} />
+                <p class="np-pie">
+                  {tr && <span>{estado(a)}</span>}
+                  {a.fuente && <a href={a.fuente}>{t('prensa.fuente_ver')}</a>}
+                  <a href={`${url('contacto/')}?pagina=${encodeURIComponent(`${url(`${col.id}/${numero}/`, 'es')}#${id}`)}`}>{t('prensa.error')}</a>
+                </p>
+              </article>
+            );
+          })}
           {serie.map((s) => s.pasos.length > 0 && (
             <nav class="np-pasos" aria-label={s.rotulo}>
               {s.pasos.map((p) => <a class={`np-${p.lado}`} href={p.href} rel={p.lado === 'antes' ? 'prev' : 'next'}><span>{p.rotulo}</span><strong>{p.dia}</strong></a>)}
@@ -164,62 +178,91 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
       )}
     </div>
   </div>
+  </div>
   {articulos.length > 0 && <Fragment set:html={hojaDeIconos()} />}
-  <script>import '../../../scripts/copiar-enlace.ts';</script>
+  <script>
+    import '../../../scripts/copiar-enlace.ts';
+    import '../../../scripts/prensa-numero.ts';
+  </script>
   {hayTts && <ListenBar />}
   {hayTts && <script>import '../../../scripts/tts-ui.ts';</script>}
 </Base>
 
-<script is:inline>
-  // Previous / next page of the scan: scroll the viewer by one page.
-  (function () {
-    var box = document.getElementById('np-paginas');
-    if (!box) return;
-    document.querySelectorAll('[data-np]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var figs = Array.prototype.slice.call(box.querySelectorAll('figure'));
-        var at = 0;
-        figs.forEach(function (f, i) { if (f.offsetTop - box.offsetTop <= box.scrollTop + 8) at = i; });
-        var to = figs[Math.max(0, Math.min(figs.length - 1, at + Number(b.getAttribute('data-np'))))];
-        box.scrollTo({ top: to.offsetTop - box.offsetTop, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-      });
-    });
-  })();
-</script>
-
 <style is:global>
-  /* Global, so that not every paragraph carries Astro's scoping mark: only this page has these classes (np-)
-     outside styles/global.css. */
+  /* Global, so that not every paragraph carries Astro's scoping mark: only this page has these classes (np-).
+     The layout asks how wide its own box is (container queries): the rem there is the reader's text size,
+     so large text goes back to one column. A browser without them gets the phone's layout, whole. */
   .np-fecha { color: var(--highlight); }
   .np-vecinos { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin: 0; }
-  .np { display: flex; flex-wrap: wrap; gap: 2rem; align-items: flex-start; }
-  .np-visor { flex: 1 1 22rem; min-width: 0; max-width: 34rem; position: sticky; top: 0.75rem; }
-  .np-paginas { max-height: calc(100vh - 6.5rem - var(--tts-alto, 0px)); overflow-y: auto; border: 1px solid var(--rule); background: var(--paper-hi); scroll-snap-type: y proximity; }
-  /* A column strip is many screens tall: on a phone, where it comes before the text, it takes half of one. */
-  @media (max-width: 48rem) { .np-de-recorte .np-paginas { max-height: 50vh; } }
-  .np-paginas figure { margin: 0; padding: 0 0 0.25rem; scroll-snap-align: start; border-bottom: 1px solid var(--rule); }
+  .np-marco { container: np / inline-size; }
+
+  /* The way to the scan where it does not fit beside the text. */
+  .np-abrir { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; margin: 0 0 1.25rem; padding: 0.4rem 1rem 0.4rem 0.4rem; border: 1px solid var(--edge); border-radius: 4px; background: var(--paper-hi); font: 600 1rem/1.3 var(--sans); }
+  .np-abrir img { width: 4rem; height: 4rem; object-fit: cover; object-position: top; }
+  .np-paginas { display: none; }
+  @container np (min-width: 45rem) {
+    .np-con-visor { display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); gap: 2rem; align-items: start; }
+    .np-con-visor.np-bilingue { grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); }
+    .np-abrir { display: none; }
+    .np-paginas { display: block; position: sticky; top: 1rem; max-height: calc(100vh - 2rem - var(--tts-alto, 0px)); overflow-y: auto; border: 1px solid var(--rule); background: var(--paper-hi); }
+  }
+  .np-paginas figure { margin: 0; padding: 0 0 0.25rem; border-bottom: 1px solid var(--rule); }
+  .np-paginas a { cursor: zoom-in; }
   .np-paginas img { width: 100%; }
   .np-paginas figcaption { text-align: center; padding: 0.25rem; }
-  .np-botones { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; margin: 0.6rem 0 0; }
-  .np-texto { flex: 999 1 24rem; min-width: 0; max-width: var(--measure); }
+
+  .np-texto { min-width: 0; container: np-texto / inline-size; }
   .np-serie { margin: 0 0 1rem; border-left: 4px solid var(--highlight); padding-left: 0.8rem; }
   .np-serie a { display: inline-flex; align-items: center; min-height: 2.75rem; font: 600 1.05rem/1.3 var(--sans); }
-  .np-pasos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 0.75rem; margin: 1.25rem 0 0; font: 1rem/1.35 var(--sans); }
+  .np-pasos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 0.75rem; margin: 1.25rem 0 0; font: 1rem/1.35 var(--sans); max-width: var(--measure); }
   .np-pasos a { display: block; min-height: 2.75rem; padding: 0.75rem 0.9rem; border: 1px solid var(--edge); border-radius: 4px; background: var(--paper-hi); text-decoration: none; }
   .np-pasos a:hover strong { text-decoration: underline; }
   .np-pasos span { display: block; color: var(--ink-soft); }
   .np-despues { text-align: right; }
-  .np-indice { margin: 0 0 1rem; padding-left: 1.4rem; line-height: 1.5; }
-  .np-articulo { border-top: 1px solid var(--rule); padding: 1.3rem 0 0.4rem; scroll-margin-top: 1rem; }
-  .np-articulo h3 { font-size: 1.4rem; margin-bottom: 0.4rem; }
-  .np-meta { display: flex; flex-wrap: wrap; gap: 0.4rem 0.5rem; align-items: center; margin-bottom: 0.8rem; }
-  .np-meta .badge { white-space: normal; } /* large text on a phone: the badge wraps, the page does not scroll sideways */
-  .np-estado-transcrito, .np-estado-revisado { border-color: var(--green); color: var(--green); }
-  .np-pie { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
-  .np-aviso h3 { font-size: 1.1rem; }
-  @media (max-width: 47.99rem) {
-    .np-visor { position: static; max-width: none; }
-    .np-paginas { max-height: 70vh; }
+  .np-indice { margin: 0 0 1rem; padding-left: 1.9rem; line-height: 1.5; }
+  .np-indice a { display: inline-block; padding: 0.55rem 0; }
+  .np-articulo { position: relative; border-top: 1px solid var(--rule); padding: 1.3rem 0 0.4rem; }
+  .np-ancla { position: absolute; top: 0; }
+  .np-articulo h3 { font-size: 1.4rem; margin-bottom: 0.3rem; }
+  .np-aviso h3 { font-size: 1.15rem; }
+  .np-meta, .np-pie { font: 1rem/1.45 var(--sans); color: var(--ink-soft); }
+  .np-meta { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1rem; margin: 0 0 0.6rem; }
+  .np-meta > span::first-letter, .np-meta a:first-child::first-letter { text-transform: uppercase; }
+  .np-meta a, .np-pie > a { display: inline-block; padding: 0.7rem 0; }
+  .np-meta .btn-link { font: inherit; min-width: 44px; padding-left: 0; }
+  .np-meta .solo-icono { justify-content: flex-start; }
+  .np-pie { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; }
+  .np-articulo > p, .np-articulo h3 > :only-child { max-width: var(--measure); }
+  .np-articulo p[lang] { white-space: pre-line; } /* a poem's or a list's lines, where a clipping keeps them (Recortes) */
+
+  /* Two languages, the translation first in the HTML. The site's language goes first; the other one, quieter, has a
+     rule at its left while it stands under it, and none beside it. */
+  .np-articulo { --raya: 3px; --aire: 0.8rem; --cuerpo: 0.95em; }
+  .np-dos h3, .np-par { display: grid; gap: 0.35em 2rem; }
+  .np-par { margin: 0 0 1em; }
+  .np-par.np-enteros { row-gap: 1.5rem; }
+  .np-par > p, .np-enteros p:last-child { margin: 0; }
+  .np-par > .tts-actual { margin: 0; padding-left: 0; border-radius: 0; box-shadow: -0.4rem 0 0 color-mix(in srgb, var(--highlight) 8%, var(--paper)), calc(-0.4rem - 3px) 0 0 var(--highlight); }
+  html[lang|='cy'] .np-de-cy :is(h3, .np-par) > :last-child, html[lang|='en'] .np-de-en :is(h3, .np-par) > :last-child { order: -1; }
+  html:not([lang|='cy']) .np-de-cy .np-par > :last-child:not(:first-child),
+  html:not([lang|='en']) .np-de-en .np-par > :last-child:not(:first-child),
+  html[lang|='cy'] .np-de-cy .np-par > :first-child:not(:last-child),
+  html[lang|='en'] .np-de-en .np-par > :first-child:not(:last-child) { color: var(--ink-soft); font-size: var(--cuerpo); border-left: var(--raya) solid var(--valance); padding-left: var(--aire); }
+  html:not([lang|='cy']) .np-de-cy h3 > :last-child:not(:first-child),
+  html:not([lang|='en']) .np-de-en h3 > :last-child:not(:first-child),
+  html[lang|='cy'] .np-de-cy h3 > :first-child:not(:last-child),
+  html[lang|='en'] .np-de-en h3 > :first-child:not(:last-child) { color: var(--ink-soft); font-weight: 400; font-size: 0.85em; }
+  html:not([lang|='cy']) .np-indice .np-de-cy a > :last-child:not(:first-child),
+  html:not([lang|='en']) .np-indice .np-de-en a > :last-child:not(:first-child),
+  html[lang|='cy'] .np-indice .np-de-cy a > :first-child:not(:last-child),
+  html[lang|='en'] .np-indice .np-de-en a > :first-child:not(:last-child) { display: none; }
+  /* 38rem: what a 64rem window leaves beside the scan, with its scroll bar. */
+  @container np-texto (min-width: 38rem) {
+    .np-articulo { --raya: 0px; --aire: 0; --cuerpo: 1em; }
+    .np-dos h3, .np-par { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  @media print { .np-visor { display: none; } }
+  /* Room for the scan and both columns: the whole page is as wide as they need. */
+  html:has(.np-bilingue) { --wide: 76rem; }
+
+  @media print { .np-paginas, .np-abrir { display: none; } }
 </style>

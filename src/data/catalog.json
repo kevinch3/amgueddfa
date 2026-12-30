@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T08:38:34+00:00",
+ "generated": "2026-12-30T11:57:47+00:00",
  "items": [
   {
    "id": "84b01d326cbc",
@@ -73105,6 +73105,45 @@
    "text_excerpt": null,
    "table": null,
    "numero": "1866-06-20",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
+   "id": "7f76717ed3ba",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1866,
+    "inferred": false,
+    "undated": false,
+    "month": 6,
+    "day": 30
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1866-06-30",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1866/1866-06-30_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4263628/4263633/29/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 5 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Trae cuatro cartas de Richard Hughes, de Caernarfon, que vino en el Mimosa: a su padre, a sus compañeros de la escuela dominical, a un amigo y a su coro. En dos cuenta la Navidad de 1865 en la colonia. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1866) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "7f76717ed3ba/thumb.webp",
+   "page_paths": [
+    "7f76717ed3ba/p01.webp"
+   ],
+   "page_size": [
+    520,
+    2824
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1866-06-30",
    "cabecera": "Baner ac Amserau Cymru"
   },
   {

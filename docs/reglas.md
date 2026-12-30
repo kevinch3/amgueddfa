@@ -45,9 +45,9 @@ Decisions without a test, and what may be done without asking: `docs/decisiones.
    Mark archive and community text with `lang={contentLang()}` so it is never
    swapped. A new deep page type is added to `DEEP_PREFIXES` in
    `src/lib/pagina-unica.ts`.
-   An address in a language the site no longer has (`/fr/…`, `?l=fr`; `RETIRED_LANGS` there) leads to
+   An address in a language the site no longer has (`/fr/…`; `RETIRED_LANGS` there) leads to
    the same page in Spanish: a forwarding page for each browse page (`scripts/redirect_stubs.mjs`), the
-   404 page for the rest. Never use one of those codes for a collection or a page.
+   404 page for the rest. An old `?l=fr`, or one of them kept in the browser, counts as no language chosen. Never use one of those codes for a collection or a page.
    Test: the build itself (`scripts/paginas_unicas.mjs`), `tests-js/pagina-unica.test.ts`,
    `tests-js/no-encontrada.test.ts`, `tests-js/redirect-stubs.test.ts`,
    `tests-js/build.test.ts`.

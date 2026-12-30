@@ -40,6 +40,11 @@ const spanish = flat(messages as Tree);
 afterEach(() => setLocale(DEFAULT_LOCALE));
 
 describe('i18n', () => {
+  it('there is one file per language, and none for a language the site no longer has (#537)', () => {
+    const files = readdirSync(join(__dirname, '..', 'src', 'i18n')).filter((n) => n.endsWith('.json')).sort();
+    expect(files).toEqual(LOCALES.map((l) => `${LOCALE_INFO[l].tag}.json`).sort());
+  });
+
   it("every t('…') key used under src exists in es-AR.json", () => {
     const re = /\bt\(['"]([\w.]+)['"]/g;
     const missing: string[] = [];

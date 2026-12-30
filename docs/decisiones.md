@@ -31,7 +31,7 @@ the private map outside this repository. Data rules with tests live in `docs/reg
 
 | Date | Decision | Scope | Source |
 |---|---|---|---|
-| 2026-12-30 | The site is in four languages: Spanish, Welsh, English and simplified Chinese. Italian, French and Swedish are gone; their addresses (`/fr/…`, `?l=fr`) and whoever had chosen one of them go to the same page in Spanish. Archive content in those languages stays as it is | i18n | maintainer, #537, `docs/reglas.md` rules 4 and 6 |
+| 2026-12-30 | The site is in four languages: Spanish, Welsh, English and simplified Chinese. Italian, French and Swedish are gone; their addresses (`/fr/…`) and whoever had chosen one of them go to the same page in Spanish. Archive content in those languages stays as it is | i18n | maintainer, #537, `docs/reglas.md` rules 4 and 6 |
 | 2026-12-29 | «Escuchar» reads Spanish with a voice installed on the device (no download; the 114 MB Spanish model is retired) and Welsh with the Bangor voice. A voice that works without internet is preferred. Audio made beforehand is not planned | site | #508, `docs/tts-navegador.md` |
 | 2026-12-29 | A voice that uses the internet is never used silently: only when no good one is installed, after the bar names the company that gets the text and the person accepts. The answer is a reading setting, kept in the browser | privacy | #508 |
 | 2026-12-29 | Pages meant to be read have «Escuchar toda la página» by the title and in the «Aa» menu: articles, `/plebiscito-1902/`, press issues and letters, ship pages. A translated piece is read once, in the visitor's language; index pages have no button | site | #508 |

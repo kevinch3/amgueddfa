@@ -1,13 +1,43 @@
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { isDeep, localizeHref, translateText, withLang, decodeEntities } from '../src/lib/pagina-unica';
+import { DEFAULT_LOCALE, LOCALES, LOCALE_INFO } from '../src/lib/i18n';
+import { IDIOMA_KEY, LANG_PARAM, RETIRED_LANGS, isDeep, localizeHref, translateText, withLang, decodeEntities } from '../src/lib/pagina-unica';
 import { alternates, url } from '../src/lib/paths';
 import { translateHtml, translatedCopies } from '../scripts/paginas_unicas.mjs';
 
 const LANGS = ['cy', 'en', 'zh'];
+
+// The head script of a deep page (src/layouts/Base.astro) that picks the visitor's language, run as the browser runs it.
+describe('the language a deep page opens in', () => {
+  const base = readFileSync(join(__dirname, '..', 'src', 'layouts', 'Base.astro'), 'utf8');
+  const script = base.match(/<script is:inline define:vars=\{\{ key: IDIOMA_KEY, param: LANG_PARAM, tags, def: DEFAULT_LOCALE \}\}>([\s\S]*?)<\/script>/)!;
+  const tags = Object.fromEntries(LOCALES.map((l) => [l, LOCALE_INFO[l].tag]));
+  function open(search: string, kept: string | null) {
+    const html = { lang: 'es-AR', setAttribute: () => {}, classList: { add: () => {}, remove: () => {} } };
+    const store = { getItem: () => kept, setItem: (_: string, v: string) => { kept = v; } };
+    new Function('location', 'localStorage', 'document', 'setTimeout', 'key', 'param', 'tags', 'def', script[1])(
+      { search }, store, { documentElement: html }, () => {}, IDIOMA_KEY, LANG_PARAM, tags, DEFAULT_LOCALE);
+    return { lang: html.lang, kept };
+  }
+
+  it('is the one asked for, else the last one read, else Spanish', () => {
+    expect(open('?l=cy', 'en')).toEqual({ lang: 'cy-AR', kept: 'cy' });
+    expect(open('', 'en')).toEqual({ lang: 'en-GB', kept: 'en' });
+    expect(open('', null)).toEqual({ lang: 'es-AR', kept: null });
+  });
+
+  it('is never one the site no longer has: asked for or kept, it counts as none (#537)', () => {
+    for (const l of RETIRED_LANGS) {
+      expect(open(`?l=${l}`, null), l).toEqual({ lang: 'es-AR', kept: null });
+      expect(open('', l).lang, l).toBe('es-AR');
+      expect(open(`?l=${l}`, l).lang, l).toBe('es-AR');
+      expect(open(`?l=${l}`, 'cy'), l).toEqual({ lang: 'cy-AR', kept: 'cy' });
+    }
+  });
+});
 
 // docs/reglas.md, rule 4: a deep page is built once, at its Spanish address.
 describe('deep pages built once', () => {

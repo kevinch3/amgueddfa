@@ -256,7 +256,8 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
   html:not([lang|='en']) .np-indice .np-de-en a > :last-child:not(:first-child),
   html[lang|='cy'] .np-indice .np-de-cy a > :first-child:not(:last-child),
   html[lang|='en'] .np-indice .np-de-en a > :first-child:not(:last-child) { display: none; }
-  @container np-texto (min-width: 40rem) {
+  /* 38rem: what a 64rem window leaves beside the scan, with its scroll bar. */
+  @container np-texto (min-width: 38rem) {
     .np-articulo { --raya: 0px; --aire: 0; --cuerpo: 1em; }
     .np-dos h3, .np-par { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }

@@ -139,7 +139,8 @@ describe('a press article in two languages', () => {
 
   it('is headed in both languages; once when they are the same; news without a headline by its translation', () => {
     expect(titulosHtml(par)).toBe('<span lang="es">La crecida del río</span><span lang="cy"> Llif yr afon</span>');
-    expect(titulosHtml(mixto)).toBe('<span lang="es">Compañía de Irrigación.</span>');
+    expect(titulosHtml(mixto)).toBe('<span lang="es" class="np-uno">Compañía de Irrigación.</span>'); // read aloud in either language
+    // only the translation has a name: it is in one language, never read by the other's voice
     expect(titulosHtml(disparejo)).toBe('<span lang="es">La carta</span>');
     expect(titulosHtml({ a: { ...mixto.a, titulo: 'Advertising' }, tr: mixto.tr })).toBe(''); // a notice is called by its kind
     expect([tituloDe(par, 'es')?.n, tituloDe(par, 'cy')?.n, tituloDe(par, 'en')?.n]).toEqual([9, 1, 9]);

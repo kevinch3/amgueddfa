@@ -151,7 +151,7 @@ if (bar) {
   function textOf(root: HTMLElement, lang: TtsLang): HTMLElement[] {
     // A press article with no headline is called by its kind, in the page's language: that is not read.
     if (root.matches('.np-articulo')) {
-      return [...root.querySelectorAll<HTMLElement>('h3 > [lang], p[lang]')].filter((el) => el.lang === lang || el.matches('.np-uno, h3 > :only-child'));
+      return [...root.querySelectorAll<HTMLElement>('h3 > [lang], p[lang]')].filter((el) => el.lang === lang || el.matches('.np-uno'));
     }
     return root.matches('[data-tts-todo]') ? [root] : [...root.querySelectorAll<HTMLElement>('#articulo-titulo, .art-lead, .art-body')];
   }

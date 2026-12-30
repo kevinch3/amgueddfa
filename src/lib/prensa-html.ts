@@ -30,6 +30,8 @@ export function titulosHtml(p: Pieza): string {
   const [es, otro] = [p.tr?.lang ?? p.a.lang, p.a.lang].map((l) => tituloDe(p, l));
   if (!es || !otro) return '';
   // The space between them goes inside the second: where only one is shown, no link ends in a blank.
-  const uno = (x: typeof es, antes = '') => `<span lang="${x.lang}">${antes}${escapeHtml(titular(x.titulo))}</span>`;
-  return es === otro || iguales(es.titulo, otro.titulo) ? uno(es) : uno(es) + uno(otro, ' ');
+  const uno = (x: typeof es, antes = '', clase = '') => `<span lang="${x.lang}"${clase && ` class="${clase}"`}>${antes}${escapeHtml(titular(x.titulo))}</span>`;
+  if (es === otro) return uno(es);
+  // What both print the same is marked as in the text, so that it is read aloud in either language (scripts/tts-ui.ts).
+  return iguales(es.titulo, otro.titulo) ? uno(es, '', 'np-uno') : uno(es) + uno(otro, ' ');
 }

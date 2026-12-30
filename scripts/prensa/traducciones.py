@@ -2,6 +2,7 @@
 (docs/reglas.md, «A press article in two languages»).
 
   python3 -m scripts.prensa.traducciones src/data/prensa/y-drafod/1919/1919-05-23.md <translations.json>
+  python3 -m scripts.prensa.traducciones src/data/prensa/y-drafod <translations.json> <translations.json>…
   python3 -m scripts.prensa.traducciones … --escribir
 
 The JSON names each article by its number in the file:
@@ -15,8 +16,17 @@ is marked with it, since what is in Spanish is the same in both and is printed o
 paragraphs (from 1) whose figures are different on purpose ("dwy" → "2"), once someone has looked at them.
 `traductor` names the person who made it, when a program did not.
 
+With a collection's folder instead of an issue, each article is named with its issue: "1919-05-23#a2". Those
+files may also bring corrections to the transcription, which go in first:
+
+  {"articulos": {…}, "correcciones": [{"donde": "1919-05-23#a2", "parrafo": 3, "dice": "Moreuo", "debe": "Moreno", "imagen": true}]}
+
+A correction is only a letter the transcription misread: `imagen` says someone read `debe` on the page image, and `dice` must be
+in that paragraph exactly once. What the paper itself printed wrong stays. The rest are listed and left out, as is
+every other key of the file (doubts, notes).
+
 Without --escribir it only checks. Nothing is written if one article fails, and the text of the originals
-is never touched: the file without the new sections must be the file as it was. An article that already has
+is not touched otherwise: the file without the new sections must be the file as it was. An article that already has
 its translation keeps it.
 """
 from __future__ import annotations
@@ -111,6 +121,59 @@ def insertar(texto: str, trad: dict[str, dict]) -> tuple[str, list[int], list[in
     return salida, sorted(nuevos), ya
 
 
+def corregir(texto: str, correcciones: list[dict]) -> tuple[str, list[dict], list[tuple[dict, str]]]:
+    """The issue's text with the corrections in, those made, and those left out with why."""
+    hechas, resto = [], []
+    for c in correcciones:
+        n = int(c["donde"].rpartition("#a")[2])
+        a = next((x for x in from_markdown(texto)[1] if x.n == n), None)
+        ps = parrafos(a) if a else []
+        k = c["parrafo"]
+        if not c.get("imagen"):
+            por = "not checked on the page image"
+        elif not a:
+            por = "no such article"
+        elif a.estado != "transcrito":
+            por = f"{a.estado}, not a transcription"
+        elif not 1 <= k <= len(ps):
+            por = "no such paragraph"
+        elif not c["debe"].strip() or "\n\n" in c["debe"]:
+            por = "empty, or two paragraphs"
+        elif (veces := ps[k - 1].count(c["dice"])) != 1:
+            por = f"found {veces} times"
+        else:
+            por = ""
+        if por:
+            resto.append((c, por))
+            continue
+        m = next(m for m in SECCION.finditer(texto) if int(m[1]) == n)
+        fin = next((s.start() for s in SECCION.finditer(texto, m.end())), len(texto))
+        viejos = list(map(escapar, ps))
+        nuevos = [*viejos[:k - 1], escapar(ps[k - 1].replace(c["dice"], c["debe"])), *viejos[k:]]
+        cuerpo = texto[m.start():fin]
+        if cuerpo.count("\n\n".join(viejos)) != 1:
+            raise ValueError(f"a{n}: its paragraphs are not as the file writes them")
+        texto = texto[:m.start()] + cuerpo.replace("\n\n".join(viejos), "\n\n".join(nuevos)) + texto[fin:]
+        hechas.append(c)
+    return texto, hechas, resto
+
+
+def reunir(archivos: list[Path]) -> dict[str, dict]:
+    """The files of a collection, by issue: {"1919-05-23": {"articulos": {"2": …}, "correcciones": […]}}."""
+    out: dict[str, dict] = {}
+    for f in archivos:
+        d = json.loads(f.read_text(encoding="utf-8"))
+        for clave, t in d["articulos"].items():
+            numero, _, n = clave.partition("#a")
+            arts = out.setdefault(numero, {"articulos": {}, "correcciones": []})["articulos"]
+            if n in arts:
+                raise ValueError(f"{clave}: in two files")
+            arts[n] = t
+        for c in d.get("correcciones", []):
+            out.setdefault(c["donde"].partition("#")[0], {"articulos": {}, "correcciones": []})["correcciones"].append(c)
+    return out
+
+
 def _comprobar(antes: str, despues: str, nuevos: dict[int, Articulo]) -> None:
     """The result read back: the originals word for word, each new translation right before its own."""
     a0, a1 = from_markdown(antes)[1], from_markdown(despues)[1]
@@ -126,20 +189,36 @@ def _comprobar(antes: str, despues: str, nuevos: dict[int, Articulo]) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("numero", type=Path, help="the issue's text file")
-    ap.add_argument("traducciones", type=Path, help="the JSON with the translations")
-    ap.add_argument("--escribir", action="store_true", help="write the file; without it, only check")
+    ap.add_argument("numero", type=Path, help="the issue's text file, or the folder of its collection")
+    ap.add_argument("traducciones", type=Path, nargs="+", help="the JSON with the translations")
+    ap.add_argument("--escribir", action="store_true", help="write the files; without it, only check")
     o = ap.parse_args(argv)
-    texto = o.numero.read_text(encoding="utf-8")
-    try:
-        salida, puestos, ya = insertar(texto, json.loads(o.traducciones.read_text(encoding="utf-8"))["articulos"])
-    except ValueError as e:
-        print(f"{o.numero.name}: nothing written\n{e}", file=sys.stderr)
+    if o.numero.is_dir():
+        numeros = {o.numero / n[:4] / f"{n}.md": d for n, d in sorted(reunir(o.traducciones).items())}
+    elif len(o.traducciones) == 1:
+        numeros = {o.numero: {"articulos": json.loads(o.traducciones[0].read_text(encoding="utf-8"))["articulos"]}}
+    else:
+        ap.error("one issue takes one file")
+    salidas, mal = {}, []
+    for f, d in numeros.items():
+        try:
+            texto, hechas, resto = corregir(f.read_text(encoding="utf-8"), d.get("correcciones", []))
+            salidas[f] = (*insertar(texto, d["articulos"]), hechas, resto)
+        except FileNotFoundError:
+            mal.append(f"{f.name}: no such issue")
+        except ValueError as e:
+            mal += [f"{f.name} {x}" for x in str(e).splitlines()]
+    if mal:
+        print("nothing written", *mal, sep="\n", file=sys.stderr)
         return 1
-    if o.escribir:
-        o.numero.write_text(salida, encoding="utf-8")
-    print(f"{o.numero.name}: {len(puestos)} translations {'added' if o.escribir else 'ready (add --escribir)'}"
-          + (f"; already there: {', '.join(f'a{n}' for n in ya)}" if ya else ""))
+    for f, (salida, puestos, ya, hechas, resto) in salidas.items():
+        if o.escribir:
+            f.write_text(salida, encoding="utf-8")
+        print(f"{f.name}: {len(puestos)} translations {'added' if o.escribir else 'ready (add --escribir)'}"
+              + (f"; already there: {', '.join(f'a{n}' for n in ya)}" if ya else "")
+              + (f"; {len(hechas)} corrections" if hechas else ""))
+        for c, por in resto:
+            print(f"  left out, {c['donde']} paragraph {c['parrafo']}, «{c['dice']}»: {por}")
     return 0
 
 

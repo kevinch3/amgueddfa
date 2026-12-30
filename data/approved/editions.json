@@ -1033,6 +1033,18 @@
   },
   {
     "coleccion": "trevelin",
+    "year": 1923,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "trevelin",
+    "year": 1926,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "trevelin",
     "year": 1927,
     "status": "held",
     "note": null
@@ -1046,6 +1058,12 @@
   {
     "coleccion": "trevelin",
     "year": 1929,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "trevelin",
+    "year": 1930,
     "status": "held",
     "note": null
   },

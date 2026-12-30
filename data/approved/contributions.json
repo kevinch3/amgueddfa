@@ -988,6 +988,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "0d9c9e04-ae19-4a14-9ee2-30a95dd5f51b",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1927,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Jorge Fiori y Gustavo de Vera, «Trevelin. Un pueblo en los tiempos del Molino» (Municipalidad de Trevelin), pp. 175-177, texto enviado por Meirion Griffiths",
+      "lote": "01034ea6-b977-4964-a09a-cb994632ef4c",
+      "value": "Tema de la composición principal, en la sección Literatura: «Nuestro deber como ciudadanos de la República Argentina»."
+    },
+    "created_at": "2026-12-30T07:25:30.645894+00:00",
+    "reviewed_at": "2026-12-30T07:25:30.645894+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "0ead4f53-6090-405e-b269-b25f107a76f3",
     "type": "fact",
     "coleccion": "gaiman",
@@ -2281,6 +2297,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "20e0b377-6311-487e-89a8-896bedf07a92",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1922,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Jorge Fiori y Gustavo de Vera, «Trevelin. Un pueblo en los tiempos del Molino» (Municipalidad de Trevelin), pp. 175-177, texto enviado por Meirion Griffiths",
+      "lote": "01034ea6-b977-4964-a09a-cb994632ef4c",
+      "value": "Fiori y de Vera, que citan a Egryn Williams, también ponen el primer Eisteddfod de la colonia 16 de Octubre en noviembre de 1922. Dicen que los primeros se hicieron probablemente en las capillas, y que recién desde enero de 1928 se usó el depósito de cereales del Molino Andes. Otras fuentes ya lo ubican en el molino en 1922."
+    },
+    "created_at": "2026-12-30T07:25:30.645894+00:00",
+    "reviewed_at": "2026-12-30T07:25:30.645894+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "20eeeefb-82a2-4a2f-992b-9bb06a8a2c2c",
     "type": "fact",
     "coleccion": "trevelin",
@@ -3345,6 +3377,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "2f899dae-3734-46d8-9848-90761b50ffbb",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1926,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Jorge Fiori y Gustavo de Vera, «Trevelin. Un pueblo en los tiempos del Molino» (Municipalidad de Trevelin), pp. 175-177, texto enviado por Meirion Griffiths",
+      "lote": "01034ea6-b977-4964-a09a-cb994632ef4c",
+      "value": "si"
+    },
+    "created_at": "2026-12-30T07:25:30.645894+00:00",
+    "reviewed_at": "2026-12-30T07:25:30.645894+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "2f8a7fec-7b2d-4b3a-b440-bcbdce174041",
     "type": "fact",
     "coleccion": "chubut",
@@ -3878,6 +3926,22 @@
     "created_at": "2026-11-27T07:08:34.988835+00:00",
     "reviewed_at": "2026-11-27T07:08:34.988835+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "37f83a9e-4532-40de-b8cf-8e7cc061f990",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1966,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Jorge Fiori y Gustavo de Vera, «Trevelin. Un pueblo en los tiempos del Molino» (Municipalidad de Trevelin), pp. 175-177, texto enviado por Meirion Griffiths",
+      "lote": "5a9d2c08-b568-4e47-9b38-d6cc5fd0f4cd",
+      "value": "Según Fiori y de Vera, desde 1966 se premia también a los poetas en castellano, con la Corona."
+    },
+    "created_at": "2026-12-30T07:25:32.359876+00:00",
+    "reviewed_at": "2026-12-30T07:25:32.359876+00:00",
+    "display_name": "Meirion Griffiths"
   },
   {
     "id": "3874d547-a3e3-496f-89a7-ab1d84c8e135",
@@ -4668,6 +4732,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "42875091-ee8f-4317-9581-db1b0eafb5a0",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1925,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Jorge Fiori y Gustavo de Vera, «Trevelin. Un pueblo en los tiempos del Molino» (Municipalidad de Trevelin), pp. 175-177, texto enviado por Meirion Griffiths",
+      "lote": "01034ea6-b977-4964-a09a-cb994632ef4c",
+      "value": "En 1925 se pidió permiso al Molino Andes para hacer el Eisteddfod en sus instalaciones. El libro no dice si ese año se hizo."
+    },
+    "created_at": "2026-12-30T07:25:30.645894+00:00",
+    "reviewed_at": "2026-12-30T07:25:30.645894+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "42d4a50f-0729-46d9-8282-b101fafd6c60",
     "type": "fact",
     "coleccion": "trevelin",
@@ -4952,6 +5032,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "48673deb-aef3-487f-b34c-e5e88c35822c",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1930,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Jorge Fiori y Gustavo de Vera, «Trevelin. Un pueblo en los tiempos del Molino» (Municipalidad de Trevelin), pp. 175-177, texto enviado por Meirion Griffiths",
+      "lote": "01034ea6-b977-4964-a09a-cb994632ef4c",
+      "value": "En Literatura se pedía una composición histórica: «Colonia 16 de Octubre desde sus comienzos en 1885 hasta 1930». John Daniel Evans puso el premio, de 50 pesos, y fue el jurado. Egryn Williams creía que nadie lo ganó, y lo lamentaba: entonces era más fácil reunir los datos."
+    },
+    "created_at": "2026-12-30T07:25:30.645894+00:00",
+    "reviewed_at": "2026-12-30T07:25:30.645894+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "486c0635-48d0-4dc6-a181-6e3d769addae",
     "type": "fact",
     "coleccion": "chubut",
@@ -4964,6 +5060,22 @@
     },
     "created_at": "2026-11-16T18:31:17.630618+00:00",
     "reviewed_at": "2026-11-16T18:31:17.630618+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "48b28619-8861-4596-affd-8127f989fa1c",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 2001,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Jorge Fiori y Gustavo de Vera, «Trevelin. Un pueblo en los tiempos del Molino» (Municipalidad de Trevelin), pp. 175-177, texto enviado por Meirion Griffiths",
+      "lote": "5a9d2c08-b568-4e47-9b38-d6cc5fd0f4cd",
+      "value": "En octubre de 2001 el Gorsedd de Gales viajó a la Patagonia para el Eisteddfod del Chubut, con el archidruida Meirion Evans. Inauguraron cerca de Gaiman el Círculo bárdico del Chubut, hecho con piedras de la zona, y nombraron a los poetas del Gorsedd del Chubut."
+    },
+    "created_at": "2026-12-30T07:25:32.359876+00:00",
+    "reviewed_at": "2026-12-30T07:25:32.359876+00:00",
     "display_name": "Meirion Griffiths"
   },
   {
@@ -5278,6 +5390,22 @@
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "4d5cee97-bcd5-40b7-ac09-fdd48bba3db2",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1928,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Jorge Fiori y Gustavo de Vera, «Trevelin. Un pueblo en los tiempos del Molino» (Municipalidad de Trevelin), pp. 175-177, texto enviado por Meirion Griffiths",
+      "lote": "01034ea6-b977-4964-a09a-cb994632ef4c",
+      "value": "Una de las competencias era traducir «Patria», de Joaquín V. González."
+    },
+    "created_at": "2026-12-30T07:25:30.645894+00:00",
+    "reviewed_at": "2026-12-30T07:25:30.645894+00:00",
+    "display_name": "Meirion Griffiths"
   },
   {
     "id": "4dafca63-3598-4d21-b5d0-03ed987d1262",
@@ -7095,6 +7223,38 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "64866ee1-8d25-4ff4-8920-71d802b06dde",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1929,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Jorge Fiori y Gustavo de Vera, «Trevelin. Un pueblo en los tiempos del Molino» (Municipalidad de Trevelin), pp. 175-177, texto enviado por Meirion Griffiths",
+      "lote": "01034ea6-b977-4964-a09a-cb994632ef4c",
+      "value": "Una de las competencias era escribir una composición en castellano sobre «Significado y propósito del Eisteddfod»."
+    },
+    "created_at": "2026-12-30T07:25:30.645894+00:00",
+    "reviewed_at": "2026-12-30T07:25:30.645894+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "64b0489d-7324-46bb-91e9-3903770f6553",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1923,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Jorge Fiori y Gustavo de Vera, «Trevelin. Un pueblo en los tiempos del Molino» (Municipalidad de Trevelin), pp. 175-177, texto enviado por Meirion Griffiths",
+      "lote": "01034ea6-b977-4964-a09a-cb994632ef4c",
+      "value": "Una de las competencias era traducir un trozo de un libro de S. Smiles."
+    },
+    "created_at": "2026-12-30T07:25:30.645894+00:00",
+    "reviewed_at": "2026-12-30T07:25:30.645894+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "64b79c5e-613a-4e3a-9999-83d503657291",
     "type": "fact",
     "coleccion": "chubut",
@@ -7559,6 +7719,22 @@
     },
     "created_at": "2026-12-28T22:30:28.042694+00:00",
     "reviewed_at": "2026-12-28T22:30:28.042694+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "6b10ebae-2bba-49e1-aebe-8348d1f896de",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1923,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Jorge Fiori y Gustavo de Vera, «Trevelin. Un pueblo en los tiempos del Molino» (Municipalidad de Trevelin), pp. 175-177, texto enviado por Meirion Griffiths",
+      "lote": "01034ea6-b977-4964-a09a-cb994632ef4c",
+      "value": "si"
+    },
+    "created_at": "2026-12-30T07:25:30.645894+00:00",
+    "reviewed_at": "2026-12-30T07:25:30.645894+00:00",
     "display_name": "Meirion Griffiths"
   },
   {
@@ -9136,6 +9312,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "7d9b6222-ba86-45c9-a49f-4f2a4ce6ac4f",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1928,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Jorge Fiori y Gustavo de Vera, «Trevelin. Un pueblo en los tiempos del Molino» (Municipalidad de Trevelin), pp. 175-177, texto enviado por Meirion Griffiths",
+      "lote": "01034ea6-b977-4964-a09a-cb994632ef4c",
+      "value": "Se hizo en enero de 1928, en el depósito de cereales del Molino Andes. La compañía dio el permiso con una condición: no fumar en el salón, ni en los preparativos ni durante la fiesta."
+    },
+    "created_at": "2026-12-30T07:25:30.645894+00:00",
+    "reviewed_at": "2026-12-30T07:25:30.645894+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "7db1069d-ad34-4247-8a2f-b486f554aa40",
     "type": "fact",
     "coleccion": "juventud",
@@ -9362,6 +9554,22 @@
     "created_at": "2026-12-22T09:24:11.664825+00:00",
     "reviewed_at": "2026-12-22T09:24:11.664825+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "809232e7-fc3f-4fc2-b8f0-77e7192e60f4",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1930,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Jorge Fiori y Gustavo de Vera, «Trevelin. Un pueblo en los tiempos del Molino» (Municipalidad de Trevelin), pp. 175-177, texto enviado por Meirion Griffiths",
+      "lote": "01034ea6-b977-4964-a09a-cb994632ef4c",
+      "value": "si"
+    },
+    "created_at": "2026-12-30T07:25:30.645894+00:00",
+    "reviewed_at": "2026-12-30T07:25:30.645894+00:00",
+    "display_name": "Meirion Griffiths"
   },
   {
     "id": "809609f8-11a9-4c1a-9b21-c5b72808335d",
@@ -16095,6 +16303,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "d6558f9c-2c4e-4cfe-acae-3448d5e6de3f",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1923,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Jorge Fiori y Gustavo de Vera, «Trevelin. Un pueblo en los tiempos del Molino» (Municipalidad de Trevelin), pp. 175-177, texto enviado por Meirion Griffiths",
+      "lote": "01034ea6-b977-4964-a09a-cb994632ef4c",
+      "value": "1923-11-29"
+    },
+    "created_at": "2026-12-30T07:25:30.645894+00:00",
+    "reviewed_at": "2026-12-30T07:25:30.645894+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
     "id": "d6bb6b54-5341-4064-9c25-50b0ac6c84fe",
     "type": "fact",
     "coleccion": "gaiman",
@@ -19014,6 +19238,22 @@
     },
     "created_at": "2026-11-17T20:15:16.839149+00:00",
     "reviewed_at": "2026-11-17T20:15:16.839149+00:00",
+    "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "ff389058-3ef3-4c35-9510-462a14304648",
+    "type": "fact",
+    "coleccion": "trevelin",
+    "year": 1926,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Jorge Fiori y Gustavo de Vera, «Trevelin. Un pueblo en los tiempos del Molino» (Municipalidad de Trevelin), pp. 175-177, texto enviado por Meirion Griffiths",
+      "lote": "01034ea6-b977-4964-a09a-cb994632ef4c",
+      "value": "En el programa figuraba «Una tarde de otoño», de Sarmiento."
+    },
+    "created_at": "2026-12-30T07:25:30.645894+00:00",
+    "reviewed_at": "2026-12-30T07:25:30.645894+00:00",
     "display_name": "Meirion Griffiths"
   },
   {

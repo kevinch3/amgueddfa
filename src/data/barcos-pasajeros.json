@@ -1,7 +1,7 @@
 {
  "presentacion": [
   "Varias fechas y muertes salen del libro «Mimosa», de la escritora Susan Wilkinson, que leyó el diario del barco. Es de la familia del médico que venía a bordo.",
-  "También citamos a dos que vinieron en el barco: el pastor Abraham Matthews, por su libro de 1894, y Richard Jones, que contó el viaje en el diario Y Drafod en 1919. A eso lo llamamos «el relato de 1919»."
+  "También citamos a tres que vinieron en el barco: el pastor Abraham Matthews, por su libro de 1894; John Jones, de Mountain Ash, por una carta de 1865 con el viaje día por día; y Richard Jones, que contó el viaje en el diario Y Drafod en 1919. A eso lo llamamos «el relato de 1919»."
  ],
  "listas": [
   {
@@ -626,10 +626,14 @@
      "murio": {
       "fecha": "1865-06-28",
       "lugar": "mar",
-      "dato": "Tenía once meses, según Wilkinson, y fue el día en que cruzaron el ecuador.",
+      "dato": "Tenía once meses, según Wilkinson, y fue el día en que cruzaron el ecuador. John Jones dice que murió a las dos de la mañana.",
       "causa": "El diario del barco anotó «agua en el cerebro», es decir hidrocefalia, según Wilkinson.",
-      "entierro": "Lo sepultaron en el mar.",
+      "entierro": "Lo sepultaron en el mar; según John Jones, antes del desayuno.",
       "fuentes": [
+       {
+        "texto": "Carta de John Jones, Seren Cymru, 3 de noviembre de 1865",
+        "url": "/prensa/recortes/1865-11-03/#a2"
+       },
        {
         "autor": "S. Wilkinson",
         "titulo": "Mimosa",
@@ -831,8 +835,12 @@
       "1999"
      ],
      "alias": "Twmi Dimol, Thomas P. Dimol",
-     "vida": "Lo llamaban Twmi Dimol. Se casó con Elizabeth Pritchard y se perdió en el mar en 1868, con el Denby. La lista de 1999 dice que vino como tripulante. Wilkinson lo anota entre los pasajeros de Manchester, y nombra a otros cuatro como los que trabajaron a bordo: Greene, Berwyn, Nagle y Amos Williams. También cuenta que un Thomas Evans, de 29 años y de Montgomery, firmó como camarero de los pasajeros el 25 de mayo, no se presentó a bordo y fue reemplazado por Nagle al día siguiente. Puede ser el mismo hombre, y eso explicaría la lista de 1999; el libro no lo dice.",
+     "vida": "Lo llamaban Twmi Dimol. El 16 de mayo de 1865 ya estaba en Liverpool. Se casó con Elizabeth Pritchard y se perdió en el mar en 1868, con el Denby. La lista de 1999 dice que vino como tripulante. Wilkinson lo anota entre los pasajeros de Manchester, y nombra a otros cuatro como los que trabajaron a bordo: Greene, Berwyn, Nagle y Amos Williams. También cuenta que un Thomas Evans, de 29 años y de Montgomery, firmó como camarero de los pasajeros el 25 de mayo, no se presentó a bordo y fue reemplazado por Nagle al día siguiente. Puede ser el mismo hombre, y eso explicaría la lista de 1999; el libro no lo dice.",
      "fuentes": [
+      {
+       "texto": "Y Gwladgarwr, 27 de mayo de 1865",
+       "url": "https://newspapers.library.wales/view/3296824/3296827/11/"
+      },
       {
        "texto": "Abraham Matthews, 1894",
        "url": "https://cy.wikisource.org/wiki/Hanes_y_Wladfa_Gymreig_yn_Patagonia/Yr_Ail_Gyfnod,_sef_o_Awst_1867_hyd_Awst_1874"
@@ -942,7 +950,7 @@
      "alias": "J. D. Evans, Malacara",
      "foto": 34,
      "vivo": "en la cordillera",
-     "vida": "En 1884 se salvó de un ataque gracias al salto de su caballo, el Malacara. Fue el baqueano de la expedición de Fontana. En diciembre de 1889 salió hacia los Andes con un ingeniero, y en febrero subieron a una cumbre desde la que se veía Cwm Hyfryd. En septiembre de 1891 se fue con su familia a vivir a la cordillera.",
+     "vida": "En 1884 se salvó de un ataque gracias al salto de su caballo, el Malacara. Fue el baqueano de la expedición de Fontana. En diciembre de 1889 salió hacia los Andes con un ingeniero, y en febrero subieron a una cumbre desde la que se veía Cwm Hyfryd. En septiembre de 1891 se fue con su familia a vivir a la cordillera. En 1939, a los 77 años, lo entrevistó Leandro R. Reynés para la revista Caras y Caretas. Recordó su viaje a Buenos Aires con Fontana, en 1886: «Era la primera vez en mi vida que visitaba una ciudad». Contó que en 1888 guio nueve carretas hasta la colonia 16 de Octubre, abriendo huella durante dos meses, y que en 1890 llevó con otros ovejas y vacas. Tenía doce hijos.",
      "fuentes": [
       {
        "texto": "El Regional, 9 de mayo de 1976",
@@ -955,6 +963,10 @@
       {
        "texto": "Y Drych, 10 de diciembre de 1891",
        "url": "/prensa/recortes/1891-12-10/#a2"
+      },
+      {
+       "texto": "Leandro R. Reynés, «Una reliquia viviente del sur argentino», Caras y Caretas, 1 de abril de 1939, páginas 24 a 28 (25 a 29 de la copia digital)",
+       "url": "https://archive.org/details/Caras_y_Caretas_Buenos_Aires_1939-04-01_N_2113/page/n24/mode/1up"
       }
      ]
     }
@@ -1686,8 +1698,12 @@
       "lugar": "mar",
       "dato": "Ese día habían sepultado a Catherine Jane Thomas.",
       "causa": "Según Wilkinson fue a las diez de la noche, y el diario del barco anotó «cancrum oris», una gangrena de la cara.",
-      "entierro": "Lo sepultaron en el mar.",
+      "entierro": "Lo sepultaron en el mar; según John Jones, a la mañana siguiente.",
       "fuentes": [
+       {
+        "texto": "Carta de John Jones, Seren Cymru, 3 de noviembre de 1865",
+        "url": "/prensa/recortes/1865-11-03/#a2"
+       },
        {
         "autor": "S. Wilkinson",
         "titulo": "Mimosa",
@@ -1731,6 +1747,10 @@
       "dato": "Era domingo, y según Susan Wilkinson nació en medio de una tormenta. Le pusieron el nombre de su madre.",
       "fuentes": [
        {
+        "texto": "Carta de John Jones, Seren Cymru, 3 de noviembre de 1865",
+        "url": "/prensa/recortes/1865-11-03/#a2"
+       },
+       {
         "autor": "S. Wilkinson",
         "titulo": "Mimosa",
         "editorial": "Y Lolfa",
@@ -1745,7 +1765,8 @@
         "texto": "Y Drafod, 24 de octubre de 1919",
         "url": "/prensa/y-drafod/1919-10-24/#a7"
        }
-      ]
+      ],
+      "nota": "John Jones da el mismo día en su carta, y no nombra la tormenta."
      }
     }
    ],
@@ -1815,11 +1836,11 @@
       "1914",
       "1999"
      ],
-     "vida": "Había dejado en Gales a su esposa y a sus hijos. En agosto de 1865 le escribió que hiciera lo posible por venir, aunque tuviera que hacerlo a pie.",
+     "vida": "Había dejado en Gales a su esposa y a sus hijos. En agosto de 1865 le pidió, en una carta que escribió por él el pastor Lewis Humphreys, que hiciera lo posible por venir, aunque tuviera que hacerlo a pie.",
      "fuentes": [
       {
        "texto": "Y Gwladgarwr, 16 de diciembre de 1865",
-       "url": "https://newspapers.library.wales/view/3297085/3297087"
+       "url": "/prensa/recortes/1865-12-16/#a2"
       }
      ]
     }
@@ -2255,8 +2276,12 @@
      ],
      "alias": "John Jones, Río Negro",
      "vivo": "en Río Negro",
-     "vida": "Hijo de John y Elizabeth. El 9 de mayo de 1867 dejó la colonia por mar, casi seguro con Watcyn ap Mair Gwilym y sus hermanos. Se instalaron a unas cien millas del mar, río Negro arriba. Sus padres y hermanos se quedaron en el Chubut. En 1895 seguía allá, en Boca de la Travesía, y le contó su historia por carta a un primo. Escribió que, sin el valor de su esposa, no se habría podido quedar. Ese año tenía unas quince millas cuadradas de tierra, con escritura, y ocho hijos: Morgan, Gwenhwyfar, Arthur, Rhonilla, Emrys, Dyfnwal, Brit y Caron. Firmaba Ifan ab Shon.",
+     "vida": "Hijo de John y Elizabeth. En 1865 contó el viaje día por día en una carta, y un diario de Gales publicó partes. Sabemos que es él, y no su padre, porque ahí cuenta que nació su hijo. El 9 de mayo de 1867 dejó la colonia por mar, casi seguro con Watcyn ap Mair Gwilym y sus hermanos. Se instalaron a unas cien millas del mar, río Negro arriba. Sus padres y hermanos se quedaron en el Chubut. En 1895 seguía allá, en Boca de la Travesía, y le contó su historia por carta a un primo. Escribió que, sin el valor de su esposa, no se habría podido quedar. Ese año tenía unas quince millas cuadradas de tierra, con escritura, y ocho hijos: Morgan, Gwenhwyfar, Arthur, Rhonilla, Emrys, Dyfnwal, Brit y Caron. Firmaba Ifan ab Shon.",
      "fuentes": [
+      {
+       "texto": "Carta de John Jones, Seren Cymru, 3 de noviembre de 1865",
+       "url": "/prensa/recortes/1865-11-03/#a2"
+      },
       {
        "texto": "Y Drych, 21 de noviembre de 1895",
        "url": "https://newspapers.library.wales/view/3542547/3542548"
@@ -2301,9 +2326,13 @@
      "nacio": {
       "fecha": "1865-06-11",
       "lugar": "mar",
-      "dato": "Era domingo.",
-      "nota": "La fecha es de Susan Wilkinson; Matthews y el relato de 1919 solo dicen que nacieron dos en el mar.",
+      "dato": "Era domingo, y fue a la mañana, según su padre.",
+      "nota": "La fecha la dan su padre, John Jones, en una carta de 1865, y Susan Wilkinson. Matthews y el relato de 1919 solo dicen que nacieron dos en el mar.",
       "fuentes": [
+       {
+        "texto": "Carta de John Jones, Seren Cymru, 3 de noviembre de 1865",
+        "url": "/prensa/recortes/1865-11-03/#a2"
+       },
        {
         "autor": "S. Wilkinson",
         "titulo": "Mimosa",
@@ -2881,6 +2910,10 @@
       "entierro": "La sepultaron en el mar; según Wilkinson, a la mañana siguiente.",
       "fuentes": [
        {
+        "texto": "Carta de John Jones, Seren Cymru, 3 de noviembre de 1865",
+        "url": "/prensa/recortes/1865-11-03/#a2"
+       },
+       {
         "autor": "S. Wilkinson",
         "titulo": "Mimosa",
         "editorial": "Y Lolfa",
@@ -2891,7 +2924,8 @@
         "texto": "Carta de Hugh Hughes, Baner ac Amserau Cymru, 25 de octubre de 1865",
         "url": "/prensa/recortes/1865-10-25/#a2"
        }
-      ]
+      ],
+      "nota": "John Jones dice que fue a medianoche."
      }
     }
    ]
@@ -2961,9 +2995,13 @@
      "murio": {
       "fecha": "1865-06-09",
       "lugar": "mar",
-      "causa": "El diario del barco anotó crup, según Wilkinson.",
+      "causa": "Fue a las nueve de la noche, según John Jones. El diario del barco anotó crup, según Wilkinson.",
       "entierro": "La sepultaron en el mar; según Wilkinson, al día siguiente a las diez de la mañana.",
       "fuentes": [
+       {
+        "texto": "Carta de John Jones, Seren Cymru, 3 de noviembre de 1865",
+        "url": "/prensa/recortes/1865-11-03/#a2"
+       },
        {
         "autor": "S. Wilkinson",
         "titulo": "Mimosa",
@@ -3051,7 +3089,7 @@
       "lugar": "campo",
       "causa": "La tarde del desembarco salió a caminar por las lomas y no volvió.",
       "entierro": "Sus restos aparecieron muchos años después, cerca del valle. Los reconocieron por un librito que leía a bordo, y los enterraron en el cementerio de la colonia.",
-      "nota": "No se sabe qué día murió. Wilkinson dice que bajó en el primer bote, el 27 de julio; el relato de 1919, que venía en el último.",
+      "nota": "No se sabe qué día murió. Wilkinson dice que bajó en el primer bote, el 27 de julio; el relato de 1919, que venía en el último. El 30 de julio ya lo habían buscado mucho, según la carta de John Davies. Thomas y Mary Williams escribieron que se perdió el día en que bajó a tierra.",
       "fuentes": [
        {
         "texto": "Abraham Matthews, 1894: el desembarco",
@@ -3060,6 +3098,14 @@
        {
         "texto": "Y Drafod, 24 de octubre de 1919",
         "url": "/prensa/y-drafod/1919-10-24/#a7"
+       },
+       {
+        "texto": "Carta de John Davies, Y Gwladgarwr, 4 de noviembre de 1865",
+        "url": "/prensa/recortes/1865-11-04/#a2"
+       },
+       {
+        "texto": "Carta de Thomas y Mary Williams, Y Gwladgarwr, 23 de diciembre de 1865",
+        "url": "/prensa/recortes/1865-12-23/#a2"
        },
        {
         "autor": "S. Wilkinson",
@@ -3336,7 +3382,7 @@
      "fuentes": [
       {
        "texto": "Y Gwladgarwr, 23 de diciembre de 1865",
-       "url": "https://newspapers.library.wales/view/3297094/3297096"
+       "url": "/prensa/recortes/1865-12-23/#a2"
       }
      ]
     },

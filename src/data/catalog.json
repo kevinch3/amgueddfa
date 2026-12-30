@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T11:57:47+00:00",
+ "generated": "2026-12-30T12:22:29+00:00",
  "items": [
   {
    "id": "84b01d326cbc",
@@ -73105,6 +73105,45 @@
    "text_excerpt": null,
    "table": null,
    "numero": "1866-06-20",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
+   "id": "8aed66ed2bbf",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1866,
+    "inferred": false,
+    "undated": false,
+    "month": 6,
+    "day": 23
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1866-06-23",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1866/1866-06-23_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4263602/4263608/30/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 6 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. R. J. Berwyn manda a Gales la proclama del Gorsedd y el Eisteddfod anunciados en la colonia para la Navidad de 1866; la presenta Rhydderch o Fôn, de Rhyl. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1866) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "8aed66ed2bbf/thumb.webp",
+   "page_paths": [
+    "8aed66ed2bbf/p01.webp"
+   ],
+   "page_size": [
+    460,
+    1648
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1866-06-23",
    "cabecera": "Baner ac Amserau Cymru"
   },
   {

@@ -454,6 +454,13 @@
       "nombre": "R. J. Berwyn",
       "cartas": [
         {
+          "id": "berwyn-1866-03",
+          "escrita": "1866-03-06",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1866-06-23", "fuente": "https://newspapers.library.wales/view/4263602/4263608/30/" }
+          ]
+        },
+        {
           "id": "berwyn-1867",
           "escrita": null,
           "recortes": [

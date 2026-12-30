@@ -173,5 +173,35 @@
     "articulo": 1,
     "edicion": "trevelin/2010",
     "tipo": "otros"
+  },
+  "recortes/1862-05-14-2": {
+    "prensa": "recortes/1862-05-14-3",
+    "pagina": 1,
+    "articulo": 2
+  },
+  "recortes/1867-04-24-2": {
+    "prensa": "recortes/1867-04-24",
+    "pagina": 1,
+    "articulo": 2
+  },
+  "recortes/1875-08-11-3": {
+    "prensa": "recortes/1875-08-11-2",
+    "pagina": 1,
+    "articulo": 2
+  },
+  "recortes/1875-10-06": {
+    "prensa": "recortes/1875-10-06-2",
+    "pagina": 1,
+    "articulo": 2
+  },
+  "recortes/1875-10-06-3": {
+    "prensa": "recortes/1875-10-06-2",
+    "pagina": 1,
+    "articulo": 2
+  },
+  "recortes/1876-04-15-3": {
+    "prensa": "recortes/1876-04-15-2",
+    "pagina": 1,
+    "articulo": 2
   }
 }

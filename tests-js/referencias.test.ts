@@ -57,6 +57,14 @@ describe('references: documents that moved to the press', () => {
     expect(() => build({ x: { prensa: 'y-drafod/1913-11-28', pagina: 3 } }, [issue()])).toThrow(/no page 3/);
   });
 
+  it('a merged clipping, keyed by its old press address, stands nowhere, and its old issue is gone', () => {
+    const map = { 'recortes/1875-10-06': { prensa: 'recortes/1875-10-06-2', pagina: 1, articulo: 2 } };
+    const kept = issue({ coleccion: 'recortes', numero: '1875-10-06-2' });
+    expect(build(map, [kept])).toEqual([]);
+    expect(() => build(map, [kept, issue({ coleccion: 'recortes', numero: '1875-10-06' })])).toThrow(/still a listed press issue/);
+    expect(() => build(map, [])).toThrow(/not a listed press issue/);
+  });
+
   it('the old address forwards to the article, else to the page', () => {
     expect(destinoDe(moved['111111111111'])).toBe('y-drafod/1913-11-28/#a2');
     expect(destinoDe(moved['222222222222'])).toBe('y-drafod/1913-11-28/#p1');

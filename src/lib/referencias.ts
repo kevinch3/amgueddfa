@@ -7,7 +7,9 @@
  * There it is a reference: listed like a document, but its card opens the press page, and the
  * transcription or winners list kept under its old id (the database keys them so: lib/docmd.ts)
  * still shows on the edition page. It has no /item/ page; the old address forwards to the press
- * page (scripts/redirect_stubs.mjs). Pure: lib/catalog.ts feeds it the catalog.
+ * page (scripts/redirect_stubs.mjs). A clipping merged into another one of the same issue is in the
+ * same map, keyed by its old press address («recortes/1875-10-06»): it only forwards. Pure:
+ * lib/catalog.ts feeds it the catalog.
  */
 import type { Item } from './types';
 
@@ -41,6 +43,10 @@ export function referencias(movidos: Record<string, Movido>, issues: Item[]): It
     if (!issue) throw new Error(`movidos.json: ${id} points at ${m.prensa}, which is not a listed press issue`);
     if (!Number.isInteger(m.pagina) || m.pagina < 1 || m.pagina > Math.max(issue.pages, 1)) {
       throw new Error(`movidos.json: ${id}: ${m.prensa} has no page ${m.pagina}`);
+    }
+    if (id.includes('/')) {
+      if (byAddress.has(id)) throw new Error(`movidos.json: ${id} is still a listed press issue`);
+      return [];
     }
     if (!m.edicion || !m.tipo) return [];
     const [coleccion, y] = m.edicion.split('/');

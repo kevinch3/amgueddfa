@@ -2,6 +2,7 @@ import { execSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { escapeHtml } from '../src/lib/articulos';
 import raw from '../src/data/catalog.json';
 import approved from '../data/approved/contributions.json';
 import editionsData from '../data/approved/editions.json';
@@ -1420,7 +1421,6 @@ describe('static build', () => {
 
   it('a press article and its translation are one, always in both languages, and both its addresses lead to it', () => {
     let pares = 0;
-    const escapar = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     for (const i of everything.filter((x) => x.numero && !x.hidden && x.visibilidad === 'publico')) {
       const lista = piezas(legibles(textoDe(i.coleccion, i.numero!)));
       if (!lista.some((p) => p.tr)) continue;
@@ -1439,7 +1439,7 @@ describe('static build', () => {
         const cuerpo = x.split('class="np-pie"')[0];
         expect(cuerpo.split(`<p lang="${tr.lang}"`).length - 1, `${donde} a${tr.n} ${tr.lang}`).toBe(tr.texto.length);
         expect(cuerpo.split(`<p lang="${a.lang}"`).length - 1, `${donde} a${a.n} ${a.lang}`).toBe(a.texto.length - solos);
-        if (!/[*\n]/.test(tr.texto[0])) expect(cuerpo, `${donde} a${tr.n}`).toContain(escapar(tr.texto[0]));
+        if (!/[*\n]/.test(tr.texto[0])) expect(cuerpo, `${donde} a${tr.n}`).toContain(escapeHtml(tr.texto[0]));
         // who translated it, or that nobody has checked it, is always in sight
         expect(x, `${donde} a${tr.n}`).toMatch(tr.traductor ? new RegExp(`np-estado-traducido"[^>]*>[^<]*${tr.traductor}`) : /np-estado-traducido"[^>]*>traducción automática, en revisión|np-estado-traducido"[^>]*>Traducción automática, en revisión/);
       }

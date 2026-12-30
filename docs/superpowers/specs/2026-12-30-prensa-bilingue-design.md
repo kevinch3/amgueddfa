@@ -19,8 +19,8 @@ compare a sentence the reader had to go back and forth. Of the scan only the fir
    The other way, two copies of every text, would double pages that already have hundreds of paragraphs.
 4. **The same words are printed once.** This is also what makes the pages of notices, half Spanish and half Welsh, readable
    with one simple rule: filed as Welsh, translated whole, and what was already Spanish does not show twice.
-5. **When the paragraphs do not go in step,** the two whole texts. 18 clippings were like that: one had its sections out of
-   order and 17 were cut differently; the Spanish was split or joined to follow the original, with no word changed.
+5. **When the paragraphs do not go in step,** the two whole texts. 19 clippings were like that: one had its sections out of
+   order and 18 were cut differently; the Spanish was split or joined to follow the original, with no word changed.
 6. **One line under the title** instead of badges: page, who translated or «traducción automática, en revisión», editions,
    «Escuchar» and copy the link. The state of the original, the source and «Avisar de un error» are at the foot.
 7. **The scan follows the reader,** also on arriving by a link; moving it by hand stops that until the next article. Page

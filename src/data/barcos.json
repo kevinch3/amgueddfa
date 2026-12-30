@@ -26,7 +26,7 @@
    "hay": "El barco en 3D, el viaje día por día y todos los nombres",
    "presentacion": [
     "Mucho de esta página sale del libro «Mimosa», de la escritora Susan Wilkinson, que leyó el diario del barco. Es de la familia del médico que venía a bordo.",
-    "También hablan dos pasajeros: el pastor Abraham Matthews, que contó el viaje en un libro de 1894, y Richard Jones, que vino a los 21 años y lo contó en el diario Y Drafod en 1919. A lo que escribió él lo llamamos «el relato de 1919»."
+    "También hablan tres pasajeros. El pastor Abraham Matthews contó el viaje en un libro de 1894. Richard Jones, que vino a los 21 años, lo contó en el diario Y Drafod en 1919: a lo que escribió él lo llamamos «el relato de 1919». El tercero es John Jones, de Mountain Ash. Un diario de Gales publicó en 1865 partes de una carta suya, con el viaje día por día."
    ],
    "barco": {
     "parrafos": [
@@ -134,11 +134,15 @@
       "parrafos": [
        "Debía zarpar el 25 de abril. Los pasajeros lo esperaron muchos días en Liverpool: según Susan Wilkinson, no había vuelto de Valparaíso."
       ],
-      "nota": "El relato de 1919 llama «Horton Castle» al barco que no llegó. Un diario de abril de 1865 y el libro de Wilkinson dicen Halton Castle.",
+      "nota": "El relato de 1919 llama «Horton Castle» al barco que no llegó. Dos números de un diario de abril de 1865 y el libro de Wilkinson dicen Halton Castle.",
       "fuentes": [
        {
         "texto": "Y Drafod, 10 de octubre de 1919",
         "url": "/prensa/y-drafod/1919-10-10/#a12"
+       },
+       {
+        "texto": "Baner ac Amserau Cymru, 5 de abril de 1865",
+        "url": "/prensa/recortes/1865-04-05/#a2"
        },
        {
         "texto": "Baner ac Amserau Cymru, 12 de abril de 1865",
@@ -246,8 +250,8 @@
         "url": "https://newspapers.library.wales/view/4262233/4262246"
        },
        {
-        "texto": "Carta del 30 de julio de 1865, Y Gwladgarwr, 4 de noviembre",
-        "url": "https://newspapers.library.wales/view/3297031/3297033"
+        "texto": "Carta de John Davies, Y Gwladgarwr, 4 de noviembre de 1865",
+        "url": "/prensa/recortes/1865-11-04/#a2"
        }
       ]
      },
@@ -294,8 +298,8 @@
         "url": "https://www.peoplescollection.wales/learn/patagonia-voyage-mimosa-1865"
        },
        {
-        "texto": "Carta del 30 de julio de 1865, Y Gwladgarwr, 4 de noviembre",
-        "url": "https://newspapers.library.wales/view/3297031/3297033"
+        "texto": "Carta de John Davies, Y Gwladgarwr, 4 de noviembre de 1865",
+        "url": "/prensa/recortes/1865-11-04/#a2"
        }
       ]
      },
@@ -362,7 +366,7 @@
     ]
    },
    "viaje": {
-    "intro": "Fueron 61 días, desde que zarparon hasta el desembarco. Muchas fechas las da Susan Wilkinson, que también leyó el diario de un pasajero, Joseph Seth Jones: entre otras, la de las Canarias y la del ecuador. La tormenta tropical también la cuenta ella.",
+    "intro": "Fueron 61 días, desde que zarparon hasta el desembarco. Muchas fechas las da Susan Wilkinson, que también leyó el diario de un pasajero, Joseph Seth Jones: entre otras, la de las Canarias y la del ecuador. De la carta de John Jones se publicaron solo partes: que no nombre algo no quiere decir que no pasó.",
     "por": [
      [
       48,
@@ -396,8 +400,15 @@
       "cuando": "28 de mayo de 1865",
       "titulo": "Salen de Liverpool",
       "parrafos": [
-       "Subieron el 24. El 25 el barco se apartó del muelle, mientras todos cantaban y cientos de personas los despedían. Esperaron los papeles en el río y zarparon el domingo 28, a las seis de la tarde."
-      ]
+       "Subieron el 24. El 25 el barco se apartó del muelle, mientras todos cantaban y cientos de personas los despedían. Esperaron los papeles en el río y zarparon el domingo 28 a la tarde.",
+       "Un vapor los acompañó mar afuera, pero el mar se puso tan bravo que pronto los dejó, cuenta John Jones."
+      ],
+      "versiones": {
+       "titulo": "La hora no coincide",
+       "parrafos": [
+        "Abraham Matthews escribió en 1894 que levaron el ancla a las seis. John Jones dice que salieron a las cinco. Wilkinson, hacia las cuatro."
+       ]
+      }
      },
      {
       "lat": 53.3,
@@ -416,7 +427,28 @@
       "titulo": "Viento en contra",
       "parrafos": [
        "Según la gaceta de los barcos, están a 14 millas de las islas Sorlingas (Scilly), en la punta de Cornualles, después de tener viento en contra en todo el canal. Ese día, cuenta Wilkinson, entregan cartas a un barco piloto y hay un casamiento a bordo: William Hughes y Anne Lewis, de Abergynolwyn."
-      ]
+      ],
+      "versiones": {
+       "titulo": "John Jones lo anotó de otro modo",
+       "parrafos": [
+        "Escribe que el 1 y el 2 de junio iban a 10 u 11 millas por hora. También cuenta lo de las cartas: encontraron un barco y las mandaron con él a Gales."
+       ]
+      }
+     },
+     {
+      "lat": 45.5,
+      "lon": -8.5,
+      "cuando": "6 de junio",
+      "titulo": "Un barco los encuentra en el golfo de Vizcaya",
+      "parrafos": [
+       "Otro barco se comunica con ellos. La noticia llegó a un diario de Aberystwyth: iban a diez nudos y todos estaban sanos."
+      ],
+      "versiones": {
+       "titulo": "La velocidad no coincide",
+       "parrafos": [
+        "John Jones anotó que del 3 al 8 de junio hubo poco viento y que iban despacio."
+       ]
+      }
      },
      {
       "lat": 32.7,
@@ -424,7 +456,7 @@
       "cuando": "13 de junio",
       "titulo": "Pasan Madeira",
       "parrafos": [
-       "La ven desde unas cuatro o cinco millas, según Wilkinson. No vuelven a echar el ancla hasta el golfo Nuevo, dice Abraham Matthews."
+       "La ven desde unas cuatro o cinco millas, según Wilkinson. No vuelven a echar el ancla hasta el golfo Nuevo, dice Abraham Matthews. John Jones anotó que pasaron de largo."
       ],
       "versiones": {
        "titulo": "El relato de 1919 lo recuerda de otro modo",
@@ -448,8 +480,14 @@
       "cuando": "25 de junio",
       "titulo": "Tormenta tropical",
       "parrafos": [
-       "Ese domingo a la tarde los agarra una tormenta tropical."
-      ]
+       "Ese domingo a la tarde los agarra una tormenta tropical, según Wilkinson."
+      ],
+      "versiones": {
+       "titulo": "John Jones no nombra la tormenta",
+       "parrafos": [
+        "Escribe que ese día avanzaban bien, y que alcanzaron un barco y lo pasaron."
+       ]
+      }
      },
      {
       "lat": 0,
@@ -457,7 +495,8 @@
       "cuando": "28 de junio",
       "titulo": "Cruzan el ecuador",
       "parrafos": [
-       "Por esos días ven una ballena y peces voladores."
+       "Por esos días ven una ballena y peces voladores.",
+       "Esa noche dispararon un cañón y tiraron fuegos artificiales por el cumpleaños del capitán, cuenta John Jones."
       ]
      },
      {
@@ -466,16 +505,24 @@
       "cuando": "9 de julio",
       "titulo": "Días sin viento, y tierra a lo lejos",
       "parrafos": [
-       "Después de semanas sin ver tierra, una mañana alguien avisa que se ve la costa, y todos corren a la borda. Según Wilkinson era Brasil, y venían de varios días sin viento, con un calor que derretía la brea de la cubierta."
-      ]
+       "Después de semanas sin ver tierra, una mañana alguien avisa que se ve la costa, y todos corren a la borda. Según Wilkinson era Brasil, y venían de varios días sin viento, con un calor que derretía la brea de la cubierta.",
+       "El 8 o el 9 el señor Humphreys bautizó a tres chicos, escribió John Jones. Casi seguro era el pastor Lewis Humphreys."
+      ],
+      "versiones": {
+       "titulo": "El viento de esos días",
+       "parrafos": [
+        "John Jones no habla de días enteros sin viento: del 1 al 7 de julio, dice, a veces iban despacio y a veces rápido."
+       ]
+      }
      },
      {
       "lat": -36.5,
       "lon": -52,
-      "cuando": "Después del 17 de julio",
+      "cuando": "18 a 22 de julio",
       "titulo": "Tormenta frente al Río de la Plata",
       "parrafos": [
-       "Una tormenta repentina los lleva cientos de millas para atrás, y pierden varios días. Según Wilkinson fue un pampero de tres días, que los corrió unas 300 millas hacia el este; empezó el 17 de julio o poco después, y ninguna fuente da el día."
+       "Una tormenta repentina los lleva cientos de millas para atrás, y pierden varios días.",
+       "Según John Jones, la noche del 18 bajaron las velas por miedo a la tormenta, y el mar siguió muy bravo hasta el 22. Wilkinson dice que fue un pampero de tres días, que los corrió unas 300 millas hacia el este."
       ]
      },
      {
@@ -484,7 +531,8 @@
       "cuando": "26 de julio",
       "titulo": "¡Tierra!",
       "parrafos": [
-       "Según Wilkinson, a las siete de la mañana William Jenkins ve tierra desde el palo. Al mediodía doblan la península Valdés, y a eso de las diez de la noche ven la entrada del golfo Nuevo, y entran esa misma noche. El barco dispara su cañón."
+       "Según Wilkinson, a las siete de la mañana William Jenkins ve tierra desde el palo. Al mediodía doblan la península Valdés, y a eso de las diez de la noche ven la entrada del golfo Nuevo, y entran esa misma noche. El barco dispara su cañón.",
+       "John Jones también anotó ese día la tierra y la entrada a la bahía, con calma."
       ],
       "versiones": {
        "titulo": "Lo que no coincide",
@@ -504,12 +552,12 @@
        "Después bajan los botes al agua, y todos quieren ir en el primero. Uno o dos se tiran al mar antes de que el bote llegue a tierra: Wilkinson dice que fue Hugh Hughes, uno de los pasajeros."
       ],
       "versiones": {
-       "titulo": "Cómo subió Lewis Jones: tres versiones",
+       "titulo": "Cómo subió Lewis Jones: cuatro versiones",
        "parrafos": [
         "Wilkinson dice que el capitán fue a buscarlo en un bote, que volvieron entre las cuatro y las cinco de la tarde, y que con él a bordo el barco siguió hasta su fondeadero.",
         "El relato de 1919 dice que el Mimosa llegó al fondeadero antes de que bajara el sol, y que Lewis Jones subió cuando ya había fondeado.",
         "Matthews, que lo encontraron en el fondeadero convenido y que se acercó en un bote.",
-        "Hugh Hughes escribió, el 3 de agosto, que habían llegado hacía una semana."
+        "John Jones, que subió el 27 antes de la noche, y que anclaron recién al otro día."
        ]
       }
      },
@@ -520,8 +568,18 @@
       "titulo": "El desembarco",
       "parrafos": [
        "No había muelle. Según Wilkinson ese día baja el grupo principal, con viento frío y aguanieve: los hombres se meten en el agua hasta la cintura para recibir los botes, y apilan los muebles en la playa. Esa noche las madres con bebés vuelven a dormir al barco.",
-       "La fecha es la que da Matthews. El Mimosa se queda más de un mes en el golfo: el 7 de septiembre seguía ahí."
-      ]
+       "Lewis Jones había levantado casas de tablones. No eran muy abrigadas, escribió un pasajero, John Davies. Las literas del barco fueron a parar a las cabañas de las mujeres.",
+       "A los pocos días Edwin Roberts salió para el valle del Chubut con un grupo de jóvenes. Los primeros que fueron perdieron el camino, y dos o tres pasaron cuatro días sin comer, contaron Thomas y Mary Williams. Un indígena de Patagones, que estaba con ellos, les había hablado muy bien de ese valle.",
+       "El Mimosa se queda más de un mes en el golfo: el 7 de septiembre seguía ahí. Según Wilkinson llegó de vuelta a Liverpool el 23 de noviembre, con una carga de algodón."
+      ],
+      "versiones": {
+       "titulo": "Lo que dicen las cartas de 1865",
+       "parrafos": [
+        "El día: Lewis Jones escribió que llegaron el 28. Lewis Humphreys, Abraham Matthews y John Jones, que ese día echaron el ancla. Hugh Hughes escribió el 3 de agosto que habían llegado hacía una semana, o sea el 27.",
+        "El tiempo: John Jones anotó que era bueno y que estaba calmo.",
+        "La salida de Edwin Roberts: Lewis Jones dice que fue a los dos días del desembarco. Humphreys, que fue un martes a la noche: tiene que ser el 1 de agosto."
+       ]
+      }
      }
     ],
     "fuentes": [
@@ -554,11 +612,35 @@
       "url": "/prensa/recortes/1865-10-25/#a2"
      },
      {
+      "texto": "Aberystwith Observer, 17 de junio de 1865",
+      "url": "/prensa/recortes/1865-06-17/#a2"
+     },
+     {
+      "texto": "Carta de John Jones, Seren Cymru, 3 de noviembre de 1865",
+      "url": "/prensa/recortes/1865-11-03/#a2"
+     },
+     {
+      "texto": "Cartas de Lewis Jones y Lewis Humphreys, Y Gwladgarwr, 28 de octubre de 1865",
+      "url": "/prensa/recortes/1865-10-28/#a2"
+     },
+     {
+      "texto": "Carta de John Davies, Y Gwladgarwr, 4 de noviembre de 1865",
+      "url": "/prensa/recortes/1865-11-04/#a2"
+     },
+     {
+      "texto": "Carta de Abraham Matthews, Y Gwladgarwr, 4 de noviembre de 1865",
+      "url": "/prensa/recortes/1865-11-04-2/#a2"
+     },
+     {
+      "texto": "Carta de Thomas y Mary Williams, Y Gwladgarwr, 23 de diciembre de 1865",
+      "url": "/prensa/recortes/1865-12-23/#a2"
+     },
+     {
       "autor": "S. Wilkinson",
       "titulo": "Mimosa",
       "editorial": "Y Lolfa",
       "anio": 2015,
-      "pagina": "155–172, 177–178"
+      "pagina": "155–172, 176–178"
      }
     ]
    },
@@ -629,13 +711,14 @@
    },
    "murieron": {
     "parrafos": [
-     "Las fechas son de Susan Wilkinson, y las que dicen «hacia» son aproximadas.",
+     "Las fechas son de Susan Wilkinson, y las que dicen «hacia» son aproximadas. John Jones da los mismos días para los cuatro chicos que sepultaron en el mar.",
      "Varias de estas muertes las cuenta también Abraham Matthews."
     ],
     "versiones": {
      "titulo": "Las cuentas de otros testigos no coinciden",
      "parrafos": [
-      "Hugh Hughes, un pasajero, escribió el 3 de agosto que cuatro chicos fueron sepultados en el mar y uno en tierra. Abraham Matthews y el relato de 1919 lo cuentan distinto: dos sepultados en el mar, y dos nenas que murieron antes de llegar y fueron enterradas en Puerto Madryn."
+      "En 1865, las cartas de tres pasajeros contaron lo mismo: cinco chicos, cuatro sepultados en el mar y uno en tierra. Son las de Hugh Hughes, John Davies y Abraham Matthews. Hughes escribe que fueron seis, pero nombra a cinco.",
+      "Matthews lo contó distinto en su libro de 1894, y también el relato de 1919: dos sepultados en el mar, y dos nenas que murieron antes de llegar y fueron enterradas en Puerto Madryn. Lewis Jones escribió en agosto de 1865 que se habían perdido cuatro chicos."
      ]
     },
     "grupos": [
@@ -666,6 +749,22 @@
      {
       "texto": "Carta de Hugh Hughes, Baner ac Amserau Cymru, 25 de octubre de 1865",
       "url": "/prensa/recortes/1865-10-25/#a2"
+     },
+     {
+      "texto": "Carta de John Jones, Seren Cymru, 3 de noviembre de 1865",
+      "url": "/prensa/recortes/1865-11-03/#a2"
+     },
+     {
+      "texto": "Carta de John Davies, Y Gwladgarwr, 4 de noviembre de 1865",
+      "url": "/prensa/recortes/1865-11-04/#a2"
+     },
+     {
+      "texto": "Carta de Abraham Matthews, Y Gwladgarwr, 4 de noviembre de 1865",
+      "url": "/prensa/recortes/1865-11-04-2/#a2"
+     },
+     {
+      "texto": "Cartas de Lewis Jones y Lewis Humphreys, Y Gwladgarwr, 28 de octubre de 1865",
+      "url": "/prensa/recortes/1865-10-28/#a2"
      },
      {
       "texto": "Abraham Matthews, 1894: el viaje",

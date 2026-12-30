@@ -541,6 +541,14 @@
           ]
         },
         {
+          "id": "r-hughes-1866-03",
+          "autor": ["Richard Hughes"],
+          "escrita": "1866-03-05",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1866-06-30", "fuente": "https://newspapers.library.wales/view/4263628/4263633/29/" }
+          ]
+        },
+        {
           "id": "watcin-1866",
           "autor": ["W. W. P. Williams"],
           "escrita": null,

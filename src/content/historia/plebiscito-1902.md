@@ -7,7 +7,7 @@ resumen: "El 30 de abril de 1902, los galeses de la cordillera recibieron en su 
 
 Cada 30 de abril, Chubut recuerda el plebiscito de 1902: el día en que los galeses de la colonia 16 de Octubre dijeron que querían ser argentinos. Es una fecha querida, y es feriado en la provincia.
 
-Quisimos contar ese día a partir de quienes lo vivieron, y encontramos menos de lo que esperábamos. Sabemos que los vecinos recibieron en la escuela al enviado británico. Hans Steffen, que asesoraba a Chile, cuenta que cantaron y que el maestro leyó una petición firmada por muchos de ellos. Todavía no dimos con un relato de la época que hable de una votación; quizás exista y no lo conocemos. Casi siete meses después, el valle quedó en la Argentina. Acá reunimos lo que pudimos averiguar, y también lo que nos falta. Si alguien guarda algún recuerdo de ese día, nos encantaría conocerlo.
+Quisimos contar ese día a partir de quienes lo vivieron, y encontramos menos de lo que esperábamos. Sabemos que los vecinos recibieron en la escuela al enviado británico. Hans Steffen, que asesoraba a Chile, cuenta que cantaron y que el maestro leyó una petición firmada por muchos de ellos. Todavía no dimos con un relato de la época que hable de una votación; quizás exista y no lo conocemos. Sí encontramos a un vecino que lo contó 37 años después, y que lo llamó «plebiscito». Casi siete meses después, el valle quedó en la Argentina. Acá reunimos lo que pudimos averiguar, y también lo que nos falta. Si alguien guarda algún recuerdo de ese día, nos encantaría conocerlo.
 
 [[antes-despues]]
 
@@ -35,6 +35,18 @@ Fuentes: [Tratado de 1881](https://es.wikisource.org/wiki/Tratado_de_límites_en
 El coronel Thomas Holdich era miembro del tribunal británico. Llegó a fines de abril, a caballo, a la colonia 16 de Octubre: Cwm Hyfryd para los galeses, en la zona de la actual Trevelin. Venía de cruzar los valles desde Cholila. Lo acompañaban los expertos de los dos países, cada uno con una línea que defender. Por Chile iba Hans Steffen, geógrafo alemán. Por la Argentina, el perito Francisco P. Moreno, a quien Holdich llama «mi viejo amigo». Se les había sumado en la laguna Frías, y la tradición lo ubica en la escuela ese día.
 
 Fuentes: [Holdich, The Countries of the King's Award, 1904, págs. 296 y 340 a 344](https://archive.org/details/countrieskingsa00holdgoog) · [El Regional, abril de 1982](/prensa/el-regional/1982-04-00/)
+
+### John Daniel Evans, vecino de la colonia
+
+> «Queremos seguir siendo argentinos —contestamos, sin dubitar, todos los colonos…»
+>
+> John Daniel Evans, a los 77 años, en *Caras y Caretas*, 1939
+
+Es el único relato de un colono que encontramos hasta ahora. Evans se lo contó en 1939 al periodista Leandro R. Reynés. Dijo que llamaron a reunión a todos los colonos y que «allí se efectuó un plebiscito». Los representantes de la Argentina y de Chile les preguntaron bajo qué bandera querían vivir, y todos contestaron lo mismo. Estaban Moreno y Holdich.
+
+Habían pasado 37 años, y hay cosas que no coinciden con los otros relatos. Evans lo recordaba en 1903, el año en que se pusieron los hitos. Ubicó la reunión en «la legua 15» y no nombró la escuela ni la petición. Tampoco habló de urnas ni de votos: en su recuerdo, fue una pregunta hecha a la gente reunida.
+
+Fuente: [Leandro R. Reynés, «Una reliquia viviente del sur argentino», Caras y Caretas, 1 de abril de 1939, pág. 28](https://archive.org/details/Caras_y_Caretas_Buenos_Aires_1939-04-01_N_2113/page/n28/mode/1up)
 
 ### Thomas Holdich, miembro del tribunal
 
@@ -110,9 +122,9 @@ Fuentes: [Laudo e informe, Naciones Unidas, vol. IX, págs. 37 a 43 (en inglés)
 
 **1966: el río Encuentro.** El mapa de 1902 había mezclado dos ríos, y los países volvieron a discutir ese tramo. El 9 de diciembre de 1966 otro laudo británico, firmado por Isabel II, trazó ahí una línea nueva. La colonia 16 de Octubre no estaba en discusión.
 
-**La palabra «plebiscito».** No sabemos quién la usó primero para contar aquel día. En lo que leímos, lo más viejo es *El Regional* de 1975, y seguramente venía de antes. En 1982 el mismo diario también la usa, y cita un folleto de la escuela, de 1945: ahí se lee que la población, a pedido de Holdich, «manifestó su deseo» de seguir bajo la bandera argentina. Con ese nombre, el 30 de abril es hoy feriado en Chubut. Otras versiones hablan de tres días de votación, de un resultado y de frases que se hicieron célebres. Todavía no encontramos de dónde vienen, y nos gustaría saberlo.
+**La palabra «plebiscito».** No sabemos quién la usó primero para contar aquel día. En lo que leímos, el primero es John Daniel Evans, en 1939, y quizás ya se decía antes. *El Regional* la usa en 1975 y otra vez en 1982, cuando cita un folleto de la escuela, de 1945: ahí se lee que la población, a pedido de Holdich, «manifestó su deseo» de seguir bajo la bandera argentina. Con ese nombre, el 30 de abril es hoy feriado en Chubut. Otras versiones hablan de tres días de votación, de un resultado y de frases que se hicieron célebres. Todavía no encontramos de dónde vienen, y nos gustaría saberlo.
 
-Fuentes: [Caras y Caretas, 17 de enero de 1903](/prensa/recortes/1903-01-17/) · [Laudo de 1966 (en inglés)](https://www.dipublico.org/1838/argentine-chile-frontier-case-9-december-1966/) · [El Regional, 12 de octubre de 1975](/prensa/el-regional/1975-10-12/) · [El Regional, abril de 1982](/prensa/el-regional/1982-04-00/) · [Cholila Online, 30 de abril de 2020](https://cholilaonline.ar/2020/04/por-que-es-feriado-este-jueves-30-de-abril-en-chubut.html)
+Fuentes: [Caras y Caretas, 17 de enero de 1903](/prensa/recortes/1903-01-17/) · [Caras y Caretas, 1 de abril de 1939](https://archive.org/details/Caras_y_Caretas_Buenos_Aires_1939-04-01_N_2113/page/n28/mode/1up) · [Laudo de 1966 (en inglés)](https://www.dipublico.org/1838/argentine-chile-frontier-case-9-december-1966/) · [El Regional, 12 de octubre de 1975](/prensa/el-regional/1975-10-12/) · [El Regional, abril de 1982](/prensa/el-regional/1982-04-00/) · [Cholila Online, 30 de abril de 2020](https://cholilaonline.ar/2020/04/por-que-es-feriado-este-jueves-30-de-abril-en-chubut.html)
 
 ## Qué dijo la prensa
 

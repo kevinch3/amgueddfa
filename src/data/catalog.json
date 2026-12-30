@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T07:39:18+00:00",
+ "generated": "2026-12-30T08:38:34+00:00",
  "items": [
   {
    "id": "84b01d326cbc",
@@ -81121,6 +81121,45 @@
    "cabecera": "Baner ac Amserau Cymru"
   },
   {
+   "id": "d835083055ad",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1881,
+    "inferred": false,
+    "undated": false,
+    "month": 9,
+    "day": 30
+   },
+   "tipo": "prensa",
+   "title": "Y Celt 1881-09-30",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1881/1881-09-30_y_celt/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3129449/3129452/7/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-30",
+   "note_public": "Página 3 de «Y Celt», un semanario galés; las dos columnas van una debajo de la otra. Firma D. S. D., que anima a emigrar a la Patagonia y no a Estados Unidos, y resume una carta de R. J. Berwyn a la «Baner» del 30 de julio de 1881, que cuenta el Eisteddfod del lunes de Pentecostés en Gaiman. De otros inmigrantes habla con los prejuicios de su época. Se dejaron las erratas del diario. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Celt (1881) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "d835083055ad/thumb.webp",
+   "page_paths": [
+    "d835083055ad/p01.webp"
+   ],
+   "page_size": [
+    608,
+    3972
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1881-09-30",
+   "cabecera": "Y Celt"
+  },
+  {
    "id": "4899c5298f6f",
    "coleccion": "recortes",
    "fecha": {
@@ -82975,6 +83014,45 @@
    "cabecera": "Baner ac Amserau Cymru"
   },
   {
+   "id": "e5a8b8e5161f",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1883,
+    "inferred": false,
+    "undated": false,
+    "month": 5,
+    "day": 11
+   },
+   "tipo": "prensa",
+   "title": "Y Celt 1883-05-11",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1883/1883-05-11_y_celt/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3130554/3130559/10/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-30",
+   "note_public": "Página 5 de «Y Celt», un semanario galés. Es una carta escrita en la colonia el 6 de marzo de 1883 y firmada «Etelig», un seudónimo; no sabemos quién era. Cuenta los temas de un Eisteddfod con sillón que se haría el lunes de Pentecostés de 1883: es un anuncio, y no dice cómo salió. Se dejaron las erratas del diario. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Celt (1883) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "e5a8b8e5161f/thumb.webp",
+   "page_paths": [
+    "e5a8b8e5161f/p01.webp"
+   ],
+   "page_size": [
+    628,
+    2226
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1883-05-11",
+   "cabecera": "Y Celt"
+  },
+  {
    "id": "96328f506345",
    "coleccion": "recortes",
    "fecha": {
@@ -83292,6 +83370,48 @@
    "table": null,
    "numero": "1883-11-07",
    "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
+   "id": "28b562e973a8",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1884,
+    "inferred": false,
+    "undated": false,
+    "month": 3,
+    "day": 7
+   },
+   "tipo": "prensa",
+   "title": "Y Celt 1884-03-07",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1884/1884-03-07_y_celt/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3131113/3131122/33/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-30",
+   "note_public": "Páginas 9 y 10 de «Y Celt», un semanario galés. Copia una gran parte de un número especial de «Ein Breiniad» [Nuestros derechos], un periódico de la colonia, con su ortografía propia (v por f). El artículo largo va en las imágenes 1 a 3; al pie de la 3 empieza el aviso del Eisteddfod de Rawson, que sigue en la 4. El aviso no dice el año: por lo que lo rodea, creemos que es la Navidad de 1883. Anuncia la fiesta; no cuenta cómo salió. En el gasto de la comisaría el diario dejó un hueco dentro de la cifra («4 00»), y no la completamos. Se dejaron las erratas del diario. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Celt (1884) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 4,
+   "thumb": "28b562e973a8/thumb.webp",
+   "page_paths": [
+    "28b562e973a8/p01.webp",
+    "28b562e973a8/p02.webp",
+    "28b562e973a8/p03.webp",
+    "28b562e973a8/p04.webp"
+   ],
+   "page_size": [
+    625,
+    2634
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1884-03-07",
+   "cabecera": "Y Celt"
   },
   {
    "id": "54244ff44653",
@@ -84563,6 +84683,45 @@
    "cabecera": "Baner ac Amserau Cymru"
   },
   {
+   "id": "2c70352480c2",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1887,
+    "inferred": false,
+    "undated": false,
+    "month": 2,
+    "day": 11
+   },
+   "tipo": "prensa",
+   "title": "Y Celt 1887-02-11",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1887/1887-02-11_y_celt/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3133089/3133094/19/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-30",
+   "note_public": "Página 5 de «Y Celt», un semanario galés; la nota empieza al pie de una columna y sigue en la otra. La firma M. D. Jones, con noticias de cartas de la colonia de noviembre y diciembre de 1886. Dice que el próximo Eisteddfod se haría en Trelew, sin fecha: creemos que es el de la Navidad de 1886. Es un anuncio, no una crónica. Se dejaron las erratas del diario. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Celt (1887) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "2c70352480c2/thumb.webp",
+   "page_paths": [
+    "2c70352480c2/p01.webp"
+   ],
+   "page_size": [
+    618,
+    3312
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1887-02-11",
+   "cabecera": "Y Celt"
+  },
+  {
    "id": "c4b6028a7472",
    "coleccion": "recortes",
    "fecha": {
@@ -84717,6 +84876,46 @@
    "table": null,
    "numero": "1887-05-04",
    "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
+   "id": "2a999c1245eb",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1887,
+    "inferred": false,
+    "undated": false,
+    "month": 7,
+    "day": 1
+   },
+   "tipo": "prensa",
+   "title": "Y Celt 1887-07-01",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1887/1887-07-01_y_celt/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3133349/3133351/3/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-30",
+   "note_public": "Empieza en la página 2 (imagen 1) de «Y Celt», un semanario galés, y sigue en la 3 (imagen 2). La firma M. D. Jones, con noticias de cartas de la colonia de abril de 1887. Anuncia un Eisteddfod en Gaiman el 2 de mayo de 1887; las cartas son anteriores y no cuentan cómo salió. Se dejaron las erratas del diario. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Celt (1887) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 2,
+   "thumb": "2a999c1245eb/thumb.webp",
+   "page_paths": [
+    "2a999c1245eb/p01.webp",
+    "2a999c1245eb/p02.webp"
+   ],
+   "page_size": [
+    637,
+    2054
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1887-07-01",
+   "cabecera": "Y Celt"
   },
   {
    "id": "f4958dc3c6eb",
@@ -84995,6 +85194,45 @@
    "cabecera": "Y Drych"
   },
   {
+   "id": "d89aa5d2d139",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1889,
+    "inferred": false,
+    "undated": false,
+    "month": 5,
+    "day": 3
+   },
+   "tipo": "prensa",
+   "title": "Y Celt 1889-05-03",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1889/1889-05-03_y_celt/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3134601/3134608/28/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-30",
+   "note_public": "Página 7 de «Y Celt», un semanario galés; las dos columnas van una debajo de la otra. La firma Michael D. Jones. «Y Drych» publicó el mismo artículo el 30 de mayo de 1889 (recorte 1889-05-30), sin el párrafo de la carta de Llwyd ap Iwan ni la frase sobre el ferrocarril de Rawson. El diario explica «mafon» con la palabra inglesa «strawberries» (frutillas), pero en galés son frambuesas. Se dejaron las erratas del diario. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Celt (1889) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "d89aa5d2d139/thumb.webp",
+   "page_paths": [
+    "d89aa5d2d139/p01.webp"
+   ],
+   "page_size": [
+    615,
+    4514
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1889-05-03",
+   "cabecera": "Y Celt"
+  },
+  {
    "id": "076f3b502daf",
    "coleccion": "recortes",
    "fecha": {
@@ -85012,7 +85250,7 @@
    "source_url": "https://newspapers.library.wales/view/3539550/3539553/29/",
    "source_label": "Papurau Newydd Cymru",
    "retrieved": "2026-12-26",
-   "note_public": "Página 3 de «Y Drych», el semanario de los galeses de Estados Unidos. Traducción automática, comparada con la imagen de la página y en revisión. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "note_public": "Página 3 de «Y Drych», el semanario de los galeses de Estados Unidos. «Y Celt» había publicado el mismo artículo, algo más largo, el 3 de mayo de 1889 (recorte 1889-05-03). Traducción automática, comparada con la imagen de la página y en revisión. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
    "rights": "Y Drych, Estados Unidos (1889) · derechos desconocidos según la Biblioteca Nacional de Gales",
    "restricted": false,
    "visibilidad": "publico",
@@ -85351,6 +85589,45 @@
    "cabecera": "Y Drych"
   },
   {
+   "id": "e311b6355e18",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1891,
+    "inferred": false,
+    "undated": false,
+    "month": 8,
+    "day": 28
+   },
+   "tipo": "prensa",
+   "title": "Y Celt 1891-08-28",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1891/1891-08-28_y_celt/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3136174/3136178/10/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-30",
+   "note_public": "Página 4 de «Y Celt», un semanario galés. Es la parte sobre la colonia de una columna más larga: antes y después habla de otros asuntos, y no vimos quién la firma. Resume la carta de «un amigo del Camwy», escrita antes del Eisteddfod de Rawson de agosto de 1891: los cinco coros son los que se esperaban. Se dejaron las erratas del diario. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Celt (1891) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "e311b6355e18/thumb.webp",
+   "page_paths": [
+    "e311b6355e18/p01.webp"
+   ],
+   "page_size": [
+    630,
+    2312
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1891-08-28",
+   "cabecera": "Y Celt"
+  },
+  {
    "id": "51bc1c53a88a",
    "coleccion": "recortes",
    "fecha": {
@@ -85469,6 +85746,84 @@
    "cabecera": "Y Drych"
   },
   {
+   "id": "5516cd245b5b",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1892,
+    "inferred": false,
+    "undated": false,
+    "month": 1,
+    "day": 8
+   },
+   "tipo": "prensa",
+   "title": "Y Celt 1892-01-08",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1892/1892-01-08_y_celt/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3136421/3136424/7/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-30",
+   "note_public": "Página 3 de «Y Celt», un semanario galés; las tres columnas van una debajo de la otra. Es una carta de Gutyn Ebrill (Griffith Griffiths) a Ffestinfab, tomada de «Yr Herald Cymraeg» y escrita en octubre de 1891. Cuenta el Eisteddfod General de Rawson del 20 y el 21 de agosto de 1891. De otros pueblos habla con los prejuicios de su época. Se dejaron las erratas del diario. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Celt (1892) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "5516cd245b5b/thumb.webp",
+   "page_paths": [
+    "5516cd245b5b/p01.webp"
+   ],
+   "page_size": [
+    468,
+    4188
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1892-01-08",
+   "cabecera": "Y Celt"
+  },
+  {
+   "id": "9cd11b0e417a",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1892,
+    "inferred": false,
+    "undated": false,
+    "month": 3,
+    "day": 25
+   },
+   "tipo": "prensa",
+   "title": "Y Celt 1892-03-25",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1892/1892-03-25_y_celt/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3136564/3136571/20/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-30",
+   "note_public": "Página 7 de «Y Celt», un semanario galés; las dos columnas van una debajo de la otra. Copia noticias de «Y Drafod» del 7 al 28 de enero de 1892. La última cuenta una reunión de la comisión del Eisteddfod general, en Gaiman, el 5 de enero; no dice para qué fecha: creemos que es el del 30 de agosto de 1892. «Y Drych» copió dos de estas noticias el 7 de abril de 1892 (recorte 1892-04-07). Se dejaron las erratas del diario. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Celt (1892) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "9cd11b0e417a/thumb.webp",
+   "page_paths": [
+    "9cd11b0e417a/p01.webp"
+   ],
+   "page_size": [
+    612,
+    3281
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1892-03-25",
+   "cabecera": "Y Celt"
+  },
+  {
    "id": "0fbfc6497ac2",
    "coleccion": "recortes",
    "fecha": {
@@ -85525,7 +85880,7 @@
    "source_url": "https://newspapers.library.wales/view/3540873/3540875/15/",
    "source_label": "Papurau Newydd Cymru",
    "retrieved": "2026-12-26",
-   "note_public": "Página 2 de «Y Drych», el semanario de los galeses de Estados Unidos. Traducción automática, comparada con la imagen de la página y en revisión. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "note_public": "Página 2 de «Y Drych», el semanario de los galeses de Estados Unidos. Dos de estas noticias de «Y Drafod», la de la cosecha y la de los Andes, están también en «Y Celt» del 25 de marzo de 1892 (recorte 1892-03-25). Traducción automática, comparada con la imagen de la página y en revisión. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
    "rights": "Y Drych, Estados Unidos (1892) · derechos desconocidos según la Biblioteca Nacional de Gales",
    "restricted": false,
    "visibilidad": "publico",
@@ -85705,6 +86060,45 @@
    "table": null,
    "numero": "1892-09-15",
    "cabecera": "Y Drych"
+  },
+  {
+   "id": "110b9b4c8579",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1892,
+    "inferred": false,
+    "undated": false,
+    "month": 12,
+    "day": 2
+   },
+   "tipo": "prensa",
+   "title": "Y Celt 1892-12-02",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1892/1892-12-02_y_celt/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3137015/3137019/17/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-30",
+   "note_public": "Página 4 de «Y Celt», un semanario galés. Copia noticias de «Y Drafod», entre ellas el Eisteddfod de Gaiman del 30 de agosto de 1892, con el sillón para «Caeron»: creemos que es William Hughes, «Glan Caeron». La fiesta de los cuatrocientos años de Colón se cuenta como un plan. Se dejaron las erratas del diario. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Celt (1892) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "110b9b4c8579/thumb.webp",
+   "page_paths": [
+    "110b9b4c8579/p01.webp"
+   ],
+   "page_size": [
+    637,
+    2638
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1892-12-02",
+   "cabecera": "Y Celt"
   },
   {
    "id": "9bc99f4f6ada",
@@ -86024,6 +86418,45 @@
    "table": null,
    "numero": "1895-11-28",
    "cabecera": "Y Drych"
+  },
+  {
+   "id": "cedb03166c94",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1895,
+    "inferred": false,
+    "undated": false,
+    "month": 12,
+    "day": 13
+   },
+   "tipo": "prensa",
+   "title": "Y Celt 1895-12-13",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1895/1895-12-13_y_celt/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3139043/3139044/1/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-30",
+   "note_public": "Página 1 de «Y Celt», un semanario galés; las dos partes de la columna van una debajo de la otra. Es una carta del Rev. J. C. Evans, del 7 de octubre de 1895, a su cuñado, con unas líneas finales de quien la mandó al diario o del propio diario. Cuenta el Eisteddfod de Gaiman del 27 de septiembre de 1895, con el sillón para Gwilym Lewis. Se dejaron las erratas del diario. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Celt (1895) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "cedb03166c94/thumb.webp",
+   "page_paths": [
+    "cedb03166c94/p01.webp"
+   ],
+   "page_size": [
+    627,
+    1649
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1895-12-13",
+   "cabecera": "Y Celt"
   },
   {
    "id": "4d37185e7628",

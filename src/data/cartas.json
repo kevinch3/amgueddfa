@@ -216,6 +216,13 @@
           ]
         },
         {
+          "id": "jones-1869",
+          "escrita": null,
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1869-02-24", "fuente": "https://newspapers.library.wales/view/4267219/4267233/67/" }
+          ]
+        },
+        {
           "id": "jones-1895-04",
           "escrita": null,
           "recortes": [
@@ -280,8 +287,9 @@
         },
         {
           "id": "ebrill-1901",
-          "escrita": null,
+          "escrita": "1901-07-03",
           "recortes": [
+            { "coleccion": "recortes", "numero": "1901-09-03", "fuente": "https://newspapers.library.wales/view/3458016/3458019/14/" },
             { "coleccion": "recortes", "numero": "1901-09-10", "fuente": "https://newspapers.library.wales/view/3458025/3458027/5/" }
           ]
         },
@@ -761,6 +769,14 @@
           ]
         },
         {
+          "id": "gohebydd-1875-11",
+          "autor": ["Gohebydd"],
+          "escrita": "1875-11-26",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1876-05-03", "fuente": "https://newspapers.library.wales/view/4294901/4294936/87/" }
+          ]
+        },
+        {
           "id": "enoch-davies-1876-01",
           "autor": ["Enoch Davies"],
           "escrita": "1876-01-27",
@@ -775,6 +791,14 @@
           "recortes": [
             { "coleccion": "recortes", "numero": "1876-05-13", "fuente": "https://newspapers.library.wales/view/4295002/4295007/29/" },
             { "coleccion": "recortes", "numero": "1876-05-13", "fuente": "https://newspapers.library.wales/view/4295002/4295009/30/" }
+          ]
+        },
+        {
+          "id": "vaughan-1876-02",
+          "autor": ["R. Vaughan"],
+          "escrita": "1876-02-10",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1876-05-03", "fuente": "https://newspapers.library.wales/view/4294901/4294936/86/" }
           ]
         },
         {
@@ -810,6 +834,14 @@
           ]
         },
         {
+          "id": "r-jones-1881-06",
+          "autor": ["Richard Jones (Llanuwchllyn)"],
+          "escrita": "1881-06-24",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1881-08-31", "fuente": "https://newspapers.library.wales/view/4297312/4297333/19/" }
+          ]
+        },
+        {
           "id": "r-jones-1881-10",
           "autor": ["Richard Jones"],
           "escrita": "1881-10-23",
@@ -834,6 +866,14 @@
             { "coleccion": "recortes", "numero": "1882-12-07", "fuente": "https://newspapers.library.wales/view/3536890/3536891/7/" },
             { "coleccion": "recortes", "numero": "1882-12-14", "fuente": "https://newspapers.library.wales/view/3536899/3536900/6/" },
             { "coleccion": "recortes", "numero": "1882-12-21", "fuente": "https://newspapers.library.wales/view/3536908/3536909/5/" }
+          ]
+        },
+        {
+          "id": "cronica-1887-04",
+          "autor": ["*"],
+          "escrita": "1887-04-23",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1887-07-06", "fuente": "https://newspapers.library.wales/view/4273814/4273820/17/" }
           ]
         },
         {

@@ -142,7 +142,7 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
               <p class="np-meta small">
                 <span class="badge">{t(`prensa.tipo.${a.tipo}`)}</span>
                 {pages.length > 0 ? <a class="badge" href={`#p${a.p}`}>{t(`prensa.${rotulo}`, { n: a.p })}</a> : item.pages > 0 && <span class="badge">{t(`prensa.${rotulo}`, { n: a.p })}</span>}
-                <span class={`badge np-estado-${a.estado}`}>{t(`prensa.estado.${a.estado}`)}</span>
+                <span class={`badge np-estado-${a.estado}`}>{a.traductor ? t('prensa.traducido_por', { nombre: a.traductor }) : t(`prensa.estado.${a.estado}`)}</span>
                 {puedeEscucharse(a) && <ListenButton target={`a${a.n}`} lang={a.lang} heading={`a${a.n}-titulo`} par={par(a)} iconoComun />}
                 <Fragment set:html={copiarEnlaceHtml({ id: `a${a.n}`, heading: `a${a.n}-titulo`, iconoComun: true })} />
                 {a.ediciones.map((e) => <a href={url(`${e.coleccion}/${e.year}/`)}>{t(`festivales.${e.coleccion}`)} {e.year}</a>)}

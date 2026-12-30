@@ -6,7 +6,7 @@
 import epocasRaw from '../data/prensa-epocas.json';
 
 /** Why a period is in doubt, or what a mark stands for: its text (prensa.linea.notas.<id>) and the papers that say it.
- * A source's `url` is a page elsewhere (https://…) or one of the museum's own ("recortes/1902-03-07/", given to url()). */
+ * A source's `url` is one of the museum's own pages ("recortes/1902-03-07/", given to url()), never another site. */
 export type Nota = { id: string; fuentes: { titulo: string; fecha: string; url: string }[] };
 export type Epoca = { desde: string; hasta: string | null; dudoso?: boolean; nota?: Nota };
 /** `url`: the museum's page about it, linked from the mark. */

@@ -41,7 +41,7 @@ export const GET: APIRoute = ({ props }) => {
   if (pendientes.length) lines.push('', `- transcripcion_pendiente: páginas ${pendientes.join(', ')} (se leen en sus imágenes)`);
   if (!texto && item.pages > 0) lines.push('', '- transcripcion_pendiente: todas las páginas (se leen en sus imágenes)');
   for (const a of legibles(texto)) {
-    lines.push('', `## ${sinTitulo(a.titulo) ? `(${t(`prensa.tipo.${a.tipo}`)})` : titular(a.titulo)}`, '', `- página: ${a.p}`, `- tipo: ${a.tipo}`, `- estado_del_texto: ${a.estado}`, `- idioma: ${a.lang}`);
+    lines.push('', `## ${sinTitulo(a.titulo) ? `(${t(`prensa.tipo.${a.tipo}`)})` : titular(a.titulo)}`, '', `- página: ${a.p}`, `- tipo: ${a.tipo}`, `- estado_del_texto: ${a.estado}`, ...(a.traductor ? [`- traductor: ${a.traductor}`] : []), `- idioma: ${a.lang}`);
     if (a.fuente) lines.push(`- fuente: ${a.fuente}`);
     lines.push('', ...a.texto.flatMap((p) => [p, '']));
   }

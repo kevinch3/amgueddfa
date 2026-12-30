@@ -105,6 +105,12 @@ describe('the press', () => {
     expect(() => parseNumero('## x')).toThrow(/front matter/);
   });
 
+  it('a translation a person made names them; one a program made names nobody', () => {
+    const n = parseNumero(TEXT.replace('estado=ocr lang=es', 'estado=traducido lang=es traductor=Ann_Jones'));
+    expect(n.articulos[2].traductor).toBe('Ann Jones');
+    expect(n.articulos[0].traductor).toBeNull();
+  });
+
   it('a card shows the headlines that say what the issue holds, tidied', () => {
     const n = parseNumero(TEXT);
     expect(titular('-I ADOLYGIAD. I')).toBe('I ADOLYGIAD. I');

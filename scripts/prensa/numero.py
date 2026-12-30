@@ -63,6 +63,7 @@ class Articulo:
     lang: str = "cy"
     fuente: str = ""
     ediciones: list[str] = field(default_factory=list)  # "chubut/1913"
+    traductor: str = ""  # the person who translated it; empty when a program did
 
 
 def issue_id(coleccion: str, numero: str) -> str:
@@ -137,6 +138,8 @@ def to_markdown(meta: dict, articulos: list[Articulo]) -> str:
         at = [f"p={a.p}", f"tipo={a.tipo}", f"estado={a.estado}", f"lang={a.lang}"]
         if a.fuente:
             at.append(f"fuente={a.fuente}")
+        if a.traductor:
+            at.append(f"traductor={'_'.join(a.traductor.split())}")
         if a.ediciones:
             at.append(f"ediciones={','.join(a.ediciones)}")
         # A text line may not look like a heading or a metadata line of ours.
@@ -176,6 +179,8 @@ def from_markdown(text: str) -> tuple[dict, list[Articulo]]:
                 k, _, v = kv.partition("=")
                 if k == "p":
                     cur.p = int(v)
+                elif k == "traductor":
+                    cur.traductor = v.replace("_", " ")
                 elif k == "ediciones":
                     cur.ediciones = v.split(",")
                 elif k in ("tipo", "estado", "lang", "fuente"):

@@ -62,6 +62,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "00e117f1-e2e6-49bf-9df3-0487d89f5e9b",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1891,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Celt, 08/01/1892, y Y Drych, 10/12/1891: https://amgueddfa.org/prensa/recortes/1892-01-08/ y https://amgueddfa.org/prensa/recortes/1891-12-10/",
+      "lote": "2b86e92a-5aaa-4d7c-a135-7344e4151e27",
+      "value": "Gutyn Ebrill, que lo condujo, escribió en octubre de 1891 que el Eisteddfod General de Rawson fue el 20 y el 21 de agosto, y «de éxito espléndido». Otra carta, de W. H. Williams, nombra solo el 21."
+    },
+    "created_at": "2026-12-30T09:26:18.980151+00:00",
+    "reviewed_at": "2026-12-30T09:26:18.980151+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "00f2fe0b-b417-4461-b5c0-c1d48e67c05a",
     "type": "fact",
     "coleccion": "chubut",
@@ -197,6 +213,22 @@
     },
     "created_at": "2026-11-14T14:09:15.728485+00:00",
     "reviewed_at": "2026-11-14T14:09:15.728485+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "025aee44-709d-4f00-9fd9-2fdc814d5fec",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1884,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Baner ac Amserau Cymru, 11/03/1885: https://amgueddfa.org/prensa/recortes/1885-03-11/",
+      "lote": "2b86e92a-5aaa-4d7c-a135-7344e4151e27",
+      "value": "El día de Navidad de 1884 la sociedad literaria de Rawson (Cymmrodorion Llenyddol Cylchantur) hizo su fiesta anual. Condujo Glan Caeron. Hubo muchas competencias de ensayo, poesía y música, pero ningún coro. La carta que lo cuenta no la llama Eisteddfod ni habla de un sillón: no sabemos si es esta misma edición, que figura en Trelew."
+    },
+    "created_at": "2026-12-30T09:26:18.980151+00:00",
+    "reviewed_at": "2026-12-30T09:26:18.980151+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -532,6 +564,22 @@
     },
     "created_at": "2026-12-22T15:28:11.636772+00:00",
     "reviewed_at": "2026-12-22T15:28:11.636772+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "07b3daac-cffb-4b58-a538-205c24bde478",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1881,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Celt, 30/09/1881: https://amgueddfa.org/prensa/recortes/1881-09-30/",
+      "lote": "2b86e92a-5aaa-4d7c-a135-7344e4151e27",
+      "value": "Se hizo en Gaiman el lunes de Pentecostés («Llungwyn»), que en 1881 cayó el 6 de junio, y «tuvo mucho éxito», según una carta de R. J. Berwyn que resume Y Celt."
+    },
+    "created_at": "2026-12-30T09:26:18.980151+00:00",
+    "reviewed_at": "2026-12-30T09:26:18.980151+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -1020,6 +1068,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "0eccaa86-29af-4dc9-9939-33e277cfa6ea",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1875,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Baner ac Amserau Cymru, 26/04/1876: https://amgueddfa.org/prensa/recortes/1876-04-26-2/",
+      "lote": "2b86e92a-5aaa-4d7c-a135-7344e4151e27",
+      "value": "En septiembre de 1875 la lista del Eisteddfod de Navidad ya tenía 40 temas."
+    },
+    "created_at": "2026-12-30T09:26:18.980151+00:00",
+    "reviewed_at": "2026-12-30T09:26:18.980151+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "0f604287-f473-45d3-9e20-d86d649ee796",
     "type": "fact",
     "coleccion": "trelew",
@@ -1151,6 +1215,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "115c20af-08b9-46c7-93e4-1a7b51fa01fb",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1881,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Y Celt, 30/09/1881: https://amgueddfa.org/prensa/recortes/1881-09-30/",
+      "lote": "2b86e92a-5aaa-4d7c-a135-7344e4151e27",
+      "value": "1881-06-06"
+    },
+    "created_at": "2026-12-30T09:26:18.980151+00:00",
+    "reviewed_at": "2026-12-30T09:26:18.980151+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -1529,6 +1609,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "16c3a089-0809-4fc5-a35f-847df704cf80",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1892,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Celt, 02/12/1892: https://amgueddfa.org/prensa/recortes/1892-12-02/",
+      "lote": "2b86e92a-5aaa-4d7c-a135-7344e4151e27",
+      "value": "Hubo dudas sobre qué coro había sido el mejor en «Ni phlygwn byth i lawr». Se anunció que competirían otra vez con la misma obra en Navidad, en Gaiman; no hallamos noticia de que se hiciera."
+    },
+    "created_at": "2026-12-30T09:26:18.980151+00:00",
+    "reviewed_at": "2026-12-30T09:26:18.980151+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "16eaf3d2-2780-4627-927c-d543dcc8db68",
     "type": "fact",
     "coleccion": "chubut",
@@ -1569,6 +1665,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "17b37917-2ca4-4e43-b1c0-2990a6a1e9bb",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1892,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Celt, 02/12/1892: https://amgueddfa.org/prensa/recortes/1892-12-02/",
+      "lote": "2b86e92a-5aaa-4d7c-a135-7344e4151e27",
+      "value": "Como este Eisteddfod fue el 30 de agosto, la fiesta de San David en Trelew (1 de marzo de 1892), con papas y repollos, fue otra. La noticia de Gaiman no nombra una exposición agrícola, aunque es muy breve: no alcanza para descartar lo que cuenta Chaktoura."
+    },
+    "created_at": "2026-12-30T09:26:18.980151+00:00",
+    "reviewed_at": "2026-12-30T09:26:18.980151+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -2921,6 +3033,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "289c4b2a-9b52-4c7b-99dc-6bddc893dc67",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1891,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Celt, 28/08/1891: https://amgueddfa.org/prensa/recortes/1891-08-28/",
+      "lote": "2b86e92a-5aaa-4d7c-a135-7344e4151e27",
+      "value": "Antes del Eisteddfod se esperaban cinco coros para el premio principal (la crónica posterior cuenta tres) y había quejas por la falta de jurados."
+    },
+    "created_at": "2026-12-30T09:26:18.980151+00:00",
+    "reviewed_at": "2026-12-30T09:26:18.980151+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "28bdc390-4de0-4db6-a9a4-757ec3802884",
     "type": "upload",
     "coleccion": "chubut",
@@ -3103,6 +3231,22 @@
     },
     "created_at": "2026-11-20T07:03:48.568139+00:00",
     "reviewed_at": "2026-11-20T07:03:48.568139+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "2b85d128-08bd-4d33-87d6-4f44ecc1b125",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1895,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_silla",
+      "fuente": "Y Celt, 13/12/1895: https://amgueddfa.org/prensa/recortes/1895-12-13/",
+      "lote": "2b86e92a-5aaa-4d7c-a135-7344e4151e27",
+      "value": "Gwilym Lewis"
+    },
+    "created_at": "2026-12-30T09:26:18.980151+00:00",
+    "reviewed_at": "2026-12-30T09:26:18.980151+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -3440,6 +3584,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "2fc42a70-129f-42fc-9119-c0300b21be50",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1895,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Celt, 13/12/1895: https://amgueddfa.org/prensa/recortes/1895-12-13/",
+      "lote": "2b86e92a-5aaa-4d7c-a135-7344e4151e27",
+      "value": "El tema del sillón fue «Cenedlgarwr» (El patriota). Gwilym Lewis era hijo de John Lewis, a quien llamaban «y Top» porque vivía en la casa más alta de Gaiman."
+    },
+    "created_at": "2026-12-30T09:26:18.980151+00:00",
+    "reviewed_at": "2026-12-30T09:26:18.980151+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "2ff3c722-3394-4532-80c8-fd104652da9f",
     "type": "fact",
     "coleccion": "chubut",
@@ -3613,6 +3773,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "336ae10e-23b0-45d7-a72e-27ed4a538f89",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1887,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Baner ac Amserau Cymru, 12/10/1887: https://amgueddfa.org/prensa/recortes/1887-10-12/",
+      "lote": "2b86e92a-5aaa-4d7c-a135-7344e4151e27",
+      "value": "Ese mismo día, 2 de mayo, el Gorsedd se reunió en Gaiman, a orillas del río Chubut, con público alrededor de las piedras. Lo cuenta Gutyn Ebrill (Griffith Griffiths), que firma como archidruida de Patagonia. Allí se anunció un Eisteddfod Nacional de Patagonia para un año y un día después, en mayo de 1888; no hallamos noticia de que se hiciera."
+    },
+    "created_at": "2026-12-30T09:26:18.980151+00:00",
+    "reviewed_at": "2026-12-30T09:26:18.980151+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "336c29dc-64d9-4a93-81e6-de23146699bf",
     "type": "fact",
     "coleccion": "chubut",
@@ -3658,6 +3834,22 @@
     },
     "created_at": "2026-12-23T23:09:15.257618+00:00",
     "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "33c82d9d-9045-489c-b0a8-e414370f9e19",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1892,
+    "item_id": null,
+    "payload": {
+      "field": "ganador_silla",
+      "fuente": "Y Celt, 02/12/1892: https://amgueddfa.org/prensa/recortes/1892-12-02/",
+      "lote": "2b86e92a-5aaa-4d7c-a135-7344e4151e27",
+      "value": "William Hughes (Glan Caeron)"
+    },
+    "created_at": "2026-12-30T09:26:18.980151+00:00",
+    "reviewed_at": "2026-12-30T09:26:18.980151+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -5529,6 +5721,22 @@
     "display_name": "Raúl Horacio Comes"
   },
   {
+    "id": "4f73ffb8-b88d-43bb-8774-98bb1edbc054",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1886,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Celt, 11/02/1887: https://amgueddfa.org/prensa/recortes/1887-02-11/",
+      "lote": "2b86e92a-5aaa-4d7c-a135-7344e4151e27",
+      "value": "Se eligió Trelew porque allí había un salón bastante grande, según las noticias de cartas de noviembre y diciembre de 1886."
+    },
+    "created_at": "2026-12-30T09:26:18.980151+00:00",
+    "reviewed_at": "2026-12-30T09:26:18.980151+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "4fb7b47f-2683-4d47-a820-c2b80c24bd06",
     "type": "fact",
     "coleccion": "chubut",
@@ -5629,6 +5837,22 @@
     },
     "created_at": "2026-11-19T22:56:14.458787+00:00",
     "reviewed_at": "2026-11-19T22:56:14.458787+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "5149eb0d-27b6-43be-b53a-0f4201d86d4a",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1875,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Baner ac Amserau Cymru, 08/03/1876: https://amgueddfa.org/prensa/recortes/1876-03-08-3/",
+      "lote": "2b86e92a-5aaa-4d7c-a135-7344e4151e27",
+      "value": "si"
+    },
+    "created_at": "2026-12-30T09:26:18.980151+00:00",
+    "reviewed_at": "2026-12-30T09:26:18.980151+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -6279,6 +6503,22 @@
     "created_at": "2026-11-14T10:40:20.976516+00:00",
     "reviewed_at": "2026-11-14T10:41:29.12004+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "58928a15-7f42-4da9-b782-f76be1ff589f",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1892,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Y Celt, 02/12/1892: https://amgueddfa.org/prensa/recortes/1892-12-02/",
+      "lote": "2b86e92a-5aaa-4d7c-a135-7344e4151e27",
+      "value": "1892-08-30"
+    },
+    "created_at": "2026-12-30T09:26:18.980151+00:00",
+    "reviewed_at": "2026-12-30T09:26:18.980151+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "58b9944a-d0a4-4fd2-8ae1-12313c3f10c1",
@@ -7312,6 +7552,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "65fc2a68-ee15-4057-8c1c-f85e4975578c",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1875,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "Baner ac Amserau Cymru, 08/03/1876: https://amgueddfa.org/prensa/recortes/1876-03-08-3/",
+      "lote": "2b86e92a-5aaa-4d7c-a135-7344e4151e27",
+      "value": "Rawson"
+    },
+    "created_at": "2026-12-30T09:26:18.980151+00:00",
+    "reviewed_at": "2026-12-30T09:26:18.980151+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "6609d0bb-3962-410c-815f-1e5280c4b760",
     "type": "fact",
     "coleccion": "chubut",
@@ -8338,6 +8594,22 @@
     },
     "created_at": "2026-11-14T14:09:32.072233+00:00",
     "reviewed_at": "2026-11-14T14:09:32.072233+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "719bfefa-9395-47b6-a9e6-9b2300f42090",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1876,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Baner ac Amserau Cymru, 08/03/1876 y 24/01/1877: https://amgueddfa.org/prensa/recortes/1876-03-08-3/ y https://amgueddfa.org/prensa/recortes/1877-01-24/",
+      "lote": "2b86e92a-5aaa-4d7c-a135-7344e4151e27",
+      "value": "Hubo un Eisteddfod en Rawson el día de Navidad de 1875. No sabemos si es esta misma edición, anotada como de 1876, o si hubo otra. En julio de 1876, en la fiesta del Desembarco, se habló del «Eisteddfod de la próxima Navidad», pero era un plan: no hallamos noticia de que se hiciera."
+    },
+    "created_at": "2026-12-30T09:26:18.980151+00:00",
+    "reviewed_at": "2026-12-30T09:26:18.980151+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -10917,6 +11189,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "913b6576-4c57-4fbb-96b5-fb4c0b01e911",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1893,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Celt, 02/12/1892: https://amgueddfa.org/prensa/recortes/1892-12-02/",
+      "lote": "2b86e92a-5aaa-4d7c-a135-7344e4151e27",
+      "value": "Y Celt cuenta una discusión parecida sobre los coros en el Eisteddfod de Gaiman del 30 de agosto de 1892: no se sabía cuál había sido el mejor. No habla de la tonalidad. No sabemos si es el mismo caso, contado con otro año, o si pasó dos veces."
+    },
+    "created_at": "2026-12-30T09:26:18.980151+00:00",
+    "reviewed_at": "2026-12-30T09:26:18.980151+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "9176e487-3d01-4086-af69-9cdcb209acdc",
     "type": "fact",
     "coleccion": "mimosa",
@@ -11111,6 +11399,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "933485b8-2feb-4f62-ab29-5fcac60d64c8",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1892,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Celt, 25/03/1892: https://amgueddfa.org/prensa/recortes/1892-03-25/",
+      "lote": "2b86e92a-5aaa-4d7c-a135-7344e4151e27",
+      "value": "El 5 de enero de 1892 una comisión del «Eisteddfod General» se reunió en Gaiman. Aprobó los temas y nombró jurados de música a T. B. Williams y R. O. Jones; los directores de los coros elegirían a uno más. Gwilym Lewis fue el secretario de esa reunión. La nota no dice la fecha del Eisteddfod: suponemos que era este."
+    },
+    "created_at": "2026-12-30T09:26:18.980151+00:00",
+    "reviewed_at": "2026-12-30T09:26:18.980151+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -12691,6 +12995,22 @@
     },
     "created_at": "2026-11-14T14:09:20.944203+00:00",
     "reviewed_at": "2026-11-14T14:09:20.944203+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "a44db8ff-57c6-4523-9eea-2a556c846444",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1883,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Celt, 07/03/1884: https://amgueddfa.org/prensa/recortes/1884-03-07/",
+      "lote": "2b86e92a-5aaa-4d7c-a135-7344e4151e27",
+      "value": "También se anunció un «Eisteddvod Rawson» para el día de Navidad, «como de costumbre», con reuniones a la 1 y a las 5. La entrada costaba 10 dólares; los niños pagaban la mitad. El aviso no trae el año: lo deducimos, porque se publicó en Gales en marzo de 1884. No hallamos noticia de cómo salió."
+    },
+    "created_at": "2026-12-30T09:26:18.980151+00:00",
+    "reviewed_at": "2026-12-30T09:26:18.980151+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -14655,6 +14975,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "bec9926c-1ac1-498f-a8ee-4e7fbd7f7201",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1889,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Celt, 03/05/1889: https://amgueddfa.org/prensa/recortes/1889-05-03/",
+      "lote": "2b86e92a-5aaa-4d7c-a135-7344e4151e27",
+      "value": "Una carta del 7 de marzo de 1889 cuenta que el Día de San David (1 de marzo) hubo un paseo en tren a Puerto Madryn, donde se encontraron muchos amigos. No nombra un Eisteddfod en Trelew ese día, aunque tampoco lo niega. También dice que los metodistas calvinistas hacían el culto, en Trelew, en una sala de la compañía del ferrocarril."
+    },
+    "created_at": "2026-12-30T09:26:18.980151+00:00",
+    "reviewed_at": "2026-12-30T09:26:18.980151+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "bed15045-82f9-4b88-8c91-2ba9a6220a6f",
     "type": "fact",
     "coleccion": "mimosa",
@@ -15145,6 +15481,22 @@
     },
     "created_at": "2026-11-14T14:07:27.752471+00:00",
     "reviewed_at": "2026-11-14T14:07:27.752471+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "c3abd66e-3105-441e-a18d-b182ddacb4a1",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1875,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Baner ac Amserau Cymru, 08/03/1876: https://amgueddfa.org/prensa/recortes/1876-03-08-3/",
+      "lote": "2b86e92a-5aaa-4d7c-a135-7344e4151e27",
+      "value": "1875-12-25"
+    },
+    "created_at": "2026-12-30T09:26:18.980151+00:00",
+    "reviewed_at": "2026-12-30T09:26:18.980151+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -15712,6 +16064,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "cb45774a-df35-414d-a06e-35febe7e56b9",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1891,
+    "item_id": null,
+    "payload": {
+      "field": "end_date",
+      "fuente": "Y Celt, 08/01/1892: https://amgueddfa.org/prensa/recortes/1892-01-08/",
+      "lote": "2b86e92a-5aaa-4d7c-a135-7344e4151e27",
+      "value": "1891-08-21"
+    },
+    "created_at": "2026-12-30T09:26:18.980151+00:00",
+    "reviewed_at": "2026-12-30T09:26:18.980151+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "cb4b90b9-6a38-4fb8-8904-b57e75fcc8d9",
     "type": "tag",
     "coleccion": "chubut",
@@ -15809,6 +16177,22 @@
     },
     "created_at": "2026-11-14T14:09:05.475305+00:00",
     "reviewed_at": "2026-11-14T14:09:05.475305+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "cdb8fd37-50ff-4699-8f4a-96e1503fd31b",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1895,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Celt, 13/12/1895: https://amgueddfa.org/prensa/recortes/1895-12-13/",
+      "lote": "2b86e92a-5aaa-4d7c-a135-7344e4151e27",
+      "value": "Tres coros compitieron con «Seren Unig» (Estrella solitaria), la obra principal. Ganó el coro de Bryn Gwyn."
+    },
+    "created_at": "2026-12-30T09:26:18.980151+00:00",
+    "reviewed_at": "2026-12-30T09:26:18.980151+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -16590,6 +16974,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "d9c528cd-c2fd-49fa-8178-609b7c623dca",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1883,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Celt, 11/05/1883: https://amgueddfa.org/prensa/recortes/1883-05-11/",
+      "lote": "2b86e92a-5aaa-4d7c-a135-7344e4151e27",
+      "value": "Para el lunes de Pentecostés (14 de mayo) se anunció un Eisteddfod de Frondeg y Gaiman, con sillón. El tema era «Methiant a llwyddiant yn y Wladfa» (Fracaso y éxito en la colonia). Es un anuncio de marzo: no dice quién ganó, y no sabemos si es el sillón de William Hughes."
+    },
+    "created_at": "2026-12-30T09:26:18.980151+00:00",
+    "reviewed_at": "2026-12-30T09:26:18.980151+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "d9cdcd2d-93d9-419a-98c7-dc6463c6f22f",
     "type": "fact",
     "coleccion": "chubut",
@@ -16890,6 +17290,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "de79433d-c6a0-46cc-8f31-032f8c2d97bd",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1895,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Y Celt, 13/12/1895: https://amgueddfa.org/prensa/recortes/1895-12-13/",
+      "lote": "2b86e92a-5aaa-4d7c-a135-7344e4151e27",
+      "value": "1895-09-27"
+    },
+    "created_at": "2026-12-30T09:26:18.980151+00:00",
+    "reviewed_at": "2026-12-30T09:26:18.980151+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -17359,6 +17775,22 @@
     },
     "created_at": "2026-11-14T14:09:53.417+00:00",
     "reviewed_at": "2026-11-14T14:09:53.417+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "e42f323d-a78a-457e-aa64-89bd9f9136e1",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1875,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Baner ac Amserau Cymru, 08/03/1876: https://amgueddfa.org/prensa/recortes/1876-03-08-3/",
+      "lote": "2b86e92a-5aaa-4d7c-a135-7344e4151e27",
+      "value": "Una carta de Rawson, del 15 de enero de 1876, cuenta que el Eisteddfod se hizo el día de Navidad, «con entusiasmo». Hubo poca competencia: la llegada seguida de contingentes de inmigrantes desordenó a los escritores jóvenes justo cuando había que terminar los trabajos. Hubo discursos, saludos, recitados y canto. No nombra ganadores."
+    },
+    "created_at": "2026-12-30T09:26:18.980151+00:00",
+    "reviewed_at": "2026-12-30T09:26:18.980151+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -18313,6 +18745,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "f1ad9557-9f0e-4d05-ae52-056e2e7c4ad1",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1895,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Celt, 13/12/1895: https://amgueddfa.org/prensa/recortes/1895-12-13/",
+      "lote": "2b86e92a-5aaa-4d7c-a135-7344e4151e27",
+      "value": "Hubo entre 600 y 700 personas, según el Rev. J. C. Evans."
+    },
+    "created_at": "2026-12-30T09:26:18.980151+00:00",
+    "reviewed_at": "2026-12-30T09:26:18.980151+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "f1c9ba45-8f6e-40b5-81c9-a95370b9a4ab",
     "type": "tag",
     "coleccion": "chubut",
@@ -18449,6 +18897,22 @@
     },
     "created_at": "2026-11-20T10:11:33.301197+00:00",
     "reviewed_at": "2026-11-20T10:11:33.301197+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "f4552ecc-0e7a-47c5-ab33-8f5ab4a59922",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1892,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Celt, 02/12/1892: https://amgueddfa.org/prensa/recortes/1892-12-02/",
+      "lote": "2b86e92a-5aaa-4d7c-a135-7344e4151e27",
+      "value": "Ganó el sillón con una pryddest (poema largo) sobre Esdras. El diario lo nombra solo como «Caeron»."
+    },
+    "created_at": "2026-12-30T09:26:18.980151+00:00",
+    "reviewed_at": "2026-12-30T09:26:18.980151+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -18741,6 +19205,22 @@
     },
     "created_at": "2026-12-23T07:16:53.007332+00:00",
     "reviewed_at": "2026-12-23T07:16:53.007332+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "f9675419-54f5-44ae-9f70-e5ff818a8e24",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1887,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Celt, 01/07/1887: https://amgueddfa.org/prensa/recortes/1887-07-01/",
+      "lote": "2b86e92a-5aaa-4d7c-a135-7344e4151e27",
+      "value": "Las cartas de abril anunciaban un «grandioso eisteddfod» en Gaiman para el 2 de mayo de 1887. No hallamos una crónica que cuente cómo salió ni quién ganó."
+    },
+    "created_at": "2026-12-30T09:26:18.980151+00:00",
+    "reviewed_at": "2026-12-30T09:26:18.980151+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -19216,9 +19696,9 @@
     "item_id": null,
     "payload": {
       "field": "start_date",
-      "fuente": "Y Drych, 10/12/1891, p. 2: https://newspapers.library.wales/view/3540720/3540722/14/",
+      "fuente": "Y Celt, 08/01/1892: https://amgueddfa.org/prensa/recortes/1892-01-08/",
       "lote": "df4b272f-6678-484a-9468-e449d39f3ba0",
-      "value": "1891-08-21"
+      "value": "1891-08-20"
     },
     "created_at": "2026-12-26T11:30:22.244216+00:00",
     "reviewed_at": "2026-12-26T11:30:22.244216+00:00",

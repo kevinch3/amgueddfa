@@ -2924,6 +2924,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "2779688b-ef46-43b8-82ea-8241369e26f4",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1883,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Baner ac Amserau Cymru, 26/03/1884: https://amgueddfa.org/prensa/recortes/1884-03-26/",
+      "lote": "679142dc-ea88-436a-9f4c-7c91900a3942",
+      "value": "El Eisteddfod de Navidad de 1883 se hizo en Trerawson. Una carta de la colonia del 12 de enero de 1884 cuenta que fue «bastante chico», porque mucha gente estaba regando o en la obra del canal nuevo. Hubo pocas composiciones y en varios concursos no alcanzaron el nivel exigido, pero la concurrencia fue animada y, según entendía quien escribe, dejó ganancia."
+    },
+    "created_at": "2026-12-30T21:55:34.274568+00:00",
+    "reviewed_at": "2026-12-30T21:55:34.274568+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "27827099-c261-43dd-8a57-02a029c81071",
     "type": "fact",
     "coleccion": "gaiman",
@@ -13151,7 +13167,7 @@
       "field": "other",
       "fuente": "Y Celt, 07/03/1884: https://amgueddfa.org/prensa/recortes/1884-03-07/",
       "lote": "2b86e92a-5aaa-4d7c-a135-7344e4151e27",
-      "value": "Se anunció un «Eisteddvod Rawson» para el día de Navidad, «como de costumbre», con reuniones a la 1 y a las 5. La entrada costaba 10 dólares; los niños pagaban la mitad. El aviso no trae el año: lo deducimos, porque se publicó en Gales en marzo de 1884. No hallamos noticia de cómo salió."
+      "value": "Se anunció un «Eisteddvod Rawson» para el día de Navidad, «como de costumbre», con reuniones a la 1 y a las 5. La entrada costaba 10 dólares; los niños pagaban la mitad. El aviso no trae el año: lo deducimos, porque se publicó en Gales en marzo de 1884."
     },
     "created_at": "2026-12-30T09:26:18.980151+00:00",
     "reviewed_at": "2026-12-30T09:26:18.980151+00:00",

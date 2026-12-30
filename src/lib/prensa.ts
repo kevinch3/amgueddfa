@@ -144,13 +144,14 @@ export function fechaIso(numero: string): string {
   return numero.slice(0, 10).replace(/(-00)+$/, '');
 }
 
-/** Words in brackets at the end of a headline: ours, not a stray mark ("LA COLONIA. [El canal]"). */
-const ENTRE_CORCHETES = /\[[^[\]]*\p{L}[^[\]]*\]\s*$/u;
+/** What closes a headline and is part of it, with the stray marks after it: words in brackets, ours ("LA COLONIA. [El canal]"),
+ *  or words, a year or a doubt in parentheses, as printed ("SAN MARTIN (ELECCIONES)"). */
+const CIERRE = /(\[[^[\]]*\p{L}[^[\]]*\]|\([^()]*[\p{L}\p{N}?][^()]*\))[\s\-—_,;:'"|\\/[\]()*=~]*$/u;
 
 /** A printed headline, tidied for a list: OCR leaves stray marks around it ("-I ADOLYGIAD. I"). */
 export function titular(titulo: string): string {
   const s = titulo.replace(/^[\s\-—_.,;:'"|!?\\/[\]()*=~]+/, '');
-  return (ENTRE_CORCHETES.test(s) ? s : s.replace(/[\s\-—_,;:'"|\\/[\]()*=~]+$/, '')).replace(/\s+/g, ' ').trim();
+  return (CIERRE.test(s) ? s.replace(CIERRE, '$1') : s.replace(/[\s\-—_,;:'"|\\/[\]()*=~]+$/, '')).replace(/\s+/g, ' ').trim();
 }
 
 const SIN_TITULO = /^\[?(no title|sin título|family notices|advertising)\]?$/i;

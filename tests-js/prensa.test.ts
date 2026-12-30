@@ -253,6 +253,16 @@ describe('the press', () => {
     expect(n.articulos.map((a) => [a.n, a.titulo, titular(a.titulo)])).toEqual([[12, 'LA COLONIA. [El canal]', 'LA COLONIA. [El canal]']]);
   });
 
+  it('a headline that ends with words, a year or a doubt in parentheses keeps the closing one', () => {
+    const enteros = ['Del genio de Sarmiento (El Maestro)', 'NACIMIENTO DE JOSE HERNÁNDEZ (1834)', 'Y CACIQUE CREMALAN (?)', 'ARROZ CON LECHE (estilo galés.)', 'Confederación General de Trabajo (C.G.T.)', 'Y WLADFA. (Parhâd llythyr “Berwyn.”)', 'LA COLONIA (Sud) Y SU GENTE (1882)'];
+    expect(enteros.map(titular)).toEqual(enteros);
+    // Stray marks after it go; the bracket or parenthesis stays.
+    expect(['SAN MARTIN (ELECCIONES) -', 'LA COLONIA. [El canal] —', 'FUTBOL (viene de la página 1) )'].map(titular)).toEqual(['SAN MARTIN (ELECCIONES)', 'LA COLONIA. [El canal]', 'FUTBOL (viene de la página 1)']);
+    // One that closes nothing in the headline is still a stray mark, and a headline all in parentheses loses both.
+    expect(['GOHEBIAETHAU. )', 'GOHEBIAETHAU. ()', 'GOHEBIAETHAU. (- )', 'LA COLONIA) (', '(DE NUESTRO CORRESPONSAL.)', 'LA COLONIA (galesa) Y SU GENTE)'].map(titular))
+      .toEqual(['GOHEBIAETHAU.', 'GOHEBIAETHAU.', 'GOHEBIAETHAU.', 'LA COLONIA', 'DE NUESTRO CORRESPONSAL.', 'LA COLONIA (galesa) Y SU GENTE']);
+  });
+
   it('only the reading from the page image is shown; pages still waiting are named', () => {
     const n = parseNumero(TEXT);
     expect(legibles(n).map((a) => a.n)).toEqual([1]);

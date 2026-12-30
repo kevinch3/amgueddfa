@@ -69,7 +69,7 @@ A box of mixed papers is sorted piece by piece before anything else. Each piece 
 | The piece is | It goes to | How |
 |---|---|---|
 | An issue (or loose pages) of a newspaper the site holds as a press collection (Y Drafod) | that collection, as an issue | clean the photos (skill `paper-photos`), then `python3 -m scripts.prensa.recibir --coleccion y-drafod --fecha <printed date> --prestador "<lender>" p1.jpg p2.jpg …`. A day the collection already has from the library becomes a second copy beside it, not a second issue; `--suplemento` only when it really is another issue of that day |
-| An issue of another newspaper or magazine | a new press collection | add the title to `src/data/colecciones.json` (`grupo: prensa`, `forma: numeros`, `visibilidad_por_defecto: privado`), its name in the 7 language files and a migration (row and badge), as `docs/reglas.md` says; then `recibir` as above |
+| An issue of another newspaper or magazine | a new press collection | add the title to `src/data/colecciones.json` (`grupo: prensa`, `forma: numeros`, `visibilidad_por_defecto: privado`), its name in the 4 language files and a migration (row and badge), as `docs/reglas.md` says; then `recibir` as above |
 | Anything else that is not of an Eisteddfod (letters, chapel papers, photos, certificates) | `../.museo/<Group>/<year>/`, held private until issue 30 | add its row to `../.museo/README.md`: what it is, who lent it, what would be public |
 
 Rules for all three:

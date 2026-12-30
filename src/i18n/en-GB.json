@@ -1165,7 +1165,7 @@
     "limite_traducciones": "In the translated versions of the site, the titles and text of documents and contributions are shown in their original language and marked as Spanish, even though they are sometimes in Welsh.",
     "limite_videos": "The videos are on YouTube and were published by other people: captions depend on them.",
     "evaluacion_titulo": "How we evaluated it",
-    "evaluacion_1": "On {fecha} we carried out a self-evaluation: automated tests with axe-core on every type of page and in all seven languages, and checks of contrast, keyboard use, text enlarged to 200%, text spacing and reflow on screens 320 pixels wide.",
+    "evaluacion_1": "On {fecha} we carried out a self-evaluation: automated tests with axe-core on every type of page and in every language of the site, and checks of contrast, keyboard use, text enlarged to 200%, text spacing and reflow on screens 320 pixels wide.",
     "evaluacion_2": "It has not yet been tested by people who use screen readers or other assistive technologies. If you use one, your feedback would help us enormously.",
     "tecnologias": "The site uses HTML, CSS, WAI-ARIA and JavaScript. Pages can be read without JavaScript; it is needed to sign in and contribute.",
     "contacto_titulo": "If you come across a barrier",

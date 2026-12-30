@@ -48,7 +48,7 @@ const articulos = defineCollection({
 const festivales = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/festivales' }),
   schema: z.object({
-    lang: z.enum(['es', 'cy', 'en', 'zh', 'it', 'fr', 'sv']).default('es'),
+    lang: z.enum(['es', 'cy', 'en', 'zh']).default('es'),
     traducidoDe: z.enum(['es', 'cy', 'en']).optional(),
   }),
 });

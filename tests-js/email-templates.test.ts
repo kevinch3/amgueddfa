@@ -2,9 +2,10 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { render } from '../scripts/email_templates.mjs';
+import { RETIRED_LANGS } from '../src/lib/pagina-unica';
 
 const ROOT = join(__dirname, '..');
-const LANGS: [string, string][] = [['es', 'es-AR'], ['cy', 'cy-AR'], ['en', 'en-GB'], ['zh', 'zh-Hans'], ['it', 'it'], ['fr', 'fr'], ['sv', 'sv']];
+const LANGS: [string, string][] = [['es', 'es-AR'], ['cy', 'cy-AR'], ['en', 'en-GB'], ['zh', 'zh-Hans']];
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /**
@@ -44,6 +45,8 @@ describe('sign-in emails in the account language', () => {
       }
       expect(sendAs(committed, undefined)).toBe(sendAs(committed, 'es'));
       expect(sendAs(committed, 'de')).toBe(sendAs(committed, 'es'));
+      // An account that kept a language the site no longer has (#537).
+      for (const l of RETIRED_LANGS) expect(sendAs(committed, l), l).toBe(sendAs(committed, 'es'));
     });
   }
 });

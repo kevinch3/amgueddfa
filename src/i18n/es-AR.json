@@ -1165,7 +1165,7 @@
     "limite_traducciones": "En las versiones traducidas del sitio, los títulos y los textos de los documentos y de los aportes se muestran en su idioma original y están marcados como español, aunque a veces estén en galés.",
     "limite_videos": "Los videos están en YouTube y fueron publicados por terceros: los subtítulos dependen de ellos.",
     "evaluacion_titulo": "Cómo lo evaluamos",
-    "evaluacion_1": "El {fecha} hicimos una autoevaluación: pruebas automáticas con axe-core en cada tipo de página y en los siete idiomas, y revisión del contraste, del uso con teclado, del texto ampliado al 200 %, del espaciado del texto y de la adaptación a pantallas de 320 píxeles de ancho.",
+    "evaluacion_1": "El {fecha} hicimos una autoevaluación: pruebas automáticas con axe-core en cada tipo de página y en todos los idiomas del sitio, y revisión del contraste, del uso con teclado, del texto ampliado al 200 %, del espaciado del texto y de la adaptación a pantallas de 320 píxeles de ancho.",
     "evaluacion_2": "Aún no lo han probado personas que usan lectores de pantalla u otras tecnologías de apoyo. Si usted usa alguna, su opinión nos resulta de gran ayuda.",
     "tecnologias": "El sitio usa HTML, CSS, WAI-ARIA y JavaScript. Las páginas pueden leerse sin JavaScript; para ingresar y hacer aportes, es necesario.",
     "contacto_titulo": "Si encuentra una barrera",

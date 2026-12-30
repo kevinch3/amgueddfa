@@ -8,11 +8,12 @@
 //   node scripts/redirect_stubs.mjs [dist] [site] [movidos.json]
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
+import { RETIRED_LANGS } from '../src/lib/pagina-unica.ts';
 
 const DIST = process.argv[2] ?? 'dist';
 const SITE = (process.argv[3] ?? 'https://amgueddfa.org').replace(/\/+$/, '');
 const COLLECTION = 'eisteddfod';
-const LOCALES = ['cy', 'en', 'zh', 'it', 'fr', 'sv'];
+const LOCALES = ['cy', 'en', 'zh'];
 
 function* walk(dir) {
   for (const name of readdirSync(dir)) {
@@ -66,6 +67,23 @@ export const NEW_SEGMENTS = new Set([
 
 let stubs = 0;
 let copies = 0;
+// Languages the site no longer has (#537): /fr/lugares/ → /lugares/, one forwarding page per page the other languages
+// have (the 404 page forwards the rest: deep pages, and addresses older than #189). It runs first, while the language
+// folders hold only real pages.
+let retired = 0;
+for (const file of existsSync(join(DIST, LOCALES[0])) ? [...walk(join(DIST, LOCALES[0]))] : []) {
+  const rel = relative(join(DIST, LOCALES[0]), file);
+  if (!rel.endsWith('index.html') || !existsSync(join(DIST, rel))) continue;
+  const to = `/${rel.split(sep).join('/').replace(/index\.html$/, '')}`;
+  for (const l of RETIRED_LANGS) {
+    const dest = join(DIST, l, rel);
+    if (existsSync(dest)) continue;
+    mkdirSync(dirname(dest), { recursive: true });
+    writeFileSync(dest, stub(to, 'es'));
+    retired++;
+  }
+}
+stubs += retired;
 const roots = [join(DIST, COLLECTION), ...LOCALES.map((l) => join(DIST, l, COLLECTION))].filter(existsSync);
 for (const root of roots) {
   for (const file of walk(root)) {
@@ -155,4 +173,4 @@ for (const page of A_LA_RAIZ) {
     stubs++;
   }
 }
-console.log(`redirect_stubs: ${stubs} forwarding pages, ${copies} files copied to their old address`);
+console.log(`redirect_stubs: ${stubs} forwarding pages (${retired} of languages the site no longer has), ${copies} files copied to their old address`);

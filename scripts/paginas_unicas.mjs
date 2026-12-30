@@ -1,5 +1,5 @@
 // Deep pages built once (docs/reglas.md, rule 4; src/lib/pagina-unica.ts). Runs after
-// `astro build`, which still renders every page in all 7 languages:
+// `astro build`, which still renders every page in all 4 languages:
 //
 //   1. for each language, learn the label dictionary (Spanish text → translated text)
 //      from the Spanish and translated renders of every deep page;
@@ -16,9 +16,9 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEEP_PREFIXES, DICT_DIR, LABEL_ATTRS, decodeEntities, isDeep, localizeHref, translateText } from '../src/lib/pagina-unica.ts';
 
-export const LANGS = ['cy', 'en', 'zh', 'it', 'fr', 'sv'];
-const TAGS = { es: 'es-AR', cy: 'cy-AR', en: 'en-GB', zh: 'zh-Hans', it: 'it', fr: 'fr', sv: 'sv' };
-const NAMES = { es: 'Español', cy: 'Cymraeg', en: 'English', zh: '简体中文', it: 'Italiano', fr: 'Français', sv: 'Svenska' };
+export const LANGS = ['cy', 'en', 'zh'];
+const TAGS = { es: 'es-AR', cy: 'cy-AR', en: 'en-GB', zh: 'zh-Hans' };
+const NAMES = { es: 'Español', cy: 'Cymraeg', en: 'English', zh: '简体中文' };
 const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr', 'param', '!doctype']);
 
 /** Tags, comments, whole script/style elements, and text between them. */

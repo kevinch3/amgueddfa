@@ -31,6 +31,13 @@ export const IDIOMA_KEY = 'amg:idioma';
 /** Where the build writes each language's dictionary, under the site base. */
 export const DICT_DIR = 'i18n-paginas';
 
+/**
+ * Languages the site no longer has (2026-12-30, #537). Their old addresses (/fr/…) lead to the same page in
+ * Spanish: scripts/redirect_stubs.mjs writes a forwarding page for each page the other languages have, and the 404
+ * page forwards the rest. An old ?l=fr, or one of them kept in the browser, counts as no language chosen.
+ */
+export const RETIRED_LANGS = ['it', 'fr', 'sv'] as const;
+
 /** Attributes whose text is a label to translate. */
 export const LABEL_ATTRS = ['aria-label', 'title', 'alt', 'placeholder'] as const;
 

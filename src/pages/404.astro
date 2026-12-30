@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { DEFAULT_LOCALE, LOCALES, locale, t } from '../lib/i18n';
 import { EISTEDDFOD_SEGMENTS, rootUrl, url } from '../lib/paths';
-import { DEEP_PATTERNS, DEEP_PREFIXES, LANG_PARAM } from '../lib/pagina-unica';
+import { DEEP_PATTERNS, DEEP_PREFIXES, LANG_PARAM, RETIRED_LANGS } from '../lib/pagina-unica';
 
 // GitHub Pages answers every missing address with the Spanish /404.html, /cy/… ones
 // included. That page hops to the 404 in the address's language (/cy/404/), which
@@ -16,11 +16,13 @@ const moved = [...EISTEDDFOD_SEGMENTS].filter(Boolean);
 const deeps = [...DEEP_PREFIXES];
 const deepShapes = DEEP_PATTERNS.map((re) => re.source);
 const param = LANG_PARAM;
+// Languages the site no longer has (#537): /fr/eisteddfod/item/x/ → /eisteddfod/item/x/, in Spanish.
+const retired = [...RETIRED_LANGS];
 ---
 <Base title={t('no_encontrada.titulo')} noindex>
   <Fragment slot="head">
     {isDefault ? (
-      <script is:inline define:vars={{ base, others, moved, deeps, deepShapes, param }}>
+      <script is:inline define:vars={{ base, others, moved, deeps, deepShapes, param, retired }}>
         (function () {
           var b = base.replace(/\/+$/, '') + '/';
           var path = location.pathname;
@@ -28,6 +30,10 @@ const param = LANG_PARAM;
           // insert the collection, keeping the language, query and hash.
           var rest = path.indexOf(b) === 0 ? path.slice(b.length) : '';
           var parts = rest.split('/');
+          // Dropped together with any empty segment after it: "/fr//x.org/" must not become "//x.org/", another site.
+          // Each hop takes a segment away, so it cannot loop.
+          var gone = retired.indexOf(parts[0]) >= 0;
+          if (gone) do { parts.shift(); } while (parts.length > 1 && !parts[0]);
           var lead = others.indexOf(parts[0]) >= 0 ? parts.shift() : '';
           var page = (moved.indexOf(parts[0]) >= 0 ? 'eisteddfod/' : '') + parts.join('/');
           var deep = deeps.some(function (d) { return page.indexOf(d) === 0 && page.length > d.length; })
@@ -38,7 +44,7 @@ const param = LANG_PARAM;
             location.replace(b + page + '?' + q.toString() + location.hash);
             return;
           }
-          if (page !== parts.join('/')) {
+          if (gone || page !== parts.join('/')) {
             location.replace(b + (lead ? lead + '/' : '') + page + location.search + location.hash);
             return;
           }

@@ -1,5 +1,5 @@
 {{ $l := "es" }}{{ with .Data.lang }}{{ $l = printf "%v" . }}{{ end }}<!doctype html>
-<html lang="{{ if eq $l "cy" }}cy-AR{{ else if eq $l "en" }}en-GB{{ else if eq $l "zh" }}zh-Hans{{ else if eq $l "it" }}it{{ else if eq $l "fr" }}fr{{ else if eq $l "sv" }}sv{{ else }}es-AR{{ end }}">
+<html lang="{{ if eq $l "cy" }}cy-AR{{ else if eq $l "en" }}en-GB{{ else if eq $l "zh" }}zh-Hans{{ else }}es-AR{{ end }}">
   <body style="font-family: Georgia, serif; color: #22282b; background: #fdfcf8; padding: 24px;">
     <h2 style="color: #22282b;">Amgueddfa Eisteddfod y Wladfa</h2>
 {{ if eq $l "cy" }}
@@ -23,27 +23,6 @@
     <p style="font-size: 32px; font-weight: bold; letter-spacing: 6px; font-family: monospace;">{{ .Token }}</p>
     <p>验证码一小时内有效。</p>
     <p style="color: #4d5557; font-size: 14px;">如果您没有请求这封邮件，请忽略它：没有它，任何人都无法登录。</p>
-{{ else if eq $l "it" }}
-    <p>Per accedere, premi il pulsante:</p>
-    <p><a href="{{ .ConfirmationURL }}" style="display: inline-block; background: #a14f33; color: #ffffff; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: bold;">Entra nel museo</a></p>
-    <p style="font-size: 14px;">Il pulsante funziona nello stesso browser in cui hai chiesto l'email. Se sei su un altro dispositivo, scrivi questo codice nella pagina di accesso:</p>
-    <p style="font-size: 32px; font-weight: bold; letter-spacing: 6px; font-family: monospace;">{{ .Token }}</p>
-    <p>Scade tra un'ora.</p>
-    <p style="color: #4d5557; font-size: 14px;">Se non hai chiesto questa email, ignorala: nessuno può entrare senza.</p>
-{{ else if eq $l "fr" }}
-    <p>Pour vous connecter, appuyez sur le bouton :</p>
-    <p><a href="{{ .ConfirmationURL }}" style="display: inline-block; background: #a14f33; color: #ffffff; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: bold;">Entrer dans le musée</a></p>
-    <p style="font-size: 14px;">Le bouton fonctionne dans le navigateur où vous avez demandé l'e-mail. Si vous êtes sur un autre appareil, saisissez ce code sur la page de connexion :</p>
-    <p style="font-size: 32px; font-weight: bold; letter-spacing: 6px; font-family: monospace;">{{ .Token }}</p>
-    <p>Il expire dans une heure.</p>
-    <p style="color: #4d5557; font-size: 14px;">Si vous n'avez pas demandé cet e-mail, ignorez-le : personne ne peut se connecter sans lui.</p>
-{{ else if eq $l "sv" }}
-    <p>Tryck på knappen för att logga in:</p>
-    <p><a href="{{ .ConfirmationURL }}" style="display: inline-block; background: #a14f33; color: #ffffff; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: bold;">Gå in i museet</a></p>
-    <p style="font-size: 14px;">Knappen fungerar i samma webbläsare som du bad om e-postmeddelandet i. Om du använder en annan enhet, skriv in den här koden på inloggningssidan:</p>
-    <p style="font-size: 32px; font-weight: bold; letter-spacing: 6px; font-family: monospace;">{{ .Token }}</p>
-    <p>Koden gäller i en timme.</p>
-    <p style="color: #4d5557; font-size: 14px;">Om du inte bad om det här meddelandet kan du strunta i det: ingen kan logga in utan det.</p>
 {{ else }}
     <p>Para ingresar, tocá el botón:</p>
     <p><a href="{{ .ConfirmationURL }}" style="display: inline-block; background: #a14f33; color: #ffffff; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: bold;">Entrar al museo</a></p>

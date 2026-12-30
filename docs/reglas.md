@@ -14,7 +14,7 @@ Decisions without a test, and what may be done without asking: `docs/decisiones.
    A small festival (a town, a school, a chapel) is still its own collection, with
    `"familia": "otros"`: it keeps its own years, facts and database id, and its pages
    live under the group page `/eisteddfod/otros/<id>/` («Otros eisteddfodau»). Adding
-   one more is the same data change: the entry, its names in the 7 languages
+   one more is the same data change: the entry, its names in the 4 languages
    (`festivales`, `festivales_cy`, `insignias.archivista-<id>`) and a migration with its
    `colecciones` row and badge. Test: `tests-js/otros.test.ts`.
 
@@ -32,7 +32,7 @@ Decisions without a test, and what may be done without asking: `docs/decisiones.
    `supabase/tests/colecciones.test.ts`.
 
 3. **A type is added to the site-wide list (`tipos` in `colecciones.json`) with its
-   name in all 7 languages (`categorias.<tipo>`) before any record uses it**, and a
+   name in all 4 languages (`categorias.<tipo>`) before any record uses it**, and a
    collection lists the types it uses.
    Test: `tests-js/colecciones.test.ts`.
 
@@ -45,7 +45,11 @@ Decisions without a test, and what may be done without asking: `docs/decisiones.
    Mark archive and community text with `lang={contentLang()}` so it is never
    swapped. A new deep page type is added to `DEEP_PREFIXES` in
    `src/lib/pagina-unica.ts`.
+   An address in a language the site no longer has (`/fr/…`; `RETIRED_LANGS` there) leads to
+   the same page in Spanish: a forwarding page for each browse page (`scripts/redirect_stubs.mjs`), the
+   404 page for the rest. An old `?l=fr`, or one of them kept in the browser, counts as no language chosen. Never use one of those codes for a collection or a page.
    Test: the build itself (`scripts/paginas_unicas.mjs`), `tests-js/pagina-unica.test.ts`,
+   `tests-js/no-encontrada.test.ts`, `tests-js/redirect-stubs.test.ts`,
    `tests-js/build.test.ts`.
 
 5. **Nothing is public unless its record says so.** Every record has one level:
@@ -74,8 +78,10 @@ Decisions without a test, and what may be done without asking: `docs/decisiones.
    real limit (GitHub Pages; it counts no files). `npm run build` prints the size per folder, and
    fails over budget, naming the folders with the most files. Past 700 MB or 20,000 files it only
    warns: 20,000 is Cloudflare Pages' limit, so staying under it keeps that host open as a
-   fallback, and the old addresses (about 7,200 files: 5,515 forwarding pages and 1,667 copies of
-   `.md` and `.json` files, only 13 MB in all) go after 2027-06.
+   fallback, and the old addresses (about 5,800 files: 4,093 forwarding pages and 1,745 copies of
+   `.md` and `.json` files, only 13 MB in all) go after 2027-06. The languages the site no longer has
+   (`RETIRED_LANGS`, #537) add 3 forwarding pages for each page the other languages have (2,244 files,
+   1 MB, on 2026-12-30), with no end date.
    What repeats on thousands of pages is stored once: the list of contributed sources is one file
    (`/fuente/aportes.json`, asked for only when a live contribution needs it: `loadSources` in
    `src/lib/fuentes.ts`), and a press issue draws the icon of its buttons once (`src/lib/iconos.ts`)
@@ -177,7 +183,7 @@ and what is by eye.
 ## Cartas de la colonia
 
 `/prensa/cartas/` (`src/pages/prensa/cartas.astro`) gathers the letters the papers printed. `src/data/cartas.json` lists
-who wrote each, when, and the clippings that print it; the sentence about each letter and each person is in the 7 files of
+who wrote each, when, and the clippings that print it; the sentence about each letter and each person is in the 4 files of
 `src/i18n/` (`cartas.resumen.<id>`, `cartas.personas.<id>`).
 
 - **The text of a letter lives once, in its clipping.** Even the passage quoted on the page is cut from it.
@@ -186,7 +192,7 @@ who wrote each, when, and the clippings that print it; the sentence about each l
   yet shows «En preparación»; adding the clipping, as an issue of its own (`-2` too) or as an article of one, opens it.
 - `escrita` is the day the letter was written (`00` for an unknown day or month), or `null` when the paper does not say:
   the page then gives the day it was published.
-- A new letter is one entry and its sentence in the 7 languages. A clipping signed by someone of the series that no entry
+- A new letter is one entry and its sentence in the 4 languages. A clipping signed by someone of the series that no entry
   names fails the test.
 - A writer has a name of their own with 3 letters or more; one or two go under «Escribieron de paso» (`de-paso`, with
   `autor`). A letter is listed once, at its first printing; a reprint, or a summary of someone else's letter, is not one.
@@ -196,7 +202,7 @@ who wrote each, when, and the clippings that print it; the sentence about each l
 ## La colonia en 1882, en números
 
 `/prensa/colonia-1882/` draws the government's report for 1882, as Y Drych printed it. The numbers are in
-`src/data/colonia-1882.json`, the words in the 7 files of `src/i18n/` (`colonia1882`).
+`src/data/colonia-1882.json`, the words in the 4 files of `src/i18n/` (`colonia1882`).
 
 - **Only what the report says**, and each number is in the clipping the page links to. Sums and ratios are worked out in
   `src/lib/colonia-1882.ts`; a figure in a picture always has its number written beside it.
@@ -251,7 +257,7 @@ word (its spelling too), with its author and day.
    of its structured data) and `desde`, the earliest year it can have material from
    (the forms use it; 1850 when absent). Its pages go under its group's address
    (`url()` reads the group), and it gets no forwarding pages at old addresses.
-2. Add its name to `festivales` and `festivales_cy` in all 7 files of `src/i18n/` (an Eisteddfod festival also needs `festivales_corto`, its one-word name on the album of years).
+2. Add its name to `festivales` and `festivales_cy` in all 4 files of `src/i18n/` (an Eisteddfod festival also needs `festivales_corto`, its one-word name on the album of years).
 3. Run `npm test` and `python3 -m pytest tests`.
 
 ### A press collection
@@ -412,7 +418,7 @@ new numbers after the highest one, and the originals untouched. Tests: `tests/te
 Eisteddfodau outside Patagonia are gathered by country on «Eisteddfodau en el mundo»
 (`/eisteddfod/mundo/`, one block on the archive home; both appear once a country has a
 festival). A country is a group page: an entry in `familias` of `colecciones.json`
-(`{ "id": "australia", "clase": "pais", "pais": "AU" }`) with its name in the 7 languages
+(`{ "id": "australia", "clase": "pais", "pais": "AU" }`) with its name in the 4 languages
 (`festivales.<id>`, `festivales_cy.<id>`). Each festival is its own collection with
 `"familia": "<country id>"`, its own `pais`, `region`, `idiomas` and `desde`, default
 `privado`, and a migration with its `colecciones` row and badge. Its pages live at

@@ -19,7 +19,7 @@ import { festivalSummary, rollOfHonour, type EditionRow } from '../src/lib/festi
 import { applyTags } from '../src/lib/tags';
 import type { FestivalSlug, Item } from '../src/lib/types';
 import { MEDIA_BASE, collectionPrefix } from '../src/lib/paths';
-import { isDeep } from '../src/lib/pagina-unica';
+import { RETIRED_LANGS, isDeep } from '../src/lib/pagina-unica';
 import { cuando, enlaceParte, leible, personas } from '../src/lib/cartas';
 import { iguales, legibles, paginasPendientes, piezas, textoDe } from '../src/lib/prensa';
 import { itemHref } from '../src/lib/enlace';
@@ -451,7 +451,7 @@ describe('static build', () => {
     expect(es.sec).toContain('Cómo funciona');
     expect(es.sec.match(/<svg[^>]*aria-hidden="true"/g)).toHaveLength(3); // the drawings are decorative
     expect(read('contribuir/index.html')).not.toContain('Para contribuir tenés que ingresar');
-    for (const [l, title] of [['cy', "Sut mae'n gweithio"], ['en', 'How it works'], ['zh', '参与方式'], ['it', 'Come funziona'], ['fr', 'Comment ça marche'], ['sv', 'Så fungerar det']]) {
+    for (const [l, title] of [['cy', "Sut mae'n gweithio"], ['en', 'How it works'], ['zh', '参与方式']]) {
       const s = steps(`${l}/contribuir/index.html`);
       expect(s.items, l).toBe(3);
       expect(s.sec.replace(/&#39;/g, "'"), l).toContain(title);
@@ -1313,7 +1313,7 @@ describe('static build', () => {
   });
 
   it('anyone can write without an account: /contacto/ in every language, the box on edition pages, a footer link, /contact forwards', () => {
-    for (const l of ['', 'cy', 'en', 'zh', 'it', 'fr', 'sv']) {
+    for (const l of ['', ...OTHER_LANGS]) {
       const page = readFileSync(join(DIST, l, 'contacto', 'index.html'), 'utf8');
       expect(page, l).toContain('<form class="mensaje-form" data-mensaje');
       expect(page, l).toContain(`data-idioma="${l || 'es'}"`);
@@ -1509,7 +1509,7 @@ describe('static build', () => {
     const raw = (p: string) => readFileSync(join(DIST, p), 'utf8');
     const cartas = personas().flatMap((p) => p.lista);
     if (!cartas.some(leible)) return;
-    for (const l of ['', 'cy/', 'en/', 'zh/', 'it/', 'fr/', 'sv/']) {
+    for (const l of LOCALES.map((x) => (x === DEFAULT_LOCALE ? '' : `${x}/`))) {
       const page = raw(`${l}prensa/cartas/index.html`);
       expect(page.match(/data-orden="/g), l).toHaveLength(cartas.length);
       expect(page.match(/class="ct-hoja[ "]/g), l).toHaveLength(cartas.length);
@@ -1533,7 +1533,7 @@ describe('static build', () => {
 
   it('«La colonia en 1882, en números»: in every language, linked from Prensa and the letters', () => {
     const raw = (p: string) => readFileSync(join(DIST, p), 'utf8');
-    for (const l of ['', 'cy/', 'en/', 'zh/', 'it/', 'fr/', 'sv/']) {
+    for (const l of LOCALES.map((x) => (x === DEFAULT_LOCALE ? '' : `${x}/`))) {
       const page = raw(`${l}prensa/colonia-1882/index.html`);
       expect(page, l).not.toMatch(/colonia1882\.|\{\w+\}(?=[^<]*<\/(?:h2|p)>)/);
       expect(page, l).toMatch(/href="[^"]*recortes\/1883-04-26\/(?:\?l=\w+)?#a\d"/);
@@ -1590,7 +1590,7 @@ describe('static build', () => {
     const spanishPages = () =>
       htmlFiles()
         .map((f) => f.slice(DIST.length + 1))
-        .filter((f) => !(OTHERS as readonly string[]).includes(f.split('/')[0]));
+        .filter((f) => !([...OTHERS, ...RETIRED_LANGS] as readonly string[]).includes(f.split('/')[0]));
     /** The same text in another language, for assertions. */
     const tIn = (l: (typeof LOCALES)[number], key: string, vars?: Record<string, string | number>) => {
       setLocale(l);
@@ -1670,18 +1670,18 @@ describe('static build', () => {
     });
 
     it('the language menu lists every language, marking the current one', () => {
-      const html = read('sv/chubut/1937/index.html');
+      const html = read('zh/chubut/1937/index.html');
       expect(html).toContain('<details class="menu-cabecera idiomas" data-menu>');
       for (const l of LOCALES) expect(html).toContain(`hreflang="${LOCALE_INFO[l].tag}" lang="${LOCALE_INFO[l].tag}" data-idioma="${l}"`);
-      expect(html).toMatch(/data-idioma="sv" aria-current="true"/);
-      expect(html).toContain(tIn('sv', 'idiomas.original'));
+      expect(html).toMatch(/data-idioma="zh" aria-current="true"/);
+      expect(html).toContain(tIn('zh', 'idiomas.original'));
       expect(read('chubut/1937/index.html')).not.toContain(t('idiomas.original'));
     });
 
     it('structured data points at the page in its language', () => {
       const year = read('en/chubut/1937/index.html');
       expect(year).toContain(`"url":"${SITE}/en/eisteddfod/chubut/1937/"`);
-      expect(read('fr/index.html')).toContain(`"inLanguage":"fr"`);
+      expect(read('zh/index.html')).toContain(`"inLanguage":"zh-Hans"`);
     });
 
     it('missing addresses in another language hop to that language\'s 404, keeping the address', () => {
@@ -1693,6 +1693,28 @@ describe('static build', () => {
         expect(html, l).toContain('history.replaceState');
         expect(html, l).toContain(tIn(l, 'no_encontrada.titulo'));
         expect(html, l).not.toContain("'/404/?desde='");
+      }
+    });
+
+    it('an address in a language the site no longer has leads to the same page in Spanish, and nothing names it (#537)', () => {
+      const raw = (p: string) => readFileSync(join(DIST, p), 'utf8');
+      const deep = (p: string) => isDeep(p.replace(/index\.html$/, ''));
+      const forwards = (html: string) => html.includes('http-equiv="refresh"');
+      const pages = spanishPages().filter((p) => p !== '404.html' && !deep(p) && !forwards(raw(p)));
+      expect(pages.length).toBeGreaterThan(500);
+      for (const l of RETIRED_LANGS) {
+        for (const p of pages) {
+          const to = `/${p.replace(/index\.html$/, '')}`;
+          const html = raw(`${l}/${p}`);
+          expect(html, `${l}/${p}`).toContain(`location.replace(${JSON.stringify(to)} + location.search + location.hash)`);
+          expect(html, `${l}/${p}`).toContain(`<link rel="canonical" href="${SITE}${to}">`);
+        }
+        // Only forwarding pages, one for each page.
+        expect(htmlFiles(join(DIST, l)).length, l).toBe(pages.length);
+        for (const p of ['index.html', 'cy/index.html', 'eisteddfod/chubut/1937/index.html', `eisteddfod/item/${pub().id}/index.html`, 'sitemap.xml', 'llms.txt']) {
+          expect(raw(p), `${p} ${l}`).not.toMatch(new RegExp(`hreflang="${l}"|data-idioma="${l}"|amgueddfa\\.org/${l}/|[?&]l=${l}\\b`));
+        }
+        expect(existsSync(join(DIST, 'i18n-paginas', `${l}.json`)), l).toBe(false);
       }
     });
 
@@ -1876,7 +1898,7 @@ describe('static build', () => {
       expect(read(`en/item/${item.id}/index.html`)).toMatch(/<h1 lang="es">/);
       // A deep page is read in any language from its Spanish page, so it marks content there too (rule 4).
       expect(read(`item/${item.id}/index.html`)).toMatch(/<h1 lang="es">/);
-      expect(read('fr/general/chubut/index.html')).toMatch(/<span lang="es">/);
+      expect(read('zh/general/chubut/index.html')).toMatch(/<span lang="es">/);
       for (const f of ['index.html', 'chubut/1937/index.html']) expect(read(f), f).not.toContain('lang="es"');
     });
 

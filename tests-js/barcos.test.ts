@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { BARCOS, CAPITULOS, aLaVista, citar, completar, enMapa, enUnaLinea, esLibro, etiquetas, fuenteValida, juntar, llenar, naves, repetidas, ruta, sinPresentar, textos, trazo, validar, type Barco, type Datos, type Ficha, type Fuente, type Libro, type Nave, type Punto } from '../src/lib/barcos';
+import { ALTO_ETIQUETA, BARCOS, CAPITULOS, CHUBUT, aLaVista, citar, completar, enMapa, enUnaLinea, esLibro, etiquetas, fuenteValida, juntar, llenar, naves, repetidas, ruta, sinPresentar, textos, trazo, validar, type Barco, type Datos, type Ficha, type Fuente, type Libro, type Nave, type Punto } from '../src/lib/barcos';
 import { MODELOS, cruzar } from '../src/lib/barcos/cruces';
 import { LISTAS_DIARIOS } from '../src/lib/barcos/listas';
 import { enCamino, pasoLeido, tramo } from '../src/lib/barcos/navegar';
@@ -89,6 +89,13 @@ describe('validar', () => {
     const viaje = nave().viaje!;
     expect(errores({ viaje: { ...viaje, pasos: [paso(10), paso(20)] } })).toEqual(['a, viaje: los pasos van de norte a sur']);
     expect(errores({ viaje: { ...viaje, pasos: [paso(80), paso(0)] } })).toEqual(['a, viaje: p80 fuera del mapa']);
+  });
+  it('lets a step go north only on a voyage that says so, and then each step carries the points before it', () => {
+    const viaje = nave().viaje!, vuelve = [paso(10), paso(-20), paso(-10)], orden = 'ruta' as const, malos = ['a, viaje: los puntos intermedios van en \u00abpor\u00bb del viaje, o en cada paso si dice \u00aborden\u00bb'];
+    expect(errores({ viaje: { ...viaje, pasos: vuelve, orden } })).toEqual([]);
+    expect(errores({ viaje: { ...viaje, orden } })).toEqual(['a, viaje: dice \u00aborden\u00bb y va siempre de norte a sur']);
+    expect(errores({ viaje: { ...viaje, pasos: vuelve, orden, por: [[5, 5]] } })).toEqual(malos);
+    expect(errores({ viaje: { ...viaje, pasos: [paso(10), { ...paso(0), por: [[5, 5]] }] } })).toEqual(malos);
   });
   it('wants a voyage with its introduction, two steps, and what each one tells', () => {
     const viaje = nave().viaje!, corto = ['a, viaje: va con su presentación y dos pasos por lo menos'];
@@ -191,6 +198,11 @@ describe('the map', () => {
     expect(r.puntos).toEqual([enMapa(50, 0), enMapa(25, -10), enMapa(0, 0)]);
     expect(r.paso).toEqual([0, 2]);
   });
+  it('keeps the order of the steps on a voyage that turns back', () => {
+    const r = ruta({ orden: 'ruta', por: [], pasos: [paso(10), { ...paso(-20), por: [[0, 5]] }, paso(-10)] });
+    expect(r.puntos).toEqual([enMapa(10, 0), enMapa(0, 5), enMapa(-20, 0), enMapa(-10, 0)]);
+    expect(r.paso).toEqual([0, 2, 3]);
+  });
   it('draws a path from the first point to the last', () => {
     expect(trazo([[1, 2]])).toBe('M1 2');
     expect(trazo([[0, 0], [10, 10]])).toMatch(/^M0 0C.* 10 10$/);
@@ -212,6 +224,13 @@ describe('the map', () => {
     expect(pasoLeido(4, 1, false, true)).toBe(4); // step 5 chosen with the buttons, then reading on from the first
     expect(pasoLeido(0, 11, false, false)).toBe(0); // coming up from the end of the page
   });
+  it('never writes a number over «Chubut»', () => {
+    for (const b of naves(BARCOS)) {
+      const r = ruta(b.viaje), ps = r.paso.map((k) => r.puntos[k]), x0 = Math.min(8, Math.floor(Math.min(...ps.map(([x]) => x)) - 6));
+      const encima = etiquetas(ps, x0, x0 + 80).filter((e) => e.x < CHUBUT.x + CHUBUT.w && e.x + e.w > CHUBUT.x && e.y < CHUBUT.y && e.y + ALTO_ETIQUETA > CHUBUT.y - 2.4);
+      expect(encima, b.id).toEqual([]);
+    }
+  });
   it('gives every step a number; steps too close to tell apart share one label, and labels do not cover each other', () => {
     const ps: Punto[] = [[60, 5], [60, 30], [59, 32], [30, 80], [29, 81], [28, 82]], es = etiquetas(ps);
     expect(es.map((e) => e.texto)).toEqual(['1', '2 y 3', '4 a 6']);
@@ -230,6 +249,11 @@ describe('a ship in few words', () => {
     const goleta = silueta({ nombre: 'G', largo: null, dibujo: 'goleta' } as Nave);
     expect(goleta).toContain('stroke-dasharray');
     expect(goleta).toContain('Silueta del G, sin medidas');
+    const vapor = silueta({ nombre: 'V', largo: null, dibujo: 'vapor' } as Nave);
+    expect(vapor).toContain('stroke-dasharray');
+    expect(vapor).not.toMatch(/<path fill="#(22282b|3a3a38)"/); // an outline: no dark hull or funnel
+    expect(errores({ largo: null, dibujo: 'vapor' })).toEqual([]);
+    expect(errores({ largo: 90, dibujo: 'vapor' })).toEqual(['a: «vapor» es para los que no tienen medidas']);
     expect(silueta(nave())).not.toContain('stroke-dasharray');
     expect(silueta({ nombre: 'B' })).toBe('');
   });

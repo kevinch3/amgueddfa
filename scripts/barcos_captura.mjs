@@ -19,7 +19,7 @@ const args = process.argv.slice(2), soloSiluetas = args[0] === '--siluetas', [sa
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'barcos-'));
 await build({ stdin: { contents: "import { montar } from './src/lib/barcos/mimosa'; window.escena = montar(document.querySelector('#e'), () => {});", resolveDir: RAIZ, loader: 'ts' }, bundle: true, format: 'iife', outfile: path.join(tmp, 'b.js') });
 fs.writeFileSync(path.join(tmp, 'i.html'), '<!doctype html><style>body{margin:0}#e{width:100vw;height:100vh}canvas{display:block;width:100%;height:100%}</style><div id="e"></div><script src="b.js"></script>');
-await build({ stdin: { contents: "export { silueta } from './src/lib/barcos/silueta'; export { BARCOS, naves } from './src/lib/barcos';", resolveDir: RAIZ, loader: 'ts' }, bundle: true, format: 'esm', platform: 'node', outfile: path.join(tmp, 's.mjs') });
+await build({ stdin: { contents: "export { silueta, marcoDe } from './src/lib/barcos/silueta'; export { BARCOS, naves } from './src/lib/barcos';", resolveDir: RAIZ, loader: 'ts' }, bundle: true, format: 'esm', platform: 'node', outfile: path.join(tmp, 's.mjs') });
 const browser = await chromium.launch({ executablePath: process.env.CHROME ?? '/usr/bin/google-chrome', headless: true, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const foto = async (vista, width, height) => {
   const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' });
@@ -41,10 +41,10 @@ if (vistas.length) {
     await sharp(await foto('barco', 1200, 960)).webp({ quality: 80 }).toFile(path.join(dir, 'mimosa.webp'));
     await sharp(await foto('barco', 1200, 630)).jpeg({ quality: 82 }).toFile(path.join(dir, 'mimosa.jpg'));
   }
-  const { silueta, BARCOS, naves } = await import(path.join(tmp, 's.mjs'));
+  const { silueta, marcoDe, BARCOS, naves } = await import(path.join(tmp, 's.mjs'));
   for (const b of naves(BARCOS).filter((x) => !x.modelo)) {
     const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
-    await page.setContent(`<!doctype html><style>body{margin:0;height:630px;display:grid;place-content:center;justify-items:center;gap:56px;background:#f3efe6;color:#22282b;font:600 64px Georgia,'URW Palladio L',serif}svg{width:1000px}</style>${silueta(b, (b.largo ?? 48) * 1.08)}<div>${b.nombre}, ${b.anio}</div>`);
+    await page.setContent(`<!doctype html><style>body{margin:0;height:630px;display:grid;place-content:center;justify-items:center;gap:56px;background:#f3efe6;color:#22282b;font:600 64px Georgia,'URW Palladio L',serif}svg{width:1000px}</style>${silueta(b, marcoDe(b))}<div>${b.nombre}, ${b.anio}</div>`);
     await sharp(await page.screenshot()).jpeg({ quality: 82 }).toFile(path.join(dir, `${b.id}.jpg`));
     await page.close();
   }

@@ -19,9 +19,13 @@ export interface Hueco { titulo: string; texto: string }
  * `parte`: the part of the ship's model it tells about, with the word of its button (`boton`).
  */
 export interface Ficha { id: string; parte?: string; boton?: string; titulo: string; resumen: string; parrafos: string[]; cita?: Cita; despues?: string[]; nota?: string; fuentes: Referencia[] }
-export interface Paso { lat: number; lon: number; cuando: string; titulo: string; parrafos: string[]; versiones?: Versiones }
-/** `por`: points the drawn route passes through between steps. */
-export interface Viaje { intro: string; por: [number, number][]; pasos: Paso[]; fuentes: Referencia[] }
+/** `por`: points the route passes before this step, on a voyage with `orden`. */
+export interface Paso { lat: number; lon: number; cuando: string; titulo: string; parrafos: string[]; versiones?: Versiones; por?: [number, number][] }
+/**
+ * `por`: points the drawn route passes through between steps, put in their place by latitude. `orden: 'ruta'`: a ship that at some
+ * point goes north (she turned back, or went up the Plate): the steps are drawn in the order of the list, each with its own `por`.
+ */
+export interface Viaje { intro: string; orden?: 'ruta'; por: [number, number][]; pasos: Paso[]; fuentes: Referencia[] }
 /** Someone of a ship without a list of names. `quien`: the name, or who it was when no source gives one. */
 export interface Alguien { quien: string; detalle?: string; texto: string }
 /** `lista`: `pasajeros` (the Mimosa's people, barcos-pasajeros.json) or the id of a list of barcos-listas.json. */
@@ -30,7 +34,8 @@ export interface Familias { lista?: string; parrafos?: string[]; cuentas?: { tit
 export interface Versiones { titulo: string; parrafos: string[] }
 /** `grupos`: how the deaths of the list of people are gathered, by the places of `eventos`. */
 export interface Murieron { parrafos?: string[]; versiones?: Versiones; grupos?: { titulo: string; lugares: string[] }[]; personas?: Alguien[]; falta?: Hueco; fuentes?: Referencia[] }
-export type Dibujo = 'velero' | 'goleta' | 'vesta' | 'orita';
+/** `goleta` and `vapor`: any schooner or steamer, in a dashed outline, for a ship whose sizes we do not have. */
+export type Dibujo = 'velero' | 'goleta' | 'vapor' | 'vesta' | 'orita';
 /** What a card of the index needs. With `viaje` (and then every chapter) the ship has a page of its own: `Nave`. */
 export interface Barco {
   id: string; nombre: string; anio: number; tipo?: string; largo?: number | null; ancho?: number; dibujo?: Dibujo; modelo?: string;
@@ -160,7 +165,8 @@ export function validar(d: Datos): string[] {
       for (const f of fs ?? []) if (!fuenteValida(f)) e.push(`${donde}: fuente inválida`);
     };
     if (RESERVADOS.includes(b.id) || !/^[a-z0-9-]+$/.test(b.id)) e.push(`${b.id}: no puede ser una dirección`);
-    if (b.dibujo && b.dibujo !== 'goleta' && !b.largo) e.push(`${b.id}: sin medidas, no se dibuja con trazo lleno`);
+    if (b.dibujo && !['goleta', 'vapor'].includes(b.dibujo) && !b.largo) e.push(`${b.id}: sin medidas, no se dibuja con trazo lleno`);
+    if (b.dibujo === 'vapor' && b.largo) e.push(`${b.id}: «vapor» es para los que no tienen medidas`);
     const saben = blancosDe(b);
     for (const [k, x] of Object.entries(b)) for (const h of new Set(cadenas(x).flatMap((s) => [...s.matchAll(/\{(\w+)\}/g)].map((q) => q[1])))) if (!saben.includes(h)) e.push(`${b.id}, ${k}: pide {${h}}, que la página no sabe llenar`);
     if (!b.viaje) {
@@ -198,7 +204,10 @@ export function validar(d: Datos): string[] {
     fuentes(`${b.id}, viaje`, viaje.fuentes);
     if (!viaje.intro?.trim() || viaje.pasos.length < 2) e.push(`${b.id}, viaje: va con su presentación y dos pasos por lo menos`);
     for (const p of viaje.pasos) { const [x, y] = enMapa(p.lat, p.lon); if (x < 0 || x > MARCO.w || y < 0 || y > MARCO.h) e.push(`${b.id}, viaje: ${p.titulo} fuera del mapa`); if (!p.parrafos.length || !p.titulo?.trim() || !p.cuando?.trim()) e.push(`${b.id}, viaje: ${p.titulo} sin texto`); }
-    if (viaje.pasos.some((p, i) => i > 0 && p.lat >= viaje.pasos[i - 1].lat)) e.push(`${b.id}, viaje: los pasos van de norte a sur`);
+    const sube = viaje.pasos.some((p, i) => i > 0 && p.lat >= viaje.pasos[i - 1].lat);
+    if (sube && !viaje.orden) e.push(`${b.id}, viaje: los pasos van de norte a sur`);
+    if (!sube && viaje.orden && viaje.pasos.length > 1) e.push(`${b.id}, viaje: dice «orden» y va siempre de norte a sur`);
+    if (viaje.orden ? viaje.por.length : viaje.pasos.some((p) => p.por)) e.push(`${b.id}, viaje: los puntos intermedios van en «por» del viaje, o en cada paso si dice «orden»`);
     const caps = textos(b), visto = aLaVista(b);
     for (const [cap, ts] of Object.entries(caps)) {
       // in what is in sight, and again with the folds open
@@ -211,9 +220,10 @@ export function validar(d: Datos): string[] {
   return e;
 }
 
-/** Every point of a route from north to south, and where each step falls in it. */
-export function ruta(v: Pick<Viaje, 'pasos' | 'por'>): { puntos: Punto[]; paso: number[] } {
-  const todos = [...v.pasos.map((p, i) => ({ lat: p.lat, lon: p.lon, i })), ...v.por.map(([lat, lon]) => ({ lat, lon, i: -1 }))].sort((a, b) => b.lat - a.lat);
+/** Every point of a route, from north to south or in the order of the list (`orden`), and where each step falls in it. */
+export function ruta(v: Pick<Viaje, 'pasos' | 'por' | 'orden'>): { puntos: Punto[]; paso: number[] } {
+  const suelto = ([lat, lon]: [number, number]) => ({ lat, lon, i: -1 }), pasos = v.pasos.map((p, i) => ({ lat: p.lat, lon: p.lon, i }));
+  const todos = v.orden ? pasos.flatMap((q) => [...(v.pasos[q.i].por ?? []).map(suelto), q]) : [...pasos, ...v.por.map(suelto)].sort((a, b) => b.lat - a.lat);
   return { puntos: todos.map((q) => enMapa(q.lat, q.lon)), paso: v.pasos.map((_, i) => todos.findIndex((q) => q.i === i)) };
 }
 
@@ -229,6 +239,8 @@ export function trazo(ps: Punto[]): string {
 /** A map label: the steps it names (from 1), its words, and its box in the map's units. */
 export interface Etiqueta { pasos: number[]; texto: string; x: number; y: number; w: number }
 export const ALTO_ETIQUETA = 4.7;
+/** Where the map writes «Chubut» (MapaViaje.astro): no number goes over it when there is room elsewhere. */
+export const CHUBUT = { x: 9, y: 98.5, w: 11.5, alto: 3.2 };
 /** The numbers of the steps beside their points. Steps too close to tell apart share one («10 a 12»), and no label covers a point or another label when there is room. */
 export function etiquetas(ps: Punto[], x0 = 0, x1 = MARCO.w): Etiqueta[] {
   const cerca = (a: Punto, b: Punto) => Math.hypot(a[0] - b[0], a[1] - b[1]) < ALTO_ETIQUETA;
@@ -241,6 +253,7 @@ export function etiquetas(ps: Punto[], x0 = 0, x1 = MARCO.w): Etiqueta[] {
     const candidatas = [0, -3, 3, -5.5, 5.5].flatMap((dy) => [Math.max(...cx) + 3.1, Math.min(...cx) - 3.1 - w].map((x) => ({ x, y: medio + dy - ALTO_ETIQUETA / 2 })));
     const costo = ({ x, y }: { x: number; y: number }) =>
       (x < x0 + 0.5 || x + w > x1 - 0.5 ? 100 : 0) +
+      (x < CHUBUT.x + CHUBUT.w && x + w > CHUBUT.x && y < CHUBUT.y + 0.6 && y + ALTO_ETIQUETA > CHUBUT.y - CHUBUT.alto ? 15 : 0) +
       ps.filter(([px, py]) => px > x - 1.6 && px < x + w + 1.6 && py > y - 1.6 && py < y + ALTO_ETIQUETA + 1.6).length * 10 +
       hechas.filter((h) => x < h.x + h.w + 0.5 && x + w > h.x - 0.5 && y < h.y + ALTO_ETIQUETA + 0.5 && y + ALTO_ETIQUETA > h.y - 0.5).length * 20;
     const mejor = candidatas.reduce((m, c) => (costo(c) < costo(m) ? c : m));

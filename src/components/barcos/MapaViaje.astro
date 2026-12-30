@@ -3,7 +3,7 @@
  * One voyage on the Atlantic: the route and its numbered points, the numbers of the list of steps. Complete without
  * JavaScript; with it, scripts/barcos.ts sails the ship (`data-nave`) to the step being read.
  */
-import { ALTO_ETIQUETA, MARCO, TIERRA, etiquetas, ruta, trazo, type Nave } from '../../lib/barcos';
+import { ALTO_ETIQUETA, CHUBUT, MARCO, TIERRA, etiquetas, ruta, trazo, type Nave } from '../../lib/barcos';
 interface Props { barco: Nave }
 const { barco } = Astro.props;
 const { puntos, paso } = ruta(barco.viaje);
@@ -16,7 +16,7 @@ const x0 = Math.min(8, Math.floor(Math.min(...enPasos.map(([x]) => x)) - 6)), d 
   <path d={TIERRA} fill="#efe8d8" stroke="#22383c" stroke-width=".25" />
   <path d="M0 60H94" stroke="#cfe0de" stroke-width=".3" />
   <g class="lugares"><text x={x0 + 58} y="58.9">Ecuador</text><text x="36" y="38">Océano</text><text x="36" y="42.2">Atlántico</text></g>
-  <g class="lugares tierra"><text x="25" y="73">Brasil</text><text x="9" y="98.5">Chubut</text><text x="70" y="50">África</text></g>
+  <g class="lugares tierra"><text x="25" y="73">Brasil</text><text x={CHUBUT.x} y={CHUBUT.y}>Chubut</text><text x="70" y="50">África</text></g>
   <path d={d} class="ruta" data-ruta />
   <path class="navegado" data-navegado />
   {enPasos.map(([x, y]) => <circle cx={x} cy={y} r="1" class="punto" />)}

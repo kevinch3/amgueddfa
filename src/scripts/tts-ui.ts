@@ -4,7 +4,7 @@ import { t } from '../lib/i18n';
 import { RITMOS, VOCES_TTS, VOZ_CY, esIdiomaTts, tamanoMb, type TtsLang } from '../lib/tts-voces';
 import { limpiarVocesViejas } from '../lib/tts-cache';
 import { elegirVoz, enApp } from '../lib/tts-sistema';
-import { extraerBloques, piezasDePagina, type Pieza, type TtsBloque } from '../lib/tts-texto';
+import { enOrden, extraerBloques, piezasDePagina, type Pieza, type TtsBloque } from '../lib/tts-texto';
 import { getAjustes, setAjustes } from './lectura';
 import { Lector, type Elegir, type TtsEstado, type TtsSnapshot } from './tts-motor';
 import { SonidoApple, esAppleTactil, silencio } from './tts-apple';
@@ -147,28 +147,31 @@ if (bar) {
     else announce('');
   }
 
-  /** The headings and paragraphs to read: a press article's own, a ship's page, or an editorial article's title, lead and body. */
-  function textOf(root: HTMLElement): HTMLElement[] {
+  /** The headings and paragraphs to read: a press article's own in one language, a ship's page, or an editorial article's title, lead and body. */
+  function textOf(root: HTMLElement, lang: TtsLang): HTMLElement[] {
     // A press article with no headline is called by its kind, in the page's language: that is not read.
-    const sel = root.matches('.np-articulo') ? ':scope > h3[lang], :scope > p:not(.np-meta, .np-pie)'
-      : root.matches('[data-tts-todo]') ? ':scope'
-      : '#articulo-titulo, .art-lead, .art-body';
-    return sel === ':scope' ? [root] : [...root.querySelectorAll<HTMLElement>(sel)];
+    if (root.matches('.np-articulo')) {
+      return [...root.querySelectorAll<HTMLElement>('h3 > [lang], p[lang]')].filter((el) => el.lang === lang || el.matches('.np-uno'));
+    }
+    return root.matches('[data-tts-todo]') ? [root] : [...root.querySelectorAll<HTMLElement>('#articulo-titulo, .art-lead, .art-body')];
   }
 
   const puede = (lang: string | undefined): lang is TtsLang => esIdiomaTts(lang) && Boolean(lang === 'cy' ? piper : sistema || enApp(navigator.userAgent));
   const triggers = [...document.querySelectorAll<HTMLButtonElement>('[data-tts-trigger]')];
   const deUno = (b: HTMLButtonElement) => !('ttsPagina' in b.dataset);
-  const pieza = (b: HTMLButtonElement): Pieza[] => (puede(b.dataset.ttsLang) ? [{ id: b.dataset.ttsTrigger!, lang: b.dataset.ttsLang, par: b.dataset.ttsPar }] : []);
-  /** What a button reads: its text or, for the page's button with no text of its own, every piece that has a button. */
-  const piezas = (b: HTMLButtonElement): Pieza[] =>
-    b.dataset.ttsTrigger ? pieza(b) : piezasDePagina(triggers.filter(deUno).flatMap(pieza), document.documentElement.dataset.idioma ?? 'es');
+  const idioma = document.documentElement.dataset.idioma ?? 'es';
+  const pieza = (b: HTMLButtonElement): Pieza[] => {
+    const langs = (b.dataset.ttsLang ?? '').split(' ').filter(puede);
+    return langs.length ? [{ id: b.dataset.ttsTrigger!, langs: enOrden(langs, idioma) }] : [];
+  };
+  /** What a button reads: its text, each of its languages whole, or, for the page's button with no text of its own, every piece that has a button, in one language. */
+  const piezas = (b: HTMLButtonElement): Pieza[] => (b.dataset.ttsTrigger ? pieza(b) : piezasDePagina(triggers.filter(deUno).flatMap(pieza), idioma));
 
   function open(btn: HTMLButtonElement): void {
     if (btn !== trigger) {
-      const found = piezas(btn).flatMap(({ id, lang }) => {
+      const found = piezas(btn).flatMap(({ id, langs }) => {
         const root = document.getElementById(id);
-        return root ? extraerBloques(textOf(root), lang) : [];
+        return root ? langs.flatMap((lang) => extraerBloques(textOf(root, lang), lang)) : [];
       });
       if (!found.length) return;
       trigger?.removeAttribute('aria-current');
@@ -176,8 +179,9 @@ if (bar) {
       btn.setAttribute('aria-current', 'true');
       blocks = found;
       const head = document.getElementById(btn.getAttribute('aria-describedby') ?? '');
-      titleEl.textContent = head?.textContent?.trim() ?? '';
-      titleEl.lang = head?.closest<HTMLElement>('[lang]')?.lang ?? '';
+      const suyo = head?.querySelector<HTMLElement>(`:scope > [lang="${found[0].lang}"]:not(:only-child)`) ?? head;
+      titleEl.textContent = suyo?.textContent?.trim() ?? '';
+      titleEl.lang = suyo?.closest<HTMLElement>('[lang]')?.lang ?? '';
       bar!.hidden = false;
       piper?.dejarDeBajar();
       lector.poner(found);

@@ -467,7 +467,6 @@ html[data-contraste='alto'] .st-some, html[data-contraste='alto'] .swatch.st-som
 .page-btn img { width: 100%; height: auto; } /* width/height attributes reserve the image's space (#173) */
 .page-btn .pn { position: absolute; right: 0.4rem; bottom: 0.4rem; font: 600 0.85rem/1 var(--sans); background: var(--ink); color: var(--paper-hi); padding: 0.3rem 0.5rem; border-radius: 3px; }
 
-.np-articulo > p:not(.np-meta, .np-pie) { white-space: pre-line; } /* a poem's or a list's lines, where a clipping keeps them (Recortes) */
 .textcard { background: var(--paper-hi); border: 1px solid var(--rule); padding: 1.1rem 1.25rem; max-width: var(--measure); white-space: pre-line; overflow-wrap: anywhere; }
 [data-ocr] summary { cursor: pointer; }
 [data-ocr] summary h2 { display: inline; }
@@ -494,6 +493,10 @@ html[data-contraste='alto'] .st-some, html[data-contraste='alto'] .swatch.st-som
 .lb-stage { display: flex; overflow: auto; touch-action: pan-x pan-y pinch-zoom; min-height: 0; }
 .lb-stage img { margin: auto; max-width: 100%; max-height: 100%; object-fit: contain; cursor: zoom-in; }
 .lb-stage.zoomed img { max-width: none; max-height: none; cursor: zoom-out; }
+/* A newspaper opens large (data-lb-ancho): a page wide enough to read its columns, a clipping, often a strip many screens tall, as wide as the screen. */
+.lb-stage.zoomed[data-ancho] img { margin: 0 auto; flex: none; align-self: flex-start; }
+.lb-stage.zoomed[data-ancho='pagina'] img { width: max(100%, 56rem); max-width: 82rem; }
+.lb-stage.zoomed[data-ancho='recorte'] img { max-width: 100%; }
 .lb-tools { display: flex; gap: 0.5rem; align-items: center; }
 .lb-nav { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom)); }
 .lb-btn { white-space: nowrap; min-width: 48px; min-height: 48px; padding: 0.5rem 1rem; font: 600 1rem/1 var(--sans); color: #f8f2e4; background: transparent; border: 2px solid #f8f2e499; border-radius: 4px; cursor: pointer; }

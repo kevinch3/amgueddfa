@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { borrarModelo, estadoModelo, limpiarVocesViejas, obtenerModelo, sha256Hex } from '../src/lib/tts-cache';
 import { pcmFloatToWav, phonemesToIds, type PiperConfig } from '../src/lib/tts-piper';
-import { dividirEnOraciones, normalizarParaTts, piezasDePagina, sinTitulosVacios } from '../src/lib/tts-texto';
+import { dividirEnOraciones, normalizarParaTts, enOrden, piezasDePagina, sinTitulosVacios } from '../src/lib/tts-texto';
 import { VOCES_TTS, VOZ_CY, esIdiomaTts, tamanoMb, urlModeloTts, type VozTts } from '../src/lib/tts-voces';
 
 function fakeIdb(): IDBFactory {
@@ -156,18 +156,23 @@ describe('headings with nothing to read under them', () => {
 });
 
 describe('what a whole page reads', () => {
-  const p = (id: string, lang: 'es' | 'cy', par?: string) => ({ id, lang, par });
-  const carta = [p('a2', 'es', 'a1'), p('a1', 'cy', 'a2')];
+  const lee = (piezas: Parameters<typeof piezasDePagina>[0], idioma: string) => piezasDePagina(piezas, idioma).map((x) => [x.id, ...x.langs]);
 
-  it('reads a translated piece once, in the language of the visit', () => {
-    expect(piezasDePagina(carta, 'es').map((x) => x.id)).toEqual(['a2']);
-    expect(piezasDePagina(carta, 'cy').map((x) => x.id)).toEqual(['a1']);
-    expect(piezasDePagina(carta, 'fr').map((x) => x.id)).toEqual(['a2']);
+  it('reads a piece in two languages once, in the language of the visit', () => {
+    const carta = [{ id: 'a1', langs: ['es', 'cy'] as const }].map((x) => ({ ...x, langs: [...x.langs] }));
+    expect(lee(carta, 'es')).toEqual([['a1', 'es']]);
+    expect(lee(carta, 'cy')).toEqual([['a1', 'cy']]);
+    expect(lee(carta, 'en')).toEqual([['a1', 'es']]);
   });
 
   it('keeps, in order, what exists in one language only', () => {
-    expect(piezasDePagina([p('a1', 'cy'), p('a2', 'es'), p('a3', 'cy')], 'es').map((x) => x.id)).toEqual(['a1', 'a2', 'a3']);
-    expect(piezasDePagina([p('a2', 'es', 'a1')], 'cy').map((x) => x.id)).toEqual(['a2']); // its original has no voice
+    expect(lee([{ id: 'a1', langs: ['cy'] }, { id: 'a2', langs: ['es'] }, { id: 'a3', langs: ['cy'] }], 'es')).toEqual([['a1', 'cy'], ['a2', 'es'], ['a3', 'cy']]);
+  });
+
+  it('the button of one piece reads its two languages, one whole after the other, the visitor’s first', () => {
+    expect(enOrden(['es', 'cy'], 'es')).toEqual(['es', 'cy']);
+    expect(enOrden(['es', 'cy'], 'cy')).toEqual(['cy', 'es']);
+    expect(enOrden(['es', 'cy'], 'en')).toEqual(['es', 'cy']);
   });
 });
 

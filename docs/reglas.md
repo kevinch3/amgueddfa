@@ -410,7 +410,9 @@ as an anchor inside it, so both addresses lead to it. The `.md` twin keeps both 
 
 The translations of a whole issue go in with `python3 -m scripts.prensa.traducciones <issue.md> <translations.json>`
 (it checks; `--escribir` writes): one paragraph per paragraph, the same figures, `[ilegible]` where the original has it,
-new numbers after the highest one, and the originals untouched. Tests: `tests/test_prensa_traducciones.py`,
+new numbers after the highest one, and the originals untouched. With the collection's folder and several files it does
+many issues at once, all or nothing, and makes the corrections those files bring to a transcription: only a letter
+misread, checked on the page image, found exactly once in its paragraph. Tests: `tests/test_prensa_traducciones.py`,
 `tests-js/prensa.test.ts` and the two-languages case of `tests-js/build.test.ts`, which goes over every pair.
 
 ### A festival from another country

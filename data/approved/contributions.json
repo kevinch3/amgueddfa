@@ -17734,6 +17734,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "e373c0b2-b3c1-4cea-a139-7665fcd3d757",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1865,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Baner ac Amserau Cymru, 23/06/1866: https://amgueddfa.org/prensa/recortes/1866-06-23/",
+      "lote": "7ed2cefa-f9d2-4254-afa4-724329383483",
+      "value": "Berwyn mandó a Gales la proclama del Gorsedd y el Eisteddfod anunciados para la Navidad de 1866 en Caer Antur, Rawson. Nombra a los bardos Berwyn, Watcyn ab Mair Gwilym, Cadfan Gwynedd y Dimol. En su carta del 6 de marzo de 1866 explica por qué lo anunciaron tan pronto: querían mantener viva la literatura."
+    },
+    "created_at": "2026-12-30T12:37:34.498631+00:00",
+    "reviewed_at": "2026-12-30T12:37:34.498631+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "e3777f3f-f6fc-48ac-a87b-1bb85d71396d",
     "type": "video_text",
     "coleccion": "chubut",
@@ -17823,6 +17839,22 @@
     },
     "created_at": "2026-12-30T09:26:18.980151+00:00",
     "reviewed_at": "2026-12-30T09:26:18.980151+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "e47b9641-7472-4b62-a556-c429088550bd",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1866,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Baner ac Amserau Cymru, 23/06/1866: https://amgueddfa.org/prensa/recortes/1866-06-23/",
+      "lote": "7ed2cefa-f9d2-4254-afa4-724329383483",
+      "value": "Anunciado, sin noticia de que se hiciera: Gorsedd y Eisteddfod en Caer Antur, Rawson, para el día de Navidad de 1866. Temas: un ensayo sobre el progreso de la nación galesa, un libro de lectura para la escuela, una aritmética para principiantes, un poema sobre la travesía del primer contingente y un canto nacional."
+    },
+    "created_at": "2026-12-30T12:37:34.498631+00:00",
+    "reviewed_at": "2026-12-30T12:37:34.498631+00:00",
     "display_name": "Kevin Roberts"
   },
   {

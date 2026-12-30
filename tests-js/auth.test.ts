@@ -342,8 +342,8 @@ describe('the account remembers its language for sign-in emails', () => {
     expect(await rememberLanguage(s.client, 'cy')).toBe(false);
     expect(s.updates).toEqual([]);
     s = session(null);
-    expect(await rememberLanguage(s.client, 'fr')).toBe(false);
-    expect(await rememberLanguage(null, 'fr')).toBe(false);
+    expect(await rememberLanguage(s.client, 'en')).toBe(false);
+    expect(await rememberLanguage(null, 'en')).toBe(false);
   });
 });
 
@@ -418,7 +418,6 @@ describe('Google button on our page (signInWithIdToken)', () => {
     expect(googleLocale('cy-AR')).toBe('cy');
     expect(googleLocale('en-GB')).toBe('en-GB');
     expect(googleLocale('zh-Hans')).toBe('zh-CN');
-    expect(googleLocale('fr')).toBe('fr');
   });
 
   it('makes a fresh nonce and its SHA-256 (hex) for Google', async () => {

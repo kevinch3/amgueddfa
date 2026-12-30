@@ -116,7 +116,7 @@ describe('the letters of the colony', () => {
 describe('src/data/cartas.json', () => {
   const cartas = datos.personas.flatMap((p) => p.cartas);
 
-  it('ids are unique, dates are in order, and every text exists in the 7 languages', () => {
+  it('ids are unique, dates are in order, and every text exists in every language', () => {
     const ids = [...datos.personas.map((p) => p.id), ...cartas.map((c) => c.id)];
     expect(new Set(ids).size).toBe(ids.length);
     for (const p of datos.personas) {

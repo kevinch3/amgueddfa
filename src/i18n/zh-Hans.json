@@ -1165,7 +1165,7 @@
     "limite_traducciones": "在网站的翻译版本中，文献和贡献内容的标题与文字以原语言显示并标注为西班牙语，尽管有时其实是威尔士语。",
     "limite_videos": "视频位于 YouTube，由他人发布：字幕取决于发布者。",
     "evaluacion_titulo": "我们如何评估",
-    "evaluacion_1": "{fecha}，我们进行了自我评估：使用 axe-core 对每种类型的页面和全部七种语言进行自动化测试，并检查了对比度、键盘操作、文字放大到 200%、文字间距，以及在 320 像素宽屏幕上的重排。",
+    "evaluacion_1": "{fecha}，我们进行了自我评估：使用 axe-core 对每种类型的页面和网站的所有语言进行自动化测试，并检查了对比度、键盘操作、文字放大到 200%、文字间距，以及在 320 像素宽屏幕上的重排。",
     "evaluacion_2": "目前还没有使用屏幕阅读器或其他辅助技术的人进行测试。如果您使用这类工具，您的意见会对我们帮助很大。",
     "tecnologias": "本网站使用 HTML、CSS、WAI-ARIA 和 JavaScript。不启用 JavaScript 也可以阅读页面；登录和参与贡献则需要 JavaScript。",
     "contacto_titulo": "如果您遇到障碍",

@@ -17,7 +17,7 @@ as documents whose pages flip sideways. Extraction of facts and the transcriptio
 - Name the edition from the printed date, not from the maintainer's note when they disagree (a letter
   dated 8 March 1979 is 1979 even if the note says 1973); say so in the reply.
 - Note pages that are missing (a list that stops at competition 9): they become `[falta …]` lines.
-- A festival with no collection yet (Dolavon in 2026-12) needs `colecciones.json`, the 7 language files,
+- A festival with no collection yet (Dolavon in 2026-12) needs `colecciones.json`, the 4 language files,
   a migration and a closed question to the maintainer first (PR #225 is the pattern).
 
 ## 2. Clean every photo (the maintainer's rule, 2026-12-04)

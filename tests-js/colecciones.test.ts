@@ -6,6 +6,7 @@ import videosData from '../src/data/videos.json';
 import { COLECCIONES, FESTIVAL_IDS, FORMAS, GRUPOS, PUBLIC_WINNERS, TIPOS, VIDEO_TEXT_FESTIVALS, VISIBILIDADES, YEAR_MIN, coleccion, desdeDe, yearMax } from '../src/lib/colecciones';
 import { EISTEDDFOD_SEGMENTS, url } from '../src/lib/paths';
 import { LOCALES, LOCALE_INFO } from '../src/lib/i18n';
+import { RETIRED_LANGS } from '../src/lib/pagina-unica';
 import { CATEGORIES, FESTIVALS, YEAR_MAX } from '../src/lib/contrib';
 import { EDITABLE_FESTIVALS } from '../src/lib/transcript-draft';
 import { PUBLIC_WINNERS as WINNERS_EXPORT } from '../scripts/export_approved.mjs';
@@ -38,12 +39,12 @@ describe('collection list', () => {
   it('a collection id never collides with a page of its group or a language', () => {
     for (const c of COLECCIONES) {
       expect(['item', 'general', 'buscar', 'tareas', 'ranking', 'contribuir', 'datos', 'fuente', 'articulos', 'mundo', 'otros', 'prensa', 'eisteddfod'], c.id).not.toContain(c.id);
-      expect(LOCALES as readonly string[], c.id).not.toContain(c.id);
+      expect([...LOCALES, ...RETIRED_LANGS] as readonly string[], c.id).not.toContain(c.id);
     }
   });
 
   // Rule 3: a type is translated in every language before any record uses it.
-  it('every type and every collection has its name in all 7 languages', () => {
+  it('every type and every collection has its name in every language', () => {
     for (const l of LOCALES) {
       const m = messages(l);
       for (const tp of TIPOS) expect(m.categorias?.[tp], `${l} categorias.${tp}`).toBeTruthy();

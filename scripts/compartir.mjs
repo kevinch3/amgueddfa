@@ -1,6 +1,6 @@
 /**
  * The pictures a page is shared with when it has none of its own (public/compartir/, 1200 × 630): one per section, made of
- * the museum's own public papers and drawings. No title on them, so one picture serves the seven languages.
+ * the museum's own public papers and drawings. No title on them, so one picture serves every language.
  * Which page takes which: src/lib/compartir.ts. Needs `media/`. Run after changing a card:
  *   node scripts/compartir.mjs [name …]
  */

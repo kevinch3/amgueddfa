@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { COLONIA, RECORTE, edades, enEdadEscolar, figuras, largos, nacidos, personas } from '../src/lib/colonia-1882';
 import { textoDe } from '../src/lib/prensa';
-import { LOCALES } from '../src/lib/i18n';
 import es from '../src/i18n/es-AR.json';
 
 describe('«La colonia en 1882, en números»', () => {
@@ -26,7 +25,6 @@ describe('«La colonia en 1882, en números»', () => {
     const w = es.colonia1882 as Record<string, any>;
     for (const g of ['ano', 'casas', 'animales', 'escuela', 'oficios', 'ademas'] as const) expect(Object.keys(w[g]), g).toEqual(Object.keys(COLONIA[g]));
     expect(Object.keys(w.edades)).toEqual(edades.map((x) => x.id));
-    expect(LOCALES.length).toBe(7);
   });
 
   it('figures and bars', () => {

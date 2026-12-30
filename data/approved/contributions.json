@@ -895,6 +895,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "0be6c022-a71c-4d47-b7b2-b4184afbc086",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1913,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Y Drafod, 28/11/1913: https://amgueddfa.org/prensa/y-drafod/1913-11-28/#a1",
+      "lote": "9bf0ac13-6014-430f-87e5-fcab0116d268",
+      "value": "1913-11-14"
+    },
+    "created_at": "2026-12-30T17:08:44.904387+00:00",
+    "reviewed_at": "2026-12-30T17:08:44.904387+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "0bed8d28-b766-49d5-8565-ca00281d64b6",
     "type": "fact",
     "coleccion": "juventud",
@@ -4046,6 +4062,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "36aaadfa-6e9a-408d-abea-17df19e94a20",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1865,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Baner ac Amserau Cymru, 09/06/1866: https://amgueddfa.org/prensa/recortes/1866-06-09-2/",
+      "lote": "9bf0ac13-6014-430f-87e5-fcab0116d268",
+      "value": "Joseph Seth Jones, en su carta del 1 de marzo de 1866, llama «una especie de pequeño Eisteddfod» a lo que hicieron en la colonia esa Navidad, y dice que habrá otro en la Navidad siguiente."
+    },
+    "created_at": "2026-12-30T17:08:44.904387+00:00",
+    "reviewed_at": "2026-12-30T17:08:44.904387+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "372168a4-7d61-48c8-b07c-46ae62cc02bb",
     "type": "fact",
     "coleccion": "chubut",
@@ -5524,22 +5556,6 @@
     "display_name": "Kevin Roberts"
   },
   {
-    "id": "4aea3094-f07d-4b7b-b243-e6026feb20b4",
-    "type": "fact",
-    "coleccion": "chubut",
-    "year": 1914,
-    "item_id": null,
-    "payload": {
-      "field": "edicion_realizada",
-      "fuente": "Lista de resultados de esa edición en el archivo (no pública)",
-      "lote": "4d1d5103-469a-496c-a1d9-31ca49063f00",
-      "value": "si"
-    },
-    "created_at": "2026-11-20T07:03:13.676968+00:00",
-    "reviewed_at": "2026-11-20T07:03:13.676968+00:00",
-    "display_name": "Kevin Roberts"
-  },
-  {
     "id": "4aee2e40-58d2-4d23-b8cc-fd03c2cb99e7",
     "type": "fact",
     "coleccion": "chubut",
@@ -6521,6 +6537,22 @@
     },
     "created_at": "2026-11-20T07:03:13.676968+00:00",
     "reviewed_at": "2026-11-20T07:03:13.676968+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "576dde5a-1427-4b4e-8a23-4e75dd2d3245",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1913,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drafod, 28/11/1913: https://amgueddfa.org/prensa/y-drafod/1913-11-28/#a1",
+      "lote": "9bf0ac13-6014-430f-87e5-fcab0116d268",
+      "value": "Fue el primer Eisteddfod que se celebró en el Salón Conmemorativo (Neuadd Goffa) de Trelew. Lo dijo su presidente de la tarde, Caerenig."
+    },
+    "created_at": "2026-12-30T17:08:44.904387+00:00",
+    "reviewed_at": "2026-12-30T17:08:44.904387+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -9337,6 +9369,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "798bb322-888d-4b1b-bad7-ad1b6aed797d",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1919,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Y Drafod, 31/10/1919: https://amgueddfa.org/prensa/y-drafod/1919-10-31/#a1",
+      "lote": "9bf0ac13-6014-430f-87e5-fcab0116d268",
+      "value": "1919-11-06"
+    },
+    "created_at": "2026-12-30T17:08:44.904387+00:00",
+    "reviewed_at": "2026-12-30T17:08:44.904387+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "79e254ac-10cc-4202-88ab-fe9287cae2b5",
     "type": "fact",
     "coleccion": "juventud",
@@ -11390,6 +11438,22 @@
     },
     "created_at": "2026-12-05T11:53:54.161778+00:00",
     "reviewed_at": "2026-12-05T11:53:54.161778+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "92ae5cdf-b90a-4621-83dd-06a9e35f4f95",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1919,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drafod, 14/11/1919 y 21/11/1919: https://amgueddfa.org/prensa/y-drafod/1919-11-14/#a5 · https://amgueddfa.org/prensa/y-drafod/1919-11-21/#a12",
+      "lote": "9bf0ac13-6014-430f-87e5-fcab0116d268",
+      "value": "El Eisteddfod se hizo en el Salón Conmemorativo de Trelew, con muchos concursantes. Lo que quedó sin nadie fue el Sillón: ningún bardo se presentó."
+    },
+    "created_at": "2026-12-30T17:08:44.904387+00:00",
+    "reviewed_at": "2026-12-30T17:08:44.904387+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -14947,6 +15011,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "bd3aa29c-99e4-499a-b29b-254bc1169ddd",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1914,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Y Drafod, 16/10/1914 y 20/10/1916: https://amgueddfa.org/prensa/y-drafod/1914-10-16/#a25 · https://amgueddfa.org/prensa/y-drafod/1916-10-20/#a3",
+      "lote": "9bf0ac13-6014-430f-87e5-fcab0116d268",
+      "value": "no"
+    },
+    "created_at": "2026-12-30T17:08:44.904387+00:00",
+    "reviewed_at": "2026-12-30T17:08:44.904387+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "bd9059a2-6014-4789-80f3-3eeccb41b081",
     "type": "fact",
     "coleccion": "chubut",
@@ -17903,6 +17983,22 @@
     },
     "created_at": "2026-12-30T12:37:34.498631+00:00",
     "reviewed_at": "2026-12-30T12:37:34.498631+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "e4b2cafd-ee4b-41f7-bf23-d2d83685257d",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1914,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drafod, 16/10/1914 y 20/10/1916: https://amgueddfa.org/prensa/y-drafod/1914-10-16/#a25 · https://amgueddfa.org/prensa/y-drafod/1916-10-20/#a3",
+      "lote": "9bf0ac13-6014-430f-87e5-fcab0116d268",
+      "value": "El Eisteddfod de Gaiman «iba a celebrarse este año», dice el diario en octubre de 1914, y en 1916 cuenta que hacía cerca de tres años que no se lograba hacer uno en la colonia. Algunos trabajos ya se habían mandado a Ifano Jones, en Cardiff, y su fallo se leyó en una reunión de Gaiman. No encontramos el motivo."
+    },
+    "created_at": "2026-12-30T17:08:44.904387+00:00",
+    "reviewed_at": "2026-12-30T17:08:44.904387+00:00",
     "display_name": "Kevin Roberts"
   },
   {

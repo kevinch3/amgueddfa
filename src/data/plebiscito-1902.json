@@ -122,6 +122,7 @@
             "nombre": "Owen Williams",
             "texto": "Maestro de la escuela desde fines de 1900. Quizás fue quien leyó la petición; ninguna fuente que leímos lo nombra."
           },
+          {"nombre": "John Daniel Evans", "texto": "Colono. En 1939 contó la reunión y la llamó «plebiscito»."},
           {"nombre": "Los Jones, los Williams y los Roberts", "texto": "Así, solo por el apellido, nombra Holdich a quienes salieron a recibirlo."},
           {"nombre": "Los firmantes de la petición", "texto": "Todavía no sabemos quiénes fueron."}
         ]
@@ -132,6 +133,7 @@
       {"texto": "La frontera argentino-chilena, 1908", "url": "https://archive.org/details/lafronteraargen00sngoog"},
       {"texto": "Holdich, 1904", "url": "https://archive.org/details/countrieskingsa00holdgoog"},
       {"texto": "Caras y Caretas, 29 de noviembre de 1902", "url": "/prensa/recortes/1902-11-29/"},
+      {"texto": "Caras y Caretas, 1 de abril de 1939", "url": "https://archive.org/details/Caras_y_Caretas_Buenos_Aires_1939-04-01_N_2113/page/n28/mode/1up"},
       {"texto": "Y Drych, 20 de diciembre de 1900", "url": "/prensa/recortes/1900-12-20/"},
       {"texto": "Jara y Mancilla, 2017", "url": "https://dialnet.unirioja.es/servlet/articulo?codigo=7716124"},
       {"texto": "Laudo de 1966", "url": "https://www.dipublico.org/1838/argentine-chile-frontier-case-9-december-1966/"}
@@ -201,7 +203,7 @@
     {"que": "El relato completo de Steffen", "dato": "Viajes, tomo II, y su carta del 1 de mayo de 1902, publicada por Errázuriz y Carrasco en Las relaciones chileno-argentinas durante la presidencia de Riesco (1968), págs. 188 y 189"},
     {"que": "Los informes de Holdich al tribunal y sus actas", "dato": "ahí se podría ver cuánto pesó la opinión de los colonos"},
     {"que": "El libro de Jorge Fiori y Gustavo De Vera", "dato": "1902: el protagonismo de los colonos galeses en la frontera argentino-chilena, publicado por la Municipalidad de Trevelin. Investigaron este tema antes que nosotros, y todavía no pudimos leerlo. Nos contaron que usa el diario personal y fotos de Holdich, que aportó su familia, e informes al Foreign Office británico, y que explica el plebiscito como una consulta popular, sin intervención del Estado"},
-    {"que": "El folleto de la escuela, de 1945", "dato": "es el relato más viejo que conocemos de una consulta, y solo lo leímos citado"},
+    {"que": "El folleto de la escuela, de 1945", "dato": "cuenta que la población dijo lo que quería a pedido de Holdich, y solo lo leímos citado"},
     {"que": "Diarios de Chile", "dato": "El Mercurio, El Diario Ilustrado, Sucesos, El Magallanes y The Chilian Times, de abril a diciembre de 1902"},
     {"que": "Diarios de Gran Bretaña", "dato": "los de Londres, en noviembre y diciembre de 1902"},
     {"que": "Voces chilenas e indígenas del valle", "dato": "las que las fuentes que leímos dejan afuera"}

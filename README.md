@@ -47,7 +47,7 @@ SUPABASE_SERVICE_ROLE_KEY=<clave service_role>   # solo para scripts locales
 
 ## Idiomas
 
-El sitio está en siete idiomas. El castellano (`es-AR`) va sin prefijo; los demás
+El sitio está en cuatro idiomas. El castellano (`es-AR`) va sin prefijo; los demás
 cuelgan de su propio prefijo, con todas las páginas:
 
 | Prefijo | Idioma | Archivo |
@@ -56,9 +56,6 @@ cuelgan de su propio prefijo, con todas las páginas:
 | `/cy/` | Galés de la Wladfa (`cy-AR`) | `src/i18n/cy-AR.json` |
 | `/en/` | Inglés británico | `src/i18n/en-GB.json` |
 | `/zh/` | Chino simplificado | `src/i18n/zh-Hans.json` |
-| `/it/` | Italiano | `src/i18n/it.json` |
-| `/fr/` | Francés | `src/i18n/fr.json` |
-| `/sv/` | Sueco | `src/i18n/sv.json` |
 
 - **Las páginas fuente son solo las castellanas.** Astro arma `/cy/…`, `/en/…`, etc. a
   partir de ellas (`i18n.fallback` con `fallbackType: 'rewrite'` en `astro.config.mjs`), y
@@ -67,13 +64,13 @@ cuelgan de su propio prefijo, con todas las páginas:
   (`src/lib/i18n.ts`). En el navegador sale del `<html lang>`, y cada página baja solo el
   archivo de su idioma. El build dibuja una página por vez (`build.concurrency: 1`); no lo
   subas, porque el idioma actual es compartido.
-- **Para cambiar un texto**, editá la misma clave en los siete archivos. Si agregás una
+- **Para cambiar un texto**, editá la misma clave en los cuatro archivos. Si agregás una
   clave, tiene que estar en todos: `tests-js/i18n.test.ts` chequea que las claves y los
   `{marcadores}` coincidan y que ninguna oración quede sin traducir.
 - **Los documentos no se traducen**: títulos, transcripciones, recuerdos y datos aportados
   se muestran en su idioma original, y el pie lo aclara. Los datos abiertos
   (`/datos/*.json`), `llms.txt` y el `sitemap.xml` son uno solo para todo el sitio; el
-  sitemap lista cada página en los siete idiomas y cada página nombra sus versiones con
+  sitemap lista cada página en los cuatro idiomas y cada página nombra sus versiones con
   `hreflang`.
 - **Páginas legales**: las traducciones avisan que, si difieren, vale el texto en
   castellano, y enlazan a él.
@@ -89,13 +86,18 @@ cuelgan de su propio prefijo, con todas las páginas:
 - **404**: GitHub Pages responde toda dirección que falta con `/404.html` (castellano); si
   la dirección es de otro idioma, salta a `/cy/404/` y vuelve a poner la dirección pedida
   en la barra.
+- **Idiomas retirados** (italiano, francés y sueco, hasta el 30/12/2026): `/it/…`, `/fr/…` y
+  `/sv/…` llevan a la misma página en castellano. `scripts/redirect_stubs.mjs` escribe una
+  página de reenvío por cada página que había; el resto (fichas, números de prensa,
+  direcciones anteriores a `/eisteddfod/`) lo reenvía la 404. La lista está en
+  `RETIRED_LANGS` (`src/lib/pagina-unica.ts`).
 
 ## Accesibilidad
 
 El objetivo es **WCAG 2.2 nivel AA** (W3C). Con eso también se cubren las pautas de la Ley
 26.653 de la Argentina (Disposición ONTI 6/2019, sobre WCAG 2.0, que obliga solo al Estado y
 a quien recibe fondos públicos) y la norma europea EN 301 549. La declaración está en
-`/accesibilidad/` (en los siete idiomas), enlazada desde el pie de cada página.
+`/accesibilidad/` (en los cuatro idiomas), enlazada desde el pie de cada página.
 
 - **Estado: parcialmente conforme.** La navegación, los formularios y los textos del sitio
   cumplen; lo que falta está listado en la declaración (escaneos sin texto completo, pasajes

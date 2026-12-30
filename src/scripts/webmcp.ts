@@ -113,7 +113,7 @@ const TOOLS: Tool[] = [
   {
     name: 'set_language',
     title: 'Change language',
-    description: 'Shows the same page in another language: es (Spanish), cy (Welsh, as spoken in Patagonia), en (British English), zh (Simplified Chinese), it (Italian), fr (French) or sv (Swedish).',
+    description: 'Shows the same page in another language: es (Spanish), cy (Welsh, as spoken in Patagonia), en (British English) or zh (Simplified Chinese).',
     inputSchema: { type: 'object', properties: { language: { type: 'string', enum: [...LOCALES] } }, required: ['language'] },
     async execute(input) {
       const to = alternates(location.pathname).find((a) => a.locale === (input.language as Locale));

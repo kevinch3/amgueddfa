@@ -81,7 +81,7 @@ describe('translations', () => {
 
       it('translates the interface (not a copy of the Spanish file)', () => {
         // Proper names may stay as they are (the site's name, festival and archivist badge
-        // names: "Eisteddfod del Chubut" is Italian too), and so may templates that are only
+        // names), and so may templates that are only
         // {placeholders} and short labels ("documento", "PDF", "No"). Anything longer than a
         // couple of words that equals the Spanish is an untranslated string.
         const NAMES = /^(sitio\.nombre|festivales_cy\.|festivales\.|insignias\.archivista-[a-z0-9-]+\.nombre$|fuentes\.tipos\.(casgliad|commons)$|inicio\.titulo$)/;
@@ -141,7 +141,8 @@ describe('language helpers', () => {
     expect(localeFromTag('cy-GB')).toBe('cy');
     expect(localeFromTag('en-US')).toBe('en');
     expect(localeFromTag('zh-Hans')).toBe('zh');
-    expect(localeFromTag('SV')).toBe('sv');
+    expect(localeFromTag('ZH')).toBe('zh');
+    expect(localeFromTag('fr-FR')).toBe('es'); // no longer a language of the site (#537)
     expect(localeFromTag('de-DE')).toBe('es');
     expect(localeFromTag('')).toBe('es');
   });
@@ -150,12 +151,12 @@ describe('language helpers', () => {
     expect(url('/')).toBe('/eisteddfod/');
     expect(url('item/abc/')).toBe('/eisteddfod/item/abc/');
     expect(url('item/abc/', 'cy')).toBe('/eisteddfod/item/abc/?l=cy'); // a deep page is built once (docs/reglas.md, rule 4)
-    expect(url('/', 'fr')).toBe('/fr/eisteddfod/');
-    expect(url('contribuir?f=chubut&y=1937', 'sv')).toBe('/sv/eisteddfod/contribuir?f=chubut&y=1937');
+    expect(url('/', 'en')).toBe('/en/eisteddfod/');
+    expect(url('contribuir?f=chubut&y=1937', 'zh')).toBe('/zh/eisteddfod/contribuir?f=chubut&y=1937');
     expect(url('/#buscados', 'zh')).toBe('/zh/eisteddfod/#buscados');
-    for (const f of ['favicon.svg', 'contacto.png', 'media/abc/p01.webp', 'llms.txt', 'pagefind/pagefind-ui.css']) expect(url(f, 'it')).toBe(`/${f}`);
+    for (const f of ['favicon.svg', 'contacto.png', 'media/abc/p01.webp', 'llms.txt', 'pagefind/pagefind-ui.css']) expect(url(f, 'zh')).toBe(`/${f}`);
     // Open data belongs to the Eisteddfod collection: no language, but its collection (#189).
-    expect(url('datos/indice.json', 'it')).toBe('/eisteddfod/datos/indice.json');
+    expect(url('datos/indice.json', 'zh')).toBe('/eisteddfod/datos/indice.json');
     setLocale('en');
     expect(url('ranking')).toBe('/en/eisteddfod/ranking');
   });
@@ -166,7 +167,7 @@ describe('language helpers', () => {
     expect(localeFromPath('/es/chubut/')).toBe('es');
     expect(localeFromPath('/cymraeg/')).toBe('es');
     expect(stripLocale('/cy/chubut/1937/')).toBe('/chubut/1937/');
-    expect(stripLocale('/fr/')).toBe('/');
+    expect(stripLocale('/en/')).toBe('/');
     expect(stripLocale('/zh')).toBe('/');
     expect(stripLocale('/item/x/')).toBe('/item/x/');
   });
@@ -183,11 +184,11 @@ describe('language helpers', () => {
     expect(isOldEisteddfodPath('fuente/x/')).toBe(false);
     // The hub's language links stay on the hub.
     expect(alternates('/cy/').find((x) => x.locale === 'es')!.href).toBe('/');
-    expect(alternates('/eisteddfod/').find((x) => x.locale === 'fr')!.href).toBe('/fr/eisteddfod/');
+    expect(alternates('/eisteddfod/').find((x) => x.locale === 'en')!.href).toBe('/en/eisteddfod/');
   });
 
   it('alternates() lists the same page in every language', () => {
-    const alts = alternates('/sv/item/x/');
+    const alts = alternates('/en/item/x/');
     expect(alts.map((a) => a.locale)).toEqual([...LOCALES]);
     expect(alts.find((a) => a.locale === 'es')!.href).toBe('/item/x/');
     expect(alts.find((a) => a.locale === 'cy')!.href).toBe('/cy/item/x/');

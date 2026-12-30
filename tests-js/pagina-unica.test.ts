@@ -7,7 +7,7 @@ import { isDeep, localizeHref, translateText, withLang, decodeEntities } from '.
 import { alternates, url } from '../src/lib/paths';
 import { translateHtml, translatedCopies } from '../scripts/paginas_unicas.mjs';
 
-const LANGS = ['cy', 'en', 'zh', 'it', 'fr', 'sv'];
+const LANGS = ['cy', 'en', 'zh'];
 
 // docs/reglas.md, rule 4: a deep page is built once, at its Spanish address.
 describe('deep pages built once', () => {
@@ -21,14 +21,14 @@ describe('deep pages built once', () => {
 
   it('links to a deep page carry the language; other pages get its prefix', () => {
     expect(url('item/abc/', 'cy')).toBe('/eisteddfod/item/abc/?l=cy');
-    expect(url('item/abc/#p2', 'fr')).toBe('/eisteddfod/item/abc/?l=fr#p2');
+    expect(url('item/abc/#p2', 'zh')).toBe('/eisteddfod/item/abc/?l=zh#p2');
     expect(url('item/abc/', 'es')).toBe('/eisteddfod/item/abc/');
     expect(url('fuente/0123/', 'en')).toBe('/fuente/0123/?l=en');
     expect(url('chubut/1937/', 'cy')).toBe('/cy/eisteddfod/chubut/1937/');
     expect(url('item/abc.md', 'cy')).toBe('/eisteddfod/item/abc.md');
     expect(withLang('/fuente/x/?a=1&l=cy#h', 'en')).toBe('/fuente/x/?a=1&l=en#h');
     expect(withLang('/fuente/x/?l=cy', 'es')).toBe('/fuente/x/');
-    expect(alternates('/cy/eisteddfod/item/abc/').map((a) => a.href)).toEqual(['/eisteddfod/item/abc/', '/eisteddfod/item/abc/?l=cy', '/eisteddfod/item/abc/?l=en', '/eisteddfod/item/abc/?l=zh', '/eisteddfod/item/abc/?l=it', '/eisteddfod/item/abc/?l=fr', '/eisteddfod/item/abc/?l=sv']);
+    expect(alternates('/cy/eisteddfod/item/abc/').map((a) => a.href)).toEqual(['/eisteddfod/item/abc/', '/eisteddfod/item/abc/?l=cy', '/eisteddfod/item/abc/?l=en', '/eisteddfod/item/abc/?l=zh']);
   });
 
   it('rewrites a deep page’s links for a visitor in another language', () => {

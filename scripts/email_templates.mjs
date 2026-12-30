@@ -20,9 +20,6 @@ const LANGS = [
   ['cy', 'cy-AR'],
   ['en', 'en-GB'],
   ['zh', 'zh-Hans'],
-  ['it', 'it'],
-  ['fr', 'fr'],
-  ['sv', 'sv'],
 ];
 export const SUBJECT = 'Amgueddfa Eisteddfod y Wladfa';
 

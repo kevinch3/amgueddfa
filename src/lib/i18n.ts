@@ -1,6 +1,7 @@
-// Interface text in seven languages. Spanish (es-AR) is the site's own language,
+// Interface text in four languages. Spanish (es-AR) is the site's own language,
 // served without a prefix, and the fallback for any missing key; the others live
-// under /cy/, /en/, /zh/, /it/, /fr/ and /sv/ (see astro.config.mjs).
+// under /cy/, /en/ and /zh/ (see astro.config.mjs). A language the site no longer has:
+// RETIRED_LANGS in lib/pagina-unica.ts.
 //
 // One language is "current" at a time. At build time src/middleware.ts sets it
 // before each page renders (pages render one after another: build.concurrency 1);
@@ -8,7 +9,7 @@
 // argument, even from helpers that never see Astro.
 import es from '../i18n/es-AR.json';
 
-export const LOCALES = ['es', 'cy', 'en', 'zh', 'it', 'fr', 'sv'] as const;
+export const LOCALES = ['es', 'cy', 'en', 'zh'] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = 'es';
 
@@ -29,9 +30,6 @@ export const LOCALE_INFO: Record<Locale, Info> = {
   cy: { tag: 'cy-AR', og: 'cy_GB', name: 'Cymraeg', intl: ['cy-AR', 'cy', 'en-GB'] },
   en: { tag: 'en-GB', og: 'en_GB', name: 'English', intl: ['en-GB', 'en'] },
   zh: { tag: 'zh-Hans', og: 'zh_CN', name: '简体中文', intl: ['zh-Hans', 'zh-CN', 'zh'] },
-  it: { tag: 'it', og: 'it_IT', name: 'Italiano', intl: ['it-IT', 'it'] },
-  fr: { tag: 'fr', og: 'fr_FR', name: 'Français', intl: ['fr-FR', 'fr'] },
-  sv: { tag: 'sv', og: 'sv_SE', name: 'Svenska', intl: ['sv-SE', 'sv'] },
 };
 
 type Tree = { [k: string]: string | Tree };

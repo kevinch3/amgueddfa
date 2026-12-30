@@ -534,6 +534,20 @@
           ]
         },
         {
+          "id": "berwyn-1875-05",
+          "escrita": "1875-05-10",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1875-09-08", "fuente": "https://newspapers.library.wales/view/4293627/4293640/101/" }
+          ]
+        },
+        {
+          "id": "berwyn-1883-03",
+          "escrita": "1883-03-29",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1883-07-25", "fuente": "https://newspapers.library.wales/view/4299324/4299337/85/" }
+          ]
+        },
+        {
           "id": "berwyn-1908",
           "escrita": null,
           "recortes": [
@@ -729,6 +743,87 @@
       ]
     },
     {
+      "id": "david-williams",
+      "nombre": "David Williams",
+      "cartas": [
+        {
+          "id": "d-williams-1868-01",
+          "escrita": "1868-01-16",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1868-05-13", "fuente": "https://newspapers.library.wales/view/4266155/4266162/19/" }
+          ]
+        },
+        {
+          "id": "d-williams-1868-01-17",
+          "escrita": "1868-01-17",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1868-05-16", "fuente": "https://newspapers.library.wales/view/4266172/4266177/30/" }
+          ]
+        },
+        {
+          "id": "d-williams-1872-01",
+          "escrita": "1872-01-15",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1872-05-04", "fuente": "https://newspapers.library.wales/view/4308503/4308510/48/" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cronista-1876",
+      "nombre": "* (1876)",
+      "cartas": [
+        {
+          "id": "cronica-1876-02",
+          "escrita": "1876-02-21",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1876-11-29", "fuente": "https://newspapers.library.wales/view/4295947/4295961/87/" }
+          ]
+        },
+        {
+          "id": "cronica-1876-04",
+          "escrita": "1876-04-10",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1876-12-06", "fuente": "https://newspapers.library.wales/view/4295973/4295987/69/" }
+          ]
+        },
+        {
+          "id": "cronica-1876-05",
+          "escrita": "1876-05-13",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1876-12-13", "fuente": "https://newspapers.library.wales/view/4295999/4296014/80/" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cronista-1884",
+      "nombre": "* (1884)",
+      "cartas": [
+        {
+          "id": "cronica-1884-01",
+          "escrita": "1884-01-12",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1884-03-26", "fuente": "https://newspapers.library.wales/view/4300236/4300249/82/" }
+          ]
+        },
+        {
+          "id": "cronica-1884-03",
+          "escrita": "1884-03-15",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1884-05-14", "fuente": "https://newspapers.library.wales/view/4300461/4300471/11/" }
+          ]
+        },
+        {
+          "id": "cronica-1884-05",
+          "escrita": "1884-05-24",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1884-07-30", "fuente": "https://newspapers.library.wales/view/4301136/4301162/56/" }
+          ]
+        }
+      ]
+    },
+    {
       "id": "de-paso",
       "cartas": [
         {
@@ -857,22 +952,6 @@
           "escrita": "1867-08-05",
           "recortes": [
             { "coleccion": "recortes", "numero": "1867-10-26", "fuente": "https://newspapers.library.wales/view/4265418/4265421/29/" }
-          ]
-        },
-        {
-          "id": "d-williams-1868-01",
-          "autor": ["David Williams"],
-          "escrita": "1868-01-16",
-          "recortes": [
-            { "coleccion": "recortes", "numero": "1868-05-13", "fuente": "https://newspapers.library.wales/view/4266155/4266162/19/" }
-          ]
-        },
-        {
-          "id": "d-williams-1868-01-17",
-          "autor": ["David Williams"],
-          "escrita": "1868-01-17",
-          "recortes": [
-            { "coleccion": "recortes", "numero": "1868-05-16", "fuente": "https://newspapers.library.wales/view/4266172/4266177/30/" }
           ]
         },
         {
@@ -1053,11 +1132,11 @@
           ]
         },
         {
-          "id": "cronica-1876-05",
-          "autor": ["* (1876)"],
-          "escrita": "1876-05-13",
+          "id": "t-l-evans-1877-05",
+          "autor": ["Thomas L. Evans"],
+          "escrita": "1877-05-02",
           "recortes": [
-            { "coleccion": "recortes", "numero": "1876-12-13", "fuente": "https://newspapers.library.wales/view/4295999/4296014/80/" }
+            { "coleccion": "recortes", "numero": "1877-07-28", "fuente": "https://newspapers.library.wales/view/4270512/4270515/23/" }
           ]
         },
         {
@@ -1125,6 +1204,14 @@
           ]
         },
         {
+          "id": "d-davies-1881-11",
+          "autor": ["David Davies (Brambar)"],
+          "escrita": "1881-11-19",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1881-12-24", "fuente": "https://newspapers.library.wales/view/4297856/4297863/80/" }
+          ]
+        },
+        {
           "id": "w-hughes-1882",
           "autor": ["William Hughes (Caeron)"],
           "escrita": null,
@@ -1144,19 +1231,19 @@
           ]
         },
         {
-          "id": "cronica-1884-05",
-          "autor": ["* (1884)"],
-          "escrita": "1884-05-24",
-          "recortes": [
-            { "coleccion": "recortes", "numero": "1884-07-30", "fuente": "https://newspapers.library.wales/view/4301136/4301162/56/" }
-          ]
-        },
-        {
           "id": "cronica-1885-10",
           "autor": ["* (1885)"],
           "escrita": "1885-10-08",
           "recortes": [
             { "coleccion": "recortes", "numero": "1885-12-23", "fuente": "https://newspapers.library.wales/view/4303269/4303273/7/" }
+          ]
+        },
+        {
+          "id": "twrch-1886-12",
+          "autor": ["Twrch (Buenos Aires)"],
+          "escrita": "1886-12-28",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1887-02-23", "fuente": "https://newspapers.library.wales/view/4273320/4273327/40/" }
           ]
         },
         {
@@ -1173,6 +1260,14 @@
           "escrita": "1891-02-10",
           "recortes": [
             { "coleccion": "recortes", "numero": "1891-04-01", "fuente": "https://newspapers.library.wales/view/4304970/4304982/92/" }
+          ]
+        },
+        {
+          "id": "mihangel-1891",
+          "autor": ["Mihangel ap Iwan"],
+          "escrita": null,
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1891-08-26", "fuente": "https://newspapers.library.wales/view/4305516/4305521/42/" }
           ]
         },
         {
@@ -1200,6 +1295,14 @@
           ]
         },
         {
+          "id": "gwyrfai-1910-01",
+          "autor": ["R. O. Jones (Gwyrfai)"],
+          "escrita": "1910-01-06",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1910-03-16", "fuente": "https://newspapers.library.wales/view/3849213/3849225/121/" }
+          ]
+        },
+        {
           "id": "o-c-jones-1910",
           "autor": ["Owen C. Jones"],
           "escrita": null,
@@ -1212,13 +1315,7 @@
   ],
   "cita": {
     "carta": "jones-1895-09",
-    "es": [
-      "En eso llegó mi madre a Puerto Madryn",
-      "el tiempo estaba tormentoso"
-    ],
-    "cy": [
-      "Gyda hyny cyraeddodd fy mam Borth Madryn",
-      "y tywydd yn ystormus"
-    ]
+    "es": ["En eso llegó mi madre a Puerto Madryn", "el tiempo estaba tormentoso"],
+    "cy": ["Gyda hyny cyraeddodd fy mam Borth Madryn", "y tywydd yn ystormus"]
   }
 }

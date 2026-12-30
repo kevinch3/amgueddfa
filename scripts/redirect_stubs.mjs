@@ -5,7 +5,7 @@
 // from (open data JSON, Markdown twins) are copied to their old address instead, to
 // be dropped after the deprecation period (2027-06). Never overwrites a real page.
 //
-//   node scripts/redirect_stubs.mjs [dist] [site]
+//   node scripts/redirect_stubs.mjs [dist] [site] [movidos.json]
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
 
@@ -108,12 +108,22 @@ for (const c of LIST.filter((x) => x.familia && !isNew(x))) {
 }
 // Documents that moved to the press (src/data/movidos.json, src/lib/referencias.ts): their item page, at the
 // archive's address and at the one before #189, forwards to the press page, once that page is built.
-export const MOVIDOS = JSON.parse(readFileSync(new URL('../src/data/movidos.json', import.meta.url), 'utf8'));
+// A clipping merged into another one of the same issue is keyed by its old press address («recortes/1875-10-06»):
+// that address forwards to the merged one, and its Markdown twin becomes a copy of the merged one's.
+export const MOVIDOS = JSON.parse(readFileSync(process.argv[4] ?? new URL('../src/data/movidos.json', import.meta.url), 'utf8'));
 /** Same as destinoDe in src/lib/referencias.ts: the article when the move names one, else the page. */
 export const destino = (m) => `/prensa/${m.prensa}/#${m.articulo ? `a${m.articulo}` : `p${m.pagina}`}`;
 for (const [id, m] of Object.entries(MOVIDOS)) {
   if (!existsSync(join(DIST, 'prensa', ...m.prensa.split('/'), 'index.html'))) continue;
-  for (const dest of [join(DIST, COLLECTION, 'item', id, 'index.html'), join(DIST, 'item', id, 'index.html')]) {
+  const merged = id.includes('/');
+  const twin = merged && join(DIST, 'prensa', `${id}.md`);
+  if (twin && !existsSync(twin) && existsSync(join(DIST, 'prensa', `${m.prensa}.md`))) {
+    copyFileSync(join(DIST, 'prensa', `${m.prensa}.md`), twin);
+    copies++;
+  }
+  for (const dest of merged
+    ? [join(DIST, 'prensa', ...id.split('/'), 'index.html')]
+    : [join(DIST, COLLECTION, 'item', id, 'index.html'), join(DIST, 'item', id, 'index.html')]) {
     if (existsSync(dest)) continue;
     mkdirSync(dirname(dest), { recursive: true });
     writeFileSync(dest, stub(destino(m), 'es'));

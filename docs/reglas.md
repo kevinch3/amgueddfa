@@ -305,6 +305,12 @@ them so) still shows. The article names the edition back with `ediciones=`. The 
 addresses forward to the press page (`scripts/redirect_stubs.mjs`). Tests:
 `tests-js/referencias.test.ts` and the moved-document case of `tests-js/build.test.ts`.
 
+Two clippings of the same issue that print the same text are merged into the fullest one, losing no
+text. The other's folder goes to `../.retirados/`, and `movidos.json` maps its old address
+(`recortes/1875-10-06`) to the one that stays: its page forwards there and its `.md` twin is a copy.
+The same text in another issue or paper is not a duplicate: both stay, and each note names the other.
+Tests: `tests-js/referencias.test.ts`, `tests-js/redirect-stubs.test.ts`.
+
 Clippings from many papers make one collection, «Recortes» (`recortes`, maintainer
 2026-12-11): every newspaper article that was filed as a document of an edition now lives
 there, one entry per clipping, and stands in its edition as a reference. Its collection sets

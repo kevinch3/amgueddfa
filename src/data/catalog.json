@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T13:07:37+00:00",
+ "generated": "2026-12-30T14:06:11+00:00",
  "items": [
   {
    "id": "84b01d326cbc",
@@ -70334,6 +70334,45 @@
    "cabecera": "Baner ac Amserau Cymru"
   },
   {
+   "id": "47fa38ee0090",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1863,
+    "inferred": false,
+    "undated": false,
+    "month": 3,
+    "day": 11
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1863-03-11",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1863/1863-03-11_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4260227/4260237/48/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 10 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Una crónica sin firma sobre el plan de la colonia, enviada por el corresponsal del diario en Estados Unidos. Habla de los pueblos de América del Sur, de África y de China con los prejuicios de su época, y se publica entera, como documento; lo que dice del plan es la opinión de quien escribe. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1863) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "47fa38ee0090/thumb.webp",
+   "page_paths": [
+    "47fa38ee0090/p01.webp"
+   ],
+   "page_size": [
+    942,
+    2490
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1863-03-11",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
    "id": "b72fdc410003",
    "coleccion": "recortes",
    "fecha": {
@@ -75341,6 +75380,45 @@
    "cabecera": "Baner ac Amserau Cymru"
   },
   {
+   "id": "76447c2e53de",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1869,
+    "inferred": false,
+    "undated": false,
+    "month": 2,
+    "day": 24
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1869-02-24",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1869/1869-02-24_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4267219/4267233/67/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-27",
+   "note_public": "Página 14 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. La segunda parte de una carta de John y Mari Jones, escrita cerca de Patagones, a orillas del río Negro; la primera parte no se encontró. No trae fecha. Dos renglones gastados se leen con duda. Habla de la gente del lugar y de los ingleses con insultos y con los prejuicios de su época, y critica a otras personas: es la versión de quien escribe, y el museo no la pudo comprobar. Se publica entera, como documento. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1869) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "76447c2e53de/thumb.webp",
+   "page_paths": [
+    "76447c2e53de/p01.webp"
+   ],
+   "page_size": [
+    958,
+    2510
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1869-02-24",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
    "id": "bd04cea2b475",
    "coleccion": "recortes",
    "fecha": {
@@ -75884,6 +75962,45 @@
    "text_excerpt": null,
    "table": null,
    "numero": "1872-05-01-2",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
+   "id": "c4e79bcf6631",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1872,
+    "inferred": false,
+    "undated": false,
+    "month": 5,
+    "day": 18
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1872-05-18",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1872/1872-05-18_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4308555/4308556/4/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 1 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. El suelto no tiene título en el diario: el que va entre corchetes es del museo. Cita al «Buenos Ayres Standard» del 23 de marzo de 1872. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1872) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "c4e79bcf6631/thumb.webp",
+   "page_paths": [
+    "c4e79bcf6631/p01.webp"
+   ],
+   "page_size": [
+    933,
+    1322
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1872-05-18",
    "cabecera": "Baner ac Amserau Cymru"
   },
   {
@@ -77292,6 +77409,45 @@
    "cabecera": "Baner ac Amserau Cymru"
   },
   {
+   "id": "b58f2404f6a3",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1874,
+    "inferred": false,
+    "undated": false,
+    "month": 6,
+    "day": 24
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1874-06-24",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1874/1874-06-24_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4291988/4291995/16/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 7 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Una reunión en Ffestiniog y dos cartas escritas en Río de Janeiro por viajeros que iban a la colonia. La fecha de las cartas, 13 de mayo, se lee gastada. El corresponsal se burla de una persona que escribía contra la colonia en otro diario: es su versión, y el museo no la pudo comprobar. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1874) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "b58f2404f6a3/thumb.webp",
+   "page_paths": [
+    "b58f2404f6a3/p01.webp"
+   ],
+   "page_size": [
+    500,
+    1220
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1874-06-24",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
    "id": "9408c32e0b92",
    "coleccion": "recortes",
    "fecha": {
@@ -77526,6 +77682,84 @@
    "cabecera": "Baner ac Amserau Cymru"
   },
   {
+   "id": "dee8009d871e",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1874,
+    "inferred": false,
+    "undated": false,
+    "month": 8,
+    "day": 29
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1874-08-29 (2)",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1874/1874-08-29-2_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4292239/4292246/67/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-27",
+   "note_public": "Página 7 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Dos cartas: una sobre la salida del «Irene», con gente para la colonia, y otra de D. S. Davies, escrita en viaje, en Buenos Aires, el 29 de junio de 1874. La impresión está manchada: la fecha de salida, 1 de julio, y la palabra «cañonera» se leen con duda. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1874) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "dee8009d871e/thumb.webp",
+   "page_paths": [
+    "dee8009d871e/p01.webp"
+   ],
+   "page_size": [
+    473,
+    841
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1874-08-29-2",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
+   "id": "0b5144cefe1e",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1874,
+    "inferred": false,
+    "undated": false,
+    "month": 8,
+    "day": 29
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1874-08-29 (3)",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1874/1874-08-29-3_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4292239/4292246/70/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 7 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Una carta a los canteros de Bethesda, que estaban en conflicto con los dueños, para que emigraran a la colonia. Unas palabras de la segunda columna, manchadas, se leen con duda. Habla de otros pueblos, y en especial de los ingleses, con los prejuicios de su época. Se publica entera, como documento. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1874) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "0b5144cefe1e/thumb.webp",
+   "page_paths": [
+    "0b5144cefe1e/p01.webp"
+   ],
+   "page_size": [
+    952,
+    976
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1874-08-29-3",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
    "id": "da6bdd9eb30c",
    "coleccion": "recortes",
    "fecha": {
@@ -77601,6 +77835,45 @@
    "text_excerpt": null,
    "table": null,
    "numero": "1874-10-21",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
+   "id": "55d67a2ed7b0",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1874,
+    "inferred": false,
+    "undated": false,
+    "month": 10,
+    "day": 21
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1874-10-21 (2)",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1874/1874-10-21-2_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4292430/4292437/20/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 7 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Un aviso sin firma. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1874) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "55d67a2ed7b0/thumb.webp",
+   "page_paths": [
+    "55d67a2ed7b0/p01.webp"
+   ],
+   "page_size": [
+    477,
+    314
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1874-10-21-2",
    "cabecera": "Baner ac Amserau Cymru"
   },
   {
@@ -78189,6 +78462,45 @@
    "cabecera": "Baner ac Amserau Cymru"
   },
   {
+   "id": "00f7ab863b3f",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1875,
+    "inferred": false,
+    "undated": false,
+    "month": 3,
+    "day": 31
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1875-03-31 (3)",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1875/1875-03-31-3_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4293029/4293042/84/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 13 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Una carta escrita en Gran Bretaña, en respuesta a los artículos que Elaig publicaba en el mismo diario. «Cadben Minsters», así impreso, es probablemente George Musters. Habla de los indígenas con expresiones ofensivas, propias de su época, y acusa a los galeses de la colonia de venderles bebidas alcohólicas: es la versión de quien escribe, y el museo no la pudo comprobar. Se publica entera, como salió. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1875) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "00f7ab863b3f/thumb.webp",
+   "page_paths": [
+    "00f7ab863b3f/p01.webp"
+   ],
+   "page_size": [
+    449,
+    1140
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1875-03-31-3",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
    "id": "1825218d8a95",
    "coleccion": "recortes",
    "fecha": {
@@ -78362,7 +78674,7 @@
    "source_url": "https://newspapers.library.wales/view/4293289/4293302/81/",
    "source_label": "Papurau Newydd Cymru",
    "retrieved": "2026-12-27",
-   "note_public": "Página 13 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "note_public": "Página 13 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Termina en el recorte 1875-06-16. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
    "rights": "Baner ac Amserau Cymru (1875) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
    "restricted": false,
    "visibilidad": "publico",
@@ -78381,6 +78693,45 @@
    "text_excerpt": null,
    "table": null,
    "numero": "1875-06-09",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
+   "id": "5530d14cffe1",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1875,
+    "inferred": false,
+    "undated": false,
+    "month": 6,
+    "day": 16
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1875-06-16",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1875/1875-06-16_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4293315/4293328/97/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 13 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Es el final del artículo del recorte 1875-06-09. Llama «salvajes» a los indígenas y habla con desprecio de los católicos y de los ingleses pobres, con el lenguaje de su época. Se publica entero, como salió. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1875) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "5530d14cffe1/thumb.webp",
+   "page_paths": [
+    "5530d14cffe1/p01.webp"
+   ],
+   "page_size": [
+    448,
+    2542
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1875-06-16",
    "cabecera": "Baner ac Amserau Cymru"
   },
   {
@@ -79475,6 +79826,46 @@
    "text_excerpt": null,
    "table": null,
    "numero": "1875-10-30",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
+   "id": "d0704f3c00b0",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1875,
+    "inferred": false,
+    "undated": false,
+    "month": 11,
+    "day": 3
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1875-11-03",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1875/1875-11-03_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4293837/4293850/96/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 13 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. La última carta de Lewis Davies, escrita en Gales antes de volver a la colonia en el vapor «Tycho Brahe», y un agregado de su hermano Thomas. Las cartas I y II no se encontraron. Empieza en la imagen 1 y sigue en la 2. Habla con desprecio de los ingleses, trae una frase despectiva sobre los judíos y acusa a un diario de Aberystwyth y a su director: es la versión de quienes escriben, y el museo no la pudo comprobar. Se publica entera, como salió. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1875) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 2,
+   "thumb": "d0704f3c00b0/thumb.webp",
+   "page_paths": [
+    "d0704f3c00b0/p01.webp",
+    "d0704f3c00b0/p02.webp"
+   ],
+   "page_size": [
+    438,
+    1014
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1875-11-03",
    "cabecera": "Baner ac Amserau Cymru"
   },
   {
@@ -81243,6 +81634,45 @@
    "cabecera": "Baner ac Amserau Cymru"
   },
   {
+   "id": "74304d3dcd6f",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1881,
+    "inferred": false,
+    "undated": false,
+    "month": 5,
+    "day": 18
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1881-05-18 (2)",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1881/1881-05-18-2_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4296580/4296587/33/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 7 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Una carta de M. D. Jones, sin título en el diario: el que va entre corchetes es del museo. El diario la repitió el 21 de mayo, en el recorte 1881-05-21. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1881) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "74304d3dcd6f/thumb.webp",
+   "page_paths": [
+    "74304d3dcd6f/p01.webp"
+   ],
+   "page_size": [
+    444,
+    426
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1881-05-18-2",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
    "id": "e7d56be99798",
    "coleccion": "recortes",
    "fecha": {
@@ -81260,7 +81690,7 @@
    "source_url": "https://newspapers.library.wales/view/4296597/4296604/71/",
    "source_label": "Papurau Newydd Cymru",
    "retrieved": "2026-12-28",
-   "note_public": "Página 7 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "note_public": "Página 7 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. El diario ya la había publicado el 18 de mayo: está en el recorte 1881-05-18-2. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
    "rights": "Baner ac Amserau Cymru (1881) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
    "restricted": false,
    "visibilidad": "publico",
@@ -81318,6 +81748,45 @@
    "text_excerpt": null,
    "table": null,
    "numero": "1881-05-28",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
+   "id": "5ea4b3b76ba6",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1881,
+    "inferred": false,
+    "undated": false,
+    "month": 6,
+    "day": 4
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1881-06-04",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1881/1881-06-04_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4296649/4296655/70/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 6 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. M. D. Jones traduce un editorial del «Buenos Ayres Standard» del 9 de abril de 1881 sobre la expedición del general Villegas; el original en inglés no se consultó. El editorial presenta como un progreso la campaña militar que echó a los indígenas de sus tierras: es la mirada de su época. Se publica entero, como salió. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1881) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "5ea4b3b76ba6/thumb.webp",
+   "page_paths": [
+    "5ea4b3b76ba6/p01.webp"
+   ],
+   "page_size": [
+    451,
+    1556
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1881-06-04",
    "cabecera": "Baner ac Amserau Cymru"
   },
   {
@@ -81788,6 +82257,45 @@
    "text_excerpt": null,
    "table": null,
    "numero": "1881-08-24",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
+   "id": "88f9faf23305",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1881,
+    "inferred": false,
+    "undated": false,
+    "month": 8,
+    "day": 31
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1881-08-31",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1881/1881-08-31_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4297312/4297333/19/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-27",
+   "note_public": "Página 7 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Una carta de Richard Jones, de Llanuwchllyn, a su padre, del 24 de junio de 1881, con un agregado del 30, presentada por M. D. Jones. Las «águilas rojas como el fuego» son quizás flamencos. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1881) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "88f9faf23305/thumb.webp",
+   "page_paths": [
+    "88f9faf23305/p01.webp"
+   ],
+   "page_size": [
+    450,
+    2446
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1881-08-31",
    "cabecera": "Baner ac Amserau Cymru"
   },
   {
@@ -83291,6 +83799,45 @@
    "table": null,
    "numero": "1882-12-21",
    "cabecera": "Y Drych"
+  },
+  {
+   "id": "30259a5e8e53",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1883,
+    "inferred": false,
+    "undated": false,
+    "month": 1,
+    "day": 10
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1883-01-10",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1883/1883-01-10_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4298595/4298608/81/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 13 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Una carta de E. E. Jones, escrita en Nannerch, en Gales, en medio de una polémica sobre la colonia. Habla con desprecio de los pueblos indígenas, de las personas negras, de los argentinos y de los católicos, y acusa a otras personas de faltar a la verdad: es la versión de quien escribe, y el museo no la pudo comprobar. Se publica entera, como documento de su época. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1883) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "30259a5e8e53/thumb.webp",
+   "page_paths": [
+    "30259a5e8e53/p01.webp"
+   ],
+   "page_size": [
+    908,
+    1734
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1883-01-10",
+   "cabecera": "Baner ac Amserau Cymru"
   },
   {
    "id": "69c5371fbc21",
@@ -85705,6 +86252,45 @@
    "cabecera": "Y Celt"
   },
   {
+   "id": "69c6ae130445",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1887,
+    "inferred": false,
+    "undated": false,
+    "month": 7,
+    "day": 6
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1887-07-06",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1887/1887-07-06_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4273814/4273820/17/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 6 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Una crónica de la colonia sin nombre de autor, firmada con un asterisco, con tres fechas: 23 y 27 de abril y 9 de mayo de 1887. Cuenta que el 2 de mayo hubo un eisteddfod en Gaiman. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1887) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "69c6ae130445/thumb.webp",
+   "page_paths": [
+    "69c6ae130445/p01.webp"
+   ],
+   "page_size": [
+    988,
+    2975
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1887-07-06",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
    "id": "f4958dc3c6eb",
    "coleccion": "recortes",
    "fecha": {
@@ -85861,6 +86447,45 @@
    "cabecera": "Baner ac Amserau Cymru"
   },
   {
+   "id": "82b5aa119256",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1888,
+    "inferred": false,
+    "undated": false,
+    "month": 1,
+    "day": 25
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1888-01-25",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1888/1888-01-25_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4274566/4274572/19/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-27",
+   "note_public": "Página 6 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Una carta firmada «Twrch», escrita en Sauce Corto, en la provincia de Buenos Aires, con noticias de la colonia. En el diario solo dice «Continuación del número anterior»: el título entre corchetes es del museo, y la primera parte no se encontró. Habla con desprecio del catolicismo y repite rumores sobre personas de la colonia: es la versión de quien escribe, y el museo no la pudo comprobar. Se publica entera. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1888) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "82b5aa119256/thumb.webp",
+   "page_paths": [
+    "82b5aa119256/p01.webp"
+   ],
+   "page_size": [
+    480,
+    2582
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1888-01-25",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
    "id": "3efb4ce60834",
    "coleccion": "recortes",
    "fecha": {
@@ -85981,6 +86606,45 @@
    "cabecera": "Y Drych"
   },
   {
+   "id": "91c366e2ff22",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1889,
+    "inferred": false,
+    "undated": false,
+    "month": 1,
+    "day": 2
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1889-01-02",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1889/1889-01-02_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4310022/4310028/22/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-27",
+   "note_public": "Página 6 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Un artículo firmado «Twrch», escrito en Sauce Corto, en la provincia de Buenos Aires, que compara ese lugar con la colonia. Es parte de una serie: la anterior y la siguiente no se encontraron. El autor se burla de un joven galés, lo acusa de mentir y habla con desprecio de los indígenas: es la versión de quien escribe, y el museo no la pudo comprobar. Se publica entero, como documento de su época. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1889) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "91c366e2ff22/thumb.webp",
+   "page_paths": [
+    "91c366e2ff22/p01.webp"
+   ],
+   "page_size": [
+    958,
+    2924
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1889-01-02",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
    "id": "d89aa5d2d139",
    "coleccion": "recortes",
    "fecha": {
@@ -86018,6 +86682,46 @@
    "table": null,
    "numero": "1889-05-03",
    "cabecera": "Y Celt"
+  },
+  {
+   "id": "1aa9a6f4f5df",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1889,
+    "inferred": false,
+    "undated": false,
+    "month": 5,
+    "day": 29
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1889-05-29",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1889/1889-05-29_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4310563/4310574/61/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Páginas 11 y 12 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Un artículo sin firma, parte de una serie. Empieza en la imagen 1 y sigue en la 2. El autor se burla de varias personas, acusa a los promotores de la colonia de llevar gente engañada y copia una carta que acusa de estafa a un agente de emigración; también cuenta, como una curiosidad, que un viajero se llevó restos humanos de un indígena. Es la versión de quien escribe, y el museo no la pudo comprobar. Se publica entero, como documento de su época. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1889) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 2,
+   "thumb": "1aa9a6f4f5df/thumb.webp",
+   "page_paths": [
+    "1aa9a6f4f5df/p01.webp",
+    "1aa9a6f4f5df/p02.webp"
+   ],
+   "page_size": [
+    477,
+    2954
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1889-05-29",
+   "cabecera": "Baner ac Amserau Cymru"
   },
   {
    "id": "076f3b502daf",
@@ -88859,6 +89563,45 @@
    "cabecera": "Baner ac Amserau Cymru"
   },
   {
+   "id": "181d993d6d49",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1901,
+    "inferred": false,
+    "undated": false,
+    "month": 9,
+    "day": 3
+   },
+   "tipo": "prensa",
+   "title": "Yr Herald Cymraeg 1901-09-03",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1901/1901-09-03_herald/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3458016/3458019/14/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 3 de «Yr Herald Cymraeg», el semanario galés de Caernarfon. La primera parte de una carta de Gutyn Ebrill, del 3 de julio de 1901; sigue en el recorte 1901-09-10. «Colistrapi», así impreso, es Colhué Huapi. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Yr Herald Cymraeg (1901) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "181d993d6d49/thumb.webp",
+   "page_paths": [
+    "181d993d6d49/p01.webp"
+   ],
+   "page_size": [
+    1138,
+    4916
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1901-09-03",
+   "cabecera": "Yr Herald Cymraeg"
+  },
+  {
    "id": "4416e1eca599",
    "coleccion": "recortes",
    "fecha": {
@@ -88876,7 +89619,7 @@
    "source_url": "https://newspapers.library.wales/view/3458025/3458027/5/",
    "source_label": "Papurau Newydd Cymru",
    "retrieved": "2026-12-28",
-   "note_public": "Página 2 de «Yr Herald Cymraeg», el semanario galés de Caernarfon. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "note_public": "Página 2 de «Yr Herald Cymraeg», el semanario galés de Caernarfon. La primera parte de la carta está en el recorte 1901-09-03. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
    "rights": "Yr Herald Cymraeg (1901) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
    "restricted": false,
    "visibilidad": "publico",
@@ -112232,6 +112975,46 @@
    "cabecera": "Baner ac Amserau Cymru"
   },
   {
+   "id": "f3aa08c5652d",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1876,
+    "inferred": false,
+    "undated": false,
+    "month": 5,
+    "day": 3
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1876-05-03",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1876/1876-05-03_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4294901/4294936/86/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 15 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Dos cartas desde la colonia, presentadas por M. D. Jones: la de R. Vaughan, del 10 de febrero de 1876 (imagen 1), y la de un corresponsal sin nombre, del 26 de noviembre de 1875 (imagen 2). El segundo título, entre corchetes, es del museo. «Thymmor haf» (verano) es quizás un error del diario por «thymmor hau» (siembra). Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1876) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 2,
+   "thumb": "f3aa08c5652d/thumb.webp",
+   "page_paths": [
+    "f3aa08c5652d/p01.webp",
+    "f3aa08c5652d/p02.webp"
+   ],
+   "page_size": [
+    447,
+    1860
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1876-05-03",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
    "id": "bacde7c62ac2",
    "coleccion": "recortes",
    "fecha": {
@@ -112463,6 +113246,45 @@
    "text_excerpt": null,
    "table": null,
    "numero": "1876-08-30",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
+   "id": "620684aa146c",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1876,
+    "inferred": false,
+    "undated": false,
+    "month": 12,
+    "day": 13
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1876-12-13",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1876/1876-12-13_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4295999/4296014/80/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-28",
+   "note_public": "Página 15 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. El informe del capitán del buque británico «Volage», que visitó la colonia en febrero de 1876, resumido y comentado por Michael D. Jones, y el final de un relato que venía del número anterior. Se dejó afuera un último apartado, sobre una matanza entre indígenas, porque queda cortado al pie de la columna. Lo que dice de un soborno que dejó libres a dos ladrones es la versión de quien escribe, y el museo no la pudo comprobar. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1876) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "620684aa146c/thumb.webp",
+   "page_paths": [
+    "620684aa146c/p01.webp"
+   ],
+   "page_size": [
+    448,
+    4073
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1876-12-13",
    "cabecera": "Baner ac Amserau Cymru"
   },
   {

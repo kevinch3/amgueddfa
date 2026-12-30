@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T21:28:44+00:00",
+ "generated": "2026-12-30T22:07:17+00:00",
  "items": [
   {
    "id": "84b01d326cbc",
@@ -69414,7 +69414,7 @@
    "source_url": "https://newspapers.library.wales/view/4258561/4258575/73/",
    "source_label": "Papurau Newydd Cymru",
    "retrieved": "2026-12-28",
-   "note_public": "Página 14 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Alltud yn Lloegr, «un desterrado en Inglaterra», contesta a «Mab Gomer», que había escrito contra la idea de una colonia galesa. Las cifras son del autor. Siguió la discusión en los recortes 1861-06-12 y 1861-08-14. Empieza en la imagen 1 y sigue en la 2. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "note_public": "Página 14 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Alltud yn Lloegr, «un desterrado en Inglaterra», contesta a «Mab Gomer», que había escrito contra la idea de una colonia galesa. Las cifras son del autor. Siguió la discusión en los recortes 1861-05-22, 1861-06-12, 1861-07-10 y 1861-08-14. Empieza en la imagen 1 y sigue en la 2. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
    "rights": "Baner ac Amserau Cymru (1861) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
    "restricted": false,
    "visibilidad": "publico",
@@ -69437,6 +69437,46 @@
    "cabecera": "Baner ac Amserau Cymru"
   },
   {
+   "id": "6f3c8ed042ff",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1861,
+    "inferred": false,
+    "undated": false,
+    "month": 5,
+    "day": 22
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1861-05-22",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1861/1861-05-22_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4258629/4258644/81/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-30",
+   "note_public": "Página 15 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. «Mab Gomer» le contesta a Alltud yn Lloegr, «un desterrado en Inglaterra» (recorte 1861-04-24): en vez de una colonia, pide que los galeses luchen por su libertad en Gales. Nos falta la primera carta de «Mab Gomer», de unas semanas antes. La discusión sigue en los recortes 1861-06-12, 1861-07-10 y 1861-08-14. Empieza en la imagen 1 y sigue en la 2. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1861) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 2,
+   "thumb": "6f3c8ed042ff/thumb.webp",
+   "page_paths": [
+    "6f3c8ed042ff/p01.webp",
+    "6f3c8ed042ff/p02.webp"
+   ],
+   "page_size": [
+    474,
+    924
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1861-05-22",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
    "id": "67515e246565",
    "coleccion": "recortes",
    "fecha": {
@@ -69454,7 +69494,7 @@
    "source_url": "https://newspapers.library.wales/view/4258680/4258694/79/",
    "source_label": "Papurau Newydd Cymru",
    "retrieved": "2026-12-28",
-   "note_public": "Página 14 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. La primera carta de esta serie está en el recorte 1861-04-24. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "note_public": "Página 14 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. La primera carta de esta serie está en el recorte 1861-04-24; esta contesta la de «Mab Gomer» del recorte 1861-05-22. Sigue en los recortes 1861-07-10 y 1861-08-14. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
    "rights": "Baner ac Amserau Cymru (1861) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
    "restricted": false,
    "visibilidad": "publico",
@@ -69515,6 +69555,46 @@
    "cabecera": "Baner ac Amserau Cymru"
   },
   {
+   "id": "c13228a7a798",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1861,
+    "inferred": false,
+    "undated": false,
+    "month": 7,
+    "day": 10
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1861-07-10",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1861/1861-07-10_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4258748/4258762/90/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-30",
+   "note_public": "Página 14 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Alltud yn Lloegr, «un desterrado en Inglaterra», junta citas de viajeros para convencer a «Mab Gomer» de que la Patagonia sirve para una colonia. Las cifras y las citas son suyas, y el museo no las comprobó; a la medida de un árbol parece faltarle algo en el diario. Llama «no civilizados» a los pueblos originarios y muestra la tierra de ellos como lista para colonizar: es la mirada de su época, y la voz de esos pueblos no está en el texto. Es de la misma discusión que los recortes 1861-04-24, 1861-05-22, 1861-06-12 y 1861-08-14. Empieza en la imagen 1 y sigue en la 2. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1861) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 2,
+   "thumb": "c13228a7a798/thumb.webp",
+   "page_paths": [
+    "c13228a7a798/p01.webp",
+    "c13228a7a798/p02.webp"
+   ],
+   "page_size": [
+    460,
+    132
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1861-07-10",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
    "id": "da2c159f2450",
    "coleccion": "recortes",
    "fecha": {
@@ -69532,7 +69612,7 @@
    "source_url": "https://newspapers.library.wales/view/4258833/4258847/61/",
    "source_label": "Papurau Newydd Cymru",
    "retrieved": "2026-12-28",
-   "note_public": "Página 14 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "note_public": "Página 14 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Es de la misma serie que los recortes 1861-04-24, 1861-06-12 y 1861-07-10. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
    "rights": "Baner ac Amserau Cymru (1861) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
    "restricted": false,
    "visibilidad": "publico",
@@ -72450,6 +72530,46 @@
    "cabecera": "Baner ac Amserau Cymru"
   },
   {
+   "id": "ad85aebcb06a",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1866,
+    "inferred": false,
+    "undated": false,
+    "month": 2,
+    "day": 14
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1866-02-14",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1866/1866-02-14_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4263117/4263122/11/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-30",
+   "note_public": "Página 5 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Una nota de la redacción, una carta de «Cadivor» (T. Cadivor Wood) y dos cartas de colonos a su familia: John Morgan, del 17 de noviembre de 1865, y R. Berwyn Jones, del 8. Cadivor culpa a «Garibaldi», seudónimo de un adversario, de las desgracias de los colonos: es la versión de quien escribe, y el museo no la pudo comprobar. Garibaldi le contesta en el recorte 1866-02-21-3. Otras cartas de colonos están en el recorte 1866-02-17. La parte entre corchetes del título es nuestra. Empieza en la imagen 1 y sigue en la 2. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1866) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 2,
+   "thumb": "ad85aebcb06a/thumb.webp",
+   "page_paths": [
+    "ad85aebcb06a/p01.webp",
+    "ad85aebcb06a/p02.webp"
+   ],
+   "page_size": [
+    468,
+    1614
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1866-02-14",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
    "id": "5d4dc4630731",
    "coleccion": "recortes",
    "fecha": {
@@ -72467,7 +72587,7 @@
    "source_url": "https://newspapers.library.wales/view/4263134/4263136/5/",
    "source_label": "Papurau Newydd Cymru",
    "retrieved": "2026-12-27",
-   "note_public": "Página 2 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. La última carta sigue en las dos columnas de al lado, que son las imágenes 2 y 3. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "note_public": "Página 2 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Las primeras cartas de colonos que anunció el diario están en el recorte 1866-02-14. La última carta sigue en las dos columnas de al lado, que son las imágenes 2 y 3. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
    "rights": "Baner ac Amserau Cymru (1866) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
    "restricted": false,
    "visibilidad": "publico",
@@ -72626,7 +72746,7 @@
    "source_url": "https://newspapers.library.wales/view/4263143/4263156/58/",
    "source_label": "Papurau Newydd Cymru",
    "retrieved": "2026-12-28",
-   "note_public": "Página 13 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. «Garibaldi», seudónimo de un adversario de la colonia, le contesta a T. Cadivor Wood. En esa pelea cada uno trataba de mentiroso al otro: es la versión de quien escribe, y el museo no la pudo comprobar. Las respuestas están en los recortes 1866-02-28-3, 1866-03-03, 1866-03-07 y 1866-03-10. Del mismo día son los recortes 1866-02-21 y 1866-02-21-2. Empieza en la imagen 1 y sigue en la 2 y la 3. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "note_public": "Página 13 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. «Garibaldi», seudónimo de un adversario de la colonia, le contesta a T. Cadivor Wood. En esa pelea cada uno trataba de mentiroso al otro: es la versión de quien escribe, y el museo no la pudo comprobar. La carta que contesta está en el recorte 1866-02-14. Las respuestas están en los recortes 1866-02-28-3, 1866-03-03, 1866-03-07 y 1866-03-10. Del mismo día son los recortes 1866-02-21 y 1866-02-21-2. Empieza en la imagen 1 y sigue en la 2 y la 3. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
    "rights": "Baner ac Amserau Cymru (1866) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
    "restricted": false,
    "visibilidad": "publico",
@@ -75018,8 +75138,8 @@
    "alt_paths": [],
    "source_url": "https://newspapers.library.wales/view/4263997/4264010/62/",
    "source_label": "Papurau Newydd Cymru",
-   "retrieved": "2026-12-28",
-   "note_public": "Página 13 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Michael D. Jones cuenta cómo va la colonia al año de fundada: el trigo, las dos familias indígenas que viven en ella y quiénes van llegando. Copia en inglés una noticia del «Buenos Ayres Standard». Un comerciante figura primero como Denby y después como Tenby; quedó así. Algunos renglones están borrosos en la imagen, y el día en que salió el barco no se lee. Empieza en la imagen 1 y sigue en la 2. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "retrieved": "2026-12-30",
+   "note_public": "Página 13 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Michael D. Jones cuenta cómo va la colonia al año de fundada: el trigo, las dos familias indígenas que viven en ella y quiénes van llegando. Copia en inglés una noticia del «Buenos Ayres Standard». Un comerciante figura primero como Denby y después como Tenby; quedó así. Empieza en la imagen 1 y sigue en la 2. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
    "rights": "Baner ac Amserau Cymru (1866) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
    "restricted": false,
    "visibilidad": "publico",
@@ -75033,8 +75153,8 @@
     "6f2f79b1f1b6/p02.webp"
    ],
    "page_size": [
-    483,
-    1097
+    478,
+    1090
    ],
    "text_excerpt": null,
    "table": null,
@@ -82440,6 +82560,84 @@
    "cabecera": "Y Drych"
   },
   {
+   "id": "b0d43fdc0f51",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1877,
+    "inferred": false,
+    "undated": false,
+    "month": 10,
+    "day": 31
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1877-10-31",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1877/1877-10-31_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4270859/4270873/93/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-30",
+   "note_public": "Página 14 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. La carta I de una serie, firmada con un asterisco y escrita en Trerawson el 23 de junio de 1877: el reparto de las tierras, la iglesia bautista y los preparativos de la siembra. La carta III está en el recorte 1877-11-07; no encontramos la II. El diario da unos 140 acres a una chacra de mil metros por lado, que serían unos 247; quedó como está impreso. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1877) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "b0d43fdc0f51/thumb.webp",
+   "page_paths": [
+    "b0d43fdc0f51/p01.webp"
+   ],
+   "page_size": [
+    448,
+    1638
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1877-10-31",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
+   "id": "b91ed189dbb5",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1877,
+    "inferred": false,
+    "undated": false,
+    "month": 11,
+    "day": 3
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1877-11-03",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1877/1877-11-03_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4270876/4270883/72/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-30",
+   "note_public": "Página 7 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Un aviso: el barco Alice iba a salir de Liverpool para el Chubut alrededor del 25 de noviembre de 1877, con mercaderías y pasajeros. El diario ya lo había publicado el 31 de octubre, en la página 1. Lo comenta la crónica del recorte 1877-11-07-2. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1877) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "b91ed189dbb5/thumb.webp",
+   "page_paths": [
+    "b91ed189dbb5/p01.webp"
+   ],
+   "page_size": [
+    438,
+    162
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1877-11-03",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
    "id": "bb147268e328",
    "coleccion": "recortes",
    "fecha": {
@@ -82457,7 +82655,7 @@
    "source_url": "https://newspapers.library.wales/view/4270885/4270895/46/",
    "source_label": "Papurau Newydd Cymru",
    "retrieved": "2026-12-28",
-   "note_public": "Página 10 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. La carta III de una serie, firmada con un asterisco y escrita en Trerawson un 6 de agosto; por el diario y lo que cuenta, es de 1877. La carta II está en el recorte 1877-01-24. Cuenta la fiesta del 28 de julio en Glyndu. Supone que los pueblos originarios visitaban menos la colonia en parte porque faltaba el alcohol: es la mirada de un colono, y la voz de esas personas no está en la carta. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "note_public": "Página 10 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. La carta III de una serie, firmada con un asterisco y escrita en Trerawson un 6 de agosto; por el diario y lo que cuenta, es de 1877. La carta I está en el recorte 1877-10-31; no encontramos la II. Cuenta la fiesta del 28 de julio en Glyndu. Supone que los pueblos originarios visitaban menos la colonia en parte porque faltaba el alcohol: es la mirada de un colono, y la voz de esas personas no está en la carta. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
    "rights": "Baner ac Amserau Cymru (1877) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
    "restricted": false,
    "visibilidad": "publico",
@@ -82496,7 +82694,7 @@
    "source_url": "https://newspapers.library.wales/view/4270885/4270895/46/",
    "source_label": "Papurau Newydd Cymru",
    "retrieved": "2026-12-28",
-   "note_public": "Página 10 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. De la crónica de Ffestiniog se copió la noticia sobre la colonia: la vuelta de Robert Thomas, juez de paz, en el vapor Galileo, que salió de Liverpool el 2 de noviembre de 1877. En la misma página está el recorte 1877-11-07. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "note_public": "Página 10 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. De la crónica de Ffestiniog se copió la noticia sobre la colonia: la vuelta de Robert Thomas, juez de paz, en el vapor Galileo, que salió de Liverpool el 2 de noviembre de 1877. El aviso del barco Alice está en el recorte 1877-11-03. En la misma página está el recorte 1877-11-07. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
    "rights": "Baner ac Amserau Cymru (1877) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
    "restricted": false,
    "visibilidad": "publico",
@@ -87354,6 +87552,47 @@
    "cabecera": "Baner ac Amserau Cymru"
   },
   {
+   "id": "c58b27b87d15",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1884,
+    "inferred": false,
+    "undated": false,
+    "month": 3,
+    "day": 5
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1884-03-05",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1884/1884-03-05_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4300158/4300172/92/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-30",
+   "note_public": "Página 14 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Una carta de Gutyn Ebrill del 8 de enero de 1884: el banquete del día de Año Nuevo, cerca de Trebowen, por la apertura del canal de riego del Valle Superior. Él presidía la compañía del canal. Otra carta suya con la misma fecha está en el recorte 1884-03-12, y otra crónica de la misma fiesta, en el recorte 1884-03-26. El comisario «Finequetto» es Finoquetto en otros recortes. Empieza en la imagen 1 y sigue en la 2 y la 3. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1884) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 3,
+   "thumb": "c58b27b87d15/thumb.webp",
+   "page_paths": [
+    "c58b27b87d15/p01.webp",
+    "c58b27b87d15/p02.webp",
+    "c58b27b87d15/p03.webp"
+   ],
+   "page_size": [
+    450,
+    2676
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1884-03-05",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
    "id": "28b562e973a8",
    "coleccion": "recortes",
    "fecha": {
@@ -87413,7 +87652,7 @@
    "source_url": "https://newspapers.library.wales/view/4300184/4300197/86/",
    "source_label": "Papurau Newydd Cymru",
    "retrieved": "2026-12-27",
-   "note_public": "Página 13 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. La imagen 1 junta las dos columnas de la carta; el final, en la página 14, está en la imagen 2. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "note_public": "Página 13 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Otra carta de Gutyn Ebrill con la misma fecha, sobre la fiesta del canal, está en el recorte 1884-03-05. La imagen 1 junta las dos columnas de la carta; el final, en la página 14, está en la imagen 2. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
    "rights": "Baner ac Amserau Cymru (1884) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
    "restricted": false,
    "visibilidad": "publico",
@@ -87492,7 +87731,7 @@
    "source_url": "https://newspapers.library.wales/view/4300236/4300249/82/",
    "source_label": "Papurau Newydd Cymru",
    "retrieved": "2026-12-30",
-   "note_public": "Página 13 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Una carta de la colonia del 12 de enero de 1884, con un asterisco por firma. Es de la misma serie que las cartas de los recortes 1884-05-14 y 1884-07-30, que es la cuarta; no sabemos si esta es la primera o la segunda. Cuenta el eisteddfod de la Navidad de 1883 en Trerawson. Se burla del comisario: es la versión de quien escribe, y el museo no la pudo comprobar. La parte entre corchetes del título es nuestra. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "note_public": "Página 13 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Una carta de la colonia del 12 de enero de 1884, con un asterisco por firma. Es de la misma serie que las cartas de los recortes 1884-05-14 y 1884-07-30, que es la cuarta; no sabemos si esta es la primera o la segunda. Cuenta el eisteddfod de la Navidad de 1883 en Trerawson y la fiesta del canal, que Gutyn Ebrill describe en el recorte 1884-03-05. Se burla del comisario: es la versión de quien escribe, y el museo no la pudo comprobar. La parte entre corchetes del título es nuestra. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
    "rights": "Baner ac Amserau Cymru (1884) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
    "restricted": false,
    "visibilidad": "publico",
@@ -91646,7 +91885,7 @@
    "source_url": "https://newspapers.library.wales/view/4286334/4286338/61/",
    "source_label": "Papurau Newydd Cymru",
    "retrieved": "2026-12-27",
-   "note_public": "Página 4 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "note_public": "Página 4 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Los dos delegados llegan a la Cámara de los Comunes en el recorte 1899-02-22. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
    "rights": "Baner ac Amserau Cymru (1899) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
    "restricted": false,
    "visibilidad": "publico",
@@ -91685,7 +91924,7 @@
    "source_url": "https://newspapers.library.wales/view/4286395/4286399/13/",
    "source_label": "Papurau Newydd Cymru",
    "retrieved": "2026-12-28",
-   "note_public": "Página 4 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. A propuesta de David Lloyd George, los diputados liberales galeses resolvieron recibir a una delegación de la colonia. La nota no dice quiénes la formaban. Los corchetes con puntos marcan lo que se dejó afuera, que trata de otros asuntos. La parte entre corchetes del título es nuestra. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "note_public": "Página 4 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. A propuesta de David Lloyd George, los diputados liberales galeses resolvieron recibir a una delegación de la colonia. La nota no dice quiénes la formaban; el recorte 1899-02-22 nombra a Llwyd ap Iwan y a Benbow Phillips. Los corchetes con puntos marcan lo que se dejó afuera, que trata de otros asuntos. La parte entre corchetes del título es nuestra. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
    "rights": "Baner ac Amserau Cymru (1899) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
    "restricted": false,
    "visibilidad": "publico",
@@ -91704,6 +91943,45 @@
    "text_excerpt": null,
    "table": null,
    "numero": "1899-02-15",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
+   "id": "7fc99e7d49e2",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1899,
+    "inferred": false,
+    "undated": false,
+    "month": 2,
+    "day": 22
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1899-02-22",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1899/1899-02-22_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4286421/4286430/56/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-30",
+   "note_public": "Página 9 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. De la crónica de Londres se copió la parte sobre la colonia: Llwyd ap Iwan y Benbow Phillips llevan las quejas de los colonos a los diputados galeses de la Cámara de los Comunes. La nota cuenta solo ese lado: la respuesta del Gobierno argentino no está. En el recorte 1899-02-15 los diputados liberales deciden recibirlos, y el recorte 1899-01-28 anuncia su viaje. Los corchetes con puntos marcan lo que se dejó afuera, que trata de otros asuntos. La parte entre corchetes del título es nuestra. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1899) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "7fc99e7d49e2/thumb.webp",
+   "page_paths": [
+    "7fc99e7d49e2/p01.webp"
+   ],
+   "page_size": [
+    515,
+    1338
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1899-02-22",
    "cabecera": "Baner ac Amserau Cymru"
   },
   {
@@ -93252,7 +93530,7 @@
    "source_url": "https://newspapers.library.wales/view/3838279/3838286/31/",
    "source_label": "Papurau Newydd Cymru",
    "retrieved": "2026-12-28",
-   "note_public": "Página 7 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. La respuesta de Lord Cranborne en la Cámara de los Comunes, el 7 de febrero de 1902, sobre los colonos que querían irse a Canadá. El diario la repitió igual el 15 de febrero, en la página 7. La parte entre corchetes del título es nuestra; los corchetes con puntos marcan lo que se dejó afuera, que trata de otros asuntos. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "note_public": "Página 7 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. La respuesta de Lord Cranborne en la Cámara de los Comunes, el 7 de febrero de 1902, sobre los colonos que querían irse a Canadá. Las preguntas siguientes están en los recortes 1902-02-19 y 1902-02-19-2. El diario la repitió igual el 15 de febrero, en la página 7. La parte entre corchetes del título es nuestra; los corchetes con puntos marcan lo que se dejó afuera, que trata de otros asuntos. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
    "rights": "Baner ac Amserau Cymru (1902) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
    "restricted": false,
    "visibilidad": "publico",
@@ -93274,6 +93552,84 @@
    "cabecera": "Baner ac Amserau Cymru"
   },
   {
+   "id": "0b08c16e3d72",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1902,
+    "inferred": false,
+    "undated": false,
+    "month": 2,
+    "day": 19
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1902-02-19",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1902/1902-02-19_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3838305/3838311/39/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-30",
+   "note_public": "Página 6 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Una pregunta en la Cámara de los Comunes, el 13 de febrero de 1902, sobre los 500 colonos que querían irse a Canadá. El diario dice que era lunes; la repitió el 22 de febrero, en la página 7, y ahí dice jueves, que es lo correcto. La pregunta del 17 de febrero está en el recorte 1902-02-19-2, y la del 7, en el recorte 1902-02-12. La parte entre corchetes del título es nuestra; los corchetes con puntos marcan lo que se dejó afuera, que trata de otros asuntos. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1902) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "0b08c16e3d72/thumb.webp",
+   "page_paths": [
+    "0b08c16e3d72/p01.webp"
+   ],
+   "page_size": [
+    633,
+    772
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1902-02-19",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
+   "id": "794a388ad3e7",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1902,
+    "inferred": false,
+    "undated": false,
+    "month": 2,
+    "day": 19
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1902-02-19 (2)",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1902/1902-02-19-2_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3838305/3838317/106/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-30",
+   "note_public": "Página 12 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Una pregunta en la Cámara de los Comunes, el 17 de febrero de 1902, sobre lo que Canadá ofrecía a los 500 colonos que querían irse allá. El diario la repitió el 22 de febrero, en la página 7. La pregunta anterior, del 13 de febrero, está en el recorte 1902-02-19. La parte entre corchetes del título es nuestra; los corchetes con puntos marcan lo que se dejó afuera, que trata de otros asuntos. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1902) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "794a388ad3e7/thumb.webp",
+   "page_paths": [
+    "794a388ad3e7/p01.webp"
+   ],
+   "page_size": [
+    627,
+    1018
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1902-02-19-2",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
    "id": "d14b052aecc4",
    "coleccion": "recortes",
    "fecha": {
@@ -93291,7 +93647,7 @@
    "source_url": "https://newspapers.library.wales/view/3838322/3838326/72/",
    "source_label": "Papurau Newydd Cymru",
    "retrieved": "2026-12-27",
-   "note_public": "Página 4 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "note_public": "Página 4 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Las preguntas en la Cámara de los Comunes sobre Canadá están en los recortes 1902-02-12, 1902-02-19 y 1902-02-19-2. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
    "rights": "Baner ac Amserau Cymru (1902) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
    "restricted": false,
    "visibilidad": "publico",
@@ -117100,7 +117456,7 @@
    "source_url": "https://newspapers.library.wales/view/4269819/4269829/48/",
    "source_label": "Papurau Newydd Cymru",
    "retrieved": "2026-12-28",
-   "note_public": "Página 10 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. La carta III está en el recorte 1877-11-07. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "note_public": "Página 10 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Es la carta II de una serie anterior a la de los recortes 1877-10-31 y 1877-11-07. Un programa leyó el texto en la imagen, lo corrigió y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
    "rights": "Baner ac Amserau Cymru (1877) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
    "restricted": false,
    "visibilidad": "publico",

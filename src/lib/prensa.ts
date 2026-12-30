@@ -144,9 +144,13 @@ export function fechaIso(numero: string): string {
   return numero.slice(0, 10).replace(/(-00)+$/, '');
 }
 
+/** Words in brackets at the end of a headline: ours, not a stray mark ("LA COLONIA. [El canal]"). */
+const ENTRE_CORCHETES = /\[[^[\]]*\p{L}[^[\]]*\]\s*$/u;
+
 /** A printed headline, tidied for a list: OCR leaves stray marks around it ("-I ADOLYGIAD. I"). */
 export function titular(titulo: string): string {
-  return titulo.replace(/^[\s\-—_.,;:'"|!?\\/[\]()*=~]+/, '').replace(/[\s\-—_,;:'"|\\/[\]()*=~]+$/, '').replace(/\s+/g, ' ').trim();
+  const s = titulo.replace(/^[\s\-—_.,;:'"|!?\\/[\]()*=~]+/, '');
+  return (ENTRE_CORCHETES.test(s) ? s : s.replace(/[\s\-—_,;:'"|\\/[\]()*=~]+$/, '')).replace(/\s+/g, ' ').trim();
 }
 
 const SIN_TITULO = /^\[?(no title|sin título|family notices|advertising)\]?$/i;

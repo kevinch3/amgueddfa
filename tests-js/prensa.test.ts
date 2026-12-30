@@ -240,6 +240,19 @@ describe('the press', () => {
     expect(conEisteddfod(parseNumero(TEXT.replace('EISTEDDFOD Plynyddol', 'Exitoso Eistedvod').replace(' ediciones=chubut/1913', '')))).toBe(true); // El Regional's spelling
   });
 
+  it('a headline that ends with words in brackets keeps its closing bracket', () => {
+    expect(titular('LA COLONIA GALESA. [El canal del norte]')).toBe('LA COLONIA GALESA. [El canal del norte]');
+    expect(titular('Y WLADFA GYMREIG. [Y gamlas (1884)] ')).toBe('Y WLADFA GYMREIG. [Y gamlas (1884)]');
+    expect(titular('LA [vieja] COLONIA. [¿Quién fue?]')).toBe('LA [vieja] COLONIA. [¿Quién fue?]');
+    // A bracket that closes nothing in the headline is still a stray mark, and a headline all in brackets loses both.
+    expect(['GOHEBIAETHAU. ]', 'GOHEBIAETHAU. []', '[No title]', 'LA COLONIA [galesa] Y SU GENTE -'].map(titular))
+      .toEqual(['GOHEBIAETHAU.', 'GOHEBIAETHAU.', 'No title', 'LA COLONIA [galesa] Y SU GENTE']);
+    expect([sinTitulo('[No title]'), sinTitulo('[sin título]'), sinTitulo('LA COLONIA. [El canal]')]).toEqual([true, true, false]);
+    // The anchor is read apart from the headline, brackets or not.
+    const n = parseNumero('---\ncoleccion: recortes\nfecha: 1884-03-26\nnumero: 1884-03-26\ntitulo: Un diario\n---\n\n## LA COLONIA. [El canal] {#a12}\n@ p=1 tipo=noticia estado=traducido lang=es\n\nHola.\n');
+    expect(n.articulos.map((a) => [a.n, a.titulo, titular(a.titulo)])).toEqual([[12, 'LA COLONIA. [El canal]', 'LA COLONIA. [El canal]']]);
+  });
+
   it('only the reading from the page image is shown; pages still waiting are named', () => {
     const n = parseNumero(TEXT);
     expect(legibles(n).map((a) => a.n)).toEqual([1]);

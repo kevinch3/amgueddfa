@@ -350,7 +350,9 @@ colony. `python3 -m scripts.prensa.corregir_ocr` repairs the machine reading kep
 and translates it into Spanish. Code refuses a repair that changes a figure, brings in a name
 printed nowhere else or adds or drops words, and holds an article that stays too damaged. The page
 says of each text that a program made it and nobody has checked it (`corregido`, `traducido`), and
-links the original page; a person who checks one marks it `revisado`, and it is not touched again.
+links the original page; a person who checks one marks it `revisado`, and it is not touched again. A
+translation a person made carries `traductor=Name_Surname` on its `@` line and the page names them
+instead. Test: `tests-js/prensa.test.ts`.
 Test: `tests/test_prensa_corregir_ocr.py`.
 
 Baner ac Amserau Cymru and Yr Herald Cymraeg (maintainer, 2026-12-28) come the same way, but their text

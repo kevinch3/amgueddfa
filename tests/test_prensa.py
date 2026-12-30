@@ -196,6 +196,13 @@ def test_a_saved_copy_of_an_offline_source_is_credited_to_the_source():
     assert scan._source(base + "http://eisteddfod.org.ar/")[1] == "Wayback Machine"
 
 
+def test_a_translator_survives_reading_and_writing_the_file():
+    a = numero.Articulo(n=1, titulo="Una nota", texto="Texto.", estado="traducido", lang="es", traductor="Ann Jones")
+    texto = numero.to_markdown({"coleccion": "y-drafod", "fecha": "1913-11-28", "numero": "1913-11-28", "titulo": "Y Drafod", "paginas": []}, [a])
+    assert "traductor=Ann_Jones" in texto
+    assert numero.from_markdown(texto)[1][0].traductor == "Ann Jones"
+
+
 def test_an_article_is_linked_to_the_editions_it_tells_about():
     import pytest
     from scripts.prensa.enlazar import enlazar

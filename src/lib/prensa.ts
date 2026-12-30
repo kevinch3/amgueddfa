@@ -30,6 +30,8 @@ export interface Articulo {
   lang: string;
   /** Where the source shows it (the National Library's viewer). */
   fuente: string | null;
+  /** The person who made the translation; null when a program did. */
+  traductor: string | null;
   /** Editions it is about: "chubut/1913". */
   ediciones: { coleccion: string; year: number }[];
 }
@@ -66,7 +68,7 @@ export function parseNumero(text: string): NumeroTexto {
     const m = HEADING.exec(ln);
     if (m) {
       close();
-      cur = { n: Number(m[2]), titulo: m[1], texto: [], p: 1, tipo: 'noticia', estado: 'ocr', lang: 'cy', fuente: null, ediciones: [] };
+      cur = { n: Number(m[2]), titulo: m[1], texto: [], p: 1, tipo: 'noticia', estado: 'ocr', lang: 'cy', fuente: null, traductor: null, ediciones: [] };
       buf = [];
     } else if (cur && ln.startsWith('@ ') && buf.length === 0) {
       for (const kv of ln.slice(2).split(' ')) {
@@ -78,6 +80,7 @@ export function parseNumero(text: string): NumeroTexto {
         else if (k === 'estado') cur.estado = v as Estado;
         else if (k === 'lang') cur.lang = v;
         else if (k === 'fuente') cur.fuente = v;
+        else if (k === 'traductor') cur.traductor = v.replaceAll('_', ' ');
         else if (k === 'ediciones') cur.ediciones = v.split(',').map((e) => ({ coleccion: e.split('/')[0], year: Number(e.split('/')[1]) }));
       }
       if (!ESTADOS.includes(cur.estado) || !TIPOS_ARTICULO.includes(cur.tipo)) throw new Error(`press text ${meta.numero} a${cur.n}: unknown estado or tipo`);

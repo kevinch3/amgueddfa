@@ -1481,6 +1481,7 @@
     "fuente_ver": "Gweld yn y ffynhonnell",
     "numero_anterior": "Rhifyn blaenorol",
     "numero_siguiente": "Rhifyn nesaf",
+    "traducido_por": "Cyfieithiad gan {nombre}",
     "estado": {
       "ocr": "Testun awtomatig, heb ei wirio",
       "corregido": "Wedi'i ddarllen a'i gywiro gan raglen, yn cael ei adolygu",
@@ -1520,9 +1521,9 @@
         "retoma-donald-thomas": "Ailgychwynnwyd gan Donald Thomas"
       },
       "notas": {
-        "y-drafod-1891": "Ym mis Mai 1885 roedd llythyr yn dweud bod Lewis Jones wedi cyflogi gwŷr y wasg i gyhoeddi papur newydd yn y Wladfa. Ym mis Ionawr 1891 cyhoeddodd llythyr arall fod Y Drafod ar ddod: papur wythnosol gan Lewis Jones, am 25 sent yr wythnos neu ddoler y mis.",
-        "y-drafod-1894": "Ym mis Mehefin 1894 mae llythyr yn dweud bod Y Drafod wedi peidio ag ymddangos, am nad oedd pobl yn talu amdano. Ni wyddom pryd yr ailgychwynnodd: yn ôl llythyr dyddiedig 6 Awst 1896, roedd yn ymddangos eto, unwaith yr wythnos, ac Abraham Matthews yn olygydd.",
-        "y-drafod-1899": "Bu farw Abraham Matthews ar 1 Ebrill 1899. Mae llythyr o'r mis hwnnw'n dweud bod y cwmni argraffu wedi penodi Eluned Morgan, merch ieuengaf Lewis Jones, yn ei le.",
+        "y-drafod-1891": "Ym mis Ionawr 1891 cyhoeddodd llythyr fod Y Drafod ar ddod, papur wythnosol Lewis Jones.",
+        "y-drafod-1894": "Ym 1894 peidiodd ag ymddangos am nad oedd pobl yn talu amdano. Erbyn Awst 1896 roedd yn ymddangos eto, ac Abraham Matthews yn olygydd.",
+        "y-drafod-1899": "Bu farw Matthews ym mis Ebrill 1899, a daeth Eluned Morgan, merch ieuengaf Lewis Jones, yn ei le.",
         "plebiscito": "Yn 1902 penderfynwyd y ffin â Chile yn yr Andes drwy gyflafareddiad Prydeinig. Teithiodd y comisiynydd, Syr Thomas Holdich, drwy'r tir oedd dan ddadl, a oedd yn cynnwys Gwladfa 16 de Octubre (Cwm Hyfryd), lle'r oedd Cymry o'r Chubut wedi ymsefydlu. Ar 30 Ebrill 1902 croesawodd y gwladfawyr y comisiwn yn yr ysgol ac, yn ôl Hans Steffen, cynghorydd Chile, a oedd yno, darllenwyd iddo ddatganiad wedi'i lofnodi gan lawer ohonynt. Cofir y diwrnod hwnnw fel “el plebiscito” (y bleidlais). Hyd yma nid ydym wedi dod o hyd i hanes o'r cyfnod sy'n sôn am bleidleisio; efallai fod un yn bod, a ninnau heb wybod amdano. Gadawodd dyfarniad Tachwedd 1902 y cwm ar ochr yr Ariannin, ac nid yw'n sôn am ddymuniad y gwladfawyr. Dilynodd papurau Cymru'r hanes: yr ofn am ryfel, adroddiad E. Scott ar y wladfa yn yr Andes a'r hyn a ddywedodd Holdich am Gymry'r cwm."
       }
     },

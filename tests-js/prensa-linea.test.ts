@@ -54,8 +54,8 @@ describe('press timeline', () => {
     const nota = (n: Nota, id: string) => {
       expect(notas[n.id], id).toBeTruthy();
       expect(n.fuentes.length, id).toBeGreaterThan(0);
-      // a page elsewhere, or one of the museum's own, given to url()
-      for (const f of n.fuentes) { expect(f.titulo).toBeTruthy(); expect(f.fecha).toMatch(/^\d{4}(-\d\d-\d\d)?$/); expect(f.url).toMatch(/^(https:\/\/|[a-z0-9-]+\/[\w-]+\/$)/); }
+      // always one of the museum's own pages, given to url(); that page names its own source
+      for (const f of n.fuentes) { expect(f.titulo).toBeTruthy(); expect(f.fecha).toMatch(/^\d{4}(-\d\d-\d\d)?$/); expect(f.url).toMatch(/^[a-z0-9-]+\/([\w-]+\/)?$/); }
     };
     for (const h of HITOS) { expect(textos[h.id], h.id).toBeTruthy(); if (h.url) expect(h.url, h.id).toMatch(/^[a-z0-9-]+\/$/); if (h.nota) nota(h.nota, h.id); }
     for (const id of TITULOS_CON_EPOCAS) {

@@ -258,6 +258,20 @@
           ]
         },
         {
+          "id": "ebrill-1884-01",
+          "escrita": "1884-01-08",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1884-03-05", "fuente": "https://newspapers.library.wales/view/4300158/4300172/92/" }
+          ]
+        },
+        {
+          "id": "ebrill-1884-01-2",
+          "escrita": "1884-01-08",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1884-03-12", "fuente": "https://newspapers.library.wales/view/4300184/4300197/86/" }
+          ]
+        },
+        {
           "id": "ebrill-1884-07",
           "escrita": "1884-07-24",
           "recortes": [
@@ -489,6 +503,13 @@
       "id": "r-j-berwyn",
       "nombre": "R. J. Berwyn",
       "cartas": [
+        {
+          "id": "berwyn-1865-11",
+          "escrita": "1865-11-08",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1866-02-14", "fuente": "https://newspapers.library.wales/view/4263117/4263122/11/" }
+          ]
+        },
         {
           "id": "berwyn-1866-03",
           "escrita": "1866-03-06",
@@ -843,6 +864,14 @@
           ]
         },
         {
+          "id": "morgan-1865-11",
+          "autor": ["John Morgan"],
+          "escrita": "1865-11-17",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1866-02-14", "fuente": "https://newspapers.library.wales/view/4263117/4263122/11/" }
+          ]
+        },
+        {
           "id": "m-e-humphreys-1866-03",
           "autor": ["Morris Humphreys", "Elizabeth Humphreys"],
           "escrita": "1866-03-02",
@@ -1137,6 +1166,14 @@
           "escrita": "1877-05-02",
           "recortes": [
             { "coleccion": "recortes", "numero": "1877-07-28", "fuente": "https://newspapers.library.wales/view/4270512/4270515/23/" }
+          ]
+        },
+        {
+          "id": "cronica-1877-06",
+          "autor": ["* (1877)"],
+          "escrita": "1877-06-23",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1877-10-31", "fuente": "https://newspapers.library.wales/view/4270859/4270873/93/" }
           ]
         },
         {

@@ -195,10 +195,24 @@
           ]
         },
         {
+          "id": "jones-1866-03-11",
+          "escrita": "1866-03-11",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1866-06-02", "fuente": "https://newspapers.library.wales/view/4263524/4263526/5/" }
+          ]
+        },
+        {
           "id": "jones-1866",
           "escrita": null,
           "recortes": [
             { "coleccion": "recortes", "numero": "1866-04-25", "fuente": "https://newspapers.library.wales/view/4263377/4263391/81/" }
+          ]
+        },
+        {
+          "id": "jones-1867",
+          "escrita": null,
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1867-04-27", "fuente": "https://newspapers.library.wales/view/4264742/4264747/31/" }
           ]
         },
         {
@@ -512,6 +526,62 @@
       ]
     },
     {
+      "id": "lewis-humphreys",
+      "nombre": "Lewis Humphreys",
+      "cartas": [
+        {
+          "id": "humphreys-1865-11",
+          "escrita": "1865-11-06",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1866-02-21", "fuente": "https://newspapers.library.wales/view/4263143/4263154/35/" }
+          ]
+        },
+        {
+          "id": "humphreys-1866-03",
+          "escrita": "1866-03-21",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1866-06-23", "fuente": "https://newspapers.library.wales/view/4263602/4263609/31/" }
+          ]
+        },
+        {
+          "id": "humphreys-1866",
+          "escrita": null,
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1866-12-26", "fuente": "https://newspapers.library.wales/view/4264283/4264296/62/" },
+            { "coleccion": "recortes", "numero": "1866-12-26", "fuente": "https://newspapers.library.wales/view/4264283/4264297/63/" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hugh-hughes",
+      "nombre": "Hugh Hughes (Cadfan Gwynedd)",
+      "cartas": [
+        {
+          "id": "cadfan-1866-01",
+          "escrita": "1866-01-01",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1866-06-13", "fuente": "https://newspapers.library.wales/view/4263559/4263572/67/" },
+            { "coleccion": "recortes", "numero": "1866-06-13", "fuente": "https://newspapers.library.wales/view/4263559/4263573/68/" }
+          ]
+        },
+        {
+          "id": "cadfan-1866-08",
+          "escrita": "1866-08-30",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1867-04-24", "fuente": "https://newspapers.library.wales/view/4264725/4264735/50/" }
+          ]
+        },
+        {
+          "id": "hughes-1866-10",
+          "escrita": "1866-10-15",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1867-04-27", "fuente": "https://newspapers.library.wales/view/4264742/4264747/31/" }
+          ]
+        }
+      ]
+    },
+    {
       "id": "de-paso",
       "cartas": [
         {
@@ -523,12 +593,19 @@
           ]
         },
         {
-          "id": "cadfan-1866-01",
-          "autor": ["Cadfan Gwynedd"],
-          "escrita": "1866-01-01",
+          "id": "joseph-jones-1865-11",
+          "autor": ["Joseph Jones"],
+          "escrita": "1865-11-08",
           "recortes": [
-            { "coleccion": "recortes", "numero": "1866-06-13", "fuente": "https://newspapers.library.wales/view/4263559/4263572/67/" },
-            { "coleccion": "recortes", "numero": "1866-06-13", "fuente": "https://newspapers.library.wales/view/4263559/4263573/68/" }
+            { "coleccion": "recortes", "numero": "1866-02-07", "fuente": "https://newspapers.library.wales/view/4263091/4263096/14/" }
+          ]
+        },
+        {
+          "id": "ellis-1865-11",
+          "autor": ["John Ellis"],
+          "escrita": "1865-11-09",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1866-02-21", "fuente": "https://newspapers.library.wales/view/4263143/4263154/35/" }
           ]
         },
         {
@@ -537,6 +614,14 @@
           "escrita": "1866-03-02",
           "recortes": [
             { "coleccion": "recortes", "numero": "1866-06-16", "fuente": "https://newspapers.library.wales/view/4263576/4263581/32/" }
+          ]
+        },
+        {
+          "id": "e-m-price-1866-03",
+          "autor": ["E. Price", "Martha Price"],
+          "escrita": "1866-03-04",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1866-06-23", "fuente": "https://newspapers.library.wales/view/4263602/4263608/29/" }
           ]
         },
         {
@@ -556,28 +641,19 @@
           ]
         },
         {
+          "id": "w-hughes-1866-03",
+          "autor": ["William Hughes"],
+          "escrita": "1866-03-06",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1866-06-20", "fuente": "https://newspapers.library.wales/view/4263585/4263598/57/" }
+          ]
+        },
+        {
           "id": "watcin-1866",
           "autor": ["W. W. P. Williams"],
           "escrita": null,
           "recortes": [
             { "coleccion": "recortes", "numero": "1866-06-13", "fuente": "https://newspapers.library.wales/view/4263559/4263573/68/" }
-          ]
-        },
-        {
-          "id": "cadfan-1866-08",
-          "autor": ["Cadfan Gwynedd"],
-          "escrita": "1866-08-30",
-          "recortes": [
-            { "coleccion": "recortes", "numero": "1867-04-24", "fuente": "https://newspapers.library.wales/view/4264725/4264735/50/" }
-          ]
-        },
-        {
-          "id": "humphreys-1866",
-          "autor": ["Lewis Humphreys"],
-          "escrita": null,
-          "recortes": [
-            { "coleccion": "recortes", "numero": "1866-12-26", "fuente": "https://newspapers.library.wales/view/4264283/4264296/62/" },
-            { "coleccion": "recortes", "numero": "1866-12-26", "fuente": "https://newspapers.library.wales/view/4264283/4264297/63/" }
           ]
         },
         {
@@ -743,7 +819,7 @@
         },
         {
           "id": "w-hughes-1882",
-          "autor": ["William Hughes"],
+          "autor": ["William Hughes (Caeron)"],
           "escrita": null,
           "recortes": [
             { "coleccion": "recortes", "numero": "1882-07-12", "fuente": "https://newspapers.library.wales/view/4272480/4272493/109/" }

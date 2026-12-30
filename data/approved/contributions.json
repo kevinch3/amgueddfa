@@ -1963,6 +1963,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "1aec94bc-91f2-4097-8d17-c769f3bb7c02",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1865,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Baner ac Amserau Cymru, 30/06/1866: https://amgueddfa.org/prensa/recortes/1866-06-30/",
+      "lote": "4749f32b-54a9-4a85-a87c-7c51eefd5c75",
+      "value": "Richard Hughes también cuenta la Navidad de 1865: los bardos en el Gorsedd a las 8, una reunión a la tarde, té a las 4 y otra reunión a las 6. Dice que a la tarde presidió el pastor Lewis Humphreys; John Jones nombra a W. M. Williams."
+    },
+    "created_at": "2026-12-30T12:18:14.008909+00:00",
+    "reviewed_at": "2026-12-30T12:18:14.008909+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "1b754d34-5b04-4ce1-a4c9-668ea924e3ef",
     "type": "fact",
     "coleccion": "mimosa",
@@ -4636,6 +4652,22 @@
     },
     "created_at": "2026-12-23T23:09:18.708623+00:00",
     "reviewed_at": "2026-12-23T23:09:18.708623+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "3ea77d9e-dbaa-40d3-83fe-403fbaa849cc",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1865,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Baner ac Amserau Cymru, 13/06/1866: https://amgueddfa.org/prensa/recortes/1866-06-13-2/",
+      "lote": "4749f32b-54a9-4a85-a87c-7c51eefd5c75",
+      "value": "Navidad de 1865, la primera en la colonia: a las 8 izaron la Draig Goch en la colina de Caer Antur (Rawson), abrieron el Gorsedd y proclamaron un Eisteddfod para dentro de un año y un día. Hubo tiro al blanco, reuniones literarias a las 2 y a las 6, té y bara brith. En oratoria ganaron Twmi Dimol y Berwyn. Lo cuenta John Jones en una carta del 5 de marzo de 1866."
+    },
+    "created_at": "2026-12-30T12:18:14.008909+00:00",
+    "reviewed_at": "2026-12-30T12:18:14.008909+00:00",
     "display_name": "Kevin Roberts"
   },
   {

@@ -70489,6 +70489,45 @@
    "cabecera": "Baner ac Amserau Cymru"
   },
   {
+   "id": "16733f876e24",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1865,
+    "inferred": false,
+    "undated": false,
+    "month": 4,
+    "day": 5
+   },
+   "tipo": "prensa",
+   "title": "Baner ac Amserau Cymru 1865-04-05",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1865/1865-04-05_baner/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/4262063/4262074/43/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-30",
+   "note_public": "Página 11 de «Baner ac Amserau Cymru», el semanario galés de Denbigh. Carta de D. Ll. Jones, escrita dos meses antes de la salida. Cuenta el plan de viajar en el Halton Castle; al final el contingente viajó en el Mimosa. En el diario ocupa el final de una columna y el comienzo de otra; aquí van una debajo de la otra. Se dejaron las erratas del diario. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Baner ac Amserau Cymru (1865) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "16733f876e24/thumb.webp",
+   "page_paths": [
+    "16733f876e24/p01.webp"
+   ],
+   "page_size": [
+    460,
+    1433
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1865-04-05",
+   "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
    "id": "bb915a603acd",
    "coleccion": "recortes",
    "fecha": {
@@ -70801,6 +70840,45 @@
    "cabecera": "Baner ac Amserau Cymru"
   },
   {
+   "id": "990821391966",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1865,
+    "inferred": false,
+    "undated": false,
+    "month": 6,
+    "day": 17
+   },
+   "tipo": "prensa",
+   "title": "Aberystwith Observer 1865-06-17",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1865/1865-06-17_aberystwith_observer/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3038006/3038010/32/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-30",
+   "note_public": "Página 4 de «Aberystwith Observer», el semanario en inglés de Aberystwyth. De las noticias locales se publica solo el primer párrafo, el que trata del barco. «Minosa» es una errata del diario: es el Mimosa. Se dejaron las erratas del diario. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Aberystwith Observer (1865) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "990821391966/thumb.webp",
+   "page_paths": [
+    "990821391966/p01.webp"
+   ],
+   "page_size": [
+    614,
+    291
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1865-06-17",
+   "cabecera": "Aberystwith Observer"
+  },
+  {
    "id": "8fc082e06826",
    "coleccion": "recortes",
    "fecha": {
@@ -71035,6 +71113,164 @@
    "cabecera": "Baner ac Amserau Cymru"
   },
   {
+   "id": "a2883940bd08",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1865,
+    "inferred": false,
+    "undated": false,
+    "month": 10,
+    "day": 28
+   },
+   "tipo": "prensa",
+   "title": "Y Gwladgarwr 1865-10-28",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1865/1865-10-28_y_gwladgarwr/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3297022/3297024/14/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-30",
+   "note_public": "Páginas 2 y 3 de «Y Gwladgarwr», el semanario galés de Aberdare. Son extractos de dos cartas a Michael D. Jones, una de Lewis Jones y otra de Lewis Humphreys, con una nota suya al final. Empieza en la página 2 (imagen 1) y sigue en la 3 (imagen 2). En la carta de Lewis Jones, «ladrilleros» y «banco» son una lectura dudosa de «priddfeinwyr» y «mainc». Se dejaron las erratas del diario. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Gwladgarwr (1865) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 2,
+   "thumb": "a2883940bd08/thumb.webp",
+   "page_paths": [
+    "a2883940bd08/p01.webp",
+    "a2883940bd08/p02.webp"
+   ],
+   "page_size": [
+    659,
+    1120
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1865-10-28",
+   "cabecera": "Y Gwladgarwr"
+  },
+  {
+   "id": "6b59eefeabd3",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1865,
+    "inferred": false,
+    "undated": false,
+    "month": 11,
+    "day": 3
+   },
+   "tipo": "prensa",
+   "title": "Seren Cymru 1865-11-03",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1865/1865-11-03_seren_cymru/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3196563/3196566/18/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-30",
+   "note_public": "Página 3 de «Seren Cymru», el semanario galés de los bautistas, de Carmarthen. El diario publicó extractos de la carta, no la carta entera; dice que está fechada en «Mount Carmel», el 1 de septiembre de 1865. Creemos que la escribió el John Jones de 28 años que figura en la lista de pasajeros del Mimosa: firma «antes de Mountain Ash» y cuenta que el 11 de junio su esposa tuvo un varón, el mismo día en que nació a bordo Morgan, hijo de ese John Jones. Se dejaron las erratas del diario. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Seren Cymru (1865) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "6b59eefeabd3/thumb.webp",
+   "page_paths": [
+    "6b59eefeabd3/p01.webp"
+   ],
+   "page_size": [
+    588,
+    2177
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1865-11-03",
+   "cabecera": "Seren Cymru"
+  },
+  {
+   "id": "74b7432877c1",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1865,
+    "inferred": false,
+    "undated": false,
+    "month": 11,
+    "day": 4
+   },
+   "tipo": "prensa",
+   "title": "Y Gwladgarwr 1865-11-04",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1865/1865-11-04_y_gwladgarwr/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3297031/3297033/9/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-30",
+   "note_public": "Páginas 2 y 3 de «Y Gwladgarwr», el semanario galés de Aberdare. Carta de John Davies a sus padres, que mandó al diario su padre, Evan Davies. Empieza en la página 2 (imagen 1) y sigue en la 3 (imagen 2). Lo que dice del capitán es la opinión de quien escribe. Se dejaron las erratas del diario. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Gwladgarwr (1865) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 2,
+   "thumb": "74b7432877c1/thumb.webp",
+   "page_paths": [
+    "74b7432877c1/p01.webp",
+    "74b7432877c1/p02.webp"
+   ],
+   "page_size": [
+    674,
+    1410
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1865-11-04",
+   "cabecera": "Y Gwladgarwr"
+  },
+  {
+   "id": "a6039a1e296b",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1865,
+    "inferred": false,
+    "undated": false,
+    "month": 11,
+    "day": 4
+   },
+   "tipo": "prensa",
+   "title": "Y Gwladgarwr 1865-11-04 (2)",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1865/1865-11-04-2_y_gwladgarwr/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3297031/3297035/18/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-30",
+   "note_public": "Página 4 de «Y Gwladgarwr», el semanario galés de Aberdare. Carta de Abraham Matthews, sin fecha: por lo que cuenta, es de los primeros días de agosto de 1865. Lo que dice del capitán es la opinión de quien escribe. Se dejaron las erratas del diario. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Gwladgarwr (1865) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "a6039a1e296b/thumb.webp",
+   "page_paths": [
+    "a6039a1e296b/p01.webp"
+   ],
+   "page_size": [
+    664,
+    775
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1865-11-04-2",
+   "cabecera": "Y Gwladgarwr"
+  },
+  {
    "id": "299407f4154a",
    "coleccion": "recortes",
    "fecha": {
@@ -71111,6 +71347,84 @@
    "table": null,
    "numero": "1865-11-11",
    "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
+   "id": "2f543408daf1",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1865,
+    "inferred": false,
+    "undated": false,
+    "month": 12,
+    "day": 16
+   },
+   "tipo": "prensa",
+   "title": "Y Gwladgarwr 1865-12-16",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1865/1865-12-16_y_gwladgarwr/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3297085/3297087/11/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-30",
+   "note_public": "Página 2 de «Y Gwladgarwr», el semanario galés de Aberdare. Carta de David John a su esposa. La escribió por él Lewis Humphreys, que agrega una nota al final. Se dejaron las erratas del diario. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Gwladgarwr (1865) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "2f543408daf1/thumb.webp",
+   "page_paths": [
+    "2f543408daf1/p01.webp"
+   ],
+   "page_size": [
+    674,
+    1738
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1865-12-16",
+   "cabecera": "Y Gwladgarwr"
+  },
+  {
+   "id": "fdb32d6c9255",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1865,
+    "inferred": false,
+    "undated": false,
+    "month": 12,
+    "day": 23
+   },
+   "tipo": "prensa",
+   "title": "Y Gwladgarwr 1865-12-23",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1865/1865-12-23_y_gwladgarwr/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3297094/3297096/9/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-30",
+   "note_public": "Página 2 de «Y Gwladgarwr», el semanario galés de Aberdare. Carta de Thomas y Mary Williams a un hermano, escrita seis semanas después del desembarco. Se dejaron las erratas del diario. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Gwladgarwr (1865) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "fdb32d6c9255/thumb.webp",
+   "page_paths": [
+    "fdb32d6c9255/p01.webp"
+   ],
+   "page_size": [
+    655,
+    1554
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1865-12-23",
+   "cabecera": "Y Gwladgarwr"
   },
   {
    "id": "6264d61734f4",

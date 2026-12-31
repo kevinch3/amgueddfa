@@ -71,6 +71,7 @@ const ld = {
       </p>
     </header>
     {d.portada && <img class="art-portada" src={d.portada.src} alt={d.portada.alt} decoding="async" />}
+    {d.portada?.pie && <p class="small" lang={a.lang}><em>{d.portada.enlace ? <a href={d.portada.enlace}>{d.portada.pie}</a> : d.portada.pie}</em></p>}
     <p class="art-lead" lang={a.lang}>{d.resumen}</p>
     <div class="art-body" lang={a.lang} set:html={html} />
     <aside class="art-side">

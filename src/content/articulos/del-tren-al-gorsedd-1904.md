@@ -4,6 +4,11 @@ autor: "Meirion Griffiths"
 fecha: 2026-12-21
 lang: es
 resumen: "El 23 de diciembre de 1904, los pobladores del valle llegaron en tren a Trelew y marcharon con banda de música hasta el Gorsedd. Esta es la crónica de ese día y de quienes ganaron."
+portada:
+  src: /articulos/del-tren-al-gorsedd-1904/gorsedd-estacion.webp
+  alt: "Mucha gente en ronda alrededor del Gorsedd, frente a la estación de Trelew, con vagones de tren, carros y caballos"
+  pie: "El Gorsedd frente a la estación de Trelew en 1913, nueve años después. No conocemos fotos de la fiesta de 1904. Biblioteca Nacional de Gales."
+  enlace: /eisteddfod/item/44e973cdd339/
 datos:
   - coleccion: chubut
     year: 1904
@@ -48,6 +53,10 @@ El certamen se hizo en el gran galpón de piedra de la Compañía Mercantil del 
 ## El sillón fue para el director de la escuela de Ebenezer
 
 **William H. Hughes** ganó el sillón con su poesía «Hogares de la Colonia». Dirigía la Escuela Nacional de Ebenezer, en la zona de Dolavon. Es el poeta que firmaba Glan Caeron, y el archivo también lo registra como ganador en 1883, 1892, 1893, 1909 y 1911.
+
+![Un hombre de guardapolvo blanco habla parado sobre una piedra, rodeado de gente](/articulos/del-tren-al-gorsedd-1904/glan-caeron.webp)
+
+*Glan Caeron sobre la piedra del Gorsedd, en Trelew, en 1913. [Biblioteca Nacional de Gales](/eisteddfod/item/3aa1a282168b/).*
 
 ## Dos premios para Idris Hughes
 

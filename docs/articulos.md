@@ -41,7 +41,7 @@ borrador: false              # true: no se publica
 | `fecha` | sí | `AAAA-MM-DD` |
 | `lang` | no | `es` (por defecto), `cy` o `en` |
 | `resumen` | sí | hasta 300 caracteres; se usa en las tarjetas y en buscadores |
-| `portada` | no | imagen en `public/articulos/<slug>/` |
+| `portada` | no | imagen en `public/articulos/<slug>/`; `pie` (opcional) la explica debajo, y `enlace` lleva a su ficha. Si la foto es de otro año que el artículo, el `pie` lo dice |
 | `periodo` | uno de los dos | `desde` ≤ `hasta`; el artículo aparece en cada año del rango, de todas las colecciones, aunque ese año no haya habido eisteddfod |
 | `ediciones` | uno de los dos | cada una debe existir en el archivo |
 | `tags` | no | |

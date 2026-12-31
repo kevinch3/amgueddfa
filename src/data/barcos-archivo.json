@@ -9,6 +9,10 @@
     "donde": "Oriel Mimosa, una galería de Llandeilo, Gales",
     "url": "https://www.orielmimosa.com/the-mimosa",
     "derechos": "consultar",
+    "credito": "Galería Oriel Mimosa, sin licencia libre",
+    "miniatura": "mimosa-pintura-color.webp",
+    "ancho": 400,
+    "alto": 188,
     "nota": "Que es el Mimosa lo dice la galería dueña del cuadro; no se sabe quién lo pintó ni cuándo."
    },
    {
@@ -33,6 +37,10 @@
     "donde": "Museo del Desembarco, Puerto Madryn",
     "url": "https://bahiasinfondo.blogspot.com/2019/05/hace-154-anos-zarpaba-el-velero-mimosa.html",
     "derechos": "consultar",
+    "credito": "Foto del blog Bahía Sin Fondo, enero de 2019; derechos sin aclarar",
+    "miniatura": "mimosa-maqueta-madryn.webp",
+    "ancho": 400,
+    "alto": 358,
     "nota": "Es una reconstrucción: no se conoce ningún plano original del barco."
    },
    {
@@ -43,6 +51,7 @@
     "donde": "Encargada para el Museo Marítimo de Merseyside, Liverpool",
     "url": "https://www.dailypost.co.uk/news/north-wales-news/model-mimosa-sails-maritime-museum-2824787",
     "derechos": "consultar",
+    "sin_miniatura": "La nota del diario no trae ninguna foto de la maqueta.",
     "nota": "No sabemos si sigue en ese museo."
    },
    {
@@ -53,7 +62,11 @@
     "donde": "Biblioteca Nacional de Gales",
     "numero": "xmu00015; People’s Collection Wales 13498",
     "url": "https://www.peoplescollection.wales/items/13498",
-    "derechos": "consultar"
+    "derechos": "consultar",
+    "credito": "Biblioteca Nacional de Gales, todos los derechos reservados; en Wikimedia Commons figura como CC BY-SA 4.0",
+    "miniatura": "mimosa-pasaje-matthews.webp",
+    "ancho": 400,
+    "alto": 395
    },
    {
     "id": "mimosa-catherine-davies",
@@ -64,6 +77,10 @@
     "numero": "xmu00052; People’s Collection Wales 13504",
     "url": "https://www.peoplescollection.wales/items/13504",
     "derechos": "consultar",
+    "credito": "Biblioteca Nacional de Gales, todos los derechos reservados; en Wikimedia Commons figura como dominio público",
+    "miniatura": "mimosa-catherine-davies.webp",
+    "ancho": 279,
+    "alto": 400,
     "nota": "Son pasajeros, no el barco: el bebé John murió en el viaje y ella, menos de un mes después de llegar."
    },
    {
@@ -89,6 +106,10 @@
     "numero": "cnp00484; People’s Collection Wales 14000",
     "url": "https://www.peoplescollection.wales/items/14000",
     "derechos": "consultar",
+    "credito": "Universidad de Bangor, todos los derechos reservados",
+    "miniatura": "mimosa-reunion-1890-bangor.webp",
+    "ancho": 400,
+    "alto": 209,
     "nota": "Son pasajeros, no el barco."
    },
    {
@@ -100,18 +121,11 @@
     "numero": "cnp01424; People’s Collection Wales 14135",
     "url": "https://www.peoplescollection.wales/items/14135",
     "derechos": "consultar",
+    "credito": "Museo Regional de Trevelin, todos los derechos reservados",
+    "miniatura": "mimosa-reunion-1890-trevelin.webp",
+    "ancho": 400,
+    "alto": 209,
     "nota": "Son pasajeros, no el barco."
-   },
-   {
-    "id": "mimosa-reunion-1890-otra-copia",
-    "que": "Una copia más de la misma foto, subida por un particular.",
-    "quien": "John Murray Thomas (1847-1924)",
-    "fecha": "28 de julio de 1890",
-    "donde": "No se sabe",
-    "numero": "People’s Collection Wales 13255",
-    "url": "https://www.peoplescollection.wales/items/13255",
-    "derechos": "consultar",
-    "nota": "Puede ser la misma copia que guarda la Universidad de Bangor."
    },
    {
     "id": "mimosa-fuerte-viejo",
@@ -122,6 +136,10 @@
     "numero": "cnp00481; People’s Collection Wales 13999",
     "url": "https://www.peoplescollection.wales/items/13999",
     "derechos": "consultar",
+    "credito": "Universidad de Bangor, todos los derechos reservados",
+    "miniatura": "mimosa-fuerte-viejo.webp",
+    "ancho": 400,
+    "alto": 209,
     "nota": "No dice quiénes son, así que no sabemos si todos vinieron en el Mimosa."
    },
    {
@@ -133,6 +151,10 @@
     "numero": "cnp00445; People’s Collection Wales 14099",
     "url": "https://www.peoplescollection.wales/items/14099",
     "derechos": "consultar",
+    "credito": "Universidad de Bangor, todos los derechos reservados",
+    "miniatura": "mimosa-john-murray-thomas.webp",
+    "ancho": 400,
+    "alto": 209,
     "nota": "Es un pasajero, no el barco."
    },
    {
@@ -143,17 +165,26 @@
     "donde": "Archivos de la Universidad de Bangor, Gales",
     "numero": "cnp00342 y cnp00343; People’s Collection Wales 13845",
     "url": "https://www.peoplescollection.wales/items/13845",
-    "derechos": "consultar"
+    "derechos": "consultar",
+    "credito": "Universidad de Bangor, todos los derechos reservados",
+    "miniatura": "mimosa-nota-capitan.webp",
+    "ancho": 400,
+    "alto": 209,
+    "nota": "En la miniatura se ve solo una parte, con cosas del barco: escotillas, escaleras, una cocina para los pasajeros y baños."
    },
    {
     "id": "mimosa-factura-alquiler",
-    "que": "Factura por el alquiler del barco: 416 libras, 13 chelines y 4 peniques.",
+    "que": "Letra por el alquiler del barco: 416 libras, 13 chelines y 4 peniques, a pagar en seis meses.",
     "quien": "Vining, Killey & Co.",
     "fecha": "27 de mayo de 1865",
     "donde": "Archivos de la Universidad de Bangor, Gales",
     "numero": "cnp00324 y cnp00325; People’s Collection Wales 13842",
     "url": "https://www.peoplescollection.wales/items/13842",
-    "derechos": "consultar"
+    "derechos": "consultar",
+    "credito": "Universidad de Bangor, todos los derechos reservados",
+    "miniatura": "mimosa-factura-alquiler.webp",
+    "ancho": 400,
+    "alto": 209
    },
    {
     "id": "mimosa-recibo-literas",
@@ -163,7 +194,11 @@
     "donde": "Archivos de la Universidad de Bangor, Gales",
     "numero": "cnp00305; People’s Collection Wales 13847",
     "url": "https://www.peoplescollection.wales/items/13847",
-    "derechos": "consultar"
+    "derechos": "consultar",
+    "credito": "Universidad de Bangor, todos los derechos reservados",
+    "miniatura": "mimosa-recibo-literas.webp",
+    "ancho": 400,
+    "alto": 209
    },
    {
     "id": "mimosa-recibo-salvavidas",
@@ -173,7 +208,11 @@
     "donde": "Archivos de la Universidad de Bangor, Gales",
     "numero": "cnp00317 y cnp00318; People’s Collection Wales 13841",
     "url": "https://www.peoplescollection.wales/items/13841",
-    "derechos": "consultar"
+    "derechos": "consultar",
+    "credito": "Universidad de Bangor, todos los derechos reservados",
+    "miniatura": "mimosa-recibo-salvavidas.webp",
+    "ancho": 400,
+    "alto": 209
    },
    {
     "id": "mimosa-diario-de-viaje",
@@ -184,6 +223,10 @@
     "numero": "EAP375/1/1/2",
     "url": "https://eap.bl.uk/archive-file/EAP375-1-1-2",
     "derechos": "consultar",
+    "credito": "Biblioteca Británica, solo para investigación; la copia se ve en el blog Bahía Sin Fondo",
+    "miniatura": "mimosa-diario-de-viaje.webp",
+    "ancho": 254,
+    "alto": 400,
     "nota": "Parece el diario de un pasajero; no es el diario oficial del barco."
    },
    {
@@ -194,6 +237,10 @@
     "donde": "No se sabe",
     "url": "https://commons.wikimedia.org/wiki/File:Original_flag_of_Y_Wladfa_ca.1865.jpg",
     "derechos": "consultar",
+    "credito": "Derechos sin aclarar; se ve en Wikimedia Commons",
+    "miniatura": "mimosa-bandera-dibujo.webp",
+    "ancho": 342,
+    "alto": 252,
     "nota": "Es la bandera de la colonia; no prueba cuál llevaba el barco."
    },
    {
@@ -204,7 +251,11 @@
     "donde": "Museo del Desembarco, Puerto Madryn, según Wikimedia Commons",
     "url": "https://commons.wikimedia.org/wiki/File:Documentos_Y_Wladfa_ca.1870_(1).JPG",
     "derechos": "consultar",
-    "nota": "Son papeles de la colonia, no del barco, y pueden ser posteriores a la fecha de 1865-1870 que se les da."
+    "credito": "Derechos sin aclarar; se ve en Wikimedia Commons",
+    "miniatura": "mimosa-papeles-con-bandera.webp",
+    "ancho": 400,
+    "alto": 300,
+    "nota": "Son papeles de la colonia, no del barco. Una de las cartas cuenta que se quemó el barco Presidente Roca; Roca fue presidente desde 1880, así que no es de 1865-1870, como se dice."
    },
    {
     "id": "mimosa-centenario-1965",
@@ -450,6 +501,10 @@
     "numero": "cnp00422; People’s Collection Wales 14086",
     "url": "https://www.peoplescollection.wales/items/14086",
     "derechos": "consultar",
+    "credito": "Universidad de Bangor, todos los derechos reservados",
+    "miniatura": "myfanwy-telegrama.webp",
+    "ancho": 400,
+    "alto": 209,
     "nota": "Es un papel sobre el barco, no una imagen de él."
    },
    {
@@ -461,6 +516,10 @@
     "numero": "cnp00423, cnp00424 y cnp00425; People’s Collection Wales 13932 y 14087",
     "url": "https://www.peoplescollection.wales/items/14087",
     "derechos": "consultar",
+    "credito": "Universidad de Bangor, todos los derechos reservados",
+    "miniatura": "myfanwy-cartas-beynon.webp",
+    "ancho": 400,
+    "alto": 209,
     "nota": "Son papeles sobre el barco, no una imagen de él."
    },
    {
@@ -472,6 +531,10 @@
     "numero": "cnp00427 y cnp00428; People’s Collection Wales 13933",
     "url": "https://www.peoplescollection.wales/items/13933",
     "derechos": "consultar",
+    "credito": "Universidad de Bangor, todos los derechos reservados",
+    "miniatura": "myfanwy-carta-griffiths.webp",
+    "ancho": 400,
+    "alto": 209,
     "nota": "Es un papel sobre el barco; el capitán también se llamaba Griffiths, pero no está probado que sea él."
    },
    {
@@ -483,6 +546,10 @@
     "numero": "cnp00430; People’s Collection Wales 14089",
     "url": "https://www.peoplescollection.wales/items/14089",
     "derechos": "consultar",
+    "credito": "Universidad de Bangor, todos los derechos reservados",
+    "miniatura": "myfanwy-carta-bebell.webp",
+    "ancho": 400,
+    "alto": 209,
     "nota": "Es un papel sobre el barco, no una imagen de él."
    }
   ],
@@ -537,6 +604,10 @@
     "numero": "cnp00295 a cnp00297; People’s Collection Wales 13833",
     "url": "https://www.peoplescollection.wales/items/13833",
     "derechos": "consultar",
+    "credito": "Universidad de Bangor, todos los derechos reservados",
+    "miniatura": "rush-versos-jeremiah.webp",
+    "ancho": 400,
+    "alto": 209,
     "nota": "Es sobre una pasajera, no una imagen del barco."
    }
   ],
@@ -579,6 +650,10 @@
     "numero": "tbph_00331; People’s Collection Wales 619051",
     "url": "https://www.peoplescollection.wales/items/619051",
     "derechos": "consultar",
+    "credito": "Colección particular; solo para uso no comercial, según People’s Collection Wales",
+    "miniatura": "electric-spark-lista.webp",
+    "ancho": 400,
+    "alto": 209,
     "nota": "Es un papel sobre el viaje, no una imagen del barco."
    },
    {
@@ -590,6 +665,10 @@
     "numero": "tbph_00308 y siguientes; People’s Collection Wales 617781",
     "url": "https://www.peoplescollection.wales/items/617781",
     "derechos": "consultar",
+    "credito": "Colección particular; solo para uso no comercial, según People’s Collection Wales",
+    "miniatura": "electric-spark-carta-naufragio.webp",
+    "ancho": 400,
+    "alto": 209,
     "nota": "Es un papel sobre el barco, no una imagen de él."
    },
    {
@@ -601,6 +680,10 @@
     "numero": "cnp00654 a cnp00656; People’s Collection Wales 14106",
     "url": "https://www.peoplescollection.wales/items/14106",
     "derechos": "consultar",
+    "credito": "Universidad de Bangor, todos los derechos reservados",
+    "miniatura": "electric-spark-carta-salida.webp",
+    "ancho": 400,
+    "alto": 209,
     "nota": "Es un papel sobre el barco, no una imagen de él."
    },
    {
@@ -612,6 +695,10 @@
     "numero": "cnp00609; People’s Collection Wales 14114",
     "url": "https://www.peoplescollection.wales/items/14114",
     "derechos": "consultar",
+    "credito": "Universidad de Bangor, todos los derechos reservados",
+    "miniatura": "electric-spark-retrato-davies.webp",
+    "ancho": 257,
+    "alto": 400,
     "nota": "Es un pasajero, no el barco."
    },
    {
@@ -623,6 +710,10 @@
     "numero": "cnp00449; People’s Collection Wales 14101",
     "url": "https://www.peoplescollection.wales/items/14101",
     "derechos": "consultar",
+    "credito": "Universidad de Bangor, todos los derechos reservados",
+    "miniatura": "electric-spark-jones-y-davies.webp",
+    "ancho": 307,
+    "alto": 400,
     "nota": "D. S. Davies fue pasajero; no es una imagen del barco."
    }
   ],
@@ -658,7 +749,11 @@
     "donde": "Se ve en el sitio Tyne Built Ships",
     "numero": "Hipparchus-1867.jpg y Hipparchus2-1867.jpg",
     "url": "https://www.tynebuiltships.co.uk/H-Ships/hipparchus1867.html",
-    "derechos": "consultar"
+    "derechos": "consultar",
+    "credito": "© Erhard Bernstein; se ve en Tyne Built Ships",
+    "miniatura": "hipparchus-casco-bernstein.webp",
+    "ancho": 400,
+    "alto": 222
    },
    {
     "id": "hipparchus-rompeolas-watson",
@@ -669,6 +764,10 @@
     "numero": "Hipparchus3-1867.jpg",
     "url": "https://www.tynebuiltships.co.uk/H-Ships/hipparchus1867.html",
     "derechos": "consultar",
+    "credito": "© Doug y Myra Watson; se ve en Tyne Built Ships",
+    "miniatura": "hipparchus-rompeolas-watson.webp",
+    "ancho": 400,
+    "alto": 222,
     "nota": "El rompeolas está hecho con varios barcos, y la foto no dice cuál es el Hipparchus."
    },
    {
@@ -679,7 +778,11 @@
     "donde": "Museo Marítimo Nacional, Greenwich, Londres",
     "numero": "P94431, P94433 y P94437",
     "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-1158837",
-    "derechos": "consultar"
+    "derechos": "consultar",
+    "credito": "Museo Marítimo Nacional, Greenwich, Londres; el museo vende las licencias",
+    "miniatura": "hipparchus-punta-arenas-1930.webp",
+    "ancho": 400,
+    "alto": 286
    }
   ],
   "leer": [
@@ -743,6 +846,10 @@
     "numero": "Maskelyne-1874.jpg",
     "url": "https://www.tynebuiltships.co.uk/M-Ships/maskelyne1874.html",
     "derechos": "consultar",
+    "credito": "Derechos sin aclarar; se ve en Tyne Built Ships",
+    "miniatura": "maskelyne-pintura.webp",
+    "ancho": 384,
+    "alto": 229,
     "nota": "Puede ser del pintor Benjamin A. Carrier, pero no está probado."
    }
   ],
@@ -767,6 +874,7 @@
     "numero": "42349",
     "url": "https://emuseum.aberdeencity.gov.uk/objects/42349/rigging-plan-of-the-steamship-archimedes-built-by-hall-rus",
     "derechos": "consultar",
+    "sin_miniatura": "Su sitio no nos respondió y no pudimos copiar una miniatura.",
     "nota": "Todavía no pudimos ver la imagen."
    }
   ],
@@ -787,6 +895,10 @@
     "numero": "cnp00419; People’s Collection Wales 14085",
     "url": "https://www.peoplescollection.wales/items/14085",
     "derechos": "consultar",
+    "credito": "Universidad de Bangor, todos los derechos reservados",
+    "miniatura": "alice-borrador-aviso.webp",
+    "ancho": 400,
+    "alto": 209,
     "nota": "Es un papel sobre el barco, no una imagen de él."
    }
   ],
@@ -828,6 +940,10 @@
     "numero": "Galileo-1873.jpg",
     "url": "https://www.tynebuiltships.co.uk/G-Ships/galileo1873.html",
     "derechos": "consultar",
+    "credito": "Colección Don Fox; derechos sin aclarar; se ve en Tyne Built Ships",
+    "miniatura": "galileo-foto.webp",
+    "ancho": 400,
+    "alto": 236,
     "nota": "El nombre no se lee en la foto; la empresa tuvo antes otro Galileo, de 1864."
    }
   ],
@@ -901,6 +1017,7 @@
     "numero": "MCR/11/235",
     "url": "https://www.liverpoolmuseums.org.uk/artifact/photograph-of-pliny-lamport-and-holt",
     "derechos": "consultar",
+    "sin_miniatura": "Su sitio no nos dejó copiar una miniatura.",
     "nota": "Todavía no pudimos ver la imagen. Falta saber si es este barco u otro con el mismo nombre."
    },
    {
@@ -911,6 +1028,7 @@
     "donde": "The Mariners’ Museum, Newport News, Estados Unidos",
     "url": "https://njscuba.net/dive-sites/new-jersey-dive-sites/manasquan-chart/pliny/",
     "derechos": "consultar",
+    "sin_miniatura": "Su sitio dio un error y no pudimos copiar una miniatura.",
     "nota": "Todavía no pudimos ver la imagen. Puede ser la misma foto que la de Liverpool."
    }
   ],
@@ -959,6 +1077,10 @@
     "numero": "Maskelyne-1874.jpg",
     "url": "https://www.tynebuiltships.co.uk/M-Ships/maskelyne1874.html",
     "derechos": "consultar",
+    "credito": "Derechos sin aclarar; se ve en Tyne Built Ships",
+    "miniatura": "maskelyne-1882-pintura.webp",
+    "ancho": 384,
+    "alto": 229,
     "nota": "Muy probablemente el barco de 1882 es el mismo que el de 1875."
    }
   ],
@@ -999,6 +1121,10 @@
     "numero": "B/HAR/13/40 y B/HAR/13/36",
     "url": "https://www.liverpoolmuseums.org.uk/artifact/ss-vesta-harrison-line-3",
     "derechos": "consultar",
+    "credito": "Museos Nacionales de Liverpool; derechos sin aclarar",
+    "miniatura": "vesta-nueva-orleans.webp",
+    "ancho": 400,
+    "alto": 319,
     "nota": "Son dos copias de la misma foto, de después del viaje. Es una de las dos que seguimos para dibujar el barco en 3D."
    },
    {
@@ -1010,6 +1136,10 @@
     "numero": "B/HAR/13/38 y B/HAR/13/39",
     "url": "https://www.liverpoolmuseums.org.uk/artifact/ss-vesta-harrison-line-1",
     "derechos": "consultar",
+    "credito": "Museos Nacionales de Liverpool; derechos sin aclarar",
+    "miniatura": "vesta-otras-fotos-harrison.webp",
+    "ancho": 400,
+    "alto": 325,
     "nota": "Son dos copias de la misma foto. Es la otra que seguimos para dibujar el barco. El diario El Chubut la publicó el 28 de julio de 2026. Los números están sin confirmar."
    },
    {
@@ -1020,6 +1150,10 @@
     "donde": "No se sabe; se ve en el sitio Railways of the Far South",
     "url": "https://railwaysofthefarsouth.co.uk/02bfcccconstruction.html",
     "derechos": "consultar",
+    "credito": "Derechos sin aclarar; se ve en Railways of the Far South",
+    "miniatura": "vesta-obras-ferrocarril.webp",
+    "ancho": 400,
+    "alto": 269,
     "nota": "No es el barco; el mismo sitio muestra otra foto de las obras, de 1887."
    },
    {
@@ -1031,6 +1165,7 @@
     "numero": "10219522",
     "url": "https://www.maryevans.com/history/port-madryn-nuevo-gulf-patagonia-1887-10219522",
     "derechos": "consultar",
+    "sin_miniatura": "Su sitio no nos dejó copiar una miniatura.",
     "nota": "Todavía no pudimos ver la imagen. No es el Vesta: es el puerto, un año después."
    }
   ],
@@ -1184,6 +1319,10 @@
     "numero": "G111 (G1816 es una copia), G1158 y G1159",
     "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-959111",
     "derechos": "consultar",
+    "credito": "Museo Marítimo Nacional, Greenwich, Londres; el museo vende las licencias",
+    "miniatura": "orita-gravesend-remolcador.webp",
+    "ancho": 400,
+    "alto": 335,
     "nota": "La G111 es la vista más clara que conocemos del barco."
    },
    {
@@ -1194,7 +1333,11 @@
     "donde": "Museo Marítimo Nacional, Greenwich, Londres, colección Gould",
     "numero": "G112",
     "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-956858",
-    "derechos": "consultar"
+    "derechos": "consultar",
+    "credito": "Museo Marítimo Nacional, Greenwich, Londres; el museo vende las licencias",
+    "miniatura": "orita-gravesend-pasajeros.webp",
+    "ancho": 400,
+    "alto": 335
    },
    {
     "id": "orita-postales",
@@ -1204,7 +1347,11 @@
     "donde": "Simplon Postcards",
     "numero": "Orita-01, Orita-02 y Orita-03",
     "url": "https://simplonpc.co.uk/PSNC2.html",
-    "derechos": "consultar"
+    "derechos": "consultar",
+    "credito": "Ian Boyle / Simplon Postcards (www.simplonpc.co.uk), derechos reservados",
+    "miniatura": "orita-postales.webp",
+    "ancho": 257,
+    "alto": 400
    }
   ],
   "leer": [
@@ -1280,7 +1427,11 @@
     "donde": "Se ve en el sitio Grace’s Guide",
     "numero": "Im1912Comet-Orcoma.jpg",
     "url": "https://www.gracesguide.co.uk/File:Im1912Comet-Orcoma.jpg",
-    "derechos": "consultar"
+    "derechos": "consultar",
+    "credito": "Derechos sin aclarar; se ve en Grace’s Guide",
+    "miniatura": "orcoma-impreso-1912.webp",
+    "ancho": 400,
+    "alto": 337
    },
    {
     "id": "orcoma-postal-seda",
@@ -1290,17 +1441,25 @@
     "donde": "Museo Marítimo Nacional, Greenwich, Londres",
     "numero": "TXT0358",
     "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-71173",
-    "derechos": "consultar"
+    "derechos": "consultar",
+    "credito": "Museo Marítimo Nacional, Greenwich, Londres; el museo vende las licencias",
+    "miniatura": "orcoma-postal-seda.webp",
+    "ancho": 400,
+    "alto": 266
    },
    {
     "id": "orcoma-postales",
-    "que": "Cinco postales del Orcoma: una de la empresa, dos en La Pallice, el puerto de La Rochelle, y dos fotos, una de ellas en Liverpool.",
+    "que": "Cinco postales del Orcoma: dos de la empresa (un dibujo y una foto), dos en La Pallice, el puerto de La Rochelle, y una foto en Liverpool.",
     "quien": "No se sabe",
     "fecha": "Sin fecha",
     "donde": "Simplon Postcards",
     "numero": "Orcoma-01 a Orcoma-05",
     "url": "https://simplonpc.co.uk/PSNC2.html",
-    "derechos": "consultar"
+    "derechos": "consultar",
+    "credito": "Ian Boyle / Simplon Postcards (www.simplonpc.co.uk), derechos reservados",
+    "miniatura": "orcoma-postales.webp",
+    "ancho": 400,
+    "alto": 248
    },
    {
     "id": "orcoma-foto-puerto",
@@ -1311,6 +1470,10 @@
     "numero": "PhotoWW1-08amcOrcoma1PS.JPG",
     "url": "https://naval-history.net/OWShips-WW1-08-HMS_Orcoma.htm",
     "derechos": "consultar",
+    "credito": "Photo Ships; derechos sin aclarar; se ve en Naval-History.Net",
+    "miniatura": "orcoma-foto-puerto.webp",
+    "ancho": 400,
+    "alto": 253,
     "nota": "Por el color de la chimenea, parece posterior al viaje de 1914."
    }
   ],

@@ -33,6 +33,7 @@ const datos = (i: Imagen): [string, string][] => [['Autor', i.quien], ['Fecha', 
             <a href={href(i.url)} rel={rel(i.url)}>{i.que}</a>
             <dl>{datos(i).map(([k, x]) => <div><dt>{k}</dt><dd>{x}</dd></div>)}</dl>
             {i.nota && <p>{i.nota}</p>}
+            {i.sin_miniatura && <p>{i.sin_miniatura}</p>}
           </li>
         ))}
       </ul>

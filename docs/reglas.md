@@ -315,7 +315,8 @@ issue is a deep page (rule 4), recognised by its shape (`DEEP_PATTERNS` in
 and `allItems()` leave it out (no `/item/` page, no row in `documentos.json`, no OCR, no
 Pagefind entry) and `numeros()` lists it. Its text is searched from the «Prensa» tab of
 `/buscar/` and the box on the title's page, with the videos' matching rule, over one file
-per year (`/prensa/datos/texto/<coleccion>-<year>.json`). An article and a document filed
+per year (`/prensa/datos/texto/<coleccion>-<year>.json`). The word searched is in the address
+(«From a search to the article», below). An article and a document filed
 from it under an edition are linked both ways by their address at the source. Code:
 `src/lib/prensa.ts`, `src/pages/prensa/`. Tests: `tests-js/prensa.test.ts` and the press
 case of `tests-js/build.test.ts`, which holds in both states.
@@ -408,6 +409,34 @@ for search and for the checker, but the issue page, its `.md` twin and the year 
 listed as «Página N: transcripción pendiente» and read in its image, and a search hit in machine
 text opens the page image with no words shown. Batches go out as whole issues
 (`--guardadas --completos`), without asking.
+
+### From a search to the article
+
+- **The word is in the address, as `?q=`** (`src/lib/palabra.ts`), on `/buscar/` and on a title's page: Back, a reload
+  and a shared link bring it with its results. It is written in place (`replaceState`): typing adds nothing to the
+  history. On `/buscar/` only the open tab writes it, «Documentos» too.
+- **Back or a reload returns to the place in the press results**: the link that was opened (or the first in view) is kept
+  in the history step and held at the same height while the years arrive, until the reader moves.
+- **A result carries it to the issue**, before the anchor (`/prensa/y-drafod/1913-11-28/?l=cy&q=pugh#a2`). The page marks,
+  in both languages, the headlines and paragraphs that answer by the search's own rule. That rule tries the Welsh
+  mutations on every text («gente» finds «presidente»), so when the article has the word as typed, a form is marked only
+  in Welsh and at the start of a word (`src/lib/marcas.ts`).
+- **The page goes to the first occurrence of the word as typed**, first where a word starts with it, then inside a longer
+  one («vigente» for «gente»); to a Welsh form only when there is none, and to
+  another word that the rule finds only when there is no form either: then the notice says that the word is not there as typed.
+- **A notice says it** (`src/scripts/marcas.ts`): what is marked, other Welsh forms found («gadair» for «cadair», never a
+  Spanish word), whether it is only in the half the reader does not see first, and «Quitar las marcas», which also takes
+  the word out of the address. A word that is not in the text, or only in a page image, is said too. The notice stays in
+  view while the article is read if it takes a quarter of the window at most; if not (large text), only its button does.
+- **Another article of the same issue** (its index, Back): the marks go there if it has the word; if not, the word leaves
+  the address.
+- **The word is the reader's text**: it reaches the page with `textContent`, never as HTML. «Copiar enlace», the canonical
+  address and the share data never carry it, and nothing else sends it anywhere.
+- **«Documentos» offers the same word in the papers**, in a row over its results. It does not say that the papers have
+  it: their text is not downloaded for that. Once the press tab has read every year, the row shows the count, or goes
+  when there is none.
+- Tests: `tests-js/marcas.test.ts` (the rules), `tests-js/marcas-pagina.test.ts` (the page, in Chrome; skipped where there
+  is none), and «every text the press search finds…» and «every issue with articles…» of `tests-js/build.test.ts`.
 
 ### A press article in two languages
 

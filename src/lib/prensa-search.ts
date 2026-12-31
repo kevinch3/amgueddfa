@@ -2,6 +2,7 @@
 // title's page (scripts/buscar-prensa.ts). The data is one file per year of each title,
 // /prensa/datos/texto/<coleccion>-<year>.json (lib/prensa-search-data.ts). Matching is the videos'
 // rule (lib/video-search.ts): every word, anywhere inside a word, in its own form or a Welsh mutation.
+import { conPalabra } from './palabra';
 import { markRanges, matches, queryTerms } from './video-search';
 import { fold } from './video-transcript';
 
@@ -18,6 +19,10 @@ export type SearchYearEntry = { coleccion: string; year: number; n: number };
 /** A passage that answers: its article, the words shown and the [from, to) ranges to highlight in them. */
 export type Passage = { n: number; p: number; titulo: string; lang: string; text: string; marks: [number, number][]; auto?: true };
 export type NumeroHits = { numero: string; cab?: string; total: number; hits: Passage[] };
+
+/** A result's address: its issue's page (`?l=` included), with the word so that the page marks it (scripts/marcas.ts),
+ *  at the article, or at the page image when its text is still automatic. */
+export const enlaceHallazgo = (pagina: string, q: string, { n, p, auto }: Pick<Passage, 'n' | 'p' | 'auto'>) => `${conPalabra(pagina, q)}#${auto ? `p${p}` : `a${n}`}`;
 
 export const yearKey = (coleccion: string, year: number) => `${coleccion}-${year}`;
 

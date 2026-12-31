@@ -7,6 +7,7 @@
  */
 import { contentLang, t } from '../lib/i18n';
 import { url } from '../lib/paths';
+import { escribirPalabra } from '../lib/palabra';
 import { videoHash } from '../lib/video-hash';
 import { editionKey, queryTerms, searchVideos, type Hit, type SearchEdition, type SearchIndexEntry, type VideoHits } from '../lib/video-search';
 import { fmtTime } from '../lib/video-transcript';
@@ -142,14 +143,7 @@ function setup(root: HTMLElement): void {
   function run(): void {
     const q = input.value.trim();
     if (others) others.href = `${others.dataset.base}?${new URLSearchParams(q ? { q, en: 'videos' } : { en: 'videos' })}`;
-    if (all) {
-      const p = new URLSearchParams(location.search);
-      if (p.get('en') === 'videos' && (p.get('q') ?? '') !== q) {
-        if (q) p.set('q', q);
-        else p.delete('q');
-        history.replaceState(history.state, '', `${location.pathname}?${p}`);
-      }
-    }
+    if (all && new URLSearchParams(location.search).get('en') === 'videos') escribirPalabra(q);
     out.replaceChildren();
     note.hidden = true;
     if (!queryTerms(q).length) {

@@ -8,7 +8,8 @@
 import { contentLang, intlLocales, locale, t } from '../lib/i18n';
 import { url } from '../lib/paths';
 import { fechaLarga } from '../lib/fechas-prensa';
-import { searchYear, yearKey, type NumeroHits, type Passage, type SearchYear, type SearchYearEntry } from '../lib/prensa-search';
+import { enlaceHallazgo, searchYear, yearKey, type NumeroHits, type Passage, type SearchYear, type SearchYearEntry } from '../lib/prensa-search';
+import { escribirPalabra, palabraDe } from '../lib/palabra';
 import { queryTerms } from '../lib/video-search';
 
 /** Passages shown per issue and issues per year before "Ver más". */
@@ -32,8 +33,17 @@ async function getJson<T>(path: string): Promise<T | null> {
   }
 }
 
-function more<T>(rest: T[], add: (x: T) => Node, into: HTMLElement): HTMLButtonElement | null {
+/** Where the reader was in the results, kept with this step of the history when they leave: a link and its height in the window. */
+const LUGAR = 'prensaLugar';
+type Lugar = { href: string; y: number };
+
+/** `abierto`: one of the rest is where the reader was, so they are shown at once. */
+function more<T>(rest: T[], add: (x: T) => Node, into: HTMLElement, abierto: (x: T) => boolean): HTMLButtonElement | null {
   if (!rest.length) return null;
+  if (rest.some(abierto)) {
+    into.append(...rest.map(add));
+    return null;
+  }
   const b = el('button', 'btn-link small', t('videos.buscar.mas', { n: rest.length }));
   b.type = 'button';
   b.addEventListener('click', () => {
@@ -45,21 +55,19 @@ function more<T>(rest: T[], add: (x: T) => Node, into: HTMLElement): HTMLButtonE
   return b;
 }
 
-function issueRow(coleccion: string, r: NumeroHits): HTMLLIElement {
-  const page = url(`${coleccion}/${r.numero}/`);
-  // An issue is a page built once: its address carries the language as ?l=, before the anchor.
-  const at = (n: number) => `${page}#a${n}`;
+function issueRow(coleccion: string, r: NumeroHits, q: string, vuelta: string | undefined): HTMLLIElement {
+  const enlace = (h: Passage) => enlaceHallazgo(url(`${coleccion}/${r.numero}/`), q, h);
   const li = el('li', 'pb-numero');
   const head = el('p', 'vb-titulo');
   const fecha = fechaLarga(r.numero, intlLocales());
   const title = el('a', undefined, r.cab ? `${r.cab}, ${fecha}` : fecha);
-  title.href = r.hits[0].auto ? `${page}#p${r.hits[0].p}` : at(r.hits[0].n);
+  title.href = enlace(r.hits[0]);
   head.append(title, ' ', el('span', 'vb-n muted small', t('prensa.buscar.pasajes', { n: r.total })));
   const list = el('ol', 'vb-momentos');
   const line = (h: Passage) => {
     const item = el('li');
     const a = el('a');
-    a.href = h.auto ? `${page}#p${h.p}` : at(h.n);
+    a.href = enlace(h);
     if (h.auto) {
       // Automatic text is searched but not shown: the hit opens the page image.
       a.append(el('span', 'rep-t pb-p', t('prensa.pagina', { n: h.p })), el('span', 'vb-w muted', t('prensa.buscar.en_imagen')));
@@ -81,7 +89,7 @@ function issueRow(coleccion: string, r: NumeroHits): HTMLLIElement {
   };
   list.append(...r.hits.slice(0, LINES).map(line));
   li.append(head, list);
-  const rest = more(r.hits.slice(LINES), line, list);
+  const rest = more(r.hits.slice(LINES), line, list, (h) => enlace(h) === vuelta);
   if (rest) li.append(rest);
   return li;
 }
@@ -100,6 +108,31 @@ function setup(root: HTMLElement): void {
   let loading: Promise<void> | null = null;
   let timer = 0;
 
+  /** Whether the word in the address is this box's: on /buscar/ only while its tab is open. */
+  const activa = () => !all || new URLSearchParams(location.search).get('en') === 'prensa';
+
+  /** Back or a reload builds the results again, year by year and from the top: the place the reader left is held meanwhile. */
+  let vuelta: Lugar | null = null;
+  let abierto: HTMLAnchorElement | null = null;
+  const soltar = () => {
+    if (!vuelta) return;
+    vuelta = null;
+    history.scrollRestoration = 'auto';
+  };
+  const enlaces = () => [...out.querySelectorAll<HTMLAnchorElement>('.pb-numero a')];
+  function sostener(): void {
+    const a = vuelta && enlaces().find((x) => x.getAttribute('href') === vuelta!.href);
+    if (a) scrollBy({ top: a.getBoundingClientRect().top - vuelta!.y, behavior: 'instant' });
+  }
+  addEventListener('pagehide', () => {
+    if (!activa()) return;
+    // The first link with that address: an issue's title and several passages may share it.
+    const href = (abierto?.isConnected ? abierto : enlaces().find((x) => x.getBoundingClientRect().top >= 0))?.getAttribute('href');
+    const a = enlaces().find((x) => x.getAttribute('href') === href);
+    history.replaceState({ ...history.state, [LUGAR]: href && a ? { href, y: a.getBoundingClientRect().top } : undefined }, '');
+  });
+  out.addEventListener('click', (ev) => { abierto = (ev.target as Element).closest('a'); });
+
   function load(): Promise<void> {
     loading ??= (async () => {
       const index = (await getJson<SearchYearEntry[]>('prensa/datos/texto/indice.json')) ?? [];
@@ -115,20 +148,15 @@ function setup(root: HTMLElement): void {
       };
       await Promise.all(Array.from({ length: PARALLEL }, worker));
       run();
+      soltar();
     })();
     return loading;
   }
 
   function run(): void {
     const q = input.value.trim();
-    if (all) {
-      const p = new URLSearchParams(location.search);
-      if (p.get('en') === 'prensa' && (p.get('q') ?? '') !== q) {
-        if (q) p.set('q', q);
-        else p.delete('q');
-        history.replaceState(history.state, '', `${location.pathname}?${p}`);
-      }
-    }
+    // The word goes in the address, so that Back, a reload and a shared link bring it with its results.
+    if (activa()) escribirPalabra(q);
     out.replaceChildren();
     note.hidden = true;
     if (!queryTerms(q).length) {
@@ -148,7 +176,7 @@ function setup(root: HTMLElement): void {
       issues += found.length;
       passages += found.reduce((n, r) => n + r.total, 0);
       const list = el('ul', 'vb-videos');
-      const row = (r: NumeroHits) => issueRow(e.coleccion, r);
+      const row = (r: NumeroHits) => issueRow(e.coleccion, r, q, vuelta?.href);
       list.append(...found.slice(0, ISSUES).map(row));
       const group = el('section', 'vb-edicion');
       const h = el('h2');
@@ -156,7 +184,7 @@ function setup(root: HTMLElement): void {
       a.href = url(`${e.coleccion}/${e.year}/`);
       h.append(a, ' ', el('span', 'muted small', e.n === found.length ? '' : `${found.length}/${e.n}`));
       group.append(h, list);
-      const rest = more(found.slice(ISSUES), row, list);
+      const rest = more(found.slice(ISSUES), row, list, (r) => r.hits.some((h) => enlaceHallazgo(url(`${e.coleccion}/${r.numero}/`), q, h) === vuelta?.href));
       if (rest) group.append(rest);
       out.append(group);
     }
@@ -168,6 +196,12 @@ function setup(root: HTMLElement): void {
     ];
     status.textContent = parts.filter(Boolean).join(' · ');
     note.hidden = !issues;
+    sostener();
+    // Every year read: «Documentos» can say how many there are (pages/buscar.astro).
+    if (!pending && !failed) {
+      Object.assign(root.dataset, { q, n: passages });
+      root.dispatchEvent(new Event('prensa:total'));
+    }
   }
 
   input.addEventListener('focus', () => void load(), { once: true });
@@ -184,9 +218,15 @@ function setup(root: HTMLElement): void {
 
   root.hidden = false;
   // /buscar/?q=cadair&en=prensa arrives with its query; so does a title's page (/prensa/y-drafod/?q=cadair).
-  const p = new URLSearchParams(location.search);
-  if (p.get('q') && (!all || p.get('en') === 'prensa')) input.value = p.get('q')!;
+  const palabra = palabraDe(location.search);
+  if (palabra && activa()) input.value = palabra;
   if (input.value.trim()) {
+    const lugar = (history.state as Record<string, unknown> | null)?.[LUGAR] as Lugar | undefined;
+    if (palabra && activa() && lugar) {
+      vuelta = lugar;
+      history.scrollRestoration = 'manual';
+      for (const ev of ['wheel', 'touchmove', 'keydown', 'pointerdown']) addEventListener(ev, soltar, { once: true, passive: true, capture: true });
+    }
     void load();
     run();
   }

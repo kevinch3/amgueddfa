@@ -1,5 +1,21 @@
 [
   {
+    "id": "001ae680-a738-4f2f-a789-c7c6d472e1e4",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1917,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drafod, 19/01/1917 y 30/11/1917: https://amgueddfa.org/prensa/y-drafod/1917-01-19/#a1 · https://amgueddfa.org/prensa/y-drafod/1917-11-30/#a8",
+      "lote": "1d4e32eb-a5a0-4577-9690-711bb280b453",
+      "value": "James H. Rowlands ganó con un ensayo sobre las industrias para la colonia. Se ofrecían $40 por una historia de los Eisteddfodau de la colonia, y nadie se presentó."
+    },
+    "created_at": "2026-12-31T00:00:16.925873+00:00",
+    "reviewed_at": "2026-12-31T00:00:16.925873+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "003a83f0-f462-46fa-bb06-d340be64a39d",
     "type": "tag",
     "coleccion": "mimosa",
@@ -1052,6 +1068,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "0d95f019-3475-41c4-b729-68ff17451354",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1919,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drafod, 17/01/1919 y 14/11/1919: https://amgueddfa.org/prensa/y-drafod/1919-01-17/#a24 · https://amgueddfa.org/prensa/y-drafod/1919-11-14/#a5",
+      "lote": "1d4e32eb-a5a0-4577-9690-711bb280b453",
+      "value": "Morgan Ph. Jones ganó el poema en memoria del Rev. J. C. Evans y el cywydd «Mam» (Madre). Deiniol ganó el englyn y una canción al argentino."
+    },
+    "created_at": "2026-12-31T00:00:16.925873+00:00",
+    "reviewed_at": "2026-12-31T00:00:16.925873+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "0d9c9e04-ae19-4a14-9ee2-30a95dd5f51b",
     "type": "fact",
     "coleccion": "trevelin",
@@ -1066,6 +1098,22 @@
     "created_at": "2026-12-30T07:25:30.645894+00:00",
     "reviewed_at": "2026-12-30T07:25:30.645894+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "0e4e9a06-e2f8-4fb4-acf5-a035d35b389e",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1917,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Y Drafod, 16/11/1917 y 30/11/1917: https://amgueddfa.org/prensa/y-drafod/1917-11-16/#a2 · https://amgueddfa.org/prensa/y-drafod/1917-11-30/#a7",
+      "lote": "1d4e32eb-a5a0-4577-9690-711bb280b453",
+      "value": "1917-11-22"
+    },
+    "created_at": "2026-12-31T00:00:16.925873+00:00",
+    "reviewed_at": "2026-12-31T00:00:16.925873+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "0ead4f53-6090-405e-b269-b25f107a76f3",
@@ -1097,6 +1145,22 @@
     },
     "created_at": "2026-12-30T09:26:18.980151+00:00",
     "reviewed_at": "2026-12-30T09:26:18.980151+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "0ed1c77f-61bf-45c3-98af-160be1954359",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1909,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drafod, 20/06/1913 y 27/06/1913: https://amgueddfa.org/prensa/y-drafod/1913-06-20/#a6 · https://amgueddfa.org/prensa/y-drafod/1913-06-27/#a2",
+      "lote": "1d4e32eb-a5a0-4577-9690-711bb280b453",
+      "value": "Una competencia pedía escribirle a un amigo de otro país una carta desde la colonia. En 1913 «Y Drafod» publicó dos. Una dice de los colonos: «somos gente libre en un país libre»."
+    },
+    "created_at": "2026-12-31T00:00:16.925873+00:00",
+    "reviewed_at": "2026-12-31T00:00:16.925873+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -1423,6 +1487,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "1367ba0e-ef8f-4e7b-95e3-f0aafe73333b",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1919,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drafod, 14/11/1919: https://amgueddfa.org/prensa/y-drafod/1919-11-14/#a5",
+      "lote": "1d4e32eb-a5a0-4577-9690-711bb280b453",
+      "value": "Para «Y Drafod», este Eisteddfod fue el más popular hasta entonces: nunca se había visto tanta gente en Trelew. Presidieron el gobernador, Dr. Orestes Franzoni, y Benjamin Brunt."
+    },
+    "created_at": "2026-12-31T00:00:16.925873+00:00",
+    "reviewed_at": "2026-12-31T00:00:16.925873+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "13699e72-cb40-40b8-a487-4cba14af3159",
     "type": "fact",
     "coleccion": "chubut",
@@ -1451,6 +1531,22 @@
     },
     "created_at": "2026-11-14T14:09:57.283747+00:00",
     "reviewed_at": "2026-11-14T14:09:57.283747+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "13b77f3e-7931-42ce-b0f3-5ec7668a14ea",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1913,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drafod, 28/11/1913: https://amgueddfa.org/prensa/y-drafod/1913-11-28/#a1",
+      "lote": "1d4e32eb-a5a0-4577-9690-711bb280b453",
+      "value": "Gaiman ganó casi todo en coros: la competencia principal, la segunda (director, D. Rhys Jones), la de hombres (Phylip J. Rees) y la de niños. En coros de mujeres compartió el premio con Bryn Crwn."
+    },
+    "created_at": "2026-12-31T00:00:16.925873+00:00",
+    "reviewed_at": "2026-12-31T00:00:16.925873+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -1562,6 +1658,22 @@
     "created_at": "2026-11-16T18:39:27.894079+00:00",
     "reviewed_at": "2026-11-16T18:39:27.894079+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "15bc70e1-29b2-414c-8ceb-8e4f8cd1ae64",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1917,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drafod, 30/11/1917: https://amgueddfa.org/prensa/y-drafod/1917-11-30/#a7 · https://amgueddfa.org/prensa/y-drafod/1917-11-30/#a10",
+      "lote": "1d4e32eb-a5a0-4577-9690-711bb280b453",
+      "value": "El gobernador, Dr. Lamarque, felicitó a los galeses en castellano: era la primera vez que los acompañaba en su gran fiesta. Presidieron Benjamin Brunt y Elias Owen."
+    },
+    "created_at": "2026-12-31T00:00:16.925873+00:00",
+    "reviewed_at": "2026-12-31T00:00:16.925873+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "15c331fe-d884-4683-96d7-586642cf8c54",
@@ -2317,6 +2429,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "1fa14c0c-a79f-44f1-86c9-53f236c2bec9",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1919,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drafod, 21/03/1919 y 18/07/1919: https://amgueddfa.org/prensa/y-drafod/1919-03-21/#a11 · https://amgueddfa.org/prensa/y-drafod/1919-07-18/#a12",
+      "lote": "1d4e32eb-a5a0-4577-9690-711bb280b453",
+      "value": "El Eisteddfod se había anunciado para Gaiman, pero en marzo un vecino contaba que allí no había dónde hacerlo. Fue en Trelew, y se postergó a noviembre porque la música tardó en llegar."
+    },
+    "created_at": "2026-12-31T00:00:16.925873+00:00",
+    "reviewed_at": "2026-12-31T00:00:16.925873+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "1fc73886-21f0-4f29-a0a7-701bcfa52c94",
     "type": "fact",
     "coleccion": "chubut",
@@ -2551,6 +2679,22 @@
     "created_at": "2026-12-21T14:14:29.034269+00:00",
     "reviewed_at": "2026-12-21T14:14:29.034269+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "21e439e9-f0f7-45cb-bd6d-8db13095a176",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1917,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drafod, 30/11/1917: https://amgueddfa.org/prensa/y-drafod/1917-11-30/#a7",
+      "lote": "1d4e32eb-a5a0-4577-9690-711bb280b453",
+      "value": "En el salón, el nombre de Hedd Wyn, el poeta galés muerto en la guerra, tenía un borde negro. Lo más mirado fue un busto de Lloyd George, obra de Hércules Castagna, de Trelew."
+    },
+    "created_at": "2026-12-31T00:00:16.925873+00:00",
+    "reviewed_at": "2026-12-31T00:00:16.925873+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "22082a4c-7701-4522-a8c1-c86dbc541f7f",
@@ -3742,6 +3886,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "3241f7b0-a465-4a81-96ef-20d21ecb706d",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1912,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "Y Drafod, 21/11/1913: https://amgueddfa.org/prensa/y-drafod/1913-11-21/#a2",
+      "lote": "1d4e32eb-a5a0-4577-9690-711bb280b453",
+      "value": "Gaiman"
+    },
+    "created_at": "2026-12-31T00:00:16.925873+00:00",
+    "reviewed_at": "2026-12-31T00:00:16.925873+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "326c1561-8706-4956-98e7-faa74e5b2863",
     "type": "fact",
     "coleccion": "chubut",
@@ -3933,6 +4093,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "33cbc140-6296-456b-abc7-06a168168b4c",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1917,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drafod, 30/11/1917 y 18/10/1918: https://amgueddfa.org/prensa/y-drafod/1917-11-30/#a8 · https://amgueddfa.org/prensa/y-drafod/1918-10-18/#a1",
+      "lote": "1d4e32eb-a5a0-4577-9690-711bb280b453",
+      "value": "Los solos de bajo y de tenor no se cantaron: el jefe del ferrocarril no quiso demorar el tren media hora. Pasaron al programa de 1918."
+    },
+    "created_at": "2026-12-31T00:00:16.925873+00:00",
+    "reviewed_at": "2026-12-31T00:00:16.925873+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "342fb55c-e8d9-489e-b6ad-21462087aede",
     "type": "fact",
     "coleccion": "chubut",
@@ -3975,6 +4151,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "34e656cc-bf5b-447c-b7e6-668e9a0e9e95",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1918,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drafod, 01/11/1918 y 15/11/1918: https://amgueddfa.org/prensa/y-drafod/1918-11-01/#a8 · https://amgueddfa.org/prensa/y-drafod/1918-11-15/#a11",
+      "lote": "1d4e32eb-a5a0-4577-9690-711bb280b453",
+      "value": "El gobernador coronó a Prysor por el poema «Y Gorchfygwr» (El vencedor). Prysor venía de Trawsfynydd, en Gales, y era amigo de Hedd Wyn, el poeta del Sillón Negro."
+    },
+    "created_at": "2026-12-31T00:00:16.925873+00:00",
+    "reviewed_at": "2026-12-31T00:00:16.925873+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -4274,6 +4466,22 @@
     },
     "created_at": "2026-12-22T09:24:11.664825+00:00",
     "reviewed_at": "2026-12-22T09:24:11.664825+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "391c909b-fb8a-4261-aca9-0a2d296e898a",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1918,
+    "item_id": null,
+    "payload": {
+      "field": "presentadores",
+      "fuente": "Y Drafod, 01/11/1918: https://amgueddfa.org/prensa/y-drafod/1918-11-01/#a8",
+      "lote": "1d4e32eb-a5a0-4577-9690-711bb280b453",
+      "value": "Ivor J. Pugh (tarde) y W. H. Hughes, «Glan Caeron» (noche)"
+    },
+    "created_at": "2026-12-31T00:00:16.925873+00:00",
+    "reviewed_at": "2026-12-31T00:00:16.925873+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -4890,6 +5098,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "40c84d39-856f-4521-b92c-b47bbce3e246",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1914,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drafod, 21/11/1913 y 16/10/1914: https://amgueddfa.org/prensa/y-drafod/1913-11-21/#a1 · https://amgueddfa.org/prensa/y-drafod/1914-10-16/#a25",
+      "lote": "1d4e32eb-a5a0-4577-9690-711bb280b453",
+      "value": "El Eisteddfod se había anunciado para el 15 y 16 de octubre. Aunque no se hizo, parte de la poesía ya enviada se juzgó igual: Deiniol ganó con un cywydd sobre la aurora y un englyn sobre la conciencia, dos formas de poesía galesa."
+    },
+    "created_at": "2026-12-31T00:00:16.925873+00:00",
+    "reviewed_at": "2026-12-31T00:00:16.925873+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "40e1a052-54fe-4ee6-99a4-84e3a4174ccd",
     "type": "tag",
     "coleccion": "chubut",
@@ -5097,6 +5321,22 @@
     },
     "created_at": "2026-11-20T07:03:13.676968+00:00",
     "reviewed_at": "2026-11-20T07:03:13.676968+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "42f35e1c-31f6-453b-927a-5537698fe98b",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1915,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drafod, 15/10/1915: https://amgueddfa.org/prensa/y-drafod/1915-10-15/#a9",
+      "lote": "1d4e32eb-a5a0-4577-9690-711bb280b453",
+      "value": "Un lector propuso traer doce piedras grandes para el Gorsedd, una por cada zona de la colonia, y dejarlas allí para siempre. ¿Dónde estaban, preguntaba, las de los Gorseddau anteriores?"
+    },
+    "created_at": "2026-12-31T00:00:16.925873+00:00",
+    "reviewed_at": "2026-12-31T00:00:16.925873+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -5511,6 +5751,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "4a5d3c09-4bb5-43a7-9fa4-48fcacae5d5f",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1919,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drafod, 14/11/1919: https://amgueddfa.org/prensa/y-drafod/1919-11-14/#a5",
+      "lote": "1d4e32eb-a5a0-4577-9690-711bb280b453",
+      "value": "Bryn Gwyn ganó la competencia coral principal, con W. Owen Evans, y la de mujeres, con Robert E. Hughes. Gaiman ganó la segunda, con Wm. M. Evans."
+    },
+    "created_at": "2026-12-31T00:00:16.925873+00:00",
+    "reviewed_at": "2026-12-31T00:00:16.925873+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "4a732591-0173-4d58-b305-6d86ebaa1148",
     "type": "fact",
     "coleccion": "chubut",
@@ -5917,6 +6173,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "50a816f8-392d-4b1a-8daf-52661f8a207a",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1915,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drafod, 27/08/1915: https://amgueddfa.org/prensa/y-drafod/1915-08-27/#a31",
+      "lote": "1d4e32eb-a5a0-4577-9690-711bb280b453",
+      "value": "Para el Eisteddfod del Jubileo se anunciaron 46 competencias. Había un sillón de roble para el mejor poema sobre los Andes, y un premio para un almohadón al crochet con el dragón rojo en la bandera argentina."
+    },
+    "created_at": "2026-12-31T00:00:16.925873+00:00",
+    "reviewed_at": "2026-12-31T00:00:16.925873+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -6681,6 +6953,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "58c63be0-633c-4aef-ba00-86a0119e0ffb",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1917,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drafod, 30/11/1917: https://amgueddfa.org/prensa/y-drafod/1917-11-30/#a8",
+      "lote": "1d4e32eb-a5a0-4577-9690-711bb280b453",
+      "value": "Gaiman y Trelew compartieron el premio coral mayor. Gaiman ganó además la segunda competencia y los coros de hombres, con Ph. J. Rees, y de mujeres, con D. D. Walters. En niños ganó Bryn Gwyn, con W. O. Evans."
+    },
+    "created_at": "2026-12-31T00:00:16.925873+00:00",
+    "reviewed_at": "2026-12-31T00:00:16.925873+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "59103b95-a34f-4c10-a53c-b5411a171f64",
     "type": "fact",
     "coleccion": "trevelin",
@@ -6694,6 +6982,22 @@
     },
     "created_at": "2026-12-05T16:24:36.569655+00:00",
     "reviewed_at": "2026-12-05T16:24:36.569655+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "592be57a-b1b6-4d18-bce6-14b3d0bfc1f2",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1919,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drafod, 17/01/1919 y 07/11/1919: https://amgueddfa.org/prensa/y-drafod/1919-01-17/#a24 · https://amgueddfa.org/prensa/y-drafod/1919-11-07/#a1",
+      "lote": "1d4e32eb-a5a0-4577-9690-711bb280b453",
+      "value": "El Sillón se ofrecía por un poema sobre «Yr Hauwr» (El sembrador). Para 1920 se dejó que cada poeta eligiera su tema."
+    },
+    "created_at": "2026-12-31T00:00:16.925873+00:00",
+    "reviewed_at": "2026-12-31T00:00:16.925873+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -9369,6 +9673,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "790ba00e-e0e6-41b4-bc28-0b7396cad879",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1918,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drafod, 01/11/1918 y 28/02/1919: https://amgueddfa.org/prensa/y-drafod/1918-11-01/#a8 · https://amgueddfa.org/prensa/y-drafod/1919-02-28/#a20",
+      "lote": "1d4e32eb-a5a0-4577-9690-711bb280b453",
+      "value": "Griffith Pugh ganó el ensayo principal, los tres cuentos de la colonia y el artículo sobre mamíferos. Su ensayo, sobre el lugar de lo galés en la vida argentina, salió después en «Y Drafod»."
+    },
+    "created_at": "2026-12-31T00:00:16.925873+00:00",
+    "reviewed_at": "2026-12-31T00:00:16.925873+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "796ce58f-1578-4937-932e-016d803641e4",
     "type": "fact",
     "coleccion": "chubut",
@@ -10033,6 +10353,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "8212e100-2441-4b80-9bb4-86572e0c76be",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1917,
+    "item_id": null,
+    "payload": {
+      "field": "presentadores",
+      "fuente": "Y Drafod, 30/11/1917: https://amgueddfa.org/prensa/y-drafod/1917-11-30/#a7",
+      "lote": "1d4e32eb-a5a0-4577-9690-711bb280b453",
+      "value": "D. Iâl Jones (tarde) y W. H. Hughes, «Glan Caeron» (noche)"
+    },
+    "created_at": "2026-12-31T00:00:16.925873+00:00",
+    "reviewed_at": "2026-12-31T00:00:16.925873+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "8235c653-7d7f-4982-8e02-1f6af92eaddf",
     "type": "fact",
     "coleccion": "juventud",
@@ -10190,6 +10526,22 @@
     },
     "created_at": "2026-12-24T22:14:17.777985+00:00",
     "reviewed_at": "2026-12-24T22:14:17.777985+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "837db411-aeb8-4daa-8161-75ec440da3d4",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1918,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drafod, 01/11/1918 y 25/10/1918: https://amgueddfa.org/prensa/y-drafod/1918-11-01/#a8 · https://amgueddfa.org/prensa/y-drafod/1918-10-25/#a17",
+      "lote": "1d4e32eb-a5a0-4577-9690-711bb280b453",
+      "value": "El Eisteddfod se hizo en el Salón Conmemorativo de Trelew, una semana después de lo anunciado, por el mal tiempo. Presidieron el gobernador interino, Robin Escalante, y el Rev. R. R. Jones, Niwbwrch."
+    },
+    "created_at": "2026-12-31T00:00:16.925873+00:00",
+    "reviewed_at": "2026-12-31T00:00:16.925873+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -10511,6 +10863,22 @@
     },
     "created_at": "2026-11-27T09:28:59.042749+00:00",
     "reviewed_at": "2026-11-27T09:28:59.042749+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "871ac841-c71c-432a-a71e-61d0346d6916",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1913,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drafod, 28/11/1913: https://amgueddfa.org/prensa/y-drafod/1913-11-28/#a1",
+      "lote": "1d4e32eb-a5a0-4577-9690-711bb280b453",
+      "value": "La mañana empezó con una procesión con banda de música, del círculo del Gorsedd al Salón Conmemorativo y vuelta. El archidruida Caeron preguntó tres veces «¿Hay paz?», y la gente contestó «Paz». Presidieron Caerenig, a la tarde, y Joseph Jones, a la noche."
+    },
+    "created_at": "2026-12-31T00:00:16.925873+00:00",
+    "reviewed_at": "2026-12-31T00:00:16.925873+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -11165,6 +11533,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "8f7052e7-4dca-4238-b282-246eac05b838",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1917,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drafod, 30/11/1917 y 14/12/1917: https://amgueddfa.org/prensa/y-drafod/1917-11-30/#a8 · https://amgueddfa.org/prensa/y-drafod/1917-12-14/#a9",
+      "lote": "1d4e32eb-a5a0-4577-9690-711bb280b453",
+      "value": "Morgan Philip Jones ganó el Sillón con «Yr Andes» (Los Andes), el único poema presentado. El jurado le marcó errores, pero elogió sus «versos impresionantes»."
+    },
+    "created_at": "2026-12-31T00:00:16.925873+00:00",
+    "reviewed_at": "2026-12-31T00:00:16.925873+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "8fa2556a-72bc-489b-b636-ea448144f912",
     "type": "fact",
     "coleccion": "chubut",
@@ -11607,6 +11991,22 @@
     "created_at": "2026-11-16T18:31:17.630618+00:00",
     "reviewed_at": "2026-11-16T18:31:17.630618+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "940c2e56-931b-40f5-b646-1b61d0d5bdec",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1917,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drafod, 30/11/1917 y 14/12/1917: https://amgueddfa.org/prensa/y-drafod/1917-11-30/#a9 · https://amgueddfa.org/prensa/y-drafod/1917-12-14/#a20",
+      "lote": "1d4e32eb-a5a0-4577-9690-711bb280b453",
+      "value": "Juzgaron la música Joseph Jones, Joseph Davies y Dalar Evans, y la poesía, Arthur Hughes. Varios jurados dieron sus honorarios a la Cruz Roja Británica. Los secretarios fueron R. E. Hughes y E. T. Edmunds."
+    },
+    "created_at": "2026-12-31T00:00:16.925873+00:00",
+    "reviewed_at": "2026-12-31T00:00:16.925873+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "944dffa7-5894-4c7a-a2ae-adb17ed2ae79",
@@ -13916,6 +14316,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "ae52a49c-9399-4803-b06f-3cb80df17e1b",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1918,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drafod, 11/10/1918 y 01/11/1918: https://amgueddfa.org/prensa/y-drafod/1918-10-11/#a6 · https://amgueddfa.org/prensa/y-drafod/1918-11-01/#a8",
+      "lote": "1d4e32eb-a5a0-4577-9690-711bb280b453",
+      "value": "Ese año no compitió ningún coro: por la guerra, la música no llegó a tiempo de Gales. Un vecino pidió postergarlo, porque no concebía un Eisteddfod sin coros. Se hizo igual, y fue mucha gente."
+    },
+    "created_at": "2026-12-31T00:00:16.925873+00:00",
+    "reviewed_at": "2026-12-31T00:00:16.925873+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "ae5b18ff-e20b-43ea-8a15-24fdd986c783",
     "type": "fact",
     "coleccion": "juventud",
@@ -14258,6 +14674,22 @@
     "created_at": "2026-12-04T10:23:32.881181+00:00",
     "reviewed_at": "2026-12-04T10:23:32.881181+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "b496c116-0718-4d42-9f82-c9f32d5400d9",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1919,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drafod, 28/11/1919: https://amgueddfa.org/prensa/y-drafod/1919-11-28/#a23",
+      "lote": "1d4e32eb-a5a0-4577-9690-711bb280b453",
+      "value": "El diario corrigió su lista de ganadores: el mejor coro de niños fue el de Gaiman, del Rev. D. D. Walters, no el de Bryn Gwyn, y al coro de hombres lo dirigió William O. Evans, no William M. Evans."
+    },
+    "created_at": "2026-12-31T00:00:16.925873+00:00",
+    "reviewed_at": "2026-12-31T00:00:16.925873+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "b49c6b8b-7fa5-4408-ac71-1abe9e128eb4",
@@ -16467,6 +16899,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "cf070949-b2ba-4619-ba74-6719910e66d5",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1918,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drafod, 01/11/1918: https://amgueddfa.org/prensa/y-drafod/1918-11-01/#a8",
+      "lote": "1d4e32eb-a5a0-4577-9690-711bb280b453",
+      "value": "La poesía la juzgaron Dyfnallt Owen, desde Gales, y Arthur Hughes; la música, Joseph Jones, Joseph Davies y J. T. Rees. Los secretarios fueron el Rev. D. J. Williams y E. T. Edmunds."
+    },
+    "created_at": "2026-12-31T00:00:16.925873+00:00",
+    "reviewed_at": "2026-12-31T00:00:16.925873+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "cf7b16cc-53c3-4c62-a572-9b5ba42bbb6c",
     "type": "fact",
     "coleccion": "chubut",
@@ -16528,6 +16976,22 @@
     "created_at": "2026-11-16T18:31:17.630618+00:00",
     "reviewed_at": "2026-11-16T18:31:17.630618+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "d0cba55d-9155-4d1d-a8b5-50772cf71b34",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1917,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drafod, 16/11/1917 y 23/07/1915: https://amgueddfa.org/prensa/y-drafod/1917-11-16/#a2 · https://amgueddfa.org/prensa/y-drafod/1915-07-23-2/#a3",
+      "lote": "1d4e32eb-a5a0-4577-9690-711bb280b453",
+      "value": "«Y Drafod» ubica este Eisteddfod en el «Salón Conmemorativo» (Neuadd Goffa). Es el Salón San David: el diario usaba los dos nombres para el mismo edificio."
+    },
+    "created_at": "2026-12-31T00:00:16.925873+00:00",
+    "reviewed_at": "2026-12-31T00:00:16.925873+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "d1568d6f-691f-4d7d-8a65-3e0612799e06",
@@ -16965,6 +17429,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "d7ef3e9b-72c1-4055-9c90-74adb8eef34d",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1913,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drafod, 28/11/1913: https://amgueddfa.org/prensa/y-drafod/1913-11-28/#a1",
+      "lote": "1d4e32eb-a5a0-4577-9690-711bb280b453",
+      "value": "Morgan Ph. Jones ganó con unas estrofas al Salón Conmemorativo y unos englynion a las obras de agua de Trelew. J. Howell Jones y D. O. Williams empataron con poemas sobre el Titanic. La crónica no nombra sillón ni corona."
+    },
+    "created_at": "2026-12-31T00:00:16.925873+00:00",
+    "reviewed_at": "2026-12-31T00:00:16.925873+00:00",
     "display_name": "Kevin Roberts"
   },
   {
@@ -17941,6 +18421,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "e3ba736c-3ae8-48d1-82b9-f7d13bd2aff2",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1919,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drafod, 14/11/1919: https://amgueddfa.org/prensa/y-drafod/1919-11-14/#a5",
+      "lote": "1d4e32eb-a5a0-4577-9690-711bb280b453",
+      "value": "Eluned Morgan fue jurado de prosa; Pedrog, E. J. Williams y Glan Caeron, de poesía; J. T. Rees, Joseph Jones y Joseph Davies, de música. El secretario fue E. T. Edmunds."
+    },
+    "created_at": "2026-12-31T00:00:16.925873+00:00",
+    "reviewed_at": "2026-12-31T00:00:16.925873+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "e3bc7b97-b30a-40c5-84f0-6cabefe2206a",
     "type": "tag",
     "coleccion": "chubut",
@@ -18160,6 +18656,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "e67c00f7-e751-4733-8171-fa707ed27923",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1919,
+    "item_id": null,
+    "payload": {
+      "field": "presentadores",
+      "fuente": "Y Drafod, 14/11/1919: https://amgueddfa.org/prensa/y-drafod/1919-11-14/#a5",
+      "lote": "1d4e32eb-a5a0-4577-9690-711bb280b453",
+      "value": "Ivor J. Pugh (tarde) y W. H. Hughes, «Glan Caeron» (noche)"
+    },
+    "created_at": "2026-12-31T00:00:16.925873+00:00",
+    "reviewed_at": "2026-12-31T00:00:16.925873+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "e68e977a-03cd-4537-a939-04beb52900ed",
     "type": "upload",
     "coleccion": "chubut",
@@ -18239,6 +18751,22 @@
     "created_at": "2026-11-17T20:15:16.839149+00:00",
     "reviewed_at": "2026-11-17T20:15:16.839149+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "e7e6c09e-c654-4282-bbed-d9bb6ec5fa89",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1918,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drafod, 01/11/1918: https://amgueddfa.org/prensa/y-drafod/1918-11-01/#a8",
+      "lote": "1d4e32eb-a5a0-4577-9690-711bb280b453",
+      "value": "Deiniol ganó con un englyn sobre el himno y seis sobre la meseta. En canto ganaron, entre otros, Olivia Owens, E. J. Evans, Wm. Myrddin Williams y H. T. Hughes."
+    },
+    "created_at": "2026-12-31T00:00:16.925873+00:00",
+    "reviewed_at": "2026-12-31T00:00:16.925873+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "e8096877-0b5b-4c5f-911f-11fce9447275",
@@ -18367,6 +18895,22 @@
     "created_at": "2026-12-19T11:01:48.860701+00:00",
     "reviewed_at": "2026-12-19T11:01:48.860701+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "e9baa3e6-ec79-4bc8-840e-b5ab89047c0f",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1919,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drafod, 12/12/1919: https://amgueddfa.org/prensa/y-drafod/1919-12-12/#a1",
+      "lote": "1d4e32eb-a5a0-4577-9690-711bb280b453",
+      "value": "Ese año no hubo Gorsedd. Un lector lo lamentó: con la guerra terminada, habría sido la ocasión de agradecer la paz."
+    },
+    "created_at": "2026-12-31T00:00:16.925873+00:00",
+    "reviewed_at": "2026-12-31T00:00:16.925873+00:00",
+    "display_name": "Kevin Roberts"
   },
   {
     "id": "e9c5d47f-9254-4dc1-8fcb-264f59c04cdf",
@@ -19757,6 +20301,22 @@
     },
     "created_at": "2026-11-20T07:03:13.676968+00:00",
     "reviewed_at": "2026-11-20T07:03:13.676968+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "fd2b820f-c070-4d5e-a1e7-9cb1c7de58ad",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1917,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drafod, 30/11/1917: https://amgueddfa.org/prensa/y-drafod/1917-11-30/#a8",
+      "lote": "1d4e32eb-a5a0-4577-9690-711bb280b453",
+      "value": "Hannah Jones, de Gaiman, ganó dos solos; H. T. Hughes, «Twrog», el de barítono y el canto con las cuerdas; la Sra. de Rod. Nichols, el de soprano. En recitación ganaron Tryfan Hughes y Gladys Jones."
+    },
+    "created_at": "2026-12-31T00:00:16.925873+00:00",
+    "reviewed_at": "2026-12-31T00:00:16.925873+00:00",
     "display_name": "Kevin Roberts"
   },
   {

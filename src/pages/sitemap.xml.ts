@@ -12,6 +12,7 @@ import { isDeepPage, rootUrl, url } from '../lib/paths';
 import { absUrl, sitemapXml } from '../lib/seo';
 import { articulos } from '../lib/articulos-data';
 import { numeros } from '../lib/catalog';
+import { hayLista, historias } from '../lib/historias';
 import { anosDe, prensaAbierta } from '../lib/prensa';
 
 /**
@@ -41,7 +42,7 @@ export async function GET(): Promise<Response> {
   for (const i of items()) if (isPublic(i)) pages.push(`item/${i.id}/`);
   // The press, once a collection is open: its hub, the letters, each title, its years and every public issue.
   const prensa = prensaAbierta();
-  if (prensa.length) pages.push('prensa/', 'prensa/cartas/', 'prensa/colonia-1882/');
+  if (prensa.length) pages.push('prensa/', 'prensa/cartas/', 'prensa/colonia-1882/', ...(hayLista(historias()) ? ['prensa/historias/'] : []));
   for (const c of prensa) {
     pages.push(`${c.id}/`, ...anosDe(c.id).map((a) => `${c.id}/${a.year}/`));
     for (const i of numeros(c.id)) if (isPublic(i)) pages.push(`${c.id}/${i.numero}/`);

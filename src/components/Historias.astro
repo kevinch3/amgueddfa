@@ -1,0 +1,27 @@
+---
+// Stories told from the newspapers, one plain row each: a linked title and a sentence (lib/historias.ts).
+import type { Historia } from '../lib/historias';
+import { DEFAULT_LOCALE, locale, t } from '../lib/i18n';
+import { url } from '../lib/paths';
+
+/** `nivel`: the heading of each title, under the page's own headings. */
+interface Props { lista: Historia[]; nivel: 'h2' | 'h3' }
+const { lista, nivel: Titulo } = Astro.props;
+---
+<ul class="historias">
+  {lista.map((h) => (
+    <li>
+      <Titulo><a href={url(h.url)}>{t(h.titulo)}</a></Titulo>
+      <p>{t(h.texto, h.vars)}</p>
+      {h.solo_castellano && locale() !== DEFAULT_LOCALE && <p class="muted">{t('plebiscito.idioma')}</p>}
+    </li>
+  ))}
+</ul>
+
+<style>
+  .historias { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .historias li { padding: 0.05rem 0 0.8rem; border-bottom: 1px solid var(--rule); }
+  .historias :is(h2, h3) { font-size: 1.25rem; margin: 0; }
+  .historias a { display: inline-block; padding: 0.85rem 0 0.45rem; } /* 44 px to touch */
+  .historias p { margin: 0; max-width: 42rem; }
+</style>

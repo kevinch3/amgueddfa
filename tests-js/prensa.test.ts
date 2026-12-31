@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { allItems, items, numeros, setItems } from '../src/lib/catalog';
+import { COLECCIONES } from '../src/lib/colecciones';
 import { isDeep } from '../src/lib/pagina-unica';
 import { url } from '../src/lib/paths';
 import { anosDe, articulosDeEdicion, comienzo, conEisteddfod, cuantas, diaDe, enIdioma, iguales, piezas, tituloDe, fechaCorta, fechaIso, fechaLarga, legibles, mesNombre, paginasPendientes, parDe, parseNumero, resumenClaves, sinMarcas, tramos, porMes, prensaAbierta, sinTitulo, titular, titulares, vecinos } from '../src/lib/prensa';
@@ -7,6 +8,7 @@ import { cuerpoHtml, titulosHtml } from '../src/lib/prensa-html';
 import { articulo } from '../src/lib/prensa-search-data';
 import { edicionesNombradas } from '../src/lib/prensa-ediciones';
 import type { Item } from '../src/lib/types';
+import es from '../src/i18n/es-AR.json';
 
 function issue(numero: string, over: Partial<Item> = {}): Item {
   const [y, m, d] = numero.split('-').map(Number);
@@ -168,6 +170,14 @@ describe('a press article in two languages', () => {
     expect(hallar('owen', 'cy')).toEqual([[1, 'es', 'ELIAS OWEN 250']]); // printed once, found once
     expect(hallar('valle', 'es')).toEqual([[3, 'es', 'Señores: Escribo desde el valle.']]);
     expect(hallar('valle', 'en')).toEqual([[3, 'en', 'I write from the valley.']]);
+  });
+});
+
+describe('the press front page', () => {
+  it('every paper has the sentence of its card (the other languages have the same keys: i18n.test.ts)', () => {
+    const cortas = es.prensa.corta as Record<string, string>;
+    for (const c of COLECCIONES.filter((x) => x.forma === 'numeros')) expect(cortas[c.id], `prensa.corta.${c.id}`).toBeTruthy();
+    for (const id of Object.keys(cortas)) expect(COLECCIONES.some((c) => c.id === id), id).toBe(true);
   });
 });
 

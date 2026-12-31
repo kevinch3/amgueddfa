@@ -1,25 +1,8 @@
 {
-  "_": "When each paper came out and what to mark on the press timelines (src/lib/prensa-linea.ts). The bars come from the catalog by themselves; only this is kept by hand. Dates are YYYY or YYYY-MM; `hasta: null` is today. `dudoso`: not known whether it came out then. `nota`: a text under the line, with its sources (in a `dudoso` period, why it is in doubt; on a mark, what it stands for: under that paper's line, or on the press front page for a mark of every line). `url` on a mark: the museum's page about it, linked from the mark. A source's `fecha` is YYYY-MM-DD, or YYYY for a book; its `url` is always a page of the museum (\"recortes/1902-03-07/\"), never another site: that page names its own source. Keep a note to a sentence or two. Texts: prensa.linea.hitos and prensa.linea.notas in src/i18n.",
-  "desde": 1865,
+  "_": "When each paper came out and what to mark on the press timelines (src/lib/prensa-linea.ts). The bars come from the catalog by themselves; only this is kept by hand. Dates are YYYY or YYYY-MM; `hasta: null` is today. `dudoso`: not known whether it came out then. `nota`: a text under the line, with its sources (in a `dudoso` period, why it is in doubt; on a paper's own mark, what it stands for; a mark of every line has none, it links to its page). `url` on a mark: the museum's page about it, linked from the mark. A source's `fecha` is YYYY-MM-DD, or YYYY for a book; its `url` is always a page of the museum (\"recortes/1902-03-07/\"), never another site: that page names its own source. Keep a note to a sentence or two. Texts: prensa.linea.hitos and prensa.linea.notas in src/i18n.",
   "hitos": [
     { "ano": 1865, "id": "desembarco" },
-    {
-      "ano": 1902, "id": "plebiscito", "url": "plebiscito-1902/",
-      "nota": {
-        "id": "plebiscito",
-        "fuentes": [
-          { "titulo": "Evening Express", "fecha": "1901-12-17", "url": "recortes/1901-12-17/" },
-          { "titulo": "Evening Express", "fecha": "1902-03-07", "url": "recortes/1902-03-07/" },
-          { "titulo": "Gwalia", "fecha": "1902-03-25", "url": "recortes/1902-03-25/" },
-          { "titulo": "Caras y Caretas", "fecha": "1902-08-09", "url": "recortes/1902-08-09/" },
-          { "titulo": "Hans Steffen, Viajes, II (S. E. Caviglia)", "fecha": "2024", "url": "plebiscito-1902/" },
-          { "titulo": "Laudo arbitral", "fecha": "1902-11-20", "url": "plebiscito-1902/" },
-          { "titulo": "Caras y Caretas", "fecha": "1902-11-29", "url": "recortes/1902-11-29/" },
-          { "titulo": "Weekly Mail", "fecha": "1903-12-19", "url": "recortes/1903-12-19/" },
-          { "titulo": "T. H. Holdich, The Countries of the King's Award", "fecha": "1904", "url": "plebiscito-1902/" }
-        ]
-      }
-    },
+    { "ano": 1902, "id": "plebiscito", "url": "plebiscito-1902/" },
     { "ano": 1955, "id": "provincia" },
     { "ano": 1982, "id": "malvinas" }
   ],

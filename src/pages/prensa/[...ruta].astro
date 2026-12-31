@@ -1,18 +1,21 @@
 ---
 // The press, browsed like the editions of a festival: /prensa/ lists the titles held,
 // /prensa/<coleccion>/ shows its years and months, /prensa/<coleccion>/<year>/ a section
-// per month with a card per issue. /prensa/cartas/ is a page of its own (cartas.astro). None of these exists until a press collection is open.
+// per month with a card per issue. /prensa/cartas/ is a page of its own (cartas.astro);
+// /prensa/historias/ lists the stories when the front page cannot show them all
+// (lib/historias.ts). None of these exists until a press collection is open.
 import Base from '../../layouts/Base.astro';
+import Historias from '../../components/Historias.astro';
 import LineaPrensa from '../../components/LineaPrensa.astro';
 import PrensaSearch from '../../components/PrensaSearch.astro';
 import { leible, personas } from '../../lib/cartas';
-import { RECORTE } from '../../lib/colonia-1882';
-import { isPublic } from '../../lib/visibilidad';
 import { numeros, thumbUrl } from '../../lib/catalog';
 import type { Coleccion } from '../../lib/colecciones';
-import { DEFAULT_LOCALE, contentLang, intlLocales, locale, t } from '../../lib/i18n';
+import { enPortada, hayLista, historias } from '../../lib/historias';
+import { contentLang, intlLocales, locale, t } from '../../lib/i18n';
 import { rootUrl, url } from '../../lib/paths';
 import { anosDe, conEisteddfod, cuantas, diaDe, fechaCorta, mesNombre, porMes, prensaAbierta, resumenClaves, textoDe, titular, titulares } from '../../lib/prensa';
+import { tramoTexto } from '../../lib/prensa-linea';
 import { absUrl, breadcrumbJsonLd, ldGraph } from '../../lib/seo';
 
 export function getStaticPaths() {
@@ -20,6 +23,7 @@ export function getStaticPaths() {
   if (cols.length === 0) return [];
   return [
     { params: { ruta: undefined }, props: { col: null, year: null } },
+    ...(hayLista(historias()) ? [{ params: { ruta: 'historias' }, props: { col: null, year: null, lista: true } }] : []),
     ...cols.flatMap((col) => [
       { params: { ruta: col.id }, props: { col, year: null } },
       ...anosDe(col.id).map(({ year }) => ({ params: { ruta: `${col.id}/${year}` }, props: { col, year } })),
@@ -27,7 +31,7 @@ export function getStaticPaths() {
   ];
 }
 
-const { col, year } = Astro.props as { col: Coleccion | null; year: number | null };
+const { col, year, lista = false } = Astro.props as { col: Coleccion | null; year: number | null; lista?: boolean };
 const locales = intlLocales();
 const nombre = col ? t(`festivales.${col.id}`) : '';
 // A title named for its paper is a name in that paper's language; «Recortes» is a label in the page's own.
@@ -37,17 +41,21 @@ const total = col ? numeros(col.id).length : 0;
 const cuenta = (n: number) => (n === 1 ? t('prensa.un_numero') : t('prensa.n_numeros', { n }));
 const MESES = Array.from({ length: 12 }, (_, k) => k + 1);
 
-// The hub: every title held.
+// The front page: every title held, and the first stories told from them.
 const titulos = col ? [] : prensaAbierta().map((c) => {
   const ys = anosDe(c.id);
-  return { c, n: numeros(c.id).length, desde: ys[0].year, hasta: ys[ys.length - 1].year, thumb: thumbUrl(numeros(c.id)[0]) };
+  const n = numeros(c.id).length;
+  return {
+    c, thumb: thumbUrl(numeros(c.id)[0]),
+    cuantos: c.cabecera_por_numero && n > 1 ? t('hub.n_recortes', { n }) : cuenta(n),
+    anos: tramoTexto([ys[0].year, ys[ys.length - 1].year]),
+  };
 });
-// The letters, a page of their own inside the press: a card on the front page, a link from the clippings.
+const relatos = col ? [] : historias();
+// The letters, a page of their own inside the press: a story on the front page, a link from the clippings.
 const cartas = personas().flatMap((p) => p.lista);
-const hayCartas = cartas.some(leible) && (!col || cartas.some((c) => c.recortes[0].coleccion === col.id));
+const hayCartas = cartas.some(leible) && cartas.some((c) => c.recortes[0].coleccion === col?.id);
 const cartasAnos = cartas.map((c) => c.ano);
-/** «La colonia en 1882, en números» is drawn from this clipping. */
-const hayRecorte1882 = numeros('recortes').some((i) => i.numero === RECORTE.numero && isPublic(i));
 const cartasCuenta = t('cartas.cuenta', { total: cartas.length, desde: Math.min(...cartasAnos), hasta: Math.max(...cartasAnos), n: cartas.filter(leible).length });
 // A title: how many issues each month of each year has.
 const tabla = col && year === null ? anos.map(({ year: y, n }) => ({ y, n, meses: new Map(porMes(col.id, y).map((m) => [m.month, m.numeros.length])) })) : [];
@@ -61,19 +69,20 @@ const meses = col && year !== null ? porMes(col.id, year).map((m) => ({
 })) : [];
 const conMes = new Set(meses.map((m) => m.month));
 
-const title = !col ? t('prensa.titulo') : year === null ? nombre : `${nombre} ${year}`;
+const title = lista ? t('prensa.historias.titulo') : !col ? t('prensa.titulo') : year === null ? nombre : `${nombre} ${year}`;
 const enElAno = meses.reduce((s, m) => s + m.cards.length, 0);
 const anoIntro = enElAno === 1 ? t('prensa.ano_intro_uno') : t('prensa.ano_intro', { n: enElAno });
-const description = !col ? t('prensa.lema') : year === null ? t(`prensa.descripcion.${col.id}`) : `${nombre} ${year}. ${anoIntro}`;
+const description = lista ? `${title}: ${enPortada(relatos).map((h) => t(h.titulo)).join(' · ')}` : !col ? t('prensa.lema') : year === null ? t(`prensa.descripcion.${col.id}`) : `${nombre} ${year}. ${anoIntro}`;
 const crumbs = [
   { name: t('prensa.titulo'), url: absUrl(url('prensa/')) },
+  ...(lista ? [{ name: title }] : []),
   ...(col ? [{ name: nombre, url: absUrl(url(`${col.id}/`)) }] : []),
   ...(col && year !== null ? [{ name: String(year) }] : []),
 ];
 const jsonLd = ldGraph(
   col && year === null
     ? { '@context': 'https://schema.org', '@type': 'Periodical', name: nombre, url: absUrl(url(`${col.id}/`)), inLanguage: col.idiomas, description }
-    : { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url: absUrl(url(!col ? 'prensa/' : `${col.id}/${year}/`)), description, isAccessibleForFree: true },
+    : { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url: absUrl(url(lista ? 'prensa/historias/' : !col ? 'prensa/' : `${col.id}/${year}/`)), description, isAccessibleForFree: true },
   breadcrumbJsonLd(crumbs),
 );
 ---
@@ -81,59 +90,58 @@ const jsonLd = ldGraph(
   <nav class="crumbs" aria-label={t('comun.miga')}>
     <ol>
       <li><a href={rootUrl()}>{t('sitio.nombre')}</a></li>
-      {col ? <li><a href={url('prensa/')}>{t('prensa.titulo')}</a></li> : <li aria-current="page">{t('prensa.titulo')}</li>}
+      {col || lista ? <li><a href={url('prensa/')}>{t('prensa.titulo')}</a></li> : <li aria-current="page">{t('prensa.titulo')}</li>}
+      {lista && <li aria-current="page">{title}</li>}
       {col && (year === null ? <li aria-current="page" lang={cy}>{nombre}</li> : <li><a href={url(`${col.id}/`)} lang={cy}>{nombre}</a></li>)}
       {col && year !== null && <li aria-current="page">{year}</li>}
     </ol>
   </nav>
 
-  {!col && (
+  {lista && (
+    <>
+      <header class="cover"><h1>{title}</h1></header>
+      <Historias lista={relatos} nivel="h2" />
+    </>
+  )}
+
+  {!col && !lista && (
     <>
       <header class="cover">
         <h1 class="cartel">{t('prensa.titulo')}</h1>
         <p class="lead measure">{t('prensa.lema')}</p>
       </header>
-      {hayCartas && (
-        <section class="pr-cartas" aria-labelledby="pr-cartas-t">
-          <div>
-            <h2 id="pr-cartas-t"><a href={url('prensa/cartas/')}>{t('cartas.titulo')}</a></h2>
-            <p>{t('cartas.lema')}</p>
-            <p class="muted">{cartasCuenta}</p>
-          </div>
-          <a class="btn" href={url('prensa/cartas/')}>{t('cartas.entrar')}</a>
-        </section>
-      )}
-      {hayRecorte1882 && (
-        <section class="pr-cartas" aria-labelledby="pr-1882-t">
-          <div>
-            <h2 id="pr-1882-t"><a href={url('prensa/colonia-1882/')}>{t('colonia1882.titulo')}</a></h2>
-            <p>{t('colonia1882.lema')}</p>
-          </div>
-          <a class="btn" href={url('prensa/colonia-1882/')}>{t('colonia1882.entrar')}</a>
-        </section>
-      )}
-      <section class="pr-cartas" aria-labelledby="pr-1902-t">
-        <div>
-          <h2 id="pr-1902-t"><a href={url('plebiscito-1902/')}>{t('plebiscito.titulo')}</a></h2>
-          <p>{t('plebiscito.lema')}</p>
-          {locale() !== DEFAULT_LOCALE && <p class="muted">{t('plebiscito.idioma')}</p>}
+      {/* A plain form: /buscar/ opens its press tab with ?en=prensa and reads ?q= on arrival. */}
+      <form class="pr-buscar" role="search" action={url('buscar/')} method="get">
+        <input type="hidden" name="en" value="prensa" />
+        <label for="pr-q">{t('prensa.buscar.portada')}</label>
+        <div class="pr-buscar-fila">
+          <input id="pr-q" type="search" name="q" autocomplete="off" enterkeyhint="search" />
+          <button type="submit" class="btn">{t('hub.buscar_boton')}</button>
         </div>
-        <a class="btn" href={url('plebiscito-1902/')}>{t('plebiscito.entrar')}</a>
+      </form>
+      <section class="pr-bloque" aria-labelledby="pr-diarios">
+        <h2 id="pr-diarios">{t('prensa.los_diarios')}</h2>
+        <ul class="colecciones pr-diarios">
+          {titulos.map(({ c, cuantos, anos, thumb }) => (
+            <li class="coleccion pr-titulo">
+              {thumb && <img src={thumb} alt="" width="72" height="108" decoding="async" />}
+              <div>
+                <h3><a href={url(`${c.id}/`)} lang={c.cabecera_por_numero ? undefined : contentLang(c.idiomas[0])}>{t(`festivales.${c.id}`)}</a></h3>
+                <p>{t(`prensa.corta.${c.id}`)}</p>
+                <p class="muted">{cuantos} · {anos}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </section>
+      {relatos.length > 0 && (
+        <section class="pr-bloque" aria-labelledby="pr-historias">
+          <h2 id="pr-historias">{t('prensa.historias.titulo')}</h2>
+          <Historias lista={enPortada(relatos)} nivel="h3" />
+          {hayLista(relatos) && <p class="pr-todas"><a href={url('prensa/historias/')}>{t('prensa.historias.todas')}</a></p>}
+        </section>
+      )}
       <LineaPrensa />
-      <ul class="colecciones">
-        {titulos.map(({ c, n, desde, hasta, thumb }) => (
-          <li class="coleccion pr-titulo">
-            {thumb && <img src={thumb} alt="" width="72" loading="lazy" decoding="async" />}
-            <div>
-              <h2><a href={url(`${c.id}/`)} lang={c.cabecera_por_numero ? undefined : contentLang(c.idiomas[0])}>{t(`festivales.${c.id}`)}</a></h2>
-              <p>{t(`prensa.descripcion.${c.id}`)}</p>
-              <p class="muted">{cuenta(n)} · {desde === hasta ? desde : `${desde}–${hasta}`}</p>
-              <LineaPrensa coleccion={c.id} mini />
-            </div>
-          </li>
-        ))}
-      </ul>
     </>
   )}
 
@@ -215,16 +223,27 @@ const jsonLd = ldGraph(
 </script>
 
 <style>
-  .pr-cartas { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.75rem 1.5rem; align-items: center; background: var(--paper-hi); border: 1px solid var(--rule); border-top: 3px solid var(--highlight); padding: 1.1rem 1.25rem; margin: 0 0 1.75rem; }
-  .pr-cartas h2 { margin: 0 0 0.25rem; }
-  .pr-cartas p { margin: 0 0 0.35rem; max-width: 42rem; }
+  .pr-buscar { margin: 0 0 2rem; }
+  .pr-buscar label { display: block; font: 600 1.1rem/1.35 var(--sans); margin-bottom: 0.45rem; }
+  .pr-buscar-fila { display: flex; flex-wrap: wrap; gap: 0.6rem; max-width: var(--measure); }
+  .pr-buscar input { flex: 1 1 14rem; min-width: 0; min-height: 52px; padding: 0.5rem 0.75rem; font: 1.1rem/1.3 var(--sans); color: var(--ink); background: var(--paper-hi); border: 2px solid var(--edge); border-radius: 4px; }
+  .pr-buscar .btn { min-height: 52px; }
+  .pr-bloque { margin: 0 0 2.25rem; }
+  .pr-bloque > h2 { margin-bottom: 0.8rem; }
+  /* two by two, never three; one per row on a phone or when the reader enlarges the text */
+  .pr-diarios { margin: 0; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(22rem, 34%)), 1fr)); }
+  .pr-todas { margin: 0.4rem 0 0; }
+  .pr-todas a { display: inline-flex; align-items: center; min-height: 2.75rem; }
   .pr-a-cartas { margin: 0; }
   .pr-a-cartas a { display: inline-flex; align-items: center; min-height: 2.75rem; margin-right: 0.5rem; font-weight: 600; }
-  @media (max-width: 47.99rem) { .pr-cartas { grid-template-columns: minmax(0, 1fr); } .pr-cartas .btn { justify-self: start; } }
-  .pr-titulo { display: flex; gap: 1rem; align-items: flex-start; }
-  .pr-titulo > div { min-width: 0; } /* large text on a phone: a long word breaks, the page does not scroll sideways */
+  .pr-titulo { position: relative; display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; }
+  .pr-titulo > div { flex: 1 1 11rem; min-width: 0; } /* large text: the words go under the picture, not into a thin column */
   .pr-titulo img { flex: none; border: 1px solid var(--rule); }
-  .pr-titulo h2 { font-size: 1.3rem; margin-bottom: 0.3rem; }
+  .pr-titulo h3 { margin: 0 0 0.3rem; }
+  .pr-titulo h3 a::after { content: ''; position: absolute; inset: 0; } /* the whole card opens the paper, with one link */
+  .pr-titulo:hover { border-color: var(--edge); }
+  .pr-titulo p { margin: 0 0 0.35rem; }
+  .pr-titulo p:last-child { margin: 0; }
   .pr-year { color: var(--highlight); }
   .pr-anos, .pr-meses, .pr-cards, .pr-heads { list-style: none; margin: 0; padding: 0; }
   .pr-anos { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.75rem; }

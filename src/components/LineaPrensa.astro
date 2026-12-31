@@ -6,48 +6,34 @@ import { numeros } from '../lib/catalog';
 import { formatDate, intlLocales, t } from '../lib/i18n';
 import { rootUrl, url } from '../lib/paths';
 import { mesNombre, prensaAbierta } from '../lib/prensa';
-import { DESDE, HITOS, NOTAS_GENERALES, epocasDe, linea, tramos, type Nota } from '../lib/prensa-linea';
+import { epocasDe, linea, tira, tramoTexto, tramos } from '../lib/prensa-linea';
 
-interface Props { coleccion?: string; mini?: boolean }
-const { coleccion, mini = false } = Astro.props;
+interface Props { coleccion?: string }
+const { coleccion } = Astro.props;
 const hoy = new Date().getFullYear();
 const locales = intlLocales();
-const total = hoy - DESDE + 1;
 const anosDe = (ids: string[]) => ids.flatMap((id) => numeros(id).map((i) => i.fecha.year!));
-const anos = anosDe(coleccion ? [coleccion] : prensaAbierta().map((c) => c.id)).filter((y) => y >= DESDE);
-const partes = tramos(anos);
-// a paper's own line starts at its first issue, before DESDE too
-const conNumeros = coleccion && !mini ? tramos(anosDe([coleccion])) : [];
-const l = coleccion && !mini ? linea(numeros(coleccion).map((i) => i.numero!), epocasDe(coleccion), hoy) : null;
-const decadas = Array.from({ length: total }, (_, k) => DESDE + k).filter((y) => y % 20 === 0);
+const todos = coleccion ? null : tira(anosDe(prensaAbierta().map((c) => c.id)), hoy);
+const conNumeros = coleccion ? tramos(anosDe([coleccion])) : [];
+const l = coleccion ? linea(numeros(coleccion).map((i) => i.numero!), epocasDe(coleccion), hoy) : null;
 const cuenta = (n: number) => (n === 1 ? t('prensa.un_numero') : t('prensa.n_numeros', { n }));
 const dia = (iso: string) => (/^\d{4}$/.test(iso) ? iso : formatDate(new Date(`${iso}T12:00:00Z`), 'long', 'UTC'));
-const tramo = ([a, b]: [number, number]) => (a === b ? String(a) : `${a}–${b}`);
 ---
-{mini && (
-  <div class="lp-tira lp-mini" style={`--n:${total}`} aria-hidden="true">
-    {partes.map(([a, b]) => <i style={`grid-column:${a - DESDE + 1}/${b - DESDE + 2}`}></i>)}
-  </div>
-)}
-{!mini && !coleccion && (
+{todos && (
   <section class="lp" aria-labelledby="lp-titulo">
-    <h2 id="lp-titulo">{t('prensa.linea.titulo')}</h2>
-    <p>{t('prensa.linea.intro', { n: anos.length, anos: new Set(anos).size, total })}</p>
-    <ol class="lp-hitos">
-      {HITOS.map((h) => <li style={`--x:${(((h.ano - DESDE) / total) * 100).toFixed(2)}%`}><strong>{h.ano}</strong> {h.url ? <a href={url(h.url)}>{t(`prensa.linea.hitos.${h.id}`)}</a> : t(`prensa.linea.hitos.${h.id}`)}</li>)}
-    </ol>
-    <div class="lp-tira" style={`--n:${total}`} role="img" aria-label={t('prensa.linea.tramos', { anos: partes.map(tramo).join(', ') })}>
-      {partes.map((p) => <i style={`grid-column:${p[0] - DESDE + 1}/${p[1] - DESDE + 2}`} title={tramo(p)}></i>)}
+    <h2 id="lp-titulo">{t('prensa.linea.detalle')}</h2>
+    <p>{t('prensa.linea.intro', { desde: todos.desde, hasta: todos.hasta })}</p>
+    <div class="lp-tira" style={`--n:${todos.columnas}`} role="img" aria-label={t('prensa.linea.tramos', { anos: todos.tramos.map((p) => p.anos).join(', ') })}>
+      {todos.tramos.map((p) => <i style={`grid-column:${p.col}/${p.fin}`} title={p.anos}></i>)}
     </div>
-    <div class="lp-eje" style={`--n:${total}`} aria-hidden="true">{decadas.map((y) => <span style={`grid-column:${y - DESDE + 1}/span 10`}>{y}</span>)}</div>
-    {NOTAS_GENERALES.map((n: Nota) => <p class="lp-nota lp-nota-general">{t(`prensa.linea.notas.${n.id}`)} ({n.fuentes.map((f, i) => <>{i > 0 && ' · '}<a href={url(f.url)}>{f.titulo}, {dia(f.fecha)}</a></>)})</p>)}
+    <div class="lp-eje" style={`--n:${todos.columnas}`} aria-hidden="true">{todos.decadas.map((d) => <span style={`grid-column:${d.col}`}>{d.ano}</span>)}</div>
   </section>
 )}
 {l && (
   <section class="lp lp-detalle" aria-labelledby="lp-titulo">
     <h2 id="lp-titulo">{t('prensa.linea.detalle')}</h2>
     {l.hitos.length > 0 && (
-      <ol class="lp-hitos lp-dos">
+      <ol class="lp-hitos">
         {l.hitos.map((h) => <li style={`--x:${(((h.col - 1) / l.columnas) * 100).toFixed(2)}%`}><strong>{h.ano}</strong> {h.url ? <a href={url(h.url)}>{t(`prensa.linea.hitos.${h.id}`)}</a> : t(`prensa.linea.hitos.${h.id}`)}</li>)}
       </ol>
     )}
@@ -58,7 +44,7 @@ const tramo = ([a, b]: [number, number]) => (a === b ? String(a) : `${a}–${b}`
       ))}
     </div>
     <div class="lp-eje" style={`--n:${l.columnas}`} aria-hidden="true">{l.marcas.map((m) => <span style={`grid-column:${m.col}`}>{m.mes && m.mes > 1 ? mesNombre(m.mes, locales, true) : m.ano}</span>)}</div>
-    <p class="lp-tramos"><span>{t('prensa.linea.tenemos')}</span> {conNumeros.map((p) => <a href={url(`${coleccion}/${p[0]}/`)}>{tramo(p)}</a>)}</p>
+    <p class="lp-tramos"><span>{t('prensa.linea.tenemos')}</span> {conNumeros.map((p) => <a href={url(`${coleccion}/${p[0]}/`)}>{tramoTexto(p)}</a>)}</p>
     <ul class="lp-leyenda">
       <li><i class="lp-si"></i>{t(l.unidad === 'mes' ? 'prensa.linea.barra_mes' : 'prensa.linea.barra')}</li>
       {l.bandas.some((b) => !b.dudoso) && <li><i class="lp-falta"></i>{t('prensa.linea.falta')}</li>}
@@ -75,19 +61,17 @@ const tramo = ([a, b]: [number, number]) => (a === b ? String(a) : `${a}–${b}`
   .lp-tira, .lp-pista, .lp-eje { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
   .lp-tira { height: 1.1rem; background: var(--shade); }
   .lp-tira i { background: var(--accent); }
-  .lp-mini { height: 0.5rem; margin: 0.5rem 0 0; }
-  .lp-hitos { list-style: none; position: relative; height: 3rem; margin: 0 0 0.35rem; padding: 0; font: 0.8rem/1.25 var(--sans); color: var(--ink-soft); }
+  .lp-hitos { list-style: none; position: relative; height: 9rem; margin: 0 0 0.35rem; padding: 0; font: 0.8rem/1.25 var(--sans); color: var(--ink-soft); }
   .lp-hitos li { position: absolute; left: var(--x); bottom: 0; height: 100%; width: 7rem; padding-left: 0.4rem; border-left: 1px solid var(--edge); }
   .lp-hitos strong { display: block; color: var(--ink); }
   /* three heights in turn: marks a year or two apart keep their words clear of each other */
-  .lp-dos { height: 9rem; }
-  .lp-dos li:nth-child(3n+2) { height: 66.6%; }
-  .lp-dos li:nth-child(3n) { height: 33.3%; }
+  .lp-hitos li:nth-child(3n+2) { height: 66.6%; }
+  .lp-hitos li:nth-child(3n) { height: 33.3%; }
   .lp-eje { font: 0.78rem var(--sans); color: var(--ink-soft); padding-top: 0.2rem; }
   .lp-eje span { white-space: nowrap; border-left: 1px solid var(--edge); padding-left: 0.25rem; width: 0; }
   .lp-pista { height: 6.5rem; align-items: end; border-bottom: 1px solid var(--edge); }
   .lp-detalle .lp-pista { margin-top: 1.4rem; }
-  .lp-dos + .lp-pista { margin-top: 0; }
+  .lp-hitos + .lp-pista { margin-top: 0; }
   .lp-baja { height: 2.5rem; }
   .lp-pista > * { grid-row: 1; }
   .lp-pista b { height: 100%; }
@@ -101,16 +85,15 @@ const tramo = ([a, b]: [number, number]) => (a === b ? String(a) : `${a}–${b}`
   .lp-leyenda i { display: inline-block; width: 0.9rem; height: 0.9rem; margin-right: 0.45rem; vertical-align: -0.1rem; outline: 1px solid var(--rule); }
   .lp-si { background: var(--accent); }
   .lp > .lp-nota { margin: 0 0 0.4rem; font-size: 1rem; }
-  .lp > .lp-nota-general { margin-top: 0.9rem; }
   .lp > .lp-pie { margin: 0; font-size: 1rem; }
   @media (max-width: 44rem) {
     .lp { padding: 1rem 0.9rem; }
     /* No room above the line: the marks are read as a list, under the heading. */
-    .lp-hitos, .lp-dos { height: auto; display: flex; flex-wrap: wrap; gap: 0 1rem; margin-bottom: 0.7rem; font-size: 0.88rem; line-height: 1.5; }
-    .lp-hitos li, .lp-dos li:nth-child(3n+2), .lp-dos li:nth-child(3n) { position: static; height: auto; width: auto; padding: 0; border: 0; }
+    .lp-hitos { height: auto; display: flex; flex-wrap: wrap; gap: 0 1rem; margin-bottom: 0.7rem; font-size: 0.88rem; line-height: 1.5; }
+    .lp-hitos li:nth-child(n) { position: static; height: auto; width: auto; padding: 0; border: 0; }
     .lp-hitos strong { display: inline; }
     .lp-pista i { margin-right: 0; }
-    .lp-dos + .lp-pista { margin-top: 1.4rem; }
+    .lp-hitos + .lp-pista { margin-top: 1.4rem; }
     .lp-eje span:nth-child(even) { visibility: hidden; }
   }
   @media (forced-colors: active) { .lp-tira i, .lp-pista i, .lp-si { forced-color-adjust: none; background: CanvasText; } }

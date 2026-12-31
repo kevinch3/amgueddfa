@@ -3,7 +3,7 @@
  * length, y up from the waterline, z to starboard.
  *
  * Measured: length, beam and depth, 112.1 x 12.0 x 8.4 m (the ship's register, by way of Clydeships).
- * From two photographs, National Museums Liverpool B/HAR/13/36 and 40, most likely of 1889-1898, after the voyage of 1886;
+ * From two photographs of the National Museums Liverpool (her side, B/HAR/13/36 and 40, and her bow), most likely of 1889-1898, after the voyage of 1886;
  * both cameras were solved together: the masts, the funnel and their rake, the houses, the yard, the derricks, the boats and
  * the rails. They were taken in port: here the derricks are down and the yard nearly square, as at sea.
  * From the letters of 1886 (Y Celt): what she carried and what happened on board.

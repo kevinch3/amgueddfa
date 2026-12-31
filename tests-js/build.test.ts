@@ -22,7 +22,8 @@ import { MEDIA_BASE, collectionPrefix } from '../src/lib/paths';
 import { RETIRED_LANGS, decodeEntities, isDeep } from '../src/lib/pagina-unica';
 import { cuando, enlaceParte, leible, personas } from '../src/lib/cartas';
 import { enPortada, hayLista, historias } from '../src/lib/historias';
-import { iguales, legibles, paginasPendientes, piezas, prensaAbierta, textoDe } from '../src/lib/prensa';
+import { anosDe, iguales, legibles, paginasPendientes, piezas, porMes, prensaAbierta, textoDe } from '../src/lib/prensa';
+import { claveDe, cuantosNumeros } from '../src/lib/prensa-rotulos';
 import type { SearchYear } from '../src/lib/prensa-search';
 import { fold } from '../src/lib/video-transcript';
 import { itemHref } from '../src/lib/enlace';
@@ -1355,11 +1356,25 @@ describe('static build', () => {
     for (const p of ['prensa/index.html', `prensa/${col}/index.html`, `prensa/${col}/${year}/index.html`, `cy/prensa/${col}/${year}/index.html`]) expect(existsSync(join(DIST, p)), p).toBe(true);
     expect(isDeep(`prensa/${col}/${first.numero}/`)).toBe(true);
     expect(existsSync(join(DIST, 'cy', 'prensa', col, first.numero!, 'index.html'))).toBe(false);
-    // the title's page: one index of years and months (each month with issues a link to its section), no table
-    const titlePage = raw(`prensa/${col}/index.html`);
-    expect(titlePage).toMatch(new RegExp(`<h2 id="ano-${year}"[^>]*><a href="/prensa/${col}/${year}/"`));
-    expect(titlePage).toMatch(new RegExp(`href="/prensa/${col}/${year}/#mes-${first.fecha.month}"`));
-    expect(titlePage).not.toContain('<table');
+    // a paper's page: one index of years and months (each month with issues a link to its section), no table; of a
+    // collection cut from many papers, its years by decade and no months. The index stands before the chart.
+    for (const c of prensaAbierta()) {
+      const titlePage = raw(`prensa/${c.id}/index.html`);
+      for (const { year: y, n } of anosDe(c.id)) {
+        const enlaces = [...titlePage.matchAll(new RegExp(`href="/prensa/${c.id}/${y}/#mes-(\\d+)"`, 'g'))].map((m) => Number(m[1]));
+        expect(titlePage.split(`id="ano-${y}"`), `${c.id} ${y}`).toHaveLength(2);
+        const suyo = titlePage.split(`id="ano-${y}"`)[1];
+        expect(suyo.slice(0, suyo.indexOf('</a>')), `${c.id} ${y}`).toContain(`href="/prensa/${c.id}/${y}/"`);
+        if (c.cabecera_por_numero) {
+          expect(suyo.slice(0, suyo.indexOf('</a>'))).toContain(cuantosNumeros(true, n));
+          expect(enlaces).toEqual([]);
+        } else expect(enlaces, `${c.id} ${y}`).toEqual(porMes(c.id, y).map((m) => m.month).filter(Boolean));
+      }
+      expect(titlePage).not.toContain('<table');
+      const [indice, linea] = [titlePage.indexOf('class="pr-indice"'), titlePage.indexOf('id="lp-titulo"')];
+      expect(indice).toBeGreaterThan(-1);
+      expect(linea).toBeGreaterThan(indice);
+    }
     const yearPage = raw(`prensa/${col}/${year}/index.html`);
     expect(yearPage).toContain(`href="/prensa/${col}/${first.numero}/"`);
     expect(yearPage).toMatch(/<h2 id="mes-\d+"/);
@@ -1383,7 +1398,7 @@ describe('static build', () => {
       if (words) expect(issue, words).not.toContain(words);
     }
     if (legibles(texto).length && paginasPendientes(texto).length) expect(issue).toContain(`/media/${first.id}/p${String(paginasPendientes(texto)[0]).padStart(2, '0')}.webp" data-lb="np"`);
-    if (!legibles(texto).length) expect(issue).toContain(t('prensa.en_curso'));
+    if (!legibles(texto).length) expect(issue).toContain(t(claveDe(coleccion(col)!.cabecera_por_numero, 'en_curso')));
     // every edition an article names has its page: the article links to it
     for (const i of issues) {
       const page = join(DIST, 'prensa', i.coleccion, i.numero!, 'index.html');
@@ -1410,7 +1425,7 @@ describe('static build', () => {
     // an issue published before its text is read: its pages, and a line saying the text is on its way
     const sinTexto = issues.find((i) => i.visibilidad === 'publico' && i.pages > 0 && !textoDe(i.coleccion, i.numero!));
     if (sinTexto) {
-      expect(raw(`prensa/${sinTexto.coleccion}/${sinTexto.numero}/index.html`)).toContain(t('prensa.en_curso'));
+      expect(raw(`prensa/${sinTexto.coleccion}/${sinTexto.numero}/index.html`)).toContain(t(claveDe(coleccion(sinTexto.coleccion)!.cabecera_por_numero, 'en_curso')));
       expect(raw(`prensa/${sinTexto.coleccion}/${sinTexto.numero}.md`)).toContain('transcripcion_pendiente: todas las páginas');
     }
     const file = JSON.parse(raw(`prensa/datos/texto/${col}-${year}.json`));
@@ -1599,6 +1614,27 @@ describe('static build', () => {
     expect(read('trevelin/2010/index.html')).toContain('href="/prensa/recortes/2010-00-00/#a1"');
   });
 
+  it('«Recortes» says «recorte», never «número», and a year leads to the one before, the one after and all of them', () => {
+    // what the page itself says: nothing printed (headlines and texts carry their own lang), nor a clipping's own note
+    const rotulos = (html: string) => decodeEntities(html.split('<main')[1].split('</main>')[0].replace(/<(\w+)[^>]* lang="[^"]*"[^>]*>[\s\S]*?<\/\1>/g, ' ').replace(/<script[\s\S]*?<\/script>/g, ' '));
+    const pagina = (p: string) => readFileSync(join(DIST, p, 'index.html'), 'utf8');
+    for (const c of prensaAbierta().filter((x) => x.cabecera_por_numero)) {
+      const anos = anosDe(c.id).map((a) => a.year);
+      expect(rotulos(pagina(`prensa/${c.id}`))).not.toMatch(/número/i);
+      for (const [k, y] of anos.entries()) {
+        const html = pagina(`prensa/${c.id}/${y}`);
+        expect(rotulos(html), String(y)).not.toMatch(/número/i);
+        const nav = html.split('class="pr-anos"')[1].split('</ul>')[0];
+        expect([...nav.matchAll(/href="([^"]+)"/g)].map((m) => m[1]), String(y)).toEqual([...[anos[k - 1], anos[k + 1]].filter(Boolean).map((a) => `/prensa/${c.id}/${a}/`), `/prensa/${c.id}/#anos`]);
+      }
+      expect(pagina(`prensa/${c.id}`)).toContain('id="anos"');
+      for (const i of numeros(c.id)) {
+        const html = pagina(`prensa/${c.id}/${i.numero}`);
+        for (const k of ['en_este_numero', 'numero_anterior', 'numero_siguiente', 'sin_texto', 'en_curso']) expect(html.includes(t(`prensa.${k}`)), `${i.numero} ${k}`).toBe(false);
+      }
+    }
+  });
+
   it('«Cartas de la colonia»: every letter in the HTML, linked when its clipping is here; the clipping leads back', () => {
     const raw = (p: string) => readFileSync(join(DIST, p), 'utf8');
     const cartas = personas().flatMap((p) => p.lista);
@@ -1606,8 +1642,13 @@ describe('static build', () => {
     for (const l of LOCALES.map((x) => (x === DEFAULT_LOCALE ? '' : `${x}/`))) {
       const page = raw(`${l}prensa/cartas/index.html`);
       expect(page.match(/data-orden="/g), l).toHaveLength(cartas.length);
-      expect(page.match(/class="ct-hoja[ "]/g), l).toHaveLength(cartas.length);
-      expect(raw(`${l}prensa/recortes/index.html`)).toContain(`href="/${l}prensa/cartas/"`);
+      // the order and the names come before the first letter; nobody is called «* (1876)»
+      const antes = page.slice(0, page.indexOf('data-orden="'));
+      expect(antes, l).toContain('data-ver="ano"');
+      for (const p of personas()) expect(antes, `${l} ${p.id}`).toContain(`href="#${p.id}"`);
+      expect(page, l).not.toMatch(/\* \(\d{4}\)/);
+      // from the clippings and from no other paper
+      for (const c of prensaAbierta()) expect(raw(`${l}prensa/${c.id}/index.html`).split('<main')[1].includes(`href="/${l}prensa/cartas/"`), `${l} ${c.id}`).toBe(c.cabecera_por_numero === true);
       expect(raw('sitemap.xml')).toContain(`https://amgueddfa.org/${l}prensa/cartas/<`);
     }
     const page = raw('prensa/cartas/index.html');

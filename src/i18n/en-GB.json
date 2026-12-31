@@ -1394,7 +1394,6 @@
     "titulo_seo": "Amgueddfa: digital museum of the Welsh settlement in Patagonia",
     "documentos": "Documents and papers",
     "entrar_prensa": "Read the press",
-    "n_recortes": "{n} cuttings",
     "barcos_titulo": "How they came: the ships",
     "barcos_lema": "The Mimosa brought the first settlers in 1865. See her in 3D, outside and inside, and follow the voyage step by step.",
     "ver_barcos": "See the ships",
@@ -1469,6 +1468,27 @@
     },
     "un_numero": "1 issue",
     "n_numeros": "{n} issues",
+    "recortes": {
+      "un_numero": "1 cutting",
+      "n_numeros": "{n} cuttings",
+      "ano_intro": "{n} cuttings from this year, each with its newspaper and its date.",
+      "ano_intro_uno": "One cutting from this year, with its newspaper and its date.",
+      "otro_del_dia": "cutting {n} of the day",
+      "en_este_numero": "In this cutting",
+      "numero_anterior": "Previous cutting",
+      "numero_siguiente": "Next cutting",
+      "sin_texto": "This cutting has no text yet.",
+      "en_curso": "Transcription in progress: for now, this cutting is read in its image.",
+      "tabla": "Cuttings by year",
+      "linea": {
+        "barra": "What we hold: the taller, the more cuttings that year",
+        "barra_mes": "What we hold: the taller, the more cuttings that month"
+      },
+      "buscar": {
+        "resultados": "Passages: {n} · Cuttings: {numeros}",
+        "sin_resultados": "No cutting says “{q}”."
+      }
+    },
     "una_pagina": "1 page",
     "n_paginas": "{n} pages",
     "un_articulo": "1 article",
@@ -1477,6 +1497,7 @@
     "ano_intro": "{n} issues from this year, with their pages and the text of every article.",
     "ano_intro_uno": "One issue from this year, with its pages and the text of every article.",
     "anos": "Years",
+    "todos_los_anos": "All the years",
     "meses": "Months",
     "otro_del_dia": "issue {n} of the day",
     "con_eisteddfod": "Writes about the Eisteddfod",
@@ -1660,13 +1681,13 @@
   "cartas": {
     "titulo": "Letters from the Welsh settlement",
     "lema": "They went to the end of the world and wrote to tell the story. The Welsh-language newspapers printed their letters; here you can read them one after another, person by person, in Spanish and in Welsh.",
-    "cuenta": "{total} letters, from {desde} to {hasta}. Ready to read: {n}.",
-    "tira_titulo": "The letters, year by year",
-    "tira_ayuda": "Each sheet is a letter, in the year it was written. Those with a dashed edge are in preparation. Tap one to go to it.",
-    "tira_ayuda_todas": "Each sheet is a letter, in the year it was written. Tap one to go to it.",
+    "cuenta": "{total} letters, from {desde} to {hasta}.",
+    "cuenta_leer": "Ready to read: {n}.",
     "ordenar": "Order the letters",
     "por_persona": "By person",
     "por_ano": "By year",
+    "ir_persona": "Go to a person",
+    "ir_anos": "Go to some years",
     "una_carta": "1 letter",
     "n_cartas": "{n} letters",
     "para_leer": "{n} to read",
@@ -1684,12 +1705,14 @@
     "familias_texto": "Letters that were never in a newspaper tell the story of the settlement too. A photo taken with your phone is enough to start, and nothing is published without your permission.",
     "serie": "Letters of {persona}, letter {n} of {total}",
     "serie_una": "Letters from the Welsh settlement: {persona}",
+    "serie_asterisco": "Letters signed with an asterisk ({ano}), letter {n} of {total}",
     "serie_parte": "{serie}, part {n} of {total}",
     "anterior": "Previous letter",
     "siguiente": "Next letter",
     "parte_anterior": "Previous part",
     "parte_siguiente": "Next part",
-    "de_paso": "They wrote just once",
+    "de_paso": "Other people, with one or two letters",
+    "asterisco": "Signed with an asterisk ({ano})",
     "personas": {
       "w-hugh-williams": "A quarryman from Ffestiniog, he reached Chubut on 28 June 1875, aged 55, with his wife, four children and 13 shillings and sixpence in his pocket. He wrote to Y Drych almost every year, sometimes angry and sometimes very funny, from his farm, Rhyd William. He says he had some 1,500 poplars by the house, and that the New Year picnic was held there.",
       "john-jones": "He came on the Mimosa in 1865; before that he had lived in Mountain Ash, in Wales. In 1867 he left for the Río Negro, and in 1899 he was still writing from there. He also signed as Ifan ab Shon, and in one letter he names his children: Morgan, Gwenhwyfar, Arthur, Rhonilla, Emrys, Dyfnwal, Brit and Caron.",
@@ -1707,7 +1730,7 @@
       "david-williams": "In January 1868, newly arrived from the United States, he signed himself “formerly of Oneida, New York State” and thought of staying to keep a dairy herd. We believe he is the same man who in 1872 sent Michael D. Jones his diary of a journey towards the Río Negro.",
       "cronista-1876": "They signed with an asterisk, and we do not know who they were. The Baner printed these three letters in three consecutive weeks at the end of 1876; the asterisk stands at the end of the last.",
       "cronista-1884": "They numbered their letters to the Baner and signed them with an asterisk; we do not know who they were. The last of these is the fourth in the series, so one is missing.",
-      "de-paso": "Visitors, ministers and neighbours of whom we know one or two letters."
+      "de-paso": "Visitors, ministers and neighbours who wrote only now and then."
     },
     "resumen": {
       "williams-1877-05": "He introduces himself: how he came, what he found and whether the land is any good.",

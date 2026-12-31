@@ -27,7 +27,7 @@ export interface CartaDato {
 }
 export interface PersonaDato {
   id: string;
-  /** Absent for those who wrote only once («Escribieron de paso»). */
+  /** Absent for those who wrote once or twice («Otras personas, con una o dos cartas»). */
   nombre?: string;
   /** Wrote nearly every year: the page says which years are missing. */
   anual?: boolean;
@@ -109,8 +109,31 @@ export function personas(): Persona[] {
 
 export const leible = (c: Carta): boolean => c.partes.some(Boolean);
 
+/** Someone who signed only with an asterisk: `* (1876)` in the data, told apart by the year. */
+const anoAsterisco = (nombre: string): string | undefined => /^\* \((\d{4})\)$/.exec(nombre)?.[1];
+/** A name as the page says it: an asterisk is told in words. */
+export function nombreDe(nombre: string): string {
+  const ano = anoAsterisco(nombre);
+  return ano ? t('cartas.asterisco', { ano }) : nombre;
+}
+
 /** Who signs a letter, in the page's language ("M. D. Jones y D. Rees"). */
-export const firma = (c: Carta): string => (c.autor ? formatList(c.autor) : c.persona.nombre!);
+export const firma = (c: Carta): string => (c.autor ? formatList(c.autor.map(nombreDe)) : nombreDe(c.persona.nombre!));
+
+/** "171 cartas, de 1865 a 1917.", and how many can be read while some cannot. */
+export function cuentaCartas(cartas: Carta[]): string {
+  const anos = cartas.map((c) => c.ano);
+  const n = cartas.filter(leible).length;
+  const cuenta = t('cartas.cuenta', { total: cartas.length, desde: Math.min(...anos), hasta: Math.max(...anos) });
+  return n < cartas.length ? `${cuenta} ${t('cartas.cuenta_leer', { n })}` : cuenta;
+}
+
+/** One person's: "20 cartas"; "3 cartas · 2 para leer" and "2 cartas · En preparación" while some, or all, wait. */
+export function cuentaPersona(cartas: Carta[]): string {
+  const n = cartas.filter(leible).length;
+  const cuenta = cartas.length === 1 ? t('cartas.una_carta') : t('cartas.n_cartas', { n: cartas.length });
+  return n === cartas.length ? cuenta : `${cuenta} · ${n ? t('cartas.para_leer', { n }) : t('cartas.en_preparacion')}`;
+}
 
 /** "12 de mayo de 1877", or "Publicada el 18 de febrero de 1875" when the day it was written is unknown. */
 export function cuando(c: CartaDato): string {
@@ -125,16 +148,6 @@ export function anosSinCarta(p: PersonaDato): number[] {
   const con = new Set(p.cartas.flatMap((c) => c.recortes.map((r) => Number(r.numero.slice(0, 4)))));
   const [a, b] = [Math.min(...con), Math.max(...con)];
   return Array.from({ length: b - a + 1 }, (_, k) => a + k).filter((y) => !con.has(y));
-}
-
-/** The strip's cells: one per year, but a stretch of 5 or more years without letters takes a single one. */
-export function tramos(conCarta: number[]): { desde: number; hasta: number }[] {
-  const con = [...new Set(conCarta)].sort((a, b) => a - b);
-  return con.flatMap((y, k) => {
-    const n = k ? y - con[k - 1] - 1 : 0;
-    const vacios = n >= 5 ? [{ desde: y - n, hasta: y - 1 }] : Array.from({ length: n }, (_, i) => ({ desde: y - n + i, hasta: y - n + i }));
-    return [...vacios, { desde: y, hasta: y }];
-  });
 }
 
 export interface Paso { tipo: 'carta' | 'parte'; carta: Carta; parte: Parte }
@@ -163,7 +176,10 @@ const firmaIgual = (a: CartaDato, b: CartaDato) => (a.autor?.join('|') ?? '') ==
 
 /** "Cartas de W. Hugh Williams, carta 3 de 20", with the part when the paper printed it in several. */
 export function rotuloSerie({ carta: c, k }: EnSerie): string {
-  const serie = c.total > 1 ? t('cartas.serie', { persona: firma(c), n: c.n, total: c.total }) : t('cartas.serie_una', { persona: firma(c) });
+  const ano = anoAsterisco(c.autor?.join() ?? c.persona.nombre!);
+  const persona = ano ? firma(c).charAt(0).toLocaleLowerCase() + firma(c).slice(1) : firma(c);
+  const serie = c.total === 1 ? t('cartas.serie_una', { persona })
+    : ano ? t('cartas.serie_asterisco', { ano, n: c.n, total: c.total }) : t('cartas.serie', { persona, n: c.n, total: c.total });
   return c.partes.length > 1 ? t('cartas.serie_parte', { serie, n: k + 1, total: c.partes.length }) : serie;
 }
 

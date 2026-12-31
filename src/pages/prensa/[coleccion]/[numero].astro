@@ -15,6 +15,7 @@ import { contentLang, intlLocales, t } from '../../../lib/i18n';
 import { hojaDeIconos } from '../../../lib/iconos';
 import { rootUrl, url } from '../../../lib/paths';
 import { diaDe, fechaIso, fechaLarga, legibles, resumenClaves, paginasPendientes, piezas, prensaAbierta, recortesDe, textoDe, vecinos, type Articulo, type Pieza } from '../../../lib/prensa';
+import { claveDe } from '../../../lib/prensa-rotulos';
 import { cuerpoHtml, titulosHtml } from '../../../lib/prensa-html';
 import { absUrl, breadcrumbJsonLd, ldGraph, rightsText } from '../../../lib/seo';
 import { esIdiomaTts } from '../../../lib/tts-voces';
@@ -40,6 +41,7 @@ const pendientes = paginasPendientes(texto);
 const pages = pageUrls(item);
 // A clipping (an entry with its own paper) shows pieces of a page: they are called images, not pages.
 const rotulo = item.cabecera ? 'imagen' : 'pagina';
+const clave = (k: string) => claveDe(col.cabecera_por_numero, k);
 const { antes, despues } = vecinos(col.id, numero);
 const lang = (l: string) => contentLang(l);
 // A letter of «Cartas de la colonia»: its place in the series over the text, the ones before and after under it.
@@ -95,7 +97,7 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
   <header class="cover">
     <h1 id="numero-titulo"><span lang={lang(col.idiomas[0])}>{cabecera}</span>, <span class="np-fecha">{fecha}</span></h1>
     {item.cabecera && <p class="muted small"><a href={url(`${col.id}/`)}>{nombre}</a></p>}
-    {dia.nth > 1 && <p class="muted">{t('prensa.otro_del_dia', { n: dia.nth })}</p>}
+    {dia.nth > 1 && <p class="muted">{t(clave('otro_del_dia'), { n: dia.nth })}</p>}
     {isPublic(item) && <p class="muted">{resumen}</p>}
     {item.note_public && <p class="small np-nota" lang={contentLang()}>{item.note_public}</p>}
     {texto && col.texto_corregido && <p class="small muted">{t('prensa.texto_corregido')}</p>}
@@ -106,8 +108,8 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
     </p>
     {hayTts && <p class="art-acciones"><ListenButton pagina heading="numero-titulo" iconoComun /></p>}
     <p class="np-vecinos small">
-      {antes && <a href={url(`${col.id}/${antes.numero}/`)} rel="prev">← {t('prensa.numero_anterior')}</a>}
-      {despues && <a href={url(`${col.id}/${despues.numero}/`)} rel="next">{t('prensa.numero_siguiente')} →</a>}
+      {antes && <a href={url(`${col.id}/${antes.numero}/`)} rel="prev">← {t(clave('numero_anterior'))}</a>}
+      {despues && <a href={url(`${col.id}/${despues.numero}/`)} rel="next">{t(clave('numero_siguiente'))} →</a>}
     </p>
   </header>
 
@@ -132,10 +134,10 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
     <div class="np-texto">
       {!isPublic(item) ? (
         <div class="restricted"><h2>{t('item.restringido')}</h2><p>{t('prensa.restringido_ayuda')}</p></div>
-      ) : articulos.length === 0 ? <p>{t(pendientes.length || (!texto && item.pages > 0) ? 'prensa.en_curso' : 'prensa.sin_texto')}</p> : (
+      ) : articulos.length === 0 ? <p>{t(pendientes.length || (!texto && item.pages > 0) ? clave('en_curso') : clave('sin_texto'))}</p> : (
         <>
           {serie.map((s) => <p class="np-serie"><a href={s.href}>{s.rotulo}</a></p>)}
-          <h2 id="indice">{t('prensa.en_este_numero')}</h2>
+          <h2 id="indice">{t(clave('en_este_numero'))}</h2>
           <ol class="np-indice">
             {articulos.filter((p) => p.a.tipo !== 'aviso').map((p) => (
               <li class={clase(p)}><a href={`#a${p.a.n}`}>{titulosHtml(p) ? <Fragment set:html={titulosHtml(p)} /> : porTipo(p)}</a>{item.pages > 1 && <> <span class="small muted">{t(`prensa.${rotulo}`, { n: p.a.p })}</span></>}</li>
@@ -187,6 +189,7 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
   </script>
   {hayTts && <ListenBar />}
   {hayTts && <script>import '../../../scripts/tts-ui.ts';</script>}
+  {serie.length > 0 && <script>import '../../../scripts/cartas-serie.ts';</script>}
 </Base>
 
 <style is:global>
@@ -195,7 +198,7 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
      so large text goes back to one column. A browser without them gets the phone's layout, whole. */
   .np-fecha { color: var(--highlight); }
   .np-vecinos { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin: 0; }
-  .np-marco { container: np / inline-size; }
+  .np-marco { container: np / inline-size; overflow-wrap: anywhere; } /* a long word in very large text never makes the page wider */
 
   /* The way to the scan where it does not fit beside the text. */
   .np-abrir { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; margin: 0 0 1.25rem; padding: 0.4rem 1rem 0.4rem 0.4rem; border: 1px solid var(--edge); border-radius: 4px; background: var(--paper-hi); font: 600 1rem/1.3 var(--sans); }

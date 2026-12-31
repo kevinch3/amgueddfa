@@ -1,13 +1,19 @@
 ---
+import { numeros } from '../lib/catalog';
+import { coleccion as coleccionDe } from '../lib/colecciones';
 import { t } from '../lib/i18n';
+import { legible, textoDe } from '../lib/prensa';
 
 // Search in the text of the press (scripts/buscar-prensa.ts): one title's issues on its page
 // (`coleccion`), or every title's on /buscar/. Hidden until the script runs: it needs JavaScript.
 // Results link to the article inside its issue (/prensa/<coleccion>/<numero>/#a<n>).
 interface Props { coleccion?: string }
 const { coleccion } = Astro.props;
+const recortes = coleccion ? coleccionDe(coleccion)?.cabecera_por_numero : false;
+// The note on automatic text, only where some is searched.
+const hayAutomatico = !coleccion || numeros(coleccion).some((i) => textoDe(coleccion, i.numero!)?.articulos.some((a) => !legible(a)));
 ---
-<div class="vbuscar" data-pbuscar data-coleccion={coleccion} hidden data-pagefind-ignore="all">
+<div class="vbuscar" data-pbuscar data-coleccion={coleccion} data-recortes={recortes || undefined} hidden data-pagefind-ignore="all">
   <form class="vb-caja" role="search" data-vb-form>
     <label for="pb-q" class="sr-only">{t('prensa.buscar.etiqueta')}</label>
     <span class="campo-buscar">
@@ -17,5 +23,5 @@ const { coleccion } = Astro.props;
   </form>
   <p class="vb-estado small"><span data-vb-estado role="status"></span></p>
   <div class="vb-resultados" data-vb-resultados></div>
-  <p class="vb-nota muted small" data-vb-nota hidden>{t('prensa.buscar.nota')}</p>
+  {hayAutomatico && <p class="vb-nota muted small" data-vb-nota hidden>{t('prensa.buscar.nota')}</p>}
 </div>

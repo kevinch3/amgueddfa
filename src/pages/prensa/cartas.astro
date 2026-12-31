@@ -1,25 +1,20 @@
 ---
 // «Cartas de la colonia»: the letters the Welsh papers printed, person by person or year by year.
-// Everything is in the HTML (all the letters, the strip as links); scripts/cartas.ts only shortens a long
-// list and reorders it. What can be read is worked out in lib/cartas.ts; the letters stay in Recortes.
+// Everything is in the HTML; scripts/cartas.ts only shortens a long list and
+// reorders it. What can be read is worked out in lib/cartas.ts; the letters stay in Recortes.
 import Base from '../../layouts/Base.astro';
-import { anosSinCarta, cita as citaEn, cuando, diaCarta, enlaceParte, firma, leible, personas, tramos } from '../../lib/cartas';
+import { anosSinCarta, cita as citaEn, cuando, cuentaCartas, cuentaPersona, diaCarta, enlaceParte, firma, leible, nombreDe, personas } from '../../lib/cartas';
 import { contentLang, formatList, locale, t } from '../../lib/i18n';
 import { rootUrl, url } from '../../lib/paths';
+import { porDecada } from '../../lib/prensa';
+import { tramoTexto } from '../../lib/prensa-linea';
 import { absUrl, breadcrumbJsonLd, ldGraph } from '../../lib/seo';
 
 /** Letters of one person shown before «Ver las N cartas». */
 const PRIMERAS = 6;
-/** Each person's colour, on the strip and over their letters: a help, never the only sign (every sheet says its name). */
-const COLORES: Record<string, string> = { 'w-hugh-williams': 'var(--highlight)', 'john-jones': 'var(--accent)', 'gutyn-ebrill': 'var(--gold)', 't-g-prichard': 'var(--valance)', sallwg: '#6b2f5c', 'lewis-davies': '#2f6b4f', 'r-j-berwyn': '#8a5a1e', 'edward-owen': '#2f4f7a', 'lewis-humphreys': '#7a3b2e', 'hugh-hughes': '#4a5a1f' };
-const color = (id: string) => `--c:${COLORES[id] ?? '#8c7fa3'}`;
-
-const gente = personas().map((p) => ({ ...p, titulo: p.nombre ?? t('cartas.de_paso'), bio: t(`cartas.personas.${p.id}`), leibles: p.lista.filter(leible).length }));
+const gente = personas().map((p) => ({ ...p, titulo: p.nombre ? nombreDe(p.nombre) : t('cartas.de_paso'), bio: t(`cartas.personas.${p.id}`) }));
 const cartas = gente.flatMap((p) => p.lista).sort((a, b) => diaCarta(a).localeCompare(diaCarta(b)));
 const orden = new Map(cartas.map((c, k) => [c.id, k]));
-const [desde, hasta] = [cartas[0].ano, cartas[cartas.length - 1].ano];
-const tira = tramos(cartas.map((c) => c.ano)).map((r) => ({ y: r.desde === r.hasta ? `${r.desde}` : `${r.desde}–${r.hasta}`, junto: r.desde !== r.hasta, cartas: cartas.filter((c) => c.ano >= r.desde && c.ano <= r.hasta) }));
-const cuantas = (n: number) => (n === 1 ? t('cartas.una_carta') : t('cartas.n_cartas', { n }));
 const cita = citaEn(locale() === 'cy' ? 'cy' : 'es');
 const aqui = url('prensa/cartas/');
 const title = t('cartas.titulo');
@@ -40,46 +35,29 @@ const jsonLd = ldGraph(
     <header class="cover">
       <h1 class="cartel">{title}</h1>
       <p class="lead measure">{t('cartas.lema')}</p>
-      <p class="muted">{t('cartas.cuenta', { total: cartas.length, desde, hasta, n: cartas.filter(leible).length })}</p>
+      <p class="muted">{cuentaCartas(cartas)}</p>
     </header>
-
-    <nav class="ct-tira" aria-labelledby="ct-tira-t">
-      <h2 id="ct-tira-t">{t('cartas.tira_titulo')}</h2>
-      <p>{t(cartas.every(leible) ? 'cartas.tira_ayuda_todas' : 'cartas.tira_ayuda')}</p>
-      <ol class="ct-anios">
-        {tira.map(({ y, junto, cartas: suyas }) => (
-          <li class:list={[junto && 'ct-tramo']} aria-hidden={suyas.length ? undefined : 'true'}>
-            {suyas.map((c) => {
-              const nombre = `${firma(c)}, ${cuando(c)}${leible(c) ? '' : `, ${t('cartas.en_preparacion')}`}`;
-              return <a class:list={['ct-hoja', !leible(c) && 'ct-falta']} href={`#${c.id}`} style={color(c.persona.id)} title={nombre} aria-label={nombre}></a>;
-            })}
-            <span class:list={['ct-ano', !suyas.length && 'ct-nada']}>{y}</span>
-          </li>
-        ))}
-      </ol>
-      <ul class="ct-clave">
-        {gente.map((p) => <li><a href={`#${p.id}`} data-persona style={color(p.id)}><i aria-hidden="true"></i>{p.titulo}</a></li>)}
-      </ul>
-    </nav>
-
-    <div class="ct-avisos">
-      <p>{t('cartas.epoca')}</p>
-      <p>{t('cartas.moneda')}</p>
-    </div>
 
     <div class="ct-modo" role="group" aria-label={t('cartas.ordenar')}>
       <button type="button" data-ver="persona" aria-pressed="true">{t('cartas.por_persona')}</button>
       <button type="button" data-ver="ano" aria-pressed="false">{t('cartas.por_ano')}</button>
     </div>
+    <nav class="ct-ir ct-ir-persona" aria-label={t('cartas.ir_persona')}>
+      <ul>{gente.map((p) => <li><a href={`#${p.id}`}>{p.titulo}</a> <span aria-hidden="true">{p.lista.length}</span></li>)}</ul>
+    </nav>
+    <nav class="ct-ir ct-ir-ano" aria-label={t('cartas.ir_anos')}>
+      <ul>{porDecada(cartas, (c) => c.ano).map((d) => <li><a href={`#${d.lista[0].id}`}>{tramoTexto([d.desde, d.hasta])}</a> <span aria-hidden="true">{d.lista.length}</span></li>)}</ul>
+    </nav>
+    <p class="ct-f ct-aviso">{t('cartas.epoca')}</p>
 
     <ol class="ct-lista ct-por-ano" data-por-ano></ol>
     {gente.map((p) => (
-      <section class="ct-quien" id={p.id} aria-labelledby={`${p.id}-t`} style={color(p.id)}>
+      <section class="ct-quien" id={p.id} aria-labelledby={`${p.id}-t`}>
         <div>
           <h2 id={`${p.id}-t`}>{p.titulo}</h2>
           <p>{p.bio}</p>
           {p.anual && anosSinCarta(p).length > 0 && <p>{t('cartas.faltan', { anos: formatList(anosSinCarta(p).map(String)) })}</p>}
-          <p class="ct-f">{cuantas(p.lista.length)} · {p.leibles ? t('cartas.para_leer', { n: p.leibles }) : t('cartas.en_preparacion')}</p>
+          <p class="ct-f">{cuentaPersona(p.lista)}</p>
         </div>
         <div>
           <ol class="ct-lista">
@@ -114,7 +92,7 @@ const jsonLd = ldGraph(
       </figure>
     )}
 
-    <p class="ct-f ct-pie">{t('cartas.traduccion')}</p>
+    <p class="ct-f ct-pie">{t('cartas.moneda')} {t('cartas.traduccion')}</p>
     <p><a href={url('prensa/colonia-1882/')}>{t('colonia1882.titulo')}</a></p>
 
     <section class="ct-familias" aria-labelledby="ct-familias-t">
@@ -137,49 +115,33 @@ const jsonLd = ldGraph(
 
   .ct-f::first-letter { text-transform: uppercase; }
 
-  /* The strip: a cell per year (a long stretch without letters takes one, two columns wide), wide enough for a finger; on a narrow screen it runs over several rows. */
-  .ct-tira { background: var(--paper-hi); border: 1px solid var(--rule); border-top: 3px solid var(--valance); padding: 1.1rem 1rem 0.75rem; margin: 0 0 1.5rem; }
-  .ct-tira > p { margin: 0 0 1rem; max-width: var(--measure); }
-  .ct-anios { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr)); gap: 0.75rem 0.1rem; }
-  .ct-anios li { display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; margin: 0; }
-  .ct-anios .ct-tramo { grid-column: span 2; white-space: nowrap; }
-  .ct-hoja { display: grid; place-items: center; height: 2.75rem; }
-  .ct-hoja::before {
-    content: ''; width: 1.9rem; height: 2.4rem; border: 1.5px solid var(--ink);
-    background: linear-gradient(var(--c), var(--c)) 0 0 / 100% 0.65rem no-repeat, repeating-linear-gradient(var(--paper-hi) 0 4px, var(--rule) 4px 5px);
-  }
-  .ct-falta::before { border-style: dashed; background: linear-gradient(var(--c), var(--c)) 0 0 / 100% 0.65rem no-repeat, var(--paper-hi); }
-  .ct-hoja:hover::before { outline: 2px solid var(--ink); }
-  .ct-ano { border-top: 2px solid var(--ink); padding-top: 0.25rem; margin-top: 0.25rem; text-align: center; font: 0.95rem/1.3 var(--sans); }
-  .ct-nada { color: var(--ink-soft); }
-  .ct-clave { list-style: none; display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: 0.75rem 0 0; padding: 0; font: 1rem/1.3 var(--sans); }
-  .ct-clave li { margin: 0; }
-  .ct-clave a { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; }
-  .ct-clave i { flex: none; width: 0.95rem; height: 0.95rem; background: var(--c); border: 1.5px solid var(--ink); }
-
-  .ct-avisos { margin: 0 0 1.5rem; max-width: 46rem; }
-  .ct-avisos p { margin: 0; font: 1rem/1.45 var(--sans); color: var(--ink-soft); }
+  .ct-ir ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: 0 0 1rem; padding: 0; font: 1.05rem/1.3 var(--sans); }
+  .ct-ir li { margin: 0; color: var(--ink-soft); }
+  .ct-ir a { display: inline-block; padding: 0.7rem 0; }
+  .ct-aviso { margin: 0 0 1.5rem; max-width: 46rem; }
   .ct-pie { margin: 0 0 1.5rem; }
 
   /* Without the script there is nothing to switch or to unfold: every letter shows, person by person. */
-  .ct-modo, .ct-mas, .ct-por-ano { display: none; }
-  .cartas[data-modo] .ct-modo { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.25rem; }
+  .ct-modo, .ct-mas, .ct-por-ano, .ct-ir-ano { display: none; }
+  .cartas[data-modo] .ct-modo { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.75rem; }
   .ct-modo button { min-height: 3rem; padding: 0.5rem 1.25rem; font: 600 1.05rem/1.2 var(--sans); color: var(--ink); background: var(--paper-hi); border: 1px solid var(--edge); border-radius: 4px; cursor: pointer; }
   .ct-modo button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--highlight-ink); }
+  @media (forced-colors: active) { .ct-modo button[aria-pressed='true'] { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; } }
   @media screen { .ct-quien[data-corta] [data-resto] { display: none; } } /* on paper, all of them */
   .ct-quien[data-corta] .ct-mas { display: inline-flex; margin-top: 1rem; }
-  .cartas[data-modo='ano'] .ct-por-ano { display: block; }
-  .cartas[data-modo='ano'] .ct-quien { display: none; }
+  .cartas[data-modo='ano'] :is(.ct-por-ano, .ct-ir-ano) { display: block; }
+  .cartas[data-modo='ano'] :is(.ct-quien, .ct-ir-persona) { display: none; }
   .ct-quien .ct-solo-ano { display: none; }
 
-  .ct-quien { border-top: 4px solid var(--c); padding: 1.1rem 0 2rem; display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; scroll-margin-top: 1rem; }
+  .ct-quien { border-top: 4px solid var(--valance); padding: 1.1rem 0 2rem; display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; scroll-margin-top: 1rem; }
   /* Side by side while both fit at the reader's own text size; else one under the other. */
   .ct-quien > div { flex: 1 1 15rem; min-width: 0; }
   .ct-quien > div + div { flex: 4 1 26rem; }
   .ct-quien > div > p { margin: 0 0 0.6rem; }
-  .ct-lista { list-style: none; margin: 0; padding: 0; }
+  .ct-lista { list-style: none; margin: 0; padding: 0; container: ct / inline-size; }
   .ct-por-ano { border-top: 4px solid var(--ink); padding: 0.4rem 0 2rem; max-width: 46rem; }
   .ct-lista li { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: 0 1rem; padding: 0.75rem 0.5rem; margin: 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 1rem; }
+  @container ct (max-width: 16rem) { .ct-lista li { grid-template-columns: minmax(0, 1fr); } } /* very large text on a phone: the year goes over the letter */
   .ct-lista li:target { background: color-mix(in srgb, var(--gold) 22%, var(--paper-hi)); outline: 2px solid var(--gold-ink); }
   .ct-lista p { margin: 0; }
   .ct-y { font-size: 1.45rem; line-height: 1.2; font-variant-numeric: lining-nums; }
@@ -196,6 +158,5 @@ const jsonLd = ldGraph(
 
   .ct-familias { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.25rem; align-items: center; padding: 2.25rem 0 0; }
   .ct-familias p { margin: 0; max-width: var(--measure); }
-  @media (forced-colors: active) { .ct-hoja::before, .ct-clave i { forced-color-adjust: none; border-color: CanvasText; } }
-  @media print { .ct-tira, .ct-modo, .ct-familias, .ct-quien .ct-mas { display: none !important; } }
+  @media print { .ct-ir, .ct-modo, .ct-familias, .ct-quien .ct-mas { display: none !important; } }
 </style>

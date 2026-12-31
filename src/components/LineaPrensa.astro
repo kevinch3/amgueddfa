@@ -5,7 +5,9 @@
 import { numeros } from '../lib/catalog';
 import { formatDate, intlLocales, t } from '../lib/i18n';
 import { rootUrl, url } from '../lib/paths';
+import { coleccion as coleccionDe } from '../lib/colecciones';
 import { mesNombre, prensaAbierta } from '../lib/prensa';
+import { claveDe, cuantosNumeros } from '../lib/prensa-rotulos';
 import { epocasDe, linea, tira, tramoTexto, tramos } from '../lib/prensa-linea';
 
 interface Props { coleccion?: string }
@@ -16,7 +18,10 @@ const anosDe = (ids: string[]) => ids.flatMap((id) => numeros(id).map((i) => i.f
 const todos = coleccion ? null : tira(anosDe(prensaAbierta().map((c) => c.id)), hoy);
 const conNumeros = coleccion ? tramos(anosDe([coleccion])) : [];
 const l = coleccion ? linea(numeros(coleccion).map((i) => i.numero!), epocasDe(coleccion), hoy) : null;
-const cuenta = (n: number) => (n === 1 ? t('prensa.un_numero') : t('prensa.n_numeros', { n }));
+const recortes = coleccion ? coleccionDe(coleccion)?.cabecera_por_numero : false;
+const cuenta = (n: number) => cuantosNumeros(recortes, n);
+/** The labels under a chart; with many of them, more are left out when the box is narrow for the reader's text. */
+const eje = (rotulos: number) => (rotulos > 9 ? 'lp-eje lp-muchos' : 'lp-eje');
 const dia = (iso: string) => (/^\d{4}$/.test(iso) ? iso : formatDate(new Date(`${iso}T12:00:00Z`), 'long', 'UTC'));
 ---
 {todos && (
@@ -26,7 +31,7 @@ const dia = (iso: string) => (/^\d{4}$/.test(iso) ? iso : formatDate(new Date(`$
     <div class="lp-tira" style={`--n:${todos.columnas}`} role="img" aria-label={t('prensa.linea.tramos', { anos: todos.tramos.map((p) => p.anos).join(', ') })}>
       {todos.tramos.map((p) => <i style={`grid-column:${p.col}/${p.fin}`} title={p.anos}></i>)}
     </div>
-    <div class="lp-eje" style={`--n:${todos.columnas}`} aria-hidden="true">{todos.decadas.map((d) => <span style={`grid-column:${d.col}`}>{d.ano}</span>)}</div>
+    <div class={eje(todos.decadas.length)} style={`--n:${todos.columnas}`} aria-hidden="true">{todos.decadas.map((d) => <span style={`grid-column:${d.col}`}>{d.ano}</span>)}</div>
   </section>
 )}
 {l && (
@@ -43,10 +48,10 @@ const dia = (iso: string) => (/^\d{4}$/.test(iso) ? iso : formatDate(new Date(`$
         <i style={`grid-column:${b.col};height:${b.alto}%`} title={`${b.mes ? `${mesNombre(b.mes, locales)} ` : ''}${b.ano}: ${cuenta(b.n)}`}>{b.rotulo && b.n > 1 && <span>{b.n}</span>}</i>
       ))}
     </div>
-    <div class="lp-eje" style={`--n:${l.columnas}`} aria-hidden="true">{l.marcas.map((m) => <span style={`grid-column:${m.col}`}>{m.mes && m.mes > 1 ? mesNombre(m.mes, locales, true) : m.ano}</span>)}</div>
-    <p class="lp-tramos"><span>{t('prensa.linea.tenemos')}</span> {conNumeros.map((p) => <a href={url(`${coleccion}/${p[0]}/`)}>{tramoTexto(p)}</a>)}</p>
+    <div class={eje(l.marcas.length)} style={`--n:${l.columnas}`} aria-hidden="true">{l.marcas.map((m) => <span style={`grid-column:${m.col}`}>{m.mes && m.mes > 1 ? mesNombre(m.mes, locales, true) : m.ano}</span>)}</div>
+    {!recortes && <p class="lp-tramos"><span>{t('prensa.linea.tenemos')}</span> {conNumeros.map((p) => <a href={url(`${coleccion}/${p[0]}/`)}>{tramoTexto(p)}</a>)}</p>}
     <ul class="lp-leyenda">
-      <li><i class="lp-si"></i>{t(l.unidad === 'mes' ? 'prensa.linea.barra_mes' : 'prensa.linea.barra')}</li>
+      <li><i class="lp-si"></i>{t(claveDe(recortes, l.unidad === 'mes' ? 'linea.barra_mes' : 'linea.barra'))}</li>
       {l.bandas.some((b) => !b.dudoso) && <li><i class="lp-falta"></i>{t('prensa.linea.falta')}</li>}
       {l.bandas.some((b) => b.dudoso) && <li><i class="lp-dudoso"></i>{t('prensa.linea.dudoso')}</li>}
     </ul>
@@ -55,7 +60,7 @@ const dia = (iso: string) => (/^\d{4}$/.test(iso) ? iso : formatDate(new Date(`$
   </section>
 )}
 <style>
-  .lp { background: var(--paper-hi); border: 1px solid var(--rule); border-top: 3px solid var(--valance); padding: 1.1rem 1.25rem 1rem; margin: 0 0 1.75rem; }
+  .lp { background: var(--paper-hi); border: 1px solid var(--rule); border-top: 3px solid var(--valance); padding: 1.1rem 1.25rem 1rem; margin: 0 0 1.75rem; container: lp / inline-size; overflow-x: clip; }
   .lp h2 { margin: 0 0 0.25rem; font-size: 1.35rem; }
   .lp > p { margin: 0 0 0.9rem; }
   .lp-tira, .lp-pista, .lp-eje { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
@@ -87,14 +92,19 @@ const dia = (iso: string) => (/^\d{4}$/.test(iso) ? iso : formatDate(new Date(`$
   .lp > .lp-nota { margin: 0 0 0.4rem; font-size: 1rem; }
   .lp > .lp-pie { margin: 0; font-size: 1rem; }
   @media (max-width: 44rem) {
-    .lp { padding: 1rem 0.9rem; }
+    .lp { padding: 1rem min(0.9rem, 4vw); }
     /* No room above the line: the marks are read as a list, under the heading. */
     .lp-hitos { height: auto; display: flex; flex-wrap: wrap; gap: 0 1rem; margin-bottom: 0.7rem; font-size: 0.88rem; line-height: 1.5; }
     .lp-hitos li:nth-child(n) { position: static; height: auto; width: auto; padding: 0; border: 0; }
     .lp-hitos strong { display: inline; }
     .lp-pista i { margin-right: 0; }
     .lp-hitos + .lp-pista { margin-top: 1.4rem; }
-    .lp-eje span:nth-child(even) { visibility: hidden; }
   }
+  /* So that the labels never touch, measured in the reader's own text size: one in two, in four, in eight. */
+  @container lp (max-width: 21rem) { .lp-eje span:not(:nth-child(2n+1)) { visibility: hidden; } }
+  @container lp (max-width: 11rem) { .lp-eje span:not(:nth-child(4n+1)) { visibility: hidden; } }
+  @container lp (max-width: 42rem) { .lp-muchos span:not(:nth-child(2n+1)) { visibility: hidden; } }
+  @container lp (max-width: 21rem) { .lp-muchos span:not(:nth-child(4n+1)) { visibility: hidden; } }
+  @container lp (max-width: 11rem) { .lp-muchos span:not(:nth-child(8n+1)) { visibility: hidden; } }
   @media (forced-colors: active) { .lp-tira i, .lp-pista i, .lp-si { forced-color-adjust: none; background: CanvasText; } }
 </style>

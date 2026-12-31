@@ -16836,6 +16836,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "ce23ea75-e6ad-40da-895c-3040b735a795",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1916,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Y Drafod, 20/10/1916 y 03/11/1916: https://amgueddfa.org/prensa/y-drafod/1916-10-20/#a3 · https://amgueddfa.org/prensa/y-drafod/1916-11-03/#a2",
+      "lote": "8fb071f0-27de-4462-b786-6ec5773b335c",
+      "value": "En octubre de 1916 hacía cerca de tres años que no se lograba hacer un Eisteddfod en la colonia. Una comisión reunida en Gaiman resolvió intentarlo de nuevo, hacia septiembre de 1917."
+    },
+    "created_at": "2026-12-31T15:26:39.487293+00:00",
+    "reviewed_at": "2026-12-31T15:26:39.487293+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "ce691bfa-5904-4e92-ae5d-9fe11e585684",
     "type": "fact",
     "coleccion": "chubut",
@@ -17247,6 +17263,22 @@
     },
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "d5061128-93aa-4801-8b2b-b77c37487fe5",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1916,
+    "item_id": null,
+    "payload": {
+      "field": "edicion_realizada",
+      "fuente": "Y Drafod, 20/10/1916 y 03/11/1916: https://amgueddfa.org/prensa/y-drafod/1916-10-20/#a3 · https://amgueddfa.org/prensa/y-drafod/1916-11-03/#a2",
+      "lote": "8fb071f0-27de-4462-b786-6ec5773b335c",
+      "value": "no"
+    },
+    "created_at": "2026-12-31T15:26:39.487293+00:00",
+    "reviewed_at": "2026-12-31T15:26:39.487293+00:00",
     "display_name": "Kevin Roberts"
   },
   {

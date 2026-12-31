@@ -263,7 +263,8 @@ export async function approveUpload(c: Pending, opts: UploadOpts): Promise<Resul
   let made: { pages: Blob[]; thumb: Blob };
   try {
     made = await make(original, mimeOf(path, original.type));
-  } catch {
+  } catch (e) {
+    console.error('makePages', e); // the message on screen cannot say which step failed
     return { ok: false, key: 'admin.error.derivados' };
   }
 

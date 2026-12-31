@@ -25,7 +25,7 @@ const datos = (i: Imagen): [string, string][] => [['Autor', i.quien], ['Fecha', 
     </ul>
   )}
   {sinFoto.length > 0 && (
-    <details>
+    <details open={h === 3 && conFoto.length === 0}>
       <summary>{conFoto.length ? 'Otras imágenes' : 'Imágenes'} que se ven en otro sitio ({sinFoto.length})<span class="sr-only">: {nombre}</span></summary>
       <ul class="originales">
         {sinFoto.map((i) => (

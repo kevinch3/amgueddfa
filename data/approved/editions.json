@@ -685,6 +685,18 @@
   },
   {
     "coleccion": "dolavon",
+    "year": 1928,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "dolavon",
+    "year": 1936,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "dolavon",
     "year": 1982,
     "status": "held",
     "note": null
@@ -722,6 +734,30 @@
   {
     "coleccion": "gaiman",
     "year": 1982,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "juventud",
+    "year": 1924,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "juventud",
+    "year": 1936,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "juventud",
+    "year": 1937,
+    "status": "held",
+    "note": null
+  },
+  {
+    "coleccion": "juventud",
+    "year": 1941,
     "status": "held",
     "note": null
   },

@@ -1298,6 +1298,7 @@
     "un_resultado": "1 result for “[SEARCH_TERM]”",
     "buscando": "Searching for “[SEARCH_TERM]”…",
     "sin_js": "Search needs JavaScript. You can browse the archive by eisteddfod and year.",
+    "sin_js_prensa": "You can read the newspapers year by year in Press.",
     "pestanas": {
       "etiqueta": "Where to search",
       "documentos": "Documents",
@@ -1392,7 +1393,7 @@
     "titulo_seo": "Amgueddfa: digital museum of the Welsh settlement in Patagonia",
     "documentos": "Documents and papers",
     "entrar_prensa": "Read the press",
-    "n_recortes": "{n} clippings",
+    "n_recortes": "{n} cuttings",
     "barcos_titulo": "How they came: the ships",
     "barcos_lema": "The Mimosa brought the first settlers in 1865. See her in 3D, outside and inside, and follow the voyage step by step.",
     "ver_barcos": "See the ships",
@@ -1445,11 +1446,25 @@
   "prensa": {
     "titulo": "Press",
     "lema": "The newspapers of the Welsh settlement, issue by issue: the pages and the text of every article.",
+    "los_diarios": "The newspapers",
     "descripcion": {
       "y-drafod": "Newspaper of the Welsh settlement in Chubut, founded in 1891. These are the issues from 1913 to 1919 that the National Library of Wales keeps online.",
       "el-regional": "Newspaper of Gaiman, founded by Evan Thomas in 1946 and restarted by his son Donald in 1969: news of the lower Chubut valley. Digitised by the Museo Pueblo de Luis, CENPAT-CONICET and the University of Patagonia.",
       "golfo-nuevo": "Weekly of Puerto Madryn, managed by E. García Sainz, from May 1914: news of the port and the territory, telegrams and advertisements. Copies from the Biblioteca Popular Municipal D. F. Sarmiento, digitised by IPCSH-CONICET.",
       "recortes": "Articles about the eisteddfodau and the Welsh colony from various newspapers and news sites: the image or text of each cutting, with its paper and date."
+    },
+    "corta": {
+      "y-drafod": "Newspaper of the Welsh settlement in Chubut, founded in 1891. In Welsh and in Spanish.",
+      "el-regional": "Newspaper of Gaiman, with news of the lower Chubut valley.",
+      "golfo-nuevo": "Weekly of Puerto Madryn: news of the port and the territory, telegrams and advertisements.",
+      "recortes": "What other newspapers published about the Welsh settlement and the eisteddfodau."
+    },
+    "historias": {
+      "titulo": "Stories the newspapers tell",
+      "todas": "See all the stories",
+      "cartas": "The ones the Welsh-language newspapers printed, person by person, in Spanish and in Welsh. {total} letters, from {desde} to {hasta}.",
+      "colonia-1882": "A government official counted everything: the people, the houses, the animals and even the letters.",
+      "plebiscito-1902": "What we know of 30 April at the school of the 16 de Octubre settlement, and how the border with Chile was drawn."
     },
     "un_numero": "1 issue",
     "n_numeros": "{n} issues",
@@ -1499,8 +1514,7 @@
     "sin_texto": "This issue has no text yet.",
     "error": "Report an error",
     "linea": {
-      "titulo": "The years the press covers",
-      "intro": "{n} issues and cuttings, in {anos} of the {total} years since the Mimosa landed.",
+      "intro": "There are newspapers and cuttings from {desde} to {hasta}. The dark years have something to read.",
       "tramos": "Years with press: {anos}",
       "detalle": "The years we hold",
       "tenemos": "Years with issues:",
@@ -1523,12 +1537,12 @@
       "notas": {
         "y-drafod-1891": "In January 1891 a letter announced Y Drafod, Lewis Jones’s weekly.",
         "y-drafod-1894": "In 1894 it stopped coming out because people did not pay for it. By August 1896 it was out again, edited by Abraham Matthews.",
-        "y-drafod-1899": "Matthews died in April 1899 and Eluned Morgan, Lewis Jones’s youngest daughter, took his place.",
-        "plebiscito": "In 1902 the boundary with Chile in the Andes was settled by British arbitration. The commissioner, Sir Thomas Holdich, travelled through the disputed area, which included the Colonia 16 de Octubre (Cwm Hyfryd), where Welsh people from Chubut had settled. On 30 April 1902 the settlers received the commission at the school and, according to Hans Steffen, Chile's adviser, who was there, read it a statement signed by many of them. That day is remembered as “el plebiscito” (the plebiscite). We have not yet come across an account from the time that speaks of a vote; perhaps there is one and we do not know of it. The award of November 1902 left the valley on the Argentine side and does not mention the settlers' wishes. The papers in Wales followed the matter: the fear of war, E. Scott's report on the colony in the Andes and what Holdich told of the Welsh of the valley."
+        "y-drafod-1899": "Matthews died in April 1899 and Eluned Morgan, Lewis Jones’s youngest daughter, took his place."
       }
     },
     "tabla": "Issues by year and month",
     "buscar": {
+      "portada": "Search for a surname or a word in all the newspapers",
       "etiqueta": "Search the text of the press",
       "placeholder": "Search for a word in the newspapers",
       "cargando": "Loading the text…",
@@ -1555,7 +1569,6 @@
   "colonia1882": {
     "titulo": "The Welsh settlement in 1882, in numbers",
     "lema": "Seventeen years after the Mimosa, a government official counted everything: the people, the houses, the animals and even the letters.",
-    "entrar": "See the numbers",
     "gente_titulo": "They were {personas} people, in {familias} families",
     "gente_texto": "Each figure stands for about ten people. One in three had already been born in the settlement.",
     "nacidos": {
@@ -1637,7 +1650,6 @@
     "titulo": "Letters from the Welsh settlement",
     "lema": "They went to the end of the world and wrote to tell the story. The Welsh-language newspapers printed their letters; here you can read them one after another, person by person, in Spanish and in Welsh.",
     "cuenta": "{total} letters, from {desde} to {hasta}. Ready to read: {n}.",
-    "entrar": "Read the letters",
     "tira_titulo": "The letters, year by year",
     "tira_ayuda": "Each sheet is a letter, in the year it was written. Those with a dashed edge are in preparation. Tap one to go to it.",
     "tira_ayuda_todas": "Each sheet is a letter, in the year it was written. Tap one to go to it.",

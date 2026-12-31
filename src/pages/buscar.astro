@@ -53,7 +53,7 @@ const prefix = rootUrl();
         <PrensaSearch />
       </div>
     )}
-    <noscript><p class="textcard">{t('buscar.sin_js')}</p></noscript>
+    <noscript><p class="textcard">{t('buscar.sin_js')}{hayPrensa && <> <a href={url('prensa/')}>{t('buscar.sin_js_prensa')}</a></>}</p></noscript>
   </article>
   <script is:inline src={url('pagefind/pagefind-ui.js')}></script>
   <script is:inline>

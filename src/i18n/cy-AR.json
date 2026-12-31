@@ -1298,6 +1298,7 @@
     "un_resultado": "1 canlyniad ar gyfer «[SEARCH_TERM]»",
     "buscando": "Yn chwilio am «[SEARCH_TERM]»…",
     "sin_js": "Mae angen JavaScript i chwilio. Gallwch bori'r archif fesul eisteddfod a blwyddyn.",
+    "sin_js_prensa": "Mi fedrwch chi ddarllen y papurau newydd fesul blwyddyn yn Y wasg.",
     "pestanas": {
       "etiqueta": "Ble i chwilio",
       "documentos": "Dogfennau",
@@ -1445,11 +1446,25 @@
   "prensa": {
     "titulo": "Y wasg",
     "lema": "Papurau newydd y Wladfa Gymreig, rhifyn wrth rifyn: y tudalennau a thestun pob erthygl.",
+    "los_diarios": "Y papurau newydd",
     "descripcion": {
       "y-drafod": "Papur newydd y Wladfa Gymreig yn Chubut, a sefydlwyd ym 1891. Dyma rifynnau 1913 i 1919 sydd ar-lein gan Lyfrgell Genedlaethol Cymru.",
       "el-regional": "Papur newydd y Gaiman, a sefydlwyd gan Evan Thomas ym 1946 ac a ailgychwynnwyd gan ei fab Donald ym 1969: newyddion dyffryn isaf afon Camwy. Digideiddiwyd gan Museo Pueblo de Luis, CENPAT-CONICET a Phrifysgol Patagonia.",
       "golfo-nuevo": "Papur wythnosol Porth Madryn, dan reolaeth E. García Sainz, o fis Mai 1914: newyddion y porthladd a'r diriogaeth, telegramau a hysbysebion. Copïau o'r Biblioteca Popular Municipal D. F. Sarmiento, wedi'u digideiddio gan IPCSH-CONICET.",
       "recortes": "Erthyglau am yr eisteddfodau a'r Wladfa o bapurau newydd a gwefannau newyddion amrywiol: delwedd neu destun pob toriad, gyda'i bapur a'i ddyddiad."
+    },
+    "corta": {
+      "y-drafod": "Papur newydd y Wladfa Gymreig yn Chubut, a sefydlwyd ym 1891. Yn Gymraeg ac yn Sbaeneg.",
+      "el-regional": "Papur newydd y Gaiman, efo newyddion dyffryn isaf afon Camwy.",
+      "golfo-nuevo": "Papur wythnosol Porth Madryn: newyddion y porthladd a'r diriogaeth, telegramau a hysbysebion.",
+      "recortes": "Be' gyhoeddodd papurau eraill am y Wladfa a'r eisteddfodau."
+    },
+    "historias": {
+      "titulo": "Yr hanesion sydd yn y papurau",
+      "todas": "Gweld yr hanesion i gyd",
+      "cartas": "Y rhai a argraffodd y papurau Cymraeg, fesul person, yn Sbaeneg ac yn Gymraeg. {total} llythyr, o {desde} i {hasta}.",
+      "colonia-1882": "Mi gyfrodd un o swyddogion y Llywodraeth bob dim: y bobl, y tai, yr anifeiliaid a hyd yn oed y llythyrau.",
+      "plebiscito-1902": "Yr hyn a wyddom am 30 Ebrill yn ysgol gwladfa 16 de Octubre, a sut y tynnwyd y ffin â Chile."
     },
     "un_numero": "1 rhifyn",
     "n_numeros": "{n} rhifyn",
@@ -1499,8 +1514,7 @@
     "sin_texto": "Nid oes testun i'r rhifyn hwn eto.",
     "error": "Rhoi gwybod am wall",
     "linea": {
-      "titulo": "Y blynyddoedd y mae'r wasg yn eu cynnwys",
-      "intro": "{n} rhifyn a thoriad, mewn {anos} o'r {total} blynedd ers glaniad y Mimosa.",
+      "intro": "Mae 'na bapurau a thoriadau o {desde} i {hasta}. Mewn lliw tywyll, y blynyddoedd efo rhywbeth i'w ddarllen.",
       "tramos": "Blynyddoedd â phapurau: {anos}",
       "detalle": "Y blynyddoedd sydd gennym",
       "tenemos": "Blynyddoedd â rhifynnau:",
@@ -1523,12 +1537,12 @@
       "notas": {
         "y-drafod-1891": "Ym mis Ionawr 1891 cyhoeddodd llythyr fod Y Drafod ar ddod, papur wythnosol Lewis Jones.",
         "y-drafod-1894": "Ym 1894 peidiodd ag ymddangos am nad oedd pobl yn talu amdano. Erbyn Awst 1896 roedd yn ymddangos eto, ac Abraham Matthews yn olygydd.",
-        "y-drafod-1899": "Bu farw Matthews ym mis Ebrill 1899, a daeth Eluned Morgan, merch ieuengaf Lewis Jones, yn ei le.",
-        "plebiscito": "Yn 1902 penderfynwyd y ffin â Chile yn yr Andes drwy gyflafareddiad Prydeinig. Teithiodd y comisiynydd, Syr Thomas Holdich, drwy'r tir oedd dan ddadl, a oedd yn cynnwys Gwladfa 16 de Octubre (Cwm Hyfryd), lle'r oedd Cymry o'r Chubut wedi ymsefydlu. Ar 30 Ebrill 1902 croesawodd y gwladfawyr y comisiwn yn yr ysgol ac, yn ôl Hans Steffen, cynghorydd Chile, a oedd yno, darllenwyd iddo ddatganiad wedi'i lofnodi gan lawer ohonynt. Cofir y diwrnod hwnnw fel “el plebiscito” (y bleidlais). Hyd yma nid ydym wedi dod o hyd i hanes o'r cyfnod sy'n sôn am bleidleisio; efallai fod un yn bod, a ninnau heb wybod amdano. Gadawodd dyfarniad Tachwedd 1902 y cwm ar ochr yr Ariannin, ac nid yw'n sôn am ddymuniad y gwladfawyr. Dilynodd papurau Cymru'r hanes: yr ofn am ryfel, adroddiad E. Scott ar y wladfa yn yr Andes a'r hyn a ddywedodd Holdich am Gymry'r cwm."
+        "y-drafod-1899": "Bu farw Matthews ym mis Ebrill 1899, a daeth Eluned Morgan, merch ieuengaf Lewis Jones, yn ei le."
       }
     },
     "tabla": "Rhifynnau fesul blwyddyn a mis",
     "buscar": {
+      "portada": "Chwiliwch am gyfenw neu air yn y papurau i gyd",
       "etiqueta": "Chwilio yn nhestun y wasg",
       "placeholder": "Chwilio am air yn y papurau newydd",
       "cargando": "Yn llwytho'r testun…",
@@ -1555,7 +1569,6 @@
   "colonia1882": {
     "titulo": "Y Wladfa ym 1882, mewn rhifau",
     "lema": "Ddwy flynedd ar bymtheg ar ôl y Mimosa, mi gyfrodd un o swyddogion y Llywodraeth bob dim: y bobl, y tai, yr anifeiliaid a hyd yn oed y llythyrau.",
-    "entrar": "Gweld y rhifau",
     "gente_titulo": "Roedd yno {personas} o bobl, mewn {familias} o deuluoedd",
     "gente_texto": "Mae pob ffigwr yn sefyll am ryw ddeg o bobl. Roedd un o bob tri wedi'u geni yn y Wladfa yn barod.",
     "nacidos": {
@@ -1637,7 +1650,6 @@
     "titulo": "Llythyrau o'r Wladfa",
     "lema": "Aethon nhw i ben draw'r byd a sgwennu adra i ddweud yr hanes. Mi argraffodd y papurau Cymraeg eu llythyrau; yma mae modd eu darllen un ar ôl y llall, fesul person, yn Sbaeneg ac yn Gymraeg.",
     "cuenta": "{total} llythyr, o {desde} i {hasta}. I'w darllen: {n}.",
-    "entrar": "Darllen y llythyrau",
     "tira_titulo": "Y llythyrau, flwyddyn wrth flwyddyn",
     "tira_ayuda": "Llythyr ydy pob dalen, yn y flwyddyn y cafodd ei sgwennu. Mae'r rhai efo ymyl doredig yn cael eu paratoi. Pwyswch ar un i fynd ati.",
     "tira_ayuda_todas": "Llythyr ydy pob dalen, yn y flwyddyn y cafodd ei sgwennu. Pwyswch ar un i fynd ati.",

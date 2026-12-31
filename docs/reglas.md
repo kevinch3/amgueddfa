@@ -129,7 +129,7 @@ drawn goes; its lists (steps, people, press by country, what is missing) are `sr
   («Si alguien guarda…»), never through their family. Checked by hand.
 - Its share image, `public/plebiscito-1902/compartir.jpg`, is the «antes / después» pair of the page: if the lines change, it is
   taken again.
-- It is reached from the front page, Prensa and Capilla Bethel de Trevelin (`ver_tambien`), not from the main menu.
+- It is reached from the front page, the stories of Prensa and Capilla Bethel de Trevelin (`ver_tambien`), not from the main menu.
 
 ## Barcos
 
@@ -187,6 +187,20 @@ an account, and what is by eye; the view they share (camera, light, touch, rest)
   menu (docs/decisiones.md).
 - Tests: `tests-js/barcos.test.ts`, `tests-js/barcos-escena.test.ts`, `tests-js/dibujo-3d.test.ts`, `tests-js/pasajeros.test.ts` and the Barcos cases of `tests-js/build.test.ts`
   (the built page lists every group of births and deaths, leaves no blank unfilled and cites a book as plain text).
+
+## The press front page
+
+`/prensa/` has, in this order: a search in every paper, a card per paper, a few stories and the years held.
+
+- **A new paper needs its short description**, one sentence, in the 4 files of `src/i18n/` (`prensa.corta.<id>`). Who lent or
+  digitised it goes in `prensa.descripcion.<id>`, on the paper's own page. The count and the years come from the catalog.
+- **A card is one link**, and the page has one filled button, «Buscar».
+- **A new story is an entry in `src/data/historias.json`** and its sentence in the 4 languages. The page shows the first three,
+  in the order of the file. From the fourth on, «Ver todas las historias» opens `/prensa/historias/`, which does not exist before.
+  A story whose page is only in Spanish has `solo_castellano`, and the other languages say so.
+- The strip of years has no marks, notes or sources: those go on a paper's own page or on a page about the subject.
+- Code: `src/lib/historias.ts`, `src/lib/prensa-linea.ts`. Tests: `tests-js/historias.test.ts`, `tests-js/prensa-linea.test.ts`,
+  `tests-js/prensa.test.ts` and «the press front page» in `tests-js/build.test.ts`.
 
 ## Cartas de la colonia
 
@@ -290,7 +304,7 @@ an issue. Test: `tests/test_prensa_recibir.py`.
 
 Its pages live under `/prensa/` and exist only while some issue is listed (a title still
 `privado` builds nothing: no page, no menu item, no search tab):
-`/prensa/` (the titles), `/prensa/<coleccion>/` (years × months), `/prensa/<coleccion>/<year>/`
+`/prensa/` (the search, the titles, the stories, the years held), `/prensa/<coleccion>/` (years × months), `/prensa/<coleccion>/<year>/`
 (a section per month, a card per issue) and `/prensa/<coleccion>/<numero>/`, the issue: its
 page images beside the text of every article (`#a<n>`), each labelled with its state (in two
 languages: «A press article in two languages», below). The scan shows the page of the article being

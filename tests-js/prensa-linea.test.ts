@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { HITOS, TITULOS_CON_EPOCAS, epocasDe, linea, tramos, type Nota } from '../src/lib/prensa-linea';
+import { HITOS, TITULOS_CON_EPOCAS, epocasDe, linea, tira, tramoTexto, tramos, type Nota } from '../src/lib/prensa-linea';
 import { COLECCIONES } from '../src/lib/colecciones';
 import es from '../src/i18n/es-AR.json';
 
@@ -7,6 +7,15 @@ describe('press timeline', () => {
   it('joins consecutive years', () => {
     expect(tramos([1969, 1946, 1947, 1946])).toEqual([[1946, 1947], [1969, 1969]]);
     expect(tramos([])).toEqual([]);
+  });
+
+  it('the strip of the front page starts at the first year held, a column per year up to today', () => {
+    const s = tira([1859, 1858, 1862, 1858], 1905)!;
+    expect([s.desde, s.hasta, s.columnas]).toEqual([1858, 1862, 48]);
+    expect(s.tramos).toEqual([{ col: 1, fin: 3, anos: '1858–1859' }, { col: 5, fin: 6, anos: '1862' }]);
+    expect(s.decadas).toEqual([{ col: 3, ano: 1860 }, { col: 23, ano: 1880 }]); // 1900 has no room for its label
+    expect(tira([], 2026)).toBeNull();
+    expect([tramoTexto([1913, 1919]), tramoTexto([1914, 1914])]).toEqual(['1913–1919', '1914']);
   });
 
   it('a paper of many years has a bar per year over the years it came out', () => {
@@ -32,13 +41,13 @@ describe('press timeline', () => {
     expect(l.notas).toEqual([nota]);
   });
 
-  it("a mark of every line keeps its note for the front page; a paper's own mark has it under its line", () => {
+  it("a mark of every line leads to its page, with no note; a paper's own mark has its note under its line", () => {
     const nota = { id: 'p', fuentes: [{ titulo: 'T', fecha: '1902-03-07', url: 'recortes/1902-03-07/' }] };
-    const marca = [{ ano: 1902, id: 'p', url: 'p/', nota }];
-    const l = linea(['1901-01-01', '1903-01-01'], { epocas: [], hitos: [] }, 2026, marca)!;
+    const marca = { ano: 1902, id: 'p', url: 'p/' };
+    const l = linea(['1901-01-01', '1903-01-01'], { epocas: [], hitos: [] }, 2026, [marca])!;
     expect(l.notas).toEqual([]);
-    expect(l.hitos[0].url).toBe('p/'); // the mark still leads to its page
-    expect(linea(['1901-01-01', '1903-01-01'], { epocas: [], hitos: marca }, 2026, [])!.notas).toEqual([nota]);
+    expect(l.hitos[0].url).toBe('p/');
+    expect(linea(['1901-01-01', '1903-01-01'], { epocas: [], hitos: [{ ...marca, nota }] }, 2026, [])!.notas).toEqual([nota]);
   });
 
   it('only the fullest bar of a run carries its number, and one issue still shows', () => {
@@ -57,7 +66,7 @@ describe('press timeline', () => {
       // always one of the museum's own pages, given to url(); that page names its own source
       for (const f of n.fuentes) { expect(f.titulo).toBeTruthy(); expect(f.fecha).toMatch(/^\d{4}(-\d\d-\d\d)?$/); expect(f.url).toMatch(/^[a-z0-9-]+\/([\w-]+\/)?$/); }
     };
-    for (const h of HITOS) { expect(textos[h.id], h.id).toBeTruthy(); if (h.url) expect(h.url, h.id).toMatch(/^[a-z0-9-]+\/$/); if (h.nota) nota(h.nota, h.id); }
+    for (const h of HITOS) { expect(textos[h.id], h.id).toBeTruthy(); if (h.url) expect(h.url, h.id).toMatch(/^[a-z0-9-]+\/$/); expect(h.nota, h.id).toBeUndefined(); }
     for (const id of TITULOS_CON_EPOCAS) {
       expect(COLECCIONES.find((c) => c.id === id)?.grupo, id).toBe('prensa');
       const { epocas, hitos } = epocasDe(id);

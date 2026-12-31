@@ -1,0 +1,8 @@
+{
+  "_": "The stories told from the newspapers (src/lib/historias.ts), in the order they are shown. The press front page shows the first three; from the fourth on, /prensa/historias/ lists them all. `url` is one of the museum's own pages, given to url(). `titulo` and `texto` are keys of src/i18n (the four languages). `solo_castellano`: the page is in Spanish only, and the other languages say so.",
+  "historias": [
+    { "id": "cartas", "url": "prensa/cartas/", "titulo": "cartas.titulo", "texto": "prensa.historias.cartas" },
+    { "id": "colonia-1882", "url": "prensa/colonia-1882/", "titulo": "colonia1882.titulo", "texto": "prensa.historias.colonia-1882" },
+    { "id": "plebiscito-1902", "url": "plebiscito-1902/", "titulo": "plebiscito.titulo", "texto": "prensa.historias.plebiscito-1902", "solo_castellano": true }
+  ]
+}

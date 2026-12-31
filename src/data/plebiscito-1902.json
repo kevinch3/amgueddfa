@@ -166,6 +166,11 @@
           "dice": "Miedo a la guerra y a lo que le pasaría a la colonia."
         },
         {
+          "texto": "Gwalia, 25 de marzo de 1902",
+          "url": "/prensa/recortes/1902-03-25/",
+          "dice": "El informe de E. Scott sobre la colonia de los Andes."
+        },
+        {
           "texto": "Weekly Mail, 29 de marzo de 1902",
           "url": "/prensa/recortes/1902-03-29/",
           "dice": "Su corresponsal se burla: una disputa «que nadie entiende»."
@@ -175,7 +180,12 @@
           "url": "/prensa/recortes/1902-05-02/",
           "dice": "A los galeses de Cwm Hyfryd les va bien, y venden ganado en Chile."
         },
-        {"texto": "Y Cymro, 28 de agosto de 1902", "url": "/prensa/recortes/1902-08-28/", "dice": "Doscientos galeses viven en Cwm Hyfryd."}
+        {"texto": "Y Cymro, 28 de agosto de 1902", "url": "/prensa/recortes/1902-08-28/", "dice": "Doscientos galeses viven en Cwm Hyfryd."},
+        {
+          "texto": "Weekly Mail, 19 de diciembre de 1903",
+          "url": "/prensa/recortes/1903-12-19/",
+          "dice": "Lo que contó Holdich de los galeses del valle."
+        }
       ],
       "falta": ""
     },

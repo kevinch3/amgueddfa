@@ -21,7 +21,8 @@ import type { FestivalSlug, Item } from '../src/lib/types';
 import { MEDIA_BASE, collectionPrefix } from '../src/lib/paths';
 import { RETIRED_LANGS, isDeep } from '../src/lib/pagina-unica';
 import { cuando, enlaceParte, leible, personas } from '../src/lib/cartas';
-import { iguales, legibles, paginasPendientes, piezas, textoDe } from '../src/lib/prensa';
+import { enPortada, hayLista, historias } from '../src/lib/historias';
+import { iguales, legibles, paginasPendientes, piezas, prensaAbierta, textoDe } from '../src/lib/prensa';
 import { itemHref } from '../src/lib/enlace';
 import { deepPages, readDict, translateHtml } from '../scripts/paginas_unicas.mjs';
 import { FESTIVAL_IDS, coleccion, familiaDe } from '../src/lib/colecciones';
@@ -843,7 +844,7 @@ describe('static build', () => {
     expect(read('sitemap.xml')).toContain('/plebiscito-1902/</loc>');
     expect(read('sitemap.xml')).not.toContain('/en/plebiscito-1902/'); // Spanish only (#312)
     expect(read('llms.txt')).toContain('/plebiscito-1902/');
-    for (const [p, a] of [['index.html', '/plebiscito-1902'], ['prensa/index.html', '/plebiscito-1902/'], ['lugares/capilla-bethel-trevelin/index.html', '/plebiscito-1902'], ['en/index.html', '/en/plebiscito-1902']]) {
+    for (const [p, a] of [['index.html', '/plebiscito-1902'], ['lugares/capilla-bethel-trevelin/index.html', '/plebiscito-1902'], ['en/index.html', '/en/plebiscito-1902']]) {
       const pagina = readFileSync(join(DIST, p), 'utf8');
       expect(pagina.split('<main')[1], p).toContain(`href="${a}`);
       expect(pagina.split('class="site-nav"')[1].split('</nav>')[0], p).not.toContain('plebiscito');
@@ -1419,6 +1420,44 @@ describe('static build', () => {
     expect(raw('llms.txt')).toContain('## Prensa');
   });
 
+  it('the press front page: the search, the papers with one link each, a few stories, the years', () => {
+    const abiertas = prensaAbierta();
+    if (!abiertas.length) return;
+    const relatos = historias();
+    for (const l of LOCALES) {
+      const p = l === DEFAULT_LOCALE ? '' : `${l}/`;
+      const main = readFileSync(join(DIST, `${p}prensa/index.html`), 'utf8').split('<main')[1].split('</main>')[0];
+      // in this order, for whoever looks for a surname first
+      const orden = ['class="pr-buscar"', 'id="pr-diarios"', ...(relatos.length ? ['id="pr-historias"'] : []), 'id="lp-titulo"'].map((x) => main.indexOf(x));
+      expect(orden, l).not.toContain(-1);
+      expect(orden, l).toEqual([...orden].sort((a, b) => a - b));
+      const form = main.split('<form')[1].split('</form>')[0];
+      expect(form, l).toContain(`action="/${p}buscar/" method="get"`);
+      expect(form, l).toContain('type="hidden" name="en" value="prensa"');
+      expect(form, l).toContain('name="q"');
+      expect(main.match(/class="btn"/g), l).toHaveLength(1);
+      const tarjetas = main.split('id="pr-diarios"')[1].split('</ul>')[0].split('<li').slice(1);
+      expect(tarjetas, l).toHaveLength(abiertas.length);
+      tarjetas.forEach((x, k) => expect([...x.matchAll(/<a href="([^"]+)"/g)].map((m) => m[1]), l).toEqual([`/${p}prensa/${abiertas[k].id}/`]));
+      // the first stories here; all of them on their own page, which exists only when they do not fit
+      const filas = main.split('id="pr-historias"')[1]?.split('</section>')[0] ?? '';
+      for (const h of enPortada(relatos)) expect(filas, `${l} ${h.id}`).toContain(`href="/${p}${h.url}"`);
+      expect(filas.split('<li').length - 1, l).toBe(enPortada(relatos).length);
+      const lista = join(DIST, `${p}prensa/historias/index.html`);
+      expect(existsSync(lista), l).toBe(hayLista(relatos));
+      expect(filas.includes(`href="/${p}prensa/historias/"`), l).toBe(hayLista(relatos));
+      if (hayLista(relatos)) for (const h of relatos) expect(readFileSync(lista, 'utf8'), `${l} ${h.id}`).toContain(`href="/${p}${h.url}"`);
+      // a story told only in Spanish says so in the other languages
+      const avisa = l !== DEFAULT_LOCALE && enPortada(relatos).some((h) => h.solo_castellano);
+      setLocale(l);
+      try {
+        expect(filas.includes(escapeHtml(t('plebiscito.idioma'))), l).toBe(avisa);
+      } finally {
+        setLocale(DEFAULT_LOCALE);
+      }
+    }
+  });
+
   it('a press article and its translation are one, always in both languages, and both its addresses lead to it', () => {
     let pares = 0;
     for (const i of everything.filter((x) => x.numero && !x.hidden && x.visibilidad === 'publico')) {
@@ -1515,7 +1554,6 @@ describe('static build', () => {
       const page = raw(`${l}prensa/cartas/index.html`);
       expect(page.match(/data-orden="/g), l).toHaveLength(cartas.length);
       expect(page.match(/class="ct-hoja[ "]/g), l).toHaveLength(cartas.length);
-      expect(raw(`${l}prensa/index.html`)).toContain(`href="/${l}prensa/cartas/"`);
       expect(raw(`${l}prensa/recortes/index.html`)).toContain(`href="/${l}prensa/cartas/"`);
       expect(raw('sitemap.xml')).toContain(`https://amgueddfa.org/${l}prensa/cartas/<`);
     }
@@ -1539,7 +1577,7 @@ describe('static build', () => {
       const page = raw(`${l}prensa/colonia-1882/index.html`);
       expect(page, l).not.toMatch(/colonia1882\.|\{\w+\}(?=[^<]*<\/(?:h2|p)>)/);
       expect(page, l).toMatch(/href="[^"]*recortes\/1883-04-26\/(?:\?l=\w+)?#a\d"/);
-      for (const from of ['prensa/', 'prensa/cartas/']) expect(raw(`${l}${from}index.html`), l + from).toContain(`href="/${l}prensa/colonia-1882/"`);
+      expect(raw(`${l}prensa/cartas/index.html`), l).toContain(`href="/${l}prensa/colonia-1882/"`);
       expect(raw('sitemap.xml')).toContain(`https://amgueddfa.org/${l}prensa/colonia-1882/<`);
     }
     expect(raw('llms.txt')).toContain('https://amgueddfa.org/prensa/colonia-1882/');

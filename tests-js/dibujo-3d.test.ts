@@ -1,12 +1,13 @@
 /**
- * Two faults of drawing that no picture taken from the front shows, looked for in every place of Lugares and in the Mimosa:
+ * Two faults of drawing that no picture taken from the front shows, looked for in every place of Lugares and in the ships:
  * strokes that hang in the air (lineas-sueltas.ts) and faces that fight for the same plane (caras-encimadas.ts).
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import * as THREE from 'three';
 import { crearContexto } from '../src/lib/lugares/motor-escena';
 import { CARGAR } from '../src/lib/lugares/cargar';
-import { montar } from '../src/lib/barcos/mimosa';
+import { montar as montarMimosa } from '../src/lib/barcos/mimosa';
+import { montar as montarVesta } from '../src/lib/barcos/vesta';
 import { carasEncimadas, type Encimada } from './caras-encimadas';
 import { lineasSueltas, type Suelta } from './lineas-sueltas';
 
@@ -93,9 +94,9 @@ describe.each(Object.keys(CARGAR))('%s', (slug) => {
   it('has no faces fighting for one plane', () => { expect(decirCaras(carasEncimadas(mundo))).toEqual([]); });
 });
 
-describe('the Mimosa', () => {
+describe.each([['Mimosa', montarMimosa, ''], ['Vesta', montarVesta, ''], ['Vesta, cut open', montarVesta, 'abierto'], ['Vesta, under sail', montarVesta, 'velas']] as const)('the %s', (_, montar, vista) => {
   let barco: THREE.Object3D;
-  beforeAll(() => { montar(etapa(), nada); barco = escena!.children.find((o) => o.children.some((g) => g.userData.id === 'velas'))!; });
+  beforeAll(() => { const e = montar(etapa(), nada); if (vista) e.ir(vista, true); barco = escena!.children.find((o) => o.children.some((g) => g.userData.id === 'velas'))!; });
   it('has no stroke hanging in the air', () => { expect(decir(lineasSueltas(barco))).toEqual([]); });
   it('has no faces fighting for one plane', () => { expect(decirCaras(carasEncimadas(barco))).toEqual([]); });
 });

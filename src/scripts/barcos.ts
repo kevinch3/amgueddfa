@@ -8,7 +8,8 @@ const raiz = document.querySelector<HTMLElement>('[data-barco]');
 const todos = <T extends Element>(sel: string, en: ParentNode = document) => [...en.querySelectorAll<T>(sel)];
 const quieto = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.movimiento === 'reducido';
 /** The 3D models, by `modelo`: each brings three.js, so a page without one never asks for it. */
-const MODELOS: Record<string, () => Promise<typeof import('../lib/barcos/mimosa')>> = { mimosa: () => import('../lib/barcos/mimosa') };
+type Montar = typeof import('../lib/barcos/mimosa').montar;
+const MODELOS: Record<string, () => Promise<{ montar: Montar }>> = { mimosa: () => import('../lib/barcos/mimosa'), vesta: () => import('../lib/barcos/vesta') };
 
 /** Opens the folds around the target of the address, and goes to it. Browsers that do it alone find them open. */
 function abrirAncla() {
@@ -91,16 +92,17 @@ function viaje(seccion: HTMLElement) {
 }
 
 /** The 3D view. A part turns the ship and says where to read of it; the page never jumps by itself. */
-function modelo(barco: HTMLElement, cargar: () => Promise<typeof import('../lib/barcos/mimosa')>) {
+function modelo(barco: HTMLElement, cargar: () => Promise<{ montar: Montar }>) {
   const partes = todos<HTMLAnchorElement>('[data-parte]', barco), vistas = todos<HTMLButtonElement>('[data-ver]', barco), dice = barco.querySelector<HTMLElement>('[data-tocado]')!, stage = barco.querySelector<HTMLElement>('[data-escena]')!;
   cargar().then(({ montar }) => {
     const escena = montar(stage, (id) => ver(id));
     function ver(id: string) {
       const parte = partes.find((p) => p.dataset.parte === id), dentro = escena.dentro(id);
       for (const p of partes) if (p === parte) p.setAttribute('aria-current', 'true'); else p.removeAttribute('aria-current');
-      for (const b of vistas) b.setAttribute('aria-pressed', String((b.dataset.ver === 'abierto') === dentro));
+      const suya = vistas.some((b) => b.dataset.ver === id) ? id : dentro ? 'abierto' : 'barco', general = vistas.find((b) => b.dataset.ver === id)?.dataset.dice;
+      for (const b of vistas) b.setAttribute('aria-pressed', String(b.dataset.ver === suya));
       if (parte) dice.replaceChildren(`${parte.dataset.titulo}. `, Object.assign(document.createElement('a'), { href: parte.hash, textContent: 'Leer' }));
-      else dice.textContent = 'Arrastrá para girar. Tocá una parte para saber más.';
+      else dice.textContent = general ?? 'Arrastrá para girar. Tocá una parte para saber más.';
       escena.ir(id);
     }
     /** The buttons are under the view: on a low screen it may be mostly out of sight when one is touched. */
@@ -109,7 +111,7 @@ function modelo(barco: HTMLElement, cargar: () => Promise<typeof import('../lib/
       if (top < Math.max(barra, 0) - height * 0.25) stage.scrollIntoView({ block: 'start', behavior: quieto() ? 'auto' : 'smooth' });
     }
     const lienzo = stage.querySelector('canvas')!;
-    lienzo.setAttribute('role', 'img'); lienzo.setAttribute('aria-label', stage.querySelector('img')!.alt);
+    lienzo.setAttribute('role', 'img'); lienzo.setAttribute('aria-label', `${stage.querySelector('img')!.alt}${lienzo.tabIndex === 0 ? '. Con las flechas se gira; con más y menos se acerca y se aleja.' : ''}`);
     const invita = barco.querySelector<HTMLElement>('[data-invita]');
     if (invita) invita.textContent = invita.dataset.invita!; // now a part is looked at, not read
     barco.classList.add('en-3d'); ver('barco');

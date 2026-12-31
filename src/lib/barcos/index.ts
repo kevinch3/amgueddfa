@@ -42,8 +42,11 @@ export interface Barco {
   ruta?: string; tiempo?: string | null; gente?: string; resumen?: string; descripcion?: string; hay?: string; presentacion?: string[]; falta?: string[];
   /** Of a ship without a page. A page gives its sources chapter by chapter. */
   fuentes?: Referencia[];
-  /** `imagen`: what the picture of the model shows, in words. */
-  barco?: { parrafos: string[]; imagen?: string; pie: string; seguridad?: [string, string][]; fichas?: Ficha[]; fuentes: Referencia[] };
+  /**
+   * `imagen`: what the picture of the model shows, in words. `vistas`: what is said under the 3D view when she is seen from the
+   * side (`costado`, a view with its button only if it is here) or cut open (`abierto`).
+   */
+  barco?: { parrafos: string[]; imagen?: string; vistas?: { costado?: string; abierto?: string }; pie: string; seguridad?: [string, string][]; fichas?: Ficha[]; fuentes: Referencia[] };
   vida?: { fichas?: Ficha[]; falta?: Hueco };
   viaje?: Viaje; familias?: Familias; murieron?: Murieron;
 }
@@ -180,7 +183,7 @@ export function validar(d: Datos): string[] {
     if (!b.falta?.length) e.push(`${b.id}: falta el capítulo «falta»`);
     if (b.fuentes) e.push(`${b.id}: las fuentes van en su capítulo, donde se ven`);
     const { barco, vida, viaje, familias, murieron } = b;
-    if (barco) { fuentes(`${b.id}, barco`, barco.fuentes); if (!barco.pie?.trim()) e.push(`${b.id}, barco: el dibujo va con su pie`); if (Boolean(b.modelo) !== Boolean(barco.imagen?.trim())) e.push(`${b.id}, barco: la imagen del modelo va con sus palabras`); }
+    if (barco) { fuentes(`${b.id}, barco`, barco.fuentes); if (!barco.pie?.trim()) e.push(`${b.id}, barco: el dibujo va con su pie`); if (Boolean(b.modelo) !== Boolean(barco.imagen?.trim())) e.push(`${b.id}, barco: la imagen del modelo va con sus palabras`); if (barco.vistas && !b.modelo) e.push(`${b.id}, barco: habla de vistas de un modelo que no tiene`); }
     if (vida && !vida.fichas?.length && !vida.falta) e.push(`${b.id}, vida: ni texto ni qué falta`);
     if (familias) {
       if (!familias.parrafos?.length && !familias.falta) e.push(`${b.id}, familias: ni texto ni qué falta`);

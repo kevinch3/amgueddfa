@@ -3824,6 +3824,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "2fdc9325-0690-4544-9daf-57ef27bd9d4e",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1992,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Enriqueta Davies de Johnson, «Un sillón para el Bardo en la Patagonia» (1995)",
+      "lote": "542f07a9-827f-4641-bdf2-dc05b24a1163",
+      "value": "Arel Hughes de Sarda ganó el Sillón con el poema «Y Dyffryn» (El valle). Lo firmó con el seudónimo «Hen ffasion»."
+    },
+    "created_at": "2026-12-31T15:34:49.000186+00:00",
+    "reviewed_at": "2026-12-31T15:34:49.000186+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
     "id": "2ff3c722-3394-4532-80c8-fd104652da9f",
     "type": "fact",
     "coleccion": "chubut",
@@ -13606,6 +13622,21 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "a491e2f5-97d4-4910-941d-6f9c9a6cbdeb",
+    "type": "report",
+    "coleccion": "chubut",
+    "year": 1902,
+    "item_id": null,
+    "payload": {
+      "objetivo": "pagina",
+      "pagina": "/plebiscito-1902/",
+      "problema": "fuente"
+    },
+    "created_at": "2026-12-31T15:34:47.433232+00:00",
+    "reviewed_at": "2026-12-31T15:34:47.433232+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
     "id": "a4af538b-638b-4512-9b5e-6ddec157ce44",
     "type": "fact",
     "coleccion": "chubut",
@@ -17553,6 +17584,22 @@
     "created_at": "2026-11-19T22:50:50.650775+00:00",
     "reviewed_at": "2026-11-19T22:50:50.650775+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "d8b6363e-6ccd-443a-9502-a28a60267833",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1992,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "Enriqueta Davies de Johnson, «Un sillón para el Bardo en la Patagonia» (1995)",
+      "lote": "542f07a9-827f-4641-bdf2-dc05b24a1163",
+      "value": "Gimnasio del Racing Club, Trelew"
+    },
+    "created_at": "2026-12-31T15:34:49.000186+00:00",
+    "reviewed_at": "2026-12-31T15:34:49.000186+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "d8d03232-39e8-4268-b748-4c2bdad3b83d",

@@ -156,6 +156,9 @@ an account, and what is by eye; the view they share (camera, light, touch, rest)
   `anio`, `pagina`; `fuenteValida`, tested in `tests-js/barcos.test.ts`: «takes a book cited by its page as a source»). Its
   facts are told in our own words, never its sentences. A fact that rests on the book alone says so in the text («según
   Wilkinson»), or the `intro` of the chapter says once which facts are theirs, and where a published source says the same, that one is cited too: nothing tests this, it is checked by hand.
+- **Every ship has its pictures and its readings** in `src/data/barcos-archivo.json` (`validarArchivos`; `tests-js/barcos-archivo.test.ts`):
+  each picture says who made it, its date, who keeps the original, its number and the link. Only a free one (public domain or an open
+  licence, `derechos: "libre"`) shows a thumbnail, with its credit; the others give their details and the link.
 - **A birth or a death is typed once, on the person** (`nacio`, `murio` in `src/data/barcos-pasajeros.json`), with its
   sources, a date the code can read (`1865-06-09`, `1865-08`, `aprox` when it is counted from another day; a day that
   exists, 1865 to 1867: `fechaValida`) and a place that has its words in `eventos`. Both pages of the Mimosa write them from there

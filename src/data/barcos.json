@@ -2483,7 +2483,8 @@
    "hay": "El barco en 3D, el viaje paso a paso y la vida a bordo",
    "barco": {
     "parrafos": [
-     "Tenía dos palos y una chimenea. Lo hicieron en Greenock, en Escocia, en 1881."
+     "Tenía dos palos y una chimenea. Lo hicieron en Greenock, en Escocia, en 1881.",
+     "Lo botaron el 30 de abril. Era de la Star Navigation Company, de los hermanos Rathbone, de Liverpool. En 1889 lo compró otra empresa de la misma ciudad, T. & J. Harrison. Se perdió en septiembre de 1898 cerca de la isla Catalinita, en la actual República Dominicana."
     ],
     "imagen": "El Vesta, un vapor largo de dos palos, con el casco oscuro y una chimenea gris que echa humo, navegando en mar calmo",
     "vistas": {
@@ -2610,6 +2611,10 @@
      {
       "texto": "Y Celt, 27 de agosto de 1886",
       "url": "/prensa/recortes/1886-08-27/#a2"
+     },
+     {
+      "texto": "El Chubut, 28 de julio de 2026 (texto de Meirion Griffiths; traducción del Museo Pueblo de Luis)",
+      "url": "https://www.elchubut.com.ar/regionales/2026-7-28-8-53-0-vesta-el-barco-que-trajo-el-ferrocarril-al-chubut-entre-tragedias-y-rituales"
      }
     ]
    },
@@ -2805,7 +2810,7 @@
       "cuando": "18 al 21 de julio",
       "titulo": "Montevideo y Buenos Aires",
       "parrafos": [
-       "Los revisan antes de dejarlos bajar. Humphreys recorre Montevideo en coche. Después el barco ancla a 15 millas de Buenos Aires."
+       "Los revisan antes de dejarlos bajar. Humphreys recorre Montevideo en coche y visita a un viejo amigo, Edward Jones, de cerca de Dolgellau, que dirige la oficina del telégrafo. Después el barco ancla a 15 millas de Buenos Aires."
       ]
      },
      {

@@ -136,8 +136,9 @@ drawn goes; its lists (steps, people, press by country, what is missing) are `sr
 `/barcos/` tells how the Welsh crossed to Chubut: a list of ships, and a page for each one whose voyage we know
 (`/barcos/<id>/`, `naves`), always with the same six chapters (`CAPITULOS`). Every text is in `src/data/barcos.json`, and every person of the Mimosa
 in `src/data/barcos-pasajeros.json` (Spanish, like Lugares, #312);
-the ship is `src/lib/barcos/mimosa.ts`, whose header says what is measured, what follows the painting or the account,
-and what is by eye.
+the ships in 3D are `src/lib/barcos/mimosa.ts` and `vesta.ts`, whose headers say what is measured, what follows a picture or
+an account, and what is by eye; the view they share (camera, light, touch, rest) is `escena.ts`. A new one goes in `MODELOS` of
+`cruces.ts` (its parts) and of `src/scripts/barcos.ts` (its loading).
 
 - **A chapter never disappears.** What nobody knows is said in it, with what would answer it (`falta`); `validar` refuses a
   chapter without either («wants every chapter, with a text or with what is not known»). A 3D view a ship does not have is never mentioned
@@ -175,13 +176,13 @@ and what is by eye.
 - **A drawing never passes for a portrait.** A ship without known sizes is a dashed outline (`goleta` or `vapor`: any
   schooner, any steamer), and gets no 3D model that looks like one. What is a reconstruction or a guess is said beside it (`nota`): unlike a place in Lugares, nobody can go
   and look.
-- After changing the ship: `node scripts/barcos_captura.mjs <dir> barco abierto …` to look at it, and without arguments
-  to renew the pictures (`public/barcos/`). A new ship page needs its share image: `--siluetas` makes the ones without 3D.
+- After changing the ship: `node scripts/barcos_captura.mjs [--barco vesta] <dir> barco abierto …` to look at it, and
+  `--barco <id>` alone (or no arguments, for all) to renew the pictures (`public/barcos/`). A new ship page needs its share image: `--siluetas` makes the ones without 3D.
 - A script of the page never imports `src/lib/barcos/index.ts`, which carries all the data: what it needs is in `navegar.ts`
   and `pasajeros-buscar.ts`.
 - It is reached from the front page's band and from Punta Cuevas (`ver_tambien` in `lugares.json`), not from the main
   menu (docs/decisiones.md).
-- Tests: `tests-js/barcos.test.ts`, `tests-js/pasajeros.test.ts` and the Barcos cases of `tests-js/build.test.ts`
+- Tests: `tests-js/barcos.test.ts`, `tests-js/barcos-escena.test.ts`, `tests-js/dibujo-3d.test.ts`, `tests-js/pasajeros.test.ts` and the Barcos cases of `tests-js/build.test.ts`
   (the built page lists every group of births and deaths, leaves no blank unfilled and cites a book as plain text).
 
 ## Cartas de la colonia

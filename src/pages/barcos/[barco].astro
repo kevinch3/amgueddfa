@@ -78,7 +78,8 @@ const suceso = (tipo: 'nacio' | 'murio', s: Suceso) => ({ texto: contar(tipo, { 
                 </div>
                 <div class="controles solo-js" role="group" aria-label="Vista del barco">
                   <button type="button" data-ver="barco" aria-pressed="true">Ver por fuera</button>
-                  <button type="button" data-ver="abierto" aria-pressed="false">Abrir el casco</button>
+                  {barco.vistas?.costado && <button type="button" data-ver="costado" data-dice={barco.vistas.costado} aria-pressed="false">Ver de costado</button>}
+                  <button type="button" data-ver="abierto" data-dice={barco.vistas?.abierto} aria-pressed="false">Abrir el casco</button>
                   <p role="status" data-tocado>Cargando el barco en 3D…</p>
                 </div>
               </>

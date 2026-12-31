@@ -75,6 +75,8 @@ describe('validar', () => {
     expect(errores({ vida: { fichas: [ficha({ parrafos: [] })] } })).toEqual(['a, pan: se abre y no dice nada más']);
     expect(errores({ vida: { fichas: [ficha({ cita: { es: 'x', cy: '', prensa: 'x' } })] } })).toEqual(['a, pan: cita incompleta']);
     const modelo = { modelo: 'm', barco: conImagen };
+    expect(errores({ barco: { ...nave().barco!, vistas: { costado: 'De costado.' } } })).toEqual(['a, barco: habla de vistas de un modelo que no tiene']);
+    expect(errores({ ...modelo, barco: { ...conImagen, vistas: { costado: 'De costado.' } } })).toEqual([]);
     expect(errores({ ...modelo, barco: nave().barco })).toEqual(['a, barco: la imagen del modelo va con sus palabras']);
     expect(errores({ ...modelo, vida: { fichas: [ficha({ parte: 'cocina' })] } })).toEqual(['a, pan: una parte del barco va con su botón']);
     expect(errores({ vida: { fichas: [ficha({ parte: 'cocina', boton: 'Cocina' })] } })).toEqual(['a, pan: nombra una parte y el barco no tiene modelo']);
@@ -161,8 +163,9 @@ describe('cruzar', () => {
     expect(con(['Las fechas son de Susan Wilkinson.'])).toEqual([]);
   });
   it('knows the same parts as the model', async () => {
-    const { VISTAS } = await import('../src/lib/barcos/mimosa');
-    for (const p of MODELOS.mimosa) expect(Object.keys(VISTAS), p).toContain(p);
+    const vistas = { mimosa: (await import('../src/lib/barcos/mimosa')).VISTAS, vesta: (await import('../src/lib/barcos/vesta')).VISTAS };
+    expect(Object.keys(vistas).sort()).toEqual(Object.keys(MODELOS).sort());
+    for (const [m, v] of Object.entries(vistas)) for (const p of ['barco', 'abierto', ...MODELOS[m]]) expect(Object.keys(v), `${m}: ${p}`).toContain(p);
   });
 });
 
@@ -294,5 +297,59 @@ describe('construirMimosa', async () => {
     expect(mats.some((x) => x.color.getHex() !== x.userData.color)).toBe(true);
     colorear(m, 1);
     for (const x of mats) expect(x.color.getHex()).toBe(x.userData.color);
+  });
+});
+
+describe('construirVesta', async () => {
+  const THREE = await import('three');
+  const { construirVesta, M, PARTES } = await import('../src/lib/barcos/vesta');
+  const v = construirVesta(), caja = (g: import('three').Object3D) => new THREE.Box3().setFromObject(g);
+  it("keeps the register's sizes: 112.1 x 12.0 x 8.4 m", () => {
+    expect([v.eslora, v.manga, M.puntal]).toEqual([112.1, 12, 8.4]);
+    const { x, z } = caja(v.g.casco).getSize(new THREE.Vector3());
+    expect(x).toBeGreaterThan(112.1);
+    expect(x).toBeLessThan(119); // the counter hangs 4.4 m past the sternpost and the stem leans 1.3 m
+    expect(z).toBeGreaterThan(11.9);
+    expect(z).toBeLessThan(12.3); // the anchors and the sidelights stand a little proud of the plates
+  });
+  it('has a group for every part one can look at', () => {
+    expect([...PARTES].sort()).toEqual([...MODELOS.vesta].sort());
+    for (const p of PARTES) expect(v.g[p].children.length, p).toBeGreaterThan(0);
+  });
+  it('shows her inside only when she is cut open, and leaves the upper deck empty', () => {
+    expect([v.g.bodega.visible, v.g.dentro.visible, v.g.corte.visible]).toEqual([false, false, true]);
+    v.abrir(true);
+    expect([v.g.bodega.visible, v.g.dentro.visible, v.g.corte.visible]).toEqual([true, true, false]);
+    v.abrir(false);
+    const techo = caja(v.g.bodega).max.y; // the cargo stays in the hold, under the deck where the people slept
+    expect(techo).toBeLessThan(M.FB - 2.4 + 0.5);
+  });
+});
+
+describe('the smoke of a funnel', async () => {
+  const { Vector3 } = await import('three');
+  const { humo, AIRES } = await import('../src/lib/barcos/humo');
+  const { AIRE, conHumo } = await import('../src/lib/barcos/vesta');
+  const boca = new Vector3(0, 20, 0);
+  const dibujo = (aire: keyof typeof AIRES, s = 40) => { const h = humo(); h.mover(s, boca, aire, true); const { sitio, pinta } = h.malla.geometry.attributes, n = sitio.count; return { x: Array.from({ length: n }, (_, i) => sitio.getX(i)), denso: Array.from({ length: n }, (_, i) => pinta.getX(i)).reduce((a, b) => a + b, 0) }; };
+  it('is one draw: a single mesh of see-through discs', () => {
+    const { malla } = humo();
+    expect(malla.children).toEqual([]);
+    expect(malla.geometry.instanceCount).toBe(64);
+    expect(Array.isArray(malla.material)).toBe(false);
+  });
+  it('is the same picture every time for the same moment', () => expect(dibujo('viaje')).toEqual(dibujo('viaje')));
+  it('trails aft while she steams, and goes forward with a fair wind', () => {
+    const lejos = (xs: number[]) => xs.reduce((m, x) => (Math.abs(x) > Math.abs(m) ? x : m), 0);
+    expect(lejos(dibujo('viaje').x)).toBeLessThan(-40);
+    expect(lejos(dibujo('favor').x)).toBeGreaterThan(5);
+  });
+  it('is thinner with the engines stopped: at the burial and while they fetch the cap', () => {
+    expect([AIRE.borda, AIRE.botes, AIRE.velas]).toEqual(['parado', 'parado', 'favor']);
+    expect(dibujo('parado').denso).toBeLessThan(dibujo('viaje').denso * 0.6);
+  });
+  it('is not drawn in the cut hull, but for the card of the funnel', () => {
+    expect(['barco', 'costado', 'borda', 'maquinas'].map(conHumo)).toEqual([true, true, true, true]);
+    expect(['abierto', 'bodega'].map(conHumo)).toEqual([false, false]);
   });
 });

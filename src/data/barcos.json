@@ -2472,32 +2472,193 @@
    "anio": 1886,
    "tipo": "vapor",
    "largo": 112.1,
+   "ancho": 12,
    "dibujo": "vesta",
+   "modelo": "vesta",
    "ruta": "Liverpool a Golfo Nuevo",
    "tiempo": "37 días",
    "gente": "unas 465 personas",
    "resumen": "El vapor que trajo a cientos de galeses al golfo Nuevo, y con ellos el ferrocarril.",
-   "descripcion": "El vapor que llegó al golfo Nuevo en 1886 con unas 465 personas y dos locomotoras: la vida a bordo, el viaje paso a paso y los chicos que murieron.",
-   "hay": "El viaje paso a paso y la vida a bordo",
+   "descripcion": "El vapor que llegó al golfo Nuevo en 1886 con unas 465 personas y dos locomotoras: el barco en 3D, la vida a bordo, el viaje paso a paso y los chicos que murieron.",
+   "hay": "El barco en 3D, el viaje paso a paso y la vida a bordo",
    "barco": {
-    "parrafos": [],
-    "pie": "La silueta sigue el largo del Vesta y la forma de los vapores de esos años. No es un retrato.",
+    "parrafos": [
+     "Tenía dos palos y una chimenea. Lo hicieron en Greenock, en Escocia, en 1881."
+    ],
+    "imagen": "El Vesta, un vapor largo de dos palos, con el casco oscuro y una chimenea gris que echa humo, navegando en mar calmo",
+    "vistas": {
+     "costado": "De costado, como en una de las fotos, pero en viaje: con las plumas de carga bajas. La proa está a la derecha.",
+     "abierto": "El casco abierto. El piso de arriba va vacío: no sabemos dónde dormían ni dónde se cocinaba."
+    },
+    "pie": "Es una reconstrucción. Las medidas son las del registro del barco. La forma sale de dos fotos de años después.",
+    "seguridad": [
+     [
+      "Medido",
+      "El largo, el ancho y el hondo del casco, que están en el registro del barco."
+     ],
+     [
+      "De la fotografía",
+      "Los palos, la chimenea, el puente, los botes y las barandas. Son dos fotos de los Museos Nacionales de Liverpool: una de costado, en Nueva Orleans (B/HAR/13/36 y 40), y otra de proa. Lo más probable es que sean de 1889 a 1898, después del viaje, cuando el barco ya era de otra empresa: en 1886 pudo ser algo distinto."
+     ],
+     [
+      "De las cartas",
+      "Lo que pasó a bordo y lo que llevaba. Lo contaron el pastor Lewis Humphreys, que viajaba, y otros que vieron el barco antes de la partida."
+     ],
+     [
+      "A ojo",
+      "Los colores, el humo, todo el interior y el lugar exacto de cada escena. El piso de arriba va vacío: no sabemos dónde dormían, dónde se cocinaba ni si había enfermería."
+     ]
+    ],
+    "fichas": [
+     {
+      "id": "casco",
+      "parte": "casco",
+      "boton": "El casco",
+      "titulo": "El casco",
+      "resumen": "Era de hierro y lo empujaba una sola hélice.",
+      "parrafos": [
+       "El casco tenía 8,4 metros de hondo."
+      ],
+      "nota": "Cuánto se hundía en el agua lo dibujamos a ojo.",
+      "fuentes": [
+       {
+        "texto": "Clydeships",
+        "url": "http://www.clydeships.co.uk/view.php?ref=20115&vessel=VESTA"
+       },
+       {
+        "texto": "Museos Nacionales de Liverpool: el Vesta en Nueva Orleans (en inglés)",
+        "url": "https://www.liverpoolmuseums.org.uk/artifact/ss-vesta-harrison-line-3"
+       }
+      ]
+     },
+     {
+      "id": "velas",
+      "parte": "velas",
+      "boton": "Palos y velas",
+      "titulo": "Los palos y las velas",
+      "resumen": "Las velas ayudaban a la máquina.",
+      "parrafos": [
+       "El 7 de julio las izaron con un poco de viento a favor, pero las bajaron enseguida."
+      ],
+      "nota": "La carta no dice qué velas eran: las dibujamos a ojo.",
+      "fuentes": [
+       {
+        "texto": "Museos Nacionales de Liverpool: el Vesta en Nueva Orleans (en inglés)",
+        "url": "https://www.liverpoolmuseums.org.uk/artifact/ss-vesta-harrison-line-3"
+       },
+       {
+        "texto": "Y Celt, 27 de agosto de 1886",
+        "url": "https://newspapers.library.wales/view/3132777/3132785"
+       }
+      ]
+     },
+     {
+      "id": "maquinas",
+      "parte": "maquinas",
+      "boton": "Chimenea",
+      "titulo": "La chimenea y las máquinas",
+      "resumen": "La chimenea se inclinaba hacia atrás, igual que los palos.",
+      "parrafos": [
+       "No sabemos de qué color era en 1886: por eso va en gris."
+      ],
+      "nota": "Las calderas y la máquina van a ojo.",
+      "fuentes": [
+       {
+        "texto": "Museos Nacionales de Liverpool: el Vesta en Nueva Orleans (en inglés)",
+        "url": "https://www.liverpoolmuseums.org.uk/artifact/ss-vesta-harrison-line-3"
+       }
+      ]
+     },
+     {
+      "id": "botes",
+      "parte": "botes",
+      "boton": "Puente y botes",
+      "titulo": "El puente y los botes",
+      "resumen": "Con un bote fueron a buscar la gorra de un chico.",
+      "parrafos": [
+       "El 17 de julio, con niebla, se le cayó al mar. El capitán mandó al primer oficial a buscarla."
+      ],
+      "fuentes": [
+       {
+        "texto": "Museos Nacionales de Liverpool: el Vesta en Nueva Orleans (en inglés)",
+        "url": "https://www.liverpoolmuseums.org.uk/artifact/ss-vesta-harrison-line-3"
+       },
+       {
+        "texto": "Y Celt, 27 de agosto de 1886",
+        "url": "https://newspapers.library.wales/view/3132777/3132785"
+       }
+      ]
+     }
+    ],
     "fuentes": [
      {
       "texto": "Clydeships",
       "url": "http://www.clydeships.co.uk/view.php?ref=20115&vessel=VESTA"
+     },
+     {
+      "texto": "Museos Nacionales de Liverpool: el Vesta en Nueva Orleans (en inglés)",
+      "url": "https://www.liverpoolmuseums.org.uk/artifact/ss-vesta-harrison-line-3"
+     },
+     {
+      "texto": "Y Celt, 2 de julio de 1886 (en galés)",
+      "url": "https://newspapers.library.wales/view/3132673/3132674"
+     },
+     {
+      "texto": "Y Celt, 23 de julio de 1886",
+      "url": "https://newspapers.library.wales/view/3132712/3132717"
+     },
+     {
+      "texto": "Y Celt, 27 de agosto de 1886",
+      "url": "https://newspapers.library.wales/view/3132777/3132785"
      }
     ]
    },
    "vida": {
     "fichas": [
      {
+      "id": "despedida",
+      "parte": "borda",
+      "boton": "La despedida",
+      "titulo": "La despedida en el mar",
+      "resumen": "El 5 de julio, al atardecer, pararon las máquinas para despedir a un bebé de la familia Morley.",
+      "parrafos": [
+       "El pastor Lewis Humphreys hizo el servicio junto a la borda."
+      ],
+      "nota": "La carta no dice en qué parte de la borda fue: el lugar va a ojo.",
+      "fuentes": [
+       {
+        "texto": "Y Celt, 27 de agosto de 1886",
+        "url": "https://newspapers.library.wales/view/3132777/3132785"
+       }
+      ]
+     },
+     {
+      "id": "timon",
+      "parte": "timon",
+      "boton": "La cadena del timón",
+      "titulo": "La cadena del timón",
+      "resumen": "El 13 de julio la cadena le agarró los pies a una nena.",
+      "parrafos": [
+       "Se había metido donde no debía. Salió bien."
+      ],
+      "nota": "Por dónde pasaba la cadena lo dibujamos a ojo.",
+      "fuentes": [
+       {
+        "texto": "Y Celt, 27 de agosto de 1886",
+        "url": "https://newspapers.library.wales/view/3132777/3132785"
+       }
+      ]
+     },
+     {
       "id": "domingos",
+      "parte": "cubierta",
+      "boton": "Los domingos",
       "titulo": "Los domingos y un concierto",
       "resumen": "La primera semana ya hubo un concierto y escuela dominical.",
       "parrafos": [
        "El domingo 11 de julio hubo un sermón a la mañana, escuela a la tarde y otro sermón a la noche, a la luz de la luna."
       ],
+      "nota": "Las cartas no dicen en qué parte de la cubierta fue: acá va a ojo.",
       "fuentes": [
        {
         "texto": "Y Celt, 2 de julio de 1886",
@@ -2515,11 +2676,16 @@
      },
      {
       "id": "bodega",
+      "parte": "bodega",
+      "boton": "La bodega",
       "titulo": "La carga y los perros",
-      "resumen": "En la bodega iban dos locomotoras, vagones y rieles.",
+      "resumen": "En el barco iban dos locomotoras, vagones y rieles.",
       "parrafos": [
+       "Desde el 14 de julio el barco se movía mucho y la carga de proa se empezó a soltar. El 16 ya era peligroso: el capitán y otros trataron de acomodarla.",
+       "Alguien que visitó el Vesta en Newport, mientras cargaba los rieles, vio a bordo una lancha chica de vapor. Supuso que era para el río Chubut.",
        "También viajaban cuatro perros para cuidar ovejas; uno era un corgi."
       ],
+      "nota": "Las cartas no dicen en qué parte del barco iba cada cosa ni cómo eran las locomotoras: eso va a ojo. La lancha no la dibujamos.",
       "fuentes": [
        {
         "texto": "Y Celt, 2 de julio de 1886",
@@ -2528,6 +2694,10 @@
        {
         "texto": "Y Celt, 9 de julio de 1886",
         "url": "https://newspapers.library.wales/view/3132686/3132695"
+       },
+       {
+        "texto": "Y Celt, 23 de julio de 1886",
+        "url": "https://newspapers.library.wales/view/3132712/3132717"
        },
        {
         "texto": "Y Celt, 27 de agosto de 1886",
@@ -2603,7 +2773,7 @@
       "cuando": "5 de julio",
       "titulo": "Cruzan el ecuador",
       "parrafos": [
-       "Al atardecer paran las máquinas para un funeral en el mar."
+       "Lo pasan a la mañana temprano. Ese día hay un funeral en el mar."
       ]
      },
      {
@@ -2630,7 +2800,7 @@
       "cuando": "17 de julio",
       "titulo": "Niebla cerca de Montevideo",
       "parrafos": [
-       "Paran las máquinas toda la mañana. A un chico se le cae la gorra al agua, y el capitán manda un bote a buscarla."
+       "Paran las máquinas toda la mañana, porque casi no se ve."
       ]
      },
      {
@@ -2766,7 +2936,7 @@
     ]
    },
    "falta": [
-    "Una foto o un plano del barco. La foto que circula es de otro.",
+    "Una foto del Vesta en 1886, o un plano. Las que conocemos son, lo más probable, de años después.",
     "Quiénes venían, familia por familia."
    ]
   },

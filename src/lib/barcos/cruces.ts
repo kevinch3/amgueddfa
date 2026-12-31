@@ -4,7 +4,7 @@ import type { Lista } from './listas';
 import { contar, sucesos, type Pasajeros } from './pasajeros';
 
 /** The ships with a 3D model and the parts one can look at. Apart from the models, which bring three.js (tests-js/barcos.test.ts holds the two together). */
-export const MODELOS: Record<string, string[]> = { mimosa: ['velas', 'bandera', 'botes', 'entrepuente', 'cocina', 'cubierta', 'popa', 'bodega'] };
+export const MODELOS: Record<string, string[]> = { mimosa: ['velas', 'bandera', 'botes', 'entrepuente', 'cocina', 'cubierta', 'popa', 'bodega'], vesta: ['casco', 'velas', 'maquinas', 'botes', 'borda', 'timon', 'cubierta', 'bodega'] };
 
 /** The names that do not resolve; empty when all do. */
 export function cruzar(d: Datos, gente: Pasajeros, listas: Lista[], modelos = MODELOS): string[] {

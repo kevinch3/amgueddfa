@@ -183,6 +183,7 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
   <script>
     import '../../../scripts/copiar-enlace.ts';
     import '../../../scripts/prensa-numero.ts';
+    import '../../../scripts/marcas.ts';
   </script>
   {hayTts && <ListenBar />}
   {hayTts && <script>import '../../../scripts/tts-ui.ts';</script>}
@@ -235,6 +236,22 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
   .np-articulo > p, .np-articulo h3 > :only-child { max-width: var(--measure); }
   .np-articulo p[lang] { white-space: pre-line; } /* a poem's or a list's lines, where a clipping keeps them (Recortes) */
 
+  /* Opened from a search (scripts/marcas.ts): the word, and over the article while it is read, what is marked. */
+  .np-texto mark { background: #f6e7b4; color: var(--ink); border-bottom: 2px solid var(--highlight); }
+  .np-marcas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.25rem; margin: 0 0 1rem; padding: 0.35rem 0.8rem; border: 1px solid var(--edge); border-left: 4px solid var(--highlight); border-radius: 4px; background: var(--paper-hi); font: 1rem/1.4 var(--sans); }
+  .np-marcas p { margin: 0; padding: 0.35rem 0; overflow-wrap: anywhere; }
+  .np-marcas .btn-link { padding-inline: 0; font: 600 1rem/1.4 var(--sans); }
+  .np-articulo > .np-marcas { position: sticky; top: 0; z-index: 2; }
+  /* Too tall for the window (large text, a phone on its side): the text stays in its place and only the button follows. */
+  .np-articulo > .np-suelta { display: contents; }
+  .np-suelta > * { border: 1px solid var(--edge); border-left: 4px solid var(--highlight); background: var(--paper-hi); }
+  .np-suelta p { max-width: var(--measure); padding: 0.35rem 0.8rem; font: 1rem/1.4 var(--sans); }
+  .np-articulo > .np-suelta .btn-link { position: sticky; top: 0; z-index: 2; margin: 0 0 1rem; padding: 0.35rem 0.8rem; }
+  html:has(.np-marcas) { scroll-padding-top: calc(var(--marcas-alto, 0px) + 0.5rem); } /* its height, from scripts/marcas.ts */
+  html[data-contraste='alto'] .np-texto mark { background: #ffe14d; border-bottom-width: 3px; }
+  @media (prefers-contrast: more) { .np-texto mark { background: #ffe14d; border-bottom-width: 3px; } }
+  @media (forced-colors: active) { .np-texto mark { forced-color-adjust: none; background: Mark; color: MarkText; border-bottom-color: MarkText; } }
+
   /* Two languages, the translation first in the HTML. The site's language goes first; the other one, quieter, has a
      rule at its left while it stands under it, and none beside it. */
   .np-articulo { --raya: 3px; --aire: 0.8rem; --cuerpo: 0.95em; }
@@ -264,5 +281,5 @@ const jsonLd = !isPublic(item) ? null : ldGraph(
   /* Room for the scan and both columns: the whole page is as wide as they need. */
   html:has(.np-bilingue) { --wide: 76rem; }
 
-  @media print { .np-paginas, .np-abrir { display: none; } }
+  @media print { .np-paginas, .np-abrir, .np-marcas { display: none; } }
 </style>

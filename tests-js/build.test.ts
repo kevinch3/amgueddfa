@@ -19,10 +19,12 @@ import { festivalSummary, rollOfHonour, type EditionRow } from '../src/lib/festi
 import { applyTags } from '../src/lib/tags';
 import type { FestivalSlug, Item } from '../src/lib/types';
 import { MEDIA_BASE, collectionPrefix } from '../src/lib/paths';
-import { RETIRED_LANGS, isDeep } from '../src/lib/pagina-unica';
+import { RETIRED_LANGS, decodeEntities, isDeep } from '../src/lib/pagina-unica';
 import { cuando, enlaceParte, leible, personas } from '../src/lib/cartas';
 import { enPortada, hayLista, historias } from '../src/lib/historias';
 import { iguales, legibles, paginasPendientes, piezas, prensaAbierta, textoDe } from '../src/lib/prensa';
+import type { SearchYear } from '../src/lib/prensa-search';
+import { fold } from '../src/lib/video-transcript';
 import { itemHref } from '../src/lib/enlace';
 import { deepPages, readDict, translateHtml } from '../scripts/paginas_unicas.mjs';
 import { FESTIVAL_IDS, coleccion, familiaDe } from '../src/lib/colecciones';
@@ -1418,6 +1420,57 @@ describe('static build', () => {
     const sitemap = raw('sitemap.xml');
     for (const p of ['prensa/', `prensa/${col}/`, `prensa/${col}/${year}/`, `prensa/${col}/${first.numero}/`]) expect(sitemap, p).toContain(`https://amgueddfa.org/${p}<`);
     expect(raw('llms.txt')).toContain('## Prensa');
+  });
+
+  it('every text the press search finds is on its issue page, in its article, where a result marks it', () => {
+    // A result opens the article with the word marked (scripts/marcas.ts), in `h3 > [lang]` and `p[lang]`.
+    // What both languages print the same is there once, in either's capitals and punctuation.
+    const plano = (x: string) => fold(decodeEntities(x.replace(/<[^>]+>/g, ''))).replace(/[^\p{L}\p{N}]/gu, '');
+    const faltan: string[] = [];
+    const dir = join(DIST, 'prensa', 'datos', 'texto');
+    if (!existsSync(dir)) return;
+    for (const archivo of readdirSync(dir).filter((n) => n !== 'indice.json')) {
+      const { coleccion: col, numeros: lista } = JSON.parse(readFileSync(join(dir, archivo), 'utf8')) as SearchYear;
+      for (const { numero, arts } of lista) {
+        const html = readFileSync(join(DIST, 'prensa', col, numero, 'index.html'), 'utf8');
+        const piezasHtml = new Map(html.split(/(?=<article id="a\d+" class="np-articulo)/).slice(1).map((x) => [Number(x.match(/^<article id="a(\d+)"/)![1]), x.split('</article>')[0]]));
+        for (const [n, , titulo, , texto, auto, tr] of arts) {
+          if (auto) continue; // read in its page image
+          const suyo = piezasHtml.get(n) ?? '';
+          const bloques = new Set([...suyo.matchAll(/<(p|span) lang="[^"]*"[^>]*>([\s\S]*?)<\/\1>/g)].map((m) => plano(m[2])));
+          for (const x of [titulo, ...texto, ...(tr ? [tr[1], ...tr[2]] : [])]) if (plano(escapeHtml(x)) && !bloques.has(plano(escapeHtml(x)))) faltan.push(`${col}/${numero}#a${n}: ${x.slice(0, 60)}`);
+        }
+      }
+    }
+    expect(faltan).toEqual([]);
+  });
+
+  it('every issue with articles loads the script that marks the word searched', () => {
+    const lleva = new Map<string, boolean>();
+    /** A script, or one it imports, puts the notice (`np-marcas`). */
+    const marca = (ruta: string): boolean => {
+      if (!lleva.has(ruta)) {
+        lleva.set(ruta, false);
+        const js = existsSync(join(DIST, ruta)) ? readFileSync(join(DIST, ruta), 'utf8') : '';
+        lleva.set(ruta, js.includes('np-marcas') || [...js.matchAll(/(?:from|import)\s*["']\.\/([^"']+\.js)["']/g)].some((m) => marca(join('_astro', m[1]))));
+      }
+      return lleva.get(ruta)!;
+    };
+    for (const c of prensaAbierta()) {
+      for (const { numero } of numeros(c.id)) {
+        const html = readFileSync(join(DIST, 'prensa', c.id, numero!, 'index.html'), 'utf8');
+        if (!html.includes('class="np-articulo')) continue;
+        const suyos = [...html.matchAll(/<script type="module"[^>]*?src="[^"]*?(_astro\/[^"]+\.js)"/g)].map((m) => m[1]);
+        expect(suyos.some(marca) || /<script type="module">[^<]*np-marcas/.test(html), `${c.id}/${numero}`).toBe(true);
+      }
+    }
+  });
+
+  it('«Documentos» can offer the same word in the papers, in every language, once they are open', () => {
+    for (const l of LOCALES) {
+      const html = readFileSync(join(DIST, l === DEFAULT_LOCALE ? '' : l, 'buscar', 'index.html'), 'utf8');
+      expect(html.includes('data-en-diarios'), l).toBe(prensaAbierta().length > 0 && html.includes('btab-prensa'));
+    }
   });
 
   it('the press front page: the search, the papers with one link each, a few stories, the years', () => {

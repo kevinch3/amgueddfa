@@ -3,7 +3,7 @@
  * (/prensa/datos/texto/<coleccion>-<year>.json) and their index. Build time only.
  */
 import { numeros } from './catalog';
-import { anosDe, iguales, legible, piezas, prensaAbierta, sinMarcas, sinTitulo, textoDe, titular, type Articulo, type Pieza } from './prensa';
+import { anosDe, iguales, legible, piezas, prensaAbierta, sinMarcas, sinTitulo, textoDe, titular, tituloDe, type Articulo, type Pieza } from './prensa';
 import { yearKey, type SearchArticle, type SearchYear, type SearchYearEntry } from './prensa-search';
 import { isPublic } from './visibilidad';
 
@@ -14,7 +14,8 @@ export function articulo({ a, tr }: Pieza): SearchArticle {
   if (!legible(a)) return [a.n, a.p, '', a.lang, a.texto, 1];
   const texto = a.texto.map(sinMarcas);
   if (!tr) return [a.n, a.p, tituloLimpio(a), a.lang, texto];
-  const suyo = [tituloLimpio(tr), ...tr.texto.map(sinMarcas)];
+  // A name the translation gives to a piece the page calls by its kind («Aviso») is not on the page: not searched either.
+  const suyo = [tituloDe({ a, tr }, tr.lang) ? tituloLimpio(tr) : '', ...tr.texto.map(sinMarcas)];
   const parejo = suyo.length === texto.length + 1;
   const [titulo, ...resto] = [tituloLimpio(a), ...texto].map((x, i) => ((parejo || i === 0) && iguales(x, suyo[i]) ? '' : x));
   return [a.n, a.p, titulo, a.lang, resto, 0, [tr.lang, suyo[0], suyo.slice(1)]];

@@ -42,6 +42,12 @@ const prefix = rootUrl();
     <div role="tabpanel" id="bpanel-documentos" aria-labelledby="btab-documentos">
       <p class="lead">{t('buscar.ayuda')}</p>
       <div id="buscador" data-prefix={prefix} data-strings={JSON.stringify(strings)}></div>
+      {/* The same word in the papers, which Pagefind does not search. The script below puts it under the box, over the results. */}
+      {hayPrensa && (
+        <a class="bus-diarios" hidden data-en-diarios data-texto={t('buscar.en_diarios')} data-cuenta={t('prensa.buscar.pasajes')}>
+          <span><strong></strong> <span class="small muted"></span></span><span aria-hidden="true">→</span>
+        </a>
+      )}
     </div>
     <div role="tabpanel" id="bpanel-videos" aria-labelledby="btab-videos" hidden>
       <p class="lead">{t('videos.buscar.ayuda_todas')}</p>
@@ -90,7 +96,14 @@ const prefix = rootUrl();
       var own = { videos: document.querySelector('#bpanel-videos [data-vb-q]'), prensa: document.querySelector('#bpanel-prensa [data-vb-q]') };
       var docInput = function () { return el.querySelector('.pagefind-ui__search-input'); };
       var current = 'documentos';
-      function show(name, carry) {
+      // The word of the open tab, in the address: Back from a result, a reload and a shared link bring it.
+      function escribir(text) {
+        var p = new URLSearchParams();
+        if (text) p.set('q', text);
+        if (own[current]) p.set('en', current);
+        history.replaceState(history.state, '', location.pathname + (String(p) ? '?' + p : ''));
+      }
+      function show(name, carry, sinTeclado) {
         var text = carry ? ((own[current] || docInput()) || {}).value || '' : null;
         current = name;
         tabs.forEach(function (b) {
@@ -100,19 +113,50 @@ const prefix = rootUrl();
           document.getElementById('bpanel-' + b.dataset.tab).hidden = !on;
         });
         if (text === null) return;
-        var p = new URLSearchParams();
-        if (text) p.set('q', text);
-        if (own[name]) p.set('en', name);
-        history.replaceState(history.state, '', location.pathname + (String(p) ? '?' + p : ''));
+        escribir(text);
         if (own[name]) {
           own[name].value = text;
           own[name].dispatchEvent(new Event('input', { bubbles: true }));
-          own[name].focus();
+          // From the row «en los diarios» the results come into view: on a phone the box would open the keyboard over them.
+          if (sinTeclado) document.getElementById('btab-' + name).focus();
+          else own[name].focus();
         } else {
           ui.triggerSearch(text);
           if (docInput()) docInput().focus();
+          diarios(text);
         }
       }
+      // «Buscar «Pugh» también en los diarios». Whether they have it is not known here (their text is not downloaded
+      // for this): the count shows, and a word they lack hides the row, only once the press tab has read them all.
+      var fila = document.querySelector('[data-en-diarios]');
+      var prensa = document.querySelector('#bpanel-prensa [data-pbuscar]');
+      // `dicho`: the word just given to Pagefind, which its box shows a moment later.
+      function diarios(dicho) {
+        if (!fila) return;
+        var text = (dicho === undefined ? (docInput() || {}).value || '' : dicho).trim();
+        var n = prensa && prensa.dataset.q === text ? Number(prensa.dataset.n) : null;
+        fila.hidden = !/[\p{L}\p{N}]{2}/u.test(text) || n === 0;
+        fila.href = '?' + new URLSearchParams({ q: text, en: 'prensa' });
+        fila.querySelector('strong').textContent = fila.dataset.texto.replace('{q}', function () { return text; });
+        fila.querySelector('.small').textContent = n ? fila.dataset.cuenta.replace('{n}', n) : '';
+      }
+      if (fila) {
+        var cajon = el.querySelector('.pagefind-ui__drawer');
+        if (cajon) cajon.before(fila);
+        fila.addEventListener('click', function (ev) {
+          if (ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+          ev.preventDefault();
+          show('prensa', true, true);
+        });
+        prensa.addEventListener('prensa:total', function () { diarios(); });
+      }
+      function escrita() {
+        escribir(((docInput() || {}).value || '').trim());
+        diarios();
+      }
+      el.addEventListener('input', function (ev) { if (ev.target === docInput()) escrita(); });
+      // «Borrar» empties the box without an input event.
+      el.addEventListener('click', function (ev) { if (ev.target.closest('.pagefind-ui__search-clear')) setTimeout(escrita); });
       tabs.forEach(function (b, i) {
         b.addEventListener('click', function () { show(b.dataset.tab, true); });
         b.addEventListener('keydown', function (ev) {
@@ -124,7 +168,7 @@ const prefix = rootUrl();
       });
       var en = new URLSearchParams(location.search).get('en');
       if (en && own[en]) show(en, false);
-      else if (q) ui.triggerSearch(q);
+      else if (q) { ui.triggerSearch(q); diarios(q); }
     })();
   </script>
   <script>
@@ -146,6 +190,9 @@ const prefix = rootUrl();
     /* Room for Pagefind's search box (pagefind-ui.css: 64px × --pagefind-ui-scale 0.8) before it draws (#173). */
     min-height: calc(64px * 0.8);
   }
+  .bus-diarios { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3rem; margin-top: 0.75rem; padding: 0.6rem 0.9rem; border: 1px solid var(--edge); border-left: 4px solid var(--highlight); border-radius: 4px; background: var(--paper-hi); color: var(--ink); font: 1.05rem/1.35 var(--sans); overflow-wrap: anywhere; text-decoration: none; }
+  .bus-diarios[hidden] { display: none; }
+  .bus-diarios:hover strong { text-decoration: underline; }
   /* Same tabs as /contribuir/. */
   [data-buscar-tabs] { display: flex; gap: 0.25rem; border-bottom: 2px solid var(--valance-deep); margin-bottom: 1rem; flex-wrap: wrap; }
   [data-buscar-tabs][hidden] { display: none; }
@@ -155,4 +202,6 @@ const prefix = rootUrl();
   }
   [data-buscar-tabs] [role='tab'][aria-selected='true'] { background: var(--accent); border-color: var(--accent); color: var(--paper-hi); }
   [data-buscar-tabs] [role='tab']:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  /* Pagefind draws «Borrar» as a bare 11 px button. */
+  .pagefind-ui .pagefind-ui__search-clear { border: 0; padding: 0 0.75rem; min-width: 2.75rem; font: 600 1rem var(--sans); text-decoration: underline; }
 </style>

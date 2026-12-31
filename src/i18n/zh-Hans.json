@@ -1299,6 +1299,7 @@
     "buscando": "正在搜索“[SEARCH_TERM]”…",
     "sin_js": "搜索需要 JavaScript。你可以按艺术节和年份浏览档案。",
     "sin_js_prensa": "报纸可以在“报刊”栏目按年份阅读。",
+    "en_diarios": "也在报纸中搜索“{q}”",
     "pestanas": {
       "etiqueta": "搜索范围",
       "documentos": "文档",
@@ -1554,6 +1555,16 @@
       "nota": "尚未转写的各期在自动识别文本中检索：识别错误的词可能检索不到。",
       "ayuda_todas": "在报纸文字中搜索一个词。每条结果都会打开该期中的那篇文章。",
       "en_imagen": "该词在此页图像中（文字尚未转写）"
+    },
+    "marcas": {
+      "palabra": "已在本文中标出“{q}”。",
+      "en_original": "该词在原文中，不在译文中。",
+      "en_traduccion": "该词在译文中，不在原文中。",
+      "formas": "威尔士语的其他形式：{formas}。",
+      "parecido": "本文中没有与“{q}”完全相同的词。已标出搜索到的相近词：{formas}。",
+      "no_esta": "在这段文字中没有找到“{q}”。",
+      "en_imagen": "“{q}”在第{n}版的图像中，该版尚未转写。",
+      "quitar": "去除标记"
     },
     "recorte": "另见{edicion}",
     "numero_completo": "阅读{titulo}的整期",

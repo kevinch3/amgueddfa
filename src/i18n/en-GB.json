@@ -1299,6 +1299,7 @@
     "buscando": "Searching for “[SEARCH_TERM]”…",
     "sin_js": "Search needs JavaScript. You can browse the archive by eisteddfod and year.",
     "sin_js_prensa": "You can read the newspapers year by year in Press.",
+    "en_diarios": "Search for “{q}” in the newspapers too",
     "pestanas": {
       "etiqueta": "Where to search",
       "documentos": "Documents",
@@ -1554,6 +1555,16 @@
       "nota": "Issues not yet transcribed are searched in automatic text: a misread word may not turn up.",
       "ayuda_todas": "Search for a word in the text of the newspapers. Each result opens the article inside its issue.",
       "en_imagen": "the word is in the image of this page (text not transcribed yet)"
+    },
+    "marcas": {
+      "palabra": "We have marked “{q}” in this article.",
+      "en_original": "It is in the original text, not in the translation.",
+      "en_traduccion": "It is in the translation, not in the original text.",
+      "formas": "Other forms in Welsh: {formas}.",
+      "parecido": "“{q}” is not in this article exactly as you typed it. We have marked the similar words the search found: {formas}.",
+      "no_esta": "We did not find “{q}” in this text.",
+      "en_imagen": "“{q}” is in the image of page {n}, which has not been transcribed yet.",
+      "quitar": "Remove the marks"
     },
     "recorte": "Also in {edicion}",
     "numero_completo": "Read the whole issue of {titulo}",

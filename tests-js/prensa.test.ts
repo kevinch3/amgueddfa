@@ -164,6 +164,9 @@ describe('a press article in two languages', () => {
     expect(arts[0]).toEqual([1, 5, 'Llif yr afon', 'cy', ['Cododd yr afon.', ''], 0, ['es', 'La crecida del río', ['El río creció mucho.', 'ELIAS OWEN 250']]]);
     expect(arts[2][4]).toEqual(['Sirs,', 'I write from the valley.']);
     expect(arts[3]).toHaveLength(5);
+    // a name only the translation gives is searched when the page shows it: a notice goes by its kind
+    const sinNombre = (tipo: string) => articulo({ a: { ...DOS.articulos.find((x) => x.n === 1)!, titulo: '***', tipo }, tr: DOS.articulos.find((x) => x.n === 9)! } as Parameters<typeof articulo>[0]);
+    expect([sinNombre('aviso'), sinNombre('noticia')].map((x) => x[6]![1])).toEqual(['', 'La crecida del río']);
     const hallar = (q: string, idioma: string) => searchYear({ coleccion: 'y-drafod', year: 1919, numeros: [{ numero: '1919-05-23', arts }] }, q, 20, idioma).flatMap((r) => r.hits.map((h) => [h.n, h.lang, h.text]));
     expect(hallar('río creció', 'cy')).toEqual([[1, 'es', 'El río creció mucho.']]);
     expect(hallar('afon', 'es')).toEqual([[1, 'cy', 'Llif yr afon'], [1, 'cy', 'Cododd yr afon.']]);

@@ -1299,6 +1299,7 @@
     "buscando": "Buscando «[SEARCH_TERM]»…",
     "sin_js": "La búsqueda necesita JavaScript. Podés recorrer el archivo desde cada Eisteddfod y año.",
     "sin_js_prensa": "Los diarios se pueden leer año por año en Prensa.",
+    "en_diarios": "Buscar «{q}» también en los diarios",
     "pestanas": {
       "etiqueta": "Dónde buscar",
       "documentos": "Documentos",
@@ -1554,6 +1555,16 @@
       "nota": "Los números que todavía no están transcriptos se buscan en un texto automático: una palabra mal leída puede no aparecer.",
       "ayuda_todas": "Buscá una palabra en el texto de los periódicos. Cada resultado abre el artículo dentro de su número.",
       "en_imagen": "la palabra está en la imagen de esta página (texto todavía sin transcribir)"
+    },
+    "marcas": {
+      "palabra": "Marcamos «{q}» en este artículo.",
+      "en_original": "Está en el texto original, no en la traducción.",
+      "en_traduccion": "Está en la traducción, no en el texto original.",
+      "formas": "Otras formas en galés: {formas}.",
+      "parecido": "No está «{q}» tal cual en este artículo. Marcamos lo parecido que encontró la búsqueda: {formas}.",
+      "no_esta": "No encontramos «{q}» en este texto.",
+      "en_imagen": "«{q}» está en la imagen de la página {n}, que todavía no está transcripta.",
+      "quitar": "Quitar las marcas"
     },
     "recorte": "También en {edicion}",
     "numero_completo": "Leer el número completo de {titulo}",

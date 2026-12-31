@@ -1299,6 +1299,7 @@
     "buscando": "Yn chwilio am «[SEARCH_TERM]»…",
     "sin_js": "Mae angen JavaScript i chwilio. Gallwch bori'r archif fesul eisteddfod a blwyddyn.",
     "sin_js_prensa": "Mi fedrwch chi ddarllen y papurau newydd fesul blwyddyn yn Y wasg.",
+    "en_diarios": "Chwilio am «{q}» yn y papurau newydd hefyd",
     "pestanas": {
       "etiqueta": "Ble i chwilio",
       "documentos": "Dogfennau",
@@ -1554,6 +1555,16 @@
       "nota": "Chwilir y rhifynnau sydd heb eu trawsgrifio mewn testun awtomatig: efallai na fydd gair a ddarllenwyd yn anghywir yn ymddangos.",
       "ayuda_todas": "Chwiliwch am air yn nhestun y papurau newydd. Mae pob canlyniad yn agor yr erthygl o fewn ei rhifyn.",
       "en_imagen": "mae'r gair yn llun y dudalen hon (testun heb ei drawsgrifio eto)"
+    },
+    "marcas": {
+      "palabra": "'Dan ni wedi marcio «{q}» yn yr erthygl hon.",
+      "en_original": "Yn y testun gwreiddiol mae o, nid yn y cyfieithiad.",
+      "en_traduccion": "Yn y cyfieithiad mae o, nid yn y testun gwreiddiol.",
+      "formas": "Ffurfiau eraill yn Gymraeg: {formas}.",
+      "parecido": "Dydi «{q}» ddim yn yr erthygl hon yn union felly. 'Dan ni wedi marcio'r geiriau tebyg a gafwyd wrth chwilio: {formas}.",
+      "no_esta": "Chawson ni ddim hyd i «{q}» yn y testun hwn.",
+      "en_imagen": "Mae «{q}» yn llun tudalen {n}, sydd heb ei thrawsgrifio eto.",
+      "quitar": "Tynnu'r marciau"
     },
     "recorte": "Hefyd yn {edicion}",
     "numero_completo": "Darllen rhifyn cyfan {titulo}",

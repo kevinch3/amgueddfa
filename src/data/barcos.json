@@ -1769,7 +1769,7 @@
     ]
    },
    "viaje": {
-    "intro": "Son dos viajes que se unen en Buenos Aires. Hasta Río de Janeiro es el del Vandyck, en agosto y septiembre de 1875, contado por Huw. Desde Buenos Aires es el del Santa Rosa, en la Navidad de ese año, contado por otros dos pasajeros. No sabemos en qué barco habían cruzado ellos el mar.",
+    "intro": "Son dos viajes. Hasta Río de Janeiro es el del Vandyck, en agosto y septiembre de 1875, contado por Huw. Desde Buenos Aires es el del Santa Rosa, en la Navidad de ese año, contado por tres pasajeros. Uno de ellos, E. O. Jones, había cruzado el mar en el viaje siguiente del Vandyck, que salió de Liverpool en noviembre.",
     "por": [
      [
       48.8,
@@ -1887,7 +1887,8 @@
       "cuando": "25 de diciembre de 1875",
       "titulo": "Otro grupo sale de Buenos Aires",
       "parrafos": [
-       "Es Navidad, y viajan en el Santa Rosa. La fecha la contamos nosotros: uno de los pasajeros dice que llegaron el 11 de enero, después de 17 días."
+       "Es Navidad, y viajan en el Santa Rosa. La fecha la contamos nosotros: uno de los pasajeros dice que llegaron el 11 de enero, después de 17 días.",
+       "E. O. Jones se acordaba de que el Santa Rosa era viejísimo y crujía con la carga. No había lugar para acostarse: dormían «como un montón de ovejas»."
       ]
      },
      {
@@ -1934,6 +1935,10 @@
      {
       "texto": "Carta de T. G. Prichard, Y Drych, 17 de agosto de 1876",
       "url": "/prensa/recortes/1876-08-17/#a2"
+     },
+     {
+      "texto": "Recuerdos de E. O. Jones, Y Drafod, 14 de enero de 1916",
+      "url": "/prensa/y-drafod/1916-01-14/#a10"
      }
     ]
    },
@@ -1942,11 +1947,11 @@
      "En noviembre de 1875 los agentes anunciaron otro viaje del Vandyck, para el miércoles 24. Ese día un grupo salió de Liverpool con Edwin Cynric Roberts, uno de los primeros colonos. Volvía de juntar gente en Gales y en Estados Unidos, y traía máquinas para el campo y muchos libros en galés.",
      "Para ese día preparaban el viaje Hugh Jones Pughe y su familia, de Bryncrug, cerca de Towyn. Los vecinos los despidieron con canciones y una colecta. En julio de 1876 un H. J. Pughe, de Towyn, cantó en la fiesta de la colonia.",
      "También iban dos jóvenes: el hijo del señor Thomas, de la fundición donde Roberts compró las máquinas, y el hijo de otro Edwin Roberts, que era carpintero. De Wisconsin vinieron un hermano y una hermana de Edwin Cynric Roberts, que en 1877 se volvieron.",
-     "Antes del 28 de enero de 1876 Roberts ya estaba en la colonia. Puede ser que su grupo fuera el del Santa Rosa, pero ninguna carta lo dice."
+     "E. O. Jones, que venía en ese viaje, lo contó cuarenta años después. En Buenos Aires se juntaron dos grupos, el de Edwin Cynric Roberts, de 28 personas, y el de W. R. Jones, «Gwaenydd», de más o menos otras tantas. Eran 56 en el Santa Rosa, y hubo muchas quejas por el cambio de barco."
     ],
     "falta": {
-     "titulo": "Todavía no sabemos cuántos eran",
-     "texto": "Lo diría una lista de pasajeros, de Liverpool o de Buenos Aires."
+     "titulo": "Todavía no tenemos los 56 nombres",
+     "texto": "Los diría una lista de pasajeros, de Liverpool o de Buenos Aires."
     },
     "fuentes": [
      {
@@ -1976,6 +1981,10 @@
      {
       "texto": "La despedida en Wisconsin, Y Drych, 28 de octubre de 1875",
       "url": "/prensa/recortes/1875-10-28/#a2"
+     },
+     {
+      "texto": "Recuerdos de E. O. Jones, Y Drafod, 14 de enero de 1916",
+      "url": "/prensa/y-drafod/1916-01-14/#a10"
      }
     ]
    },
@@ -1992,7 +2001,7 @@
    },
    "falta": [
     "Cuándo llegó Huw al Chubut, y en qué barco.",
-    "Si el grupo de Edwin Cynric Roberts viajó al final en el Vandyck, como decía el anuncio.",
+    "Qué día salió de Liverpool el segundo viaje: los avisos decían 24 de noviembre, y E. O. Jones recordaba el 19.",
     "Las medidas de los dos vapores, y una foto o un dibujo."
    ]
   },

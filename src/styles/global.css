@@ -1043,6 +1043,19 @@ body { padding-bottom: var(--tts-alto, 0px); }
 .cover .art-acciones { margin-bottom: 0.75rem; }
 .tts-abrir[aria-current="true"] { color: var(--highlight); }
 
+/* "Volver arriba" on a long page (scripts/volver-arriba.ts): quiet, over the text only while the reader goes up.
+   It stands above the read-aloud bar. */
+.volver-arriba {
+  position: fixed; z-index: 14; right: max(0.75rem, env(safe-area-inset-right)); bottom: calc(0.75rem + var(--tts-alto, 0px) + env(safe-area-inset-bottom));
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0; cursor: pointer;
+  border: 1px solid var(--edge); border-radius: 50%; background: var(--paper-hi); color: var(--ink-soft);
+  transition: opacity 0.18s, visibility 0.18s;
+}
+.volver-arriba:hover { color: var(--ink); background: var(--shade); }
+.volver-arriba[data-oculto] { opacity: 0; visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .volver-arriba { transition: none; } }
+@media print { .volver-arriba { display: none; } }
+
 /* "Copiar enlace" beside an article or a section heading (lib/copiar-enlace.ts) */
 .copiar-enlace { display: inline-flex; align-items: center; gap: 0.3rem; font-family: var(--sans); overflow-wrap: anywhere; text-align: start; }
 .copiar-enlace[hidden] { display: none !important; }

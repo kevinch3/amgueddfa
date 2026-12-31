@@ -14,24 +14,22 @@
  * The starboard shell and half deck are groups of their own (`estribor`), taken away to look inside.
  */
 import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { dibujarColonia } from './bandera-colonia';
+import { montarBarco, type Escena, type Vistas } from './escena';
 import { fundir } from '../lugares/fundir';
 import { aves } from '../lugares/aves';
 import { mar } from '../lugares/mar';
-import { ALTA_MAR, mecer } from '../lugares/olas';
-import { haciaElSol, type Sol } from '../lugares/sol';
+import { ALTA_MAR } from '../lugares/olas';
+import type { Sol } from '../lugares/sol';
 
 type V3 = THREE.Vector3;
 type Curva = (a: number, b: number) => V3;
-/** `dentro`: whether a view opens the hull. */
-export interface Escena { ir: (vista: string, ya?: boolean) => void; acercar: (factor: number) => void; dentro: (vista: string) => boolean }
 
 const T = THREE, INK = 0x22282b, V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const GRUPOS = ['velas', 'bandera', 'cubierta', 'cocina', 'entrepuente', 'bodega', 'popa', 'botes', 'casco'] as const;
 
 /** Where the camera looks (target) and stands, per part. */
-export const VISTAS: Record<string, [number[], number[]]> = {
+export const VISTAS: Vistas = {
   barco: [[4.5, 13.5, 0], [44, 13, 88]], velas: [[0, 19, 0], [46, 26, 50]], bandera: [[-3, 33, 0], [10, 33, 25]], cubierta: [[-3.5, 2.4, 0], [-1, 12.5, 25]], cocina: [[6.6, 2.7, 0.4], [3.6, 5.2, 14]], botes: [[-6, 3, 2], [-1, 9, 21]], popa: [[-16, 2.2, 0], [-28, 9.5, 19]],
   abierto: [[0.8, 4.6, -1], [2, 9, 60]], entrepuente: [[-3.4, 0.5, -1.4], [-1.2, 2.6, 16.5]], bodega: [[-4, -1.5, -1], [-1.5, 0, 16.5]],
 };
@@ -201,53 +199,18 @@ export function construirMimosa({ velas, interior, palida = false }: { velas: 'i
   return { ship, G, estribor, boteEstribor, banderas, eslora: L, manga: 2 * B };
 }
 
-/** Builds the ship in `stage` and lets it be turned; `tocar` is told which part was touched. */
-export function montar(stage: HTMLElement, tocar: (id: string) => void): Escena {
-  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const ren = new T.WebGLRenderer({ antialias: true }); ren.setPixelRatio(Math.min(devicePixelRatio, 2)); stage.prepend(ren.domElement);
-  const CIELO = new T.Color(0xe9eee9), PAPEL = new T.Color(0xf3efe6);
-  const scene = new T.Scene(); scene.background = CIELO;
-  const cam = new T.PerspectiveCamera(30, 1, 0.5, 900), ctl = new OrbitControls(cam, ren.domElement);
-  Object.assign(ctl, { enableDamping: true, minDistance: 6, maxDistance: 170, maxPolarAngle: 1.72, enablePan: false, enableZoom: false }); // the wheel and a vertical swipe belong to the page; buttons bring it closer
-  ren.domElement.style.touchAction = 'pan-y';
-  scene.add(new T.AmbientLight(0xffffff, 1.95)); const sol = new T.DirectionalLight(0xfff4e0, 1.55); sol.position.set(...haciaElSol(SOL_MIMOSA, 90 - RUMBO)).multiplyScalar(70); scene.add(sol);
-  const { ship, G, estribor, boteEstribor, banderas, eslora: L, manga } = construirMimosa({ velas: 'izadas', interior: true }), B = manga / 2; scene.add(ship);
-
-  /* ---- sea ---- */
-  // the ship stands still and the water runs by: about five knots, slowed as the swell is
-  const agua = mar({ olas: ALTA_MAR, cielo: 0xe9eee9, avance: 2.6, casco: { eslora: L, manga: 2 * B } }); scene.add(agua.grupo);
-  const pajaros = aves({ zona: 'altamar', centro: [0, 9, 0], radio: 150 }); scene.add(pajaros.grupo);
-
-  /* ---- camera, opening, touch ---- */
+/** Her view: the ship under way with her sails set, the open sea and its birds. */
+export const montar = (stage: HTMLElement, tocar: (id: string) => void): Escena => montarBarco(stage, tocar, () => {
+  const { ship, G, estribor, boteEstribor, banderas, eslora, manga } = construirMimosa({ velas: 'izadas', interior: true });
   for (const g of [...Object.values(G), estribor, boteEstribor]) fundir(g, { vivos: banderas.map((b) => b.o) }); // hundreds of shapes, a few dozen draws
-  let abierto = false, vuelo: { t0: number; a0: V3; b0: V3; a: V3; b: V3 } | null = null;
-  const abrir = (v: boolean) => { abierto = v; estribor.visible = boteEstribor.visible = agua.grupo.visible = pajaros.grupo.visible = !v; scene.background = v ? PAPEL : CIELO; };
-  function ir(vista: string, ya = false) {
-    const [t, p] = VISTAS[vista] ?? VISTAS.barco, a = V(t[0], t[1], t[2]), b = V(p[0], p[1], p[2]).sub(a).multiplyScalar(Math.max(1, 1.45 / cam.aspect)).add(a);
-    abrir(ADENTRO.has(vista));
-    if (ya || quieto) { ctl.target.copy(a); cam.position.copy(b); vuelo = null; } else vuelo = { t0: performance.now(), a0: ctl.target.clone(), b0: cam.position.clone(), a, b };
-  }
-  const rayo = new T.Raycaster(), pt = new T.Vector2(); let desde: [number, number] | null = null;
-  const tocado = (e: PointerEvent): string | undefined => {
-    const r = ren.domElement.getBoundingClientRect(); pt.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2); rayo.setFromCamera(pt, cam);
-    const visibles = ship.children.filter((g) => g.visible), h = rayo.intersectObjects(visibles, true).find((x) => (x.object as THREE.Mesh).isMesh);
-    for (let o: THREE.Object3D | null = h?.object ?? null; o; o = o.parent) if (o.userData.id) return o.userData.id === 'casco' ? undefined : o.userData.id;
+  const pajaros = aves({ zona: 'altamar', centro: [0, 9, 0], radio: 150 }), calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return {
+    ship, eslora, manga, vistas: VISTAS, adentro: ADENTRO, encuadre: () => 1.45, camara: { cerca: 0.5, lejos: 900, min: 6, max: 170, polo: 1.72 }, sol: { sol: SOL_MIMOSA, lejos: 70, rumbo: RUMBO },
+    // the ship stands still and the water runs by: about five knots, slowed as the swell is
+    olas: ALTA_MAR, agua: mar({ olas: ALTA_MAR, cielo: 0xe9eee9, avance: 2.6, casco: { eslora, manga } }), inclina: INCLINA, aparte: [pajaros.grupo],
+    abrir: (abierto) => { estribor.visible = boteEstribor.visible = pajaros.grupo.visible = !abierto; },
+    parte: (id) => (id === 'casco' ? undefined : id),
+    vive: () => true, mover: ({ s, quieto }) => { if (!quieto) { for (const b of banderas) b.ondear(s); pajaros.mover(s); } },
+    quieto: () => calma, desliza: () => true,
   };
-  ren.domElement.addEventListener('pointerdown', (e) => { desde = [e.clientX, e.clientY]; vuelo = null; });
-  ren.domElement.addEventListener('pointerup', (e) => { if (!desde || Math.hypot(e.clientX - desde[0], e.clientY - desde[1]) > 6) return; const id = tocado(e); if (id) tocar(id); });
-  ren.domElement.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && !e.buttons) stage.classList.toggle('sobre', Boolean(tocado(e))); });
-  const medir = () => { const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; ren.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
-  new ResizeObserver(medir).observe(stage); medir(); ir('barco', true);
-  let cerca = true; new IntersectionObserver(([x]) => { cerca = x.isIntersecting; }).observe(stage); // off screen it rests
-  ren.setAnimationLoop((t) => {
-    if (!cerca) return;
-    if (vuelo) { const k = Math.min(1, (t - vuelo.t0) / 1100), e = k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2; ctl.target.lerpVectors(vuelo.a0, vuelo.a, e); cam.position.lerpVectors(vuelo.b0, vuelo.b, e); if (k >= 1) vuelo = null; }
-    // it rides the swell it is drawn on; cut open, or for who asked for less motion, it stands still
-    const s = quieto ? 0 : t / 1000, m = abierto || quieto ? null : mecer(ALTA_MAR, L, 2 * B, s);
-    ship.position.y = m?.alza ?? 0; ship.rotation.set((m?.balanceo ?? 0) + INCLINA * Number(!abierto), 0, m?.cabeceo ?? 0); agua.mover(s);
-    if (!quieto) { for (const b of banderas) b.ondear(s); pajaros.mover(s); }
-    ctl.update(); ren.render(scene, cam);
-  });
-  const acercar = (f: number) => { const a = ctl.target.clone(), d = cam.position.clone().sub(a), l = T.MathUtils.clamp(d.length() * f, ctl.minDistance, ctl.maxDistance); vuelo = { t0: performance.now() - (quieto ? 1100 : 600), a0: a, b0: cam.position.clone(), a, b: a.clone().add(d.setLength(l)) }; };
-  return { ir, acercar, dentro: (v) => ADENTRO.has(v) };
-}
+});

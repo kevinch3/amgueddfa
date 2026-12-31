@@ -501,6 +501,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "05c51a28-43be-4ebd-ae2c-84baaa062e57",
+    "type": "fact",
+    "coleccion": "dolavon",
+    "year": 1936,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "a236a627-093d-4887-978e-d800a6349a9e",
+      "value": "Nombre: según el programa, «Gwyl Lenyddol a Cherddorol Dolavon»."
+    },
+    "created_at": "2026-12-31T18:55:36.83032+00:00",
+    "reviewed_at": "2026-12-31T18:55:36.83032+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
     "id": "05c5a246-b2ab-436c-969b-8f26b61ce2d4",
     "type": "fact",
     "coleccion": "trevelin",
@@ -881,6 +897,22 @@
     "created_at": "2026-12-04T15:57:15.900639+00:00",
     "reviewed_at": "2026-12-04T15:57:15.900639+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "0af19aee-5d39-475c-9147-1a344a081dbb",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1937,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "279ed665-98ea-4105-a216-d2837ed59969",
+      "value": "Presidieron: según el programa, E. F. Hunt, John Howell Jones y Parch. Samuel Morgan."
+    },
+    "created_at": "2026-12-31T18:55:35.166624+00:00",
+    "reviewed_at": "2026-12-31T18:55:35.166624+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "0af32e4f-9b15-4eaa-ba0f-0e19f440e27a",
@@ -1405,6 +1437,22 @@
     "created_at": "2026-12-23T23:09:18.708623+00:00",
     "reviewed_at": "2026-12-23T23:09:18.708623+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "1171814f-8df4-4019-b357-49039ca8a631",
+    "type": "fact",
+    "coleccion": "dolavon",
+    "year": 1936,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "a236a627-093d-4887-978e-d800a6349a9e",
+      "value": "1936-12-12"
+    },
+    "created_at": "2026-12-31T18:55:36.83032+00:00",
+    "reviewed_at": "2026-12-31T18:55:36.83032+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "1189a1ca-d75d-4e31-bf6d-48dd47d5e805",
@@ -2867,6 +2915,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "22c2cd9d-b17a-4eba-bb28-87a5637d8bef",
+    "type": "fact",
+    "coleccion": "dolavon",
+    "year": 1936,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "a236a627-093d-4887-978e-d800a6349a9e",
+      "value": "Jurados: según el programa, música, William Williams (Prysor) e Iorwerth Williams; órgano, Nanws Mai Evans; recitación, E. T. Edmunds, B. Sc. y Abel Richards; escritura, Morris Ap Hughes; traducción, E. F. Hunt (Trelew); poesía, Deiniol; línea perdida, W. M. Evans; ensayos, Parch Tudur Evans y John Owen Evans."
+    },
+    "created_at": "2026-12-31T18:55:36.83032+00:00",
+    "reviewed_at": "2026-12-31T18:55:36.83032+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
     "id": "22d8c1ff-d1f1-4267-b5a8-4060cb0272fc",
     "type": "fact",
     "coleccion": "chubut",
@@ -3425,6 +3489,22 @@
     "created_at": "2026-11-15T09:43:03.446029+00:00",
     "reviewed_at": "2026-11-15T09:43:03.446029+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "29858158-8234-4000-b833-10961743919e",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1937,
+    "item_id": null,
+    "payload": {
+      "field": "presentadores",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "279ed665-98ea-4105-a216-d2837ed59969",
+      "value": "Parch. E. R. Williams, David Iâl Jones y Parch. Tudur Evans"
+    },
+    "created_at": "2026-12-31T18:55:35.166624+00:00",
+    "reviewed_at": "2026-12-31T18:55:35.166624+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "299d16f5-497d-4fd0-95e1-b92082954771",
@@ -3991,6 +4071,22 @@
     "created_at": "2026-12-23T23:31:28.051267+00:00",
     "reviewed_at": "2026-12-23T23:31:28.051267+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "319193a6-ff27-409a-b40b-aabafc66d896",
+    "type": "fact",
+    "coleccion": "dolavon",
+    "year": 1928,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "a236a627-093d-4887-978e-d800a6349a9e",
+      "value": "Jurados: según el programa, música, W. Myrddin Williams y W. O. Evans; piano, W. R. Williams; recitación, Abel Richards; poesía, James Peter Jones (Tir Halen); prosa, Owen Owens y E. T. Edmunds; dibujo y trabajo en madera, Egryn Evans; trabajo en cuero, William Ll. Jones; labores, Mrs. Emlyn Griffiths."
+    },
+    "created_at": "2026-12-31T18:55:36.83032+00:00",
+    "reviewed_at": "2026-12-31T18:55:36.83032+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "3191fa24-3473-46a5-96de-0718def92743",
@@ -5066,6 +5162,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "3cda4865-2117-4743-9f0e-0addf46402df",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1936,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "279ed665-98ea-4105-a216-d2837ed59969",
+      "value": "Concurso de teatro: según el programa, la noche anterior, el 10 de noviembre de 1936."
+    },
+    "created_at": "2026-12-31T18:55:35.166624+00:00",
+    "reviewed_at": "2026-12-31T18:55:35.166624+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
     "id": "3d007d3c-6e1d-471a-949a-870c2aa69368",
     "type": "fact",
     "coleccion": "trevelin",
@@ -5551,6 +5663,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "42eff8a9-7da1-4ef7-a1a4-342fa724a792",
+    "type": "fact",
+    "coleccion": "dolavon",
+    "year": 1936,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "a236a627-093d-4887-978e-d800a6349a9e",
+      "value": "Presidieron: según el programa, Parch. Samuel Morgan y John ap Hughes."
+    },
+    "created_at": "2026-12-31T18:55:36.83032+00:00",
+    "reviewed_at": "2026-12-31T18:55:36.83032+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
     "id": "42f2ae0a-3ae4-48a2-88d1-1f4145e778a4",
     "type": "fact",
     "coleccion": "chubut",
@@ -5775,6 +5903,22 @@
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "46f3f953-f317-4b12-bb85-b249af5884a8",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1936,
+    "item_id": null,
+    "payload": {
+      "field": "presentadores",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "f551d434-5d90-4a0e-91be-b6ea93a23c8b",
+      "value": "Morris Ap Hughes y W. M. Evans"
+    },
+    "created_at": "2026-12-31T18:55:33.416441+00:00",
+    "reviewed_at": "2026-12-31T18:55:33.416441+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "4709d0fb-2598-4a4e-aa09-fb1cd800ac71",
@@ -6135,6 +6279,22 @@
     "created_at": "2026-11-15T09:44:08.106259+00:00",
     "reviewed_at": "2026-11-15T09:44:08.106259+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "4b49fcad-e4b9-4a5b-8a46-211de7901825",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1941,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "f551d434-5d90-4a0e-91be-b6ea93a23c8b",
+      "value": "Jurados: según el programa, poesía, James Peter Jones y Morris Ap Hughes; prosa, Joseph Jones (Trelew), Mrs. A. R. de Edmunds, James Peter Jones, Arthur Roberts y Miss Alice Hughes (Dolavon); música, Morris Ap Hughes y Robert D. Davies; órgano y piano, Alun Jones; recitación, E. T. Edmunds, B. Sc.; recitación en grupo, Prysor; caligrafía, Miss Alice Hughes (Dolavon)."
+    },
+    "created_at": "2026-12-31T18:55:33.416441+00:00",
+    "reviewed_at": "2026-12-31T18:55:33.416441+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "4b4ae27f-c479-471b-8649-65d64bb78805",
@@ -8059,6 +8219,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "639abe6f-4d97-4203-adf7-3bd79f763469",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1924,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "f551d434-5d90-4a0e-91be-b6ea93a23c8b",
+      "value": "1924-05-01"
+    },
+    "created_at": "2026-12-31T18:55:33.416441+00:00",
+    "reviewed_at": "2026-12-31T18:55:33.416441+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
     "id": "63b67200-d14f-48cf-9634-b6d0a9d57c1d",
     "type": "fact",
     "coleccion": "chubut",
@@ -8726,6 +8902,22 @@
     "created_at": "2026-12-28T22:30:28.042694+00:00",
     "reviewed_at": "2026-12-28T22:30:28.042694+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "6afb8067-00dd-4086-a853-c004567efef7",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1936,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "279ed665-98ea-4105-a216-d2837ed59969",
+      "value": "Jurados: según el programa, poesía, Parch Ben Davies; ensayo principal, Thomas Morgan (Clydfan); ensayo para mujeres y cuento corto, Eluned Morgan; escrito descriptivo, Daniel R. Daniel (Deiniol); drama corto, E. T. Edmunds B. Sc. y Richard Nichols; recitación, Iâl; traducciones, Arthur Roberts y E. T. Edmunds B. Sc., y Parch Ben Davies la traducción en verso."
+    },
+    "created_at": "2026-12-31T18:55:35.166624+00:00",
+    "reviewed_at": "2026-12-31T18:55:35.166624+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "6b07c83f-4f50-40f5-a1df-096d368af786",
@@ -10171,6 +10363,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "7a1b1108-472b-47bf-acde-7617d9bc2f11",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1937,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "f551d434-5d90-4a0e-91be-b6ea93a23c8b",
+      "value": "Presidieron: según el programa, E. F. Hunt y J. O. Evans."
+    },
+    "created_at": "2026-12-31T18:55:33.416441+00:00",
+    "reviewed_at": "2026-12-31T18:55:33.416441+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
     "id": "7a378149-5058-4af9-8f29-630ea63e0bcb",
     "type": "fact",
     "coleccion": "chubut",
@@ -10185,6 +10393,22 @@
     "created_at": "2026-12-22T09:24:11.664825+00:00",
     "reviewed_at": "2026-12-22T09:24:11.664825+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "7a430117-6f69-47a5-92be-895dc4111e41",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1937,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "279ed665-98ea-4105-a216-d2837ed59969",
+      "value": "Jurados: según el programa, poesía, Arthur Hughes, B.A.; ensayos y prosa, E. F. Hunt, Mrs. Mair Ap I. Roberts, B.A., E. T. Edmunds, B.Sc., Parch. E. R. Williams, B.A. y Elias Owen; composición musical, Dr. Hopkin Evans; piano, Clarke; manual de sol-fa, Joseph Jones; recitación, Parch. E. R. Williams, B.A.; traducciones, Richard Nichols."
+    },
+    "created_at": "2026-12-31T18:55:35.166624+00:00",
+    "reviewed_at": "2026-12-31T18:55:35.166624+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "7a52193f-999a-49fb-9fae-a4539389589c",
@@ -10308,6 +10532,22 @@
     "created_at": "2026-11-16T18:31:17.630618+00:00",
     "reviewed_at": "2026-11-16T18:31:17.630618+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "7ba67ebe-c04a-4029-a3bf-792f8b760c98",
+    "type": "fact",
+    "coleccion": "dolavon",
+    "year": 1936,
+    "item_id": null,
+    "payload": {
+      "field": "presentadores",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "a236a627-093d-4887-978e-d800a6349a9e",
+      "value": "Dewi Jones (Bryn Gwyn), Parch. E. R. Williams, B. A. y Parch. Alun Garner, B. A."
+    },
+    "created_at": "2026-12-31T18:55:36.83032+00:00",
+    "reviewed_at": "2026-12-31T18:55:36.83032+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "7bc81fc5-5bd9-4edb-b3ea-1ed00b2e9c0e",
@@ -12563,6 +12803,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "95d698bc-23bb-4636-bf7a-c85caef23415",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1941,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "f551d434-5d90-4a0e-91be-b6ea93a23c8b",
+      "value": "Jurados: según el programa, trabajo en madera, Llewelyn Griffiths; dibujo, Egryn Evans; costura, Miss Elisa Williams (Gaiman) y Miss Edith Nichols (Bryn Gwyn), con la fe de erratas del programa aplicada. No nombra jurado de traducciones."
+    },
+    "created_at": "2026-12-31T18:55:33.416441+00:00",
+    "reviewed_at": "2026-12-31T18:55:33.416441+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
     "id": "9618e2c9-0c29-447c-baec-8c0b398fdb35",
     "type": "tag",
     "coleccion": "chubut",
@@ -13856,6 +14112,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "a248249c-ed9a-4adc-bff3-87a24b5de62a",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1936,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "279ed665-98ea-4105-a216-d2837ed59969",
+      "value": "Jurados: según el programa, costura y labores, Mrs Sabatheg Pugh de Marquez, Miss Olwen Lloyd, Mrs. William Pierce y Miss Nanws Mai Evans; dibujo y pintura, Ithel J. Berwyn; tallado y modelado, David J. Evans. No nombra jurados de música."
+    },
+    "created_at": "2026-12-31T18:55:35.166624+00:00",
+    "reviewed_at": "2026-12-31T18:55:35.166624+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
     "id": "a2616c1c-e9cf-4243-ba0c-7fa4ed806f81",
     "type": "tag",
     "coleccion": "trevelin",
@@ -14345,6 +14617,38 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "a7d72d8e-6689-4aa1-9a20-19e6a2eb4736",
+    "type": "fact",
+    "coleccion": "dolavon",
+    "year": 1936,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "a236a627-093d-4887-978e-d800a6349a9e",
+      "value": "Jurados: según el programa, costura y tejido, Fones Marquez y Blodwen Evans (Gaiman) y Catherine Ellis (Lle Cul); cocina, Fones E. D. Jones, Fones Ivor J. Pugh (Gaiman) y Begw James (Aberystwyth); concurso 42, Llewelyn Griffiths; concurso 50, Nicholas Davies (Dolavon); concurso 51, Delyth Llwyd Evans (Bryngwyn)."
+    },
+    "created_at": "2026-12-31T18:55:36.83032+00:00",
+    "reviewed_at": "2026-12-31T18:55:36.83032+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
+    "id": "a7e8b996-5e2d-4f57-8c49-aef33d866b87",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1937,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "f551d434-5d90-4a0e-91be-b6ea93a23c8b",
+      "value": "Gaiman"
+    },
+    "created_at": "2026-12-31T18:55:33.416441+00:00",
+    "reviewed_at": "2026-12-31T18:55:33.416441+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
     "id": "a7ecd20b-d7ad-497e-8a8a-fa81b014afe7",
     "type": "fact",
     "coleccion": "gaiman",
@@ -14391,6 +14695,22 @@
     "created_at": "2026-12-23T23:09:24.621013+00:00",
     "reviewed_at": "2026-12-23T23:09:24.621013+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "a8d8c689-1e57-412e-a249-c22d7a7e86e8",
+    "type": "fact",
+    "coleccion": "dolavon",
+    "year": 1928,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "a236a627-093d-4887-978e-d800a6349a9e",
+      "value": "Bryn Crwn"
+    },
+    "created_at": "2026-12-31T18:55:36.83032+00:00",
+    "reviewed_at": "2026-12-31T18:55:36.83032+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "a926c6a7-b50d-4dad-a1f3-6a5f29e29d5b",
@@ -14637,6 +14957,22 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "ac516e17-6158-4e3c-9bf0-35f4e5c61246",
+    "type": "fact",
+    "coleccion": "dolavon",
+    "year": 1936,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "a236a627-093d-4887-978e-d800a6349a9e",
+      "value": "Dolavon"
+    },
+    "created_at": "2026-12-31T18:55:36.83032+00:00",
+    "reviewed_at": "2026-12-31T18:55:36.83032+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
     "id": "ac94e1a0-22c2-4a2b-b321-4021f8407957",
     "type": "fact",
     "coleccion": "chubut",
@@ -14826,6 +15162,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "ae8c81a3-9342-4676-83ef-6434876069ca",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1936,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "f551d434-5d90-4a0e-91be-b6ea93a23c8b",
+      "value": "1936-05-01"
+    },
+    "created_at": "2026-12-31T18:55:33.416441+00:00",
+    "reviewed_at": "2026-12-31T18:55:33.416441+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
     "id": "aeeff037-11e3-4aff-8582-62ef9edd1bf5",
     "type": "fact",
     "coleccion": "chubut",
@@ -14976,6 +15328,22 @@
     "created_at": "2026-12-24T11:31:16.553701+00:00",
     "reviewed_at": "2026-12-24T11:31:16.553701+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "b17a4721-5968-4972-a159-b839059ac718",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1937,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "279ed665-98ea-4105-a216-d2837ed59969",
+      "value": "Jurados: según el programa, teatro, E. F. Hunt y Arthur Roberts; discurso en memoria, Joseph Jones; dibujo y pintura, Proffesor M. Pfefferman; tallado en madera, Egryn Evans; labores, Mrs. Morgan Jenkins y Miss Ada Hughes. No nombra jurados de canto."
+    },
+    "created_at": "2026-12-31T18:55:35.166624+00:00",
+    "reviewed_at": "2026-12-31T18:55:35.166624+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "b1bfb234-7eaf-447c-aad3-b56b26621d31",
@@ -15367,6 +15735,22 @@
     "created_at": "2026-12-16T10:03:14.695894+00:00",
     "reviewed_at": "2026-12-16T11:38:28.367849+00:00",
     "display_name": "Raúl Horacio Comes"
+  },
+  {
+    "id": "b6ca818c-064c-438a-a711-c5d2ebdbd42c",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1937,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "f551d434-5d90-4a0e-91be-b6ea93a23c8b",
+      "value": "Jurados: según el programa, música, W. M. Evans y David Jones; piano, Alun Jones; recitación, Parch. E. R. Williams y Abel Richards; recitación en grupo, E. T. Edmunds, B.Sc.; cuento corto, Mrs. Arthur Roberts, B.A.; ensayos y escritura, William Williams (Prysor), Mrs. W. O. Evans y Miss Myfanwy Morgan; examen escrito, E. T. Edmunds, B.Sc. y Mrs. Edmunds, B.A."
+    },
+    "created_at": "2026-12-31T18:55:33.416441+00:00",
+    "reviewed_at": "2026-12-31T18:55:33.416441+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "b6de5de0-40a8-497f-abe2-33d20b8d9a88",
@@ -16438,6 +16822,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "c1a6c258-e214-49d1-b3f4-e5b94512a4e8",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1937,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "279ed665-98ea-4105-a216-d2837ed59969",
+      "value": "El programa impreso anunciaba el 29 de octubre y el 1 de noviembre de 1937, con la final de teatro la noche del sábado 30 de octubre."
+    },
+    "created_at": "2026-12-31T18:55:35.166624+00:00",
+    "reviewed_at": "2026-12-31T18:55:35.166624+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
     "id": "c1d4214d-552b-4127-9bef-98ce07b7e71e",
     "type": "fact",
     "coleccion": "trevelin",
@@ -16881,6 +17281,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "c5026c70-939a-4f3f-8f3a-e4b0f77914ef",
+    "type": "fact",
+    "coleccion": "dolavon",
+    "year": 1928,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "a236a627-093d-4887-978e-d800a6349a9e",
+      "value": "Nombre: según el programa, «Arwest Lenyddol a Cherddorol Bryn Crwn»."
+    },
+    "created_at": "2026-12-31T18:55:36.83032+00:00",
+    "reviewed_at": "2026-12-31T18:55:36.83032+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
     "id": "c507a663-3fbf-40bf-889d-fd3faa0eefd3",
     "type": "fact",
     "coleccion": "chubut",
@@ -16961,6 +17377,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "c5faa736-c0cf-47a4-9e0f-3b5b728ffa33",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1924,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "f551d434-5d90-4a0e-91be-b6ea93a23c8b",
+      "value": "Jurados: según el programa, caligrafía, Miss Anita Roberts, B.A.; dibujo, E. T. Edmunds, B.Sc.; trenzado en cuero, David G. Williams (Drofa Dulog); cestería, Mrs. Arthur Hughes, B.A.; tejido, Miss Rachel Jones y Mrs. Wm. Oliver (Trelew); tallado en tosca, Egryn Evans."
+    },
+    "created_at": "2026-12-31T18:55:33.416441+00:00",
+    "reviewed_at": "2026-12-31T18:55:33.416441+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
     "id": "c612ac81-a9d0-41e7-b26f-cee95b6e0e70",
     "type": "tag",
     "coleccion": "mimosa",
@@ -16972,6 +17404,22 @@
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "c64ee0fe-07f1-468f-b048-f2db46bf0771",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1936,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "f551d434-5d90-4a0e-91be-b6ea93a23c8b",
+      "value": "Presidieron: según el programa, John Howell Jones y Parch Tudur Evans."
+    },
+    "created_at": "2026-12-31T18:55:33.416441+00:00",
+    "reviewed_at": "2026-12-31T18:55:33.416441+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "c65a44fe-ea78-4d35-8248-b08ffe471874",
@@ -17031,6 +17479,22 @@
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "c73d218a-3a2b-460c-bd40-bad03d52eb60",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1937,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "f551d434-5d90-4a0e-91be-b6ea93a23c8b",
+      "value": "Jurados: según el programa, costura, Mrs. Gwilym J. Pughe y Miss Mairos Jones; tallado, James H. Rowlands; varios, Miss Madeleine Williams y Miss Hannah Jones; dibujo, Miss Delyth Ll. Evans y Miss Nanws Mai Evans. No nombra jurado de poesía."
+    },
+    "created_at": "2026-12-31T18:55:33.416441+00:00",
+    "reviewed_at": "2026-12-31T18:55:33.416441+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "c74e7136-52d3-4827-96f8-e1286e05fbc2",
@@ -17492,6 +17956,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "cea6b2ce-657a-468a-b47b-b675c1847bc7",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1924,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "f551d434-5d90-4a0e-91be-b6ea93a23c8b",
+      "value": "Presidieron: según el programa, Dr. Diaz de Vivar (tarde) y Hugh Griffith (noche)."
+    },
+    "created_at": "2026-12-31T18:55:33.416441+00:00",
+    "reviewed_at": "2026-12-31T18:55:33.416441+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
     "id": "cea85365-7f63-4648-a229-f45dddf1a71a",
     "type": "fact",
     "coleccion": "chubut",
@@ -17645,6 +18125,22 @@
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "d1a4a8f2-fcda-4afe-9228-b5cf73c61a61",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1924,
+    "item_id": null,
+    "payload": {
+      "field": "presentadores",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "f551d434-5d90-4a0e-91be-b6ea93a23c8b",
+      "value": "E. T. Edmunds, B.Sc. (tarde) y Parch. J. Washington Jones, B.A. (noche)"
+    },
+    "created_at": "2026-12-31T18:55:33.416441+00:00",
+    "reviewed_at": "2026-12-31T18:55:33.416441+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "d2021d77-73a4-461e-9cb3-b1bc16498e35",
@@ -17953,6 +18449,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "d5974f30-d659-4925-a1cf-d5738faa2248",
+    "type": "fact",
+    "coleccion": "chubut",
+    "year": 1936,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "279ed665-98ea-4105-a216-d2837ed59969",
+      "value": "1936-11-11"
+    },
+    "created_at": "2026-12-31T18:55:35.166624+00:00",
+    "reviewed_at": "2026-12-31T18:55:35.166624+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
     "id": "d5f3f78f-220c-49da-a92e-15de15451ca7",
     "type": "tag",
     "coleccion": "chubut",
@@ -18039,6 +18551,22 @@
     "created_at": "2026-11-14T14:33:16.285473+00:00",
     "reviewed_at": "2026-11-14T14:33:27.668455+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "d6e00a96-78c5-4b7c-a4e3-27c55d3bdf60",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1937,
+    "item_id": null,
+    "payload": {
+      "field": "presentadores",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "f551d434-5d90-4a0e-91be-b6ea93a23c8b",
+      "value": "Parch. T. Evans y Dewi Jones"
+    },
+    "created_at": "2026-12-31T18:55:33.416441+00:00",
+    "reviewed_at": "2026-12-31T18:55:33.416441+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "d72ce4e3-e543-4f51-99a1-83157c33fb06",
@@ -18162,6 +18690,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "d82ad4e6-e408-4402-b572-ac57034ec969",
+    "type": "fact",
+    "coleccion": "dolavon",
+    "year": 1928,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "a236a627-093d-4887-978e-d800a6349a9e",
+      "value": "1928-11-01"
+    },
+    "created_at": "2026-12-31T18:55:36.83032+00:00",
+    "reviewed_at": "2026-12-31T18:55:36.83032+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
     "id": "d82eeeff-59c2-452f-b16b-dc008fb011f5",
     "type": "fact",
     "coleccion": "chubut",
@@ -18254,6 +18798,22 @@
     "created_at": "2026-11-27T09:28:59.042749+00:00",
     "reviewed_at": "2026-11-27T09:28:59.042749+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "d9627d43-963f-4ffa-9ab2-8017b4ddb653",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1941,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "f551d434-5d90-4a0e-91be-b6ea93a23c8b",
+      "value": "1941-06-12"
+    },
+    "created_at": "2026-12-31T18:55:33.416441+00:00",
+    "reviewed_at": "2026-12-31T18:55:33.416441+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "d962b460-08e9-4af8-b423-d417769d58f2",
@@ -18421,6 +18981,22 @@
     "created_at": "2026-11-27T07:08:30.817807+00:00",
     "reviewed_at": "2026-11-27T07:08:30.817807+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "db4b2b84-a651-4020-97d7-e31c7b55f22a",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1924,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "f551d434-5d90-4a0e-91be-b6ea93a23c8b",
+      "value": "Organizador: según el programa, la capilla Seion de Bryn Gwyn («Dan nawdd Eglwys Seion, Bryn Gwyn»)."
+    },
+    "created_at": "2026-12-31T18:55:33.416441+00:00",
+    "reviewed_at": "2026-12-31T18:55:33.416441+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "db6751ef-04b6-4c59-b639-bc533856b2b9",
@@ -18981,6 +19557,22 @@
     "created_at": "2026-12-23T23:09:15.257618+00:00",
     "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "e2993ef5-ed45-438a-ae9b-02929cbfd0ce",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1936,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "f551d434-5d90-4a0e-91be-b6ea93a23c8b",
+      "value": "Jurados: según el programa, costura, Miss Prosepina Morgan, Miss Doris Mc. Burney y Miss Berith Owen; tallado, Llewelyn Griffiths; varios, Miss Lydia Roberts; dibujo, Egryn Evans; retrato de Daniel Owen, Mrs. Daniel Roberts; fotografía, E. R. Williams; concurso 48, David Williams."
+    },
+    "created_at": "2026-12-31T18:55:33.416441+00:00",
+    "reviewed_at": "2026-12-31T18:55:33.416441+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "e299bbfb-3d5a-4c27-bd23-468402547327",
@@ -20164,6 +20756,38 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "f1190f04-e983-4af1-8ffe-35083da31591",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1941,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "f551d434-5d90-4a0e-91be-b6ea93a23c8b",
+      "value": "Gaiman"
+    },
+    "created_at": "2026-12-31T18:55:33.416441+00:00",
+    "reviewed_at": "2026-12-31T18:55:33.416441+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
+    "id": "f13fbae0-7673-4800-8bab-771557c67c9c",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1936,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "f551d434-5d90-4a0e-91be-b6ea93a23c8b",
+      "value": "Jurados: según el programa, música, W. Myrddin Williams e Idris Hughes; piano, Mrs. Garner y Miss Nanws Mai Evans; recitación, Tom Rowlands y Prysor; recitación en grupo, Parch. Alun Garner; poesía, Deiniol; cuento corto, Mrs. J. O. Evans; ensayos, Richard Rowlands; examen escrito, Parch. Alun Garner y E. F. Hunt."
+    },
+    "created_at": "2026-12-31T18:55:33.416441+00:00",
+    "reviewed_at": "2026-12-31T18:55:33.416441+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
     "id": "f160cdf4-0bcd-4756-ab28-836ea12a5e71",
     "type": "fact",
     "coleccion": "chubut",
@@ -20225,6 +20849,22 @@
     "created_at": "2026-12-30T09:26:18.980151+00:00",
     "reviewed_at": "2026-12-30T09:26:18.980151+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "f1bced39-0c76-4c27-824e-5bc699fda158",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1924,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "f551d434-5d90-4a0e-91be-b6ea93a23c8b",
+      "value": "Gaiman"
+    },
+    "created_at": "2026-12-31T18:55:33.416441+00:00",
+    "reviewed_at": "2026-12-31T18:55:33.416441+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "f1c9ba45-8f6e-40b5-81c9-a95370b9a4ab",
@@ -20332,6 +20972,22 @@
     "created_at": "2026-11-14T16:38:12.716308+00:00",
     "reviewed_at": "2026-11-14T16:38:12.716308+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "f3a133e5-988c-4fa6-9d1a-c474a3129911",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1924,
+    "item_id": null,
+    "payload": {
+      "field": "other",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "f551d434-5d90-4a0e-91be-b6ea93a23c8b",
+      "value": "Jurados: según el programa, redacción, W. O. Evans, Griffith Pughe, Miss Eluned Morgan y Owen Owens; poesía, Prysor; música, Joseph Jones y Joseph Davies; recitación y teatro, Abel Richards y E. T. Edmunds, B.Sc.; traducciones, Arthur Roberts."
+    },
+    "created_at": "2026-12-31T18:55:33.416441+00:00",
+    "reviewed_at": "2026-12-31T18:55:33.416441+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "f4424f63-34f3-4c3e-8bf9-833e7fbdddce",
@@ -21002,6 +21658,22 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "fd11e5ca-9675-4ae6-9f9f-4147c5fc74f9",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1937,
+    "item_id": null,
+    "payload": {
+      "field": "start_date",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "f551d434-5d90-4a0e-91be-b6ea93a23c8b",
+      "value": "1937-10-12"
+    },
+    "created_at": "2026-12-31T18:55:33.416441+00:00",
+    "reviewed_at": "2026-12-31T18:55:33.416441+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
     "id": "fd2b820f-c070-4d5e-a1e7-9cb1c7de58ad",
     "type": "fact",
     "coleccion": "chubut",
@@ -21031,6 +21703,22 @@
     "created_at": "2026-11-16T18:31:17.630618+00:00",
     "reviewed_at": "2026-11-16T18:31:17.630618+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "fd43b11f-357a-4cb4-a270-41db089f10ae",
+    "type": "fact",
+    "coleccion": "juventud",
+    "year": 1936,
+    "item_id": null,
+    "payload": {
+      "field": "venue",
+      "fuente": "Programa impreso, aportado por Magali Roberts",
+      "lote": "f551d434-5d90-4a0e-91be-b6ea93a23c8b",
+      "value": "Gaiman"
+    },
+    "created_at": "2026-12-31T18:55:33.416441+00:00",
+    "reviewed_at": "2026-12-31T18:55:33.416441+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "fd94b029-bf73-41e9-8312-d713b7daba6f",

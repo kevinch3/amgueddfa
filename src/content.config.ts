@@ -16,7 +16,7 @@ const articulos = defineCollection({
       fecha: z.coerce.date(),
       lang: lang.default('es'),
       resumen: z.string().min(1).max(300),
-      portada: z.object({ src: z.string().startsWith('/articulos/'), alt: z.string() }).optional(),
+      portada: z.object({ src: z.string().startsWith('/articulos/'), alt: z.string(), pie: z.string().optional(), enlace: z.string().startsWith('/').optional() }).optional(),
       periodo: z
         .object({ desde: z.number().int(), hasta: z.number().int() })
         .refine((p) => p.desde <= p.hasta, { message: 'periodo: desde debe ser ≤ hasta' })

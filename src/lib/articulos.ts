@@ -230,7 +230,7 @@ export interface ArticuloData {
   fecha: Date;
   lang: Lang;
   resumen: string;
-  portada?: { src: string; alt: string };
+  portada?: { src: string; alt: string; pie?: string; enlace?: string };
   periodo?: { desde: number; hasta: number };
   ediciones?: { coleccion: string; year: number }[];
   datos?: DatosArticulo[];

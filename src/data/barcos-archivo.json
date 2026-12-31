@@ -1,0 +1,1365 @@
+{
+ "mimosa": {
+  "imagenes": [
+   {
+    "id": "mimosa-pintura-color",
+    "que": "La única pintura que se conoce del Mimosa, en colores, con las velas desplegadas y otros barcos atrás.",
+    "quien": "No se sabe",
+    "fecha": "Sin fecha",
+    "donde": "Oriel Mimosa, una galería de Llandeilo, Gales",
+    "url": "https://www.orielmimosa.com/the-mimosa",
+    "derechos": "consultar",
+    "nota": "Que es el Mimosa lo dice la galería dueña del cuadro; no se sabe quién lo pintó ni cuándo."
+   },
+   {
+    "id": "mimosa-pintura-blanco-y-negro",
+    "que": "El Mimosa a toda vela: copia en blanco y negro de la única pintura que se conoce.",
+    "quien": "No se sabe",
+    "fecha": "Sin fecha",
+    "donde": "La copia, en el Museo del Desembarco, Puerto Madryn, según Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Velero_Mimosa,_Y_Wladfa.jpg",
+    "derechos": "libre",
+    "credito": "Dominio público, según Wikimedia Commons",
+    "miniatura": "mimosa-pintura-blanco-y-negro.webp",
+    "ancho": 640,
+    "alto": 357,
+    "nota": "La pintura, en colores, está en la galería Oriel Mimosa, en Llandeilo, Gales."
+   },
+   {
+    "id": "mimosa-maqueta-madryn",
+    "que": "Maqueta del Mimosa, cincuenta veces más chica que el barco.",
+    "quien": "Héctor Francisco Martinoia",
+    "fecha": "2017",
+    "donde": "Museo del Desembarco, Puerto Madryn",
+    "url": "https://bahiasinfondo.blogspot.com/2019/05/hace-154-anos-zarpaba-el-velero-mimosa.html",
+    "derechos": "consultar",
+    "nota": "Es una reconstrucción: no se conoce ningún plano original del barco."
+   },
+   {
+    "id": "mimosa-maqueta-liverpool",
+    "que": "Maqueta del Mimosa hecha para la ciudad de Liverpool.",
+    "quien": "Tony Fancy",
+    "fecha": "Hacia 2008",
+    "donde": "Encargada para el Museo Marítimo de Merseyside, Liverpool",
+    "url": "https://www.dailypost.co.uk/news/north-wales-news/model-mimosa-sails-maritime-museum-2824787",
+    "derechos": "consultar",
+    "nota": "No sabemos si sigue en ese museo."
+   },
+   {
+    "id": "mimosa-pasaje-matthews",
+    "que": "El pasaje del pastor Abraham Matthews, su esposa Gwenllian, la beba Mary Ann, John Murray Thomas y Mary John.",
+    "quien": "No se sabe",
+    "fecha": "15 de mayo de 1865",
+    "donde": "Biblioteca Nacional de Gales",
+    "numero": "xmu00015; People’s Collection Wales 13498",
+    "url": "https://www.peoplescollection.wales/items/13498",
+    "derechos": "consultar"
+   },
+   {
+    "id": "mimosa-catherine-davies",
+    "que": "Catherine Davies con sus hijos, antes de embarcar.",
+    "quien": "No se sabe",
+    "fecha": "Hacia 1865",
+    "donde": "Biblioteca Nacional de Gales",
+    "numero": "xmu00052; People’s Collection Wales 13504",
+    "url": "https://www.peoplescollection.wales/items/13504",
+    "derechos": "consultar",
+    "nota": "Son pasajeros, no el barco: el bebé John murió en el viaje y ella, menos de un mes después de llegar."
+   },
+   {
+    "id": "mimosa-reunion-1890-libro",
+    "que": "Los primeros colonos reunidos en Rawson, 25 años después del desembarco; cada número corresponde a un nombre del libro.",
+    "quien": "John Murray Thomas (1847-1924)",
+    "fecha": "1890; impresa en 1898",
+    "donde": "Libro de Lewis Jones, «Hanes y Wladva Gymreig», página 79",
+    "url": "https://archive.org/details/hanesywladvagym00jgoog",
+    "derechos": "libre",
+    "credito": "Dominio público. Foto de John Murray Thomas, del libro de Lewis Jones (1898)",
+    "miniatura": "mimosa-reunion-1890-libro.webp",
+    "ancho": 640,
+    "alto": 475,
+    "nota": "Son pasajeros, no el barco: el libro da los nombres de los 48."
+   },
+   {
+    "id": "mimosa-reunion-1890-bangor",
+    "que": "La misma foto de los primeros colonos en Rawson, en una copia en papel.",
+    "quien": "John Murray Thomas (1847-1924)",
+    "fecha": "28 de julio de 1890",
+    "donde": "Archivos de la Universidad de Bangor, Gales",
+    "numero": "cnp00484; People’s Collection Wales 14000",
+    "url": "https://www.peoplescollection.wales/items/14000",
+    "derechos": "consultar",
+    "nota": "Son pasajeros, no el barco."
+   },
+   {
+    "id": "mimosa-reunion-1890-trevelin",
+    "que": "Otra copia de la misma foto, guardada en Trevelin.",
+    "quien": "John Murray Thomas (1847-1924)",
+    "fecha": "28 de julio de 1890",
+    "donde": "Museo Regional de Trevelin",
+    "numero": "cnp01424; People’s Collection Wales 14135",
+    "url": "https://www.peoplescollection.wales/items/14135",
+    "derechos": "consultar",
+    "nota": "Son pasajeros, no el barco."
+   },
+   {
+    "id": "mimosa-reunion-1890-otra-copia",
+    "que": "Una copia más de la misma foto, subida por un particular.",
+    "quien": "John Murray Thomas (1847-1924)",
+    "fecha": "28 de julio de 1890",
+    "donde": "No se sabe",
+    "numero": "People’s Collection Wales 13255",
+    "url": "https://www.peoplescollection.wales/items/13255",
+    "derechos": "consultar",
+    "nota": "Puede ser la misma copia que guarda la Universidad de Bangor."
+   },
+   {
+    "id": "mimosa-fuerte-viejo",
+    "que": "Viejos colonos junto al fuerte viejo, cerca de Rawson, con uno de los primeros carros, hecho con madera de un naufragio.",
+    "quien": "John Murray Thomas (1847-1924)",
+    "fecha": "28 de julio de 1890",
+    "donde": "Archivos de la Universidad de Bangor, Gales",
+    "numero": "cnp00481; People’s Collection Wales 13999",
+    "url": "https://www.peoplescollection.wales/items/13999",
+    "derechos": "consultar",
+    "nota": "No dice quiénes son, así que no sabemos si todos vinieron en el Mimosa."
+   },
+   {
+    "id": "mimosa-john-murray-thomas",
+    "que": "Autorretrato de John Murray Thomas, que viajó a los 17 años y fue el fotógrafo de la colonia.",
+    "quien": "John Murray Thomas (1847-1924)",
+    "fecha": "Sin fecha",
+    "donde": "Archivos de la Universidad de Bangor, Gales",
+    "numero": "cnp00445; People’s Collection Wales 14099",
+    "url": "https://www.peoplescollection.wales/items/14099",
+    "derechos": "consultar",
+    "nota": "Es un pasajero, no el barco."
+   },
+   {
+    "id": "mimosa-nota-capitan",
+    "que": "Nota firmada por George Pepperell, el capitán, cuatro días antes de salir.",
+    "quien": "George Pepperell",
+    "fecha": "24 de mayo de 1865",
+    "donde": "Archivos de la Universidad de Bangor, Gales",
+    "numero": "cnp00342 y cnp00343; People’s Collection Wales 13845",
+    "url": "https://www.peoplescollection.wales/items/13845",
+    "derechos": "consultar"
+   },
+   {
+    "id": "mimosa-factura-alquiler",
+    "que": "Factura por el alquiler del barco: 416 libras, 13 chelines y 4 peniques.",
+    "quien": "Vining, Killey & Co.",
+    "fecha": "27 de mayo de 1865",
+    "donde": "Archivos de la Universidad de Bangor, Gales",
+    "numero": "cnp00324 y cnp00325; People’s Collection Wales 13842",
+    "url": "https://www.peoplescollection.wales/items/13842",
+    "derechos": "consultar"
+   },
+   {
+    "id": "mimosa-recibo-literas",
+    "que": "Recibo de 70 libras por las literas para los emigrantes.",
+    "quien": "Evans & Robinson, Liverpool",
+    "fecha": "14 de diciembre de 1865",
+    "donde": "Archivos de la Universidad de Bangor, Gales",
+    "numero": "cnp00305; People’s Collection Wales 13847",
+    "url": "https://www.peoplescollection.wales/items/13847",
+    "derechos": "consultar"
+   },
+   {
+    "id": "mimosa-recibo-salvavidas",
+    "que": "Recibo por cuatro salvavidas para el viaje.",
+    "quien": "William Earle, fabricante de velas",
+    "fecha": "26 de mayo de 1865",
+    "donde": "Archivos de la Universidad de Bangor, Gales",
+    "numero": "cnp00317 y cnp00318; People’s Collection Wales 13841",
+    "url": "https://www.peoplescollection.wales/items/13841",
+    "derechos": "consultar"
+   },
+   {
+    "id": "mimosa-diario-de-viaje",
+    "que": "Primera página de un diario del viaje, escrito en galés, del 24 al 28 de mayo de 1865, con un dibujito de un barco.",
+    "quien": "Foto de Stillitani; no se sabe quién escribió el diario",
+    "fecha": "Diario de 1865; foto de 1937 o antes",
+    "donde": "Museo Metropolitano, Buenos Aires (archivo de la Editorial Haynes); copia digital en la Biblioteca Británica",
+    "numero": "EAP375/1/1/2",
+    "url": "https://eap.bl.uk/archive-file/EAP375-1-1-2",
+    "derechos": "consultar",
+    "nota": "Parece el diario de un pasajero; no es el diario oficial del barco."
+   },
+   {
+    "id": "mimosa-bandera-dibujo",
+    "que": "Dibujo antiguo de la bandera de la colonia: azul, blanco y azul, con un dragón rojo sin alas.",
+    "quien": "No se sabe",
+    "fecha": "Sin fecha",
+    "donde": "No se sabe",
+    "url": "https://commons.wikimedia.org/wiki/File:Original_flag_of_Y_Wladfa_ca.1865.jpg",
+    "derechos": "consultar",
+    "nota": "Es la bandera de la colonia; no prueba cuál llevaba el barco."
+   },
+   {
+    "id": "mimosa-papeles-con-bandera",
+    "que": "Papeles de la colonia con esa bandera impresa arriba.",
+    "quien": "No se sabe",
+    "fecha": "Sin fecha",
+    "donde": "Museo del Desembarco, Puerto Madryn, según Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Documentos_Y_Wladfa_ca.1870_(1).JPG",
+    "derechos": "consultar",
+    "nota": "Son papeles de la colonia, no del barco, y pueden ser posteriores a la fecha de 1865-1870 que se les da."
+   },
+   {
+    "id": "mimosa-centenario-1965",
+    "que": "Una mujer con una corona de homenaje, rodeada de gente, en la fiesta por los cien años del viaje.",
+    "quien": "Geoff Charles",
+    "fecha": "3 de junio de 1965",
+    "donde": "Biblioteca Nacional de Gales, colección Geoff Charles",
+    "numero": "1571496; la serie de 33 fotos va del 1571479 al 1571511",
+    "url": "https://commons.wikimedia.org/wiki/File:Celebrating_the_centenary_of_the_Mimosa%27s_voyage_to_Patagonia_(1571496).jpg",
+    "derechos": "libre",
+    "credito": "Geoff Charles / Biblioteca Nacional de Gales, CC BY-SA 4.0",
+    "miniatura": "mimosa-centenario-1965.webp",
+    "ancho": 640,
+    "alto": 984,
+    "nota": "Es un homenaje, no el barco."
+   },
+   {
+    "id": "mimosa-monumento-liverpool",
+    "que": "El monumento al Mimosa en el puerto de Liverpool.",
+    "quien": "Rept0n1x",
+    "fecha": "19 de septiembre de 2016",
+    "donde": "Wikimedia Commons",
+    "numero": "29564711933",
+    "url": "https://commons.wikimedia.org/wiki/File:Mimosa_memorial,_Liverpool_(29564711933).jpg",
+    "derechos": "libre",
+    "credito": "Rept0n1x, CC BY-SA 2.0, vía Wikimedia Commons",
+    "miniatura": "mimosa-monumento-liverpool.webp",
+    "ancho": 640,
+    "alto": 1067
+   },
+   {
+    "id": "mimosa-monumento-liverpool-atras",
+    "que": "El mismo monumento, visto de atrás.",
+    "quien": "Rodhullandemu",
+    "fecha": "2 de septiembre de 2021",
+    "donde": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Mimosa_Memorial,_Princes_Dock_1.jpg",
+    "derechos": "libre",
+    "credito": "Rodhullandemu, CC BY-SA 4.0, vía Wikimedia Commons",
+    "miniatura": "mimosa-monumento-liverpool-atras.webp",
+    "ancho": 640,
+    "alto": 476
+   }
+  ],
+  "ojo": "Circula una imagen de un escudo galés que habría venido en el Mimosa en 1865. No puede ser: ese escudo, con la corona y el lema «Y Ddraig Goch Ddyry Cychwyn», es de 1953.",
+  "leer": [
+   {
+    "tipo": "libro",
+    "texto": "Susan Wilkinson, «Mimosa: The Life and Times of the Ship that Sailed to Patagonia», Y Lolfa, Talybont, 2007, 248 páginas (en inglés)",
+    "sobre": "La vida entera del barco; es la primera edición.",
+    "url": "https://cmhs-data.exeter.ac.uk/cmhs-data/rasor/24953",
+    "nota": "Todavía no pudimos leer esta edición; en esta página usamos la de 2015."
+   },
+   {
+    "tipo": "libro",
+    "texto": "Susan Wilkinson, «Mimosa’s Voyages: Official Logs, Crew Lists, and Masters», Y Lolfa, 2007, 152 páginas (en inglés)",
+    "sobre": "Los diarios oficiales de más de 31 viajes, de 1853 a 1872, con el de la Patagonia.",
+    "url": "https://books.google.com/books?id=KgusUL0oiYYC",
+    "nota": "Todavía no pudimos leerlo."
+   },
+   {
+    "tipo": "diario",
+    "texto": "Susan Wilkinson, «Welsh immigrants in Patagonia: Mimosa, the old ship that sailed into history», Buenos Aires Herald, septiembre de 1998 (en inglés)",
+    "sobre": "Cómo prepararon el barco en Liverpool, la tripulación, los pasajes y los pasajeros.",
+    "url": "https://web.archive.org/web/20070305160823/http://myweb.tiscali.co.uk/casamirror/mimosa1.htm"
+   },
+   {
+    "tipo": "web",
+    "texto": "Clare Dudman, «Mimosa and Susan Wilkinson», entrevista, Keeper of the Snails, noviembre de 2007 (en inglés)",
+    "sobre": "Wilkinson habla del diario perdido del médico y de la pintura del barco.",
+    "url": "https://keeperofthesnails.blogspot.com/2007/11/mimosa-and-susan-wilkinson.html"
+   },
+   {
+    "tipo": "libro",
+    "texto": "Joseph Seth Jones, «Dyddiadur Mimosa / El diario del Mimosa», edición de Elvey MacDonald, Gwasg Carreg Gwalch, 2002 (en galés y castellano)",
+    "sobre": "El diario que llevó a bordo un imprentero de Denbigh.",
+    "nota": "Todavía no pudimos leerlo."
+   },
+   {
+    "tipo": "libro",
+    "texto": "Diario de Joseph Seth Jones, 1865-1866, manuscrito, Biblioteca Nacional de Gales, NLW MS 18176B (en galés)",
+    "sobre": "Es el original de ese diario.",
+    "nota": "Todavía no pudimos verlo."
+   },
+   {
+    "tipo": "libro",
+    "texto": "Papeles sobre el Mimosa, 1853-1872, Biblioteca Nacional de Gales, NLW Facs 1044 (en inglés)",
+    "sobre": "Copias de los contratos de la tripulación y de las hojas del diario oficial.",
+    "url": "https://archiveshub.jisc.ac.uk/search/archives/833b79f8-3921-34f9-86b7-48aa0a9b2496",
+    "nota": "Todavía no pudimos verlos."
+   },
+   {
+    "tipo": "libro",
+    "texto": "Lista y contrato de la tripulación del Mimosa, 1865, Archivos Nacionales, Kew, Londres, BT 99/230 (en inglés)",
+    "sobre": "Los papeles oficiales del viaje, con los nacimientos, casamientos y muertes a bordo.",
+    "nota": "Todavía no pudimos verlos."
+   },
+   {
+    "tipo": "web",
+    "texto": "«Mimosa», Aberdeen Built Ships, Municipalidad de Aberdeen, ABDSHIP001075 (en inglés)",
+    "sobre": "Quién lo hizo, cuánto medía, sus dueños y su final en África, en 1880.",
+    "url": "https://emuseum.aberdeencity.gov.uk/objects/100108/mimosa"
+   },
+   {
+    "tipo": "libro",
+    "texto": "Lewis Jones, «Hanes y Wladva Gymreig», 1898, páginas 78 y 79 (en galés)",
+    "sobre": "Los nombres de los 48 colonos de la foto de 1890.",
+    "url": "https://archive.org/details/hanesywladvagym00jgoog"
+   },
+   {
+    "tipo": "libro",
+    "texto": "Abraham Matthews, «Hanes y Wladfa Gymreig yn Patagonia», Mills ac Evans, 1894 (en galés)",
+    "sobre": "La primera edición del libro del pastor, que vino en el barco.",
+    "url": "https://archive.org/details/hanesywladfagym00mattgoog"
+   },
+   {
+    "tipo": "libro",
+    "texto": "Elvey MacDonald, «Yr Hirdaith», Gomer, 1999, ISBN 1-85902-554-4 (en galés)",
+    "sobre": "De ahí sale una lista de los pueblos de donde venían los emigrantes.",
+    "url": "https://obnb.uk/p7459890-yr-hirdaith",
+    "nota": "Todavía no pudimos leerlo."
+   },
+   {
+    "tipo": "libro",
+    "texto": "R. Bryn Williams, «Y Wladfa», Caerdydd, 1962 (en galés)",
+    "sobre": "Historia de la colonia.",
+    "nota": "Todavía no pudimos leerlo."
+   },
+   {
+    "tipo": "libro",
+    "texto": "Glyn Williams, «The Desert and the Dream: A Study of Welsh Colonization in Chubut, 1865-1915», University of Wales Press, 1975, 243 páginas (en inglés)",
+    "sobre": "Estudio de los primeros cincuenta años de la colonia.",
+    "url": "https://www.uwp.co.uk/book/the-desert-and-the-dream/",
+    "nota": "Todavía no pudimos leerlo."
+   },
+   {
+    "tipo": "articulo",
+    "texto": "Lucy Taylor, «Global perspectives on Welsh Patagonia: the complexities of being both colonizer and colonized», Journal of Global History, vol. 13, n.º 3, 2018 (en inglés)",
+    "sobre": "Empieza con Richard Jones Berwyn, que saltó del Mimosa para ser el primero en pisar tierra.",
+    "url": "https://www.cambridge.org/core/product/3426948CD3813089AEF2450E474F92AD/core-reader"
+   },
+   {
+    "tipo": "libro",
+    "texto": "«Richard Jones Berwyn: Hanes Bywyd Rhyfeddol un o Arloeswyr y Wladfa», Gwasg Carreg Gwalch, 2025, 136 páginas (en galés)",
+    "sobre": "La vida de un hombre que vino en el Mimosa.",
+    "url": "https://www.siopcwlwm.co.uk/cy/products/richard-jones-berwyn-hanes-bywyd-rhyfeddol-un-o-arloeswyr-y-wladfa-hanes-bywyd-rhyfeddol-un-o-arloeswyr-y-wladfa",
+    "nota": "Todavía no pudimos leerlo."
+   },
+   {
+    "tipo": "diario",
+    "texto": "Thomas Jones, Glan Camwy, serie en Y Drafod, del 18 de junio al 22 de octubre de 1926 (en galés)",
+    "sobre": "Recuerdos de uno de los primeros colonos.",
+    "nota": "Todavía no pudimos leerlo."
+   },
+   {
+    "tipo": "web",
+    "texto": "«Roberts, Edwyn Cynrig», Diccionario Biográfico de Gales (en inglés)",
+    "sobre": "Cuenta cómo Edwyn Roberts recibió al barco con el dragón rojo flameando en la loma.",
+    "url": "https://biography.wales/article/s12-ROBE-EDW-1837.html"
+   },
+   {
+    "tipo": "web",
+    "texto": "Culturenet Cymru, «The voyage of the ‘Mimosa’, 1865», People’s Collection Wales (en inglés)",
+    "sobre": "Cuadernillo para escuelas sobre el viaje, con el diario de Richard Ellis, de 1865 a 1867.",
+    "url": "https://www.peoplescollection.wales/media/13305/download"
+   },
+   {
+    "tipo": "articulo",
+    "texto": "Marcelo Gavirati y Fernando Coronato, «Una nueva bandera para el viejo dragón», Estandarte 44, Asociación Argentina de Vexilología, 2004; en inglés, «New Flag of the Old Dragon», Flagmaster 110, 2003",
+    "sobre": "El estudio sobre la bandera de la colonia.",
+    "nota": "Todavía no pudimos leerlo."
+   },
+   {
+    "tipo": "web",
+    "texto": "Patricio G. Donato, «Hace 154 años zarpaba el velero Mimosa rumbo a la Patagonia», Bahía Sin Fondo, 28 de mayo de 2019",
+    "sobre": "En castellano: la botadura, el pasaje, una página de un diario de viaje y el final del barco.",
+    "url": "https://bahiasinfondo.blogspot.com/2019/05/hace-154-anos-zarpaba-el-velero-mimosa.html"
+   },
+   {
+    "tipo": "diario",
+    "texto": "«Una réplica exacta del velero Mimosa fue presentada en el Museo del Desembarco», El Chubut, 29 de julio de 2017",
+    "sobre": "Cómo se hizo la maqueta de Puerto Madryn sin un plano original.",
+    "url": "https://www.elchubut.com.ar/puerto-madryn/2017-7-28-22-33-8-una-replica-exacta-del-velero-mimosa-fue-presentada-en-el-museo-del-desembarco"
+   },
+   {
+    "tipo": "diario",
+    "texto": "«Se inició la IX Semana de la Cultura Galesa», Diario Jornada, 5 de febrero de 2024",
+    "sobre": "Cuenta que en diciembre de 2023 llegaron a Puerto Madryn dos copias de la pintura del barco.",
+    "url": "https://diariojornada.com.ar/362469/magazine/se_inicio_la_ix_semana_de_la_cultura_galesa_"
+   },
+   {
+    "tipo": "video",
+    "texto": "«Mimosa’s journey - Path of the Welsh to Patagonia», video de Martín Sotelano, 2015",
+    "sobre": "La llegada de los galeses y sus descendientes de hoy en el Chubut: las capillas, el té y el canto.",
+    "url": "https://www.youtube.com/watch?v=J2rkV7HH27M"
+   },
+   {
+    "tipo": "video",
+    "texto": "«Unveiling of the MIMOSA Memorial», video de Liverpool Ships & Sailors, 30 de mayo de 2015",
+    "sobre": "El día en que se descubrió el monumento de Liverpool, a 150 años del viaje.",
+    "url": "https://www.youtube.com/watch?v=VrAb1I8AiPI"
+   },
+   {
+    "tipo": "video",
+    "texto": "«El “armonio” de Robert Thomas que cruzó el océano en el velero Mimosa», video de la Municipalidad de Trelew, 2025",
+    "sobre": "La historia de un armonio que habría cruzado el mar en el Mimosa.",
+    "url": "https://www.youtube.com/watch?v=hKEsNqNhKIs",
+    "nota": "Que vino en el Mimosa es una tradición de la familia."
+   }
+  ]
+ },
+ "denby": {
+  "imagenes": [],
+  "leer": [
+   {
+    "tipo": "libro",
+    "texto": "Lewis Jones, «Cymru Newydd: Hanes y Wladva Gymreig», 1898 (en galés)",
+    "sobre": "Quién era J. H. Denby, los viajes del barquito a Patagones y su pérdida en febrero de 1868.",
+    "url": "https://cy.wikisource.org/wiki/Cymru_Newydd,_Hanes_Y_Wladva_Gymreig_(testun_cyfansawdd)"
+   },
+   {
+    "tipo": "web",
+    "texto": "Registro de muertes de la colonia, de Richard J. Berwyn, presentado por Jeremy Howat (en inglés)",
+    "sobre": "Los nombres de seis hombres que se perdieron con el Denby, entre ellos el capitán, Robert F. Nagle.",
+    "url": "https://www.argbrit.org/Patagonia/Berwyndeaths.htm"
+   },
+   {
+    "tipo": "libro",
+    "texto": "«Trelew, un desafío patagónico», tomo 3, El Regional, Rawson, 1997",
+    "sobre": "Trae en castellano los registros de Berwyn.",
+    "nota": "Todavía no pudimos leerlo."
+   }
+  ]
+ },
+ "myfanwy": {
+  "imagenes": [
+   {
+    "id": "myfanwy-telegrama",
+    "que": "Telegrama de los agentes marítimos: prometen el barco terminado para el 10 de octubre.",
+    "quien": "T. Beynon & Co.",
+    "fecha": "23 de agosto de 1869",
+    "donde": "Archivos de la Universidad de Bangor, Gales",
+    "numero": "cnp00422; People’s Collection Wales 14086",
+    "url": "https://www.peoplescollection.wales/items/14086",
+    "derechos": "consultar",
+    "nota": "Es un papel sobre el barco, no una imagen de él."
+   },
+   {
+    "id": "myfanwy-cartas-beynon",
+    "que": "Dos cartas de los agentes marítimos al pastor D. Lloyd Jones, sobre el barco.",
+    "quien": "T. Beynon & Co.",
+    "fecha": "23 de agosto de 1869",
+    "donde": "Archivos de la Universidad de Bangor, Gales",
+    "numero": "cnp00423, cnp00424 y cnp00425; People’s Collection Wales 13932 y 14087",
+    "url": "https://www.peoplescollection.wales/items/14087",
+    "derechos": "consultar",
+    "nota": "Son papeles sobre el barco, no una imagen de él."
+   },
+   {
+    "id": "myfanwy-carta-griffiths",
+    "que": "Carta de W. A. Griffiths al pastor D. Lloyd Jones.",
+    "quien": "W. A. Griffiths",
+    "fecha": "28 de agosto de 1869",
+    "donde": "Archivos de la Universidad de Bangor, Gales",
+    "numero": "cnp00427 y cnp00428; People’s Collection Wales 13933",
+    "url": "https://www.peoplescollection.wales/items/13933",
+    "derechos": "consultar",
+    "nota": "Es un papel sobre el barco; el capitán también se llamaba Griffiths, pero no está probado que sea él."
+   },
+   {
+    "id": "myfanwy-carta-bebell",
+    "que": "Carta de J. Wilson Bebell al pastor D. Lloyd Jones, escrita en las semanas del viaje.",
+    "quien": "J. Wilson Bebell",
+    "fecha": "23 de marzo de 1870",
+    "donde": "Archivos de la Universidad de Bangor, Gales",
+    "numero": "cnp00430; People’s Collection Wales 14089",
+    "url": "https://www.peoplescollection.wales/items/14089",
+    "derechos": "consultar",
+    "nota": "Es un papel sobre el barco, no una imagen de él."
+   }
+  ],
+  "leer": [
+   {
+    "tipo": "libro",
+    "texto": "Abraham Matthews, «Hanes y Wladfa Gymreig yn Patagonia», 1894, páginas 52 y 53 (en galés)",
+    "sobre": "El precio, la salida de Newport en 1870, la llegada en mayo y la venta del barco.",
+    "url": "https://archive.org/details/hanesywladfagym00mattgoog"
+   },
+   {
+    "tipo": "libro",
+    "texto": "Lewis Jones, «Cymru Newydd: Hanes y Wladva Gymreig», 1898, capítulo «Y Cwmni Ymvudol. Myvanwy a Rush» (en galés)",
+    "sobre": "Lo cuenta un pasajero: era un barco nuevo de 300 toneladas y vinieron once personas.",
+    "url": "https://cy.wikisource.org/wiki/Cymru_Newydd,_Hanes_Y_Wladva_Gymreig_(testun_cyfansawdd)"
+   },
+   {
+    "tipo": "web",
+    "texto": "Registro de nacimientos de la colonia, de Richard J. Berwyn, presentado por Jeremy Howat, n.º 49 (en inglés)",
+    "sobre": "Anota que Eluned Morgan nació a bordo del Myfanwy el 20 de marzo de 1870.",
+    "url": "https://www.argbrit.org/Patagonia/Berwynbirths.htm"
+   },
+   {
+    "tipo": "web",
+    "texto": "«Morgan, Eluned (1870-1938)», Diccionario Biográfico de Gales (en inglés)",
+    "sobre": "La vida de la escritora que nació a bordo, en el golfo de Vizcaya.",
+    "url": "https://biography.wales/article/s-MORG-ELU-1870"
+   },
+   {
+    "tipo": "web",
+    "texto": "Carta de T. Beynon & Co., 23 de agosto de 1869, con las notas del archivo de Bangor, People’s Collection Wales, 14087 (en inglés)",
+    "sobre": "Cuánto costó, por qué se llamó así y por qué no podía llevar más de once pasajeros.",
+    "url": "https://www.peoplescollection.wales/items/14087"
+   },
+   {
+    "tipo": "libro",
+    "texto": "Papeles de la Compañía Galesa de Colonización y Comercio, Archivos de la Universidad de Bangor, manuscritos 819 y 820 (en inglés)",
+    "sobre": "Papeles de la compañía dueña del barco, con un libro de actas.",
+    "url": "https://archiveshub.jisc.ac.uk/search/archives/29f2892b-f31a-3773-8beb-2e7ea24167c2",
+    "nota": "No sabemos todavía si nombran al Myfanwy."
+   }
+  ]
+ },
+ "rush": {
+  "imagenes": [
+   {
+    "id": "rush-versos-jeremiah",
+    "que": "Versos escritos a mano en honor de la señora Jeremiah, de Nueva York, pasajera del Rush.",
+    "quien": "David Caeronwy Harris",
+    "fecha": "1 de agosto de 1872",
+    "donde": "Archivos de la Universidad de Bangor, Gales",
+    "numero": "cnp00295 a cnp00297; People’s Collection Wales 13833",
+    "url": "https://www.peoplescollection.wales/items/13833",
+    "derechos": "consultar",
+    "nota": "Es sobre una pasajera, no una imagen del barco."
+   }
+  ],
+  "leer": [
+   {
+    "tipo": "libro",
+    "texto": "Lewis Jones, «Cymru Newydd: Hanes y Wladva Gymreig», 1898, capítulo «Y Llong Rush, o’r Unol Daleithau», página 24 (en galés)",
+    "sobre": "La carga, los 29 emigrantes, la tormenta que lo devolvió a Montevideo y cómo se dispersó el grupo.",
+    "url": "https://cy.wikisource.org/wiki/Cymru_Newydd,_Hanes_Y_Wladva_Gymreig_(testun_cyfansawdd)"
+   },
+   {
+    "tipo": "libro",
+    "texto": "Abraham Matthews, «Hanes y Wladfa Gymreig yn Patagonia», 1894, página 67 (en galés)",
+    "sobre": "El pastor viajó después en el Rush y cuenta cómo quedó varado al bajar el río Negro.",
+    "url": "https://archive.org/details/hanesywladfagym00mattgoog"
+   },
+   {
+    "tipo": "web",
+    "texto": "Versos de David Caeronwy Harris para la señora Jeremiah, People’s Collection Wales, 13833 (en inglés)",
+    "sobre": "La nota del archivo resume el viaje, la carga y la tormenta.",
+    "url": "https://www.peoplescollection.wales/items/13833",
+    "nota": "Dice que el viaje empezó el 1 de agosto de 1872, pero esa es la fecha de los versos."
+   },
+   {
+    "tipo": "web",
+    "texto": "«Davies, David Stephen (1841-1898)», Diccionario Biográfico de Gales (en inglés)",
+    "sobre": "La vida del pastor D. S. Davies: su primera compañía compró el Rush.",
+    "url": "https://biography.wales/article/s-DAVI-STE-1841"
+   }
+  ]
+ },
+ "electric-spark": {
+  "imagenes": [
+   {
+    "id": "electric-spark-lista",
+    "que": "Lista escrita a mano de los que iban en el barco cuando naufragó, con un recorte de diario.",
+    "quien": "No se sabe",
+    "fecha": "26 de marzo de 1874; el recorte, 26 de mayo de 1874",
+    "donde": "Colección particular",
+    "numero": "tbph_00331; People’s Collection Wales 619051",
+    "url": "https://www.peoplescollection.wales/items/619051",
+    "derechos": "consultar",
+    "nota": "Es un papel sobre el viaje, no una imagen del barco."
+   },
+   {
+    "id": "electric-spark-carta-naufragio",
+    "que": "Carta de D. S. Davies a Thomas Benbow Phillips, desde Brasil, sobre el naufragio.",
+    "quien": "D. S. Davies",
+    "fecha": "28 de abril de 1874",
+    "donde": "Colección particular",
+    "numero": "tbph_00308 y siguientes; People’s Collection Wales 617781",
+    "url": "https://www.peoplescollection.wales/items/617781",
+    "derechos": "consultar",
+    "nota": "Es un papel sobre el barco, no una imagen de él."
+   },
+   {
+    "id": "electric-spark-carta-salida",
+    "que": "Carta de D. S. Davies a Michael D. Jones, desde Nueva York, dos días antes de salir.",
+    "quien": "D. S. Davies",
+    "fecha": "12 de febrero de 1874",
+    "donde": "Archivos de la Universidad de Bangor, Gales",
+    "numero": "cnp00654 a cnp00656; People’s Collection Wales 14106",
+    "url": "https://www.peoplescollection.wales/items/14106",
+    "derechos": "consultar",
+    "nota": "Es un papel sobre el barco, no una imagen de él."
+   },
+   {
+    "id": "electric-spark-retrato-davies",
+    "que": "Retrato del pastor D. S. Davies (1841-1898), que guiaba al grupo.",
+    "quien": "H. Merz",
+    "fecha": "Sin fecha",
+    "donde": "Archivos de la Universidad de Bangor, Gales",
+    "numero": "cnp00609; People’s Collection Wales 14114",
+    "url": "https://www.peoplescollection.wales/items/14114",
+    "derechos": "consultar",
+    "nota": "Es un pasajero, no el barco."
+   },
+   {
+    "id": "electric-spark-jones-y-davies",
+    "que": "Los pastores Michael D. Jones y D. S. Davies, juntos.",
+    "quien": "No se sabe",
+    "fecha": "Hacia 1885",
+    "donde": "Archivos de la Universidad de Bangor, Gales",
+    "numero": "cnp00449; People’s Collection Wales 14101",
+    "url": "https://www.peoplescollection.wales/items/14101",
+    "derechos": "consultar",
+    "nota": "D. S. Davies fue pasajero; no es una imagen del barco."
+   }
+  ],
+  "leer": [
+   {
+    "tipo": "libro",
+    "texto": "Abraham Matthews, «Hanes y Wladfa Gymreig yn Patagonia», 1894, páginas 68 a 71 (en galés)",
+    "sobre": "No nombra el barco, pero cuenta que los galeses de Estados Unidos compraron uno y que llegaron al Chubut en agosto de 1874.",
+    "url": "https://archive.org/details/hanesywladfagym00mattgoog"
+   },
+   {
+    "tipo": "libro",
+    "texto": "D. S. Davies, «Adroddiad y Parch. D. S. Davies am sefyllfa y Wladfa Gymreig», Bala, 1875 (en galés)",
+    "sobre": "El informe sobre la colonia que escribió el que guiaba al grupo.",
+    "url": "https://www.peoplescollection.wales/items/8122",
+    "nota": "Todavía no pudimos leerlo."
+   },
+   {
+    "tipo": "web",
+    "texto": "Carta de D. S. Davies a T. B. Phillips, a bordo del vapor Galileo, Río de Janeiro, 13 de junio de 1874, People’s Collection Wales, 616321 (en inglés)",
+    "sobre": "Después del naufragio: 31 personas, todas de buen ánimo, en viaje a Buenos Aires.",
+    "url": "https://www.peoplescollection.wales/items/616321"
+   }
+  ]
+ },
+ "hipparchus": {
+  "imagenes": [
+   {
+    "id": "hipparchus-casco-bernstein",
+    "que": "El casco del Hipparchus en el rompeolas del astillero ASMAR, en Punta Arenas, en una foto en colores.",
+    "quien": "Erhard Bernstein",
+    "fecha": "Sin fecha (moderna)",
+    "donde": "Se ve en el sitio Tyne Built Ships",
+    "numero": "Hipparchus-1867.jpg y Hipparchus2-1867.jpg",
+    "url": "https://www.tynebuiltships.co.uk/H-Ships/hipparchus1867.html",
+    "derechos": "consultar"
+   },
+   {
+    "id": "hipparchus-rompeolas-watson",
+    "que": "Otra foto en colores del mismo rompeolas.",
+    "quien": "Doug y Myra Watson",
+    "fecha": "Sin fecha (moderna)",
+    "donde": "Se ve en el sitio Tyne Built Ships",
+    "numero": "Hipparchus3-1867.jpg",
+    "url": "https://www.tynebuiltships.co.uk/H-Ships/hipparchus1867.html",
+    "derechos": "consultar",
+    "nota": "El rompeolas está hecho con varios barcos, y la foto no dice cuál es el Hipparchus."
+   },
+   {
+    "id": "hipparchus-punta-arenas-1930",
+    "que": "Tres vistas de Punta Arenas; a lo lejos, los cascos viejos del Falstaff y del Hipparchus, uno al lado del otro.",
+    "quien": "Marine Photo Service",
+    "fecha": "Entre 1930 y 1939",
+    "donde": "Museo Marítimo Nacional, Greenwich, Londres",
+    "numero": "P94431, P94433 y P94437",
+    "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-1158837",
+    "derechos": "consultar"
+   }
+  ],
+  "leer": [
+   {
+    "tipo": "articulo",
+    "texto": "Mateo Martinic B., «La fragata “County of Peebles”, meritoria reliquia del puerto de Punta Arenas», Revista de Marina (Chile), 1977, n.º 4, página 430",
+    "sobre": "En castellano: dice que el Hipparchus es uno de los tres cascos del rompeolas.",
+    "url": "https://revistamarina.cl/revistas/1977/4/martinic.pdf"
+   },
+   {
+    "tipo": "articulo",
+    "texto": "Mateo Martinic B., «Restos de naves en las costas centro orientales del estrecho de Magallanes», Revista de Marina (Chile), 1978, n.º 1, página 98",
+    "sobre": "En castellano: cómo están puestos los tres cascos, desde la playa hacia el mar.",
+    "url": "https://revistamarina.cl/revistas/1978/1/martinic.pdf"
+   },
+   {
+    "tipo": "libro",
+    "texto": "Abraham Matthews, «Hanes y Wladfa Gymreig yn Patagonia», 1894, página 68 (en galés)",
+    "sobre": "Salió de Liverpool el 20 de abril de 1874 y llegó a Buenos Aires un mes después, tras un viaje cómodo.",
+    "url": "https://archive.org/details/hanesywladfagym00mattgoog"
+   }
+  ]
+ },
+ "luzerne": {
+  "imagenes": [],
+  "leer": [
+   {
+    "tipo": "libro",
+    "texto": "Abraham Matthews, «Hanes y Wladfa Gymreig yn Patagonia», 1894, página 76 (en galés)",
+    "sobre": "Sin nombrar el barco, cuenta cómo entró en el río Chubut y cómo sus dueños lo perdieron.",
+    "url": "https://archive.org/details/hanesywladfagym00mattgoog"
+   },
+   {
+    "tipo": "web",
+    "texto": "«Davies, David Stephen (1841-1898)», Diccionario Biográfico de Gales (en inglés)",
+    "sobre": "Cuenta que D. S. Davies consiguió el barco en Nueva York; lo escribe «Lucerne».",
+    "url": "https://biography.wales/article/s-DAVI-STE-1841"
+   }
+  ]
+ },
+ "vandyck": {
+  "imagenes": [],
+  "ojo": "Las fotos que circulan con el nombre Vandyck son de otros dos barcos, de 1911 y de 1921. No son el de este viaje.",
+  "leer": [
+   {
+    "tipo": "web",
+    "texto": "«SS Vandyck (1911)», Wikipedia (en inglés)",
+    "sobre": "Trata de un barco posterior, pero cuenta que el primer Vandyck era un vapor de 1867, comprado en 1873.",
+    "url": "https://en.wikipedia.org/wiki/SS_Vandyck_(1911)"
+   }
+  ]
+ },
+ "maskelyne": {
+  "imagenes": [
+   {
+    "id": "maskelyne-pintura",
+    "que": "Pintura del vapor con mar bravo: dos palos, una chimenea y el casco oscuro.",
+    "quien": "Carrier (solo se conoce el apellido)",
+    "fecha": "Sin fecha",
+    "donde": "No se sabe; se ve en el sitio Tyne Built Ships",
+    "numero": "Maskelyne-1874.jpg",
+    "url": "https://www.tynebuiltships.co.uk/M-Ships/maskelyne1874.html",
+    "derechos": "consultar",
+    "nota": "Puede ser del pintor Benjamin A. Carrier, pero no está probado."
+   }
+  ],
+  "leer": [
+   {
+    "tipo": "web",
+    "texto": "«Lamport and Holt», Wikipedia (en inglés)",
+    "sobre": "La historia de la empresa dueña, que pasó el barco a su compañía belga en 1889.",
+    "url": "https://en.wikipedia.org/wiki/Lamport_and_Holt",
+    "nota": "Otro sitio, Tyne Built Ships, dice 1886."
+   }
+  ]
+ },
+ "archimedes": {
+  "imagenes": [
+   {
+    "id": "archimedes-plano",
+    "que": "Plano de los palos y las velas del vapor Archimedes, del astillero que lo hizo.",
+    "quien": "Hall, Russell & Company, Aberdeen",
+    "fecha": "1874",
+    "donde": "Colecciones de la Municipalidad de Aberdeen",
+    "numero": "42349",
+    "url": "https://emuseum.aberdeencity.gov.uk/objects/42349/rigging-plan-of-the-steamship-archimedes-built-by-hall-rus",
+    "derechos": "consultar",
+    "nota": "Todavía no pudimos ver la imagen."
+   }
+  ],
+  "leer": []
+ },
+ "olbers": {
+  "imagenes": [],
+  "leer": []
+ },
+ "alice": {
+  "imagenes": [
+   {
+    "id": "alice-borrador-aviso",
+    "que": "Borrador del aviso del viaje del Alice, de Liverpool a la Patagonia.",
+    "quien": "No se sabe",
+    "fecha": "Octubre de 1877",
+    "donde": "Archivos de la Universidad de Bangor, Gales",
+    "numero": "cnp00419; People’s Collection Wales 14085",
+    "url": "https://www.peoplescollection.wales/items/14085",
+    "derechos": "consultar",
+    "nota": "Es un papel sobre el barco, no una imagen de él."
+   }
+  ],
+  "leer": [
+   {
+    "tipo": "web",
+    "texto": "Borrador del aviso del viaje del Alice, octubre de 1877, Archivos de la Universidad de Bangor, People’s Collection Wales, 14085 (en inglés)",
+    "sobre": "Cuándo pensaba salir y a quién había que escribirle para viajar.",
+    "url": "https://www.peoplescollection.wales/items/14085",
+    "nota": "Muestra el plan, no que el barco haya salido."
+   }
+  ]
+ },
+ "leibnitz": {
+  "imagenes": [],
+  "leer": [
+   {
+    "tipo": "web",
+    "texto": "Tyne Built Ships, «Leibnitz 1873» (en inglés)",
+    "sobre": "Dónde y cuándo se hizo, cuánto medía y cómo terminó, desarmado en 1896.",
+    "url": "https://www.tynebuiltships.co.uk/L-Ships/leibnitz1873.html"
+   },
+   {
+    "tipo": "web",
+    "texto": "«Lamport and Holt», Wikipedia (en inglés)",
+    "sobre": "La historia de la empresa dueña del barco.",
+    "url": "https://en.wikipedia.org/wiki/Lamport_and_Holt"
+   }
+  ]
+ },
+ "galileo": {
+  "imagenes": [
+   {
+    "id": "galileo-foto",
+    "que": "Foto en blanco y negro del vapor en el mar, visto de costado, con dos palos y una chimenea.",
+    "quien": "No se sabe",
+    "fecha": "Entre 1873 y 1899",
+    "donde": "Colección Don Fox, según el sitio Tyne Built Ships",
+    "numero": "Galileo-1873.jpg",
+    "url": "https://www.tynebuiltships.co.uk/G-Ships/galileo1873.html",
+    "derechos": "consultar",
+    "nota": "El nombre no se lee en la foto; la empresa tuvo antes otro Galileo, de 1864."
+   }
+  ],
+  "leer": [
+   {
+    "tipo": "web",
+    "texto": "Tyne Built Ships, «Galileo 1873» (en inglés)",
+    "sobre": "Dónde y cuándo se hizo, cuánto medía y cómo terminó, desarmado en Génova en 1899.",
+    "url": "https://www.tynebuiltships.co.uk/G-Ships/galileo1873.html"
+   },
+   {
+    "tipo": "web",
+    "texto": "Carta de D. S. Davies a T. B. Phillips, a bordo del vapor Galileo, Río de Janeiro, 13 de junio de 1874, People’s Collection Wales, 616321 (en inglés)",
+    "sobre": "Un vapor Galileo llevó a Buenos Aires a los náufragos del Electric Spark.",
+    "url": "https://www.peoplescollection.wales/items/616321",
+    "nota": "Todo indica que es el mismo barco, pero la carta no nombra a la empresa."
+   },
+   {
+    "tipo": "web",
+    "texto": "«Lamport and Holt», Wikipedia (en inglés)",
+    "sobre": "La historia de la empresa dueña del barco.",
+    "url": "https://en.wikipedia.org/wiki/Lamport_and_Holt"
+   }
+  ]
+ },
+ "handel": {
+  "imagenes": [],
+  "leer": [
+   {
+    "tipo": "web",
+    "texto": "Tyne Built Ships, «Handel 1881» (en inglés)",
+    "sobre": "Se botó el 30 de julio de 1881: era nuevo cuando hizo este viaje.",
+    "url": "https://www.tynebuiltships.co.uk/H-Ships/handel1881.html"
+   }
+  ]
+ },
+ "sirius": {
+  "imagenes": [],
+  "leer": [
+   {
+    "tipo": "web",
+    "texto": "Tyne Built Ships, «Sirius 1869» (en inglés)",
+    "sobre": "Dónde y cuándo se hizo, cuánto medía y cómo terminó, desarmado en Génova en 1899.",
+    "url": "https://www.tynebuiltships.co.uk/S-Ships/sirius1869.html",
+    "nota": "Probablemente es el barco de este viaje: coinciden el nombre, el puerto y las fechas."
+   }
+  ]
+ },
+ "pliny": {
+  "imagenes": [
+   {
+    "id": "pliny-naufragio-harpers",
+    "que": "El naufragio del Pliny en la costa de Nueva Jersey, en mayo de 1882, con dos escenas del rescate.",
+    "quien": "Graham, sobre dibujos de Theo. R. Davis",
+    "fecha": "27 de mayo de 1882",
+    "donde": "Revista Harper’s Weekly, Nueva York, vol. 26, n.º 1327",
+    "url": "https://en.wikipedia.org/wiki/File:The_Wreck_of_the_%27Pliny%27_at_Deal_Beach,_New_Jersey,_Saturday,_May_13.PNG",
+    "derechos": "libre",
+    "credito": "Dominio público en Estados Unidos. Harper’s Weekly, 1882",
+    "miniatura": "pliny-naufragio-harpers.webp",
+    "ancho": 640,
+    "alto": 430,
+    "nota": "Se perdió pocos meses después de traer a los galeses."
+   },
+   {
+    "id": "pliny-foto-liverpool",
+    "que": "Foto del Pliny, de la empresa Lamport & Holt.",
+    "quien": "No se sabe",
+    "fecha": "Sin fecha",
+    "donde": "Museos Nacionales de Liverpool",
+    "numero": "MCR/11/235",
+    "url": "https://www.liverpoolmuseums.org.uk/artifact/photograph-of-pliny-lamport-and-holt",
+    "derechos": "consultar",
+    "nota": "Todavía no pudimos ver la imagen. Falta saber si es este barco u otro con el mismo nombre."
+   },
+   {
+    "id": "pliny-foto-mariners",
+    "que": "Imagen del Pliny en un sitio de buceo de Nueva Jersey.",
+    "quien": "No se sabe",
+    "fecha": "Sin fecha",
+    "donde": "The Mariners’ Museum, Newport News, Estados Unidos",
+    "url": "https://njscuba.net/dive-sites/new-jersey-dive-sites/manasquan-chart/pliny/",
+    "derechos": "consultar",
+    "nota": "Todavía no pudimos ver la imagen. Puede ser la misma foto que la de Liverpool."
+   }
+  ],
+  "leer": [
+   {
+    "tipo": "articulo",
+    "texto": "Harper’s Weekly, Nueva York, vol. 26, n.º 1327, 27 de mayo de 1882, página 327 (en inglés)",
+    "sobre": "El relato del naufragio, con el grabado.",
+    "url": "https://archive.org/details/sim_harpers-weekly_harpers-weekly_1882-05-27_26_1327_0"
+   },
+   {
+    "tipo": "libro",
+    "texto": "«Annual Report of the Operations of the United States Life-Saving Service», Washington, 1883, páginas 222 y 223 (en inglés)",
+    "sobre": "El informe oficial del rescate: 61 personas a bordo, 25 de ellas pasajeros.",
+    "url": "https://archive.org/details/annualreportope02servgoog"
+   },
+   {
+    "tipo": "libro",
+    "texto": "William Douglas O’Connor, «Heroes of the Storm», Houghton, Mifflin and Co., Boston, 1904, páginas 156 a 167 (en inglés)",
+    "sobre": "Un capítulo entero sobre el naufragio y el rescate.",
+    "url": "https://archive.org/details/heroesofstorm00ocon"
+   },
+   {
+    "tipo": "web",
+    "texto": "Lista de los primeros vapores hechos en Barrow, Universidad de Liverpool (en inglés)",
+    "sobre": "Las toneladas del barco y el año en que se hizo, 1878.",
+    "url": "https://www.liverpool.ac.uk/~cmi/books/earlySS/morecSS.html"
+   },
+   {
+    "tipo": "articulo",
+    "texto": "«Heroes of the Life Saving Stations», American Heritage, vol. 71, n.º 3, 2026 (en inglés)",
+    "sobre": "Un relato corto y moderno del rescate.",
+    "url": "https://www.americanheritage.com/heroes-life-saving-stations",
+    "nota": "Da 55 pasajeros; el informe oficial dice 25."
+   }
+  ]
+ },
+ "maskelyne-1882": {
+  "imagenes": [
+   {
+    "id": "maskelyne-1882-pintura",
+    "que": "Pintura del vapor con mar bravo: dos palos, una chimenea y el casco oscuro.",
+    "quien": "Carrier (solo se conoce el apellido)",
+    "fecha": "Sin fecha",
+    "donde": "No se sabe; se ve en el sitio Tyne Built Ships",
+    "numero": "Maskelyne-1874.jpg",
+    "url": "https://www.tynebuiltships.co.uk/M-Ships/maskelyne1874.html",
+    "derechos": "consultar",
+    "nota": "Muy probablemente el barco de 1882 es el mismo que el de 1875."
+   }
+  ],
+  "leer": [
+   {
+    "tipo": "web",
+    "texto": "Tyne Built Ships, «Maskelyne 1874» (en inglés)",
+    "sobre": "Cuánto medía, para cuántos pasajeros se hizo y cómo se hundió, en 1903.",
+    "url": "https://www.tynebuiltships.co.uk/M-Ships/maskelyne1874.html"
+   },
+   {
+    "tipo": "web",
+    "texto": "«Lamport and Holt», Wikipedia (en inglés)",
+    "sobre": "La historia de la empresa dueña del barco.",
+    "url": "https://en.wikipedia.org/wiki/Lamport_and_Holt"
+   }
+  ]
+ },
+ "holbein": {
+  "imagenes": [],
+  "leer": [
+   {
+    "tipo": "web",
+    "texto": "Tyne Built Ships, «Holbein 1882» (en inglés)",
+    "sobre": "Dónde y cuándo se hizo, cuánto medía y su vida después, con el nombre Tambre, en Barcelona.",
+    "url": "https://www.tynebuiltships.co.uk/H-Ships/holbein1882.html"
+   }
+  ]
+ },
+ "vesta": {
+  "imagenes": [
+   {
+    "id": "vesta-nueva-orleans",
+    "que": "El Vesta en el puerto de Nueva Orleans, de costado.",
+    "quien": "New Orleans View Co.",
+    "fecha": "Entre 1889 y 1898, por los dueños que tenía",
+    "donde": "Museos Nacionales de Liverpool, Archivo Marítimo, colección T. & J. Harrison",
+    "numero": "B/HAR/13/40 y B/HAR/13/36",
+    "url": "https://www.liverpoolmuseums.org.uk/artifact/ss-vesta-harrison-line-3",
+    "derechos": "consultar",
+    "nota": "Son dos copias de la misma foto, de después del viaje. Es una de las dos que seguimos para dibujar el barco en 3D."
+   },
+   {
+    "id": "vesta-otras-fotos-harrison",
+    "que": "El Vesta amarrado, visto desde la proa, con su nombre a la vista.",
+    "quien": "No se sabe",
+    "fecha": "Sin fecha; lo más probable es que sea de entre 1889 y 1898",
+    "donde": "Museos Nacionales de Liverpool, Archivo Marítimo, colección T. & J. Harrison",
+    "numero": "B/HAR/13/38 y B/HAR/13/39",
+    "url": "https://www.liverpoolmuseums.org.uk/artifact/ss-vesta-harrison-line-1",
+    "derechos": "consultar",
+    "nota": "Son dos copias de la misma foto. Es la otra que seguimos para dibujar el barco. El diario El Chubut la publicó el 28 de julio de 2026. Los números están sin confirmar."
+   },
+   {
+    "id": "vesta-obras-ferrocarril",
+    "que": "El comienzo de las obras del ferrocarril del Chubut, para el que vinieron los pasajeros.",
+    "quien": "No se sabe",
+    "fecha": "1886",
+    "donde": "No se sabe; se ve en el sitio Railways of the Far South",
+    "url": "https://railwaysofthefarsouth.co.uk/02bfcccconstruction.html",
+    "derechos": "consultar",
+    "nota": "No es el barco; el mismo sitio muestra otra foto de las obras, de 1887."
+   },
+   {
+    "id": "vesta-puerto-madryn-1887",
+    "que": "Grabado de Puerto Madryn, con una goleta adelante y un tren a vapor atrás.",
+    "quien": "No se sabe",
+    "fecha": "1887",
+    "donde": "The Illustrated London News, 1887, página 137; lo ofrece la agencia Mary Evans",
+    "numero": "10219522",
+    "url": "https://www.maryevans.com/history/port-madryn-nuevo-gulf-patagonia-1887-10219522",
+    "derechos": "consultar",
+    "nota": "Todavía no pudimos ver la imagen. No es el Vesta: es el puerto, un año después."
+   }
+  ],
+  "leer": [
+   {
+    "tipo": "diario",
+    "texto": "El Chubut, 28 de julio de 2026 (texto de Meirion Griffiths; traducción del Museo Pueblo de Luis)",
+    "sobre": "Los dueños del barco, su botadura en 1881, el viaje y el naufragio de 1898.",
+    "url": "https://www.elchubut.com.ar/regionales/2026-7-28-8-53-0-vesta-el-barco-que-trajo-el-ferrocarril-al-chubut-entre-tragedias-y-rituales"
+   },
+   {
+    "tipo": "web",
+    "texto": "Patricio G. Donato, «Recuerdos del vapor Vesta», Bahía Sin Fondo, 21 de noviembre de 2013",
+    "sobre": "En castellano: los recuerdos de James H. Rowlands, que vino en el barco, publicados en el Golfo Nuevo en 1946, y recortes de 1886.",
+    "url": "https://bahiasinfondo.blogspot.com/2013/11/recuerdos-del-vapor-vesta.html"
+   },
+   {
+    "tipo": "video",
+    "texto": "«Vapor Vesta: trazas de un mundo sobre rieles», charla del CEHYS, Puerto Madryn, 25 de julio de 2026",
+    "sobre": "Una hora y media sobre el barco y el ferrocarril, con cartas de la época.",
+    "url": "https://www.youtube.com/watch?v=jlr1YhRjGAI"
+   },
+   {
+    "tipo": "diario",
+    "texto": "«Charla sobre el Vesta y el Ferrocarril Central», Diario Jornada, 24 de julio de 2026",
+    "sobre": "El anuncio de esa charla, por los 140 años de la llegada.",
+    "url": "https://diariojornada.com.ar/420583/espectaculos/charla_sobre_el_vesta_y_el_ferrocarril_central"
+   },
+   {
+    "tipo": "libro",
+    "texto": "Lewis Jones, «Cymru Newydd: Hanes y Wladva Gymreig», 1898, capítulo sobre el ferrocarril (en galés)",
+    "sobre": "La llegada el día del Desembarco y cómo llevaron a las familias al valle en los carros de los colonos.",
+    "url": "https://cy.wikisource.org/wiki/Cymru_Newydd,_Hanes_Y_Wladva_Gymreig_(testun_cyfansawdd)"
+   },
+   {
+    "tipo": "libro",
+    "texto": "Abraham Matthews, «Hanes y Wladfa Gymreig yn Patagonia», 1894, página 98 (en galés)",
+    "sobre": "La llegada el 28 de julio de 1886 y el descontento de los que esperaban tierras.",
+    "url": "https://archive.org/details/hanesywladfagym00mattgoog"
+   },
+   {
+    "tipo": "web",
+    "texto": "Railways of the Far South, página sobre la construcción del ferrocarril del Chubut (en inglés)",
+    "sobre": "La obra para la que vinieron los pasajeros del Vesta.",
+    "url": "https://railwaysofthefarsouth.co.uk/02bfcccconstruction.html"
+   },
+   {
+    "tipo": "web",
+    "texto": "Railways of the Far South, página sobre las locomotoras (en inglés)",
+    "sobre": "Las dos primeras locomotoras, de 1886.",
+    "url": "https://railwaysofthefarsouth.co.uk/02cfccclocos.html",
+    "nota": "Es probable que vinieran en el Vesta, pero la página no lo dice."
+   },
+   {
+    "tipo": "libro",
+    "texto": "Kenneth Skinner, «Railway in the Desert», Beechen Green Books, Wolverhampton, 1984 (en inglés)",
+    "sobre": "La vida de E. J. Williams, el primer ingeniero del ferrocarril.",
+    "nota": "Todavía no pudimos leerlo."
+   },
+   {
+    "tipo": "libro",
+    "texto": "Clemente I. Dumrauf, «El Ferrocarril Central Chubut», Centro de Estudios Históricos y Sociales, Puerto Madryn, 1993",
+    "sobre": "Cómo se planeó y se hizo el ferrocarril.",
+    "nota": "Todavía no pudimos leerlo."
+   },
+   {
+    "tipo": "libro",
+    "texto": "Susana M. López de Monedero y otros, «Historia del Ferrocarril Central del Chubut: aportes preliminares», Universidad Nacional de la Patagonia, 1988",
+    "sobre": "Historia del ferrocarril.",
+    "nota": "Todavía no pudimos leerlo."
+   },
+   {
+    "tipo": "libro",
+    "texto": "Graeme Cubbin, «Harrisons of Liverpool: A Chronicle of Ships and Men, 1830-2002», World Ship Society, Gravesend, 2003 (en inglés)",
+    "sobre": "La historia de la empresa dueña del barco desde 1889.",
+    "url": "https://cmhs-data.exeter.ac.uk/cmhs-data/rasor/5606",
+    "nota": "Todavía no pudimos leerlo."
+   },
+   {
+    "tipo": "libro",
+    "texto": "Francis E. Hyde, con J. R. Harris y A. M. Bourn, «Shipping Enterprise and Management 1830-1939: Harrisons of Liverpool», Universidad de Liverpool, 1967 (en inglés)",
+    "sobre": "Otra historia de la misma empresa.",
+    "url": "https://ssgbt.adlibhosting.com/ais6/Details/document/300000263",
+    "nota": "Todavía no pudimos leerlo."
+   },
+   {
+    "tipo": "video",
+    "texto": "«Ferrocarril Central del Chubut - Pequeña Historia de un Largo Tren», video",
+    "sobre": "La historia del tren que vinieron a construir los pasajeros del Vesta.",
+    "url": "https://www.youtube.com/watch?v=MC-4s5sbCwU"
+   },
+   {
+    "tipo": "video",
+    "texto": "«Memoria de Puerto Madryn», video del CEHYS, 1988",
+    "sobre": "La historia de la ciudad, que nació con el ferrocarril.",
+    "url": "https://www.youtube.com/watch?v=cGyHacSektw"
+   }
+  ]
+ },
+ "buffon": {
+  "imagenes": [],
+  "leer": [
+   {
+    "tipo": "web",
+    "texto": "Tyne Built Ships, «Buffon 1883» (en inglés)",
+    "sobre": "Dónde y cuándo se hizo, cuánto medía y su vida después, con el nombre Tijuca, en Río de Janeiro.",
+    "url": "https://www.tynebuiltships.co.uk/B-Ships/buffon1883.html"
+   },
+   {
+    "tipo": "web",
+    "texto": "uboat.net, «Ships hit during WWI: Tijuca» (en inglés)",
+    "sobre": "Su final: lo hundió un submarino alemán en 1917, sin muertos.",
+    "url": "https://uboat.net/wwi/ships_hit/6910.html",
+    "nota": "Este sitio dice que fue el UC 36; Tyne Built Ships, el UB 36."
+   }
+  ]
+ },
+ "gulf-of-trinidad": {
+  "imagenes": [],
+  "leer": [
+   {
+    "tipo": "web",
+    "texto": "«Gulf of Trinidad», Passengers in History, Museo Marítimo de Australia del Sur (en inglés)",
+    "sobre": "Un vapor de 1887, hecho en Middlesbrough, que viajó a Australia entre 1891 y 1894.",
+    "nota": "Muy probablemente es el mismo barco, pero no está probado."
+   }
+  ]
+ },
+ "orita": {
+  "imagenes": [
+   {
+    "id": "orita-foto-queensland",
+    "que": "El vapor Orita visto de costado, en una foto borrosa.",
+    "quien": "No se sabe",
+    "fecha": "Sin fecha",
+    "donde": "Biblioteca John Oxley, Biblioteca del Estado de Queensland, Australia",
+    "numero": "146939",
+    "url": "https://commons.wikimedia.org/wiki/File:StateLibQld_1_146939_Orita_(ship).jpg",
+    "derechos": "libre",
+    "credito": "Dominio público en Australia. Biblioteca del Estado de Queensland, vía Wikimedia Commons",
+    "miniatura": "orita-foto-queensland.webp",
+    "ancho": 640,
+    "alto": 264
+   },
+   {
+    "id": "orita-gravesend-remolcador",
+    "que": "Tres fotos del Orita en el río Támesis, cerca de Londres, con el remolcador Game Cock.",
+    "quien": "F. C. Gould & Son",
+    "fecha": "Entre 1903 y 1914",
+    "donde": "Museo Marítimo Nacional, Greenwich, Londres, colección Gould",
+    "numero": "G111 (G1816 es una copia), G1158 y G1159",
+    "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-959111",
+    "derechos": "consultar",
+    "nota": "La G111 es la vista más clara que conocemos del barco."
+   },
+   {
+    "id": "orita-gravesend-pasajeros",
+    "que": "El Orita en el río Támesis, con una lancha al lado que lleva pasajeros.",
+    "quien": "F. C. Gould & Son",
+    "fecha": "Entre 1903 y 1914",
+    "donde": "Museo Marítimo Nacional, Greenwich, Londres, colección Gould",
+    "numero": "G112",
+    "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-956858",
+    "derechos": "consultar"
+   },
+   {
+    "id": "orita-postales",
+    "que": "Tres postales del Orita: dos de la empresa y una en La Rochelle, Francia.",
+    "quien": "No se sabe",
+    "fecha": "Sin fecha",
+    "donde": "Simplon Postcards",
+    "numero": "Orita-01, Orita-02 y Orita-03",
+    "url": "https://simplonpc.co.uk/PSNC2.html",
+    "derechos": "consultar"
+   }
+  ],
+  "leer": [
+   {
+    "tipo": "web",
+    "texto": "«Orita (I)», barcos de la Pacific Steam Navigation Company, ecsodus.com (en inglés)",
+    "sobre": "Cuánto medía, cuántos pasajeros llevaba en cada clase y cómo terminó, desarmado en 1931.",
+    "url": "https://ecsodus.com/PSNC/fleet/Orita1.html"
+   },
+   {
+    "tipo": "web",
+    "texto": "Simplon Postcards, Pacific Steam Navigation Company, página 2 (en inglés)",
+    "sobre": "Una historia corta del barco, con tres postales.",
+    "url": "https://simplonpc.co.uk/PSNC2.html"
+   },
+   {
+    "tipo": "web",
+    "texto": "Lista de la tripulación del Orita, 1915, Museo Marítimo Nacional, Greenwich, RSS/CL/1915/3699/23D (en inglés)",
+    "sobre": "Quiénes trabajaban a bordo en 1915, cuatro años después de este viaje.",
+    "url": "https://www.rmg.co.uk/collections/archive/rmgc-object-661057"
+   },
+   {
+    "tipo": "libro",
+    "texto": "«Pacific Line to East & West Coasts of South America: Handbook», Biblioteca de Mapas Osher, Universidad del Sur de Maine (en inglés)",
+    "sobre": "Guía de viaje de la empresa, que nombra el barco.",
+    "url": "https://digitalcommons.usm.maine.edu/oml-morse-collection-gallery/2127",
+    "nota": "Todavía no pudimos leerla."
+   },
+   {
+    "tipo": "libro",
+    "texto": "Ian Collard, «Pacific Steam Navigation Company: Fleet List & History», Amberley, 2014, 160 páginas (en inglés)",
+    "sobre": "Los barcos y la historia de la empresa dueña.",
+    "url": "https://www.theportobellobookshop.com/9781445634845",
+    "nota": "Todavía no pudimos leerlo."
+   },
+   {
+    "tipo": "libro",
+    "texto": "Michael J. Y. Roberts, libro sobre la Pacific Steam Navigation Company, Royal Philatelic Society London, ISBN 978-1-913015-20-6 (en inglés)",
+    "sobre": "Historia de la empresa, con la lista de sus barcos y sus postales.",
+    "url": "https://rpsl.org.uk/Home/Publications/Books/Pacific-Steam-Navigation-Company",
+    "nota": "Todavía no pudimos leerlo."
+   },
+   {
+    "tipo": "libro",
+    "texto": "«By Royal Charter: the steam conquistadores: a history of the Pacific Steam Navigation Company», 1977, 44 páginas (en inglés)",
+    "sobre": "Historia corta de la empresa, hecha por ella misma.",
+    "url": "https://www.rmg.co.uk/collections/library/rmgl-7230",
+    "nota": "Todavía no pudimos leerlo."
+   }
+  ]
+ },
+ "orcoma": {
+  "imagenes": [
+   {
+    "id": "orcoma-pintura-carrier",
+    "que": "El Orcoma con mar bravo, pintado al óleo.",
+    "quien": "Benjamin A. Carrier (hacia 1862-1915)",
+    "fecha": "1910",
+    "donde": "Museo Marítimo de Merseyside, Museos Nacionales de Liverpool",
+    "numero": "MMM.2007.45",
+    "url": "https://commons.wikimedia.org/wiki/File:Benjamin_A._Carrier_(c.1862-1915)_-_SS_%27Orcoma%27_-_MMM.2007.45_-_Merseyside_Maritime_Museum.jpg",
+    "derechos": "libre",
+    "credito": "Dominio público. Benjamin A. Carrier, vía Wikimedia Commons",
+    "miniatura": "orcoma-pintura-carrier.webp",
+    "ancho": 640,
+    "alto": 367
+   },
+   {
+    "id": "orcoma-impreso-1912",
+    "que": "Imagen impresa del Orcoma, con el nombre del barco y de la empresa abajo.",
+    "quien": "No se sabe",
+    "fecha": "1912",
+    "donde": "Se ve en el sitio Grace’s Guide",
+    "numero": "Im1912Comet-Orcoma.jpg",
+    "url": "https://www.gracesguide.co.uk/File:Im1912Comet-Orcoma.jpg",
+    "derechos": "consultar"
+   },
+   {
+    "id": "orcoma-postal-seda",
+    "que": "Postal con el Orcoma tejido en seda.",
+    "quien": "No se sabe",
+    "fecha": "Sin fecha",
+    "donde": "Museo Marítimo Nacional, Greenwich, Londres",
+    "numero": "TXT0358",
+    "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-71173",
+    "derechos": "consultar"
+   },
+   {
+    "id": "orcoma-postales",
+    "que": "Cinco postales del Orcoma: una de la empresa, dos en La Pallice, el puerto de La Rochelle, y dos fotos, una de ellas en Liverpool.",
+    "quien": "No se sabe",
+    "fecha": "Sin fecha",
+    "donde": "Simplon Postcards",
+    "numero": "Orcoma-01 a Orcoma-05",
+    "url": "https://simplonpc.co.uk/PSNC2.html",
+    "derechos": "consultar"
+   },
+   {
+    "id": "orcoma-foto-puerto",
+    "que": "Foto del Orcoma en un puerto, con la chimenea clara.",
+    "quien": "No se sabe",
+    "fecha": "Sin fecha",
+    "donde": "Photo Ships, según el sitio Naval-History.Net",
+    "numero": "PhotoWW1-08amcOrcoma1PS.JPG",
+    "url": "https://naval-history.net/OWShips-WW1-08-HMS_Orcoma.htm",
+    "derechos": "consultar",
+    "nota": "Por el color de la chimenea, parece posterior al viaje de 1914."
+   }
+  ],
+  "leer": [
+   {
+    "tipo": "web",
+    "texto": "Naval-History.Net, «HMS Orcoma», diarios de a bordo (en inglés)",
+    "sobre": "Qué hizo el barco en la guerra, desde marzo de 1915, pocos meses después de este viaje.",
+    "url": "https://naval-history.net/OWShips-WW1-08-HMS_Orcoma.htm"
+   },
+   {
+    "tipo": "web",
+    "texto": "Lista de la tripulación del Orcoma, 1915, Museo Marítimo Nacional, Greenwich, RSS/CL/1915/3844/1A (en inglés)",
+    "sobre": "Quiénes trabajaban a bordo un año después de este viaje.",
+    "url": "https://www.rmg.co.uk/collections/archive/rmgc-object-663044"
+   },
+   {
+    "tipo": "libro",
+    "texto": "Ernest Protheroe, «Every Boy’s Book of Railways and Steamships», Londres, 1911, página 320 (en inglés)",
+    "sobre": "Dice que era el vapor más grande de la empresa, en la línea de Liverpool al Callao por el Río de la Plata.",
+    "url": "https://archive.org/details/everyboysbookofr00prot"
+   },
+   {
+    "tipo": "libro",
+    "texto": "«Pacific Line to East & West Coasts of South America: Handbook», Biblioteca de Mapas Osher, Universidad del Sur de Maine (en inglés)",
+    "sobre": "Guía de viaje de la empresa, que nombra el barco.",
+    "url": "https://digitalcommons.usm.maine.edu/oml-morse-collection-gallery/2127",
+    "nota": "Todavía no pudimos leerla."
+   },
+   {
+    "tipo": "web",
+    "texto": "Simplon Postcards, Pacific Steam Navigation Company, página 2 (en inglés)",
+    "sobre": "Una historia corta del barco, con cinco postales.",
+    "url": "https://simplonpc.co.uk/PSNC2.html"
+   },
+   {
+    "tipo": "libro",
+    "texto": "Ian Collard, «Pacific Steam Navigation Company: Fleet List & History», Amberley, 2014, 160 páginas (en inglés)",
+    "sobre": "Los barcos y la historia de la empresa dueña.",
+    "url": "https://www.theportobellobookshop.com/9781445634845",
+    "nota": "Todavía no pudimos leerlo."
+   },
+   {
+    "tipo": "libro",
+    "texto": "«By Royal Charter: the steam conquistadores: a history of the Pacific Steam Navigation Company», 1977, 44 páginas (en inglés)",
+    "sobre": "Historia corta de la empresa, hecha por ella misma.",
+    "url": "https://www.rmg.co.uk/collections/library/rmgl-7230",
+    "nota": "Todavía no pudimos leerlo."
+   }
+  ]
+ }
+}

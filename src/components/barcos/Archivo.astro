@@ -1,0 +1,53 @@
+---
+/** The pictures of a ship, with where each original is, and what to read about her. On a ship's page (`h` = 3) or on her card in the index (4). */
+import { porTipo, type Archivo, type Imagen } from '../../lib/barcos/archivo';
+import { url } from '../../lib/paths';
+interface Props { archivo: Archivo; nombre: string; h?: 3 | 4 }
+const { archivo, nombre, h = 3 } = Astro.props;
+const H = `h${h}` as 'h3';
+const conFoto = archivo.imagenes.filter((i) => i.miniatura), sinFoto = archivo.imagenes.filter((i) => !i.miniatura);
+const href = (u: string) => (u.startsWith('/') ? url(u.slice(1)) : u), rel = (u: string) => (u.startsWith('/') ? undefined : 'noopener');
+const datos = (i: Imagen): [string, string][] => [['Autor', i.quien], ['Fecha', i.fecha], ['Original', [i.donde, i.numero].filter(Boolean).join(', ')], ...(i.credito ? [['Derechos', i.credito] as [string, string]] : [])];
+---
+<div class="archivo">
+  <H>Imágenes</H>
+  {archivo.imagenes.length === 0 && <p class="measure">No conocemos ninguna imagen de este barco ({nombre}). Si tenés una, <a href={url('contacto')}>escribinos</a>.</p>}
+  {conFoto.length > 0 && (
+    <ul class="laminas">
+      {conFoto.map((i) => (
+        <li data-imagen={i.id}>
+          <a href={href(i.url)} rel={rel(i.url)}><img src={url(`barcos/archivo/${i.miniatura}`)} alt={i.que} width={i.ancho} height={i.alto} loading="lazy" /><span>Ver el original</span></a>
+          <p><b>{i.que}</b></p>
+          <dl>{datos(i).map(([k, x]) => <div><dt>{k}</dt><dd>{x}</dd></div>)}</dl>
+          {i.nota && <p>{i.nota}</p>}
+        </li>
+      ))}
+    </ul>
+  )}
+  {sinFoto.length > 0 && (
+    <details open={h === 3 && conFoto.length === 0}>
+      <summary>{conFoto.length ? 'Otras imágenes' : 'Imágenes'} que se ven en otro sitio ({sinFoto.length})<span class="sr-only">: {nombre}</span></summary>
+      <ul class="originales">
+        {sinFoto.map((i) => (
+          <li data-imagen={i.id}>
+            <a href={href(i.url)} rel={rel(i.url)}>{i.que}</a>
+            <dl>{datos(i).map(([k, x]) => <div><dt>{k}</dt><dd>{x}</dd></div>)}</dl>
+            {i.nota && <p>{i.nota}</p>}
+          </li>
+        ))}
+      </ul>
+    </details>
+  )}
+  {archivo.ojo && <p class="ojo measure"><b>Cuidado con esta imagen.</b> {archivo.ojo}</p>}
+  {archivo.leer.length > 0 && (
+    <>
+      <H>Para leer y ver más</H>
+      {porTipo(archivo.leer).map(([tipo, ls]) => (
+        <div class="lecturas">
+          <p class="tipo"><b>{tipo}</b></p>
+          <ul class="lista">{ls.map((l) => <li>{l.url ? <a href={href(l.url)} rel={rel(l.url)}>{l.texto}</a> : l.texto}<br />{l.sobre}{l.nota && ` ${l.nota}`}</li>)}</ul>
+        </div>
+      ))}
+    </>
+  )}
+</div>

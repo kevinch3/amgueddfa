@@ -3,6 +3,7 @@
  * One ship: how she was, life on board, the sea, the families, who died and what is still unknown, always in that order
  * (docs/superpowers/specs/2026-12-29-barcos-por-barco-design.md). Its texts are Spanish, like Lugares (#312).
  */
+import ArchivoBarco from '../../components/barcos/Archivo.astro';
 import Alguien from '../../components/barcos/Alguien.astro';
 import FichaBarco from '../../components/barcos/Ficha.astro';
 import Fuentes from '../../components/barcos/Fuentes.astro';
@@ -14,6 +15,7 @@ import ListenBar from '../../components/ListenBar.astro';
 import ListenButton from '../../components/ListenButton.astro';
 import Base from '../../layouts/Base.astro';
 import { BARCOS, CAPITULOS, completar, llenar, naves, type Capitulo, type Nave, type Referencia } from '../../lib/barcos';
+import { ARCHIVOS, CAPITULO_ARCHIVO, VACIO } from '../../lib/barcos/archivo';
 import { comprobar } from '../../lib/barcos/comprobar';
 import { LISTAS_DIARIOS } from '../../lib/barcos/listas';
 import { marcoDe } from '../../lib/barcos/silueta';
@@ -34,6 +36,7 @@ const b = completar(Astro.props.b, valores(Astro.props.b)); // every blank of th
 const { barco, vida, viaje, familias, murieron } = b;
 const titulo = `${b.nombre}, ${b.anio}`;
 const cap = Object.fromEntries(CAPITULOS.map((c) => [c.id, c.titulo])) as Record<Capitulo, string>;
+const barra = [...CAPITULOS.slice(0, -1), CAPITULO_ARCHIVO, ...CAPITULOS.slice(-1)]; // what is still unknown closes the page
 const partes = [...(barco.fichas ?? []), ...(vida.fichas ?? [])].filter((f) => f.parte);
 const may = (s: string) => s.charAt(0).toUpperCase() + s.slice(1), metros = (n: number) => `${String(n).replace('.', ',')} metros`;
 
@@ -62,7 +65,7 @@ const suceso = (tipo: 'nacio' | 'murio', s: Suceso) => ({ texto: contar(tipo, { 
     {b.presentacion?.map((x) => <p class="measure">{x}</p>)}
 
     <nav class="capitulos" aria-label="Capítulos" data-pagefind-ignore="all">
-      <ul>{CAPITULOS.map((c) => <li><a href={`#${c.id}`}>{c.corto}</a></li>)}</ul>
+      <ul>{barra.map((c) => <li><a href={`#${c.id}`}>{c.corto}</a></li>)}</ul>
     </nav>
 
     <section class="capitulo" id="barco" aria-labelledby="barco-t">
@@ -212,6 +215,11 @@ const suceso = (tipo: 'nacio' | 'murio', s: Suceso) => ({ texto: contar(tipo, { 
         </div>
       )}
       {(murieron.fuentes || muertes.length > 0) && <Fuentes fuentes={fuentesDe([murieron.fuentes, ...muertes.flatMap((g) => g.gente.map(({ p }) => p.murio!.fuentes))])} de={cap.murieron} />}
+    </section>
+
+    <section class="capitulo" id={CAPITULO_ARCHIVO.id} aria-labelledby="imagenes-t">
+      <h2 class="marca" id="imagenes-t">{CAPITULO_ARCHIVO.titulo}</h2>
+      <ArchivoBarco archivo={ARCHIVOS[b.id] ?? VACIO} nombre={b.nombre} />
     </section>
 
     <section class="capitulo" id="falta" aria-labelledby="falta-t">

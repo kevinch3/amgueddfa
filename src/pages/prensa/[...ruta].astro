@@ -1,21 +1,22 @@
 ---
 // The press, browsed like the editions of a festival: /prensa/ lists the titles held,
-// /prensa/<coleccion>/ shows its years and months, /prensa/<coleccion>/<year>/ a section
-// per month with a card per issue. /prensa/cartas/ is a page of its own (cartas.astro);
+// /prensa/<coleccion>/ shows its years and months (of a collection cut from many papers, «Recortes», its
+// years by decade), /prensa/<coleccion>/<year>/ a section per month with a card per issue. /prensa/cartas/ is a page of its own (cartas.astro);
 // /prensa/historias/ lists the stories when the front page cannot show them all
 // (lib/historias.ts). None of these exists until a press collection is open.
 import Base from '../../layouts/Base.astro';
 import Historias from '../../components/Historias.astro';
 import LineaPrensa from '../../components/LineaPrensa.astro';
 import PrensaSearch from '../../components/PrensaSearch.astro';
-import { leible, personas } from '../../lib/cartas';
+import { cuentaCartas, leible, personas } from '../../lib/cartas';
 import { numeros, thumbUrl } from '../../lib/catalog';
 import type { Coleccion } from '../../lib/colecciones';
 import { enPortada, hayLista, historias } from '../../lib/historias';
 import { contentLang, intlLocales, locale, t } from '../../lib/i18n';
 import { rootUrl, url } from '../../lib/paths';
-import { anosDe, conEisteddfod, cuantas, diaDe, fechaCorta, mesNombre, porMes, prensaAbierta, resumenClaves, textoDe, titular, titulares } from '../../lib/prensa';
+import { anosDe, conEisteddfod, cuantas, diaDe, fechaCorta, mesNombre, porDecada, porMes, prensaAbierta, resumenClaves, textoDe, titular, titulares } from '../../lib/prensa';
 import { tramoTexto } from '../../lib/prensa-linea';
+import { claveDe, cuantosNumeros } from '../../lib/prensa-rotulos';
 import { absUrl, breadcrumbJsonLd, ldGraph } from '../../lib/seo';
 
 export function getStaticPaths() {
@@ -38,7 +39,9 @@ const nombre = col ? t(`festivales.${col.id}`) : '';
 const cy = col && !col.cabecera_por_numero ? contentLang(col.idiomas[0]) : undefined;
 const anos = col ? anosDe(col.id) : [];
 const total = col ? numeros(col.id).length : 0;
-const cuenta = (n: number) => (n === 1 ? t('prensa.un_numero') : t('prensa.n_numeros', { n }));
+/** Cut from many papers: many years with little in each, and its entries are «recortes», not «números». */
+const recortes = col?.cabecera_por_numero === true;
+const cuenta = (n: number) => cuantosNumeros(recortes, n);
 const MESES = Array.from({ length: 12 }, (_, k) => k + 1);
 
 // The front page: every title held, and the first stories told from them.
@@ -47,18 +50,16 @@ const titulos = col ? [] : prensaAbierta().map((c) => {
   const n = numeros(c.id).length;
   return {
     c, thumb: thumbUrl(numeros(c.id)[0]),
-    cuantos: c.cabecera_por_numero && n > 1 ? t('hub.n_recortes', { n }) : cuenta(n),
+    cuantos: cuantosNumeros(c.cabecera_por_numero, n),
     anos: tramoTexto([ys[0].year, ys[ys.length - 1].year]),
   };
 });
 const relatos = col ? [] : historias();
 // The letters, a page of their own inside the press: a story on the front page, a link from the clippings.
-const cartas = personas().flatMap((p) => p.lista);
-const hayCartas = cartas.some(leible) && cartas.some((c) => c.recortes[0].coleccion === col?.id);
-const cartasAnos = cartas.map((c) => c.ano);
-const cartasCuenta = t('cartas.cuenta', { total: cartas.length, desde: Math.min(...cartasAnos), hasta: Math.max(...cartasAnos), n: cartas.filter(leible).length });
-// A title: how many issues each month of each year has.
-const tabla = col && year === null ? anos.map(({ year: y, n }) => ({ y, n, meses: new Map(porMes(col.id, y).map((m) => [m.month, m.numeros.length])) })) : [];
+const cartas = recortes && year === null ? personas().flatMap((p) => p.lista) : [];
+// A title: how many issues each month of each year has; of many papers, its years by decade.
+const decadas = recortes && year === null ? porDecada(anos, (a) => a.year) : [];
+const tabla = col && !recortes && year === null ? anos.map(({ year: y, n }) => ({ y, n, meses: new Map(porMes(col.id, y).map((m) => [m.month, m.numeros.length])) })) : [];
 // A year: its months, each issue with what it holds.
 const meses = col && year !== null ? porMes(col.id, year).map((m) => ({
   ...m,
@@ -67,11 +68,14 @@ const meses = col && year !== null ? porMes(col.id, year).map((m) => ({
     return { item, dia: diaDe(item.numero!), fecha: fechaCorta(item.numero!, locales), n: cuantas(texto), heads: titulares(texto, 3, locale()), eisteddfod: conEisteddfod(texto), thumb: thumbUrl(item) };
   }),
 })) : [];
+// A year of many: the one before and the one after that have something.
+const at = anos.findIndex((a) => a.year === year);
+const [antes, despues] = [anos[at - 1], anos[at + 1]];
 const conMes = new Set(meses.map((m) => m.month));
 
 const title = lista ? t('prensa.historias.titulo') : !col ? t('prensa.titulo') : year === null ? nombre : `${nombre} ${year}`;
 const enElAno = meses.reduce((s, m) => s + m.cards.length, 0);
-const anoIntro = enElAno === 1 ? t('prensa.ano_intro_uno') : t('prensa.ano_intro', { n: enElAno });
+const anoIntro = t(claveDe(recortes, enElAno === 1 ? 'ano_intro_uno' : 'ano_intro'), { n: enElAno });
 const description = lista ? `${title}: ${enPortada(relatos).map((h) => t(h.titulo)).join(' · ')}` : !col ? t('prensa.lema') : year === null ? t(`prensa.descripcion.${col.id}`) : `${nombre} ${year}. ${anoIntro}`;
 const crumbs = [
   { name: t('prensa.titulo'), url: absUrl(url('prensa/')) },
@@ -151,13 +155,12 @@ const jsonLd = ldGraph(
         <h1 class="cartel" lang={cy}>{nombre}</h1>
         <p class="lead measure">{t(`prensa.descripcion.${col.id}`)}</p>
         <p class="muted">{cuenta(total)}</p>
-        {hayCartas && <p class="pr-a-cartas"><a href={url('prensa/cartas/')}>{t('cartas.titulo')}</a> <span class="muted">{cartasCuenta}</span></p>}
+        {cartas.some(leible) && <p class="pr-a-cartas"><a href={url('prensa/cartas/')}>{t('cartas.titulo')}</a> <span class="muted">{cuentaCartas(cartas)}</span></p>}
       </header>
       <PrensaSearch coleccion={col.id} />
-      <LineaPrensa coleccion={col.id} />
       {/* One index, not two: each year is a heading that opens its page, with its twelve months beside it.
           A month with issues is a link to its section; a month without is plain text, so the gaps read as gaps. */}
-      <nav class="pr-indice" aria-label={t('prensa.tabla')}>
+      {!recortes && <nav class="pr-indice" aria-label={t('prensa.tabla')}>
         {tabla.map((r) => (
           <section class="pr-fila" aria-labelledby={`ano-${r.y}`}>
             <h2 id={`ano-${r.y}`}><a href={url(`${col.id}/${r.y}/`)}>{r.y}</a> <span class="pr-cuenta">{cuenta(r.n)}</span></h2>
@@ -177,7 +180,17 @@ const jsonLd = ldGraph(
             </ol>
           </section>
         ))}
-      </nav>
+      </nav>}
+      {/* Clippings: most months of most years are empty, so the months wait on the year's page. */}
+      {recortes && <nav class="pr-indice" id="anos" aria-label={t('prensa.recortes.tabla')}>
+        {decadas.map((d) => (
+          <section class="pr-decada">
+            <h2>{tramoTexto([d.desde, d.hasta])} <span class="pr-cuenta">{cuenta(d.lista.reduce((s, a) => s + a.n, 0))}</span></h2>
+            <ol>{d.lista.map((a) => <li id={`ano-${a.year}`}><a href={url(`${col.id}/${a.year}/`)}><strong>{a.year}</strong> <span>{cuenta(a.n)}</span></a></li>)}</ol>
+          </section>
+        ))}
+      </nav>}
+      <LineaPrensa coleccion={col.id} />
     </>
   )}
 
@@ -188,7 +201,12 @@ const jsonLd = ldGraph(
         <p class="muted measure">{anoIntro}</p>
       </header>
       <ul class="pr-anos" aria-label={t('prensa.anos')}>
-        {anos.map(({ year: y, n }) => <li><a class="pr-ano" href={url(`${col.id}/${y}/`)} aria-current={y === year ? 'page' : undefined}>{y} <span class="small">{n}</span></a></li>)}
+        {recortes ? <>
+          {antes && <li><a class="pr-ano" href={url(`${col.id}/${antes.year}/`)} rel="prev" aria-label={t('edicion.anterior', { year: antes.year })}>← {antes.year}</a></li>}
+          <li><span class="pr-ano" aria-current="page">{year}</span></li>
+          {despues && <li><a class="pr-ano" href={url(`${col.id}/${despues.year}/`)} rel="next" aria-label={t('edicion.siguiente', { year: despues.year })}>{despues.year} →</a></li>}
+          <li><a class="pr-ano" href={`${url(`${col.id}/`)}#anos`}>{t('prensa.todos_los_anos')}</a></li>
+        </> : anos.map(({ year: y, n }) => <li><a class="pr-ano" href={url(`${col.id}/${y}/`)} aria-current={y === year ? 'page' : undefined}>{y} <span class="small">{n}</span></a></li>)}
       </ul>
       <ul class="pr-meses" aria-label={t('prensa.meses')}>
         {MESES.map((m) => <li>{conMes.has(m) ? <a href={`#mes-${m}`}>{mesNombre(m, locales, true)}</a> : <span class="muted">{mesNombre(m, locales, true)}</span>}</li>)}
@@ -204,7 +222,7 @@ const jsonLd = ldGraph(
                 {c.thumb ? <img src={c.thumb} alt="" width="92" height="140" loading="lazy" decoding="async" /> : c.item.pages > 0 && <span class="pr-sin" aria-hidden="true"></span>}
                 <div>
                   <h3><a href={url(`${col.id}/${c.item.numero}/`)}>{c.item.cabecera ? `${c.item.cabecera}, ${c.fecha}` : c.fecha}</a></h3>
-                  {c.dia.nth > 1 && <p class="muted small">{t('prensa.otro_del_dia', { n: c.dia.nth })}</p>}
+                  {c.dia.nth > 1 && <p class="muted small">{t(claveDe(recortes, 'otro_del_dia'), { n: c.dia.nth })}</p>}
                   <p class="muted small">{resumenClaves(c.item.pages, c.n, Boolean(c.item.cabecera)).map((r) => t(r.key, r.vars)).join(' · ')}</p>
                   {c.heads.length > 0 && <ul class="pr-heads">{c.heads.map((a) => <li lang={contentLang(a.lang)}><a href={`${url(`${col.id}/${c.item.numero}/`)}#a${a.n}`}>{titular(a.titulo)}</a></li>)}</ul>}
                   {c.eisteddfod && <p><span class="badge pr-eis">{t('prensa.con_eisteddfod')}</span></p>}
@@ -236,7 +254,7 @@ const jsonLd = ldGraph(
   .pr-todas a { display: inline-flex; align-items: center; min-height: 2.75rem; }
   .pr-a-cartas { margin: 0; }
   .pr-a-cartas a { display: inline-flex; align-items: center; min-height: 2.75rem; margin-right: 0.5rem; font-weight: 600; }
-  .pr-titulo { position: relative; display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; }
+  .pr-titulo { position: relative; display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; padding-inline: min(1.1rem, 5vw); }
   .pr-titulo > div { flex: 1 1 11rem; min-width: 0; } /* large text: the words go under the picture, not into a thin column */
   .pr-titulo img { flex: none; border: 1px solid var(--rule); }
   .pr-titulo h3 { margin: 0 0 0.3rem; }
@@ -261,7 +279,7 @@ const jsonLd = ldGraph(
   .pr-card p { margin: 0 0 0.35rem; }
   .pr-heads { font-size: 0.95rem; line-height: 1.4; margin: 0 0 0.4rem; }
   .pr-heads li { font-style: italic; margin: 0 0 0.2rem; }
-  .pr-eis { border-color: var(--green); color: var(--green); }
+  .pr-eis { border-color: var(--green); color: var(--green); white-space: normal; }
   .pr-indice { margin: 1.5rem 0 2rem; border-top: 1px solid var(--rule); font-family: var(--sans); }
   .pr-fila { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0.5rem 1rem; align-items: center; padding: 0.6rem 0; border-bottom: 1px solid var(--rule); }
   .pr-fila h2 { margin: 0; font-family: var(--serif); font-size: 1.5rem; line-height: 1.1; }
@@ -273,6 +291,14 @@ const jsonLd = ldGraph(
   .pr-fila li > a:hover { border-color: var(--highlight); }
   .pr-n { font-size: 0.8rem; color: var(--ink-soft); }
   .pr-vacio { color: var(--ink-soft); }
+  .pr-decada { padding: 0.9rem 0 1.1rem; border-bottom: 1px solid var(--rule); }
+  .pr-decada h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.75rem; margin: 0 0 0.6rem; font-family: var(--serif); font-size: 1.5rem; }
+  .pr-decada ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr)); gap: 0.5rem; }
+  .pr-decada li { margin: 0; scroll-margin-top: 1rem; }
+  .pr-decada a { display: block; height: 100%; padding: 0.5rem 0.25rem; border: 1px solid var(--edge); background: var(--paper-hi); text-align: center; text-decoration: none; color: var(--ink); }
+  .pr-decada a:hover { border-color: var(--highlight); }
+  .pr-decada strong { display: block; font-size: 1.2rem; line-height: 1.25; }
+  .pr-decada a span { font-size: 0.95rem; color: var(--ink-soft); }
   @media (max-width: 61.99rem) {
     .pr-fila { grid-template-columns: 1fr; }
     .pr-fila h2 { display: flex; align-items: baseline; gap: 0.75rem; }

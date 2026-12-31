@@ -216,8 +216,14 @@ who wrote each, when, and the clippings that print it; the sentence about each l
   the page then gives the day it was published.
 - A new letter is one entry and its sentence in the 4 languages. A clipping signed by someone of the series that no entry
   names fails the test.
-- A writer has a name of their own with 3 letters or more; one or two go under «Escribieron de paso» (`de-paso`, with
+- A writer has a name of their own with 3 letters or more; one or two go under «Otras personas, con una o dos cartas» (`de-paso`, with
   `autor`). A letter is listed once, at its first printing; a reprint, or a summary of someone else's letter, is not one.
+- **The order («Por persona», «Por año») and the names come before the letters**, with nothing drawn between; by year, the
+  decades take the place of the names. The order and the letter opened go in the address (`?orden=ano#<id>`), so that
+  Back finds them (`src/scripts/cartas.ts`); the order also goes in the links to a letter, and the letter's link to the list
+  and to the letters before and after it keep it (`src/scripts/cartas-serie.ts`). Test: `tests-js/cartas-pagina.test.ts`.
+- How many can be read is said only while some cannot (`cuentaCartas()`). Whoever signed with an asterisk is `* (1876)`
+  in the data and «Firmó con un asterisco (1876)» on every page (`nombreDe()`).
 - One printed piece may hold letters by several writers: each letter points to it. The same writer never twice.
 - Tests: `tests-js/cartas.test.ts` and the «Cartas de la colonia» case of `tests-js/build.test.ts`.
 
@@ -304,8 +310,8 @@ an issue. Test: `tests/test_prensa_recibir.py`.
 
 Its pages live under `/prensa/` and exist only while some issue is listed (a title still
 `privado` builds nothing: no page, no menu item, no search tab):
-`/prensa/` (the search, the titles, the stories, the years held), `/prensa/<coleccion>/` (years × months), `/prensa/<coleccion>/<year>/`
-(a section per month, a card per issue) and `/prensa/<coleccion>/<numero>/`, the issue: its
+`/prensa/` (the search, the titles, the stories, the years held), `/prensa/<coleccion>/` (its search, then years × months, then
+the chart; of clippings, decades and years: «Recortes», below), `/prensa/<coleccion>/<year>/` (a section per month, a card per issue) and `/prensa/<coleccion>/<numero>/`, the issue: its
 page images beside the text of every article (`#a<n>`), each labelled with its state (in two
 languages: «A press article in two languages», below). The scan shows the page of the article being
 read (`src/scripts/prensa-numero.ts`); where it does not fit beside the text (a phone) a link at the
@@ -349,6 +355,11 @@ there, one entry per clipping, and stands in its edition as a reference. Its col
 `"cabecera_por_numero": true`: each entry's `numero.json` names its paper in `titulo`, shown
 as the heading of its card, page, `.md` twin and search hit (`cabecera` in the catalog), and
 `recibir.py` asks for it (`--titulo`; another paper of the same day is another entry, `-2`).
+The same flag changes its pages (2026-12-31): an entry is a «recorte», never a «número», in every label
+(`claveDe()` in `src/lib/prensa-rotulos.ts`: a label of `prensa` that names the entry has its pair in
+`prensa.recortes`); it has many years with little in each, so its page lists decades and, in each, only the
+years that have something, with their count, and the months stay on the year's page; a year's page leads to the
+one before, the one after and «Todos los años», not to every year. It is the only paper that links to the letters.
 With `"fecha_parcial": true` a day or month the clipping does not print is `00`
 (`2016-08-00`, `2011-00-00`), read «agosto de 2016» or «2011», filed under «Sin mes» after the
 months; `fecha_estimada: true` marks a year read from the content («hacia 2010»). An entry

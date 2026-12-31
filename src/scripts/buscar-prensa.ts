@@ -10,6 +10,7 @@ import { url } from '../lib/paths';
 import { fechaLarga } from '../lib/fechas-prensa';
 import { enlaceHallazgo, searchYear, yearKey, type NumeroHits, type Passage, type SearchYear, type SearchYearEntry } from '../lib/prensa-search';
 import { escribirPalabra, palabraDe } from '../lib/palabra';
+import { claveDe } from '../lib/prensa-rotulos';
 import { queryTerms } from '../lib/video-search';
 
 /** Passages shown per issue and issues per year before "Ver más". */
@@ -98,7 +99,8 @@ function setup(root: HTMLElement): void {
   const input = root.querySelector<HTMLInputElement>('[data-vb-q]')!;
   const status = root.querySelector<HTMLElement>('[data-vb-estado]')!;
   const out = root.querySelector<HTMLElement>('[data-vb-resultados]')!;
-  const note = root.querySelector<HTMLElement>('[data-vb-nota]')!;
+  const note = root.querySelector<HTMLElement>('[data-vb-nota]'); // only where automatic text is searched
+  const clave = (k: string) => claveDe('recortes' in root.dataset, k);
   const own = root.dataset.coleccion ?? '';
   const all = !own;
 
@@ -158,7 +160,7 @@ function setup(root: HTMLElement): void {
     // The word goes in the address, so that Back, a reload and a shared link bring it with its results.
     if (activa()) escribirPalabra(q);
     out.replaceChildren();
-    note.hidden = true;
+    if (note) note.hidden = true;
     if (!queryTerms(q).length) {
       status.textContent = '';
       return;
@@ -190,12 +192,12 @@ function setup(root: HTMLElement): void {
     }
     const pending = wanted.length - loaded.size - failed;
     const parts = [
-      issues ? t('prensa.buscar.resultados', { n: passages, numeros: issues }) : pending ? '' : t('prensa.buscar.sin_resultados', { q }),
+      issues ? t(clave('buscar.resultados'), { n: passages, numeros: issues }) : pending ? '' : t(clave('buscar.sin_resultados'), { q }),
       pending ? t('prensa.buscar.progreso', { n: loaded.size + failed, total: wanted.length }) : '',
       !pending && failed ? t('prensa.buscar.error') : '',
     ];
     status.textContent = parts.filter(Boolean).join(' · ');
-    note.hidden = !issues;
+    if (note) note.hidden = !issues;
     sostener();
     // Every year read: «Documentos» can say how many there are (pages/buscar.astro).
     if (!pending && !failed) {

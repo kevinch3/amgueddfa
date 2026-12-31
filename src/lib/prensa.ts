@@ -118,6 +118,16 @@ export function anosDe(coleccion: string): { year: number; n: number }[] {
   return [...by].sort((a, b) => a[0] - b[0]).map(([year, n]) => ({ year, n }));
 }
 
+/** A list in decades, oldest first, only those that have something: 1865 and 1869 go in 1860–1869. */
+export function porDecada<T>(lista: readonly T[], ano: (x: T) => number): { desde: number; hasta: number; lista: T[] }[] {
+  const by = new Map<number, T[]>();
+  for (const x of lista) {
+    const d = Math.floor(ano(x) / 10) * 10;
+    by.set(d, [...(by.get(d) ?? []), x]);
+  }
+  return [...by].sort((a, b) => a[0] - b[0]).map(([desde, l]) => ({ desde, hasta: desde + 9, lista: l }));
+}
+
 /** One year's issues by month (1–12, only months that have one), oldest first; entries with no known month (0) last. */
 export function porMes(coleccion: string, year: number): { month: number; numeros: Item[] }[] {
   const by = new Map<number, Item[]>();

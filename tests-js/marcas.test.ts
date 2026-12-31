@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { marcar, trozos, type Lado, type Texto } from '../src/lib/marcas';
-import { conPalabra, palabraDe } from '../src/lib/palabra';
+import { conPalabra, conParametro, palabraDe } from '../src/lib/palabra';
 import { enlaceHallazgo } from '../src/lib/prensa-search';
 
 describe('the word searched, in the address', () => {
@@ -17,6 +17,10 @@ describe('the word searched, in the address', () => {
   it('goes away when blank, leaving no trace', () => {
     expect(conPalabra('/prensa/y-drafod/?q=Pugh', ' ')).toBe('/prensa/y-drafod/');
     expect(conPalabra('/prensa/y-drafod/1913-11-28/?l=cy&q=Pugh#a2', '')).toBe('/prensa/y-drafod/1913-11-28/?l=cy#a2');
+  });
+  it('the order of the letters goes the same way, and leaves the anchor', () => {
+    expect(conParametro('/prensa/cartas/#jones-1866', 'orden', 'ano')).toBe('/prensa/cartas/?orden=ano#jones-1866');
+    expect(conParametro('/prensa/cartas/?orden=ano#jones-1866', 'orden', '')).toBe('/prensa/cartas/#jones-1866');
   });
   it('comes back as it was typed, whatever it holds', () => {
     for (const q of ['Glyndŵr', 'a&b=c#d?e', '<img src=x onerror=alert(1)>', '100% «sí»']) {

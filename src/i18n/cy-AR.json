@@ -1394,7 +1394,6 @@
     "titulo_seo": "Amgueddfa: amgueddfa ddigidol y Wladfa Gymreig ym Mhatagonia",
     "documentos": "Dogfennau a phapurau",
     "entrar_prensa": "Darllen y wasg",
-    "n_recortes": "{n} toriad",
     "barcos_titulo": "Sut y daethant: y llongau",
     "barcos_lema": "Daeth y Mimosa â'r gwladfawyr cyntaf ym 1865. Gellir ei gweld mewn 3D, o'r tu allan ac o'r tu mewn, a dilyn y daith gam wrth gam.",
     "ver_barcos": "Gweld y llongau",
@@ -1469,6 +1468,27 @@
     },
     "un_numero": "1 rhifyn",
     "n_numeros": "{n} rhifyn",
+    "recortes": {
+      "un_numero": "1 toriad",
+      "n_numeros": "{n} toriad",
+      "ano_intro": "{n} toriad o'r flwyddyn hon, efo'u papur a'u dyddiad.",
+      "ano_intro_uno": "Un toriad o'r flwyddyn hon, efo'i bapur a'i ddyddiad.",
+      "otro_del_dia": "toriad {n} y dydd",
+      "en_este_numero": "Yn y toriad hwn",
+      "numero_anterior": "Toriad blaenorol",
+      "numero_siguiente": "Toriad nesaf",
+      "sin_texto": "Does dim testun i'r toriad hwn eto.",
+      "en_curso": "Trawsgrifio ar y gweill: am y tro, darllenwch y toriad hwn yn ei lun.",
+      "tabla": "Toriadau fesul blwyddyn",
+      "linea": {
+        "barra": "Yr hyn sydd gennym: po uchaf, mwyaf o doriadau'r flwyddyn honno",
+        "barra_mes": "Yr hyn sydd gennym: po uchaf, mwyaf o doriadau'r mis hwnnw"
+      },
+      "buscar": {
+        "resultados": "Darnau: {n} · Toriadau: {numeros}",
+        "sin_resultados": "Nid oes yr un toriad yn dweud «{q}»."
+      }
+    },
     "una_pagina": "1 dudalen",
     "n_paginas": "{n} tudalen",
     "un_articulo": "1 erthygl",
@@ -1477,6 +1497,7 @@
     "ano_intro": "{n} rhifyn o'r flwyddyn hon, gyda'u tudalennau a thestun pob erthygl.",
     "ano_intro_uno": "Un rhifyn o'r flwyddyn hon, gyda'i dudalennau a thestun pob erthygl.",
     "anos": "Blynyddoedd",
+    "todos_los_anos": "Pob blwyddyn",
     "meses": "Misoedd",
     "otro_del_dia": "rhifyn {n} y dydd",
     "con_eisteddfod": "Yn sôn am yr Eisteddfod",
@@ -1660,13 +1681,13 @@
   "cartas": {
     "titulo": "Llythyrau o'r Wladfa",
     "lema": "Aethon nhw i ben draw'r byd a sgwennu adra i ddweud yr hanes. Mi argraffodd y papurau Cymraeg eu llythyrau; yma mae modd eu darllen un ar ôl y llall, fesul person, yn Sbaeneg ac yn Gymraeg.",
-    "cuenta": "{total} llythyr, o {desde} i {hasta}. I'w darllen: {n}.",
-    "tira_titulo": "Y llythyrau, flwyddyn wrth flwyddyn",
-    "tira_ayuda": "Llythyr ydy pob dalen, yn y flwyddyn y cafodd ei sgwennu. Mae'r rhai efo ymyl doredig yn cael eu paratoi. Pwyswch ar un i fynd ati.",
-    "tira_ayuda_todas": "Llythyr ydy pob dalen, yn y flwyddyn y cafodd ei sgwennu. Pwyswch ar un i fynd ati.",
+    "cuenta": "{total} llythyr, o {desde} i {hasta}.",
+    "cuenta_leer": "I'w darllen: {n}.",
     "ordenar": "Trefnu'r llythyrau",
     "por_persona": "Fesul person",
     "por_ano": "Fesul blwyddyn",
+    "ir_persona": "Mynd at berson",
+    "ir_anos": "Mynd at flynyddoedd",
     "una_carta": "1 llythyr",
     "n_cartas": "{n} llythyr",
     "para_leer": "{n} i'w darllen",
@@ -1684,12 +1705,14 @@
     "familias_texto": "Mae'r rhai na fuon nhw erioed mewn papur newydd yn dweud hanes y Wladfa hefyd. Mae llun efo'r ffôn yn ddigon i ddechrau, a does dim byd yn cael ei gyhoeddi heb eich caniatâd chi.",
     "serie": "Llythyrau {persona}, llythyr {n} o {total}",
     "serie_una": "Llythyrau o'r Wladfa: {persona}",
+    "serie_asterisco": "Llythyrau wedi'u harwyddo â seren ({ano}), llythyr {n} o {total}",
     "serie_parte": "{serie}, rhan {n} o {total}",
     "anterior": "Llythyr blaenorol",
     "siguiente": "Llythyr nesaf",
     "parte_anterior": "Rhan flaenorol",
     "parte_siguiente": "Rhan nesaf",
-    "de_paso": "Llythyrau unigol",
+    "de_paso": "Pobl eraill, efo un neu ddau lythyr",
+    "asterisco": "Arwyddodd â seren ({ano})",
     "personas": {
       "w-hugh-williams": "Chwarelwr o Ffestiniog, a gyrhaeddodd Chubut ar 28 Mehefin 1875, yn 55 oed, efo'i wraig, pedwar o blant a 13 swllt a 6 cheiniog yn ei boced. Mi sgwennodd at Y Drych bron bob blwyddyn, weithiau'n flin ac weithiau'n ddoniol iawn, o'i ffarm, Rhyd William. Mae'n dweud bod ganddo tua 1,500 o goed poplys ger y tŷ, ac mai yno roedd picnic y Flwyddyn Newydd.",
       "john-jones": "Daeth ar y Mimosa ym 1865; cyn hynny roedd o wedi byw yn Mountain Ash, yng Nghymru. Ym 1867 aeth i afon Negro, ac ym 1899 roedd o'n dal i sgwennu oddi yno. Roedd o'n arwyddo hefyd fel Ifan ab Shon, ac mewn un llythyr mae'n enwi ei blant: Morgan, Gwenhwyfar, Arthur, Rhonilla, Emrys, Dyfnwal, Brit a Caron.",
@@ -1707,7 +1730,7 @@
       "david-williams": "Yn Ionawr 1868, newydd gyrraedd o'r Unol Daleithiau, roedd o'n arwyddo «gynt o Oneida, talaith Efrog Newydd», ac yn meddwl aros i gadw gwartheg godro. Dan ni'n credu mai fo hefyd anfonodd at Michael D. Jones, yn 1872, ei ddyddiadur o daith i gyfeiriad afon Negro.",
       "cronista-1876": "Seren oedd ei lofnod, a dan ni ddim yn gwybod pwy oedd o neu hi. Mi argraffodd y Faner y tri llythyr yma dair wythnos yn olynol, ddiwedd 1876; mae'r seren ar ddiwedd yr un olaf.",
       "cronista-1884": "Roedd yn rhifo'r llythyrau i'r Faner ac yn eu harwyddo â seren; dan ni ddim yn gwybod pwy oedd o neu hi. Yr olaf o'r rhain ydy'r pedwerydd yn y gyfres, felly mae un ar goll.",
-      "de-paso": "Ymwelwyr, gweinidogion a chymdogion: dim ond un neu ddau lythyr ganddyn nhw dan ni'n eu nabod."
+      "de-paso": "Ymwelwyr, gweinidogion a chymdogion oedd yn sgwennu dim ond weithiau."
     },
     "resumen": {
       "williams-1877-05": "Mae'n ei gyflwyno'i hun: sut y daeth, be welodd o ac ydy'r tir yn dda i rywbeth.",

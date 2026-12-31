@@ -1394,7 +1394,6 @@
     "titulo_seo": "Amgueddfa: museo digital de la colonia galesa en la Patagonia",
     "documentos": "Documentos y papeles",
     "entrar_prensa": "Leer la prensa",
-    "n_recortes": "{n} recortes",
     "barcos_titulo": "Cómo llegaron: los barcos",
     "barcos_lema": "El Mimosa trajo a los primeros colonos en 1865. Se puede ver en 3D, por fuera y por dentro, y seguir el viaje paso a paso.",
     "ver_barcos": "Ver los barcos",
@@ -1469,6 +1468,27 @@
     },
     "un_numero": "1 número",
     "n_numeros": "{n} números",
+    "recortes": {
+      "un_numero": "1 recorte",
+      "n_numeros": "{n} recortes",
+      "ano_intro": "{n} recortes de este año, con su diario y su fecha.",
+      "ano_intro_uno": "Un recorte de este año, con su diario y su fecha.",
+      "otro_del_dia": "recorte {n} del día",
+      "en_este_numero": "En este recorte",
+      "numero_anterior": "Recorte anterior",
+      "numero_siguiente": "Recorte siguiente",
+      "sin_texto": "Este recorte todavía no tiene texto.",
+      "en_curso": "Transcripción en curso: por ahora, este recorte se lee en su imagen.",
+      "tabla": "Recortes por año",
+      "linea": {
+        "barra": "Lo que tenemos: más alto, más recortes ese año",
+        "barra_mes": "Lo que tenemos: más alto, más recortes ese mes"
+      },
+      "buscar": {
+        "resultados": "Pasajes: {n} · Recortes: {numeros}",
+        "sin_resultados": "Ningún recorte dice «{q}»."
+      }
+    },
     "una_pagina": "1 página",
     "n_paginas": "{n} páginas",
     "un_articulo": "1 artículo",
@@ -1477,6 +1497,7 @@
     "ano_intro": "{n} números de este año, con sus páginas y el texto de cada artículo.",
     "ano_intro_uno": "Un número de este año, con sus páginas y el texto de cada artículo.",
     "anos": "Años",
+    "todos_los_anos": "Todos los años",
     "meses": "Meses",
     "otro_del_dia": "número {n} del día",
     "con_eisteddfod": "Habla del Eisteddfod",
@@ -1660,13 +1681,13 @@
   "cartas": {
     "titulo": "Cartas de la colonia",
     "lema": "Se fueron al fin del mundo y escribieron para contarlo. Los diarios galeses imprimieron sus cartas; acá se leen seguidas, persona por persona, en castellano y en galés.",
-    "cuenta": "{total} cartas, de {desde} a {hasta}. Para leer: {n}.",
-    "tira_titulo": "Las cartas, año por año",
-    "tira_ayuda": "Cada hoja es una carta, en el año en que se escribió. Las de borde cortado están en preparación. Tocá una para ir a ella.",
-    "tira_ayuda_todas": "Cada hoja es una carta, en el año en que se escribió. Tocá una para ir a ella.",
+    "cuenta": "{total} cartas, de {desde} a {hasta}.",
+    "cuenta_leer": "Para leer: {n}.",
     "ordenar": "Ordenar las cartas",
     "por_persona": "Por persona",
     "por_ano": "Por año",
+    "ir_persona": "Ir a una persona",
+    "ir_anos": "Ir a unos años",
     "una_carta": "1 carta",
     "n_cartas": "{n} cartas",
     "para_leer": "{n} para leer",
@@ -1684,12 +1705,14 @@
     "familias_texto": "Las que nunca salieron en un diario también cuentan la colonia. Una foto con el teléfono alcanza para empezar, y nada se publica sin tu permiso.",
     "serie": "Cartas de {persona}, carta {n} de {total}",
     "serie_una": "Cartas de la colonia: {persona}",
+    "serie_asterisco": "Cartas firmadas con un asterisco ({ano}), carta {n} de {total}",
     "serie_parte": "{serie}, parte {n} de {total}",
     "anterior": "Carta anterior",
     "siguiente": "Carta siguiente",
     "parte_anterior": "Parte anterior",
     "parte_siguiente": "Parte siguiente",
-    "de_paso": "Escribieron de paso",
+    "de_paso": "Otras personas, con una o dos cartas",
+    "asterisco": "Firmó con un asterisco ({ano})",
     "personas": {
       "w-hugh-williams": "Cantero de Ffestiniog, llegó al Chubut el 28 de junio de 1875, con 55 años, su esposa, cuatro hijos y 13 chelines y 6 peniques en el bolsillo. Escribió a Y Drych casi todos los años, a veces enojado y a veces con mucha gracia, desde su chacra, Rhyd William. Cuenta que junto a la casa tenía unos 1.500 álamos, y que ahí se hacía el picnic de Año Nuevo.",
       "john-jones": "Vino en el Mimosa en 1865; antes había vivido en Mountain Ash, en Gales. En 1867 se fue al río Negro, y en 1899 seguía escribiendo desde allí. También firmaba Ifan ab Shon, y en una carta nombra a sus hijos: Morgan, Gwenhwyfar, Arthur, Rhonilla, Emrys, Dyfnwal, Brit y Caron.",
@@ -1707,7 +1730,7 @@
       "david-williams": "En enero de 1868, recién llegado de los Estados Unidos, firmaba «antes de Oneida, estado de Nueva York», y pensaba quedarse con un tambo. Creemos que es el mismo que en 1872 le mandó a Michael D. Jones su diario de un viaje hacia el río Negro.",
       "cronista-1876": "Firmaba con un asterisco, y no sabemos quién era. El Baner imprimió estas tres cartas en tres semanas seguidas, a fines de 1876; el asterisco está al final de la última.",
       "cronista-1884": "Numeraba sus cartas al Baner y las firmaba con un asterisco; no sabemos quién era. La última de estas es la cuarta de la serie, así que falta una.",
-      "de-paso": "Visitantes, pastores y vecinos de los que conocemos una o dos cartas."
+      "de-paso": "Visitantes, pastores y vecinos que escribieron de paso."
     },
     "resumen": {
       "williams-1877-05": "Se presenta: cómo llegó, qué encontró y si la tierra sirve.",

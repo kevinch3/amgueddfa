@@ -3,7 +3,8 @@ import { allItems, items, numeros, setItems } from '../src/lib/catalog';
 import { COLECCIONES } from '../src/lib/colecciones';
 import { isDeep } from '../src/lib/pagina-unica';
 import { url } from '../src/lib/paths';
-import { anosDe, articulosDeEdicion, comienzo, conEisteddfod, cuantas, diaDe, enIdioma, iguales, piezas, tituloDe, fechaCorta, fechaIso, fechaLarga, legibles, mesNombre, paginasPendientes, parDe, parseNumero, resumenClaves, sinMarcas, tramos, porMes, prensaAbierta, sinTitulo, titular, titulares, vecinos } from '../src/lib/prensa';
+import { anosDe, articulosDeEdicion, comienzo, conEisteddfod, cuantas, diaDe, enIdioma, iguales, piezas, tituloDe, fechaCorta, fechaIso, fechaLarga, legibles, mesNombre, paginasPendientes, parDe, parseNumero, resumenClaves, sinMarcas, tramos, porDecada, porMes, prensaAbierta, sinTitulo, titular, titulares, vecinos } from '../src/lib/prensa';
+import { claveDe, cuantosNumeros } from '../src/lib/prensa-rotulos';
 import { cuerpoHtml, titulosHtml } from '../src/lib/prensa-html';
 import { articulo } from '../src/lib/prensa-search-data';
 import { edicionesNombradas } from '../src/lib/prensa-ediciones';
@@ -309,6 +310,32 @@ describe('the press', () => {
     expect(fechaCorta('2016-08-00', ['es-AR'])).toBe('agosto');
     expect(fechaCorta('2011-00-00', ['es-AR'])).toBe('2011');
     expect([fechaIso('2016-08-00'), fechaIso('2011-00-00'), fechaIso('1913-11-28-2')]).toEqual(['2016-08', '2011', '1913-11-28']);
+  });
+
+  it('years in decades: only those that have something, each with its own', () => {
+    expect(porDecada([{ y: 1870 }, { y: 1857 }, { y: 1869 }, { y: 1860 }, { y: 2006 }], (a) => a.y)).toEqual([
+      { desde: 1850, hasta: 1859, lista: [{ y: 1857 }] },
+      { desde: 1860, hasta: 1869, lista: [{ y: 1869 }, { y: 1860 }] },
+      { desde: 1870, hasta: 1879, lista: [{ y: 1870 }] },
+      { desde: 2000, hasta: 2009, lista: [{ y: 2006 }] },
+    ]);
+    expect(porDecada([], Number)).toEqual([]);
+  });
+
+  it('an entry of a collection cut from many papers is a «recorte», never a «número»', () => {
+    expect([cuantosNumeros(true, 1), cuantosNumeros(true, 12), cuantosNumeros(false, 1), cuantosNumeros(undefined, 12)]).toEqual(['1 recorte', '12 recortes', '1 número', '12 números']);
+    expect([claveDe(true, 'linea.barra'), claveDe(undefined, 'linea.barra')]).toEqual(['prensa.recortes.linea.barra', 'prensa.linea.barra']);
+    // every word of the second has its pair, with the same blanks
+    const pares = (r: object, n: object, donde = ''): void => {
+      for (const [k, v] of Object.entries(r)) {
+        const otro = (n as Record<string, unknown>)[k];
+        if (typeof v === 'object') { pares(v, otro as object, `${donde}${k}.`); continue; }
+        expect(typeof otro, donde + k).toBe('string');
+        expect(v, donde + k).not.toMatch(/número/i);
+        expect(v.match(/\{\w+\}/g), donde + k).toEqual((otro as string).match(/\{\w+\}/g));
+      }
+    };
+    pares(es.prensa.recortes, es.prensa);
   });
 
   it('what an entry holds: pages and articles, or text alone for a web note', () => {

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import datosRaw from '../src/data/cartas.json';
-import { anosSinCarta, armar, cita, citaDe, cuando, diaCarta, enlaceParte, firma, leible, mismaFuente, personas, rotuloSerie, serieDe, tramos, type CartasDatos } from '../src/lib/cartas';
+import { anosSinCarta, armar, cita, citaDe, cuando, cuentaCartas, cuentaPersona, diaCarta, enlaceParte, firma, leible, mismaFuente, nombreDe, personas, rotuloSerie, serieDe, type CartasDatos } from '../src/lib/cartas';
 import { numeros } from '../src/lib/catalog';
 import { COLECCIONES, coleccion } from '../src/lib/colecciones';
 import { LOCALES, setLocale, t } from '../src/lib/i18n';
@@ -100,6 +100,32 @@ describe('the letters of the colony', () => {
     expect(anosSinCarta(SERIE.personas[0])).toEqual([1878, 1879]);
   });
 
+  it('says how many can be read only while some cannot', () => {
+    const [ana, paso] = con();
+    expect(cuentaCartas([...ana.lista, ...paso.lista])).toBe('5 cartas, de 1875 a 1882. Para leer: 3.');
+    expect(cuentaCartas(ana.lista.filter(leible))).toBe('2 cartas, de 1877 a 1881.');
+    expect(cuentaPersona(ana.lista)).toBe('3 cartas · 2 para leer');
+    expect(cuentaPersona(ana.lista.filter(leible))).toBe('2 cartas');
+    expect(cuentaPersona([ana.lista[1]])).toBe('1 carta · En preparación');
+  });
+
+  it('who signed only with an asterisk is told in words, never as «* (1876)»', () => {
+    const carta = (id: string, k: number, autor?: string[]) => ({ id, ...(autor && { autor }), escrita: null, recortes: [r(`1876-0${k}-01`, `${k}/1/1`)] });
+    const lista = armar({ personas: [
+      { id: 'x', nombre: '* (1876)', cartas: [carta('x1', 1), carta('x2', 2)] },
+      { id: 'de-paso', cartas: [carta('y1', 3, ['* (1885)'])] },
+    ] }, () => [1, 2, 3].map((k) => issue(`1876-0${k}-01`, [[2, `${V}/${k}/1/1/`, 'es', 'Hola.']])));
+    expect(firma(lista[0].lista[0])).toBe('Firmó con un asterisco (1876)');
+    expect(firma(lista[1].lista[0])).toBe('Firmó con un asterisco (1885)');
+    expect(rotuloSerie(serieDe(lista, 'recortes', '1876-02-01')[0])).toBe('Cartas firmadas con un asterisco (1876), carta 2 de 2');
+    expect(rotuloSerie(serieDe(lista, 'recortes', '1876-03-01')[0])).toBe('Cartas de la colonia: firmó con un asterisco (1885)');
+    expect(nombreDe('Sallwg')).toBe('Sallwg');
+    for (const l of LOCALES) {
+      setLocale(l);
+      expect(nombreDe('* (1876)')).toMatch(/^[^*]+1876[^*]+$/);
+    }
+  });
+
   it('the quotation is cut from the letter itself, and waits for it', () => {
     expect(citaDe(SERIE, con(), 'es')).toMatchObject({ texto: 'Llegó mi madre con todo el viento.', traducida: true, parte: { numero: '1877-07-26' } });
     expect(citaDe(SERIE, con(), 'cy')).toMatchObject({ texto: 'Daeth fy mam gyda y gwynt.', traducida: false });
@@ -166,14 +192,6 @@ describe('src/data/cartas.json', () => {
     const sueltas = numeros('recortes').filter((i) => i.cabecera === 'Y Drych' && !dichos.has(i.numero!)
       && legibles(textoDe('recortes', i.numero!)).some((a) => FIRMAS.test(a.titulo) || (a.texto[0].length < 90 && FIRMAS.test(a.texto[0])) || FIRMAS.test(a.texto.at(-1)?.slice(-40) ?? '')));
     expect(sueltas.map((i) => i.numero)).toEqual([]);
-  });
-
-  it('the strip joins a stretch of 5 or more years without letters, and only that', () => {
-    const s = (l: number[]) => tramos(l).map((c) => (c.desde === c.hasta ? `${c.desde}` : `${c.desde}–${c.hasta}`));
-    expect(s([1900, 1902])).toEqual(['1900', '1901', '1902']);
-    expect(s([1900, 1905])).toEqual(['1900', '1901', '1902', '1903', '1904', '1905']);
-    expect(s([1900, 1906])).toEqual(['1900', '1901–1905', '1906']);
-    expect(s([1900])).toEqual(['1900']);
   });
 
   it('the quotation is found as soon as its letter can be read, in both languages', () => {

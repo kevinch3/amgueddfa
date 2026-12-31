@@ -5,11 +5,11 @@
 import Base from '../layouts/Base.astro';
 import MapaLugares from '../components/lugares/MapaLugares.astro';
 import { festivals, firstMaterialYear, items, numeros } from '../lib/catalog';
-import { coleccion } from '../lib/colecciones';
 import { anosDe, prensaAbierta } from '../lib/prensa';
 import { DEFAULT_LOCALE, locale, t } from '../lib/i18n';
 import { LUGARES, type Lugar } from '../lib/lugares';
 import { url } from '../lib/paths';
+import { cuantosNumeros } from '../lib/prensa-rotulos';
 import { siteJsonLd } from '../lib/seo';
 
 const fests = festivals();
@@ -18,7 +18,7 @@ const since = Math.min(...fests.map((f) => firstMaterialYear(f.slug) ?? Infinity
 // (a clippings collection counts clippings, not issues).
 const prensa = prensaAbierta().map((c) => {
   const anos = anosDe(c.id).map((a) => a.year), n = numeros(c.id).length;
-  const cuenta = coleccion(c.id)?.cabecera_por_numero ? t('hub.n_recortes', { n }) : t('prensa.n_numeros', { n });
+  const cuenta = cuantosNumeros(c.cabecera_por_numero, n);
   const tramo = anos.length ? `, ${Math.min(...anos)}–${Math.max(...anos)}` : '';
   return `${t(`festivales.${c.id}`)}: ${cuenta}${tramo}`;
 });

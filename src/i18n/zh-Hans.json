@@ -1394,7 +1394,6 @@
     "titulo_seo": "Amgueddfa：巴塔哥尼亚威尔士移民区数字博物馆",
     "documentos": "文献与纸本",
     "entrar_prensa": "阅读报刊",
-    "n_recortes": "{n} 份剪报",
     "barcos_titulo": "他们如何到来：船只",
     "barcos_lema": "1865 年，Mimosa 号载来了第一批移民。您可以用 3D 查看船的外部和内部，并逐步了解这段航程。",
     "ver_barcos": "查看船只",
@@ -1469,6 +1468,27 @@
     },
     "un_numero": "1期",
     "n_numeros": "{n}期",
+    "recortes": {
+      "un_numero": "1份剪报",
+      "n_numeros": "{n}份剪报",
+      "ano_intro": "本年共{n}份剪报，注明报纸和日期。",
+      "ano_intro_uno": "本年共1份剪报，注明报纸和日期。",
+      "otro_del_dia": "当日第{n}份剪报",
+      "en_este_numero": "剪报内容",
+      "numero_anterior": "上一份剪报",
+      "numero_siguiente": "下一份剪报",
+      "sin_texto": "这份剪报尚无文字。",
+      "en_curso": "转写进行中：目前请在图片中阅读这份剪报。",
+      "tabla": "按年份查看剪报",
+      "linea": {
+        "barra": "现有剪报：越高表示该年剪报越多",
+        "barra_mes": "现有剪报：越高表示该月剪报越多"
+      },
+      "buscar": {
+        "resultados": "段落：{n} · 剪报：{numeros}",
+        "sin_resultados": "没有哪份剪报提到“{q}”。"
+      }
+    },
     "una_pagina": "1版",
     "n_paginas": "{n}版",
     "un_articulo": "1篇文章",
@@ -1477,6 +1497,7 @@
     "ano_intro": "本年共{n}期，附各版图像和每篇文章的文字。",
     "ano_intro_uno": "本年共1期，附各版图像和每篇文章的文字。",
     "anos": "年份",
+    "todos_los_anos": "所有年份",
     "meses": "月份",
     "otro_del_dia": "当日第{n}期",
     "con_eisteddfod": "谈到艾斯特福德",
@@ -1660,13 +1681,13 @@
   "cartas": {
     "titulo": "来自威尔士移民地的信",
     "lema": "他们去了世界的尽头，并写信讲述自己的经历。威尔士语报纸刊登了这些信；在这里可以按人物逐封阅读，有西班牙语和威尔士语两种文字。",
-    "cuenta": "共{total}封信，{desde}年至{hasta}年。现在可读：{n}封。",
-    "tira_titulo": "逐年看信",
-    "tira_ayuda": "每一张纸代表一封信，排在写信的那一年。虚线边框的信正在准备中。点一下即可前往那封信。",
-    "tira_ayuda_todas": "每一张纸代表一封信，排在写信的那一年。点一下即可前往那封信。",
+    "cuenta": "共{total}封信，{desde}年至{hasta}年。",
+    "cuenta_leer": "现在可读：{n}封。",
     "ordenar": "信件排序",
     "por_persona": "按人物",
     "por_ano": "按年份",
+    "ir_persona": "前往某人",
+    "ir_anos": "前往某些年份",
     "una_carta": "1封信",
     "n_cartas": "{n}封信",
     "para_leer": "{n}封可读",
@@ -1684,12 +1705,14 @@
     "familias_texto": "从未登过报的信同样讲述着移民地的历史。用手机拍一张照片就可以开始；未经您同意，我们不会公开任何内容。",
     "serie": "{persona}的信，第{n}封，共{total}封",
     "serie_una": "来自威尔士移民地的信：{persona}",
+    "serie_asterisco": "以星号署名的信（{ano}年），第{n}封，共{total}封",
     "serie_parte": "{serie}，第{n}部分，共{total}部分",
     "anterior": "上一封信",
     "siguiente": "下一封信",
     "parte_anterior": "上一部分",
     "parte_siguiente": "下一部分",
-    "de_paso": "偶尔写信的人",
+    "de_paso": "其他人（每人一两封信）",
+    "asterisco": "以星号署名（{ano}年）",
     "personas": {
       "w-hugh-williams": "来自费斯蒂尼奥格（Ffestiniog）的采石工，1875年6月28日到达丘布特，时年55岁，带着妻子和四个孩子，口袋里只有13先令6便士。他几乎每年都从自己的农场Rhyd William给《Y Drych》写信，有时气愤，有时十分风趣。他说自家房子旁边有大约1500棵杨树，新年野餐就在那里举行。",
       "john-jones": "1865年乘“米莫萨”号（Mimosa）到来，此前曾住在威尔士的芒廷阿什（Mountain Ash）。1867年迁往内格罗河，1899年仍从那里写信。他也署名Ifan ab Shon，并在一封信中写下了孩子们的名字：Morgan、Gwenhwyfar、Arthur、Rhonilla、Emrys、Dyfnwal、Brit和Caron。",
@@ -1707,7 +1730,7 @@
       "david-williams": "1868年1月，他刚从美国来到这里，署名“原籍纽约州奥奈达（Oneida）”，并打算留下来经营奶牛场。我们认为，1872年把前往内格罗河方向的旅行日记寄给迈克尔·D·琼斯（Michael D. Jones）的也是他。",
       "cronista-1876": "此人以星号署名，我们不知道是谁。1876年底，《旗帜报》（Baner）连续三周刊登了这三封信；星号印在最后一封的末尾。",
       "cronista-1884": "此人给寄往《旗帜报》（Baner）的信编了号，并以星号署名；我们不知道是谁。这里的最后一封是该系列的第四封，所以还缺一封。",
-      "de-paso": "访客、牧师和当地居民：我们只知道他们的一两封信。"
+      "de-paso": "访客、牧师和当地居民，只是偶尔写信。"
     },
     "resumen": {
       "williams-1877-05": "自我介绍：他怎样到来，见到了什么，土地好不好。",

@@ -384,6 +384,21 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "044e0132-6e5c-4a0c-8c5d-bb7eaf2bb934",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": 1975,
+    "item_id": "217f4a984b42",
+    "payload": {
+      "coleccion": "chubut",
+      "tipo": "programa",
+      "year": 1975
+    },
+    "created_at": "2026-12-31T02:53:00.744555+00:00",
+    "reviewed_at": "2026-12-31T18:33:51.263564+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
     "id": "046bd714-9061-4cd7-92d0-daf84f8e8ed8",
     "type": "fact",
     "coleccion": "mimosa",
@@ -458,6 +473,21 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "05a5bc76-96d7-4f77-aa9f-a71b1752fba7",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": 2003,
+    "item_id": "70f6aba9613f",
+    "payload": {
+      "coleccion": "chubut",
+      "tipo": "programa",
+      "year": 2003
+    },
+    "created_at": "2026-12-31T02:49:50.188938+00:00",
+    "reviewed_at": "2026-12-31T18:33:37.025874+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
     "id": "05a9f007-ccc6-43f6-bb4f-333fd15e631b",
     "type": "tag",
     "coleccion": "chubut",
@@ -501,6 +531,40 @@
     "created_at": "2026-11-17T20:15:16.839149+00:00",
     "reviewed_at": "2026-11-17T20:15:16.839149+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "0600e6b4-28e6-4e5d-a2d4-f418cb409169",
+    "type": "upload",
+    "coleccion": "juventud",
+    "year": 1941,
+    "item_id": null,
+    "payload": {
+      "alcance": "completo",
+      "complete": true,
+      "media": {
+        "pages": [
+          "uploads/0600e6b4-28e6-4e5d-a2d4-f418cb409169/p01.webp",
+          "uploads/0600e6b4-28e6-4e5d-a2d4-f418cb409169/p02.webp",
+          "uploads/0600e6b4-28e6-4e5d-a2d4-f418cb409169/p03.webp",
+          "uploads/0600e6b4-28e6-4e5d-a2d4-f418cb409169/p04.webp",
+          "uploads/0600e6b4-28e6-4e5d-a2d4-f418cb409169/p05.webp",
+          "uploads/0600e6b4-28e6-4e5d-a2d4-f418cb409169/p06.webp",
+          "uploads/0600e6b4-28e6-4e5d-a2d4-f418cb409169/p07.webp",
+          "uploads/0600e6b4-28e6-4e5d-a2d4-f418cb409169/p08.webp",
+          "uploads/0600e6b4-28e6-4e5d-a2d4-f418cb409169/p09.webp",
+          "uploads/0600e6b4-28e6-4e5d-a2d4-f418cb409169/p10.webp",
+          "uploads/0600e6b4-28e6-4e5d-a2d4-f418cb409169/p11.webp",
+          "uploads/0600e6b4-28e6-4e5d-a2d4-f418cb409169/p12.webp",
+          "uploads/0600e6b4-28e6-4e5d-a2d4-f418cb409169/p13.webp"
+        ],
+        "thumb": "uploads/0600e6b4-28e6-4e5d-a2d4-f418cb409169/thumb.webp"
+      },
+      "tapa": false,
+      "tipo": "programa"
+    },
+    "created_at": "2026-12-31T03:58:47.274015+00:00",
+    "reviewed_at": "2026-12-31T18:40:12.790024+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "060cba31-3512-45ff-9c00-1d5e47ba7ea7",
@@ -1162,6 +1226,19 @@
     "created_at": "2026-12-31T00:00:16.925873+00:00",
     "reviewed_at": "2026-12-31T00:00:16.925873+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "0f227244-c122-4d47-b4f6-09a4d3908553",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": 1993,
+    "item_id": "f3fe4a6a82a6",
+    "payload": {
+      "year": 1993
+    },
+    "created_at": "2026-12-31T02:48:39.983401+00:00",
+    "reviewed_at": "2026-12-31T18:33:26.181827+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "0f604287-f473-45d3-9e20-d86d649ee796",
@@ -1896,6 +1973,21 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "18b12e09-6794-4634-803a-27a87a4aa2cf",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": 1988,
+    "item_id": "502230bdc8ec",
+    "payload": {
+      "coleccion": "chubut",
+      "tipo": "otros",
+      "year": 1988
+    },
+    "created_at": "2026-12-31T02:52:53.11099+00:00",
+    "reviewed_at": "2026-12-31T18:33:49.185924+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
     "id": "18ee809e-b725-4555-986f-9ee912e90fbb",
     "type": "fact",
     "coleccion": "chubut",
@@ -1910,6 +2002,21 @@
     "created_at": "2026-12-23T23:09:15.257618+00:00",
     "reviewed_at": "2026-12-23T23:09:15.257618+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "18f33b34-23ca-408c-a1db-c9119bb212ca",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": 1989,
+    "item_id": "c30ef6382761",
+    "payload": {
+      "coleccion": "chubut",
+      "tipo": "programa",
+      "year": 1989
+    },
+    "created_at": "2026-12-31T02:50:06.321293+00:00",
+    "reviewed_at": "2026-12-31T18:33:39.634148+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "18f3ab4a-0b13-454c-880d-fdead46329f5",
@@ -1941,6 +2048,21 @@
     "created_at": "2026-11-17T13:04:12.273569+00:00",
     "reviewed_at": "2026-11-17T13:04:12.273569+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "19076649-22c8-4b69-9186-fb1393cb0000",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": 1984,
+    "item_id": "e8f47bb7e17e",
+    "payload": {
+      "coleccion": "chubut",
+      "tipo": "programa",
+      "year": 1984
+    },
+    "created_at": "2026-12-31T02:52:55.511695+00:00",
+    "reviewed_at": "2026-12-31T18:33:50.132009+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "19205166-0a7c-4294-a1cf-10f41e890ead",
@@ -4302,6 +4424,19 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "36d311e4-80d2-40c3-92a6-104642cbc7a9",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": 2005,
+    "item_id": "b6d56505956e",
+    "payload": {
+      "year": 2013
+    },
+    "created_at": "2026-12-31T02:54:48.581746+00:00",
+    "reviewed_at": "2026-12-31T18:33:52.624779+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
     "id": "372168a4-7d61-48c8-b07c-46ae62cc02bb",
     "type": "fact",
     "coleccion": "chubut",
@@ -4619,6 +4754,21 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "39e052c4-99b2-4e2e-b535-1961d2404bd7",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": 2006,
+    "item_id": "6f874755712d",
+    "payload": {
+      "coleccion": "chubut",
+      "tipo": "programa",
+      "year": 2006
+    },
+    "created_at": "2026-12-31T02:48:53.472794+00:00",
+    "reviewed_at": "2026-12-31T18:33:27.875882+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
     "id": "3a581584-8ce2-4a97-a726-cd44ced80315",
     "type": "fact",
     "coleccion": "chubut",
@@ -4759,6 +4909,21 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "3bcc7915-c950-4229-9717-ed4374bebe01",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": 1985,
+    "item_id": "450c6b48e2e6",
+    "payload": {
+      "coleccion": "chubut",
+      "tipo": "programa",
+      "year": 1985
+    },
+    "created_at": "2026-12-31T02:52:45.513968+00:00",
+    "reviewed_at": "2026-12-31T18:33:48.306339+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
     "id": "3be2bfa3-1cc4-45bb-83d4-67db81cef3cf",
     "type": "fact",
     "coleccion": "trevelin",
@@ -4773,6 +4938,53 @@
     "created_at": "2026-12-05T11:53:54.161778+00:00",
     "reviewed_at": "2026-12-05T11:53:54.161778+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "3bf920eb-2791-434b-931b-78cc692401b4",
+    "type": "upload",
+    "coleccion": "chubut",
+    "year": 1936,
+    "item_id": null,
+    "payload": {
+      "alcance": "completo",
+      "complete": true,
+      "media": {
+        "pages": [
+          "uploads/3bf920eb-2791-434b-931b-78cc692401b4/p01.webp",
+          "uploads/3bf920eb-2791-434b-931b-78cc692401b4/p02.webp",
+          "uploads/3bf920eb-2791-434b-931b-78cc692401b4/p03.webp",
+          "uploads/3bf920eb-2791-434b-931b-78cc692401b4/p04.webp",
+          "uploads/3bf920eb-2791-434b-931b-78cc692401b4/p05.webp",
+          "uploads/3bf920eb-2791-434b-931b-78cc692401b4/p06.webp",
+          "uploads/3bf920eb-2791-434b-931b-78cc692401b4/p07.webp",
+          "uploads/3bf920eb-2791-434b-931b-78cc692401b4/p08.webp",
+          "uploads/3bf920eb-2791-434b-931b-78cc692401b4/p09.webp",
+          "uploads/3bf920eb-2791-434b-931b-78cc692401b4/p10.webp",
+          "uploads/3bf920eb-2791-434b-931b-78cc692401b4/p11.webp",
+          "uploads/3bf920eb-2791-434b-931b-78cc692401b4/p12.webp",
+          "uploads/3bf920eb-2791-434b-931b-78cc692401b4/p13.webp",
+          "uploads/3bf920eb-2791-434b-931b-78cc692401b4/p14.webp",
+          "uploads/3bf920eb-2791-434b-931b-78cc692401b4/p15.webp",
+          "uploads/3bf920eb-2791-434b-931b-78cc692401b4/p16.webp",
+          "uploads/3bf920eb-2791-434b-931b-78cc692401b4/p17.webp",
+          "uploads/3bf920eb-2791-434b-931b-78cc692401b4/p18.webp",
+          "uploads/3bf920eb-2791-434b-931b-78cc692401b4/p19.webp",
+          "uploads/3bf920eb-2791-434b-931b-78cc692401b4/p20.webp",
+          "uploads/3bf920eb-2791-434b-931b-78cc692401b4/p21.webp",
+          "uploads/3bf920eb-2791-434b-931b-78cc692401b4/p22.webp",
+          "uploads/3bf920eb-2791-434b-931b-78cc692401b4/p23.webp",
+          "uploads/3bf920eb-2791-434b-931b-78cc692401b4/p24.webp",
+          "uploads/3bf920eb-2791-434b-931b-78cc692401b4/p25.webp",
+          "uploads/3bf920eb-2791-434b-931b-78cc692401b4/p26.webp"
+        ],
+        "thumb": "uploads/3bf920eb-2791-434b-931b-78cc692401b4/thumb.webp"
+      },
+      "tapa": false,
+      "tipo": "programa"
+    },
+    "created_at": "2026-12-31T03:57:20.679384+00:00",
+    "reviewed_at": "2026-12-31T18:40:12.790024+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "3c666438-c9c0-421f-b1a2-b7680d0ad717",
@@ -4973,6 +5185,21 @@
     "created_at": "2026-12-23T23:09:18.708623+00:00",
     "reviewed_at": "2026-12-23T23:09:18.708623+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "3e907529-85c1-4bf6-b84b-88f1e9693ad7",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": 1981,
+    "item_id": "88833f04f52d",
+    "payload": {
+      "coleccion": "chubut",
+      "tipo": "programa",
+      "year": 1981
+    },
+    "created_at": "2026-12-31T02:51:17.458324+00:00",
+    "reviewed_at": "2026-12-31T18:33:42.981277+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "3ea77d9e-dbaa-40d3-83fe-403fbaa849cc",
@@ -5593,6 +5820,21 @@
     "created_at": "2026-12-04T09:12:48.025754+00:00",
     "reviewed_at": "2026-12-04T09:12:48.025754+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "4854eb11-7c8b-411a-a510-a443e2192fd2",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": 1995,
+    "item_id": "cff50bb5d037",
+    "payload": {
+      "coleccion": "chubut",
+      "tipo": "programa",
+      "year": 1995
+    },
+    "created_at": "2026-12-31T02:48:59.858864+00:00",
+    "reviewed_at": "2026-12-31T18:33:29.785339+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "485ef019-537b-4de4-a3e1-08972a7f48e0",
@@ -6286,6 +6528,21 @@
     "created_at": "2026-12-24T22:14:19.478856+00:00",
     "reviewed_at": "2026-12-24T22:14:19.478856+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "5173513d-7dae-4a23-bfc9-06dbe17168c8",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": 1987,
+    "item_id": "db92c2ebbe55",
+    "payload": {
+      "coleccion": "chubut",
+      "tipo": "programa",
+      "year": 1987
+    },
+    "created_at": "2026-12-31T02:48:17.2296+00:00",
+    "reviewed_at": "2026-12-31T18:33:24.997241+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "51800afb-100c-4014-b4d4-22c6aba2aff3",
@@ -7341,6 +7598,21 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "5c5aeec3-3ff2-4132-8964-4d061d73e8b8",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": 2001,
+    "item_id": "ee3a9114febe",
+    "payload": {
+      "coleccion": "chubut",
+      "tipo": "programa",
+      "year": 2001
+    },
+    "created_at": "2026-12-31T02:51:27.748113+00:00",
+    "reviewed_at": "2026-12-31T18:33:43.927112+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
     "id": "5c7b9d85-1c46-49fe-876f-6ba25aae06a6",
     "type": "fact",
     "coleccion": "chubut",
@@ -7985,6 +8257,21 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "656c3d99-4b2a-431b-8ada-c2edece86218",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": 2004,
+    "item_id": "a9983a758730",
+    "payload": {
+      "coleccion": "chubut",
+      "tipo": "programa",
+      "year": 2004
+    },
+    "created_at": "2026-12-31T02:49:03.653494+00:00",
+    "reviewed_at": "2026-12-31T18:33:31.48942+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
     "id": "65c82188-14bf-4086-8684-f2cb2a3bd7a9",
     "type": "upload",
     "coleccion": "chubut",
@@ -8346,6 +8633,21 @@
     "display_name": "Meirion Griffiths"
   },
   {
+    "id": "69bd492e-5a00-41a9-8cec-d7269e88123f",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": 1998,
+    "item_id": "3be817d4332a",
+    "payload": {
+      "coleccion": "chubut",
+      "tipo": "programa",
+      "year": 1998
+    },
+    "created_at": "2026-12-31T02:54:56.854689+00:00",
+    "reviewed_at": "2026-12-31T18:33:53.821388+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
     "id": "6a54d759-3c4a-4bba-aaba-81363e47a9eb",
     "type": "fact",
     "coleccion": "chubut",
@@ -8424,6 +8726,59 @@
     "created_at": "2026-12-28T22:30:28.042694+00:00",
     "reviewed_at": "2026-12-28T22:30:28.042694+00:00",
     "display_name": "Meirion Griffiths"
+  },
+  {
+    "id": "6b07c83f-4f50-40f5-a1df-096d368af786",
+    "type": "upload",
+    "coleccion": "chubut",
+    "year": 1937,
+    "item_id": null,
+    "payload": {
+      "alcance": "completo",
+      "complete": true,
+      "media": {
+        "pages": [
+          "uploads/6b07c83f-4f50-40f5-a1df-096d368af786/p01.webp",
+          "uploads/6b07c83f-4f50-40f5-a1df-096d368af786/p02.webp",
+          "uploads/6b07c83f-4f50-40f5-a1df-096d368af786/p03.webp",
+          "uploads/6b07c83f-4f50-40f5-a1df-096d368af786/p04.webp",
+          "uploads/6b07c83f-4f50-40f5-a1df-096d368af786/p05.webp",
+          "uploads/6b07c83f-4f50-40f5-a1df-096d368af786/p06.webp",
+          "uploads/6b07c83f-4f50-40f5-a1df-096d368af786/p07.webp",
+          "uploads/6b07c83f-4f50-40f5-a1df-096d368af786/p08.webp",
+          "uploads/6b07c83f-4f50-40f5-a1df-096d368af786/p09.webp",
+          "uploads/6b07c83f-4f50-40f5-a1df-096d368af786/p10.webp",
+          "uploads/6b07c83f-4f50-40f5-a1df-096d368af786/p11.webp",
+          "uploads/6b07c83f-4f50-40f5-a1df-096d368af786/p12.webp",
+          "uploads/6b07c83f-4f50-40f5-a1df-096d368af786/p13.webp",
+          "uploads/6b07c83f-4f50-40f5-a1df-096d368af786/p14.webp",
+          "uploads/6b07c83f-4f50-40f5-a1df-096d368af786/p15.webp",
+          "uploads/6b07c83f-4f50-40f5-a1df-096d368af786/p16.webp",
+          "uploads/6b07c83f-4f50-40f5-a1df-096d368af786/p17.webp",
+          "uploads/6b07c83f-4f50-40f5-a1df-096d368af786/p18.webp",
+          "uploads/6b07c83f-4f50-40f5-a1df-096d368af786/p19.webp",
+          "uploads/6b07c83f-4f50-40f5-a1df-096d368af786/p20.webp",
+          "uploads/6b07c83f-4f50-40f5-a1df-096d368af786/p21.webp",
+          "uploads/6b07c83f-4f50-40f5-a1df-096d368af786/p22.webp",
+          "uploads/6b07c83f-4f50-40f5-a1df-096d368af786/p23.webp",
+          "uploads/6b07c83f-4f50-40f5-a1df-096d368af786/p24.webp",
+          "uploads/6b07c83f-4f50-40f5-a1df-096d368af786/p25.webp",
+          "uploads/6b07c83f-4f50-40f5-a1df-096d368af786/p26.webp",
+          "uploads/6b07c83f-4f50-40f5-a1df-096d368af786/p27.webp",
+          "uploads/6b07c83f-4f50-40f5-a1df-096d368af786/p28.webp",
+          "uploads/6b07c83f-4f50-40f5-a1df-096d368af786/p29.webp",
+          "uploads/6b07c83f-4f50-40f5-a1df-096d368af786/p30.webp",
+          "uploads/6b07c83f-4f50-40f5-a1df-096d368af786/p31.webp",
+          "uploads/6b07c83f-4f50-40f5-a1df-096d368af786/p32.webp"
+        ],
+        "thumb": "uploads/6b07c83f-4f50-40f5-a1df-096d368af786/thumb.webp"
+      },
+      "tapa": false,
+      "tipo": "programa"
+    },
+    "created_at": "2026-12-31T03:56:29.554904+00:00",
+    "reviewed_at": "2026-12-31T18:40:12.790024+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "6b10ebae-2bba-49e1-aebe-8348d1f896de",
@@ -9234,6 +9589,37 @@
     "created_at": "2026-11-23T10:42:32.726662+00:00",
     "reviewed_at": "2026-11-23T10:42:32.726662+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "7395550a-d572-4438-92b7-198fcb70044a",
+    "type": "upload",
+    "coleccion": "juventud",
+    "year": 1924,
+    "item_id": null,
+    "payload": {
+      "alcance": "completo",
+      "complete": true,
+      "description": "Material de aportado por la Biblioteca Popular Richard J. Berwyn de Gaiman",
+      "media": {
+        "pages": [
+          "uploads/7395550a-d572-4438-92b7-198fcb70044a/p01.webp",
+          "uploads/7395550a-d572-4438-92b7-198fcb70044a/p02.webp",
+          "uploads/7395550a-d572-4438-92b7-198fcb70044a/p03.webp",
+          "uploads/7395550a-d572-4438-92b7-198fcb70044a/p04.webp",
+          "uploads/7395550a-d572-4438-92b7-198fcb70044a/p05.webp",
+          "uploads/7395550a-d572-4438-92b7-198fcb70044a/p06.webp",
+          "uploads/7395550a-d572-4438-92b7-198fcb70044a/p07.webp",
+          "uploads/7395550a-d572-4438-92b7-198fcb70044a/p08.webp",
+          "uploads/7395550a-d572-4438-92b7-198fcb70044a/p09.webp"
+        ],
+        "thumb": "uploads/7395550a-d572-4438-92b7-198fcb70044a/thumb.webp"
+      },
+      "tapa": false,
+      "tipo": "programa"
+    },
+    "created_at": "2026-12-31T03:37:13.137914+00:00",
+    "reviewed_at": "2026-12-31T18:40:12.790024+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "74149339-6927-4b72-8e79-e6f9e12c3f9d",
@@ -11200,6 +11586,37 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "8b7a9e07-b747-4d17-a9ae-1f9a3a209894",
+    "type": "upload",
+    "coleccion": "juventud",
+    "year": 1937,
+    "item_id": null,
+    "payload": {
+      "alcance": "completo",
+      "complete": true,
+      "media": {
+        "pages": [
+          "uploads/8b7a9e07-b747-4d17-a9ae-1f9a3a209894/p01.webp",
+          "uploads/8b7a9e07-b747-4d17-a9ae-1f9a3a209894/p02.webp",
+          "uploads/8b7a9e07-b747-4d17-a9ae-1f9a3a209894/p03.webp",
+          "uploads/8b7a9e07-b747-4d17-a9ae-1f9a3a209894/p04.webp",
+          "uploads/8b7a9e07-b747-4d17-a9ae-1f9a3a209894/p05.webp",
+          "uploads/8b7a9e07-b747-4d17-a9ae-1f9a3a209894/p06.webp",
+          "uploads/8b7a9e07-b747-4d17-a9ae-1f9a3a209894/p07.webp",
+          "uploads/8b7a9e07-b747-4d17-a9ae-1f9a3a209894/p08.webp",
+          "uploads/8b7a9e07-b747-4d17-a9ae-1f9a3a209894/p09.webp",
+          "uploads/8b7a9e07-b747-4d17-a9ae-1f9a3a209894/p10.webp"
+        ],
+        "thumb": "uploads/8b7a9e07-b747-4d17-a9ae-1f9a3a209894/thumb.webp"
+      },
+      "tapa": false,
+      "tipo": "programa"
+    },
+    "created_at": "2026-12-31T03:58:09.113566+00:00",
+    "reviewed_at": "2026-12-31T18:40:12.790024+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
     "id": "8be26600-6012-48c9-8a26-222fbfd4905c",
     "type": "tag",
     "coleccion": "chubut",
@@ -12537,6 +12954,21 @@
     "display_name": "Raúl Horacio Comes"
   },
   {
+    "id": "99baa269-92b5-4326-9f4a-d845152b1328",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": 2000,
+    "item_id": "5bebd88dc00a",
+    "payload": {
+      "coleccion": "chubut",
+      "tipo": "programa",
+      "year": 2000
+    },
+    "created_at": "2026-12-31T02:51:37.582931+00:00",
+    "reviewed_at": "2026-12-31T18:33:45.730414+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
     "id": "99e1b1fb-b22b-4372-8d87-50c2028f0a3d",
     "type": "fact",
     "coleccion": "chubut",
@@ -13464,6 +13896,21 @@
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "a303cddc-914b-4073-9ad7-e65553a32e4b",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": 1988,
+    "item_id": "c97098ff0ecd",
+    "payload": {
+      "coleccion": "chubut",
+      "tipo": "otros",
+      "year": 1988
+    },
+    "created_at": "2026-12-31T02:48:10.720062+00:00",
+    "reviewed_at": "2026-12-31T18:33:24.000559+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "a382a6db-917c-41fc-bace-958b1bc225ef",
@@ -14484,6 +14931,21 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "b0b432dc-0431-4ba1-b489-35d3062429d8",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": 1988,
+    "item_id": "dac85458493c",
+    "payload": {
+      "coleccion": "chubut",
+      "tipo": "otros",
+      "year": 1988
+    },
+    "created_at": "2026-12-31T02:50:28.106365+00:00",
+    "reviewed_at": "2026-12-31T18:33:41.311547+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
     "id": "b0e185ad-cafa-4af0-9510-9d6b09fc11a9",
     "type": "fact",
     "coleccion": "trevelin",
@@ -14622,6 +15084,42 @@
     "created_at": "2026-12-23T23:31:24.703016+00:00",
     "reviewed_at": "2026-12-23T23:31:24.703016+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "b2bc5edb-d1f4-48e9-8f4c-d184699cde0a",
+    "type": "upload",
+    "coleccion": "dolavon",
+    "year": 1936,
+    "item_id": null,
+    "payload": {
+      "alcance": "completo",
+      "complete": true,
+      "description": "Festival literario y musical en Dolavon.\nContiene competencia de traducción del español al galés y viceversa",
+      "media": {
+        "pages": [
+          "uploads/b2bc5edb-d1f4-48e9-8f4c-d184699cde0a/p01.webp",
+          "uploads/b2bc5edb-d1f4-48e9-8f4c-d184699cde0a/p02.webp",
+          "uploads/b2bc5edb-d1f4-48e9-8f4c-d184699cde0a/p03.webp",
+          "uploads/b2bc5edb-d1f4-48e9-8f4c-d184699cde0a/p04.webp",
+          "uploads/b2bc5edb-d1f4-48e9-8f4c-d184699cde0a/p05.webp",
+          "uploads/b2bc5edb-d1f4-48e9-8f4c-d184699cde0a/p06.webp",
+          "uploads/b2bc5edb-d1f4-48e9-8f4c-d184699cde0a/p07.webp",
+          "uploads/b2bc5edb-d1f4-48e9-8f4c-d184699cde0a/p08.webp",
+          "uploads/b2bc5edb-d1f4-48e9-8f4c-d184699cde0a/p09.webp",
+          "uploads/b2bc5edb-d1f4-48e9-8f4c-d184699cde0a/p10.webp",
+          "uploads/b2bc5edb-d1f4-48e9-8f4c-d184699cde0a/p11.webp",
+          "uploads/b2bc5edb-d1f4-48e9-8f4c-d184699cde0a/p12.webp",
+          "uploads/b2bc5edb-d1f4-48e9-8f4c-d184699cde0a/p13.webp",
+          "uploads/b2bc5edb-d1f4-48e9-8f4c-d184699cde0a/p14.webp"
+        ],
+        "thumb": "uploads/b2bc5edb-d1f4-48e9-8f4c-d184699cde0a/thumb.webp"
+      },
+      "tapa": false,
+      "tipo": "programa"
+    },
+    "created_at": "2026-12-31T03:55:21.263683+00:00",
+    "reviewed_at": "2026-12-31T18:40:12.790024+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "b3819247-2197-4422-aeac-0a75ae1b5a4f",
@@ -16168,6 +16666,37 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "c3e7ee0c-f002-42fc-99eb-b610b77199aa",
+    "type": "upload",
+    "coleccion": "dolavon",
+    "year": 1928,
+    "item_id": null,
+    "payload": {
+      "alcance": "completo",
+      "complete": true,
+      "description": "Festival literario y musical en Bryn Crwn. No tiene sillón",
+      "media": {
+        "pages": [
+          "uploads/c3e7ee0c-f002-42fc-99eb-b610b77199aa/p01.webp",
+          "uploads/c3e7ee0c-f002-42fc-99eb-b610b77199aa/p02.webp",
+          "uploads/c3e7ee0c-f002-42fc-99eb-b610b77199aa/p03.webp",
+          "uploads/c3e7ee0c-f002-42fc-99eb-b610b77199aa/p04.webp",
+          "uploads/c3e7ee0c-f002-42fc-99eb-b610b77199aa/p05.webp",
+          "uploads/c3e7ee0c-f002-42fc-99eb-b610b77199aa/p06.webp",
+          "uploads/c3e7ee0c-f002-42fc-99eb-b610b77199aa/p07.webp",
+          "uploads/c3e7ee0c-f002-42fc-99eb-b610b77199aa/p08.webp",
+          "uploads/c3e7ee0c-f002-42fc-99eb-b610b77199aa/p09.webp"
+        ],
+        "thumb": "uploads/c3e7ee0c-f002-42fc-99eb-b610b77199aa/thumb.webp"
+      },
+      "tapa": false,
+      "tipo": "programa"
+    },
+    "created_at": "2026-12-31T03:48:42.871654+00:00",
+    "reviewed_at": "2026-12-31T18:40:12.790024+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
     "id": "c3fab9f4-35f4-41f8-86fe-9ef45e560a15",
     "type": "fact",
     "coleccion": "trevelin",
@@ -16456,6 +16985,39 @@
     "created_at": "2026-11-17T13:32:44.148707+00:00",
     "reviewed_at": "2026-11-17T13:32:44.148707+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "c6c4ae54-3d5b-490d-b114-539fce772355",
+    "type": "upload",
+    "coleccion": "juventud",
+    "year": 1936,
+    "item_id": null,
+    "payload": {
+      "alcance": "completo",
+      "complete": true,
+      "media": {
+        "pages": [
+          "uploads/c6c4ae54-3d5b-490d-b114-539fce772355/p01.webp",
+          "uploads/c6c4ae54-3d5b-490d-b114-539fce772355/p02.webp",
+          "uploads/c6c4ae54-3d5b-490d-b114-539fce772355/p03.webp",
+          "uploads/c6c4ae54-3d5b-490d-b114-539fce772355/p04.webp",
+          "uploads/c6c4ae54-3d5b-490d-b114-539fce772355/p05.webp",
+          "uploads/c6c4ae54-3d5b-490d-b114-539fce772355/p06.webp",
+          "uploads/c6c4ae54-3d5b-490d-b114-539fce772355/p07.webp",
+          "uploads/c6c4ae54-3d5b-490d-b114-539fce772355/p08.webp",
+          "uploads/c6c4ae54-3d5b-490d-b114-539fce772355/p09.webp",
+          "uploads/c6c4ae54-3d5b-490d-b114-539fce772355/p10.webp",
+          "uploads/c6c4ae54-3d5b-490d-b114-539fce772355/p11.webp",
+          "uploads/c6c4ae54-3d5b-490d-b114-539fce772355/p12.webp"
+        ],
+        "thumb": "uploads/c6c4ae54-3d5b-490d-b114-539fce772355/thumb.webp"
+      },
+      "tapa": false,
+      "tipo": "programa"
+    },
+    "created_at": "2026-12-31T03:38:19.274696+00:00",
+    "reviewed_at": "2026-12-31T18:40:12.790024+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "c71f2021-d909-4c4a-8426-d4c902434bbc",
@@ -16946,6 +17508,21 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "ceb9ba44-c5d9-4fe5-a86f-0e37080635ce",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": 1988,
+    "item_id": "9e3b659112aa",
+    "payload": {
+      "coleccion": "chubut",
+      "tipo": "otros",
+      "year": 1988
+    },
+    "created_at": "2026-12-31T02:49:46.83919+00:00",
+    "reviewed_at": "2026-12-31T18:33:34.448443+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
     "id": "cf070949-b2ba-4619-ba74-6719910e66d5",
     "type": "fact",
     "coleccion": "chubut",
@@ -17297,6 +17874,21 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "d4b6defa-f402-45e7-b9d4-de64ea6ff4e0",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": 1988,
+    "item_id": "0a03ba28b534",
+    "payload": {
+      "coleccion": "chubut",
+      "tipo": "programa",
+      "year": 1988
+    },
+    "created_at": "2026-12-31T02:51:30.850033+00:00",
+    "reviewed_at": "2026-12-31T18:33:44.778201+00:00",
+    "display_name": "Magali Roberts"
+  },
+  {
     "id": "d5061128-93aa-4801-8b2b-b77c37487fe5",
     "type": "fact",
     "coleccion": "chubut",
@@ -17359,6 +17951,20 @@
     "created_at": "2026-11-20T07:03:13.676968+00:00",
     "reviewed_at": "2026-11-20T07:03:13.676968+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "d5f3f78f-220c-49da-a92e-15de15451ca7",
+    "type": "tag",
+    "coleccion": "chubut",
+    "year": 1939,
+    "item_id": "b32e2203a248",
+    "payload": {
+      "tipo": "otros",
+      "year": 1937
+    },
+    "created_at": "2026-12-31T02:52:39.024206+00:00",
+    "reviewed_at": "2026-12-31T18:33:47.434978+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "d62f75fe-f5eb-4f1e-ac42-b96e3b341ba2",
@@ -19006,6 +19612,19 @@
     "created_at": "2026-12-24T22:14:22.741711+00:00",
     "reviewed_at": "2026-12-24T22:14:22.741711+00:00",
     "display_name": "Kevin Roberts"
+  },
+  {
+    "id": "e9cb64b9-1f01-4a4a-81cc-b91a817ca978",
+    "type": "note",
+    "coleccion": "chubut",
+    "year": null,
+    "item_id": "0b364cdcb83c",
+    "payload": {
+      "text": "Geraint Ap Iorweth Edmuns.\n*del libro \"Los poetas del Eisteddfod\" de Osian Hughes (El Regional, 1993)"
+    },
+    "created_at": "2026-12-31T02:27:01.88692+00:00",
+    "reviewed_at": "2026-12-31T18:33:22.233882+00:00",
+    "display_name": "Magali Roberts"
   },
   {
     "id": "e9d49fd6-7016-468d-a535-20445503f196",

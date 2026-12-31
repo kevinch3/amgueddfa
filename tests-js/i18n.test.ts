@@ -268,3 +268,15 @@ describe('locale data for browsers without Welsh (Chrome)', () => {
     for (const l of LOCALES.filter((x) => x !== 'cy')) expect(Intl.DateTimeFormat.supportedLocalesOf([LOCALE_INFO[l].tag.split('-')[0]]), l).not.toEqual([]);
   });
 });
+
+describe('labels that are one word in Spanish and share a page', () => {
+  // The single-copy deep pages swap Spanish labels by their text (scripts/paginas_unicas.mjs): two translations of the
+  // same word on one page cannot be told apart, and the build stops. The first approved note did that on 2026-12-31.
+  it('has one translation for «Nota», on the item page and on a contributor\'s page', () => {
+    for (const locale of LOCALES) {
+      setLocale(locale);
+      expect(t('fuentes.aporte_tipos.note'), locale).toBe(t('item.nota'));
+    }
+    setLocale(DEFAULT_LOCALE);
+  });
+});

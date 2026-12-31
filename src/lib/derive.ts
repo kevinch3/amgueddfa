@@ -114,7 +114,8 @@ async function openPdfJs(file: Blob): ReturnType<DeriveDeps['openPdf']> {
   if (!pdfjs.GlobalWorkerOptions.workerSrc) {
     pdfjs.GlobalWorkerOptions.workerSrc = new URL('pdfjs-dist/build/pdf.worker.min.mjs', import.meta.url).toString();
   }
-  const doc = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+  const task = pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) });
+  const doc = await task.promise;
   return {
     numPages: doc.numPages,
     async render(n: number): Promise<Surface> {
@@ -133,7 +134,8 @@ async function openPdfJs(file: Blob): ReturnType<DeriveDeps['openPdf']> {
       page.cleanup();
       return offscreen(canvas, canvas.width, canvas.height);
     },
-    close: () => void doc.destroy(),
+    // The task closes it: since pdf.js 6 the document has no destroy().
+    close: () => void task.destroy(),
   };
 }
 

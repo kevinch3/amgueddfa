@@ -117632,6 +117632,125 @@
    "table": null,
    "numero": "1878-03-09",
    "cabecera": "Baner ac Amserau Cymru"
+  },
+  {
+   "id": "0c377cdb2d4a",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1886,
+    "inferred": false,
+    "undated": false,
+    "month": 7,
+    "day": 2
+   },
+   "tipo": "prensa",
+   "title": "Y Celt 1886-07-02",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1886/1886-07-02_y_celt/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3132673/3132674/1/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-31",
+   "note_public": "Página 1 de «Y Celt», un semanario galés; las tres columnas van una debajo de la otra. D. S. D. despidió en Liverpool al contingente del Vesta, el 18 y el 19 de junio de 1886. De los obreros italianos habla con los prejuicios de su época. Se dejaron las erratas del diario. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Celt (1886) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "0c377cdb2d4a/thumb.webp",
+   "page_paths": [
+    "0c377cdb2d4a/p01.webp"
+   ],
+   "page_size": [
+    480,
+    3884
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1886-07-02",
+   "cabecera": "Y Celt"
+  },
+  {
+   "id": "2e8e008c94e0",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1886,
+    "inferred": false,
+    "undated": false,
+    "month": 7,
+    "day": 23
+   },
+   "tipo": "prensa",
+   "title": "Y Celt 1886-07-23",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1886/1886-07-23_y_celt/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3132712/3132717/12/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-31",
+   "note_public": "Página 5 de «Y Celt», un semanario galés; la carta empieza al pie de una columna y sigue en la otra. La firma Ioan Dderwen o Fon, que visitó el Vesta en Newport mientras cargaba los rieles. Se dejaron las erratas del diario. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Celt (1886) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 1,
+   "thumb": "2e8e008c94e0/thumb.webp",
+   "page_paths": [
+    "2e8e008c94e0/p01.webp"
+   ],
+   "page_size": [
+    622,
+    1246
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1886-07-23",
+   "cabecera": "Y Celt"
+  },
+  {
+   "id": "cb71a0bbcb69",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1886,
+    "inferred": false,
+    "undated": false,
+    "month": 8,
+    "day": 27
+   },
+   "tipo": "prensa",
+   "title": "Y Celt 1886-08-27",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1886/1886-08-27_y_celt/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3132777/3132785/22/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-31",
+   "note_public": "Páginas 8 y 9 de «Y Celt», un semanario galés. Son tres cartas: el diario de viaje que el pastor Lewis Humphreys escribió a bordo del Vesta (imagen 1); partes de una carta de la colonia, de alguien que Michael D. Jones no quiso nombrar (imagen 2); y otra de Humphreys, frente a Buenos Aires, que empieza en la página 8 y termina en la 9 (imagen 3). Se dejaron las erratas del diario. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Celt (1886) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 3,
+   "thumb": "cb71a0bbcb69/thumb.webp",
+   "page_paths": [
+    "cb71a0bbcb69/p01.webp",
+    "cb71a0bbcb69/p02.webp",
+    "cb71a0bbcb69/p03.webp"
+   ],
+   "page_size": [
+    474,
+    3631
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1886-08-27",
+   "cabecera": "Y Celt"
   }
  ]
 }

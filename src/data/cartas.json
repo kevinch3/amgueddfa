@@ -636,6 +636,20 @@
             { "coleccion": "recortes", "numero": "1866-12-26", "fuente": "https://newspapers.library.wales/view/4264283/4264296/62/" },
             { "coleccion": "recortes", "numero": "1866-12-26", "fuente": "https://newspapers.library.wales/view/4264283/4264297/63/" }
           ]
+        },
+        {
+          "id": "humphreys-1886-07",
+          "escrita": "1886-07-16",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1886-08-27", "fuente": "https://newspapers.library.wales/view/3132777/3132785/22/" }
+          ]
+        },
+        {
+          "id": "humphreys-1886-07-2",
+          "escrita": "1886-07-21",
+          "recortes": [
+            { "coleccion": "recortes", "numero": "1886-08-27", "fuente": "https://newspapers.library.wales/view/3132777/3132786/23/" }
+          ]
         }
       ]
     },

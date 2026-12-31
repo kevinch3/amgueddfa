@@ -1439,7 +1439,9 @@ describe('static build', () => {
         const cuerpo = x.split('class="np-pie"')[0];
         expect(cuerpo.split(`<p lang="${tr.lang}"`).length - 1, `${donde} a${tr.n} ${tr.lang}`).toBe(tr.texto.length);
         expect(cuerpo.split(`<p lang="${a.lang}"`).length - 1, `${donde} a${a.n} ${a.lang}`).toBe(a.texto.length - solos);
-        if (!/[*\n]/.test(tr.texto[0])) expect(cuerpo, `${donde} a${tr.n}`).toContain(escapeHtml(tr.texto[0]));
+        // a first paragraph that says the same in both is shown once, as printed: only its marks may differ
+        const primero = solos && iguales(a.texto[0], tr.texto[0]) ? a.texto[0] : tr.texto[0];
+        if (!/[*\n]/.test(primero)) expect(cuerpo, `${donde} a${tr.n}`).toContain(escapeHtml(primero));
         // who translated it, or that nobody has checked it, is always in sight
         expect(x, `${donde} a${tr.n}`).toMatch(tr.traductor ? new RegExp(`np-estado-traducido"[^>]*>[^<]*${tr.traductor}`) : /np-estado-traducido"[^>]*>traducción automática, en revisión|np-estado-traducido"[^>]*>Traducción automática, en revisión/);
       }

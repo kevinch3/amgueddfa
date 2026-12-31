@@ -2666,8 +2666,8 @@
       "nota": "Las cartas no dicen en qué parte de la cubierta fue: acá va a ojo.",
       "fuentes": [
        {
-        "texto": "Y Celt, 9 de julio de 1886 (en galés)",
-        "url": "https://newspapers.library.wales/view/3132686/3132695"
+        "texto": "Y Celt, 9 de julio de 1886",
+        "url": "/prensa/recortes/1886-07-09/#a2"
        },
        {
         "texto": "Y Celt, 27 de agosto de 1886",
@@ -2683,7 +2683,7 @@
       "resumen": "En el barco iban dos locomotoras, vagones y rieles.",
       "parrafos": [
        "El 14 de julio el barco se movía mucho y la carga de proa se empezó a soltar. El 16 ya era peligroso: el capitán y otros trataron de acomodarla.",
-       "Alguien que visitó el Vesta en Newport, mientras cargaba los rieles, vio a bordo una lancha chica de vapor. Supuso que era para el río Chubut.",
+       "También venía una lancha chica de vapor, para el río Chubut: la vio alguien que visitó el Vesta en Newport, y Humphreys la nombra después, ya en Puerto Madryn.",
        "También viajaban cuatro perros para cuidar ovejas; uno era un corgi."
       ],
       "nota": "Las cartas no dicen en qué parte del barco iba cada cosa ni cómo eran las locomotoras: eso va a ojo. La lancha no la dibujamos.",
@@ -2694,7 +2694,7 @@
        },
        {
         "texto": "Y Celt, 9 de julio de 1886",
-        "url": "https://newspapers.library.wales/view/3132686/3132695"
+        "url": "/prensa/recortes/1886-07-09/#a4"
        },
        {
         "texto": "Y Celt, 23 de julio de 1886",
@@ -2706,7 +2706,7 @@
        },
        {
         "texto": "Y Celt, 29 de octubre de 1886",
-        "url": "https://newspapers.library.wales/view/3132894/3132898"
+        "url": "/prensa/recortes/1886-10-29/#a4"
        },
        {
         "texto": "Y Drych, 4 de noviembre de 1886",
@@ -2819,7 +2819,7 @@
       "cuando": "26 de julio",
       "titulo": "Llegan al golfo Nuevo",
       "parrafos": [
-       "El desembarco empieza el 28, a 21 años justos del Mimosa. Del valle salen carros a buscar a las familias. Las alojan en casas viejas que los colonos habían dejado: no tienen muebles, y a muchas les faltan las puertas o las ventanas."
+       "El desembarco empieza el 28, a 21 años justos del Mimosa. Los solteros bajan donde empieza el ferrocarril y los casados del otro lado, donde hay casas vacías del gobierno. Del valle salen carros a buscar a las familias. Las alojan en casas viejas que los colonos habían dejado: no tienen muebles, y a muchas les faltan las puertas o las ventanas."
       ]
      },
      {
@@ -2839,7 +2839,7 @@
      },
      {
       "texto": "Y Celt, 9 de julio de 1886",
-      "url": "https://newspapers.library.wales/view/3132686/3132695"
+      "url": "/prensa/recortes/1886-07-09/#a2"
      },
      {
       "texto": "Y Celt, 27 de agosto de 1886",
@@ -2847,7 +2847,7 @@
      },
      {
       "texto": "Y Celt, 29 de octubre de 1886",
-      "url": "https://newspapers.library.wales/view/3132894/3132898"
+      "url": "/prensa/recortes/1886-10-29/#a4"
      },
      {
       "texto": "Y Drych, 4 de noviembre de 1886",
@@ -2871,8 +2871,16 @@
     ],
     "fuentes": [
      {
+      "texto": "Y Celt, 2 de julio de 1886",
+      "url": "/prensa/recortes/1886-07-02/#a2"
+     },
+     {
+      "texto": "Y Celt, 9 de julio de 1886",
+      "url": "/prensa/recortes/1886-07-09/#a2"
+     },
+     {
       "texto": "Y Celt, 29 de octubre de 1886",
-      "url": "https://newspapers.library.wales/view/3132894/3132898"
+      "url": "/prensa/recortes/1886-10-29/#a4"
      },
      {
       "texto": "Y Drych, 4 de noviembre de 1886",
@@ -2911,16 +2919,12 @@
     ],
     "fuentes": [
      {
-      "texto": "Y Celt, 9 de julio de 1886 (en galés)",
-      "url": "https://newspapers.library.wales/view/3132686/3132695"
-     },
-     {
       "texto": "Y Celt, 27 de agosto de 1886",
       "url": "/prensa/recortes/1886-08-27/#a2"
      },
      {
       "texto": "Y Celt, 29 de octubre de 1886",
-      "url": "https://newspapers.library.wales/view/3132894/3132898"
+      "url": "/prensa/recortes/1886-10-29/#a4"
      },
      {
       "texto": "Y Drych, 4 de noviembre de 1886",

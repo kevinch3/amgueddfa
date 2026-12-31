@@ -117751,6 +117751,86 @@
    "table": null,
    "numero": "1886-08-27",
    "cabecera": "Y Celt"
+  },
+  {
+   "id": "0d2ed703dc68",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1886,
+    "inferred": false,
+    "undated": false,
+    "month": 7,
+    "day": 9
+   },
+   "tipo": "prensa",
+   "title": "Y Celt 1886-07-09",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1886/1886-07-09_y_celt/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3132686/3132695/25/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-31",
+   "note_public": "Página 9 de «Y Celt», un semanario galés. Son dos cartas: la que el pastor Lewis Humphreys escribió a bordo del Vesta, la primera semana del viaje (imagen 1), y una de Michael D. Jones sobre la partida del contingente (imagen 2). En el diario, la de Jones va primero; la imagen 2 junta sus dos columnas, una debajo de la otra. Se dejaron las erratas del diario. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Celt (1886) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 2,
+   "thumb": "0d2ed703dc68/thumb.webp",
+   "page_paths": [
+    "0d2ed703dc68/p01.webp",
+    "0d2ed703dc68/p02.webp"
+   ],
+   "page_size": [
+    630,
+    1856
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1886-07-09",
+   "cabecera": "Y Celt"
+  },
+  {
+   "id": "6e6600b1d1a6",
+   "coleccion": "recortes",
+   "fecha": {
+    "year": 1886,
+    "inferred": false,
+    "undated": false,
+    "month": 10,
+    "day": 29
+   },
+   "tipo": "prensa",
+   "title": "Y Celt 1886-10-29",
+   "formato": "image",
+   "src_path": ".prensa/Recortes/1886/1886-10-29_y_celt/p01.png",
+   "alt_paths": [],
+   "source_url": "https://newspapers.library.wales/view/3132894/3132898/17/",
+   "source_label": "Papurau Newydd Cymru",
+   "retrieved": "2026-12-31",
+   "note_public": "Páginas 4 y 5 de «Y Celt», un semanario galés. Son dos cartas: una de Michael D. Jones, que anuncia el próximo barco, el Holbein (imagen 1), y otra del pastor Lewis Humphreys, desde Puerto Madryn, a dos meses de llegar en el Vesta (imagen 2). La de Humphreys empieza en la página 4 y termina en la 5; sus columnas van una debajo de la otra. Se dejaron las erratas del diario. Un programa leyó el texto en la imagen, lo comparó con ella y lo tradujo; nadie lo revisó todavía. Imagen de la Biblioteca Nacional de Gales; la página entera se ve en su sitio.",
+   "rights": "Y Celt (1886) · derechos desconocidos; imagen de la Biblioteca Nacional de Gales, citada como fuente",
+   "restricted": false,
+   "visibilidad": "publico",
+   "publico_desde": null,
+   "hidden": false,
+   "no_text": false,
+   "pages": 2,
+   "thumb": "6e6600b1d1a6/thumb.webp",
+   "page_paths": [
+    "6e6600b1d1a6/p01.webp",
+    "6e6600b1d1a6/p02.webp"
+   ],
+   "page_size": [
+    628,
+    1560
+   ],
+   "text_excerpt": null,
+   "table": null,
+   "numero": "1886-10-29",
+   "cabecera": "Y Celt"
   }
  ]
 }

@@ -3567,6 +3567,19 @@
     "display_name": "Kevin Roberts"
   },
   {
+    "id": "2a83533a-c07e-4bb7-9577-5facf2342c43",
+    "type": "tag",
+    "coleccion": "juventud",
+    "year": 1924,
+    "item_id": "9160ade03d70",
+    "payload": {
+      "year": 1924
+    },
+    "created_at": "2026-12-31T20:33:50.941683+00:00",
+    "reviewed_at": "2026-12-31T20:33:50.941683+00:00",
+    "display_name": "Kevin Roberts"
+  },
+  {
     "id": "2aaa29a5-7701-4319-b27c-b87fd357853b",
     "type": "fact",
     "coleccion": "trevelin",

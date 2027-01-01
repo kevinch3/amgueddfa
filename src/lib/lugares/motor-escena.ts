@@ -33,7 +33,8 @@ export function crearContexto(stage: HTMLElement) {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0xfaf8f3); // sky a little lighter than the ground: the horizon reads
   const camera = new THREE.PerspectiveCamera(30, 1, 1, 1500);
-  scene.add(new THREE.AmbientLight(0xffffff, 1.9));
+  const ambient = new THREE.AmbientLight(0xffffff, 1.9);
+  scene.add(ambient);
   const sol = new THREE.DirectionalLight(0xffffff, 1.3);
   sol.position.set(30, 45, -20);
   scene.add(sol);
@@ -203,17 +204,20 @@ export function crearContexto(stage: HTMLElement) {
     }
   }
   /** A text label that always faces the camera. */
+  const rotulos: { sp: THREE.Sprite; italic: boolean }[] = [];
   function rotulo(txt: string, x: number, z: number, size = 3, italic = false) {
     const cv = document.createElement('canvas'), k = cv.getContext('2d')!, font = (italic ? 'italic 500 ' : '600 ') + '54px system-ui,sans-serif';
     k.font = font;
     cv.width = Math.max(96, Math.ceil(k.measureText(txt).width) + 24);
     cv.height = 96;
-    k.font = font; k.fillStyle = italic ? '#4d5557' : '#22282b'; k.textAlign = 'center'; k.textBaseline = 'middle';
+    // Draw white glyphs once so day/night themes can tint via material.color without redrawing canvases
+    k.font = font; k.fillStyle = '#ffffff'; k.textAlign = 'center'; k.textBaseline = 'middle';
     k.fillText(txt, cv.width / 2, 50);
-    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), depthWrite: false, transparent: true }));
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), color: italic ? 0x4d5557 : 0x22282b, depthWrite: false, transparent: true }));
     sp.scale.set((size * cv.width) / 96, size, 1);
     sp.position.set(x, 1, z);
     world.add(sp);
+    rotulos.push({ sp, italic });
     return sp;
   }
   function flagTex(draw: (k: CanvasRenderingContext2D, w: number, h: number) => void, w = 300, h = 190) {
@@ -233,9 +237,9 @@ export function crearContexto(stage: HTMLElement) {
   const FUENTES = (lista: string[]) => `<p class="fuente">Fuentes: ${lista.join(' · ')}</p>`;
 
   return {
-    THREE, renderer, scene, sol, camera, world, V,
-    wallMat, roofMat, baseMat, glassMat, doorMat, inkLine, softLine, ruleLine, linea,
+    THREE, renderer, scene, ambient, sol, camera, world, V,
+    wallMat, roofMat, baseMat, glassMat, doorMat, panelLine, inkLine, softLine, ruleLine, linea,
     outlined, polyline, SL, T, ext, house, parapet, chevron, roundArch, pointedArch, circle, opening, anchor, plaque, place,
-    casita, arbol, senda, sendas, rotulo, flagTex, mallas, objetos, objeto, FUENTES, papel,
+    casita, arbol, senda, sendas, rotulo, rotulos, flagTex, mallas, objetos, objeto, FUENTES, papel,
   };
 }

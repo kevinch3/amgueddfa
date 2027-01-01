@@ -126,7 +126,8 @@ const webmcpToken = (import.meta.env.PUBLIC_WEBMCP_OT_TOKEN ?? '').trim();
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
     {jsonLd && <script type="application/ld+json" set:html={jsonForScript(jsonLd)} />}
-    <meta name="theme-color" content="#566b6a" />
+    <meta name="theme-color" content="#566b6a" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101318" media="(prefers-color-scheme: dark)" />
     <meta name="amg-tags-at" content={TAGS_AT ?? ''} />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />

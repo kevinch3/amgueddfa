@@ -8,10 +8,12 @@ import type { Contexto } from './motor-escena';
 
 const RADIO = 140; // metres around the place that can be in shadow: beyond it the shadow would be too coarse to read
 
-export function sombras(c: Contexto, o: { suelo?: THREE.Object3D; vivos?: THREE.Object3D[] } = {}) {
+export function sombras(c: Contexto, o: { suelo?: THREE.Object3D; vivos?: THREE.Object3D[]; luz?: () => THREE.DirectionalLight | THREE.SpotLight } = {}) {
   const { renderer, scene, world, papel } = c;
   const sol = scene.children.find((l) => (l as THREE.DirectionalLight).isDirectionalLight) as THREE.DirectionalLight;
-  let hecho = false; const piso = new THREE.Group();
+  let hecho = false, activa: THREE.DirectionalLight | THREE.SpotLight | null = null, visible = false;
+  const piso = new THREE.Group();
+  let mat: THREE.ShadowMaterial | null = null;
   function preparar() {
     hecho = true;
     world.updateMatrixWorld(true);
@@ -20,15 +22,15 @@ export function sombras(c: Contexto, o: { suelo?: THREE.Object3D; vivos?: THREE.
     const planos: THREE.Mesh[] = [], fuera = new Set<THREE.Object3D>([papel]), caja = new THREE.Box3(), limite = new THREE.Box3(new THREE.Vector3(-RADIO, -50, -RADIO), new THREE.Vector3(RADIO, 200, RADIO));
     for (const g of o.vivos ?? []) g.traverse((h) => fuera.add(h));
     world.traverse((h) => {
-      const m = h as THREE.Mesh, mat = m.material as THREE.Material;
-      if (!m.isMesh || fuera.has(h) || Array.isArray(mat) || mat.transparent) return;
-      if (!(mat as THREE.MeshLambertMaterial).isMeshLambertMaterial) { planos.push(m); return; }
+      const m = h as THREE.Mesh, matM = m.material as THREE.Material;
+      if (!m.isMesh || fuera.has(h) || Array.isArray(matM) || matM.transparent) return;
+      if (!(matM as THREE.MeshLambertMaterial).isMeshLambertMaterial) { planos.push(m); return; }
       m.castShadow = m.receiveShadow = true;
       const b = new THREE.Box3().setFromObject(m).intersect(limite);
       if (!b.isEmpty()) caja.union(b);
     });
     if (caja.isEmpty()) caja.copy(limite);
-    const mat = new THREE.ShadowMaterial({ opacity: 0.16, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, side: THREE.DoubleSide });
+    mat = new THREE.ShadowMaterial({ opacity: 0.16, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, side: THREE.DoubleSide });
     for (const m of planos) { const s = new THREE.Mesh(m.geometry, mat); s.applyMatrix4(m.matrixWorld); s.position.y += 0.02; s.receiveShadow = true; piso.add(s); }
     if (!o.suelo) { const s = new THREE.Mesh(new THREE.PlaneGeometry(4 * RADIO, 4 * RADIO).rotateX(-Math.PI / 2), mat); s.position.y = 0.02; s.receiveShadow = true; piso.add(s); }
     scene.add(piso);
@@ -39,10 +41,25 @@ export function sombras(c: Contexto, o: { suelo?: THREE.Object3D; vivos?: THREE.
     sol.shadow.camera.updateProjectionMatrix(); sol.shadow.bias = -0.0006; sol.shadow.normalBias = 0.06;
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
   }
+  function configurarLuz(l: THREE.DirectionalLight | THREE.SpotLight) {
+    if (activa && activa !== l) activa.castShadow = false;
+    activa = l;
+    if ((l as THREE.SpotLight).isSpotLight) {
+      l.shadow.mapSize.set(1024, 1024);
+      l.shadow.bias = -0.0008;
+      l.shadow.normalBias = 0.04;
+      if (mat) mat.opacity = 0.34;
+    } else if (mat) {
+      mat.opacity = 0.16;
+    }
+    l.castShadow = visible;
+  }
   return (ver: boolean) => {
+    visible = ver;
     if (ver && !hecho) preparar();
     if (!hecho) return;
-    sol.castShadow = ver; piso.visible = ver;
+    configurarLuz(o.luz ? o.luz() : sol);
+    piso.visible = ver;
     renderer.shadowMap.needsUpdate = true;
   };
 }

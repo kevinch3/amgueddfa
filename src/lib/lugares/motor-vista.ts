@@ -10,8 +10,10 @@ import { ballenas } from './ballenas';
 import { entorno } from './entorno';
 import { asentar } from './relieve';
 import { fundir } from './fundir';
+import { crearNoche } from './noche';
 import { sombras } from './sombras';
 import { azimutDe, haciaElSol, solDeFrente } from './sol';
+import { esOscuro } from '../lectura';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { conjuntoDe, cuadros, type Punto } from './geo';
 import { COLOR, crearContexto, type Contexto, type ObjetoEscena } from './motor-escena';
@@ -85,8 +87,25 @@ export function montar(stage: HTMLElement, panel: HTMLElement, construir: Constr
   amb?.sembrar(terreno?.h);
   const pajaros = amb && !quieto ? aves({ zona: sitio.ambiente!.zona, radio: 130, centro: [sitio.ambiente!.centro?.[0] ?? 0, sitio.vistas.frente.target.y, sitio.ambiente!.centro?.[1] ?? 0] }) : null, abre = performance.now(); if (pajaros) scene.add(pajaros.grupo);
   const cetaceo = sitio.mar && !quieto ? ballenas({ agua: sitio.mar }) : null; if (cetaceo) scene.add(cetaceo.grupo);
+  // day/night mode (#605): follows site theme and can also be switched locally inside the viewer
+  const noche = crearNoche(ctx, sitio);
+  const modoBtns = [...stage.querySelectorAll<HTMLButtonElement>('[data-modo]')];
+  const notaNoche = stage.querySelector<HTMLElement>('[data-nota-noche]');
+  let overrideModo: boolean | null = null;
   // shadows, off unless the visitor ticks the box; the choice is kept for the next place
-  const verSombras = sombras(ctx, { suelo, vivos }), caja = stage.querySelector<HTMLInputElement>('[data-sombras]'), CLAVE = 'lugares:sombras';
+  const verSombras = sombras(ctx, { suelo, vivos, luz: () => noche.luzSombra() }), caja = stage.querySelector<HTMLInputElement>('[data-sombras]'), CLAVE = 'lugares:sombras';
+  const aplicarModo = (osc: boolean) => {
+    noche.aplicar(osc);
+    for (const b of modoBtns) b.setAttribute('aria-pressed', String((b.dataset.modo === 'noche') === osc));
+    if (notaNoche) notaNoche.hidden = !osc;
+    stage.classList.toggle('es-noche', osc);
+    if (caja?.checked) verSombras(true);
+  };
+  aplicarModo(esOscuro());
+  for (const b of modoBtns) b.addEventListener('click', () => { overrideModo = b.dataset.modo === 'noche'; aplicarModo(overrideModo); });
+  const alCambiarTema = () => { if (overrideModo === null) aplicarModo(esOscuro()); };
+  document.addEventListener('amg:tema', alCambiarTema);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', alCambiarTema);
   const guardadas = () => { try { return localStorage.getItem(CLAVE) === '1'; } catch { return false; } };
   if (caja) {
     caja.checked = guardadas();

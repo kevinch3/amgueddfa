@@ -34,9 +34,16 @@ const { lugar, conCementerio } = Astro.props as { lugar: Lugar; conCementerio: b
         <div class="seg" role="group" aria-label="Vistas" data-vistas></div>
         <button type="button" class="volver" data-volver hidden>← Volver</button>
       </div>
+      <div class="lugar-modo" role="group" aria-label="Iluminación">
+        <div class="seg">
+          <button type="button" data-modo="dia" aria-pressed="true">Día</button>
+          <button type="button" data-modo="noche" aria-pressed="false">Noche</button>
+        </div>
+      </div>
       <div class="lugar-controles">
         {conCementerio && <span class="ley"><span class="sw sel"></span> Cuadro elegido</span>}
         <label class="sombras"><input type="checkbox" data-sombras /> Sombras</label>
+        <span class="nota-noche" data-nota-noche hidden>Iluminación recreada · Vista nocturna (43° S)</span>
         <span class="pista"><span data-toca></span> <span class="pista-mas">Arrastrá para girar · rueda o pellizco para acercar · clic derecho o dos dedos para mover.</span></span>
       </div>
       {/* Shown from the first paint until the view has drawn its first frame; the mark turns with a transform, so it keeps turning while the scene is built. */}
@@ -85,6 +92,14 @@ const { lugar, conCementerio } = Astro.props as { lugar: Lugar; conCementerio: b
   .lugar-tip { position: absolute; z-index: 5; pointer-events: none; background: var(--paper-hi); border: 1px solid var(--ink); padding: 0.2rem 0.5rem; font-size: 0.8rem; border-radius: 2px; white-space: nowrap; }
   .lugar-tip[hidden] { display: none; }
   .lugar-vistas { position: absolute; z-index: 2; left: 1rem; top: 1rem; display: flex; gap: 0.6rem; align-items: center; font-size: 0.85rem; }
+  .lugar-modo { position: absolute; z-index: 2; right: 1rem; top: 1rem; font-size: 0.85rem; }
+  .lugar .nota-noche { color: var(--ink-soft); font-size: 0.78rem; }
+  .lugar-stage.es-noche .seg, .lugar-stage.es-noche .volver, .lugar-stage.es-noche .lugar-controles, .lugar-stage.es-noche .lugar-tip {
+    background: color-mix(in srgb, #141820 88%, transparent); border-color: #3f4858; color: #ece8df;
+  }
+  .lugar-stage.es-noche .seg button { color: #d8d4ca; }
+  .lugar-stage.es-noche .seg button[aria-pressed='true'] { background: #ece8df; color: #141820; }
+  .lugar-stage.es-noche .sombras, .lugar-stage.es-noche .pista, .lugar-stage.es-noche .ley, .lugar-stage.es-noche .nota-noche { color: #d0ccc2; }
   .lugar .seg { display: inline-flex; border: 1px solid var(--ink); border-radius: 3px; overflow: hidden; background: var(--paper-hi); }
   .lugar .seg button { font: inherit; background: none; border: 0; padding: 0.25rem 0.7rem; cursor: pointer; color: var(--ink); }
   .lugar .seg button[aria-pressed='true'] { background: var(--ink); color: var(--paper-hi); }

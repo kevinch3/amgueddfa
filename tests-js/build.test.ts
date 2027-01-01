@@ -1223,6 +1223,7 @@ describe('static build', () => {
     const keys = new Set<string>();
     for (const f of files(src)) for (const m of readFileSync(f, 'utf8').matchAll(/['"`](amg:[a-z-]+)['"`]/g)) keys.add(m[1]);
     keys.delete('amg:sesion'); // a DOM event name, not storage
+    keys.delete('amg:tema'); // a DOM event name, not storage
     expect([...keys]).toEqual(expect.arrayContaining(['amg:tz', 'amg:no-contar']));
     const page = read('cookies/index.html');
     for (const k of keys) expect(page, k).toContain(k);

@@ -5,6 +5,8 @@
  */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { esOscuro } from '../lectura';
+import { crearCielo } from '../lugares/cielo';
 import type { Mar } from '../lugares/mar';
 import { mecer, type Ola } from '../lugares/olas';
 import { haciaElSol, type Sol } from '../lugares/sol';
@@ -54,14 +56,52 @@ export interface Modelo {
 /** Builds the view in `stage` and lets the ship be turned; `tocar` is told which part was touched. */
 export function montarBarco(stage: HTMLElement, tocar: (id: string) => void, crear: () => Modelo): Escena {
   const ren = new T.WebGLRenderer({ antialias: true }); ren.setPixelRatio(Math.min(devicePixelRatio, 2)); stage.prepend(ren.domElement);
-  const lienzo = ren.domElement, CIELO = new T.Color(0xe9eee9), PAPEL = new T.Color(0xf3efe6);
+  const lienzo = ren.domElement, CIELO = new T.Color(0xe9eee9), PAPEL = new T.Color(0xf3efe6), PAPEL_NOCHE = new T.Color(0x16191f);
   const { ship, eslora, manga, vistas, adentro, encuadre, camara, sol: luz, agua, olas, inclina = 0, aparte = [], abrir, cuenta, parte, vive, mover, quieto, desliza, recorta, teclado } = crear();
   const scene = new T.Scene(); scene.background = CIELO;
   const cam = new T.PerspectiveCamera(30, 1, camara.cerca, camara.lejos), ctl = new OrbitControls(cam, lienzo);
   Object.assign(ctl, { enableDamping: desliza(quieto()), minDistance: camara.min, maxDistance: camara.max, maxPolarAngle: camara.polo, enablePan: false, enableZoom: false }); // the wheel and a vertical swipe belong to the page; buttons bring it closer
   lienzo.style.touchAction = 'pan-y'; if (recorta) ren.localClippingEnabled = true;
-  scene.add(new T.AmbientLight(0xffffff, 1.95)); const sol = new T.DirectionalLight(0xfff4e0, 1.55); sol.position.set(...haciaElSol(luz.sol, 90 - luz.rumbo)).multiplyScalar(luz.lejos); scene.add(sol);
+  const amb = new T.AmbientLight(0xffffff, 1.95); scene.add(amb);
+  const sol = new T.DirectionalLight(0xfff4e0, 1.55); sol.position.set(...haciaElSol(luz.sol, 90 - luz.rumbo)).multiplyScalar(luz.lejos); scene.add(sol);
+  // Southern celestial dome (#605) & warm on-board deck lanterns (0 shadow casters for mobile perf)
+  const cieloNocturno = crearCielo({ radio: Math.min(camara.lejos * 0.85, 650), latitud: -43.3 });
+  scene.add(cieloNocturno.grupo);
+  const faroles = new T.Group();
+  const farolMat = new T.MeshBasicMaterial({ color: 0xffd79a });
+  const farolGeo = new T.SphereGeometry(0.18, 8, 6);
+  const farolSpots: T.PointLight[] = [];
+  for (const fx of [-eslora * 0.28, 0, eslora * 0.28]) {
+    const fl = new T.PointLight(0xffcb82, 26, eslora * 0.9, 1.5);
+    fl.position.set(fx, 4.6, 0);
+    farolSpots.push(fl);
+    const bulb = new T.Mesh(farolGeo, farolMat);
+    bulb.position.copy(fl.position);
+    faroles.add(fl, bulb);
+  }
+  faroles.visible = false;
+  ship.add(faroles);
   scene.add(ship, agua.grupo, ...aparte);
+
+  let oscuro = false;
+  const pintarFondo = () => {
+    cieloNocturno.mostrar(oscuro && !abierto);
+    scene.background = abierto ? (oscuro ? PAPEL_NOCHE : PAPEL) : (oscuro ? null : CIELO);
+  };
+  const aplicarTema = (next: boolean) => {
+    oscuro = next;
+    agua.tema(next);
+    faroles.visible = next;
+    if (next) {
+      amb.color.setHex(0x63789c); amb.intensity = 0.82;
+      sol.color.setHex(0x9ab4e0); sol.intensity = 0.65;
+    } else {
+      amb.color.setHex(0xffffff); amb.intensity = 1.95;
+      sol.color.setHex(0xfff4e0); sol.intensity = 1.55;
+    }
+    pintarFondo();
+    pedir();
+  };
 
   /* ---- camera, opening, touch ---- */
   let abierto = false, actual = 'barco', pinta = true, primero = true, antes = quieto(), vuelo: { t0: number; a0: THREE.Vector3; b0: THREE.Vector3; a: THREE.Vector3; b: THREE.Vector3 } | null = null;
@@ -69,7 +109,7 @@ export function montarBarco(stage: HTMLElement, tocar: (id: string) => void, cre
   function ir(vista: string, ya = false) {
     actual = vista in vistas ? vista : 'barco';
     const [t, p] = vistas[actual], a = new T.Vector3(t[0], t[1], t[2]), b = new T.Vector3(p[0], p[1], p[2]).sub(a).multiplyScalar(Math.max(1, encuadre(actual) / cam.aspect)).add(a);
-    abierto = adentro.has(actual); agua.grupo.visible = !abierto; scene.background = abierto ? PAPEL : CIELO; abrir(abierto, actual);
+    abierto = adentro.has(actual); agua.grupo.visible = !abierto; pintarFondo(); abrir(abierto, actual);
     if (ya || quieto()) { ctl.target.copy(a); cam.position.copy(b); vuelo = null; } else vuelo = { t0: performance.now(), a0: ctl.target.clone(), b0: cam.position.clone(), a, b };
     pedir();
   }
@@ -95,6 +135,21 @@ export function montarBarco(stage: HTMLElement, tocar: (id: string) => void, cre
   }
   const medir = () => { const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; ren.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); pedir(); };
   new ResizeObserver(medir).observe(stage); medir(); ir('barco', true);
+  // Follow site dark mode + optional local Día / Noche toggle inside the ship viewer
+  let overrideModo: boolean | null = null;
+  const raizBarco = (stage as { closest?: (s: string) => Element | null }).closest?.('.escena') ?? stage.parentElement ?? globalThis.document;
+  const modoBtns = raizBarco && typeof raizBarco.querySelectorAll === 'function' ? [...raizBarco.querySelectorAll<HTMLButtonElement>('[data-modo-barco]')] : [];
+  const notaNoche = raizBarco && typeof raizBarco.querySelector === 'function' ? raizBarco.querySelector<HTMLElement>('[data-nota-noche-barco]') : null;
+  const sincronizarModo = (osc: boolean) => {
+    aplicarTema(osc);
+    for (const b of modoBtns) b.setAttribute('aria-pressed', String((b.dataset.modoBarco === 'noche') === osc));
+    if (notaNoche) notaNoche.hidden = !osc;
+  };
+  sincronizarModo(esOscuro());
+  for (const b of modoBtns) b.addEventListener('click', () => { overrideModo = b.dataset.modoBarco === 'noche'; sincronizarModo(overrideModo); });
+  const alTema = () => { if (overrideModo === null) sincronizarModo(esOscuro()); };
+  globalThis.document?.addEventListener?.('amg:tema', alTema);
+  if (typeof globalThis.matchMedia === 'function') globalThis.matchMedia('(prefers-color-scheme: dark)')?.addEventListener?.('change', alTema);
   let cerca = true; new IntersectionObserver(([x]) => { cerca = x.isIntersecting; pedir(); }).observe(stage); // off screen it rests
   ren.setAnimationLoop((t) => {
     if (!cerca) return;

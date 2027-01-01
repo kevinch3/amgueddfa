@@ -83,7 +83,10 @@ const suceso = (tipo: 'nacio' | 'murio', s: Suceso) => ({ texto: contar(tipo, { 
                   <button type="button" data-ver="barco" aria-pressed="true">Ver por fuera</button>
                   {barco.vistas?.costado && <button type="button" data-ver="costado" data-dice={barco.vistas.costado} aria-pressed="false">Ver de costado</button>}
                   <button type="button" data-ver="abierto" data-dice={barco.vistas?.abierto} aria-pressed="false">Abrir el casco</button>
+                  <button type="button" data-modo-barco="dia" aria-pressed="true">Día</button>
+                  <button type="button" data-modo-barco="noche" aria-pressed="false">Noche</button>
                   <p role="status" data-tocado>Cargando el barco en 3D…</p>
+                  <p class="small muted" data-nota-noche-barco hidden>Iluminación recreada · Faroles de a bordo (43° S)</p>
                 </div>
               </>
             ) : <div class="escena-silueta"><Silueta barco={b} ancho={marcoDe(b)} /></div>}

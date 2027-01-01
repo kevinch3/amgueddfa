@@ -25,7 +25,7 @@ export interface OpcionesMar {
   casco?: { eslora: number; manga: number };
 }
 
-export interface Mar { grupo: THREE.Group; mover: (t: number) => void }
+export interface Mar { grupo: THREE.Group; mover: (t: number) => void; tema: (oscuro: boolean) => void }
 
 let semilla = 11;
 
@@ -57,8 +57,9 @@ export function mar({ olas = ALTA_MAR, radio = 420, tintas = [0x97b8ba, 0xa9c6c6
   const OLA = `uniform float t; float ola(vec2 p){ float h = 0.0; ${olas.map((o) => `h += ${(o.alto / 2).toFixed(4)} * sin(${numero(o).toFixed(5)} * dot(p, vec2(${o.hacia[0].toFixed(3)}, ${o.hacia[1].toFixed(3)})) - ${giro(o).toFixed(5)} * t);`).join(' ')} return h; }
     float lejos(vec2 p){ return smoothstep(${(radio * 0.3).toFixed(1)}, ${(radio * 0.96).toFixed(1)}, length(p)); }`;
   const tope = olas.reduce((s, o) => s + o.alto / 2, 0) || 1;
+  const cieloUni = { value: new THREE.Color(cielo) };
   const pintura = (extra: Record<string, THREE.IUniform>, vertexShader: string, fragmentShader: string, o: THREE.ShaderMaterialParameters = {}) =>
-    new THREE.ShaderMaterial({ uniforms: { t: tiempo, cielo: { value: new THREE.Color(cielo) }, ...extra }, vertexShader: OLA + vertexShader, fragmentShader: OLA + fragmentShader, ...o });
+    new THREE.ShaderMaterial({ uniforms: { t: tiempo, cielo: cieloUni, ...extra }, vertexShader: OLA + vertexShader, fragmentShader: OLA + fragmentShader, ...o });
   const poner = <O extends THREE.Object3D>(o: O) => { o.frustumCulled = false; grupo.add(o); return o; };
 
   /* ---- the surface: rings that are close together near the middle ---- */
@@ -86,7 +87,8 @@ export function mar({ olas = ALTA_MAR, radio = 420, tintas = [0x97b8ba, 0xa9c6c6
   // in a bay the strokes sway a little to and fro, each on its own beat
   const correr = !avance ? (forma ? 'position.x + 1.2 * sin(0.25 * t + position.z * 0.05 + position.x * 0.031)' : 'position.x') : `mod(position.x - ${avance.toFixed(3)} * t + ${R.toFixed(1)}, ${(2 * R).toFixed(1)}) - ${R.toFixed(1)}`;
   const gt = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(c0, 3)).setAttribute('d', new THREE.Float32BufferAttribute(d0, 2));
-  poner(new THREE.LineSegments(gt, pintura({ tinta: { value: new THREE.Color(trazo) } },
+  const trazoUni = { value: new THREE.Color(trazo) };
+  poner(new THREE.LineSegments(gt, pintura({ tinta: trazoUni },
     `attribute vec2 d; varying float a; void main(){ vec2 c = vec2(${correr}, position.z), p = c + d; a = 1.0 - smoothstep(${(R * 0.55).toFixed(1)}, ${R.toFixed(1)}, length(c - vec2(${ox.toFixed(1)}, ${oz.toFixed(1)}))); gl_Position = projectionMatrix * modelViewMatrix * vec4(p.x, ${forma ? `${(forma.y + 0.02).toFixed(3)} + ola(p)` : 'ola(p) * (1.0 - lejos(p)) + 0.04'}, p.y, 1.0); }`,
     'uniform vec3 tinta; varying float a; void main(){ gl_FragColor = vec4(tinta, a * 0.9);\n#include <colorspace_fragment>\n }', { transparent: true, depthWrite: false })));
 
@@ -137,5 +139,16 @@ export function mar({ olas = ALTA_MAR, radio = 420, tintas = [0x97b8ba, 0xa9c6c6
         float ancho = 0.16 + 0.1 * sin(x * 1.7 + t * 2.1) + 0.07 * sin(x * 4.3 + t * 3.7) + 0.75 * smoothstep(0.72, 0.93, u) * (1.0 - smoothstep(0.96, 1.0, u)), z = position.y * (manga(x) - 0.25 + position.z * (0.3 + ancho)); a = 0.9;
         gl_Position = projectionMatrix * modelViewMatrix * vec4(x, ola(vec2(x, z)) + 0.07, z, 1.0); }`, blanco, { transparent: true, depthWrite: false, side: THREE.DoubleSide })));
   }
-  return { grupo, mover: (t) => { tiempo.value = t; } };
+  const diaTintas = tintas.map((c) => new THREE.Color(c)), diaTrazo = new THREE.Color(trazo), diaCielo = new THREE.Color(cielo);
+  const nocheTintas = [0x0c1a27, 0x162b3b, 0x223d50].map((c) => new THREE.Color(c)), nocheTrazo = new THREE.Color(0x3a5a70), nocheCielo = new THREE.Color(0x162034);
+  return {
+    grupo,
+    mover: (t) => { tiempo.value = t; },
+    tema: (oscuro) => {
+      const ts = oscuro ? nocheTintas : diaTintas;
+      hondo.value.copy(ts[0]); medio.value.copy(ts[1]); cresta.value.copy(ts[2]);
+      trazoUni.value.copy(oscuro ? nocheTrazo : diaTrazo);
+      cieloUni.value.copy(oscuro ? nocheCielo : diaCielo);
+    },
+  };
 }

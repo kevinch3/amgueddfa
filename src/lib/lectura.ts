@@ -7,6 +7,7 @@ export const LECTURA_KEY = 'amg:lectura';
 
 /** Each setting and its values; the first value is the default (no attribute). */
 export const OPCIONES = {
+  tema: ['sistema', 'claro', 'oscuro'],
   texto: ['100', '125', '150', '200'],
   contraste: ['auto', 'alto'],
   espaciado: ['normal', 'amplio'],
@@ -69,4 +70,12 @@ export function applyAjustes(root: Element, a: Ajustes): void {
     if (a[k] === DEFAULTS[k]) root.removeAttribute(`data-${k}`);
     else root.setAttribute(`data-${k}`, a[k]);
   }
+}
+
+/** Whether dark mode is currently active on `root` (explicit choice or system preference). */
+export function esOscuro(root: Element | null = globalThis.document?.documentElement ?? null): boolean {
+  const tema = root?.getAttribute?.('data-tema');
+  if (tema === 'oscuro') return true;
+  if (tema === 'claro') return false;
+  return typeof globalThis.matchMedia === 'function' && globalThis.matchMedia('(prefers-color-scheme: dark)').matches;
 }

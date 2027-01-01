@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AJUSTES, DEFAULTS, LECTURA_KEY, OPCIONES, applyAjustes, changed, readAjustes, sanitize, saveAjustes } from '../src/lib/lectura';
+import { AJUSTES, DEFAULTS, LECTURA_KEY, OPCIONES, applyAjustes, changed, esOscuro, readAjustes, sanitize, saveAjustes } from '../src/lib/lectura';
 
 function memoryStore(init: Record<string, string> = {}) {
   const m = new Map(Object.entries(init));
@@ -14,6 +14,7 @@ function memoryStore(init: Record<string, string> = {}) {
 function fakeRoot() {
   const attrs = new Map<string, string>();
   return {
+    getAttribute: (k: string) => attrs.get(k) ?? null,
     setAttribute: (k: string, v: string) => void attrs.set(k, v),
     removeAttribute: (k: string) => void attrs.delete(k),
     attrs,
@@ -23,7 +24,7 @@ function fakeRoot() {
 describe('reading settings', () => {
   it('every setting has a default first, and the defaults are those first values', () => {
     for (const k of AJUSTES) expect(DEFAULTS[k]).toBe(OPCIONES[k][0]);
-    expect(DEFAULTS).toEqual({ texto: '100', contraste: 'auto', espaciado: 'normal', letra: 'serif', movimiento: 'auto', enlaces: 'normal', velocidad: 'normal', internet: 'preguntar' });
+    expect(DEFAULTS).toEqual({ tema: 'sistema', texto: '100', contraste: 'auto', espaciado: 'normal', letra: 'serif', movimiento: 'auto', enlaces: 'normal', velocidad: 'normal', internet: 'preguntar' });
   });
 
   it('keeps only known settings with known values', () => {
@@ -56,5 +57,13 @@ describe('reading settings', () => {
     expect(Object.fromEntries(root.attrs)).toEqual({ 'data-contraste': 'alto', 'data-espaciado': 'amplio' });
     applyAjustes(root as unknown as Element, DEFAULTS);
     expect(root.attrs.size).toBe(0);
+  });
+
+  it('resolves dark mode from data-tema when explicitly chosen', () => {
+    const root = fakeRoot();
+    applyAjustes(root as unknown as Element, { ...DEFAULTS, tema: 'oscuro' });
+    expect(esOscuro(root as unknown as Element)).toBe(true);
+    applyAjustes(root as unknown as Element, { ...DEFAULTS, tema: 'claro' });
+    expect(esOscuro(root as unknown as Element)).toBe(false);
   });
 });

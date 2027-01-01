@@ -16,6 +16,7 @@ export function setAjustes(partial: Partial<Record<keyof Ajustes, string>>): Aju
   saveAjustes(current);
   applyAjustes(document.documentElement, current);
   sync();
+  if ('tema' in partial) document.dispatchEvent(new CustomEvent('amg:tema', { detail: current.tema }));
   return current;
 }
 
